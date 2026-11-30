@@ -3537,41 +3537,41 @@
    "n": 1,
    "th": "Basis",
    "rk": "Basis",
-   "min": 50,
-   "pts": 43,
+   "min": 60,
+   "pts": 52,
    "toets": "1eYELEIkgzdWZdB4MWAJLitZRwYwcwVPS",
    "nk": "1hfqpJ49fCmHmnGDNycGoMoRU_XpbUdSa",
-   "meta": "16 meerkeuzevragen + 6 rekenopgaven"
+   "meta": "16 meerkeuzevragen + 8 opgaven"
   },
   {
    "n": 2,
    "th": "Verdieping",
    "rk": "Basis",
-   "min": 50,
-   "pts": 43,
+   "min": 60,
+   "pts": 52,
    "toets": "1F7APmgTbqK78kjox8nRN29uavY20RNIV",
    "nk": "1YqJvjasMchFJDnWEmb7F1uzYDiDFSMac",
-   "meta": "8 meerkeuzevragen + 4 open vragen + 6 rekenopgaven"
+   "meta": "8 meerkeuzevragen + 4 open vragen + 8 opgaven"
   },
   {
    "n": 3,
    "th": "Basis",
    "rk": "Verdieping",
-   "min": 35,
-   "pts": 30,
+   "min": 45,
+   "pts": 37,
    "toets": "1GGQMWQNSVYjiiXkt0dCiiz0HU1MT2-yJ",
    "nk": "1mInI9KSFzUSLU5UWWsHCM4xoakmM7oY0",
-   "meta": "16 meerkeuzevragen + 3 pittige rekenopgaven"
+   "meta": "16 meerkeuzevragen + 4 opgaven"
   },
   {
    "n": 4,
    "th": "Verdieping",
    "rk": "Verdieping",
-   "min": 35,
-   "pts": 30,
+   "min": 45,
+   "pts": 37,
    "toets": "1IMqCtxN1KC9DRun9qko7ErwRONCCmeGZ",
    "nk": "1YWXvmXNYO5Za3fDFYQWeKeVHao2VrpzD",
-   "meta": "8 meerkeuzevragen + 4 open vragen + 3 pittige rekenopgaven"
+   "meta": "8 meerkeuzevragen + 4 open vragen + 4 opgaven"
   }
  ],
  "FILMS": [

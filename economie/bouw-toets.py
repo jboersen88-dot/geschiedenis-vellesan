@@ -15,7 +15,7 @@ CONFIG = {
         key="gs-eco-se3-toets-v1",          # localStorage-sleutel (de Geschiedenis-toets gebruikt gv-toets-v1; zelfde domein)
         bron="se3/bron",
         data="se3/bron/data.json",           # VERS: n, min, pts moeten kloppen met toetsen.json
-        lab="../h.html?p=jaar-4%2Fse-h1-h2-h8#oefenen", opg="Opgave", terug=("../h.html?p=jaar-4%2Fse-h1-h2-h8", "Terug naar het SE"),
+        lab="../h.html?p=jaar-4%2Fse-h1-h2-h8#oefenen", opg="Opgave", rek="Opgaven", terug=("../h.html?p=jaar-4%2Fse-h1-h2-h8", "Terug naar het SE"),
         # toets op maat (30 nov 2026, uit de oude leeromgeving): de leerling kiest onderwerpen, de Worker maakt de vragen uit de lesstof.
         # onderwerpen = [paragraaf, titel, nummer van het onderwerp in de Worker]; vak = de naam waaronder de Worker de lesstof kent.
         maat=dict(vak="eco4", key="gs-eco-se3-maat-v1", onderwerpen=[

@@ -1,3 +1,23 @@
+## 2026-11-30 · Economie SE 1: de opgaven van de vier oefen-SE's opnieuw geschreven
+
+De vier online oefen-SE's van SE 1 (`se3/bron/toetsen.json`) hadden dezelfde rekenopgaven als de oefen-SE's op papier, met de oude opzet. De opgaven zijn nieuw geschreven volgens de regels van de docent van 27 november.
+
+- **Oefen-SE 1 en 2** (8 opgaven): een indeelvraag met 6 situaties (primair inkomen of overdrachtsinkomen), loon en koopkracht, prijsstijging in procenten, indexcijfer, enkelvoudige en samengestelde rente, lenen met een tabel, en een opgave "Goed of fout?" met 5 stellingen.
+- **Oefen-SE 3 en 4** (4 opgaven, verdieping): sparen en koopkracht, de CPI met wegingsfactoren, twee looptijden van een lening vergelijken met een tabel, beleggen met koersverlies. Hier hoeft de leerling geen formule op te schrijven, wel twee stappen te combineren of uit te leggen.
+- **Formule en berekening**: alleen bij de drie procentformules schrijft de leerling eerst de formule op ("Schrijf hier de formule die je gaat gebruiken"). De berekening is een eigen vak dat de AI nakijkt. Bij plus- en minsommen is er geen berekening.
+- Procenten op 1 decimaal, formules met haakjes in de uitwerking.
+- Nieuw na het inleveren: het overzicht "Waar sta je?" per onderwerp, met een tip waar je verder oefent.
+- Andere situaties en getallen dan op papier. De oefen-SE's op papier blijven daarnaast bestaan (SE 1-pagina, "Ik oefen liever op papier").
+
+**Keuzes**
+- De toetsen zijn langer geworden: oefen-SE 1 en 2 hebben 52 punten en 60 minuten (was 43 en 50), oefen-SE 3 en 4 hebben 37 punten en 45 minuten (was 30 en 35).
+- De meerkeuzevragen en de vier open vragen zijn niet veranderd. Ze voldoen aan de regels, maar zijn nog gelijk aan die van de oefen-SE's op papier.
+- Wie al een oefen-SE online had gemaakt, ziet bij het resultaat de nieuwe opgaven met zijn oude antwoorden. Opnieuw maken lost dat op.
+
+**Getest**: vragencheck, linkcheck en a11ycheck op 0. Chromium op 375, 820 en 1280 px, licht en donker: alle vier de oefen-SE's ingevuld met de antwoorden van het nakijkblad, alle velden worden goed gerekend en het overzicht per onderwerp klopt. De AI was daarbij nagebootst.
+**Niet getest**: het nakijken van formule en berekening door de echte AI; echte iPad.
+**Controleren**: de nieuwe opgaven en uitwerkingen (alle sommen zijn nagerekend, maar de docent kent de stof); of 60 en 45 minuten passen.
+
 ## 2026-11-30 · Economie SE 1: het materiaal uit de oude leeromgeving terug, geordend
 
 Vraag van de docent: in de oude leeromgeving van SE 1 (`se3/app.html`) zat veel bruikbaar materiaal. Hergebruik wat kan, orden het, en laat leerlingen zien wat ze kunnen gebruiken en waarom.
