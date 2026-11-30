@@ -1,0 +1,4514 @@
+{
+ "titel": "Herkansing economie H1 en H2",
+ "toets": "Herkansing AT4.11 economie (H1 en H2)",
+ "datum": "vrijdag 4 december",
+ "onderwerpen": {
+  "1": "Marketing, schaarste en welvaart",
+  "2": "Inkomen en inkomensverdeling",
+  "3": "Rekenen met procenten",
+  "4": "Inflatie en koopkracht",
+  "5": "Sparen en beleggen",
+  "6": "Lenen en de bank",
+  "7": "Geld en betalen"
+ },
+ "leerlingen": {
+  "e96d1b": {
+   "klas": "4 mavo",
+   "vragen": [
+    "1.2",
+    "1.5",
+    "2.3",
+    "2.4",
+    "3.4",
+    "3.7",
+    "4.1",
+    "4.4",
+    "4.5",
+    "5.1",
+    "5.3",
+    "5.4",
+    "5.5",
+    "6.1",
+    "6.3",
+    "6.5"
+   ],
+   "hulp": [
+    {
+     "kop": "Afronden",
+     "regels": [
+      "Euro's op 2 decimalen, procenten op 1 decimaal.",
+      "Kijk naar het eerste cijfer dat wegvalt: 0 tot en met 4 = laten staan, 5 tot en met 9 = één erbij. Voorbeeld: € 72,346 wordt € 72,35."
+     ]
+    },
+    {
+     "kop": "Welk deel is het, in procenten?",
+     "regels": [
+      "(Deel : geheel) × 100"
+     ]
+    },
+    {
+     "kop": "Een percentage van een totaal",
+     "regels": [
+      "(Percentage : 100) × totaal",
+      "Voorbeeld: 30% van € 600 = (30 : 100) × € 600 = € 180,00."
+     ]
+    },
+    {
+     "kop": "Gemiddeld inkomen met een Lorenzcurve",
+     "regels": [
+      "Voor de rijkste 20%: 100% − de waarde bij 80%.",
+      "(Percentage : 100) × totale inkomen = inkomen van de groep in euro's.",
+      "(Percentage : 100) × aantal inwoners = aantal personen in de groep.",
+      "Inkomen van de groep : aantal personen = gemiddeld inkomen."
+     ]
+    },
+    {
+     "kop": "Enkelvoudige rente",
+     "regels": [
+      "Rente per jaar = (Percentage : 100) × inleg",
+      "Totale rente = rente per jaar × aantal jaren"
+     ]
+    },
+    {
+     "kop": "Samengestelde rente",
+     "regels": [
+      "Groeifactor = 1 + (percentage : 100). Bij 2% is dat 1,02.",
+      "Eindbedrag = inleg × groeifactor ^ aantal jaren. Voorbeeld: € 1.000 × 1,02³ = € 1.061,21."
+     ]
+    },
+    {
+     "kop": "Rendement op aandelen",
+     "regels": [
+      "Koerswinst = (verkoopkoers − aankoopkoers) × aantal aandelen",
+      "Dividend = dividend per aandeel × aantal aandelen",
+      "Rendement = koerswinst + dividend"
+     ]
+    },
+    {
+     "kop": "Kredietkosten",
+     "regels": [
+      "Totaal terugbetaald = aantal maanden × bedrag per maand",
+      "Kredietkosten = totaal terugbetaald − geleend bedrag"
+     ]
+    }
+   ]
+  },
+  "ff65dc": {
+   "klas": "4 mavo",
+   "vragen": [
+    "1.1",
+    "1.2",
+    "1.3",
+    "1.4",
+    "1.5",
+    "2.3",
+    "2.4",
+    "3.3",
+    "3.4",
+    "4.1",
+    "4.2",
+    "4.4",
+    "4.5",
+    "5.2",
+    "5.3",
+    "5.4",
+    "5.5",
+    "6.1",
+    "6.2",
+    "6.3",
+    "6.4",
+    "6.5",
+    "7.1",
+    "7.2",
+    "7.3"
+   ],
+   "hulp": [
+    {
+     "kop": "Welk deel is het, in procenten?",
+     "regels": [
+      "(Deel : geheel) × 100"
+     ]
+    },
+    {
+     "kop": "Een percentage van een totaal",
+     "regels": [
+      "(Percentage : 100) × totaal",
+      "Voorbeeld: 30% van € 600 = (30 : 100) × € 600 = € 180,00."
+     ]
+    },
+    {
+     "kop": "Gemiddeld inkomen met een Lorenzcurve",
+     "regels": [
+      "Voor de rijkste 20%: 100% − de waarde bij 80%.",
+      "(Percentage : 100) × totale inkomen = inkomen van de groep in euro's.",
+      "(Percentage : 100) × aantal inwoners = aantal personen in de groep.",
+      "Inkomen van de groep : aantal personen = gemiddeld inkomen."
+     ]
+    },
+    {
+     "kop": "Reële verandering van je inkomen",
+     "regels": [
+      "Stijging inkomen (%) − inflatie (%)",
+      "Positief: koopkracht stijgt. Negatief: koopkracht daalt."
+     ]
+    },
+    {
+     "kop": "Enkelvoudige rente",
+     "regels": [
+      "Rente per jaar = (Percentage : 100) × inleg",
+      "Totale rente = rente per jaar × aantal jaren"
+     ]
+    },
+    {
+     "kop": "Samengestelde rente",
+     "regels": [
+      "Groeifactor = 1 + (percentage : 100). Bij 2% is dat 1,02.",
+      "Eindbedrag = inleg × groeifactor ^ aantal jaren. Voorbeeld: € 1.000 × 1,02³ = € 1.061,21."
+     ]
+    },
+    {
+     "kop": "Rendement op aandelen",
+     "regels": [
+      "Koerswinst = (verkoopkoers − aankoopkoers) × aantal aandelen",
+      "Dividend = dividend per aandeel × aantal aandelen",
+      "Rendement = koerswinst + dividend"
+     ]
+    },
+    {
+     "kop": "Kredietkosten",
+     "regels": [
+      "Totaal terugbetaald = aantal maanden × bedrag per maand",
+      "Kredietkosten = totaal terugbetaald − geleend bedrag"
+     ]
+    },
+    {
+     "kop": "Wat verdient de bank?",
+     "regels": [
+      "Renteverschil = rente op leningen (%) − rente op spaargeld (%)",
+      "Verdienste = (Renteverschil : 100) × bedrag van de lening"
+     ]
+    },
+    {
+     "kop": "Saldo van een betaalrekening",
+     "regels": [
+      "Begin saldo + bijschrijvingen − afschrijvingen",
+      "Negatief saldo = je staat rood."
+     ]
+    }
+   ]
+  },
+  "454bf4": {
+   "klas": "4 mavo",
+   "vragen": [
+    "1.1",
+    "1.2",
+    "1.3",
+    "1.4",
+    "1.5",
+    "2.1",
+    "2.2",
+    "2.3",
+    "2.4",
+    "3.1",
+    "3.2",
+    "3.4",
+    "3.5",
+    "3.6",
+    "4.1",
+    "4.3",
+    "4.4",
+    "4.5",
+    "5.1",
+    "5.2",
+    "5.5",
+    "6.3",
+    "6.4",
+    "6.5",
+    "7.3"
+   ],
+   "hulp": [
+    {
+     "kop": "Procentuele verandering",
+     "regels": [
+      "(Nieuw − oud) : oud × 100",
+      "Is de uitkomst negatief, dan is het gedaald. Rond af op 1 decimaal."
+     ]
+    },
+    {
+     "kop": "Welk deel is het, in procenten?",
+     "regels": [
+      "(Deel : geheel) × 100"
+     ]
+    },
+    {
+     "kop": "Een percentage van een totaal",
+     "regels": [
+      "(Percentage : 100) × totaal",
+      "Voorbeeld: 30% van € 600 = (30 : 100) × € 600 = € 180,00."
+     ]
+    },
+    {
+     "kop": "Secundair inkomen",
+     "regels": [
+      "Brutoloon − loonheffing + toeslagen of uitkeringen"
+     ]
+    },
+    {
+     "kop": "Gemiddeld inkomen met een Lorenzcurve",
+     "regels": [
+      "Voor de rijkste 20%: 100% − de waarde bij 80%.",
+      "(Percentage : 100) × totale inkomen = inkomen van de groep in euro's.",
+      "(Percentage : 100) × aantal inwoners = aantal personen in de groep.",
+      "Inkomen van de groep : aantal personen = gemiddeld inkomen."
+     ]
+    },
+    {
+     "kop": "Prijs met een indexcijfer",
+     "regels": [
+      "(Prijs in het basisjaar : 100) × indexcijfer",
+      "Het basisjaar heeft altijd indexcijfer 100."
+     ]
+    },
+    {
+     "kop": "Enkelvoudige rente",
+     "regels": [
+      "Rente per jaar = (Percentage : 100) × inleg",
+      "Totale rente = rente per jaar × aantal jaren"
+     ]
+    },
+    {
+     "kop": "Rendement op aandelen",
+     "regels": [
+      "Koerswinst = (verkoopkoers − aankoopkoers) × aantal aandelen",
+      "Dividend = dividend per aandeel × aantal aandelen",
+      "Rendement = koerswinst + dividend"
+     ]
+    },
+    {
+     "kop": "Wat verdient de bank?",
+     "regels": [
+      "Renteverschil = rente op leningen (%) − rente op spaargeld (%)",
+      "Verdienste = (Renteverschil : 100) × bedrag van de lening"
+     ]
+    },
+    {
+     "kop": "Saldo van een betaalrekening",
+     "regels": [
+      "Begin saldo + bijschrijvingen − afschrijvingen",
+      "Negatief saldo = je staat rood."
+     ]
+    }
+   ]
+  }
+ },
+ "vragen": {
+  "1.1": {
+   "A": {
+    "intro": "Bedrijven gebruiken marketinginstrumenten om hun producten te verkopen.",
+    "delen": [
+     {
+      "id": "",
+      "v": "Kies bij elke situatie welk marketinginstrument wordt gebruikt. Elk woord gebruik je één keer.",
+      "velden": [
+       {
+        "type": "kies",
+        "opties": [
+         "product",
+         "prijs",
+         "plaats",
+         "promotie",
+         "personeel",
+         "presentatie"
+        ],
+        "juist": "personeel",
+        "label": "Een verkoper in de fietsenwinkel legt uit welke fiets bij jou past."
+       },
+       {
+        "type": "kies",
+        "opties": [
+         "product",
+         "prijs",
+         "plaats",
+         "promotie",
+         "personeel",
+         "presentatie"
+        ],
+        "juist": "presentatie",
+        "label": "Lidl zet het verse fruit direct bij de ingang van de winkel."
+       },
+       {
+        "type": "kies",
+        "opties": [
+         "product",
+         "prijs",
+         "plaats",
+         "promotie",
+         "personeel",
+         "presentatie"
+        ],
+        "juist": "product",
+        "label": "Een nieuw drankje komt in drie smaken en in een blikje dat je weer kunt sluiten."
+       },
+       {
+        "type": "kies",
+        "opties": [
+         "product",
+         "prijs",
+         "plaats",
+         "promotie",
+         "personeel",
+         "presentatie"
+        ],
+        "juist": "promotie",
+        "label": "Een sportmerk betaalt een influencer om de nieuwe schoenen op TikTok te laten zien."
+       },
+       {
+        "type": "kies",
+        "opties": [
+         "product",
+         "prijs",
+         "plaats",
+         "promotie",
+         "personeel",
+         "presentatie"
+        ],
+        "juist": "plaats",
+        "label": "Een webshop verkoopt alleen online en bezorgt binnen een dag."
+       },
+       {
+        "type": "kies",
+        "opties": [
+         "product",
+         "prijs",
+         "plaats",
+         "promotie",
+         "personeel",
+         "presentatie"
+        ],
+        "juist": "prijs",
+        "label": "Een pretpark is op doordeweekse dagen goedkoper dan in het weekend."
+       }
+      ],
+      "model": "Let op het verschil: promotie = reclame en acties, personeel = hulp en advies, presentatie = hoe de producten in de winkel staan."
+     }
+    ]
+   },
+   "B": {
+    "intro": "Ook deze bedrijven gebruiken marketinginstrumenten.",
+    "delen": [
+     {
+      "id": "",
+      "v": "Kies bij elke situatie welk marketinginstrument wordt gebruikt. Elk woord gebruik je één keer.",
+      "velden": [
+       {
+        "type": "kies",
+        "opties": [
+         "product",
+         "prijs",
+         "plaats",
+         "promotie",
+         "personeel",
+         "presentatie"
+        ],
+        "juist": "personeel",
+        "label": "Een medewerker van de telefoonwinkel helpt je een abonnement te kiezen."
+       },
+       {
+        "type": "kies",
+        "opties": [
+         "product",
+         "prijs",
+         "plaats",
+         "promotie",
+         "personeel",
+         "presentatie"
+        ],
+        "juist": "presentatie",
+        "label": "Een supermarkt zet de chips en de frisdrank naast elkaar in het schap."
+       },
+       {
+        "type": "kies",
+        "opties": [
+         "product",
+         "prijs",
+         "plaats",
+         "promotie",
+         "personeel",
+         "presentatie"
+        ],
+        "juist": "product",
+        "label": "Een sportmerk maakt schoenen waarvan je zelf de kleur kunt kiezen."
+       },
+       {
+        "type": "kies",
+        "opties": [
+         "product",
+         "prijs",
+         "plaats",
+         "promotie",
+         "personeel",
+         "presentatie"
+        ],
+        "juist": "promotie",
+        "label": "Een kapper hangt posters op in de buurt en deelt flyers uit."
+       },
+       {
+        "type": "kies",
+        "opties": [
+         "product",
+         "prijs",
+         "plaats",
+         "promotie",
+         "personeel",
+         "presentatie"
+        ],
+        "juist": "plaats",
+        "label": "Een bakker opent een tweede winkel in een andere wijk."
+       },
+       {
+        "type": "kies",
+        "opties": [
+         "product",
+         "prijs",
+         "plaats",
+         "promotie",
+         "personeel",
+         "presentatie"
+        ],
+        "juist": "prijs",
+        "label": "Een sportschool vraagt € 5 per maand minder van studenten."
+       }
+      ],
+      "model": "Let op het verschil: promotie = reclame en acties, personeel = hulp en advies, presentatie = hoe de producten in de winkel staan."
+     }
+    ]
+   },
+   "h": [
+    "E4-1.1"
+   ]
+  },
+  "1.2": {
+   "A": {
+    "intro": "Een nieuw sportdrankje zonder suiker wil vooral verkopen aan sporters van 18 tot 30 jaar. Bedenk een reclame die past bij deze doelgroep.",
+    "delen": [
+     {
+      "id": "a",
+      "v": "Wie of wat is er in jouw reclame te zien?",
+      "velden": [
+       {
+        "type": "tekst",
+        "label": ""
+       }
+      ],
+      "model": "Iets wat past bij jonge sporters, bijvoorbeeld een bekende sporter of jongeren die sporten.",
+      "punten": [
+       {
+        "t": "Er is iets of iemand te zien die past bij sporters van 18 tot 30 jaar, bijvoorbeeld een bekende sporter of jongeren die sporten.",
+        "p": 1
+       }
+      ]
+     },
+     {
+      "id": "b",
+      "v": "Welke boodschap geeft de reclame? Schrijf op waarom die boodschap past bij sporters.",
+      "velden": [
+       {
+        "type": "tekst",
+        "label": ""
+       }
+      ],
+      "model": "Bijvoorbeeld 'Wel energie, geen suiker': sporters willen fit blijven en letten op wat ze drinken.",
+      "punten": [
+       {
+        "t": "Er staat een duidelijke boodschap, bijvoorbeeld 'Wel energie, geen suiker'.",
+        "p": 1
+       },
+       {
+        "t": "De leerling legt uit waarom de boodschap past bij sporters, bijvoorbeeld: ze willen fit blijven en letten op wat ze drinken.",
+        "p": 1
+       }
+      ]
+     },
+     {
+      "id": "c",
+      "v": "Waar is de reclame te zien? Leg uit waarom de doelgroep de reclame daar ziet.",
+      "velden": [
+       {
+        "type": "tekst",
+        "label": ""
+       }
+      ],
+      "model": "Bijvoorbeeld TikTok, Instagram of YouTube, of in de sportschool: daar zijn jongeren van 18 tot 30 jaar veel.",
+      "punten": [
+       {
+        "t": "Er staat een plek die past, bijvoorbeeld TikTok, Instagram, YouTube of de sportschool.",
+        "p": 1
+       },
+       {
+        "t": "De leerling legt uit dat jongeren van 18 tot 30 jaar (sporters) daar veel komen.",
+        "p": 1
+       }
+      ]
+     }
+    ]
+   },
+   "B": {
+    "intro": "Een bedrijf verkoopt een fietsverzekering voor kinderen. Het wil vooral ouders van kinderen van 8 tot 12 jaar bereiken. Bedenk een reclame die past bij deze doelgroep.",
+    "delen": [
+     {
+      "id": "a",
+      "v": "Wie of wat is er in jouw reclame te zien?",
+      "velden": [
+       {
+        "type": "tekst",
+        "label": ""
+       }
+      ],
+      "model": "Iets wat past bij ouders, bijvoorbeeld een kind dat veilig naar school fietst, of een ouder met een kind.",
+      "punten": [
+       {
+        "t": "Er is iets of iemand te zien die past bij ouders van kinderen van 8 tot 12 jaar, bijvoorbeeld een kind dat veilig fietst of een ouder met een kind.",
+        "p": 1
+       }
+      ]
+     },
+     {
+      "id": "b",
+      "v": "Welke boodschap geeft de reclame? Schrijf op waarom die boodschap past bij ouders.",
+      "velden": [
+       {
+        "type": "tekst",
+        "label": ""
+       }
+      ],
+      "model": "Bijvoorbeeld 'Zorgeloos fietsen: is de fiets gestolen of kapot, dan krijg je een nieuwe': ouders willen zekerheid en geen onverwachte kosten.",
+      "punten": [
+       {
+        "t": "Er staat een duidelijke boodschap over de fietsverzekering.",
+        "p": 1
+       },
+       {
+        "t": "De leerling legt uit waarom de boodschap past bij ouders, bijvoorbeeld: ouders willen zekerheid en geen onverwachte kosten.",
+        "p": 1
+       }
+      ]
+     },
+     {
+      "id": "c",
+      "v": "Waar is de reclame te zien? Leg uit waarom de doelgroep de reclame daar ziet.",
+      "velden": [
+       {
+        "type": "tekst",
+        "label": ""
+       }
+      ],
+      "model": "Bijvoorbeeld Facebook, de nieuwsbrief van de basisschool of een reclame bij de fietsenwinkel: daar komen ouders van kinderen van 8 tot 12 jaar.",
+      "punten": [
+       {
+        "t": "Er staat een plek die past bij ouders, bijvoorbeeld Facebook, de nieuwsbrief van de basisschool of de fietsenwinkel.",
+        "p": 1
+       },
+       {
+        "t": "De leerling legt uit dat ouders van kinderen van 8 tot 12 jaar daar komen.",
+        "p": 1
+       }
+      ]
+     }
+    ]
+   },
+   "h": [
+    "E4-1.1"
+   ]
+  },
+  "1.3": {
+   "A": {
+    "intro": "",
+    "delen": [
+     {
+      "id": "",
+      "v": "Goed of fout?",
+      "velden": [
+       {
+        "type": "gf",
+        "t": "Er is schaarste als de behoeften groter zijn dan de middelen om ze te vervullen.",
+        "goed": true
+       },
+       {
+        "type": "gf",
+        "t": "Alleen mensen met een laag inkomen hebben te maken met schaarste.",
+        "goed": false
+       },
+       {
+        "type": "gf",
+        "t": "Je welvaart kan stijgen als de prijzen dalen, terwijl je inkomen gelijk blijft.",
+        "goed": true
+       },
+       {
+        "type": "gf",
+        "t": "Je welvaart stijgt alleen als je meer geld gaat verdienen.",
+        "goed": false
+       },
+       {
+        "type": "gf",
+        "t": "Meer vrije tijd met hetzelfde inkomen kan je welvaart verhogen.",
+        "goed": true
+       }
+      ],
+      "model": "Iedereen heeft te maken met schaarste: ook rijke mensen hebben meer wensen dan middelen."
+     }
+    ]
+   },
+   "B": {
+    "intro": "",
+    "delen": [
+     {
+      "id": "",
+      "v": "Goed of fout?",
+      "velden": [
+       {
+        "type": "gf",
+        "t": "Ook mensen met veel geld hebben te maken met schaarste.",
+        "goed": true
+       },
+       {
+        "type": "gf",
+        "t": "Er is schaarste als een product in de winkel is uitverkocht.",
+        "goed": false
+       },
+       {
+        "type": "gf",
+        "t": "Als je met hetzelfde inkomen betere producten kunt kopen, stijgt je welvaart.",
+        "goed": true
+       },
+       {
+        "type": "gf",
+        "t": "Als je loon met 2% stijgt en de prijzen met 4% stijgen, stijgt je welvaart.",
+        "goed": false
+       },
+       {
+        "type": "gf",
+        "t": "Welvaart gaat over hoe goed je in je behoeften kunt voorzien.",
+        "goed": true
+       }
+      ],
+      "model": "Bij een loon dat 2% stijgt en prijzen die 4% stijgen, kun je minder kopen. Schaarste betekent: de behoeften zijn groter dan de middelen, niet dat iets is uitverkocht."
+     }
+    ]
+   },
+   "h": [
+    "E4-1.3"
+   ]
+  },
+  "1.4": {
+   "A": {
+    "intro": "Jesse (16) verdient € 210 per maand met zijn bijbaan. Hij wil een nieuwe telefoon (€ 279), een kaartje voor een festival (€ 95) en elke week met vrienden uit eten (€ 15 per week).",
+    "delen": [
+     {
+      "id": "",
+      "v": "Leg uit dat Jesse te maken heeft met schaarste. Schrijf in je antwoord wat zijn behoeften zijn, wat zijn middelen zijn en waarom hij moet kiezen.",
+      "velden": [
+       {
+        "type": "tekst",
+        "label": ""
+       }
+      ],
+      "model": "Behoeften: telefoon, festival en uit eten (samen veel meer dan € 210 per maand). Middelen: zijn inkomen van € 210 per maand. Zijn behoeften zijn groter dan zijn middelen, dus hij kan niet alles kopen en moet kiezen: dat is schaarste.",
+      "punten": [
+       {
+        "t": "De behoeften van Jesse staan erin (de dingen die hij wil kopen).",
+        "p": 1
+       },
+       {
+        "t": "De middelen staan erin (het geld dat hij per maand heeft).",
+        "p": 1
+       },
+       {
+        "t": "De leerling legt uit dat de behoeften groter zijn dan de middelen, dus dat er gekozen moet worden.",
+        "p": 1
+       }
+      ]
+     }
+    ]
+   },
+   "B": {
+    "intro": "Amira (15) krijgt € 45 zakgeld per maand. Ze wil een nieuwe spijkerbroek (€ 49,99), een bioscoopkaartje (€ 12,50) en een cadeautje voor haar moeder (€ 15,00).",
+    "delen": [
+     {
+      "id": "",
+      "v": "Leg uit dat Amira te maken heeft met schaarste. Schrijf in je antwoord wat haar behoeften zijn, wat haar middelen zijn en waarom ze moet kiezen.",
+      "velden": [
+       {
+        "type": "tekst",
+        "label": ""
+       }
+      ],
+      "model": "Behoeften: spijkerbroek, bioscoop en cadeautje (samen € 77,49). Middelen: haar zakgeld van € 45 per maand. Haar behoeften zijn groter dan haar middelen, dus ze kan niet alles kopen en moet kiezen: dat is schaarste.",
+      "punten": [
+       {
+        "t": "De behoeften van Amira staan erin (de dingen die ze wil kopen).",
+        "p": 1
+       },
+       {
+        "t": "De middelen staan erin (het geld dat ze per maand heeft).",
+        "p": 1
+       },
+       {
+        "t": "De leerling legt uit dat de behoeften groter zijn dan de middelen, dus dat er gekozen moet worden.",
+        "p": 1
+       }
+      ]
+     }
+    ]
+   },
+   "h": [
+    "E4-1.3"
+   ]
+  },
+  "1.5": {
+   "A": {
+    "intro": "",
+    "delen": [
+     {
+      "id": "",
+      "v": "Noem twee manieren waarop de welvaart van een gezin kan stijgen, zonder dat het gezin meer gaat verdienen. Leg bij elke manier uit waarom het gezin dan beter in zijn behoeften kan voorzien.",
+      "velden": [
+       {
+        "type": "tekst",
+        "label": "Manier 1 en waarom"
+       },
+       {
+        "type": "tekst",
+        "label": "Manier 2 en waarom"
+       }
+      ],
+      "model": "Bijvoorbeeld: de prijzen dalen (met hetzelfde geld kun je meer kopen); producten worden beter (meer kwaliteit voor hetzelfde geld); het gezin krijgt meer vrije tijd met hetzelfde inkomen. Niet goed: alleen 'mensen kunnen beter in hun behoeften voorzien'. Dat is geen manier.",
+      "punten": [
+       {
+        "t": "Een eerste juiste manier zonder meer inkomen, bijvoorbeeld: de prijzen dalen, de producten worden beter, of meer vrije tijd met hetzelfde inkomen.",
+        "p": 1
+       },
+       {
+        "t": "Bij de eerste manier staat waarom je dan beter in je behoeften kunt voorzien.",
+        "p": 1
+       },
+       {
+        "t": "Een tweede, andere juiste manier.",
+        "p": 1
+       },
+       {
+        "t": "Bij de tweede manier staat waarom je dan beter in je behoeften kunt voorzien.",
+        "p": 1
+       }
+      ]
+     }
+    ]
+   },
+   "B": {
+    "intro": "",
+    "delen": [
+     {
+      "id": "",
+      "v": "Noem twee manieren waarop jouw welvaart als scholier kan stijgen, zonder dat je meer zakgeld krijgt. Leg bij elke manier uit waarom je dan beter in je behoeften kunt voorzien.",
+      "velden": [
+       {
+        "type": "tekst",
+        "label": "Manier 1 en waarom"
+       },
+       {
+        "type": "tekst",
+        "label": "Manier 2 en waarom"
+       }
+      ],
+      "model": "Bijvoorbeeld: de prijzen van dingen die je koopt dalen (je kunt meer kopen); je krijgt betere spullen voor hetzelfde geld (bijvoorbeeld een betere telefoon voor dezelfde prijs); je hebt meer vrije tijd (bijvoorbeeld minder uren werken voor hetzelfde geld).",
+      "punten": [
+       {
+        "t": "Een eerste juiste manier zonder meer inkomen, bijvoorbeeld: de prijzen dalen, de producten worden beter, of meer vrije tijd met hetzelfde inkomen.",
+        "p": 1
+       },
+       {
+        "t": "Bij de eerste manier staat waarom je dan beter in je behoeften kunt voorzien.",
+        "p": 1
+       },
+       {
+        "t": "Een tweede, andere juiste manier.",
+        "p": 1
+       },
+       {
+        "t": "Bij de tweede manier staat waarom je dan beter in je behoeften kunt voorzien.",
+        "p": 1
+       }
+      ]
+     }
+    ]
+   },
+   "h": [
+    "E4-1.3"
+   ]
+  },
+  "2.1": {
+   "A": {
+    "intro": "",
+    "delen": [
+     {
+      "id": "",
+      "v": "Welke inkomens zijn een primair inkomen? Kies alle goede antwoorden. Er is meer dan één antwoord goed.",
+      "velden": [
+       {
+        "type": "meer",
+        "opties": [
+         {
+          "t": "loon van een bijbaan",
+          "goed": true
+         },
+         {
+          "t": "huurtoeslag",
+          "goed": false
+         },
+         {
+          "t": "winst van een kapsalon",
+          "goed": true
+         },
+         {
+          "t": "kinderbijslag",
+          "goed": false
+         },
+         {
+          "t": "rente op spaargeld",
+          "goed": true
+         },
+         {
+          "t": "AOW-uitkering",
+          "goed": false
+         }
+        ]
+       }
+      ],
+      "model": "Loon, winst en rente: dat verdien je zelf met werk, een bedrijf of bezit. Huurtoeslag, kinderbijslag en AOW krijg je van de overheid."
+     }
+    ]
+   },
+   "B": {
+    "intro": "",
+    "delen": [
+     {
+      "id": "",
+      "v": "Welke inkomens zijn géén primair inkomen? Kies alle goede antwoorden. Er is meer dan één antwoord goed.",
+      "velden": [
+       {
+        "type": "meer",
+        "opties": [
+         {
+          "t": "zorgtoeslag",
+          "goed": true
+         },
+         {
+          "t": "loon van een verpleegkundige",
+          "goed": false
+         },
+         {
+          "t": "WW-uitkering",
+          "goed": true
+         },
+         {
+          "t": "winst van een bakkerij",
+          "goed": false
+         },
+         {
+          "t": "huur die je krijgt voor je garage",
+          "goed": false
+         },
+         {
+          "t": "studiefinanciering",
+          "goed": true
+         }
+        ]
+       }
+      ],
+      "model": "Zorgtoeslag, WW-uitkering en studiefinanciering krijg je van de overheid. Loon, winst en huur verdien je met werk, een bedrijf of bezit: dat is primair inkomen."
+     }
+    ]
+   },
+   "h": [
+    "E4-1.1"
+   ]
+  },
+  "2.2": {
+   "A": {
+    "intro": "Sanne (22) verdient € 1.987,40 bruto per maand. Ze betaalt € 213,65 loonheffing. Ze krijgt ook € 132,00 zorgtoeslag van de overheid.",
+    "delen": [
+     {
+      "id": "a",
+      "v": "Wat is het primaire inkomen van Sanne?",
+      "velden": [
+       {
+        "type": "num",
+        "ans": 1987.4,
+        "eenh": "€",
+        "label": "Primair inkomen",
+        "tol": 0.011
+       }
+      ],
+      "model": "€ 1.987,40 (haar brutoloon)."
+     },
+     {
+      "id": "b",
+      "v": "Bereken het secundaire inkomen van Sanne. Rond af op 2 decimalen.",
+      "velden": [
+       {
+        "type": "berekening",
+        "label": "Je berekening"
+       },
+       {
+        "type": "num",
+        "ans": 1905.75,
+        "eenh": "€",
+        "label": "Secundair inkomen",
+        "tol": 0.011
+       }
+      ],
+      "model": "€ 1.987,40 − € 213,65 + € 132,00 = € 1.905,75.",
+      "punten": [
+       {
+        "t": "De berekening klopt en past bij de vraag. Voorbeeld van een goede berekening: € 1.987,40 − € 213,65 + € 132,00 = € 1.905,75.",
+        "p": 1
+       }
+      ]
+     }
+    ]
+   },
+   "B": {
+    "intro": "Youssef (27) werkt bij een supermarkt. Hij verdient € 1.634,25 bruto per maand. Hij betaalt € 142,80 loonheffing. Hij krijgt ook € 287,00 huurtoeslag van de overheid.",
+    "delen": [
+     {
+      "id": "a",
+      "v": "Wat is het primaire inkomen van Youssef?",
+      "velden": [
+       {
+        "type": "num",
+        "ans": 1634.25,
+        "eenh": "€",
+        "label": "Primair inkomen",
+        "tol": 0.011
+       }
+      ],
+      "model": "€ 1.634,25 (zijn brutoloon)."
+     },
+     {
+      "id": "b",
+      "v": "Bereken het secundaire inkomen van Youssef. Rond af op 2 decimalen.",
+      "velden": [
+       {
+        "type": "berekening",
+        "label": "Je berekening"
+       },
+       {
+        "type": "num",
+        "ans": 1778.45,
+        "eenh": "€",
+        "label": "Secundair inkomen",
+        "tol": 0.011
+       }
+      ],
+      "model": "€ 1.634,25 − € 142,80 + € 287,00 = € 1.778,45.",
+      "punten": [
+       {
+        "t": "De berekening klopt en past bij de vraag. Voorbeeld van een goede berekening: € 1.634,25 − € 142,80 + € 287,00 = € 1.778,45.",
+        "p": 1
+       }
+      ]
+     }
+    ]
+   },
+   "h": [
+    "E4-1.1",
+    "E4-1.2"
+   ]
+  },
+  "2.3": {
+   "A": {
+    "intro": "Een klein land heeft 4,5 miljoen inwoners. Samen verdienen zij € 186,4 miljard. De tabel hoort bij de Lorenzcurve van dit land.",
+    "delen": [
+     {
+      "id": "a",
+      "v": "Hoeveel procent van het totale inkomen gaat naar de armste 40% van de inwoners?",
+      "velden": [
+       {
+        "type": "num",
+        "ans": 18.6,
+        "eenh": "%",
+        "label": "Armste 40%",
+        "tol": 0.001
+       }
+      ],
+      "model": "18,6%."
+     },
+     {
+      "id": "b",
+      "v": "Bereken hoeveel procent van het totale inkomen naar de rijkste 20% gaat. Rond af op 1 decimaal.",
+      "velden": [
+       {
+        "type": "berekening",
+        "label": "Je berekening"
+       },
+       {
+        "type": "num",
+        "ans": 41.7,
+        "eenh": "%",
+        "label": "Rijkste 20%",
+        "tol": 0.05
+       }
+      ],
+      "model": "100% − 58,3% = 41,7%.",
+      "punten": [
+       {
+        "t": "De berekening klopt en past bij de vraag. Voorbeeld van een goede berekening: 100% − 58,3% = 41,7%.",
+        "p": 1
+       }
+      ]
+     },
+     {
+      "id": "c",
+      "v": "Bereken hoeveel personen bij de rijkste 20% horen.",
+      "velden": [
+       {
+        "type": "berekening",
+        "label": "Je berekening"
+       },
+       {
+        "type": "num",
+        "ans": 900000,
+        "eenh": "personen",
+        "label": "Aantal personen",
+        "tol": 0.5
+       }
+      ],
+      "model": "(20 : 100) × 4,5 miljoen = 900.000 personen.",
+      "punten": [
+       {
+        "t": "De berekening klopt en past bij de vraag. Voorbeeld van een goede berekening: (20 : 100) × 4,5 miljoen = 900.000 personen.",
+        "p": 1
+       }
+      ]
+     },
+     {
+      "id": "d",
+      "v": "Bereken het gemiddelde inkomen per persoon van de rijkste 20%. Rond af op 2 decimalen.",
+      "velden": [
+       {
+        "type": "berekening",
+        "label": "Je berekening"
+       },
+       {
+        "type": "num",
+        "ans": 86365.33,
+        "eenh": "€",
+        "label": "Gemiddeld inkomen",
+        "tol": 0.011
+       }
+      ],
+      "model": "(41,7 : 100) × € 186,4 miljard = € 77.728.800.000; € 77.728.800.000 : 900.000 = € 86.365,33.",
+      "punten": [
+       {
+        "t": "De berekening klopt en past bij de vraag. Voorbeeld van een goede berekening: (41,7 : 100) × € 186,4 miljard = € 77.728.800.000; € 77.728.800.000 : 900.000 = € 86.365,33.",
+        "p": 1
+       }
+      ]
+     },
+     {
+      "id": "e",
+      "v": "Het gemiddelde inkomen van de armste 20% is € 15.326,22. Bereken hoeveel keer zo hoog het gemiddelde inkomen van de rijkste 20% is. Rond af op 1 decimaal.",
+      "velden": [
+       {
+        "type": "berekening",
+        "label": "Je berekening"
+       },
+       {
+        "type": "num",
+        "ans": 5.6,
+        "eenh": "keer",
+        "label": "Hoeveel keer",
+        "tol": 0.05
+       }
+      ],
+      "model": "€ 86.365,33 : € 15.326,22 = 5,6 keer (ook goed: 41,7 : 7,4 = 5,6).",
+      "punten": [
+       {
+        "t": "De berekening klopt en past bij de vraag. Voorbeeld van een goede berekening: € 86.365,33 : € 15.326,22 = 5,6 keer (ook goed: 41,7 : 7,4 = 5,6).",
+        "p": 1
+       }
+      ]
+     }
+    ],
+    "tabel": {
+     "kop": [
+      "personen (cumulatief)",
+      "20%",
+      "40%",
+      "60%",
+      "80%",
+      "100%"
+     ],
+     "rijen": [
+      [
+       "inkomen (cumulatief)",
+       "7,4%",
+       "18,6%",
+       "35,2%",
+       "58,3%",
+       "100%"
+      ]
+     ]
+    }
+   },
+   "B": {
+    "intro": "Een ander land heeft 7,2 miljoen inwoners. Samen verdienen zij € 298,6 miljard. De tabel hoort bij de Lorenzcurve van dit land.",
+    "delen": [
+     {
+      "id": "a",
+      "v": "Hoeveel procent van het totale inkomen gaat naar de armste 40% van de inwoners?",
+      "velden": [
+       {
+        "type": "num",
+        "ans": 17.5,
+        "eenh": "%",
+        "label": "Armste 40%",
+        "tol": 0.001
+       }
+      ],
+      "model": "17,5%."
+     },
+     {
+      "id": "b",
+      "v": "Bereken hoeveel procent van het totale inkomen naar de rijkste 20% gaat. Rond af op 1 decimaal.",
+      "velden": [
+       {
+        "type": "berekening",
+        "label": "Je berekening"
+       },
+       {
+        "type": "num",
+        "ans": 43.6,
+        "eenh": "%",
+        "label": "Rijkste 20%",
+        "tol": 0.05
+       }
+      ],
+      "model": "100% − 56,4% = 43,6%.",
+      "punten": [
+       {
+        "t": "De berekening klopt en past bij de vraag. Voorbeeld van een goede berekening: 100% − 56,4% = 43,6%.",
+        "p": 1
+       }
+      ]
+     },
+     {
+      "id": "c",
+      "v": "Bereken hoeveel personen bij de rijkste 20% horen.",
+      "velden": [
+       {
+        "type": "berekening",
+        "label": "Je berekening"
+       },
+       {
+        "type": "num",
+        "ans": 1440000,
+        "eenh": "personen",
+        "label": "Aantal personen",
+        "tol": 0.5
+       }
+      ],
+      "model": "(20 : 100) × 7,2 miljoen = 1.440.000 personen.",
+      "punten": [
+       {
+        "t": "De berekening klopt en past bij de vraag. Voorbeeld van een goede berekening: (20 : 100) × 7,2 miljoen = 1.440.000 personen.",
+        "p": 1
+       }
+      ]
+     },
+     {
+      "id": "d",
+      "v": "Bereken het gemiddelde inkomen per persoon van de rijkste 20%. Rond af op 2 decimalen.",
+      "velden": [
+       {
+        "type": "berekening",
+        "label": "Je berekening"
+       },
+       {
+        "type": "num",
+        "ans": 90409.44,
+        "eenh": "€",
+        "label": "Gemiddeld inkomen",
+        "tol": 0.011
+       }
+      ],
+      "model": "(43,6 : 100) × € 298,6 miljard = € 130.189.600.000; € 130.189.600.000 : 1.440.000 = € 90.409,44.",
+      "punten": [
+       {
+        "t": "De berekening klopt en past bij de vraag. Voorbeeld van een goede berekening: (43,6 : 100) × € 298,6 miljard = € 130.189.600.000; € 130.189.600.000 : 1.440.000 = € 90.409,44.",
+        "p": 1
+       }
+      ]
+     },
+     {
+      "id": "e",
+      "v": "Het gemiddelde inkomen van de armste 20% is € 14.100,56. Bereken hoeveel keer zo hoog het gemiddelde inkomen van de rijkste 20% is. Rond af op 1 decimaal.",
+      "velden": [
+       {
+        "type": "berekening",
+        "label": "Je berekening"
+       },
+       {
+        "type": "num",
+        "ans": 6.4,
+        "eenh": "keer",
+        "label": "Hoeveel keer",
+        "tol": 0.05
+       }
+      ],
+      "model": "€ 90.409,44 : € 14.100,56 = 6,4 keer (ook goed: 43,6 : 6,8 = 6,4).",
+      "punten": [
+       {
+        "t": "De berekening klopt en past bij de vraag. Voorbeeld van een goede berekening: € 90.409,44 : € 14.100,56 = 6,4 keer (ook goed: 43,6 : 6,8 = 6,4).",
+        "p": 1
+       }
+      ]
+     }
+    ],
+    "tabel": {
+     "kop": [
+      "personen (cumulatief)",
+      "20%",
+      "40%",
+      "60%",
+      "80%",
+      "100%"
+     ],
+     "rijen": [
+      [
+       "inkomen (cumulatief)",
+       "6,8%",
+       "17,5%",
+       "33,9%",
+       "56,4%",
+       "100%"
+      ]
+     ]
+    }
+   },
+   "h": [
+    "E4-1.2"
+   ]
+  },
+  "2.4": {
+   "A": {
+    "intro": "De grafiek laat de Lorenzcurven van twee landen zien.",
+    "delen": [
+     {
+      "id": "a",
+      "v": "In welk land is het inkomen het meest gelijk verdeeld? Leg uit hoe je dat in de grafiek ziet.",
+      "velden": [
+       {
+        "type": "kies",
+        "opties": [
+         "land A",
+         "land B"
+        ],
+        "juist": "land A",
+        "label": "Land"
+       },
+       {
+        "type": "tekst",
+        "label": "Zo zie je dat"
+       }
+      ],
+      "model": "In land A: die curve ligt dichter bij de lijn van gelijke verdeling.",
+      "punten": [
+       {
+        "t": "De leerling legt uit dat de curve van land A dichter bij de lijn van gelijke verdeling ligt.",
+        "p": 1
+       }
+      ]
+     },
+     {
+      "id": "b",
+      "v": "Hoeveel procent van het totale inkomen krijgt de armste 40% van de inwoners in land B?",
+      "velden": [
+       {
+        "type": "num",
+        "ans": 12,
+        "eenh": "%",
+        "label": "Armste 40% in land B",
+        "tol": 0.001
+       }
+      ],
+      "model": "12%."
+     },
+     {
+      "id": "c",
+      "v": "In land B krijgt de rijkste 20% de helft van al het inkomen. Laat met de grafiek zien dat dit klopt.",
+      "velden": [
+       {
+        "type": "tekst",
+        "label": ""
+       }
+      ],
+      "model": "Bij 80% personen hoort in land B 50% van het inkomen. De rijkste 20% krijgt dus 100% − 50% = 50%: de helft.",
+      "punten": [
+       {
+        "t": "De leerling leest af dat bij 80% personen in land B 50% van het inkomen hoort.",
+        "p": 1
+       },
+       {
+        "t": "De leerling rekent 100% − 50% = 50%: de helft.",
+        "p": 1
+       }
+      ]
+     }
+    ],
+    "img": {
+     "src": "img/lorenz-a-b.png",
+     "w": 900,
+     "h": 726,
+     "alt": "Lorenzcurven van land A en land B. Land A: 10% bij 20% personen, 25% bij 40%, 44% bij 60% en 68% bij 80%. Land B: 4%, 12%, 26% en 50%. De stippellijn is de lijn van gelijke verdeling."
+    }
+   },
+   "B": {
+    "intro": "De grafiek laat de Lorenzcurven van twee andere landen zien.",
+    "delen": [
+     {
+      "id": "a",
+      "v": "In welk land is het inkomen het meest ongelijk verdeeld? Leg uit hoe je dat in de grafiek ziet.",
+      "velden": [
+       {
+        "type": "kies",
+        "opties": [
+         "land C",
+         "land D"
+        ],
+        "juist": "land C",
+        "label": "Land"
+       },
+       {
+        "type": "tekst",
+        "label": "Zo zie je dat"
+       }
+      ],
+      "model": "In land C: die curve ligt verder van de lijn van gelijke verdeling af.",
+      "punten": [
+       {
+        "t": "De leerling legt uit dat de curve van land C verder van de lijn van gelijke verdeling af ligt.",
+        "p": 1
+       }
+      ]
+     },
+     {
+      "id": "b",
+      "v": "Hoeveel procent van het totale inkomen krijgt de armste 40% van de inwoners in land C?",
+      "velden": [
+       {
+        "type": "num",
+        "ans": 14,
+        "eenh": "%",
+        "label": "Armste 40% in land C",
+        "tol": 0.001
+       }
+      ],
+      "model": "14%."
+     },
+     {
+      "id": "c",
+      "v": "Bereken hoeveel procent van het totale inkomen de rijkste 20% in land D krijgt.",
+      "velden": [
+       {
+        "type": "berekening",
+        "label": "Je berekening"
+       },
+       {
+        "type": "num",
+        "ans": 30,
+        "eenh": "%",
+        "label": "Rijkste 20% in land D",
+        "tol": 0.05
+       }
+      ],
+      "model": "Bij 80% personen hoort in land D 70% van het inkomen. De rijkste 20% krijgt 100% − 70% = 30%.",
+      "punten": [
+       {
+        "t": "De berekening klopt en past bij de vraag. Voorbeeld van een goede berekening: Bij 80% personen hoort in land D 70% van het inkomen. De rijkste 20% krijgt 100% − 70% = 30%.",
+        "p": 1
+       }
+      ]
+     }
+    ],
+    "img": {
+     "src": "img/lorenz-c-d.png",
+     "w": 900,
+     "h": 726,
+     "alt": "Lorenzcurven van land C en land D. Land C: 5% bij 20% personen, 14% bij 40%, 29% bij 60% en 52% bij 80%. Land D: 11%, 27%, 46% en 70%. De stippellijn is de lijn van gelijke verdeling."
+    }
+   },
+   "h": [
+    "E4-1.2"
+   ]
+  },
+  "3.1": {
+   "A": {
+    "intro": "Een sportschool had in januari 640 leden. In december waren het er 715.",
+    "delen": [
+     {
+      "id": "a",
+      "v": "Bereken met hoeveel procent het aantal leden is gestegen. Rond af op 1 decimaal.",
+      "velden": [
+       {
+        "type": "berekening",
+        "label": "Je berekening"
+       },
+       {
+        "type": "num",
+        "ans": 11.7,
+        "eenh": "%",
+        "label": "Stijging",
+        "tol": 0.05
+       }
+      ],
+      "model": "(715 − 640) : 640 × 100 = 11,7%.",
+      "punten": [
+       {
+        "t": "De berekening klopt en past bij de vraag. Voorbeeld van een goede berekening: (715 − 640) : 640 × 100 = 11,7%.",
+        "p": 1
+       }
+      ]
+     },
+     {
+      "id": "b",
+      "v": "Een klasgenoot rekent: 640 : 715 × 100 = 89,5%. Leg uit wat hij fout doet.",
+      "velden": [
+       {
+        "type": "tekst",
+        "label": ""
+       }
+      ],
+      "model": "Hij rekent uit welk deel 640 is van 715. Bij een stijging reken je eerst het verschil uit (nieuw − oud) en deel je dat door de oude waarde.",
+      "punten": [
+       {
+        "t": "De leerling ziet dat de klasgenoot uitrekent welk deel 640 is van 715 (deel : geheel) in plaats van de stijging.",
+        "p": 1
+       },
+       {
+        "t": "De leerling zegt dat je eerst het verschil (nieuw − oud) uitrekent en dat deelt door de oude waarde.",
+        "p": 1
+       }
+      ]
+     }
+    ]
+   },
+   "B": {
+    "intro": "Een bakker verkocht in de eerste week van december 420 broden. In de tweede week waren het er 461.",
+    "delen": [
+     {
+      "id": "a",
+      "v": "Bereken met hoeveel procent het aantal verkochte broden is gestegen. Rond af op 1 decimaal.",
+      "velden": [
+       {
+        "type": "berekening",
+        "label": "Je berekening"
+       },
+       {
+        "type": "num",
+        "ans": 9.8,
+        "eenh": "%",
+        "label": "Stijging",
+        "tol": 0.05
+       }
+      ],
+      "model": "(461 − 420) : 420 × 100 = 9,8%.",
+      "punten": [
+       {
+        "t": "De berekening klopt en past bij de vraag. Voorbeeld van een goede berekening: (461 − 420) : 420 × 100 = 9,8%.",
+        "p": 1
+       }
+      ]
+     },
+     {
+      "id": "b",
+      "v": "Een klasgenoot rekent: 420 : 461 × 100 = 91,1%. Leg uit wat hij fout doet.",
+      "velden": [
+       {
+        "type": "tekst",
+        "label": ""
+       }
+      ],
+      "model": "Hij rekent uit welk deel 420 is van 461. Bij een stijging reken je eerst het verschil uit (nieuw − oud) en deel je dat door de oude waarde.",
+      "punten": [
+       {
+        "t": "De leerling ziet dat de klasgenoot uitrekent welk deel 420 is van 461 (deel : geheel) in plaats van de stijging.",
+        "p": 1
+       },
+       {
+        "t": "De leerling zegt dat je eerst het verschil (nieuw − oud) uitrekent en dat deelt door de oude waarde.",
+        "p": 1
+       }
+      ]
+     }
+    ]
+   },
+   "h": [
+    "E4-1.2"
+   ]
+  },
+  "3.2": {
+   "A": {
+    "intro": "Een jas kostte € 89,95. In de uitverkoop kost de jas nog € 62,50.",
+    "delen": [
+     {
+      "id": "",
+      "v": "Bereken met hoeveel procent de prijs van de jas is gedaald. Rond af op 1 decimaal.",
+      "velden": [
+       {
+        "type": "berekening",
+        "label": "Je berekening"
+       },
+       {
+        "type": "num",
+        "ans": 30.5,
+        "eenh": "%",
+        "label": "Daling",
+        "tol": 0.05,
+        "alt": [
+         -30.5
+        ]
+       }
+      ],
+      "model": "(62,50 − 89,95) : 89,95 × 100 = −30,5%, dus de prijs is met 30,5% gedaald.",
+      "punten": [
+       {
+        "t": "De berekening klopt en past bij de vraag. Voorbeeld van een goede berekening: (62,50 − 89,95) : 89,95 × 100 = −30,5%, dus de prijs is met 30,5% gedaald.",
+        "p": 1
+       }
+      ]
+     }
+    ]
+   },
+   "B": {
+    "intro": "Een spelcomputer kostte € 499,00. Nu kost hij € 429,99.",
+    "delen": [
+     {
+      "id": "",
+      "v": "Bereken met hoeveel procent de prijs van de spelcomputer is gedaald. Rond af op 1 decimaal.",
+      "velden": [
+       {
+        "type": "berekening",
+        "label": "Je berekening"
+       },
+       {
+        "type": "num",
+        "ans": 13.8,
+        "eenh": "%",
+        "label": "Daling",
+        "tol": 0.05,
+        "alt": [
+         -13.8
+        ]
+       }
+      ],
+      "model": "(429,99 − 499,00) : 499,00 × 100 = −13,8%, dus de prijs is met 13,8% gedaald.",
+      "punten": [
+       {
+        "t": "De berekening klopt en past bij de vraag. Voorbeeld van een goede berekening: (429,99 − 499,00) : 499,00 × 100 = −13,8%, dus de prijs is met 13,8% gedaald.",
+        "p": 1
+       }
+      ]
+     }
+    ]
+   },
+   "h": [
+    "E4-1.2"
+   ]
+  },
+  "3.3": {
+   "A": {
+    "intro": "Mo (20) verdient € 1.162,48 netto per maand. Hij wil maximaal 35% van zijn inkomen aan huur uitgeven.",
+    "delen": [
+     {
+      "id": "",
+      "v": "Bereken hoeveel euro huur Mo maximaal kan betalen. Rond af op 2 decimalen.",
+      "velden": [
+       {
+        "type": "berekening",
+        "label": "Je berekening"
+       },
+       {
+        "type": "num",
+        "ans": 406.87,
+        "eenh": "€",
+        "label": "Maximale huur",
+        "tol": 0.011
+       }
+      ],
+      "model": "(35 : 100) × € 1.162,48 = € 406,87.",
+      "punten": [
+       {
+        "t": "De berekening klopt en past bij de vraag. Voorbeeld van een goede berekening: (35 : 100) × € 1.162,48 = € 406,87.",
+        "p": 1
+       }
+      ]
+     }
+    ]
+   },
+   "B": {
+    "intro": "Lina (21) verdient € 1.528,64 netto per maand. Ze wil elke maand 15% van haar inkomen sparen.",
+    "delen": [
+     {
+      "id": "",
+      "v": "Bereken hoeveel euro Lina elke maand spaart. Rond af op 2 decimalen.",
+      "velden": [
+       {
+        "type": "berekening",
+        "label": "Je berekening"
+       },
+       {
+        "type": "num",
+        "ans": 229.3,
+        "eenh": "€",
+        "label": "Sparen per maand",
+        "tol": 0.011
+       }
+      ],
+      "model": "(15 : 100) × € 1.528,64 = € 229,30.",
+      "punten": [
+       {
+        "t": "De berekening klopt en past bij de vraag. Voorbeeld van een goede berekening: (15 : 100) × € 1.528,64 = € 229,30.",
+        "p": 1
+       }
+      ]
+     }
+    ]
+   },
+   "h": [
+    "E4-2.1"
+   ]
+  },
+  "3.4": {
+   "A": {
+    "intro": "Ravi (24) heeft een netto-inkomen van € 1.456,20 per maand. Aan vaste lasten (huur, verzekeringen, abonnementen) betaalt hij € 803,15 per maand. Het Nibud adviseert om maximaal 50% van je netto-inkomen aan vaste lasten uit te geven.",
+    "delen": [
+     {
+      "id": "a",
+      "v": "Bereken hoeveel procent van zijn inkomen Ravi aan vaste lasten uitgeeft. Rond af op 1 decimaal.",
+      "velden": [
+       {
+        "type": "berekening",
+        "label": "Je berekening"
+       },
+       {
+        "type": "num",
+        "ans": 55.2,
+        "eenh": "%",
+        "label": "Vaste lasten in procenten",
+        "tol": 0.05
+       }
+      ],
+      "model": "(803,15 : 1.456,20) × 100 = 55,2%.",
+      "punten": [
+       {
+        "t": "De berekening klopt en past bij de vraag. Voorbeeld van een goede berekening: (803,15 : 1.456,20) × 100 = 55,2%.",
+        "p": 1
+       }
+      ]
+     },
+     {
+      "id": "b",
+      "v": "Bereken hoeveel euro Ravi volgens het Nibud maximaal aan vaste lasten mag uitgeven. Rond af op 2 decimalen.",
+      "velden": [
+       {
+        "type": "berekening",
+        "label": "Je berekening"
+       },
+       {
+        "type": "num",
+        "ans": 728.1,
+        "eenh": "€",
+        "label": "Maximaal volgens het Nibud",
+        "tol": 0.011
+       }
+      ],
+      "model": "(50 : 100) × € 1.456,20 = € 728,10.",
+      "punten": [
+       {
+        "t": "De berekening klopt en past bij de vraag. Voorbeeld van een goede berekening: (50 : 100) × € 1.456,20 = € 728,10.",
+        "p": 1
+       }
+      ]
+     },
+     {
+      "id": "c",
+      "v": "Houdt Ravi zich aan het advies van het Nibud? Gebruik je antwoord bij a of b.",
+      "velden": [
+       {
+        "type": "kies",
+        "opties": [
+         "ja",
+         "nee"
+        ],
+        "juist": "nee",
+        "label": "Houdt hij zich aan het advies?"
+       },
+       {
+        "type": "tekst",
+        "label": "Zo zie je dat"
+       }
+      ],
+      "model": "Nee: hij geeft € 803,15 uit en dat is meer dan € 728,10 (55,2% is meer dan 50%).",
+      "punten": [
+       {
+        "t": "De leerling legt uit dat € 803,15 meer is dan € 728,10, of dat 55,2% meer is dan 50%.",
+        "p": 1
+       }
+      ]
+     }
+    ]
+   },
+   "B": {
+    "intro": "Esra (23) heeft een netto-inkomen van € 1.873,40 per maand. Aan vaste lasten (huur, verzekeringen, abonnementen) betaalt zij € 1.004,85 per maand. Het Nibud adviseert om maximaal 50% van je netto-inkomen aan vaste lasten uit te geven.",
+    "delen": [
+     {
+      "id": "a",
+      "v": "Bereken hoeveel procent van haar inkomen Esra aan vaste lasten uitgeeft. Rond af op 1 decimaal.",
+      "velden": [
+       {
+        "type": "berekening",
+        "label": "Je berekening"
+       },
+       {
+        "type": "num",
+        "ans": 53.6,
+        "eenh": "%",
+        "label": "Vaste lasten in procenten",
+        "tol": 0.05
+       }
+      ],
+      "model": "(1.004,85 : 1.873,40) × 100 = 53,6%.",
+      "punten": [
+       {
+        "t": "De berekening klopt en past bij de vraag. Voorbeeld van een goede berekening: (1.004,85 : 1.873,40) × 100 = 53,6%.",
+        "p": 1
+       }
+      ]
+     },
+     {
+      "id": "b",
+      "v": "Bereken hoeveel euro Esra volgens het Nibud maximaal aan vaste lasten mag uitgeven. Rond af op 2 decimalen.",
+      "velden": [
+       {
+        "type": "berekening",
+        "label": "Je berekening"
+       },
+       {
+        "type": "num",
+        "ans": 936.7,
+        "eenh": "€",
+        "label": "Maximaal volgens het Nibud",
+        "tol": 0.011
+       }
+      ],
+      "model": "(50 : 100) × € 1.873,40 = € 936,70.",
+      "punten": [
+       {
+        "t": "De berekening klopt en past bij de vraag. Voorbeeld van een goede berekening: (50 : 100) × € 1.873,40 = € 936,70.",
+        "p": 1
+       }
+      ]
+     },
+     {
+      "id": "c",
+      "v": "Houdt Esra zich aan het advies van het Nibud? Gebruik je antwoord bij a of b.",
+      "velden": [
+       {
+        "type": "kies",
+        "opties": [
+         "ja",
+         "nee"
+        ],
+        "juist": "nee",
+        "label": "Houdt ze zich aan het advies?"
+       },
+       {
+        "type": "tekst",
+        "label": "Zo zie je dat"
+       }
+      ],
+      "model": "Nee: ze geeft € 1.004,85 uit en dat is meer dan € 936,70 (53,6% is meer dan 50%).",
+      "punten": [
+       {
+        "t": "De leerling legt uit dat € 1.004,85 meer is dan € 936,70, of dat 53,6% meer is dan 50%.",
+        "p": 1
+       }
+      ]
+     }
+    ]
+   },
+   "h": [
+    "E4-2.1"
+   ]
+  },
+  "3.5": {
+   "A": {
+    "intro": "In 2020 kostte een bioscoopkaartje € 11,40. In 2026 is het indexcijfer van de prijs 121,6 (2020 = 100).",
+    "delen": [
+     {
+      "id": "a",
+      "v": "Bereken hoeveel euro een bioscoopkaartje in 2026 kost. Rond af op 2 decimalen.",
+      "velden": [
+       {
+        "type": "berekening",
+        "label": "Je berekening"
+       },
+       {
+        "type": "num",
+        "ans": 13.86,
+        "eenh": "€",
+        "label": "Prijs in 2026",
+        "tol": 0.011
+       }
+      ],
+      "model": "(€ 11,40 : 100) × 121,6 = € 13,86.",
+      "punten": [
+       {
+        "t": "De berekening klopt en past bij de vraag. Voorbeeld van een goede berekening: (€ 11,40 : 100) × 121,6 = € 13,86.",
+        "p": 1
+       }
+      ]
+     },
+     {
+      "id": "b",
+      "v": "Is de prijs in 2026 hoger of lager dan in 2020? Leg uit hoe je dat aan het indexcijfer ziet.",
+      "velden": [
+       {
+        "type": "kies",
+        "opties": [
+         "hoger",
+         "lager"
+        ],
+        "juist": "hoger",
+        "label": "De prijs in 2026 is"
+       },
+       {
+        "type": "tekst",
+        "label": "Zo zie je dat"
+       }
+      ],
+      "model": "Hoger: het indexcijfer is meer dan 100, dus de prijs is gestegen. Komt er een lager bedrag uit, dan heb je gedeeld in plaats van vermenigvuldigd.",
+      "punten": [
+       {
+        "t": "De leerling legt uit dat het indexcijfer meer is dan 100, dus dat de prijs is gestegen.",
+        "p": 1
+       }
+      ]
+     }
+    ]
+   },
+   "B": {
+    "intro": "In 2019 kostte een liter melk € 0,98. In 2026 is het indexcijfer van de prijs van melk 136,4 (2019 = 100).",
+    "delen": [
+     {
+      "id": "a",
+      "v": "Bereken hoeveel euro een liter melk in 2026 kost. Rond af op 2 decimalen.",
+      "velden": [
+       {
+        "type": "berekening",
+        "label": "Je berekening"
+       },
+       {
+        "type": "num",
+        "ans": 1.34,
+        "eenh": "€",
+        "label": "Prijs in 2026",
+        "tol": 0.011
+       }
+      ],
+      "model": "(€ 0,98 : 100) × 136,4 = € 1,34.",
+      "punten": [
+       {
+        "t": "De berekening klopt en past bij de vraag. Voorbeeld van een goede berekening: (€ 0,98 : 100) × 136,4 = € 1,34.",
+        "p": 1
+       }
+      ]
+     },
+     {
+      "id": "b",
+      "v": "Een klasgenoot rekent: 0,98 : 136,4 × 100 = € 0,72. Hoe zie je meteen dat dit niet kan kloppen?",
+      "velden": [
+       {
+        "type": "tekst",
+        "label": ""
+       }
+      ],
+      "model": "Het indexcijfer is hoger dan 100, dus de melk moet duurder zijn geworden. € 0,72 is goedkoper: hij heeft gedeeld in plaats van vermenigvuldigd.",
+      "punten": [
+       {
+        "t": "De leerling legt uit dat het indexcijfer hoger is dan 100, dus dat de melk duurder moet zijn geworden.",
+        "p": 1
+       },
+       {
+        "t": "De leerling ziet dat € 0,72 juist goedkoper is dan € 0,98.",
+        "p": 1
+       }
+      ]
+     }
+    ]
+   },
+   "h": [
+    "E4-1.3"
+   ]
+  },
+  "3.6": {
+   "A": {
+    "intro": "Het indexcijfer van de prijs van een pizza was in 2022 100. In 2025 is het indexcijfer 108,5. In 2022 kostte de pizza € 12,40.",
+    "delen": [
+     {
+      "id": "a",
+      "v": "Met hoeveel procent is de prijs van de pizza gestegen tussen 2022 en 2025? Rond af op 1 decimaal.",
+      "velden": [
+       {
+        "type": "num",
+        "ans": 8.5,
+        "eenh": "%",
+        "label": "Stijging",
+        "tol": 0.05
+       }
+      ],
+      "model": "108,5 − 100 = 8,5%."
+     },
+     {
+      "id": "b",
+      "v": "Bereken de prijs van de pizza in 2025. Rond af op 2 decimalen.",
+      "velden": [
+       {
+        "type": "berekening",
+        "label": "Je berekening"
+       },
+       {
+        "type": "num",
+        "ans": 13.45,
+        "eenh": "€",
+        "label": "Prijs in 2025",
+        "tol": 0.011
+       }
+      ],
+      "model": "(€ 12,40 : 100) × 108,5 = € 13,45.",
+      "punten": [
+       {
+        "t": "De berekening klopt en past bij de vraag. Voorbeeld van een goede berekening: (€ 12,40 : 100) × 108,5 = € 13,45.",
+        "p": 1
+       }
+      ]
+     }
+    ]
+   },
+   "B": {
+    "intro": "Het indexcijfer van de prijs van een portie friet was in 2023 100. In 2026 is het indexcijfer 111,8. In 2023 kostte een portie friet € 3,25.",
+    "delen": [
+     {
+      "id": "a",
+      "v": "Met hoeveel procent is de prijs van een portie friet gestegen tussen 2023 en 2026? Rond af op 1 decimaal.",
+      "velden": [
+       {
+        "type": "num",
+        "ans": 11.8,
+        "eenh": "%",
+        "label": "Stijging",
+        "tol": 0.05
+       }
+      ],
+      "model": "111,8 − 100 = 11,8%."
+     },
+     {
+      "id": "b",
+      "v": "Bereken de prijs van een portie friet in 2026. Rond af op 2 decimalen.",
+      "velden": [
+       {
+        "type": "berekening",
+        "label": "Je berekening"
+       },
+       {
+        "type": "num",
+        "ans": 3.63,
+        "eenh": "€",
+        "label": "Prijs in 2026",
+        "tol": 0.011
+       }
+      ],
+      "model": "(€ 3,25 : 100) × 111,8 = € 3,63.",
+      "punten": [
+       {
+        "t": "De berekening klopt en past bij de vraag. Voorbeeld van een goede berekening: (€ 3,25 : 100) × 111,8 = € 3,63.",
+        "p": 1
+       }
+      ]
+     }
+    ]
+   },
+   "h": [
+    "E4-1.3"
+   ]
+  },
+  "3.7": {
+   "A": {
+    "intro": "Bij economie rond je bedragen in euro's af op 2 decimalen en procenten op 1 decimaal. Kijk naar het eerste cijfer dat wegvalt: is dat 5 of hoger, dan rond je naar boven af.",
+    "delen": [
+     {
+      "id": "a",
+      "v": "Rond af op 2 decimalen: € 418,236",
+      "velden": [
+       {
+        "type": "num",
+        "ans": 418.24,
+        "eenh": "€",
+        "label": "Afgerond",
+        "tol": 0.0001
+       }
+      ],
+      "model": "€ 418,24."
+     },
+     {
+      "id": "b",
+      "v": "Rond af op 2 decimalen: € 1.209,9951",
+      "velden": [
+       {
+        "type": "num",
+        "ans": 1210.0,
+        "eenh": "€",
+        "label": "Afgerond",
+        "tol": 0.0001
+       }
+      ],
+      "model": "€ 1.210,00 (de 9 wordt 10, dus het schuift door)."
+     },
+     {
+      "id": "c",
+      "v": "Rond af op 2 decimalen: € 55,0349",
+      "velden": [
+       {
+        "type": "num",
+        "ans": 55.03,
+        "eenh": "€",
+        "label": "Afgerond",
+        "tol": 0.0001
+       }
+      ],
+      "model": "€ 55,03 (het cijfer dat wegvalt is een 4)."
+     },
+     {
+      "id": "d",
+      "v": "Rond af op 1 decimaal: 18,46%",
+      "velden": [
+       {
+        "type": "num",
+        "ans": 18.5,
+        "eenh": "%",
+        "label": "Afgerond",
+        "tol": 0.0001
+       }
+      ],
+      "model": "18,5%."
+     },
+     {
+      "id": "e",
+      "v": "Bereken 35% van € 1.318,47. Rond af op 2 decimalen.",
+      "velden": [
+       {
+        "type": "berekening",
+        "label": "Je berekening"
+       },
+       {
+        "type": "num",
+        "ans": 461.46,
+        "eenh": "€",
+        "label": "35% van € 1.318,47",
+        "tol": 0.0001
+       }
+      ],
+      "model": "(35 : 100) × € 1.318,47 = € 461,4645 = € 461,46.",
+      "punten": [
+       {
+        "t": "De berekening klopt en past bij de vraag. Voorbeeld van een goede berekening: (35 : 100) × € 1.318,47 = € 461,4645 = € 461,46.",
+        "p": 1
+       }
+      ]
+     }
+    ]
+   },
+   "B": {
+    "intro": "Bij economie rond je bedragen in euro's af op 2 decimalen en procenten op 1 decimaal.",
+    "delen": [
+     {
+      "id": "a",
+      "v": "Rond af op 2 decimalen: € 236,817",
+      "velden": [
+       {
+        "type": "num",
+        "ans": 236.82,
+        "eenh": "€",
+        "label": "Afgerond",
+        "tol": 0.0001
+       }
+      ],
+      "model": "€ 236,82."
+     },
+     {
+      "id": "b",
+      "v": "Rond af op 2 decimalen: € 2.499,996",
+      "velden": [
+       {
+        "type": "num",
+        "ans": 2500.0,
+        "eenh": "€",
+        "label": "Afgerond",
+        "tol": 0.0001
+       }
+      ],
+      "model": "€ 2.500,00 (het schuift door)."
+     },
+     {
+      "id": "c",
+      "v": "Rond af op 2 decimalen: € 81,0449",
+      "velden": [
+       {
+        "type": "num",
+        "ans": 81.04,
+        "eenh": "€",
+        "label": "Afgerond",
+        "tol": 0.0001
+       }
+      ],
+      "model": "€ 81,04 (het cijfer dat wegvalt is een 4)."
+     },
+     {
+      "id": "d",
+      "v": "Rond af op 1 decimaal: 7,349%",
+      "velden": [
+       {
+        "type": "num",
+        "ans": 7.3,
+        "eenh": "%",
+        "label": "Afgerond",
+        "tol": 0.0001
+       }
+      ],
+      "model": "7,3% (het cijfer dat wegvalt is een 4)."
+     },
+     {
+      "id": "e",
+      "v": "Bereken 15% van € 2.462,37. Rond af op 2 decimalen.",
+      "velden": [
+       {
+        "type": "berekening",
+        "label": "Je berekening"
+       },
+       {
+        "type": "num",
+        "ans": 369.36,
+        "eenh": "€",
+        "label": "15% van € 2.462,37",
+        "tol": 0.0001
+       }
+      ],
+      "model": "(15 : 100) × € 2.462,37 = € 369,3555 = € 369,36.",
+      "punten": [
+       {
+        "t": "De berekening klopt en past bij de vraag. Voorbeeld van een goede berekening: (15 : 100) × € 2.462,37 = € 369,3555 = € 369,36.",
+        "p": 1
+       }
+      ]
+     }
+    ]
+   },
+   "h": [
+    "E4-2.1"
+   ]
+  },
+  "4.1": {
+   "A": {
+    "intro": "",
+    "delen": [
+     {
+      "id": "",
+      "v": "Goed of fout?",
+      "velden": [
+       {
+        "type": "gf",
+        "t": "Het CBS meet de inflatie door elke maand de prijzen van een vast pakket producten te volgen.",
+        "goed": true
+       },
+       {
+        "type": "gf",
+        "t": "Inflatie is het percentage waarmee de prijzen gemiddeld stijgen.",
+        "goed": true
+       },
+       {
+        "type": "gf",
+        "t": "Bij 3% inflatie wordt elk product in de winkel precies 3% duurder.",
+        "goed": false
+       },
+       {
+        "type": "gf",
+        "t": "De inflatie wordt elk jaar vastgesteld door de Europese Centrale Bank.",
+        "goed": false
+       }
+      ],
+      "model": "Inflatie is een gemiddelde: sommige producten stijgen meer, andere minder. Het CBS meet de inflatie, niet de ECB."
+     }
+    ]
+   },
+   "B": {
+    "intro": "",
+    "delen": [
+     {
+      "id": "",
+      "v": "Goed of fout?",
+      "velden": [
+       {
+        "type": "gf",
+        "t": "Het CBS kijkt naar de prijzen van producten die huishoudens vaak kopen.",
+        "goed": true
+       },
+       {
+        "type": "gf",
+        "t": "Bij 2% inflatie zijn de prijzen gemiddeld 2% hoger dan een jaar eerder.",
+        "goed": true
+       },
+       {
+        "type": "gf",
+        "t": "Inflatie betekent dat je met hetzelfde geld meer kunt kopen.",
+        "goed": false
+       },
+       {
+        "type": "gf",
+        "t": "Het CBS bepaalt hoe hoog de prijzen in de winkels mogen zijn.",
+        "goed": false
+       }
+      ],
+      "model": "Bij inflatie kun je juist minder kopen met hetzelfde geld. Het CBS meet de prijzen alleen."
+     }
+    ]
+   },
+   "h": [
+    "E4-1.4"
+   ]
+  },
+  "4.2": {
+   "A": {
+    "intro": "In 2026 is de inflatie 2,9%. Typ een min-teken als de uitkomst negatief is.",
+    "delen": [
+     {
+      "id": "Anouk",
+      "v": "Anouk: bereken de reële verandering van haar inkomen. Rond af op 1 decimaal.",
+      "velden": [
+       {
+        "type": "berekening",
+        "label": "Je berekening"
+       },
+       {
+        "type": "num",
+        "ans": 1.3,
+        "eenh": "%",
+        "label": "Reële verandering",
+        "tol": 0.05
+       },
+       {
+        "type": "kies",
+        "opties": [
+         "stijgt",
+         "daalt",
+         "blijft gelijk"
+        ],
+        "juist": "stijgt",
+        "label": "De koopkracht"
+       }
+      ],
+      "model": "Anouk: 4,2% − 2,9% = +1,3%: haar koopkracht stijgt.",
+      "punten": [
+       {
+        "t": "De berekening klopt: stijging van het inkomen min de inflatie, 4,2% − 2,9%.",
+        "p": 1
+       }
+      ]
+     },
+     {
+      "id": "Henk",
+      "v": "Henk: bereken de reële verandering van zijn inkomen. Rond af op 1 decimaal.",
+      "velden": [
+       {
+        "type": "berekening",
+        "label": "Je berekening"
+       },
+       {
+        "type": "num",
+        "ans": -1.3,
+        "eenh": "%",
+        "label": "Reële verandering",
+        "tol": 0.05
+       },
+       {
+        "type": "kies",
+        "opties": [
+         "stijgt",
+         "daalt",
+         "blijft gelijk"
+        ],
+        "juist": "daalt",
+        "label": "De koopkracht"
+       }
+      ],
+      "model": "Henk: 1,6% − 2,9% = −1,3%: zijn koopkracht daalt.",
+      "punten": [
+       {
+        "t": "De berekening klopt: stijging van het inkomen min de inflatie, 1,6% − 2,9%.",
+        "p": 1
+       }
+      ]
+     }
+    ],
+    "tabel": {
+     "kop": [
+      "",
+      "stijging van het inkomen"
+     ],
+     "rijen": [
+      [
+       "Anouk (werkt in de zorg)",
+       "haar loon stijgt met 4,2%"
+      ],
+      [
+       "Henk (heeft een uitkering)",
+       "zijn uitkering stijgt met 1,6%"
+      ]
+     ]
+    }
+   },
+   "B": {
+    "intro": "In 2026 is de inflatie 3,4%. Typ een min-teken als de uitkomst negatief is.",
+    "delen": [
+     {
+      "id": "Jamal",
+      "v": "Jamal: bereken de reële verandering van zijn inkomen. Rond af op 1 decimaal.",
+      "velden": [
+       {
+        "type": "berekening",
+        "label": "Je berekening"
+       },
+       {
+        "type": "num",
+        "ans": -0.3,
+        "eenh": "%",
+        "label": "Reële verandering",
+        "tol": 0.05
+       },
+       {
+        "type": "kies",
+        "opties": [
+         "stijgt",
+         "daalt",
+         "blijft gelijk"
+        ],
+        "juist": "daalt",
+        "label": "De koopkracht"
+       }
+      ],
+      "model": "Jamal: 3,1% − 3,4% = −0,3%: zijn koopkracht daalt.",
+      "punten": [
+       {
+        "t": "De berekening klopt: stijging van het inkomen min de inflatie, 3,1% − 3,4%.",
+        "p": 1
+       }
+      ]
+     },
+     {
+      "id": "Lieke",
+      "v": "Lieke: bereken de reële verandering van haar inkomen. Rond af op 1 decimaal.",
+      "velden": [
+       {
+        "type": "berekening",
+        "label": "Je berekening"
+       },
+       {
+        "type": "num",
+        "ans": 0.6,
+        "eenh": "%",
+        "label": "Reële verandering",
+        "tol": 0.05
+       },
+       {
+        "type": "kies",
+        "opties": [
+         "stijgt",
+         "daalt",
+         "blijft gelijk"
+        ],
+        "juist": "stijgt",
+        "label": "De koopkracht"
+       }
+      ],
+      "model": "Lieke: 4,0% − 3,4% = +0,6%: haar koopkracht stijgt.",
+      "punten": [
+       {
+        "t": "De berekening klopt: stijging van het inkomen min de inflatie, 4,0% − 3,4%.",
+        "p": 1
+       }
+      ]
+     },
+     {
+      "id": "Pim",
+      "v": "Pim: bereken de reële verandering van zijn inkomen. Rond af op 1 decimaal.",
+      "velden": [
+       {
+        "type": "berekening",
+        "label": "Je berekening"
+       },
+       {
+        "type": "num",
+        "ans": 0.0,
+        "eenh": "%",
+        "label": "Reële verandering",
+        "tol": 0.05
+       },
+       {
+        "type": "kies",
+        "opties": [
+         "stijgt",
+         "daalt",
+         "blijft gelijk"
+        ],
+        "juist": "blijft gelijk",
+        "label": "De koopkracht"
+       }
+      ],
+      "model": "Pim: 3,4% − 3,4% = 0,0%: zijn koopkracht blijft gelijk.",
+      "punten": [
+       {
+        "t": "De berekening klopt: stijging van het inkomen min de inflatie, 3,4% − 3,4%.",
+        "p": 1
+       }
+      ]
+     }
+    ],
+    "tabel": {
+     "kop": [
+      "",
+      "stijging van het inkomen"
+     ],
+     "rijen": [
+      [
+       "Jamal (werkt in een fabriek)",
+       "zijn loon stijgt met 3,1%"
+      ],
+      [
+       "Lieke (werkt bij de gemeente)",
+       "haar loon stijgt met 4,0%"
+      ],
+      [
+       "Pim (heeft een uitkering)",
+       "zijn uitkering stijgt met 3,4%"
+      ]
+     ]
+    }
+   },
+   "h": [
+    "E4-1.2",
+    "E4-1.4"
+   ]
+  },
+  "4.3": {
+   "A": {
+    "intro": "In veel cao's staat een afspraak over prijscompensatie.",
+    "delen": [
+     {
+      "id": "a",
+      "v": "Leg uit wat prijscompensatie is.",
+      "velden": [
+       {
+        "type": "tekst",
+        "label": ""
+       }
+      ],
+      "model": "De lonen stijgen met hetzelfde percentage als de prijzen (de inflatie).",
+      "punten": [
+       {
+        "t": "De leerling legt uit dat de lonen met hetzelfde percentage stijgen als de prijzen (de inflatie).",
+        "p": 1
+       }
+      ]
+     },
+     {
+      "id": "b",
+      "v": "Leg uit waarom vakbonden prijscompensatie willen. Gebruik het woord koopkracht.",
+      "velden": [
+       {
+        "type": "tekst",
+        "label": ""
+       }
+      ],
+      "model": "Zo kunnen werknemers met hun loon evenveel blijven kopen: hun koopkracht blijft gelijk.",
+      "punten": [
+       {
+        "t": "De leerling legt uit dat werknemers met hun loon evenveel kunnen blijven kopen.",
+        "p": 1
+       },
+       {
+        "t": "Het woord koopkracht wordt goed gebruikt: de koopkracht blijft gelijk.",
+        "p": 1
+       }
+      ]
+     }
+    ]
+   },
+   "B": {
+    "intro": "De inflatie is 3,5%. De vakbond spreekt met de werkgevers 3,5% prijscompensatie af.",
+    "delen": [
+     {
+      "id": "a",
+      "v": "Wat gebeurt er met het loon van de werknemers?",
+      "velden": [
+       {
+        "type": "tekst",
+        "label": ""
+       }
+      ],
+      "model": "Hun loon stijgt met 3,5%.",
+      "punten": [
+       {
+        "t": "Het loon stijgt met 3,5%.",
+        "p": 1
+       }
+      ]
+     },
+     {
+      "id": "b",
+      "v": "Wat gebeurt er met de koopkracht van de werknemers? Leg uit waarom.",
+      "velden": [
+       {
+        "type": "kies",
+        "opties": [
+         "stijgt",
+         "daalt",
+         "blijft gelijk"
+        ],
+        "juist": "blijft gelijk",
+        "label": "De koopkracht"
+       },
+       {
+        "type": "tekst",
+        "label": "Waarom?"
+       }
+      ],
+      "model": "Hun koopkracht blijft (ongeveer) gelijk, want het loon stijgt evenveel als de prijzen.",
+      "punten": [
+       {
+        "t": "De koopkracht blijft (ongeveer) gelijk.",
+        "p": 1
+       },
+       {
+        "t": "Uitleg: het loon stijgt evenveel als de prijzen.",
+        "p": 1
+       }
+      ]
+     }
+    ]
+   },
+   "h": [
+    "E4-1.4"
+   ]
+  },
+  "4.4": {
+   "A": {
+    "intro": "Bij een loon-prijsspiraal duwen lonen en prijzen elkaar steeds verder omhoog.",
+    "delen": [
+     {
+      "id": "a",
+      "v": "Zet de stappen in de goede volgorde. Stap 1 is de stap over inflatie.",
+      "velden": [
+       {
+        "type": "volgorde",
+        "stappen": [
+         "Bedrijven verhogen hun verkoopprijzen.",
+         "Werknemers vragen een hoger loon.",
+         "De prijzen in de winkels stijgen: er is inflatie.",
+         "De loonkosten van bedrijven stijgen."
+        ],
+        "juist": [
+         4,
+         2,
+         1,
+         3
+        ]
+       }
+      ],
+      "model": "1 inflatie, 2 hoger loon, 3 loonkosten stijgen, 4 verkoopprijzen omhoog."
+     },
+     {
+      "id": "b",
+      "v": "Leg uit waarom dit een spiraal wordt genoemd.",
+      "velden": [
+       {
+        "type": "tekst",
+        "label": ""
+       }
+      ],
+      "model": "Na stap 4 stijgen de prijzen weer, dus begint alles opnieuw: lonen en prijzen blijven elkaar omhoog duwen.",
+      "punten": [
+       {
+        "t": "De leerling legt uit dat na de laatste stap de prijzen weer stijgen, zodat alles opnieuw begint.",
+        "p": 1
+       },
+       {
+        "t": "De leerling legt uit dat lonen en prijzen elkaar zo steeds verder omhoog duwen.",
+        "p": 1
+       }
+      ]
+     }
+    ]
+   },
+   "B": {
+    "intro": "Een bakkerij heeft tien medewerkers. De prijzen in Nederland stijgen hard.",
+    "delen": [
+     {
+      "id": "a",
+      "v": "Leg met het voorbeeld van de bakkerij uit hoe een loon-prijsspiraal werkt. Begin bij de inflatie en gebruik de woorden loon, loonkosten en verkoopprijs.",
+      "velden": [
+       {
+        "type": "tekst",
+        "label": ""
+       }
+      ],
+      "model": "De prijzen stijgen (inflatie) → de medewerkers vragen een hoger loon → de loonkosten van de bakkerij stijgen → de bakkerij verhoogt de verkoopprijs van het brood → de prijzen stijgen weer.",
+      "punten": [
+       {
+        "t": "Begin bij de inflatie: de medewerkers vragen een hoger loon.",
+        "p": 1
+       },
+       {
+        "t": "De loonkosten van de bakkerij stijgen.",
+        "p": 1
+       },
+       {
+        "t": "De bakkerij verhoogt de verkoopprijs, dus de prijzen stijgen weer.",
+        "p": 1
+       }
+      ]
+     },
+     {
+      "id": "b",
+      "v": "Waarom is een loon-prijsspiraal een probleem voor de economie?",
+      "velden": [
+       {
+        "type": "tekst",
+        "label": ""
+       }
+      ],
+      "model": "De inflatie blijft zo steeds verder stijgen.",
+      "punten": [
+       {
+        "t": "De leerling legt uit dat de inflatie (de prijzen) zo steeds verder blijft stijgen.",
+        "p": 1
+       }
+      ]
+     }
+    ]
+   },
+   "h": [
+    "E4-1.4"
+   ]
+  },
+  "4.5": {
+   "A": {
+    "intro": "Het staafdiagram laat de inflatie en de gemiddelde spaarrente in Nederland zien (in %, cijfers afgerond).",
+    "delen": [
+     {
+      "id": "a",
+      "v": "In welke jaren werd het spaargeld van mensen minder waard? Leg uit hoe je dat in de grafiek ziet.",
+      "velden": [
+       {
+        "type": "tekst",
+        "label": ""
+       }
+      ],
+      "model": "In alle jaren (2020 tot en met 2026): de inflatie lag steeds hoger dan de spaarrente.",
+      "punten": [
+       {
+        "t": "De leerling noemt alle jaren, 2020 tot en met 2026.",
+        "p": 1
+       },
+       {
+        "t": "Uitleg: de inflatie is hoger dan de spaarrente.",
+        "p": 1
+       }
+      ]
+     },
+     {
+      "id": "b",
+      "v": "Bereken voor 2022 het verschil tussen de inflatie en de spaarrente. Rond af op 1 decimaal.",
+      "velden": [
+       {
+        "type": "berekening",
+        "label": "Je berekening"
+       },
+       {
+        "type": "num",
+        "ans": 9.9,
+        "eenh": "procentpunt",
+        "label": "Verschil",
+        "tol": 0.05
+       }
+      ],
+      "model": "10,0 − 0,1 = 9,9 procentpunt.",
+      "punten": [
+       {
+        "t": "De berekening klopt en past bij de vraag. Voorbeeld van een goede berekening: 10,0 − 0,1 = 9,9 procentpunt.",
+        "p": 1
+       }
+      ]
+     },
+     {
+      "id": "c",
+      "v": "Maak de zin af: de koopkracht van je spaargeld stijgt als ...",
+      "velden": [
+       {
+        "type": "tekst",
+        "label": "De koopkracht van je spaargeld stijgt als ..."
+       }
+      ],
+      "model": "... de spaarrente hoger is dan de inflatie.",
+      "punten": [
+       {
+        "t": "De spaarrente is hoger dan de inflatie.",
+        "p": 1
+       }
+      ]
+     }
+    ],
+    "img": {
+     "src": "img/inflatie-nl.png",
+     "w": 1200,
+     "h": 649,
+     "alt": "Staafdiagram inflatie en spaarrente in Nederland. 2020: inflatie 1,3, spaarrente 0,1. 2021: 2,7 en 0,0. 2022: 10,0 en 0,1. 2023: 3,8 en 1,3. 2024: 3,3 en 1,6. 2025: 3,2 en 1,4. 2026: 2,8 en 1,5."
+    }
+   },
+   "B": {
+    "intro": "Het staafdiagram laat de inflatie en de gemiddelde spaarrente in land X zien (in %).",
+    "delen": [
+     {
+      "id": "a",
+      "v": "In welke jaren werd het spaargeld van mensen in land X minder waard? Leg uit hoe je dat ziet.",
+      "velden": [
+       {
+        "type": "tekst",
+        "label": ""
+       }
+      ],
+      "model": "2020, 2021, 2022 en 2024: daar is de inflatie hoger dan de spaarrente.",
+      "punten": [
+       {
+        "t": "De leerling noemt 2020, 2021, 2022 en 2024 (en niet 2019 of 2023).",
+        "p": 1
+       },
+       {
+        "t": "Uitleg: in die jaren is de inflatie hoger dan de spaarrente.",
+        "p": 1
+       }
+      ]
+     },
+     {
+      "id": "b",
+      "v": "Bereken voor 2021 het verschil tussen de inflatie en de spaarrente. Rond af op 1 decimaal.",
+      "velden": [
+       {
+        "type": "berekening",
+        "label": "Je berekening"
+       },
+       {
+        "type": "num",
+        "ans": 3.5,
+        "eenh": "procentpunt",
+        "label": "Verschil",
+        "tol": 0.05
+       }
+      ],
+      "model": "4,5 − 1,0 = 3,5 procentpunt.",
+      "punten": [
+       {
+        "t": "De berekening klopt en past bij de vraag. Voorbeeld van een goede berekening: 4,5 − 1,0 = 3,5 procentpunt.",
+        "p": 1
+       }
+      ]
+     },
+     {
+      "id": "c",
+      "v": "In welke jaren steeg de koopkracht van het spaargeld? Leg uit.",
+      "velden": [
+       {
+        "type": "tekst",
+        "label": ""
+       }
+      ],
+      "model": "2019 en 2023: daar is de spaarrente hoger dan de inflatie.",
+      "punten": [
+       {
+        "t": "De leerling noemt 2019 en 2023.",
+        "p": 1
+       },
+       {
+        "t": "Uitleg: in die jaren is de spaarrente hoger dan de inflatie.",
+        "p": 1
+       }
+      ]
+     }
+    ],
+    "img": {
+     "src": "img/inflatie-land-x.png",
+     "w": 1200,
+     "h": 616,
+     "alt": "Staafdiagram inflatie en spaarrente in land X. 2019: inflatie 0,8, spaarrente 1,2. 2020: 1,9 en 0,9. 2021: 4,5 en 1,0. 2022: 2,4 en 2,0. 2023: 1,6 en 2,1. 2024: 2,2 en 1,7."
+    }
+   },
+   "h": [
+    "E4-1.4",
+    "E4-2.2"
+   ]
+  },
+  "5.1": {
+   "A": {
+    "intro": "",
+    "delen": [
+     {
+      "id": "",
+      "v": "Welke uitspraken over samengestelde rente zijn juist? Kies alle goede antwoorden. Er is meer dan één antwoord goed.",
+      "velden": [
+       {
+        "type": "meer",
+        "opties": [
+         {
+          "t": "Je krijgt ook rente over de rente van de vorige jaren.",
+          "goed": true
+         },
+         {
+          "t": "Het rentebedrag is elk jaar precies even hoog.",
+          "goed": false
+         },
+         {
+          "t": "Na een paar jaar heb je meer dan bij enkelvoudige rente.",
+          "goed": true
+         },
+         {
+          "t": "De rente wordt elk jaar op je betaalrekening gezet.",
+          "goed": false
+         }
+        ]
+       }
+      ],
+      "model": "Een rentebedrag dat elk jaar even hoog is en uitgekeerd wordt, hoort bij enkelvoudige rente."
+     }
+    ]
+   },
+   "B": {
+    "intro": "",
+    "delen": [
+     {
+      "id": "",
+      "v": "Welke uitspraken over enkelvoudige rente zijn juist? Kies alle goede antwoorden. Er is meer dan één antwoord goed.",
+      "velden": [
+       {
+        "type": "meer",
+        "opties": [
+         {
+          "t": "Je krijgt elk jaar rente over het bedrag dat je hebt ingelegd.",
+          "goed": true
+         },
+         {
+          "t": "Je krijgt ook rente over de rente van vorig jaar.",
+          "goed": false
+         },
+         {
+          "t": "Het rentebedrag is elk jaar precies even hoog.",
+          "goed": true
+         },
+         {
+          "t": "Na een paar jaar levert het meer op dan samengestelde rente.",
+          "goed": false
+         }
+        ]
+       }
+      ],
+      "model": "Rente over rente hoort bij samengestelde rente, en samengestelde rente levert juist meer op."
+     }
+    ]
+   },
+   "h": [
+    "E4-2.2"
+   ]
+  },
+  "5.2": {
+   "A": {
+    "intro": "Nadia (19) zet € 1.850 op een deposito met 2,4% enkelvoudige rente per jaar. Ze laat het geld 3 jaar staan.",
+    "delen": [
+     {
+      "id": "a",
+      "v": "Bereken hoeveel rente Nadia per jaar krijgt. Rond af op 2 decimalen.",
+      "velden": [
+       {
+        "type": "berekening",
+        "label": "Je berekening"
+       },
+       {
+        "type": "num",
+        "ans": 44.4,
+        "eenh": "€",
+        "label": "Rente per jaar",
+        "tol": 0.011
+       }
+      ],
+      "model": "(2,4 : 100) × € 1.850 = € 44,40.",
+      "punten": [
+       {
+        "t": "De berekening klopt en past bij de vraag. Voorbeeld van een goede berekening: (2,4 : 100) × € 1.850 = € 44,40.",
+        "p": 1
+       }
+      ]
+     },
+     {
+      "id": "b",
+      "v": "Bereken hoeveel geld Nadia na 3 jaar in totaal heeft (inleg + rente). Rond af op 2 decimalen.",
+      "velden": [
+       {
+        "type": "berekening",
+        "label": "Je berekening"
+       },
+       {
+        "type": "num",
+        "ans": 1983.2,
+        "eenh": "€",
+        "label": "Na 3 jaar",
+        "tol": 0.011
+       }
+      ],
+      "model": "3 × € 44,40 = € 133,20 rente; € 1.850 + € 133,20 = € 1.983,20.",
+      "punten": [
+       {
+        "t": "De berekening klopt en past bij de vraag. Voorbeeld van een goede berekening: 3 × € 44,40 = € 133,20 rente; € 1.850 + € 133,20 = € 1.983,20.",
+        "p": 1
+       }
+      ]
+     }
+    ]
+   },
+   "B": {
+    "intro": "Thomas (35) zet € 4.720 op een deposito met 1,9% enkelvoudige rente per jaar. Hij laat het geld 6 jaar staan.",
+    "delen": [
+     {
+      "id": "a",
+      "v": "Bereken hoeveel rente Thomas per jaar krijgt. Rond af op 2 decimalen.",
+      "velden": [
+       {
+        "type": "berekening",
+        "label": "Je berekening"
+       },
+       {
+        "type": "num",
+        "ans": 89.68,
+        "eenh": "€",
+        "label": "Rente per jaar",
+        "tol": 0.011
+       }
+      ],
+      "model": "(1,9 : 100) × € 4.720 = € 89,68.",
+      "punten": [
+       {
+        "t": "De berekening klopt en past bij de vraag. Voorbeeld van een goede berekening: (1,9 : 100) × € 4.720 = € 89,68.",
+        "p": 1
+       }
+      ]
+     },
+     {
+      "id": "b",
+      "v": "Bereken hoeveel geld Thomas na 6 jaar in totaal heeft (inleg + rente). Rond af op 2 decimalen.",
+      "velden": [
+       {
+        "type": "berekening",
+        "label": "Je berekening"
+       },
+       {
+        "type": "num",
+        "ans": 5258.08,
+        "eenh": "€",
+        "label": "Na 6 jaar",
+        "tol": 0.011
+       }
+      ],
+      "model": "6 × € 89,68 = € 538,08 rente; € 4.720 + € 538,08 = € 5.258,08.",
+      "punten": [
+       {
+        "t": "De berekening klopt en past bij de vraag. Voorbeeld van een goede berekening: 6 × € 89,68 = € 538,08 rente; € 4.720 + € 538,08 = € 5.258,08.",
+        "p": 1
+       }
+      ]
+     }
+    ]
+   },
+   "h": [
+    "E4-2.2"
+   ]
+  },
+  "5.3": {
+   "A": {
+    "intro": "Joep (21) zet € 2.640 op een spaarrekening met 2,1% samengestelde rente per jaar. Hij laat het geld 3 jaar staan.",
+    "delen": [
+     {
+      "id": "a",
+      "v": "Wat is de groeifactor bij 2,1% rente?",
+      "velden": [
+       {
+        "type": "num",
+        "ans": 1.021,
+        "eenh": "",
+        "label": "Groeifactor",
+        "tol": 0.0001
+       }
+      ],
+      "model": "1,021."
+     },
+     {
+      "id": "b",
+      "v": "Bereken hoeveel geld er na 3 jaar op de rekening van Joep staat. Rond af op 2 decimalen.",
+      "velden": [
+       {
+        "type": "berekening",
+        "label": "Je berekening"
+       },
+       {
+        "type": "num",
+        "ans": 2809.84,
+        "eenh": "€",
+        "label": "Na 3 jaar",
+        "tol": 0.011,
+        "alt": [
+         2809.83
+        ]
+       }
+      ],
+      "model": "€ 2.640 × 1,021³ = € 2.809,84 (jaar voor jaar afgerond: € 2.809,83, ook goed).",
+      "punten": [
+       {
+        "t": "De berekening klopt en past bij de vraag. Voorbeeld van een goede berekening: € 2.640 × 1,021³ = € 2.809,84 (jaar voor jaar afgerond: € 2.809,83, ook goed).",
+        "p": 1
+       }
+      ]
+     },
+     {
+      "id": "c",
+      "v": "Een klasgenoot rekent: 1,021 × 2.640³. Leg uit wat er fout gaat.",
+      "velden": [
+       {
+        "type": "tekst",
+        "label": ""
+       }
+      ],
+      "model": "De macht hoort op de groeifactor (1,021³), niet op het bedrag.",
+      "punten": [
+       {
+        "t": "De leerling legt uit dat de macht op de groeifactor hoort (1,021³) en niet op het bedrag.",
+        "p": 1
+       }
+      ]
+     }
+    ]
+   },
+   "B": {
+    "intro": "Sara (18) zet € 1.500 op een spaarrekening met 2,5% samengestelde rente per jaar. Ze laat het geld 3 jaar staan.",
+    "delen": [
+     {
+      "id": "a",
+      "v": "Wat is de groeifactor bij 2,5% rente?",
+      "velden": [
+       {
+        "type": "num",
+        "ans": 1.025,
+        "eenh": "",
+        "label": "Groeifactor",
+        "tol": 0.0001
+       }
+      ],
+      "model": "1,025."
+     },
+     {
+      "id": "b",
+      "v": "Bereken hoeveel geld er na 3 jaar op de rekening van Sara staat. Rond af op 2 decimalen.",
+      "velden": [
+       {
+        "type": "berekening",
+        "label": "Je berekening"
+       },
+       {
+        "type": "num",
+        "ans": 1615.34,
+        "eenh": "€",
+        "label": "Na 3 jaar",
+        "tol": 0.011
+       }
+      ],
+      "model": "€ 1.500 × 1,025³ = € 1.615,34 (jaar voor jaar: € 1.537,50, € 1.575,94, € 1.615,34).",
+      "punten": [
+       {
+        "t": "De berekening klopt en past bij de vraag. Voorbeeld van een goede berekening: € 1.500 × 1,025³ = € 1.615,34 (jaar voor jaar: € 1.537,50, € 1.575,94, € 1.615,34).",
+        "p": 1
+       }
+      ]
+     },
+     {
+      "id": "c",
+      "v": "Een klasgenoot rekent: € 1.500 × 2,5 × 3. Leg uit wat er fout gaat.",
+      "velden": [
+       {
+        "type": "tekst",
+        "label": ""
+       }
+      ],
+      "model": "Je moet rekenen met de groeifactor 1,025 (niet met 2,5) en die tot de macht 3 doen: € 1.500 × 1,025³.",
+      "punten": [
+       {
+        "t": "De leerling legt uit dat je met de groeifactor 1,025 rekent en niet met 2,5.",
+        "p": 1
+       },
+       {
+        "t": "De leerling legt uit dat de groeifactor tot de macht 3 moet (en niet × 3).",
+        "p": 1
+       }
+      ]
+     }
+    ]
+   },
+   "h": [
+    "E4-2.2"
+   ]
+  },
+  "5.4": {
+   "A": {
+    "intro": "Joep zet € 2.640 op een spaarrekening voor 3 jaar. Bij 2,1% samengestelde rente krijgt hij in totaal € 169,84 rente. Stel dat hij 2,1% enkelvoudige rente had gekregen.",
+    "delen": [
+     {
+      "id": "a",
+      "v": "Bereken hoeveel rente Joep dan in 3 jaar had gekregen. Rond af op 2 decimalen.",
+      "velden": [
+       {
+        "type": "berekening",
+        "label": "Je berekening"
+       },
+       {
+        "type": "num",
+        "ans": 166.32,
+        "eenh": "€",
+        "label": "Rente in 3 jaar",
+        "tol": 0.011
+       }
+      ],
+      "model": "(2,1 : 100) × € 2.640 = € 55,44 per jaar; 3 × € 55,44 = € 166,32.",
+      "punten": [
+       {
+        "t": "De berekening klopt en past bij de vraag. Voorbeeld van een goede berekening: (2,1 : 100) × € 2.640 = € 55,44 per jaar; 3 × € 55,44 = € 166,32.",
+        "p": 1
+       }
+      ]
+     },
+     {
+      "id": "b",
+      "v": "Hoeveel euro meer rente levert samengestelde rente op? Rond af op 2 decimalen.",
+      "velden": [
+       {
+        "type": "berekening",
+        "label": "Je berekening"
+       },
+       {
+        "type": "num",
+        "ans": 3.52,
+        "eenh": "€",
+        "label": "Meer rente",
+        "tol": 0.011
+       }
+      ],
+      "model": "€ 169,84 − € 166,32 = € 3,52 meer.",
+      "punten": [
+       {
+        "t": "De berekening klopt en past bij de vraag. Voorbeeld van een goede berekening: € 169,84 − € 166,32 = € 3,52 meer.",
+        "p": 1
+       }
+      ]
+     }
+    ]
+   },
+   "B": {
+    "intro": "Sara zet € 1.500 op een spaarrekening voor 3 jaar. Bij 2,5% samengestelde rente krijgt ze in totaal € 115,34 rente. Stel dat ze 2,5% enkelvoudige rente had gekregen.",
+    "delen": [
+     {
+      "id": "a",
+      "v": "Bereken hoeveel rente Sara dan in 3 jaar had gekregen. Rond af op 2 decimalen.",
+      "velden": [
+       {
+        "type": "berekening",
+        "label": "Je berekening"
+       },
+       {
+        "type": "num",
+        "ans": 112.5,
+        "eenh": "€",
+        "label": "Rente in 3 jaar",
+        "tol": 0.011
+       }
+      ],
+      "model": "(2,5 : 100) × € 1.500 = € 37,50 per jaar; 3 × € 37,50 = € 112,50.",
+      "punten": [
+       {
+        "t": "De berekening klopt en past bij de vraag. Voorbeeld van een goede berekening: (2,5 : 100) × € 1.500 = € 37,50 per jaar; 3 × € 37,50 = € 112,50.",
+        "p": 1
+       }
+      ]
+     },
+     {
+      "id": "b",
+      "v": "Hoeveel euro meer rente levert samengestelde rente op? Rond af op 2 decimalen.",
+      "velden": [
+       {
+        "type": "berekening",
+        "label": "Je berekening"
+       },
+       {
+        "type": "num",
+        "ans": 2.84,
+        "eenh": "€",
+        "label": "Meer rente",
+        "tol": 0.011
+       }
+      ],
+      "model": "€ 115,34 − € 112,50 = € 2,84 meer.",
+      "punten": [
+       {
+        "t": "De berekening klopt en past bij de vraag. Voorbeeld van een goede berekening: € 115,34 − € 112,50 = € 2,84 meer.",
+        "p": 1
+       }
+      ]
+     }
+    ]
+   },
+   "h": [
+    "E4-2.2"
+   ]
+  },
+  "5.5": {
+   "A": {
+    "intro": "Ilona (30) koopt op 1 februari 2025 43 aandelen. Op 1 december 2025 verkoopt ze al haar aandelen weer. In de tussentijd krijgt ze € 0,64 dividend per aandeel. Er zijn geen kosten. Het staafdiagram laat de koers van één aandeel zien.",
+    "delen": [
+     {
+      "id": "a",
+      "v": "Lees af voor hoeveel euro Ilona één aandeel kocht en voor hoeveel euro ze één aandeel verkocht.",
+      "velden": [
+       {
+        "type": "num",
+        "ans": 23.8,
+        "eenh": "€",
+        "label": "Gekocht voor",
+        "tol": 0.011
+       },
+       {
+        "type": "num",
+        "ans": 26.15,
+        "eenh": "€",
+        "label": "Verkocht voor",
+        "tol": 0.011
+       }
+      ],
+      "model": "Gekocht voor € 23,80 en verkocht voor € 26,15."
+     },
+     {
+      "id": "b",
+      "v": "Bereken de totale koerswinst. Rond af op 2 decimalen.",
+      "velden": [
+       {
+        "type": "berekening",
+        "label": "Je berekening"
+       },
+       {
+        "type": "num",
+        "ans": 101.05,
+        "eenh": "€",
+        "label": "Koerswinst",
+        "tol": 0.011
+       }
+      ],
+      "model": "(€ 26,15 − € 23,80) × 43 = € 101,05.",
+      "punten": [
+       {
+        "t": "De berekening klopt en past bij de vraag. Voorbeeld van een goede berekening: (€ 26,15 − € 23,80) × 43 = € 101,05.",
+        "p": 1
+       }
+      ]
+     },
+     {
+      "id": "c",
+      "v": "Bereken het totale dividend en daarna het totale rendement in euro's. Rond af op 2 decimalen.",
+      "velden": [
+       {
+        "type": "berekening",
+        "label": "Je berekening"
+       },
+       {
+        "type": "num",
+        "ans": 27.52,
+        "eenh": "€",
+        "label": "Dividend",
+        "tol": 0.011
+       },
+       {
+        "type": "num",
+        "ans": 128.57,
+        "eenh": "€",
+        "label": "Rendement",
+        "tol": 0.011
+       }
+      ],
+      "model": "Dividend: € 0,64 × 43 = € 27,52. Rendement: € 101,05 + € 27,52 = € 128,57.",
+      "punten": [
+       {
+        "t": "De berekening klopt: dividend = € 0,64 × 43, en rendement = koerswinst + dividend.",
+        "p": 1
+       }
+      ]
+     },
+     {
+      "id": "d",
+      "v": "Stel dat Ilona al op 1 juni had verkocht. Bereken dan het totale rendement. Rond af op 2 decimalen. Wat laat dit zien over het risico van beleggen? Typ een min-teken bij verlies.",
+      "velden": [
+       {
+        "type": "berekening",
+        "label": "Je berekening"
+       },
+       {
+        "type": "num",
+        "ans": -54.18,
+        "eenh": "€",
+        "label": "Rendement",
+        "tol": 0.011
+       },
+       {
+        "type": "tekst",
+        "label": "Wat laat dit zien over het risico?"
+       }
+      ],
+      "model": "(€ 21,90 − € 23,80) × 43 = −€ 81,70; −€ 81,70 + € 27,52 = −€ 54,18. Ze had verlies gemaakt: de koers kan dalen, dus met beleggen kun je geld verliezen.",
+      "punten": [
+       {
+        "t": "De berekening klopt: (€ 21,90 − € 23,80) × 43 = −€ 81,70 en daarna + € 27,52 dividend.",
+        "p": 1
+       },
+       {
+        "t": "De leerling legt uit dat de koers kan dalen, dus dat je met beleggen geld kunt verliezen.",
+        "p": 1
+       }
+      ]
+     }
+    ],
+    "img": {
+     "src": "img/koers-a.png",
+     "w": 1200,
+     "h": 632,
+     "alt": "Staafdiagram koers van één aandeel op de eerste dag van de maand in 2025: jan 24,60, feb 23,80, mrt 22,95, apr 22,40, mei 21,75, jun 21,90, jul 22,80, aug 23,65, sep 24,40, okt 25,10, nov 25,70, dec 26,15. Februari en december zijn groen gekleurd."
+    }
+   },
+   "B": {
+    "intro": "Noor (28) koopt op 1 maart 2025 62 aandelen. Op 1 oktober 2025 verkoopt ze al haar aandelen weer. In de tussentijd krijgt ze € 0,48 dividend per aandeel. Er zijn geen kosten. Het staafdiagram laat de koers van één aandeel zien.",
+    "delen": [
+     {
+      "id": "a",
+      "v": "Lees af voor hoeveel euro Noor één aandeel kocht en voor hoeveel euro ze één aandeel verkocht.",
+      "velden": [
+       {
+        "type": "num",
+        "ans": 15.35,
+        "eenh": "€",
+        "label": "Gekocht voor",
+        "tol": 0.011
+       },
+       {
+        "type": "num",
+        "ans": 13.9,
+        "eenh": "€",
+        "label": "Verkocht voor",
+        "tol": 0.011
+       }
+      ],
+      "model": "Gekocht voor € 15,35 en verkocht voor € 13,90."
+     },
+     {
+      "id": "b",
+      "v": "Bereken het totale koersverlies. Rond af op 2 decimalen.",
+      "velden": [
+       {
+        "type": "berekening",
+        "label": "Je berekening"
+       },
+       {
+        "type": "num",
+        "ans": -89.9,
+        "eenh": "€",
+        "label": "Koersverlies",
+        "tol": 0.011,
+        "alt": [
+         89.9
+        ]
+       }
+      ],
+      "model": "(€ 13,90 − € 15,35) × 62 = −€ 89,90.",
+      "punten": [
+       {
+        "t": "De berekening klopt en past bij de vraag. Voorbeeld van een goede berekening: (€ 13,90 − € 15,35) × 62 = −€ 89,90.",
+        "p": 1
+       }
+      ]
+     },
+     {
+      "id": "c",
+      "v": "Bereken het totale dividend en daarna het totale rendement in euro's. Rond af op 2 decimalen. Typ een min-teken bij verlies.",
+      "velden": [
+       {
+        "type": "berekening",
+        "label": "Je berekening"
+       },
+       {
+        "type": "num",
+        "ans": 29.76,
+        "eenh": "€",
+        "label": "Dividend",
+        "tol": 0.011
+       },
+       {
+        "type": "num",
+        "ans": -60.14,
+        "eenh": "€",
+        "label": "Rendement",
+        "tol": 0.011
+       }
+      ],
+      "model": "Dividend: € 0,48 × 62 = € 29,76. Rendement: −€ 89,90 + € 29,76 = −€ 60,14 (verlies).",
+      "punten": [
+       {
+        "t": "De berekening klopt: dividend = € 0,48 × 62, en rendement = koersverlies + dividend.",
+        "p": 1
+       }
+      ]
+     },
+     {
+      "id": "d",
+      "v": "Stel dat Noor al op 1 juli had verkocht. Bereken dan het totale rendement. Rond af op 2 decimalen. Wat laat dit zien over beleggen?",
+      "velden": [
+       {
+        "type": "berekening",
+        "label": "Je berekening"
+       },
+       {
+        "type": "num",
+        "ans": 119.66,
+        "eenh": "€",
+        "label": "Rendement",
+        "tol": 0.011
+       },
+       {
+        "type": "tekst",
+        "label": "Wat laat dit zien over beleggen?"
+       }
+      ],
+      "model": "(€ 16,80 − € 15,35) × 62 = € 89,90; € 89,90 + € 29,76 = € 119,66. Wanneer je verkoopt maakt veel uit: de koers gaat op en neer, dat is het risico van beleggen.",
+      "punten": [
+       {
+        "t": "De berekening klopt: (€ 16,80 − € 15,35) × 62 = € 89,90 en daarna + € 29,76 dividend.",
+        "p": 1
+       },
+       {
+        "t": "De leerling legt uit dat de koers op en neer gaat, dus dat het veel uitmaakt wanneer je verkoopt (risico).",
+        "p": 1
+       }
+      ]
+     }
+    ],
+    "img": {
+     "src": "img/koers-b.png",
+     "w": 1200,
+     "h": 632,
+     "alt": "Staafdiagram koers van één aandeel op de eerste dag van de maand in 2025: jan 16,10, feb 15,80, mrt 15,35, apr 15,90, mei 16,40, jun 16,55, jul 16,80, aug 15,95, sep 14,60, okt 13,90, nov 14,20, dec 14,75. Maart en oktober zijn donker gekleurd."
+    }
+   },
+   "h": [
+    "E4-2.2"
+   ]
+  },
+  "6.1": {
+   "A": {
+    "intro": "Bram (26) leent € 3.500 met een persoonlijke lening. Hij betaalt 24 maanden lang € 158,37 per maand.",
+    "delen": [
+     {
+      "id": "a",
+      "v": "Bereken hoeveel Bram in totaal terugbetaalt. Rond af op 2 decimalen.",
+      "velden": [
+       {
+        "type": "berekening",
+        "label": "Je berekening"
+       },
+       {
+        "type": "num",
+        "ans": 3800.88,
+        "eenh": "€",
+        "label": "Totaal terugbetaald",
+        "tol": 0.011
+       }
+      ],
+      "model": "24 × € 158,37 = € 3.800,88.",
+      "punten": [
+       {
+        "t": "De berekening klopt en past bij de vraag. Voorbeeld van een goede berekening: 24 × € 158,37 = € 3.800,88.",
+        "p": 1
+       }
+      ]
+     },
+     {
+      "id": "b",
+      "v": "Bereken de kredietkosten. Rond af op 2 decimalen.",
+      "velden": [
+       {
+        "type": "berekening",
+        "label": "Je berekening"
+       },
+       {
+        "type": "num",
+        "ans": 300.88,
+        "eenh": "€",
+        "label": "Kredietkosten",
+        "tol": 0.011
+       }
+      ],
+      "model": "€ 3.800,88 − € 3.500 = € 300,88.",
+      "punten": [
+       {
+        "t": "De berekening klopt en past bij de vraag. Voorbeeld van een goede berekening: € 3.800,88 − € 3.500 = € 300,88.",
+        "p": 1
+       }
+      ]
+     },
+     {
+      "id": "c",
+      "v": "Bram kan ook 48 maanden lang € 84,10 per maand betalen. Zijn de kredietkosten dan hoger of lager? Laat het zien met een berekening.",
+      "velden": [
+       {
+        "type": "berekening",
+        "label": "Je berekening"
+       },
+       {
+        "type": "num",
+        "ans": 536.8,
+        "eenh": "€",
+        "label": "Kredietkosten",
+        "tol": 0.011
+       },
+       {
+        "type": "kies",
+        "opties": [
+         "hoger",
+         "lager"
+        ],
+        "juist": "hoger",
+        "label": "De kredietkosten zijn dan"
+       }
+      ],
+      "model": "48 × € 84,10 = € 4.036,80; kredietkosten € 536,80. Dat is hoger: langer lenen kost meer rente.",
+      "punten": [
+       {
+        "t": "De berekening klopt: 48 × € 84,10 = € 4.036,80, en daarna min het geleende bedrag.",
+        "p": 1
+       }
+      ]
+     }
+    ]
+   },
+   "B": {
+    "intro": "Lisa (19) leent € 2.200 voor een scooter. Ze betaalt 18 maanden lang € 131,48 per maand.",
+    "delen": [
+     {
+      "id": "a",
+      "v": "Bereken hoeveel Lisa in totaal terugbetaalt. Rond af op 2 decimalen.",
+      "velden": [
+       {
+        "type": "berekening",
+        "label": "Je berekening"
+       },
+       {
+        "type": "num",
+        "ans": 2366.64,
+        "eenh": "€",
+        "label": "Totaal terugbetaald",
+        "tol": 0.011
+       }
+      ],
+      "model": "18 × € 131,48 = € 2.366,64.",
+      "punten": [
+       {
+        "t": "De berekening klopt en past bij de vraag. Voorbeeld van een goede berekening: 18 × € 131,48 = € 2.366,64.",
+        "p": 1
+       }
+      ]
+     },
+     {
+      "id": "b",
+      "v": "Bereken de kredietkosten. Rond af op 2 decimalen.",
+      "velden": [
+       {
+        "type": "berekening",
+        "label": "Je berekening"
+       },
+       {
+        "type": "num",
+        "ans": 166.64,
+        "eenh": "€",
+        "label": "Kredietkosten",
+        "tol": 0.011
+       }
+      ],
+      "model": "€ 2.366,64 − € 2.200 = € 166,64.",
+      "punten": [
+       {
+        "t": "De berekening klopt en past bij de vraag. Voorbeeld van een goede berekening: € 2.366,64 − € 2.200 = € 166,64.",
+        "p": 1
+       }
+      ]
+     },
+     {
+      "id": "c",
+      "v": "Lisa kan ook 12 maanden lang € 191,20 per maand betalen. Zijn de kredietkosten dan hoger of lager? Laat het zien met een berekening.",
+      "velden": [
+       {
+        "type": "berekening",
+        "label": "Je berekening"
+       },
+       {
+        "type": "num",
+        "ans": 94.4,
+        "eenh": "€",
+        "label": "Kredietkosten",
+        "tol": 0.011
+       },
+       {
+        "type": "kies",
+        "opties": [
+         "hoger",
+         "lager"
+        ],
+        "juist": "lager",
+        "label": "De kredietkosten zijn dan"
+       }
+      ],
+      "model": "12 × € 191,20 = € 2.294,40; kredietkosten € 94,40. Dat is lager: korter lenen kost minder rente.",
+      "punten": [
+       {
+        "t": "De berekening klopt: 12 × € 191,20 = € 2.294,40, en daarna min het geleende bedrag.",
+        "p": 1
+       }
+      ]
+     }
+    ]
+   },
+   "h": [
+    "E4-2.3"
+   ]
+  },
+  "6.2": {
+   "A": {
+    "intro": "",
+    "delen": [
+     {
+      "id": "",
+      "v": "Waarom is rood staan een dure manier van lenen?",
+      "velden": [
+       {
+        "type": "mc",
+        "o": [
+         "De bank rekent een hoge rente over het bedrag dat je rood staat.",
+         "Je moet het hele bedrag binnen een week aan de bank terugbetalen.",
+         "Je betaalt belasting aan de overheid over het bedrag dat je leent.",
+         "De bank mag dan zonder te vragen geld van je spaarrekening halen."
+        ],
+        "j": 0
+       }
+      ],
+      "model": "De bank rekent een hoge rente over het bedrag dat je rood staat."
+     }
+    ]
+   },
+   "B": {
+    "intro": "Thijs (20) staat het hele jaar € 340 rood op zijn betaalrekening. De bank rekent 12% rente per jaar over het bedrag dat hij rood staat. Voor een persoonlijke lening zou hij 7% rente betalen.",
+    "delen": [
+     {
+      "id": "a",
+      "v": "Bereken hoeveel rente Thijs in een jaar betaalt voor het rood staan. Rond af op 2 decimalen.",
+      "velden": [
+       {
+        "type": "berekening",
+        "label": "Je berekening"
+       },
+       {
+        "type": "num",
+        "ans": 40.8,
+        "eenh": "€",
+        "label": "Rente in een jaar",
+        "tol": 0.011
+       }
+      ],
+      "model": "(12 : 100) × € 340 = € 40,80.",
+      "punten": [
+       {
+        "t": "De berekening klopt en past bij de vraag. Voorbeeld van een goede berekening: (12 : 100) × € 340 = € 40,80.",
+        "p": 1
+       }
+      ]
+     },
+     {
+      "id": "b",
+      "v": "Leg uit waarom rood staan een dure manier van lenen is. Gebruik je antwoord bij a.",
+      "velden": [
+       {
+        "type": "tekst",
+        "label": ""
+       }
+      ],
+      "model": "De bank rekent een hoge rente als je rood staat (12%), veel hoger dan bij een persoonlijke lening (7%).",
+      "punten": [
+       {
+        "t": "De leerling legt uit dat de bank een hoge rente rekent als je rood staat (12%).",
+        "p": 1
+       },
+       {
+        "t": "De leerling vergelijkt met de persoonlijke lening: 7% is veel lager.",
+        "p": 1
+       }
+      ]
+     }
+    ]
+   },
+   "h": [
+    "E4-2.3"
+   ]
+  },
+  "6.3": {
+   "A": {
+    "intro": "",
+    "delen": [
+     {
+      "id": "",
+      "v": "Waarom is de rente op een hypotheek lager dan de rente op een persoonlijke lening? Gebruik in je antwoord de woorden onderpand en risico.",
+      "velden": [
+       {
+        "type": "tekst",
+        "label": ""
+       }
+      ],
+      "model": "Bij een hypotheek is het huis het onderpand: als je niet betaalt, mag de bank het huis verkopen. Daardoor loopt de bank minder risico en vraagt ze een lagere rente. Bij een persoonlijke lening is er geen onderpand.",
+      "punten": [
+       {
+        "t": "Het huis is het onderpand: als je niet betaalt, mag de bank het huis verkopen.",
+        "p": 1
+       },
+       {
+        "t": "Daardoor loopt de bank minder risico en vraagt ze een lagere rente. (Bij de andere lening is er geen onderpand.)",
+        "p": 1
+       }
+      ]
+     }
+    ]
+   },
+   "B": {
+    "intro": "Een bank vraagt 4,0% rente op een hypotheek. Voor een lening voor een vakantie, zonder onderpand, vraagt de bank 9,5% rente.",
+    "delen": [
+     {
+      "id": "",
+      "v": "Leg uit waarom de rente op de hypotheek veel lager is. Gebruik in je antwoord de woorden onderpand en risico.",
+      "velden": [
+       {
+        "type": "tekst",
+        "label": ""
+       }
+      ],
+      "model": "Bij de hypotheek is het huis het onderpand: als je niet betaalt, mag de bank het huis verkopen. Daardoor loopt de bank minder risico en vraagt ze een lagere rente. Bij de vakantielening is er geen onderpand, dus meer risico en een hogere rente.",
+      "punten": [
+       {
+        "t": "Het huis is het onderpand: als je niet betaalt, mag de bank het huis verkopen.",
+        "p": 1
+       },
+       {
+        "t": "Daardoor loopt de bank minder risico en vraagt ze een lagere rente. (Bij de andere lening is er geen onderpand.)",
+        "p": 1
+       }
+      ]
+     }
+    ]
+   },
+   "h": [
+    "E4-2.3",
+    "E4-2.4"
+   ]
+  },
+  "6.4": {
+   "A": {
+    "intro": "Een bank betaalt spaarders 1,2% rente. Op leningen vraagt de bank 4,1% rente.",
+    "delen": [
+     {
+      "id": "a",
+      "v": "Leg uit hoe de bank geld verdient aan sparen en lenen.",
+      "velden": [
+       {
+        "type": "tekst",
+        "label": ""
+       }
+      ],
+      "model": "De bank leent het spaargeld uit en vraagt daarvoor meer rente dan ze aan spaarders betaalt.",
+      "punten": [
+       {
+        "t": "De leerling legt uit dat de bank het spaargeld uitleent en daarvoor meer rente vraagt dan ze aan spaarders betaalt.",
+        "p": 1
+       }
+      ]
+     },
+     {
+      "id": "b",
+      "v": "Bereken het renteverschil. Rond af op 1 decimaal.",
+      "velden": [
+       {
+        "type": "berekening",
+        "label": "Je berekening"
+       },
+       {
+        "type": "num",
+        "ans": 2.9,
+        "eenh": "%",
+        "label": "Renteverschil",
+        "tol": 0.05
+       }
+      ],
+      "model": "4,1% − 1,2% = 2,9%.",
+      "punten": [
+       {
+        "t": "De berekening klopt en past bij de vraag. Voorbeeld van een goede berekening: 4,1% − 1,2% = 2,9%.",
+        "p": 1
+       }
+      ]
+     },
+     {
+      "id": "c",
+      "v": "Bereken hoeveel euro de bank in een jaar verdient aan een lening van € 48.500. Rond af op 2 decimalen.",
+      "velden": [
+       {
+        "type": "berekening",
+        "label": "Je berekening"
+       },
+       {
+        "type": "num",
+        "ans": 1406.5,
+        "eenh": "€",
+        "label": "Verdienste",
+        "tol": 0.011
+       }
+      ],
+      "model": "(2,9 : 100) × € 48.500 = € 1.406,50.",
+      "punten": [
+       {
+        "t": "De berekening klopt en past bij de vraag. Voorbeeld van een goede berekening: (2,9 : 100) × € 48.500 = € 1.406,50.",
+        "p": 1
+       }
+      ]
+     }
+    ]
+   },
+   "B": {
+    "intro": "Bank Zeeland betaalt 1,6% rente op spaargeld. Op hypotheken vraagt de bank 4,4% rente. Een klant heeft een hypotheek van € 265.800.",
+    "delen": [
+     {
+      "id": "a",
+      "v": "Leg uit waarom een bank meer rente vraagt op leningen dan ze betaalt op spaargeld.",
+      "velden": [
+       {
+        "type": "tekst",
+        "label": ""
+       }
+      ],
+      "model": "Het verschil is de verdienste van de bank: daarmee betaalt ze haar kosten en maakt ze winst.",
+      "punten": [
+       {
+        "t": "De leerling legt uit dat het renteverschil de verdienste van de bank is: daarmee betaalt ze haar kosten en maakt ze winst.",
+        "p": 1
+       }
+      ]
+     },
+     {
+      "id": "b",
+      "v": "Bereken het renteverschil. Rond af op 1 decimaal.",
+      "velden": [
+       {
+        "type": "berekening",
+        "label": "Je berekening"
+       },
+       {
+        "type": "num",
+        "ans": 2.8,
+        "eenh": "%",
+        "label": "Renteverschil",
+        "tol": 0.05
+       }
+      ],
+      "model": "4,4% − 1,6% = 2,8%.",
+      "punten": [
+       {
+        "t": "De berekening klopt en past bij de vraag. Voorbeeld van een goede berekening: 4,4% − 1,6% = 2,8%.",
+        "p": 1
+       }
+      ]
+     },
+     {
+      "id": "c",
+      "v": "Bereken hoeveel euro de bank in een jaar aan deze hypotheek verdient. Rond af op 2 decimalen.",
+      "velden": [
+       {
+        "type": "berekening",
+        "label": "Je berekening"
+       },
+       {
+        "type": "num",
+        "ans": 7442.4,
+        "eenh": "€",
+        "label": "Verdienste",
+        "tol": 0.011
+       }
+      ],
+      "model": "(2,8 : 100) × € 265.800 = € 7.442,40.",
+      "punten": [
+       {
+        "t": "De berekening klopt en past bij de vraag. Voorbeeld van een goede berekening: (2,8 : 100) × € 265.800 = € 7.442,40.",
+        "p": 1
+       }
+      ]
+     }
+    ]
+   },
+   "h": [
+    "E4-2.4"
+   ]
+  },
+  "6.5": {
+   "A": {
+    "intro": "De ECB verhoogt de rente omdat de inflatie te hoog is.",
+    "delen": [
+     {
+      "id": "a",
+      "v": "Goed of fout?",
+      "velden": [
+       {
+        "type": "gf",
+        "t": "Als de rente stijgt, wordt lenen duurder.",
+        "goed": true
+       },
+       {
+        "type": "gf",
+        "t": "Als de rente stijgt, gaan mensen meer lenen.",
+        "goed": false
+       },
+       {
+        "type": "gf",
+        "t": "Een hogere rente maakt sparen aantrekkelijker.",
+        "goed": true
+       },
+       {
+        "type": "gf",
+        "t": "Als mensen minder uitgeven, stijgen de prijzen minder hard.",
+        "goed": true
+       },
+       {
+        "type": "gf",
+        "t": "De ECB verhoogt de rente om de inflatie omhoog te krijgen.",
+        "goed": false
+       }
+      ],
+      "model": "Bij een hogere rente lenen mensen minder. De ECB verhoogt de rente juist om de inflatie omlaag te krijgen."
+     },
+     {
+      "id": "b",
+      "v": "Soms is de inflatie juist te laag. Dan verlaagt de ECB de rente. Leg uit wat er dan gebeurt. Schrijf op wat er gebeurt met lenen, sparen en de bestedingen, en wat dat doet met de prijzen.",
+      "velden": [
+       {
+        "type": "tekst",
+        "label": ""
+       }
+      ],
+      "model": "Lenen wordt goedkoper en sparen minder aantrekkelijk: mensen lenen meer en sparen minder. De bestedingen stijgen, waardoor de prijzen sneller stijgen: de inflatie gaat omhoog.",
+      "punten": [
+       {
+        "t": "Lenen wordt goedkoper en sparen minder aantrekkelijk.",
+        "p": 1
+       },
+       {
+        "t": "Mensen lenen meer en sparen minder, dus de bestedingen stijgen.",
+        "p": 1
+       },
+       {
+        "t": "De prijzen stijgen sneller: de inflatie gaat omhoog.",
+        "p": 1
+       }
+      ]
+     }
+    ]
+   },
+   "B": {
+    "intro": "De ECB verhoogt de rente omdat de inflatie te hoog is.",
+    "delen": [
+     {
+      "id": "a",
+      "v": "Zet de gevolgen in de goede volgorde.",
+      "velden": [
+       {
+        "type": "volgorde",
+        "stappen": [
+         "De bestedingen van consumenten en bedrijven dalen.",
+         "Banken verhogen de rente voor hun klanten.",
+         "De prijzen stijgen minder hard: de inflatie daalt.",
+         "Lenen wordt duurder en sparen aantrekkelijker."
+        ],
+        "juist": [
+         3,
+         1,
+         4,
+         2
+        ]
+       }
+      ],
+      "model": "1 banken verhogen de rente, 2 lenen duurder en sparen aantrekkelijker, 3 bestedingen dalen, 4 inflatie daalt."
+     },
+     {
+      "id": "b",
+      "v": "Een bedrijf wil een nieuwe fabriek bouwen met geleend geld. Leg uit wat het bedrijf waarschijnlijk doet als de rente stijgt, en wat dat betekent voor de bestedingen.",
+      "velden": [
+       {
+        "type": "tekst",
+        "label": ""
+       }
+      ],
+      "model": "Lenen wordt duurder, dus het bedrijf stelt de fabriek uit of leent minder. Dan dalen de bestedingen (investeringen), waardoor de prijzen minder hard stijgen.",
+      "punten": [
+       {
+        "t": "Het bedrijf stelt de fabriek uit of leent minder, omdat lenen duurder wordt.",
+        "p": 1
+       },
+       {
+        "t": "De bestedingen (investeringen) dalen.",
+        "p": 1
+       }
+      ]
+     }
+    ]
+   },
+   "h": [
+    "E4-2.4"
+   ]
+  },
+  "7.1": {
+   "A": {
+    "intro": "Geld heeft drie functies: ruilmiddel, rekenmiddel en spaarmiddel.",
+    "delen": [
+     {
+      "id": "a",
+      "v": "Kies bij elke situatie welke functie van geld wordt gebruikt.",
+      "velden": [
+       {
+        "type": "kies",
+        "opties": [
+         "ruilmiddel",
+         "rekenmiddel",
+         "spaarmiddel"
+        ],
+        "juist": "ruilmiddel",
+        "label": "Je betaalt bij de bakker € 3,45 voor een brood."
+       },
+       {
+        "type": "kies",
+        "opties": [
+         "ruilmiddel",
+         "rekenmiddel",
+         "spaarmiddel"
+        ],
+        "juist": "rekenmiddel",
+        "label": "Je vergelijkt de prijzen van twee jassen in een webshop."
+       },
+       {
+        "type": "kies",
+        "opties": [
+         "ruilmiddel",
+         "rekenmiddel",
+         "spaarmiddel"
+        ],
+        "juist": "spaarmiddel",
+        "label": "Je zet elke maand € 20 opzij voor je vakantie."
+       }
+      ],
+      "model": "Betalen = ruilmiddel, prijzen vergelijken = rekenmiddel, opzij zetten = spaarmiddel."
+     },
+     {
+      "id": "b",
+      "v": "Bedenk zelf een voorbeeld van geld als ruilmiddel.",
+      "velden": [
+       {
+        "type": "tekst",
+        "label": ""
+       }
+      ],
+      "model": "Bijvoorbeeld: je betaalt € 12 voor een bioscoopkaartje (geld in ruil voor een product of dienst).",
+      "punten": [
+       {
+        "t": "Een eigen voorbeeld waarbij je met geld betaalt voor een product of dienst.",
+        "p": 1
+       }
+      ]
+     }
+    ]
+   },
+   "B": {
+    "intro": "Geld heeft drie functies: ruilmiddel, rekenmiddel en spaarmiddel.",
+    "delen": [
+     {
+      "id": "a",
+      "v": "Kies bij elke situatie welke functie van geld wordt gebruikt.",
+      "velden": [
+       {
+        "type": "kies",
+        "opties": [
+         "ruilmiddel",
+         "rekenmiddel",
+         "spaarmiddel"
+        ],
+        "juist": "ruilmiddel",
+        "label": "Je koopt een kaartje voor de bus."
+       },
+       {
+        "type": "kies",
+        "opties": [
+         "ruilmiddel",
+         "rekenmiddel",
+         "spaarmiddel"
+        ],
+        "juist": "rekenmiddel",
+        "label": "Je ziet dat een zak chips bij de ene supermarkt € 0,30 goedkoper is."
+       },
+       {
+        "type": "kies",
+        "opties": [
+         "ruilmiddel",
+         "rekenmiddel",
+         "spaarmiddel"
+        ],
+        "juist": "spaarmiddel",
+        "label": "Je oma geeft je € 50 en je zet dat op je spaarrekening voor later."
+       }
+      ],
+      "model": "Betalen = ruilmiddel, prijzen vergelijken = rekenmiddel, opzij zetten = spaarmiddel."
+     },
+     {
+      "id": "b",
+      "v": "Bedenk zelf een voorbeeld van geld als rekenmiddel.",
+      "velden": [
+       {
+        "type": "tekst",
+        "label": ""
+       }
+      ],
+      "model": "Bijvoorbeeld: je vergelijkt de prijs van twee telefoons om te zien welke goedkoper is.",
+      "punten": [
+       {
+        "t": "Een eigen voorbeeld waarbij je met geld de waarde uitdrukt of prijzen vergelijkt.",
+        "p": 1
+       }
+      ]
+     }
+    ]
+   },
+   "h": [
+    "E4-2.4"
+   ]
+  },
+  "7.2": {
+   "A": {
+    "intro": "",
+    "delen": [
+     {
+      "id": "",
+      "v": "Goed of fout?",
+      "velden": [
+       {
+        "type": "gf",
+        "t": "Betalen met een briefje van € 20 is betalen met chartaal geld.",
+        "goed": true
+       },
+       {
+        "type": "gf",
+        "t": "Betalen met je telefoon (Apple Pay) is betalen met chartaal geld.",
+        "goed": false
+       },
+       {
+        "type": "gf",
+        "t": "Giraal geld staat op een bankrekening.",
+        "goed": true
+       },
+       {
+        "type": "gf",
+        "t": "Als je een Tikkie betaalt, betaal je met giraal geld.",
+        "goed": true
+       }
+      ],
+      "model": "Betalen met je telefoon is giraal: het geld gaat van je bankrekening af."
+     }
+    ]
+   },
+   "B": {
+    "intro": "",
+    "delen": [
+     {
+      "id": "a",
+      "v": "Kies bij elke betaling of er met chartaal of met giraal geld wordt betaald.",
+      "velden": [
+       {
+        "type": "kies",
+        "opties": [
+         "chartaal",
+         "giraal"
+        ],
+        "juist": "giraal",
+        "label": "Je betaalt met je pinpas in de supermarkt."
+       },
+       {
+        "type": "kies",
+        "opties": [
+         "chartaal",
+         "giraal"
+        ],
+        "juist": "chartaal",
+        "label": "Je geeft je broertje twee munten van € 2."
+       },
+       {
+        "type": "kies",
+        "opties": [
+         "chartaal",
+         "giraal"
+        ],
+        "juist": "giraal",
+        "label": "Je loon wordt op je bankrekening gestort."
+       },
+       {
+        "type": "kies",
+        "opties": [
+         "chartaal",
+         "giraal"
+        ],
+        "juist": "chartaal",
+        "label": "Je betaalt met een briefje van € 50."
+       },
+       {
+        "type": "kies",
+        "opties": [
+         "chartaal",
+         "giraal"
+        ],
+        "juist": "giraal",
+        "label": "Je betaalt een Tikkie aan een vriend."
+       }
+      ],
+      "model": "Munten en briefjes = chartaal. Alles via een bankrekening = giraal."
+     },
+     {
+      "id": "b",
+      "v": "Leg uit wat het verschil is tussen chartaal en giraal geld.",
+      "velden": [
+       {
+        "type": "tekst",
+        "label": ""
+       }
+      ],
+      "model": "Chartaal geld zijn munten en briefjes die je kunt vastpakken. Giraal geld staat op een bankrekening.",
+      "punten": [
+       {
+        "t": "Chartaal geld zijn munten en briefjes.",
+        "p": 1
+       },
+       {
+        "t": "Giraal geld staat op een bankrekening.",
+        "p": 1
+       }
+      ]
+     }
+    ]
+   },
+   "h": [
+    "E4-2.4"
+   ]
+  },
+  "7.3": {
+   "A": {
+    "intro": "Dit zijn de bij- en afschrijvingen op de betaalrekening van Fenna (17) in één week.",
+    "delen": [
+     {
+      "id": "a",
+      "v": "Bereken het saldo aan het einde van de week. Schrijf de hele berekening op en rond af op 2 decimalen. Typ een min-teken als het saldo negatief is.",
+      "velden": [
+       {
+        "type": "berekening",
+        "label": "Je berekening"
+       },
+       {
+        "type": "num",
+        "ans": -6.65,
+        "eenh": "€",
+        "label": "Saldo",
+        "tol": 0.011
+       }
+      ],
+      "model": "€ 46,85 − € 11,99 + € 40,00 − € 37,50 − € 12,75 − € 31,26 = −€ 6,65.",
+      "punten": [
+       {
+        "t": "De berekening klopt en past bij de vraag. Voorbeeld van een goede berekening: € 46,85 − € 11,99 + € 40,00 − € 37,50 − € 12,75 − € 31,26 = −€ 6,65.",
+        "p": 1
+       }
+      ]
+     },
+     {
+      "id": "b",
+      "v": "Staat Fenna rood? Leg uit hoe je dat ziet.",
+      "velden": [
+       {
+        "type": "kies",
+        "opties": [
+         "ja",
+         "nee"
+        ],
+        "juist": "ja",
+        "label": "Staat Fenna rood?"
+       },
+       {
+        "type": "tekst",
+        "label": "Zo zie je dat"
+       }
+      ],
+      "model": "Ja: het saldo is negatief.",
+      "punten": [
+       {
+        "t": "De leerling legt uit dat het saldo negatief is (onder nul).",
+        "p": 1
+       }
+      ]
+     }
+    ],
+    "tabel": {
+     "kop": [
+      "omschrijving",
+      "bedrag"
+     ],
+     "rijen": [
+      [
+       "saldo aan het begin van de week",
+       "€ 46,85"
+      ],
+      [
+       "Spotify",
+       "− € 11,99"
+      ],
+      [
+       "zakgeld van haar ouders",
+       "+ € 40,00"
+      ],
+      [
+       "Primark",
+       "− € 37,50"
+      ],
+      [
+       "Tikkie aan een vriendin",
+       "− € 12,75"
+      ],
+      [
+       "Albert Heijn",
+       "− € 31,26"
+      ]
+     ]
+    }
+   },
+   "B": {
+    "intro": "Ahmed (22) heeft aan het begin van de maand € 312,60 op zijn betaalrekening. Deze maand worden de huur (€ 425,00), zijn telefoonabonnement (€ 18,50) en boodschappen (€ 96,35) afgeschreven. Zijn loon van € 642,15 wordt bijgeschreven.",
+    "delen": [
+     {
+      "id": "a",
+      "v": "Bereken het saldo aan het einde van de maand. Schrijf de hele berekening op en rond af op 2 decimalen.",
+      "velden": [
+       {
+        "type": "berekening",
+        "label": "Je berekening"
+       },
+       {
+        "type": "num",
+        "ans": 414.9,
+        "eenh": "€",
+        "label": "Saldo",
+        "tol": 0.011
+       }
+      ],
+      "model": "€ 312,60 − € 425,00 − € 18,50 − € 96,35 + € 642,15 = € 414,90.",
+      "punten": [
+       {
+        "t": "De berekening klopt en past bij de vraag. Voorbeeld van een goede berekening: € 312,60 − € 425,00 − € 18,50 − € 96,35 + € 642,15 = € 414,90.",
+        "p": 1
+       }
+      ]
+     },
+     {
+      "id": "b",
+      "v": "Stel dat zijn loon pas na alle afschrijvingen binnenkomt. Bereken het saldo vlak voordat het loon binnenkomt. Staat Ahmed dan rood? Typ een min-teken als het saldo negatief is.",
+      "velden": [
+       {
+        "type": "berekening",
+        "label": "Je berekening"
+       },
+       {
+        "type": "num",
+        "ans": -227.25,
+        "eenh": "€",
+        "label": "Saldo voor het loon",
+        "tol": 0.011
+       },
+       {
+        "type": "kies",
+        "opties": [
+         "ja",
+         "nee"
+        ],
+        "juist": "ja",
+        "label": "Staat Ahmed rood?"
+       }
+      ],
+      "model": "€ 312,60 − € 425,00 − € 18,50 − € 96,35 = −€ 227,25. Ja, hij staat dan rood.",
+      "punten": [
+       {
+        "t": "De berekening klopt en past bij de vraag. Voorbeeld van een goede berekening: € 312,60 − € 425,00 − € 18,50 − € 96,35 = −€ 227,25. Ja, hij staat dan rood.",
+        "p": 1
+       }
+      ]
+     }
+    ]
+   },
+   "h": [
+    "E4-2.4"
+   ]
+  }
+ }
+}
