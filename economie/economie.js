@@ -185,7 +185,7 @@ var SE={"jaar-4/se-h1-h2-h8":{nr:1,naam:"Hoofdstuk 1 en 2",kort:"Inkomen en cons
   toets:["se34/toets.html","Oefen-SE","Eén toets over beide hoofdstukken, met klok. Meerkeuze en rekenen kijkt de site na."],beeld:"Beelden: gemaakt voor deze site"}};
 var NAAM={"jaar-3/mavo/se-3-h5-h6":"SE H5 + H6","jaar-3/mavo/se4-h7-h8":"SE H7 + H8","jaar-3/mavo/hoofdstuk-8-over-economische-grenzen":"Hoofdstuk 8: Over de grens","jaar-3/mavo/hoofdstuk-6-productie-en-markt":"Hoofdstuk 6: Productie en markt","jaar-3/mavo/hoofdstuk-5-werkt-dat-zo":"Hoofdstuk 5: Is er werk voor jou?","jaar-3/mavo/hoofdstuk-4-ben-je-verzekerd":"Hoofdstuk 4: Kies je voor zekerheid?","jaar-3/mavo/se-1":"SE H1 + H3","jaar-3/mavo/hoofdstuk-1-hoe-groot-is-jouw-welvaart":"Hoofdstuk 1: Hoe welvarend ben jij?","jaar-4/se4":"SE 3 · H3 + H4","jaar-4/se6":"Herhaling H7 + H8","jaar-4/se-h1-h2-h8":"SE 1 · H1 + H2","jaar-4/se-h5-en-h6":"SE 2 · H5 + H6 + H7 (3 mavo)","jaar-2/mavo/kopie-van-hoofdstuk-1":"Hoofdstuk 1 · lesstof en PowerPoints"};
 
-/* uitleg in stappen: een klikbare uitleg op de plek van een filmpje (bron/uitleg.json via bouw-oefen.py) */
+/* uitleg in stappen: een klikbare uitleg op de plek van een filmpje (bron/films.json via bouw-oefen.py) */
 var ULT=[];
 function uitlegKaart(f,href){var i=ULT.push(f)-1,n=f.stappen.length;
   return '<div class="rfilm rult io"><div class="ult" data-ult="'+i+'" data-stap="0" role="group" aria-label="'+esc(f.t)+', uitleg in '+n+' stappen"><div class="ult-b" aria-live="polite">'+uitlegStap(f,0)+'</div>'

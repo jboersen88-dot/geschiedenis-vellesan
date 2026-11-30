@@ -170,7 +170,7 @@ De drie speurtochten hebben elk een eigen Cloudflare Worker (codes, pestkaarten,
 | `economie/maak-lesapp.py` | een lesapp uit `bron/lesapp.json` als er geen oude lesapp is |
 | `economie/bouw-oefen.py <map>` | `oefen.html` en `data.json` (de oefenomgeving) |
 | `economie/bouw-route.py <map>` | `route.json` voor Mijn route (indeling in `SPEC` in het script) |
-| `economie/<map>/bron/uitleg.json` | uitleg in klikstappen bij de filmpjes van een paragraaf (geen video); `bouw-oefen.py` zet hem in `data.json` |
+| `economie/<map>/bron/films.json` | extra filmpjes per paragraaf voor de leeromgeving: Drive-films (`film`) of een uitleg in klikstappen (`stappen`); `bouw-oefen.py` zet ze in `data.json` |
 | `economie/bouw-toets.py <map>` | `toets.html` uit `bron/toetsen.json` |
 | `economie/bouw-eco.py se3` | `economie/se3/app.html` uit `app.html` en `se3/bron/` |
 
