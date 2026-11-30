@@ -188,12 +188,12 @@ var SE={"jaar-4/se-h1-h2-h8":{nr:1,naam:"Hoofdstuk 1 en 2",kort:"Inkomen en cons
   toets:["se34/toets.html","Oefen-SE","Eén toets over beide hoofdstukken, met klok. Meerkeuze en rekenen kijkt de site na."],beeld:"Beelden: gemaakt voor deze site"},
   /* geen schoolexamen: herhaling van H7 en H8, en het eindexamen over alle hoofdstukken (lab = het etiket op de jaarpagina; toon = de hoofdstukken die daar in de rij staan) */
   "jaar-4/se6":{verborgen:1,naam:"Hoofdstuk 7 en 8",kort:"Handel en welvaart in de wereld",kop:["Herhaling: hoofdstuk 7 ","en 8"],hero:"j4h7/handel-h",soort:"Herhaling",
-  intro:"Hoofdstuk 7 en 8 horen dit jaar niet bij een schoolexamen. Hier herhaal je ze: eerst leren per hoofdstuk, daarna oefenen.",
+  intro:"Hoofdstuk 7 en 8 heb je in jaar 3 afgesloten met een schoolexamen. Hier kun je ze herhalen: eerst leren per hoofdstuk, daarna oefenen.",
   delen:["jaar-4/hoofdstuk-7","jaar-4/hoofdstuk-8"],beeld:"Beelden: gemaakt voor deze site"},
   "jaar-4/eindexamen":{lab:"CE",naam:"Eindexamen",kort:"Alle acht hoofdstukken",kop:["Eind","examen"],hero:"j4h8/welvaart-h",soort:"Eindexamen",
   intro:"Voor het eindexamen herhaal je alle hoofdstukken. Kies een hoofdstuk, leer de stof en oefen daarna.",
   delen:["jaar-4/hoofdstuk-1-verdien-je-genoeg","jaar-4/hoofdstuk-2-geld-moet-rollen","jaar-4/hoofdstuk-3","jaar-4/hoofdstuk-4-aan-het-werk","jaar-4/hoofdstuk-5-kan-de-overheid-dat-regelen","jaar-4/hoofdstuk-6-de-overheid-en-ons-inkomen","jaar-4/hoofdstuk-7","jaar-4/hoofdstuk-8"],
-  toon:["jaar-4/hoofdstuk-7","jaar-4/hoofdstuk-8"],toonTx:"Hoofdstuk 1 tot en met 6 staan hierboven bij de schoolexamens.",beeld:"Beelden: gemaakt voor deze site"}};
+  toon:[],toonTx:"Herhaal alle hoofdstukken. Hoofdstuk 7 en 8 heb je in jaar 3 afgesloten met een schoolexamen.",beeld:"Beelden: gemaakt voor deze site"}};
 /* een hoofdstuk als kleine regel met plaatje (jaarpagina en SE-pagina) */
 function rMini(pad){var c=RIJK[pad],q=P.filter(function(x){return x.pad===pad;})[0];if(!c||!q)return "";var nr=hNum(q)[0];
   return '<li><a href="h.html?p='+encodeURIComponent(pad)+'"><img src="'+rSrc(c,c.hero)+'" alt="" loading="lazy"><span><small>Hoofdstuk '+nr+(pad.indexOf("jaar-3/")===0?" · boek 3 mavo":"")+'</small><b>'+esc(c.kop.join(""))+'</b></span><i aria-hidden="true">→</i></a></li>';}
@@ -201,7 +201,7 @@ function rMini(pad){var c=RIJK[pad],q=P.filter(function(x){return x.pad===pad;})
 function rSeRij(p,i,vol){var z=SE[p.pad],u="h.html?p="+encodeURIComponent(p.pad),lab=z.nr?"SE "+z.nr:(z.lab||"SE"),m=/^(\D*)\s*(\d*)$/.exec(lab);
   return '<article class="rse io'+(vol?"":" kort")+'" style="--c:'+KLEUREN[i%4]+';--d:'+(i%4)+'"><a class="rse-kop" href="'+u+'" aria-label="'+esc(lab+": "+z.naam)+'"><img src="img/'+z.hero+'.jpg" alt="" loading="lazy"><span class="rse-nr"><small>'+esc(m[2]?m[1].trim():z.soort||"Toets")+'</small><b>'+esc(m[2]||lab)+'</b></span></a>'
   +'<div class="rse-tx"><div class="eyebrow">'+esc(z.kort)+'</div><h3><a href="'+u+'">'+esc(z.naam)+'</a></h3>'
-  +(vol?'<ul class="rmini">'+(z.toon||z.delen).map(rMini).join("")+'</ul>'+(z.toonTx?'<p class="rse-noot">'+esc(z.toonTx)+'</p>':''):'')
+  +(vol?((z.toon||z.delen).length?'<ul class="rmini">'+(z.toon||z.delen).map(rMini).join("")+'</ul>':'')+(z.toonTx?'<p class="rse-noot">'+esc(z.toonTx)+'</p>':''):'')
   +'<div class="rse-acties"><a class="rbtn primary" href="'+u+'">'+(z.nr?"Open SE "+z.nr:z.lab?"Open het "+z.naam.toLowerCase():"Open dit SE")+' <span class="arr">→</span></a>'+(z.toets?'<a class="rbtn line" href="'+z.toets[0]+'">'+esc(z.toets[1])+' maken</a>':'')+'</div></div></article>';}
 var NAAM={"jaar-3/mavo/se-3-h5-h6":"SE H5 + H6","jaar-3/mavo/se4-h7-h8":"SE H7 + H8","jaar-3/mavo/hoofdstuk-8-over-economische-grenzen":"Hoofdstuk 8: Over de grens","jaar-3/mavo/hoofdstuk-6-productie-en-markt":"Hoofdstuk 6: Productie en markt","jaar-3/mavo/hoofdstuk-5-werkt-dat-zo":"Hoofdstuk 5: Is er werk voor jou?","jaar-3/mavo/hoofdstuk-4-ben-je-verzekerd":"Hoofdstuk 4: Kies je voor zekerheid?","jaar-3/mavo/se-1":"SE H1 + H3","jaar-3/mavo/hoofdstuk-1-hoe-groot-is-jouw-welvaart":"Hoofdstuk 1: Hoe welvarend ben jij?","jaar-4/se4":"SE 3 · H3 + H4","jaar-4/se6":"Herhaling H7 + H8","jaar-4/eindexamen":"Eindexamen","jaar-4/se-h1-h2-h8":"SE 1 · H1 + H2","jaar-4/se-h5-en-h6":"SE 2 · H5 + H6 + H7 (3 mavo)","jaar-2/mavo/kopie-van-hoofdstuk-1":"Hoofdstuk 1 · lesstof en PowerPoints"};
 
@@ -267,7 +267,7 @@ function jaar(){
   var een=hs.length===1&&RIJK[hs[0].pad]?hs[0]:null;
   /* draait het jaar om de schoolexamens (SE's met een nummer), dan staan die bovenaan, onder elkaar, met hun hoofdstukken erin */
   var seEerst=se.some(function(p){return SE[p.pad]&&SE[p.pad].nr;}),zicht=se.filter(function(p){return !(SE[p.pad]&&SE[p.pad].verborgen);}),inSe={};
-  if(seEerst)zicht.forEach(function(p){var z=SE[p.pad];if(z)(z.toon||z.delen).forEach(function(d){inSe[d]=1;});});
+  if(seEerst)zicht.forEach(function(p){var z=SE[p.pad];if(z)z.delen.forEach(function(d){inSe[d]=1;});});
   var los=hs.filter(function(p){return !inSe[p.pad];}),nSe=zicht.filter(function(p){return SE[p.pad]&&SE[p.pad].nr;}).length,TEL=["","Eén","Twee","Drie","Vier","Vijf","Zes"];
   var oudeRij=function(p,i){var t=titel(p),m=/\(([^)]*)\)|(H\s*\d+\s*\+\s*H?\s*\d+.*)$/i.exec(t);return '<article class="rse kort io" style="--c:'+KLEUREN[i%4]+';--d:'+(i%4)+'"><a class="rse-kop" href="'+url(p)+'" aria-label="'+esc(t)+'"><img src="'+kaartImg(p,j)+'" alt="" loading="lazy"><span class="rse-nr"><small>Toets</small><b>'+esc((/SE\s*\d+/i.exec(t)||["·"])[0].replace(/\D+/g,"")||"·")+'</b></span></a><div class="rse-tx"><div class="eyebrow">'+esc(m?(m[1]||m[2]).replace(/\s+/g," "):"Toetsvoorbereiding")+'</div><h3><a href="'+url(p)+'">'+esc(t)+'</a></h3><div class="rse-acties"><a class="rbtn primary" href="'+url(p)+'">Open <span class="arr">→</span></a></div></div></article>';};
   var seBlok=function(){return '<section class="rblk'+(seEerst?"":" ralt")+'" id="toetsen"><div class="wrap"><div class="rhead io"><div><div class="eyebrow">'+(seEerst?esc(naam(j,n))+" · hier draait het om":"Toetsen en SE's")+'</div><h2>'+(seEerst?(TEL[nSe]||nSe)+" schoolexamens.":"Bereid je voor op de toets.")+'</h2></div><p>'+(seEerst?"Kies het schoolexamen waar je voor leert. Je vindt er de hoofdstukken, het oefenen en een oefen-SE.":"Per SE de stof die je moet kennen, het oefenen en een oefen-SE.")+'</p></div><div class="rses">'

@@ -444,7 +444,7 @@ html:has(body.rijk){scroll-behavior:smooth}
 .rse-tx{padding:28px 30px 26px;display:flex;flex-direction:column;gap:6px;min-width:0}
 .rse-tx h3{font-size:clamp(26px,3.4vw,36px);line-height:1.05;margin:2px 0 12px}
 .rse-tx h3 a{color:inherit;text-decoration:none}.rse-tx h3 a:hover{color:var(--green)}
-.rse-noot{margin:8px 0 0;font-size:14px;color:var(--muted)}
+.rse-noot{margin:8px 0 0;font-size:15px;color:var(--muted);max-width:46ch}
 .rse-acties{display:flex;gap:10px;flex-wrap:wrap;margin-top:auto;padding-top:20px}
 .rse-acties .rbtn{padding:13px 22px}
 .rse.kort{grid-template-columns:minmax(150px,.26fr) minmax(0,1fr)}.rse.kort .rse-kop{min-height:170px}.rse.kort .rse-nr b{font-size:clamp(64px,8vw,88px)}.rse.kort .rse-tx h3{margin-bottom:0}
