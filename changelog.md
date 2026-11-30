@@ -1,3 +1,14 @@
+## 2026-11-30 · SE-pagina's: het Oefenlab zichtbaar, leren en oefenen duidelijk gesplitst
+
+De docent miste op de SE 1-pagina de link naar het Oefenlab en de splitsing tussen leren (informatie) en oefenen, zoals op de voorbeeldpagina van jaar 2 hoofdstuk 2.
+
+- **Deel 2 · Oefenen** op de SE-pagina's met twee of drie hoofdstukken: per hoofdstuk weer één rij met drie knoppen: **Oefenomgeving**, **Oefenlab** en **Oefentoets**. De keuzehulp met "Ik ken de stof nog niet goed" is weg; die verstopte het Oefenlab achter een zin.
+- Daaronder blijven "Welke formule heb ik nodig?" (alle formules) en, bij SE 1, het papieren werk.
+- De koppen zeggen nu wat het deel is: bij Leren "Hier staat de informatie", bij Oefenen "Heb je de stof geleerd? Dan ga je hier oefenen."
+
+**Getest**: vragencheck, linkcheck en a11ycheck op 0. Chromium op 375, 820 en 1280 px, licht en donker, zonder consolefouten: SE 1; op 820 px ook SE 2, SE 3, SE 1 van jaar 3 en het eindexamen.
+**Niet getest**: echte iPad.
+
 ## 2026-11-30 · Herkansing economie 4 mavo H1 en H2: oefenvragen per leerling, digitaal
 
 - De oefenvragen die Joost voor de herkansing van vrijdag 4 december maakte (Word, per leerling) staan nu online, voor drie leerlingen (16, 25 en 25 vragen). Elke leerling heeft een eigen link `economie/herkansing/oefen.html?l=<code>&n=<naam>`. De naam komt uit de link en staat bovenaan elk scherm; in de repo staan alleen codes, geen namen. De links met namen staan bij Joost.
