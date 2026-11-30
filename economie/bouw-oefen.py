@@ -152,6 +152,10 @@ if not films and "filmpar" in C:  # oudere app: de filmpjes staan alleen als kaa
     for f in re.finditer(r'data-film="([^"]+)".*?<div class="eyebrow">([^<]*)</div><h3>([^<]*)</h3><p[^>]*>([^<]*)</p>.*?data-golab="(\w+)"(?: data-mode="(\w+)")?>([^<]*)</button>', s):
         films.append(dict(par=C["filmpar"][f.group(1)], film=f.group(1), k=f.group(2), t=f.group(3), d=f.group(4), lab=f.group(5), btn=f.group(7), **({"mode": f.group(6)} if f.group(6) else {})))
     assert len(films) == len(C["filmpar"]), len(films)
+# uitleg in stappen (geen video, wel bij de filmpjes van een paragraaf): <map>/bron/uitleg.json, zie uitlegKaart in economie.js
+uj = os.path.join(OUT, "bron", "uitleg.json")
+if os.path.exists(uj):
+    films += json.load(open(uj, encoding="utf-8"))
 # dia's als klikbare presentatie: slides/deck.json ({"2.1": aantal dia's}) en slides/steps.json (klikstappen), zie tools/dias/README.md
 sl = lambda f: json.load(open(os.path.join(OUT, "slides", f), encoding="utf-8")) if os.path.exists(os.path.join(OUT, "slides", f)) else {}
 cards = grab("CARDS")

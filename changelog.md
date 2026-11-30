@@ -1,3 +1,14 @@
+## 2026-11-30 · Economie 4 mavo 1.3: uitleg indexcijfers bij de filmpjes
+
+- De uitleg over indexcijfers van meneer Boersen (Word-bestand "Economie Jaar 3 hoofdstuk 1 werken met indexcijfers" op OneDrive) staat nu bij de filmpjes van paragraaf 1.3 in de leeromgeving (`economie/h.html?p=jaar-4/hoofdstuk-1-verdien-je-genoeg&par=1.3#films`). Er was geen video over indexcijfers, dus het is een uitleg in 6 klikstappen op de plek van een filmpje: wat is een indexcijfer, boven of onder de 100, de formule, het voorbeeld van de iPhone, elk jaar kan het basisjaar zijn (biertje), en andersom van indexcijfer naar bedrag. Daaronder de knop "Oefen: indexcijfer" naar de rekentrainer.
+- In eigen, kortere zinnen; alleen de voorbeelden en getallen uit het document. Formules met haakjes.
+- Hoe: nieuw bestand `economie/j4h1/bron/uitleg.json`. `bouw-oefen.py` zet een `bron/uitleg.json` van elk hoofdstuk bij de filmpjes in `data.json`; `economie.js` toont een film met `stappen` als klikbare uitleg (`uitlegKaart`). Zo kan elk hoofdstuk zo'n uitleg krijgen.
+- Paragraaf 1.3 had nog geen filmpjes; de stappenbalk toont nu ook "Filmpjes".
+
+**Getest**: Chromium op 375, 820 en 1280 px, licht en donker: alle 6 stappen door, geen horizontaal scrollen, geen consolefouten. Checks op 0.
+**Niet getest**: op een echte iPad.
+**Controleren**: kloppen de stappen met hoe jij het in de les uitlegt? De oude SE 1-leeromgeving (`se3`) heeft de uitleg niet gekregen, omdat die vervangen wordt.
+
 ## 2026-11-27 · Open dag: Missie Vellesan live, met icoon voor het beginscherm
 
 - Missie Vellesan staat live op het bestaande adres (`rondleiding/`), zodat collega's hem kunnen testen.
