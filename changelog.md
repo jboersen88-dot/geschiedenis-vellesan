@@ -1,3 +1,18 @@
+## 2026-11-30 · Herkansing economie 4 mavo H1 en H2: oefenvragen per leerling, digitaal
+
+- De oefenvragen die Joost voor de herkansing van vrijdag 4 december maakte (Word, per leerling) staan nu online, voor drie leerlingen (16, 25 en 25 vragen). Elke leerling heeft een eigen link `economie/herkansing/oefen.html?l=<code>&n=<naam>`. De naam komt uit de link en staat bovenaan elk scherm; in de repo staan alleen codes, geen namen. De links met namen staan bij Joost.
+- Werkwijze zoals in het Word-bestand: maak vraag A, tik op **Laat nakijken**, en ging het niet goed, dan krijg je vraag B (zelfde onderwerp, andere getallen). Is A goed, dan mag B nog als extra.
+- Nakijken: getallen, Goed of fout, indelen, volgorde en meerkeuze kijkt de pagina zelf na (met "Juiste antwoord:"). Uitleg en berekeningen kijkt de AI na (bestaande Worker via `nakijker.js`) met nakijkpunten en het nakijkmodel van Joost. De feedback heeft drie kopjes: Wat goed is, Wat anders moet, Volgende keer. Onder elke deelvraag staat daarna "Zo kan het" uit het nakijkmodel.
+- Werkt de AI niet, dan kijkt de leerling zelf na met "Zo kan het" en kiest "Ja, alles goed" of "Nee, niet alles".
+- Rekenhulp: de stappenplannen achter in elk Word-bestand, per leerling.
+- Aan het eind een resultaatoverzicht en een bestand om via AirDrop naar Joost te sturen (alleen wat goed ging en wat niet, geen antwoorden).
+- Hoe: alle 34 vraagparen staan één keer in `economie/herkansing/data.json`, met per code de lijst vragen. De pagina leest dat bestand; geen bouwscript nodig. De grafieken uit de Word-bestanden staan verkleind in `economie/herkansing/img/`. Opslag in een nieuwe sleutel `eco-herkansing-h1h2-v1-<code>`.
+- Keuzes: "juist/onjuist" is "Goed of fout" geworden, "omcirkel" is "kies". De docentoverzichten met cijfers staan niet in de repo. De naam gaat niet naar de AI. De pagina staat nergens gelinkt en heeft `noindex`.
+
+**Getest**: alle rekenantwoorden uit het nakijkmodel nagerekend; Chromium op 375 px (licht) en 820 px (donker) met nakijken, vraag B, volgorde, Goed of fout, indelen, rekenhulp, resultaat en een verkeerde link; AI-pad met een nagebootste Worker en met een Worker die niet antwoordt; één echte nakijkvraag (5.3) naar de Worker vanaf de live site gaf goede uitleg per punt; geen consolefouten, geen horizontaal scrollen; vragencheck, linkcheck en a11ycheck op 0.
+**Niet getest**: op een echte iPad, en het echte AI-nakijken vanaf deze pagina zelf (de Worker is vanuit mijn werkomgeving niet bereikbaar; dat kan pas als de pagina live staat).
+**Controleren**: open na het samenvoegen één link, maak één open vraag en tik op Laat nakijken. Klopt de feedback?
+
 ## 2026-11-27 · Open dag: Missie Vellesan live, met icoon voor het beginscherm
 
 - Missie Vellesan staat live op het bestaande adres (`rondleiding/`), zodat collega's hem kunnen testen.
