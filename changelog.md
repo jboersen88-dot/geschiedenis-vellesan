@@ -62,6 +62,17 @@ Opdracht van de docent (stap 1): de jaar 4-pagina en de SE-pagina's mooier, de S
 
 **Aanvulling (zelfde dag)**: de docent meldt dat hoofdstuk 7 en 8 in jaar 3 worden afgesloten met een SE, niet meer in jaar 4. Ze staan daarom niet meer los op de jaarpagina van jaar 4. Bij het eindexamen staat nu één zin daarover; op de eindexamenpagina zelf staan nog alle acht hoofdstukken om te herhalen.
 
+## 2026-11-30 · Economie 4 mavo H1: filmpjes bij 1.2 en uitleg indexcijfers bij 1.3
+
+- **1.3**: de uitleg over indexcijfers van meneer Boersen (Word-bestand "Economie Jaar 3 hoofdstuk 1 werken met indexcijfers" op OneDrive) staat nu bij de filmpjes (`economie/h.html?p=jaar-4/hoofdstuk-1-verdien-je-genoeg&par=1.3#films`). Er is geen video over indexcijfers (gezocht op OneDrive, in beide Google Drives en in de map met filmpjes die Joost in Downloads zette), dus het is een uitleg in 6 klikstappen op de plek van een filmpje: wat is een indexcijfer, boven of onder de 100, de formule, het voorbeeld van de iPhone, elk jaar kan het basisjaar zijn (biertje), en andersom van indexcijfer naar bedrag. Daaronder "Oefen: indexcijfer" naar de rekentrainer. Eigen, kortere zinnen; alleen de voorbeelden en getallen uit het document; formules met haakjes.
+- **1.2**: instructiefilm "Welke formule gebruik je?" (de drie basisformules voor procenten), met "Oefen: welke formule?".
+- De andere filmpjes uit de map (rente, krediet, doorlopend krediet, saldo, week naar maand, oefenvragen H2) staan al bij hoofdstuk 2. Bonus-malus, schijvensysteem, omzet en winst en consumentenprijs horen niet bij SE 1.
+- "Producten met elkaar vergelijken in procenten" (bol.com en Wehkamp) past bij 1.2, maar staat niet gedeeld op Google Drive. Nog niet toegevoegd.
+- Hoe: nieuw bestand `economie/j4h1/bron/films.json`. `bouw-oefen.py` zet `bron/films.json` van elk hoofdstuk bij de filmpjes in `data.json`; `economie.js` toont een film met `stappen` als klikbare uitleg (`uitlegKaart`). Zo kan elk hoofdstuk zo'n uitleg krijgen. H1 had in de leeromgeving nog geen filmpjes; 1.2 en 1.3 tonen nu ook de stap "Filmpjes".
+
+**Getest**: Chromium op 375, 820 en 1280 px, licht en donker: alle 6 stappen door, film-kaart 1.2 zichtbaar, geen horizontaal scrollen, geen consolefouten. Checks op 0.
+**Niet getest**: op een echte iPad; afspelen van de Drive-film (Drive is in de testomgeving geblokkeerd).
+**Controleren**: kloppen de stappen met hoe jij het uitlegt? Zet "Procentuele vergelijkingen tussen twee producten.mp4" op Drive (iedereen met de link) en geef de link door, dan komt hij bij 1.2.
 ## 2026-11-27 · Open dag: Missie Vellesan live, met icoon voor het beginscherm
 
 - Missie Vellesan staat live op het bestaande adres (`rondleiding/`), zodat collega's hem kunnen testen.

@@ -207,6 +207,19 @@ function rSeRij(p,i,vol){var z=SE[p.pad],u="h.html?p="+encodeURIComponent(p.pad)
   +'<div class="rse-acties"><a class="rbtn primary" href="'+u+'">'+(z.nr?"Open SE "+z.nr:z.lab?"Open het "+z.naam.toLowerCase():"Open dit SE")+' <span class="arr">→</span></a>'+(z.toets?'<a class="rbtn line" href="'+z.toets[0]+'">'+esc(z.toets[1])+' maken</a>':'')+'</div></div></article>';}
 var NAAM={"jaar-3/mavo/se-3-h5-h6":"SE H5 + H6","jaar-3/mavo/se4-h7-h8":"SE H7 + H8","jaar-3/mavo/hoofdstuk-8-over-economische-grenzen":"Hoofdstuk 8: Over de grens","jaar-3/mavo/hoofdstuk-6-productie-en-markt":"Hoofdstuk 6: Productie en markt","jaar-3/mavo/hoofdstuk-5-werkt-dat-zo":"Hoofdstuk 5: Is er werk voor jou?","jaar-3/mavo/hoofdstuk-4-ben-je-verzekerd":"Hoofdstuk 4: Kies je voor zekerheid?","jaar-3/mavo/se-1":"SE H1 + H3","jaar-3/mavo/hoofdstuk-1-hoe-groot-is-jouw-welvaart":"Hoofdstuk 1: Hoe welvarend ben jij?","jaar-4/se4":"SE 3 · H3 + H4","jaar-4/se6":"Herhaling H7 + H8","jaar-4/eindexamen":"Eindexamen","jaar-4/se-h1-h2-h8":"SE 1 · H1 + H2","jaar-4/se-h5-en-h6":"SE 2 · H5 + H6 + H7 (3 mavo)","jaar-2/mavo/kopie-van-hoofdstuk-1":"Hoofdstuk 1 · lesstof en PowerPoints"};
 
+/* uitleg in stappen: een klikbare uitleg op de plek van een filmpje (bron/films.json via bouw-oefen.py) */
+var ULT=[];
+function uitlegKaart(f,href){var i=ULT.push(f)-1,n=f.stappen.length;
+  return '<div class="rfilm rult io"><div class="ult" data-ult="'+i+'" data-stap="0" role="group" aria-label="'+esc(f.t)+', uitleg in '+n+' stappen"><div class="ult-b" aria-live="polite">'+uitlegStap(f,0)+'</div>'
+    +'<div class="ult-nav"><button class="ult-k" data-ustap="-1" aria-label="Vorige stap" disabled>←</button><span class="ult-dots" aria-hidden="true">'+f.stappen.map(function(x,j){return '<i'+(j?'':' class="on"')+'></i>';}).join("")+'</span><button class="ult-k ult-vol" data-ustap="1">Volgende →</button></div></div>'
+    +'<div class="rfilm-tx"><div class="eyebrow">'+esc(f.k)+'</div><h3>'+esc(f.t)+'</h3><p>'+esc(f.d)+'</p><a class="rlink" href="'+href+'">'+esc(f.btn)+' →</a></div></div>';}
+function uitlegStap(f,k){var st=f.stappen[k];
+  return '<div class="ult-kop"><span>Stap '+(k+1)+' van '+f.stappen.length+'</span>'+esc(st.kop)+'</div>'+st.b.map(function(b){
+    if(b[0]==="f")return '<div class="ult-f">'+esc(b[1])+'</div>';
+    if(b[0]==="klein")return '<p class="ult-klein">'+esc(b[1])+'</p>';
+    if(b[0]==="ol")return '<ol>'+b[1].map(function(x){return '<li>'+esc(x)+'</li>';}).join("")+'</ol>';
+    if(b[0]==="schaal")return '<div class="ult-schaal">'+b[1].map(function(x,j){return '<span class="s'+j+'">'+esc(x[0])+'<b>'+esc(x[1])+'</b></span>';}).join("")+'</div>';
+    return '<p>'+esc(b[1])+'</p>';}).join("");}
 var esc=function(t){return String(t).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});};
 var $=function(id){return document.getElementById(id);};
 var PAGE=document.body.dataset.page,Q=new URLSearchParams(location.search),P=[];
@@ -449,7 +462,7 @@ function paragraaf(p,j,n,c,D,x){
   cards=(D.cards||[]).map(function(cd,m){return {i:m,c:cd};}).filter(function(o){return o.c[0]===x.id;}),known=S.known||{},nk=cards.filter(function(o){return known[o.i];}).length,
   /* stappen van deze paragraaf: dia's, filmpjes, begrippen, check jezelf, oefenen */
   geen=!D.deck[dvp]&&!x.file,stappen=(geen?[]:[["#lesstof","Dia's",""]]).concat(films.length?[["#films","Filmpjes",""]]:[]).concat(x.imgs.length>3?[["#beelden","In beeld",""]]:[]).concat(cards.length?[["#begrippen","Begrippen",nk===cards.length?"af":""]]:[]).concat([["#vragen","Check jezelf",d===x.q.length?"af":""],[oq,"Oefen","oef"]]),
-  film=function(f){var id=f.yt||f.film;return '<div class="rfilm io"><div class="yt"><img src="'+(f.yt?"https://i.ytimg.com/vi/"+esc(id)+"/hqdefault.jpg":"https://drive.google.com/thumbnail?id="+esc(id)+"&sz=w1200")+'" alt="" loading="lazy" onerror="this.remove()"><button '+(f.yt?'data-yt':'data-film')+'="'+esc(id)+'" aria-label="Speel film af: '+esc(f.t)+'"><span></span></button></div><div class="rfilm-tx"><div class="eyebrow">'+esc(f.k)+'</div><h3>'+esc(f.t)+'</h3><p>'+esc(f.d)+'</p><a class="rlink" href="'+(zonder?oef:oef+doel(f))+'">'+esc(f.btn)+' →</a></div></div>';},
+  film=function(f){if(f.stappen)return uitlegKaart(f,zonder?oef:oef+doel(f));var id=f.yt||f.film;return '<div class="rfilm io"><div class="yt"><img src="'+(f.yt?"https://i.ytimg.com/vi/"+esc(id)+"/hqdefault.jpg":"https://drive.google.com/thumbnail?id="+esc(id)+"&sz=w1200")+'" alt="" loading="lazy" onerror="this.remove()"><button '+(f.yt?'data-yt':'data-film')+'="'+esc(id)+'" aria-label="Speel film af: '+esc(f.t)+'"><span></span></button></div><div class="rfilm-tx"><div class="eyebrow">'+esc(f.k)+'</div><h3>'+esc(f.t)+'</h3><p>'+esc(f.d)+'</p><a class="rlink" href="'+(zonder?oef:oef+doel(f))+'">'+esc(f.btn)+' →</a></div></div>';},
   mat=x.x.map(function(m){var M=D.mat[m];return M[1].map(function(l){var url=/^https?:/.test(l[1]);return '<a class="file" href="'+rLink(l[1])+'" target="_blank" rel="noopener"><span class="ic '+(url?"web\">WEB":/powerpoint/i.test(l[0])?"ppt\">PPT":"doc\">DOC")+'</span><span>'+esc(M[0])+'<small>'+esc(l[0])+(url?' · opent in een nieuw tabblad':' · opent in Google Drive')+'</small></span></a>';}).join("");}).join("");
   document.title=x.id+" "+x.t+" · Leeromgeving · Economie";
   document.body.innerHTML=rNav([[rUrl(p),t],[rUrl(p,x.id),"Leeromgeving",1]],oef,zonder?"Oefenstof":"")
@@ -602,6 +615,12 @@ function sectie(s,pad,si){var h="",kop=0,i=0;
   return h;}
 
 document.addEventListener("click",function(e){
+  var u=e.target.closest("[data-ustap]");if(u){var v=u.closest("[data-ult]"),f=ULT[+v.dataset.ult],n=f.stappen.length,k=Math.max(0,Math.min(n-1,+v.dataset.stap+(+u.dataset.ustap)));
+    if(k!==+v.dataset.stap){v.dataset.stap=k;var b=v.querySelector(".ult-b");b.innerHTML=uitlegStap(f,k);b.classList.remove("ult-in");void b.offsetWidth;b.classList.add("ult-in");
+      v.querySelectorAll(".ult-dots i").forEach(function(x,j){x.classList.toggle("on",j===k);});
+      var p=v.querySelector('[data-ustap="-1"]'),q=v.querySelector('[data-ustap="1"]');p.disabled=k===0;q.disabled=k===n-1;q.textContent=k===n-1?"Klaar ✓":"Volgende →";
+      if(document.activeElement&&document.activeElement.disabled)(k===0?q:p).focus();}
+    return;}
   var d=e.target.closest("[data-drive]");if(d){var v=$("viewer");$("vtitel").textContent=d.dataset.naam;$("vframe").src="https://drive.google.com/file/d/"+d.dataset.drive+"/preview";$("vopen").href="https://drive.google.com/file/d/"+d.dataset.drive+"/view";v.showModal();return;}
   if(e.target.closest("#vdicht")||e.target.id==="viewer"){$("viewer").close();return;}
   var fm=e.target.closest("[data-film]");if(fm){fm.parentNode.innerHTML='<iframe src="https://drive.google.com/file/d/'+fm.dataset.film+'/preview" title="Film" allow="autoplay; fullscreen" allowfullscreen></iframe>';return;}
