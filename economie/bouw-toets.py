@@ -11,11 +11,11 @@ ECO = os.path.join(ROOT, "economie")
 
 CONFIG = {
     "se3": dict(
-        titel="Online oefentoets · Economie jaar 4 · SE 1",
+        titel="Oefen-SE · Economie jaar 4 mavo · H1 en H2",
         key="gs-eco-se3-toets-v1",          # localStorage-sleutel (de Geschiedenis-toets gebruikt gv-toets-v1; zelfde domein)
         bron="se3/bron",
         data="se3/bron/data.json",           # VERS: n, min, pts moeten kloppen met toetsen.json
-        lab="app.html#lab", opg="Opgave", terug=("app.html#toets", "Terug naar de leeromgeving"),
+        lab="../h.html?p=jaar-4%2Fse-h1-h2-h8#oefenen", opg="Opgave", terug=("../h.html?p=jaar-4%2Fse-h1-h2-h8", "Terug naar het SE"),
     ),
     # jaar 2 mavo H1: de twee Word-oefentoetsen (versie A en B, 40 minuten) met de antwoordenbladen van de docent; 15 meerkeuze + 8 opgaven
     "j2h1": dict(
@@ -334,6 +334,61 @@ load();"""
 j0, j1 = s.index("function result(){"), s.index("load();\nvar m=")
 s = s[:j0] + RESULT + s[j1 + len("load();"):]
 s = rep(s, "/[?&]t=(t[123])/", "/[?&]t=(t[1-9])/")
+
+# ---------- keuzescherm in de stijl van de site: één kaart per toets met niveau, omvang en waar de leerling staat ----------
+SE_TOETS = C["titel"].startswith("Oefen-SE")
+CTX = " · ".join(C["titel"].split(" · ")[1:])
+HOME = r"""function cap(t){return t.charAt(0).toUpperCase()+t.slice(1);}
+function cijferVan(k){var c=cur,g=null;try{cur=k;g=gradeOf(mcScore()+openScore()+rekScore(),maxPts(k));}catch(e){}cur=c;return g;}
+function home(){
+  clearInterval(timer);cur=null;
+  var ks=Object.keys(D),eerste=ks.filter(function(k){return !st[k];})[0],bezig=ks.filter(function(k){return st[k]&&!st[k].done;})[0];
+  var h='<div class="ttop"><a class="tbrand" href="../../index.html" aria-label="Meneer Boersen, naar de homepage">Meneer <span>Boersen</span></a><a class="tterug" href="__TERUG__">← __TERUGTX__</a></div>'
+    +'<header class="thero"><div class="eyebrow">__CTX__</div><h1>__KOP__</h1><p>Maak de toets zonder boek. Je rekenmachine mag. De site kijkt meteen na.</p><ul class="tregels"><li>Zonder boek</li><li>Met klok</li><li>Direct nagekeken</li></ul></header><div class="pick">';
+  ks.forEach(function(k,i){var d=D[k],a=st[k],ster=+(/^(\d)-ster/.exec(d.t)||[0,0])[1],nm=d.t.replace(/^\d-ster\s+/,"");
+    nm=__SE__&&/^Oefentoets \d+$/.test(nm)?nm.replace("Oefentoets","Oefen-SE"):cap(nm);
+    var chips=d.th?['<span class="'+(d.th==="Verdieping"?"zw":"")+'">Theorie: '+esc(d.th.toLowerCase())+'</span>','<span class="'+(d.rk==="Verdieping"?"zw":"")+'">Rekenen: '+esc(d.rk.toLowerCase())+'</span>']
+      :String(d.sub||"").split(" · ").filter(function(x){return x&&!/^\d sterr?(en)?$/.test(x)&&nm.toLowerCase().indexOf(x.toLowerCase())<0;}).map(function(x){return '<span>'+esc(x)+'</span>';});
+    var nv=d.mc.length+d.open.length+d.rek.length,g=a&&a.done?cijferVan(k):null,nu=bezig?k===bezig:k===eerste;
+    var stand=a?(a.done?'<span class="tcijfer" aria-label="Je cijfer">'+(g==null?"✓":g.toFixed(1).replace(".",","))+'</span>':'<span class="tbezig">Bezig</span>'):"";
+    h+='<button class="card pk'+(nu?" nu":"")+(a&&a.done?" af":"")+'" data-k="'+k+'"><span class="tnr'+(ster?" st":"")+'" aria-hidden="true">'+(ster?"★★★".slice(0,ster):(i+1))+'</span>'
+      +'<span class="ttx"><b>'+esc(nm)+'</b>'+(ster?'<span class="tster">'+ster+(ster>1?" sterren":" ster")+'</span>':"")+(chips.length?'<span class="tchips">'+chips.join("")+'</span>':"")
+      +'<small>'+maxPts(k)+' punten · '+d.min+' minuten · '+nv+' vragen</small></span>'
+      +'<span class="tkant">'+stand+'<span class="go">'+(a?(a.done?"Bekijk resultaat":"Ga verder"):"Start")+' <i aria-hidden="true">→</i></span></span></button>';});
+  app.innerHTML=h+'</div><p class="tnoot">Je antwoorden blijven op dit apparaat bewaard.</p>';
+}
+"""
+HOME = HOME.replace("__TERUG__", C["terug"][0]).replace("__TERUGTX__", C["terug"][1]).replace("__CTX__", CTX).replace("__KOP__", "Oefen-SE" if SE_TOETS else "Oefentoetsen").replace("__SE__", "true" if SE_TOETS else "false")
+h0, h1 = s.index("function home(){"), s.index('app.addEventListener("click",function(e){\n  var p=e.target.closest(".pk")')
+s = s[:h0] + HOME + s[h1:]
+_i = s.index("</style>")
+s = s[:_i] + r""".ttop{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:6px 0 14px;border-bottom:1px solid var(--line)}
+.tbrand{font:700 19px Fraunces,Georgia,serif;color:var(--green);text-decoration:none;white-space:nowrap}.tterug{text-align:right}.tbrand span{color:var(--berry)}
+.tterug{font-size:14.5px;font-weight:600;color:var(--muted);text-decoration:none;padding:10px 0}.tterug:hover{color:var(--ink)}
+.thero{padding:34px 0 6px}.thero h1{font-size:clamp(40px,8vw,64px);font-weight:700;line-height:1;margin-top:10px}
+.thero p{margin:14px 0 0;max-width:46ch;font-size:17px;color:var(--muted)}
+.tregels{list-style:none;margin:16px 0 0;padding:0;display:flex;gap:8px;flex-wrap:wrap}
+.tregels li{font-size:13px;font-weight:700;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--card)}
+.pick{gap:12px;margin-top:26px}
+.pk{grid-template-columns:auto minmax(0,1fr) auto;gap:6px 18px;align-items:center;padding:18px 20px;border-radius:22px;width:100%}
+.pk .tnr{display:grid;place-items:center;min-width:62px;height:62px;padding:0 10px;border-radius:18px;background:color-mix(in srgb,var(--line) 55%,transparent);font:700 30px/1 Fraunces,Georgia,serif;color:var(--green);letter-spacing:.02em}
+.pk .tnr.st{font-size:15px;letter-spacing:.06em;width:62px;padding:0}
+.pk.nu{border-color:var(--berry);box-shadow:0 0 0 1px var(--berry),var(--shadow)}.pk.nu .tnr{background:var(--berry);color:#fff}
+.pk.af .tnr{background:var(--ok-soft)}
+.pk .ttx{display:flex;flex-direction:column;gap:6px;min-width:0}.pk b{font:700 22px/1.15 Fraunces,Georgia,serif}
+.pk small{grid-column:auto;font-size:14px}
+.tster{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--berry);margin-top:-2px}
+.tchips{display:flex;gap:6px;flex-wrap:wrap}.tchips span{font-size:12.5px;font-weight:700;padding:4px 10px;border-radius:999px;background:color-mix(in srgb,var(--line) 60%,transparent)}
+.tchips span.zw{background:var(--green-2);color:#f3efe0}
+.tkant{display:flex;align-items:center;gap:14px}
+.pk .go{grid-row:auto;grid-column:auto;display:inline-flex;align-items:center;gap:8px;white-space:nowrap;padding:11px 18px;border-radius:999px;background:var(--coral);color:#3a1412;font-weight:700;font-size:15px}
+.pk .go i{font-style:normal;transition:transform .2s var(--ease-out)}.pk:hover .go i{transform:translateX(3px)}
+.pk:not(.nu) .go{background:transparent;border:1.5px solid var(--line);color:var(--ink)}
+.tcijfer{display:grid;place-items:center;width:54px;height:54px;border-radius:50%;border:2px solid var(--ok);font:700 19px Inter,sans-serif;font-variant-numeric:tabular-nums;color:var(--ok)}
+.tbezig{font-size:12.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--berry)}
+.tnoot{margin:18px 2px 0;font-size:13.5px;color:var(--muted)}
+@media(max-width:600px){.pk{grid-template-columns:auto minmax(0,1fr);padding:16px}.pk .tnr{min-width:50px;height:50px;font-size:24px;border-radius:14px}.pk .tnr.st{width:50px;font-size:12px}.tkant{grid-column:1/-1;justify-content:space-between;flex-direction:row-reverse}.pk .go{flex:1;justify-content:center}.tcijfer{width:46px;height:46px;font-size:16px}}
+""" + s[_i:]
 
 # ---------- controle ----------
 for gone in ["Geschiedenis", "gv-toets", "HF[", "data/toetsen.js"]:

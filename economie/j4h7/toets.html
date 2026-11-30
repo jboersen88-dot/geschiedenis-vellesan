@@ -91,12 +91,52 @@ input.num:focus{border-color:var(--teal);outline:none}
 .bron .t{margin-bottom:6px}
 .bron{overflow-x:auto}
 @media(max-width:520px){.bron table{font-size:13px}.bron td,.bron th{padding:4px 5px;hyphens:auto}}
+.ovz{margin-top:16px}.ovz h2{margin:4px 0 6px}.ovrows{display:grid;gap:12px;margin:14px 0 4px}
+.ovr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center}
+.ovr .ovt b{display:block}.ovr .ovt span{font-size:13px}.ovr .ovn{font-size:14px;font-weight:600;text-align:right;white-space:nowrap}
+.ovbar{grid-column:1/-1;height:10px;border-radius:99px;background:color-mix(in srgb,var(--line) 70%,transparent);overflow:hidden}
+.ovbar i{display:block;height:100%;border-radius:99px;transform-origin:left;transition:transform .6s cubic-bezier(.2,.7,.2,1);background:var(--bad)}
+.ovr.s1 .ovbar i{background:#d39b2a}.ovr.s2 .ovbar i{background:var(--ok)}
+.ovr .lab{display:inline-block;padding:2px 9px;border-radius:99px;font-size:12.5px;margin-left:6px;background:var(--bad-soft)}.ovr.s1 .lab{background:color-mix(in srgb,#d39b2a 22%,transparent)}.ovr.s2 .lab{background:var(--ok-soft)}
+.ovlist{margin:8px 0 0;padding-left:20px}.ovlist li{margin:6px 0}
+.ovz h3{font-size:19px;margin:18px 0 4px}
+.send{margin-top:18px;padding:16px;border:1.5px dashed var(--line);border-radius:16px}
+.send .rowf{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0}.send .rowf label{display:flex;flex-direction:column;gap:4px;font-size:13.5px;color:var(--muted);flex:1 1 160px}
+.send input{min-height:44px;border:2px solid var(--line);border-radius:12px;padding:8px 12px;font:16px Inter,sans-serif;background:var(--card);color:var(--ink)}
+.send input:focus{border-color:var(--teal);outline:none}#sendmsg{margin:10px 0 0;font-size:14px}
+@media(prefers-reduced-motion:reduce){.ovbar i{transition:none}}
+.ttop{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:6px 0 14px;border-bottom:1px solid var(--line)}
+.tbrand{font:700 19px Fraunces,Georgia,serif;color:var(--green);text-decoration:none;white-space:nowrap}.tterug{text-align:right}.tbrand span{color:var(--berry)}
+.tterug{font-size:14.5px;font-weight:600;color:var(--muted);text-decoration:none;padding:10px 0}.tterug:hover{color:var(--ink)}
+.thero{padding:34px 0 6px}.thero h1{font-size:clamp(40px,8vw,64px);font-weight:700;line-height:1;margin-top:10px}
+.thero p{margin:14px 0 0;max-width:46ch;font-size:17px;color:var(--muted)}
+.tregels{list-style:none;margin:16px 0 0;padding:0;display:flex;gap:8px;flex-wrap:wrap}
+.tregels li{font-size:13px;font-weight:700;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--card)}
+.pick{gap:12px;margin-top:26px}
+.pk{grid-template-columns:auto minmax(0,1fr) auto;gap:6px 18px;align-items:center;padding:18px 20px;border-radius:22px;width:100%}
+.pk .tnr{display:grid;place-items:center;min-width:62px;height:62px;padding:0 10px;border-radius:18px;background:color-mix(in srgb,var(--line) 55%,transparent);font:700 30px/1 Fraunces,Georgia,serif;color:var(--green);letter-spacing:.02em}
+.pk .tnr.st{font-size:15px;letter-spacing:.06em;width:62px;padding:0}
+.pk.nu{border-color:var(--berry);box-shadow:0 0 0 1px var(--berry),var(--shadow)}.pk.nu .tnr{background:var(--berry);color:#fff}
+.pk.af .tnr{background:var(--ok-soft)}
+.pk .ttx{display:flex;flex-direction:column;gap:6px;min-width:0}.pk b{font:700 22px/1.15 Fraunces,Georgia,serif}
+.pk small{grid-column:auto;font-size:14px}
+.tster{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--berry);margin-top:-2px}
+.tchips{display:flex;gap:6px;flex-wrap:wrap}.tchips span{font-size:12.5px;font-weight:700;padding:4px 10px;border-radius:999px;background:color-mix(in srgb,var(--line) 60%,transparent)}
+.tchips span.zw{background:var(--green-2);color:#f3efe0}
+.tkant{display:flex;align-items:center;gap:14px}
+.pk .go{grid-row:auto;grid-column:auto;display:inline-flex;align-items:center;gap:8px;white-space:nowrap;padding:11px 18px;border-radius:999px;background:var(--coral);color:#3a1412;font-weight:700;font-size:15px}
+.pk .go i{font-style:normal;transition:transform .2s var(--ease-out)}.pk:hover .go i{transform:translateX(3px)}
+.pk:not(.nu) .go{background:transparent;border:1.5px solid var(--line);color:var(--ink)}
+.tcijfer{display:grid;place-items:center;width:54px;height:54px;border-radius:50%;border:2px solid var(--ok);font:700 19px Inter,sans-serif;font-variant-numeric:tabular-nums;color:var(--ok)}
+.tbezig{font-size:12.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--berry)}
+.tnoot{margin:18px 2px 0;font-size:13.5px;color:var(--muted)}
+@media(max-width:600px){.pk{grid-template-columns:auto minmax(0,1fr);padding:16px}.pk .tnr{min-width:50px;height:50px;font-size:24px;border-radius:14px}.pk .tnr.st{width:50px;font-size:12px}.tkant{grid-column:1/-1;justify-content:space-between;flex-direction:row-reverse}.pk .go{flex:1;justify-content:center}.tcijfer{width:46px;height:46px;font-size:16px}}
 </style>
 </head>
 <body>
 <div class="wrap" id="app"></div>
 <script>
-var OPG="Opgave",LAB="oefen.html#lab",REK="Opgaven";
+var OPG="Opgave",LAB="oefen.html#lab",REK="Opgaven",ONDW={};
 var B={"mc_a":[{"v":"In de haven komen sinaasappels uit Brazilië aan. Ze worden opnieuw verpakt en doorverkocht aan Polen. Hoe heet dit?","o":["Contingentering","Wederuitvoer","Specialisatie","Harmonisatie"],"j":1,"u":"Invoeren en bijna onbewerkt weer uitvoeren."},{"v":"Land A heeft een exportquote van 12%. Land B heeft een exportquote van 70%. Wat klopt?","o":["Land A heeft een meer open economie","Land A heeft een handelsoverschot","Land B heeft een meer open economie","Land B heeft een handelstekort"],"j":2,"u":"Een hoge quote hoort bij een open economie."},{"v":"Een Nederlander werkt in België en krijgt daar loon. Waar zie je dat loon terug?","o":["Op de rijksbegroting","In de exportquote","Op de betalingsbalans","In de miljoenennota"],"j":2,"u":"De betalingsbalans telt ook lonen over de grens mee."},{"v":"De koers van de euro stijgt ten opzichte van het Britse pond. Wat merkt een Nederlandse exporteur?","o":["Zijn producten worden goedkoper voor Britten","Hij betaalt meer invoerrechten","Hij krijgt subsidie van de overheid","Zijn producten worden duurder voor Britten"],"j":3,"u":"Britten moeten meer ponden betalen voor dezelfde euro's."},{"v":"Waarom maakt een land niet alles zelf?","o":["Elk land heeft dezelfde grondstoffen","Zelf maken is door de WTO verboden","Importeren is altijd gratis","Specialiseren levert meer welvaart op"],"j":3,"u":"Je maakt waar je relatief goed in bent en importeert de rest."},{"v":"Wat is een gevolg van invoerrechten voor bedrijven in het eigen land?","o":["Ze mogen niet meer naar het buitenland exporteren","Ze moeten hun eigen producten goedkoper maken","Ze krijgen minder last van buitenlandse concurrentie","Ze krijgen meer concurrentie uit het buitenland"],"j":2,"u":"Buitenlandse producten worden duurder."},{"v":"Welke organisatie let erop dat landen afspraken over invoerrechten nakomen?","o":["De EMU","De SER","De WTO","De ECB"],"j":2,"u":"De Wereldhandelsorganisatie."},{"v":"De btw-tarieven in de EU-landen worden meer gelijk gemaakt. Hoe heet dat?","o":["Protectie","Wederuitvoer","Globalisering","Harmonisatie"],"j":3,"u":"Regels en tarieven op elkaar afstemmen."},{"v":"Een Nederlands bedrijf koopt onderdelen in Italië. Welk voordeel heeft de euro?","o":["Geen risico dat de wisselkoers verandert","Geen vervoerskosten naar Nederland","Geen concurrentie van andere bedrijven","Geen btw over de onderdelen"],"j":0,"u":"Beide landen betalen met dezelfde munt."},{"v":"De inflatie in de eurozone is veel hoger dan 2%. Wie moet dan iets doen?","o":["De WTO","Het CBS","De ECB","De ACM"],"j":2,"u":"De ECB bewaakt de prijsstabiliteit."},{"v":"In een handelsverdrag staan ook eisen over arbeidsomstandigheden. Waarom wil de EU dat?","o":["Een akkoord moet de WTO overbodig maken","Een akkoord moet bijdragen aan een eerlijkere wereld","Een akkoord moet de export van de EU beperken","Een akkoord moet de import zo duur mogelijk maken"],"j":1,"u":"Nederland en de EU willen een betere en eerlijkere wereld."},{"v":"Een kledingbedrijf verhuist zijn fabriek van Nederland naar een lagelonenland. Wat is een gevolg in Nederland?","o":["De koers van de euro daalt meteen","De exportquote wordt nul procent","Productiemedewerkers verliezen hun baan","De invoerrechten op kleding stijgen"],"j":2,"u":"Een nadeel van globalisering."}],"rek_a":[{"nr":1,"titel":"Goed of fout?","tekst":"","p":5,"delen":[{"id":"","v":"Goed of fout?","velden":[{"type":"keuze","opties":["Goed","Fout"],"j":0,"p":1,"label":"Nederland heeft een open economie."},{"type":"keuze","opties":["Goed","Fout"],"j":1,"p":1,"label":"Bij een handelsoverschot is de import groter dan de export."},{"type":"keuze","opties":["Goed","Fout"],"j":0,"p":1,"label":"Contingentering betekent dat er een beperkt aantal producten mag worden ingevoerd."},{"type":"keuze","opties":["Goed","Fout"],"j":1,"p":1,"label":"Alle landen van de EU betalen met de euro."},{"type":"keuze","opties":["Goed","Fout"],"j":0,"p":1,"label":"De EU sluit handelsverdragen namens Nederland."}],"uitw":["Bij een handelsoverschot is de export groter dan de import.","De meeste EU-landen hebben de euro, niet alle."]}]},{"nr":2,"titel":"De handel van land X","tekst":"Het nationaal inkomen van land X is €800 miljard. De exportwaarde is €500 miljard en de importwaarde is €440 miljard.","p":5,"delen":[{"id":"a","v":"Bereken de exportquote. Rond af op 1 decimaal.","velden":[{"type":"num","ans":[62.5],"p":1,"eenh":"%","tol":0.05,"label":"Exportquote"}],"uitw":["(exportwaarde : nationaal inkomen) × 100 = (500 : 800) × 100 = 62,5%."]},{"id":"b","v":"Bereken het handelssaldo in miljard euro. Typ een min-teken bij een tekort.","velden":[{"type":"num","ans":[60],"p":1,"eenh":"","tol":0.5,"label":"Handelssaldo (miljard euro)"}],"uitw":["exportwaarde − importwaarde = 500 − 440 = 60. Een handelsoverschot van €60 miljard."]},{"id":"c","v":"Heeft land X een open of een gesloten economie?","velden":[{"type":"keuze","opties":["Open economie","Gesloten economie"],"j":0,"p":1,"label":"Land X heeft een"}],"uitw":["De exportquote is hoog: veel uitvoer in verhouding tot het nationaal inkomen."]},{"id":"d","v":"Noem twee redenen waarom een land producten importeert.","velden":[{"type":"open","nr":"2d","p":2,"label":"Redenen voor import","model":"Bijvoorbeeld: sommige landbouwproducten groeien niet in ons klimaat, sommige grondstoffen zijn er niet of weinig, buitenlandse producten zijn goedkoper of beter, en consumenten willen meer keuze.","g":[{"t":"een eerste juiste reden (klimaat, grondstoffen, goedkoper of beter, meer keuze)","p":1},{"t":"een tweede juiste reden","p":1}],"v":"Noem twee redenen waarom een land producten importeert.","h":[]}],"uitw":["Klimaat, grondstoffen, prijs of kwaliteit, en keuze."]}]},{"nr":3,"titel":"Staal van buiten de EU","tekst":"","p":7,"delen":[{"id":"a","v":"Kies bij elke maatregel de juiste naam.","velden":[{"type":"keuze","opties":["Invoerrechten","Contingentering","Invoerverbod","Exportsubsidie"],"j":0,"p":1,"label":"Belasting van 25% op ingevoerd staal"},{"type":"keuze","opties":["Invoerrechten","Contingentering","Invoerverbod","Exportsubsidie"],"j":1,"p":1,"label":"Hooguit 2 miljoen ton staal per jaar invoeren"},{"type":"keuze","opties":["Invoerrechten","Contingentering","Invoerverbod","Exportsubsidie"],"j":2,"p":1,"label":"Staal uit land Y mag de EU niet meer in"},{"type":"keuze","opties":["Invoerrechten","Contingentering","Invoerverbod","Exportsubsidie"],"j":3,"p":1,"label":"Geld van de overheid voor bedrijven die staal uitvoeren"}],"uitw":["Belasting: invoerrechten. Beperkt aantal: contingentering. Niets erin: invoerverbod. Geld voor uitvoer: exportsubsidie."]},{"id":"b","v":"Een partij staal kost €6.000. Bereken de prijs met 25% invoerrechten.","velden":[{"type":"num","ans":[7500.0],"p":1,"eenh":"€","tol":0.05,"label":"Prijs met invoerrechten"}],"uitw":["(25 : 100) × 6.000 = 1.500. 6.000 + 1.500 = €7.500,00."]},{"id":"c","v":"Leg uit waarom de EU invoerrechten op staal heft. Gebruik het woord concurrentie.","velden":[{"type":"open","nr":"3c","p":2,"label":"Doel van invoerrechten","model":"Door invoerrechten wordt staal van buiten de EU duurder. Zo beschermt de EU de productie en de banen bij eigen staalbedrijven tegen concurrentie van buitenaf.","g":[{"t":"ingevoerd staal wordt duurder","p":1},{"t":"eigen bedrijven en banen worden beschermd tegen buitenlandse concurrentie","p":1}],"v":"Leg uit waarom de EU invoerrechten op staal heft. Gebruik het woord concurrentie.","h":[]}],"uitw":["Protectie beschermt de eigen productie en werkgelegenheid."]}]},{"nr":4,"titel":"Europa zonder grenzen","tekst":"","p":5,"delen":[{"id":"a","v":"Kies bij elk voorbeeld het juiste vrije verkeer.","velden":[{"type":"keuze","opties":["Goederen en diensten","Personen","Kapitaal"],"j":1,"p":1,"label":"Een Poolse timmerman gaat in Nederland werken"},{"type":"keuze","opties":["Goederen en diensten","Personen","Kapitaal"],"j":0,"p":1,"label":"Een Nederlandse bakker koopt meel in Frankrijk"},{"type":"keuze","opties":["Goederen en diensten","Personen","Kapitaal"],"j":2,"p":1,"label":"Je belegt in een Spaans bedrijf"}],"uitw":["Werken: personen. Meel kopen: goederen. Beleggen: kapitaal."]},{"id":"b","v":"Noem twee taken van de ECB.","velden":[{"type":"open","nr":"4b","p":2,"label":"Taken van de ECB","model":"De waarde van de euro bewaken (prijsstabiliteit), het rentepeil bepalen en nieuwe bankbiljetten in omloop brengen.","g":[{"t":"een eerste juiste taak (waarde van de euro bewaken, rentepeil bepalen, bankbiljetten uitgeven)","p":1},{"t":"een tweede juiste taak","p":1}],"v":"Noem twee taken van de ECB.","h":[]}],"uitw":["Prijsstabiliteit, rente en bankbiljetten."]}]},{"nr":5,"titel":"De wereld wordt kleiner","tekst":"De export van Nederland stijgt in een jaar van €650 miljard naar €676 miljard.","p":4,"delen":[{"id":"a","v":"Bereken met hoeveel procent de export is gestegen. Rond af op 1 decimaal.","velden":[{"type":"num","ans":[4.0],"p":1,"eenh":"%","tol":0.05,"label":"Stijging"}],"uitw":["(nieuw − oud) : oud × 100 = (676 − 650) : 650 × 100 = 4,0%."]},{"id":"b","v":"Noem twee dingen waar Nederland voor moet zorgen om een sterke internationale concurrentiepositie te houden.","velden":[{"type":"open","nr":"5b","p":2,"label":"Concurrentiepositie","model":"Goed onderwijs, goede gezondheidszorg, een goede infrastructuur en innovaties.","g":[{"t":"een eerste juist punt (onderwijs, gezondheidszorg, infrastructuur, innovaties)","p":1},{"t":"een tweede juist punt","p":1}],"v":"Noem twee dingen waar Nederland voor moet zorgen om een sterke internationale concurrentiepositie te houden.","h":[]}],"uitw":["Onderwijs, zorg, infrastructuur en innovatie."]},{"id":"c","v":"Noem een nadeel van globalisering voor het milieu.","velden":[{"type":"open","nr":"5c","p":1,"label":"Globalisering en milieu","model":"Meer handel en productie is slecht voor het milieu: er worden bossen gekapt en soorten planten en dieren sterven uit.","g":[{"t":"een juist nadeel voor het milieu (bossen kappen, soorten sterven uit)","p":1}],"v":"Noem een nadeel van globalisering voor het milieu.","h":[]}],"uitw":["Bossen verdwijnen en soorten sterven uit."]}]}]};
 window.TOETSEN={"t1":{"t":"oefentoets A","th":"","rk":"","sub":"Hoofdstuk 7","min":45,"mc":B.mc_a,"open":[],"rek":B.rek_a}};
 </script>
@@ -119,13 +159,24 @@ function fmt(s){s=Math.max(0,s);var m=Math.floor(s/60),x=s%60;return (m<10?"0":"
 function maxPts(k){return D[k].mc.length+D[k].open.reduce(function(a,o){return a+o.p;},0)+D[k].rek.reduce(function(a,r){return a+r.p;},0);}
 
 /* ---------- keuzescherm ---------- */
+function cap(t){return t.charAt(0).toUpperCase()+t.slice(1);}
+function cijferVan(k){var c=cur,g=null;try{cur=k;g=gradeOf(mcScore()+openScore()+rekScore(),maxPts(k));}catch(e){}cur=c;return g;}
 function home(){
   clearInterval(timer);cur=null;
-  var h='<a class="muted" href="oefen.html#toets">← Terug naar de oefenomgeving</a><div class="eyebrow" style="margin-top:22px">Test jezelf</div><h1>Online oefentoets</h1><p class="muted" style="max-width:560px;margin:10px 0 0">Zonder boek en zonder hulp. De klok loopt. Aan het einde kijken de meerkeuze en de rekenopgaven zichzelf na, met het nakijkblad van je docent. De open vragen kijkt de AI na. Je antwoorden blijven op dit apparaat bewaard.</p><div class="pick">';
-  Object.keys(D).forEach(function(k){var a=st[k],sub=maxPts(k)+" punten · "+D[k].min+" minuten · "+(D[k].sub?D[k].rek.length+" vragen · "+D[k].sub:D[k].mc.length+" meerkeuze"+(D[k].open.length?" + "+D[k].open.length+" open":"")+" + "+D[k].rek.length+" rekenopgaven · theorie "+D[k].th.toLowerCase()+", rekenen "+D[k].rk.toLowerCase());
-    var go=a?(a.done?"Bekijk resultaat":"Ga verder"):"Start";
-    h+='<button class="card pk" data-k="'+k+'"><b>Oefentoets '+D[k].t.replace("Oefentoets ","")+'</b><span class="go">'+go+' →</span><small>'+sub+'</small></button>';});
-  app.innerHTML=h+"</div>";
+  var ks=Object.keys(D),eerste=ks.filter(function(k){return !st[k];})[0],bezig=ks.filter(function(k){return st[k]&&!st[k].done;})[0];
+  var h='<div class="ttop"><a class="tbrand" href="../../index.html" aria-label="Meneer Boersen, naar de homepage">Meneer <span>Boersen</span></a><a class="tterug" href="oefen.html#toets">← Terug naar de oefenomgeving</a></div>'
+    +'<header class="thero"><div class="eyebrow">Economie jaar 4 mavo · hoofdstuk 7</div><h1>Oefentoetsen</h1><p>Maak de toets zonder boek. Je rekenmachine mag. De site kijkt meteen na.</p><ul class="tregels"><li>Zonder boek</li><li>Met klok</li><li>Direct nagekeken</li></ul></header><div class="pick">';
+  ks.forEach(function(k,i){var d=D[k],a=st[k],ster=+(/^(\d)-ster/.exec(d.t)||[0,0])[1],nm=d.t.replace(/^\d-ster\s+/,"");
+    nm=false&&/^Oefentoets \d+$/.test(nm)?nm.replace("Oefentoets","Oefen-SE"):cap(nm);
+    var chips=d.th?['<span class="'+(d.th==="Verdieping"?"zw":"")+'">Theorie: '+esc(d.th.toLowerCase())+'</span>','<span class="'+(d.rk==="Verdieping"?"zw":"")+'">Rekenen: '+esc(d.rk.toLowerCase())+'</span>']
+      :String(d.sub||"").split(" · ").filter(function(x){return x&&!/^\d sterr?(en)?$/.test(x)&&nm.toLowerCase().indexOf(x.toLowerCase())<0;}).map(function(x){return '<span>'+esc(x)+'</span>';});
+    var nv=d.mc.length+d.open.length+d.rek.length,g=a&&a.done?cijferVan(k):null,nu=bezig?k===bezig:k===eerste;
+    var stand=a?(a.done?'<span class="tcijfer" aria-label="Je cijfer">'+(g==null?"✓":g.toFixed(1).replace(".",","))+'</span>':'<span class="tbezig">Bezig</span>'):"";
+    h+='<button class="card pk'+(nu?" nu":"")+(a&&a.done?" af":"")+'" data-k="'+k+'"><span class="tnr'+(ster?" st":"")+'" aria-hidden="true">'+(ster?"★★★".slice(0,ster):(i+1))+'</span>'
+      +'<span class="ttx"><b>'+esc(nm)+'</b>'+(ster?'<span class="tster">'+ster+(ster>1?" sterren":" ster")+'</span>':"")+(chips.length?'<span class="tchips">'+chips.join("")+'</span>':"")
+      +'<small>'+maxPts(k)+' punten · '+d.min+' minuten · '+nv+' vragen</small></span>'
+      +'<span class="tkant">'+stand+'<span class="go">'+(a?(a.done?"Bekijk resultaat":"Ga verder"):"Start")+' <i aria-hidden="true">→</i></span></span></button>';});
+  app.innerHTML=h+'</div><p class="tnoot">Je antwoorden blijven op dit apparaat bewaard.</p>';
 }
 app.addEventListener("click",function(e){
   var p=e.target.closest(".pk");if(p){open(p.dataset.k);return;}
@@ -183,14 +234,14 @@ function rekScore(){var s=0;D[cur].rek.forEach(function(r){r.delen.forEach(funct
 function rtbl(r){return '<table>'+r.map(function(c,i){return '<tr>'+c.map(function(x){return i?'<td>'+esc(x)+'</td>':'<th scope="col">'+esc(x)+'</th>';}).join("")+'</tr>';}).join("")+'</table>';}
 function rekBron(r){return r.tekst||r.tabel?'<div class="bron">'+(r.tekst?'<div class="t">'+esc(r.tekst)+'</div>':"")+(r.tabel?rtbl(r.tabel):"")+'</div>':"";}
 function fieldEx(r,dl,f,i){var key=r.nr+dl.id,v=((st[cur].rek||{})[key]||[])[i],lab=OPG+" "+r.nr+" "+dl.id;
-  if(f.type==="open")return '<label class="muted" style="font-size:13.5px" for="to-'+f.nr+'">'+esc(f.label)+'</label><textarea class="s" id="to-'+f.nr+'" data-o="'+f.nr+'" placeholder="Typ hier je antwoord">'+esc(st[cur].open[f.nr]||"")+'</textarea>';
+  if(f.type==="open")return '<label class="muted" style="font-size:13.5px" for="to-'+f.nr+'">'+esc(f.label)+'</label><textarea class="s" id="to-'+f.nr+'" data-o="'+f.nr+'" placeholder="'+escA(f.ph||"Typ hier je antwoord")+'">'+esc(st[cur].open[f.nr]||"")+'</textarea>';
   if(f.type==="keuze")return '<div class="stepper" role="group" aria-label="'+escA(f.label||lab)+'">'+(f.label?'<span class="muted">'+esc(f.label)+(/[.?!]$/.test(f.label)?'':':')+'</span>':"")+f.opties.map(function(o,j){return '<button class="w" data-rk="'+key+'" data-f="'+i+'" data-v="'+j+'" aria-pressed="'+(v===j)+'">'+esc(o)+'</button>';}).join("")+'</div>';
   var pre=f.eenh==="€"?"€":"",post=f.eenh&&!pre?f.eenh:"";
   return '<div class="ans">'+(f.label?'<label class="muted" for="rk-'+key+i+'">'+esc(f.label)+(/[.?!]$/.test(f.label)?'':':')+'</label>':"")+(pre?'<span>€</span>':"")+'<input class="num" type="text" inputmode="decimal" autocomplete="off" id="rk-'+key+i+'" data-r="'+key+'" data-f="'+i+'" value="'+escA(v==null?"":v)+'" aria-label="Antwoord '+lab+'">'+(post?'<span class="muted">'+esc(post)+'</span>':"")+'</div>';}
 function rekEx(r){var h='<div class="card q"><div class="n">'+OPG+' '+r.nr+' · '+r.p+' punten</div><p>'+esc(r.titel)+'</p>'+rekBron(r);
   r.delen.forEach(function(dl){h+='<div class="rk">'+(dl.tabel?rekBron(dl):"")+'<div class="rl">'+(dl.id?dl.id+') ':'')+esc(dl.v)+' <span class="muted">('+dp(dl)+' p)</span></div>';
     dl.velden.forEach(function(f,i){h+=fieldEx(r,dl,f,i);});h+='</div>';});
-  if(!r.delen.some(function(dl){return dl.velden.some(function(f){return f.type==="num";});}))return h+'</div>';/* geen rekenantwoord: geen vak voor de berekening */
+  if(r.kalc===false||!r.delen.some(function(dl){return dl.velden.some(function(f){return f.type==="num";});}))return h+'</div>';/* kalc:false = de berekening is een eigen veld dat wordt nagekeken, of er is geen berekening nodig *//* geen rekenantwoord: geen vak voor de berekening */
   return h+'<div class="rk"><label class="muted" style="font-size:13.5px" for="rc-'+r.nr+'">Je berekening (mag ook op papier; hier wordt niets mee nagekeken)</label><textarea class="s" id="rc-'+r.nr+'" data-c="'+r.nr+'">'+esc((st[cur].calc||{})[r.nr]||"")+'</textarea></div></div>';}
 function exam(){
   var d=D[cur],a=st[cur],n=0;
@@ -214,7 +265,7 @@ function openScore(){var a=st[cur],s=0;D[cur].ao.forEach(function(o){var v=a.sel
 function gradeOf(p,m){return Math.round((p/m*9+1)*10)/10;}
 function score(){var m=maxPts(cur),p=mcScore()+openScore()+rekScore(),g=gradeOf(p,m),el=document.getElementById("gr");if(!el)return;
   el.textContent=g.toFixed(1).replace(".",",");el.classList.toggle("bad",g<5.5);document.getElementById("pp").textContent=p%1?p.toFixed(1).replace(".",","):p;
-  var n=document.getElementById("gm");n.textContent=g>=8?"Top! Jij bent er klaar voor.":g>=6.5?"Goed bezig. Kijk nog even naar je fouten.":g>=5.5?"Voldoende, maar oefen je zwakke punten nog.":"Nog even oefenen: begin bij het Oefenlab.";}
+  ovzFill();var n=document.getElementById("gm");n.textContent=g>=8?"Top! Jij bent er klaar voor.":g>=6.5?"Goed bezig. Kijk nog even naar je fouten.":g>=5.5?"Voldoende, maar oefen je zwakke punten nog.":"Nog even oefenen: begin bij het Oefenlab.";}
 function boxed(o){return o.g.length>1||(o.g.length===1&&o.p===1);}
 function nkHtml(o){var a=st[cur],v=a.self[o.nr],h=o.model?'<div class="nk"><div class="chk" style="cursor:default"><span><b>Antwoordmodel:</b> '+esc(o.model)+'</span></div></div>':"";
     if(boxed(o)){h+='<div class="nk">'+o.g.map(function(g,i){return '<label class="chk"><input type="checkbox" data-nr="'+o.nr+'" data-g="'+i+'"'+(Array.isArray(v)&&v[i]?" checked":"")+'><span>'+esc(g.t)+'</span><small>'+g.p+' p</small></label>';}).join("")+"</div>";}
@@ -274,9 +325,55 @@ function rekRes(r){var a=st[cur],h='<div class="card q"><div class="n">'+OPG+' '
     h+='</div>';});
   var c=(a.calc||{})[r.nr];if(c&&c.trim())h+='<div class="rk"><div class="muted" style="font-size:13px">Jouw berekening</div><div class="mine">'+esc(c)+'</div></div>';
   return h+'</div>';}
+/* ---------- overzicht per onderwerp en het bestand voor de docent (alleen als toetsen.json onderwerpen heeft) ---------- */
+var LKEY="eco-leerling-v1",STL=["Nog oefenen","Bijna","Gaat goed"];
+function oPts(o){var v=st[cur].self[o.nr];if(boxed(o)){var s=0;if(Array.isArray(v))o.g.forEach(function(g,i){if(v[i])s+=g.p;});return s;}return typeof v==="number"?v:0;}
+function rPts(r){var s=0;r.delen.forEach(function(dl){var q=deelPts(r,dl);s+=q.p+q.ex;dl.velden.forEach(function(f){if(f.type==="open")s+=oPts(f);});});return s;}
+function ovzData(){var m={};D[cur].rek.forEach(function(r){r.delen.forEach(function(dl){var k=dl.ond||r.ond;if(!k||!ONDW[k])return;
+    var x=m[k]=m[k]||{k:k,p:0,max:0,fout:[]},q=deelPts(r,dl),p=q.p+q.ex,mx=dp(dl);dl.velden.forEach(function(f){if(f.type==="open")p+=oPts(f);});
+    x.p+=p;x.max+=mx;if(p<mx)x.fout.push(r.nr+(dl.id||""));});});
+  return Object.keys(ONDW).filter(function(k){return m[k]&&m[k].max;}).map(function(k){var x=m[k];x.pct=x.p/x.max;x.st=x.pct>=0.8?2:x.pct>=0.55?1:0;return x;});}
+function pn(p){return p%1?p.toFixed(1).replace(".",","):String(p);}
+function ovzFill(){var el=document.getElementById("ovzb");if(!el)return;var X=ovzData(),h='<div class="ovrows">';
+  X.forEach(function(x){h+='<div class="ovr s'+x.st+'"><div class="ovt"><b>'+esc(ONDW[x.k].t)+'</b><span class="muted">'+esc(ONDW[x.k].par)+'</span></div><div class="ovn">'+pn(x.p)+' van '+x.max+'<span class="lab">'+STL[x.st]+'</span></div><div class="ovbar" aria-hidden="true"><i style="transform:scaleX('+x.pct.toFixed(3)+')"></i></div></div>';});
+  h+='</div>';var goed=X.filter(function(x){return x.st===2;}),nog=X.filter(function(x){return x.st<2;}).sort(function(a,b){return a.pct-b.pct;});
+  if(goed.length)h+='<h3>Dit kun je al</h3><ul class="ovlist">'+goed.map(function(x){return '<li>'+esc(ONDW[x.k].t)+'</li>';}).join("")+'</ul>';
+  h+='<h3>Dit moet je nog doen</h3>'+(nog.length?'<ul class="ovlist">'+nog.map(function(x){return '<li><b>'+esc(ONDW[x.k].t)+'.</b> '+esc(ONDW[x.k].tip)+' <span class="muted">(Kijk nog eens naar '+OPG.toLowerCase()+' '+x.fout.join(", ")+'.)</span></li>';}).join("")+'</ul>':'<p>Niets! Maak nu een toets met meer sterren.</p>');
+  el.innerHTML=h;}
+function ovzHtml(){if(!Object.keys(ONDW).length||!D[cur].rek.some(function(r){return r.ond;}))return "";var L={};try{L=JSON.parse(localStorage.getItem(LKEY))||{};}catch(e){}
+  return '<div class="card ovz fade"><div class="eyebrow">Jouw overzicht</div><h2>Waar sta je?</h2><p class="muted" style="margin:0">Per onderwerp zie je hoeveel punten je hebt. Kijk eerst de uitlegvragen na, dan klopt je overzicht.</p><div id="ovzb"></div>'+
+    '<div class="send"><h3 style="margin-top:0">Stuur je resultaat naar meneer Boersen</h3><p class="muted" style="margin:0">Vul je naam en klas in en tik op de knop. Kies daarna <b>AirDrop</b> en stuur het bestand naar meneer Boersen. Je krijgt zelf ook het bestand: daarin staat wat je al kunt en wat je nog moet doen.</p>'+
+    '<div class="rowf"><label>Je naam<input id="lnaam" autocomplete="name" value="'+escA(L.naam||"")+'"></label><label>Je klas<input id="lklas" value="'+escA(L.klas||"")+'"></label></div>'+
+    '<button class="btn" id="mkfile">Maak je bestand en deel het</button><p id="sendmsg" class="muted" role="status"></p></div></div>';}
+function bestand(){var naam=document.getElementById("lnaam").value.trim(),klas=document.getElementById("lklas").value.trim(),msg=document.getElementById("sendmsg");
+  if(!naam){msg.textContent="Vul eerst je naam in.";document.getElementById("lnaam").focus();return;}
+  try{localStorage.setItem(LKEY,JSON.stringify({naam:naam,klas:klas}));}catch(e){}
+  var d=D[cur],m=maxPts(cur),p=mcScore()+openScore()+rekScore(),g=gradeOf(p,m),X=ovzData(),nu=new Date(),
+    dat=nu.toLocaleDateString("nl-NL",{day:"numeric",month:"long",year:"numeric"})+" om "+nu.toLocaleTimeString("nl-NL",{hour:"2-digit",minute:"2-digit"}),
+    goed=X.filter(function(x){return x.st===2;}),nog=X.filter(function(x){return x.st<2;}).sort(function(a,b){return a.pct-b.pct;});
+  var kl={0:"#c2484d",1:"#b07a12",2:"#1d8a5a"},h='<!doctype html><html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Resultaat '+esc(d.t)+' · '+esc(naam)+'</title><style>'+
+    'body{font:16px/1.5 -apple-system,Inter,Arial,sans-serif;color:#201a14;background:#f6f0e6;margin:0;padding:24px}main{max-width:760px;margin:auto;background:#fffdf9;border:1px solid #e6dac4;border-radius:18px;padding:24px}'+
+    'h1{font-family:Georgia,serif;color:#1f5f4e;margin:0 0 4px}h2{font-size:19px;color:#1f5f4e;margin:22px 0 6px}table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid #e6dac4;padding:7px 6px;text-align:left;vertical-align:top}'+
+    '.c{font-size:44px;font-weight:700;color:#1f5f4e}.t{display:inline-block;padding:1px 9px;border-radius:99px;color:#fff;font-size:13px}.m{color:#6f6556}li{margin:6px 0}</style></head><body><main>'+
+    '<div class="m">Economie · resultaat oefentoets</div><h1>'+esc(d.t[0].toUpperCase()+d.t.slice(1))+'</h1>'+
+    '<table><tr><th>Naam</th><td>'+esc(naam)+'</td></tr><tr><th>Klas</th><td>'+esc(klas||"-")+'</td></tr><tr><th>Gemaakt op</th><td>'+esc(dat)+'</td></tr><tr><th>Punten</th><td>'+pn(p)+' van '+m+'</td></tr></table>'+
+    '<p style="margin:14px 0 0">Cijfer: <span class="c">'+g.toFixed(1).replace(".",",")+'</span></p>'+
+    '<h2>Per onderwerp</h2><table><tr><th>Onderwerp</th><th>Punten</th><th>Stand</th></tr>'+X.map(function(x){return '<tr><td>'+esc(ONDW[x.k].t)+' <span class="m">'+esc(ONDW[x.k].par)+'</span></td><td>'+pn(x.p)+' van '+x.max+' ('+Math.round(x.pct*100)+'%)</td><td><span class="t" style="background:'+kl[x.st]+'">'+STL[x.st]+'</span></td></tr>';}).join("")+'</table>'+
+    '<h2>Dit kan ik al</h2>'+(goed.length?'<ul>'+goed.map(function(x){return '<li>'+esc(ONDW[x.k].t)+'</li>';}).join("")+'</ul>':'<p class="m">Nog geen onderwerp op "Gaat goed".</p>')+
+    '<h2>Dit moet ik nog doen</h2>'+(nog.length?'<ul>'+nog.map(function(x){return '<li><b>'+esc(ONDW[x.k].t)+'.</b> '+esc(ONDW[x.k].tip)+' <span class="m">Fout of niet af: '+OPG.toLowerCase()+' '+x.fout.join(", ")+'.</span></li>';}).join("")+'</ul>':'<p>Alles gaat goed. Volgende stap: een toets met meer sterren.</p>')+
+    '<h2>Per '+OPG.toLowerCase()+'</h2><table><tr><th>'+OPG+'</th><th>Punten</th></tr>'+d.rek.map(function(r){var q=rPts(r);return '<tr><td>'+r.nr+'. '+esc(r.titel)+'</td><td>'+pn(q)+' van '+r.p+(q<r.p?' ✗':' ✓')+'</td></tr>';}).join("")+'</table>'+
+    '<p class="m" style="font-size:13px;margin-top:18px">Rekenen en keuzes zijn nagekeken met het nakijkblad. De uitlegvragen zijn nagekeken door de AI of door de leerling zelf.</p></main></body></html>';
+  var fn=("Resultaat "+d.t+" - "+naam+(klas?" - "+klas:"")).replace(/[\\/:*?"<>|§]+/g,"").replace(/\s+/g," ").trim()+".html";
+  var file;try{file=new File([h],fn,{type:"text/html"});}catch(e){file=new Blob([h],{type:"text/html"});}
+  var url=URL.createObjectURL(file),dl='<a href="'+url+'" download="'+escA(fn)+'">download het bestand</a>';
+  if(navigator.canShare&&file instanceof File&&navigator.canShare({files:[file]})){
+    navigator.share({files:[file],title:"Resultaat oefentoets"}).then(function(){msg.innerHTML="Gedeeld. Lukt AirDrop niet? Dan kun je ook "+dl+".";},function(){msg.innerHTML="Delen gestopt. Tik opnieuw op de knop, of "+dl+".";});
+  }else{var a=document.createElement("a");a.href=url;a.download=fn;document.body.appendChild(a);a.click();a.remove();
+    msg.innerHTML="Je bestand staat bij je downloads. Open het in Bestanden en deel het met AirDrop. Lukt het niet? Dan kun je ook hier "+dl+".";}}
+app.addEventListener("click",function(e){if(e.target.closest("#mkfile"))bestand();});
 function result(){
   var d=D[cur],a=st[cur],m=maxPts(cur);
-  var h='<a class="muted" href="#" id="home">← Andere toets kiezen</a><div class="card res fade" style="margin-top:16px"><div class="eyebrow">Je cijfer'+(d.open.length?' (voorlopig, tot je de open vragen hebt nagekeken)':'')+'</div><div class="grade" id="gr">-</div><p><b id="pp">0</b> van <b>'+m+'</b> punten'+(d.mc.length?' · meerkeuze '+mcScore()+'/'+d.mc.length:'')+'</p><p class="muted" id="gm" style="margin:0"></p><p class="muted" style="font-size:14px;margin:10px 0 0">Cijfer = punten : '+m+' × 9 + 1.'+(d.mc.length?' Meerkeuze en rekenen zijn nagekeken met het nakijkblad'+(d.open.length?'; bij de open vragen kijkt de AI mee en kun jij de vinkjes nog aanpassen':'')+'.':' Bedragen, procenten en keuzes zijn nagekeken met het nakijkblad van je docent; bij de uitlegvragen kijkt de AI mee en kun jij de vinkjes nog aanpassen.')+' Foute rekenantwoorden: geef jezelf de punten die je berekening waard is.</p></div>'+(d.mc.length?'<h2>Meerkeuze nagekeken</h2>':'');
+  var h='<a class="muted" href="#" id="home">← Andere toets kiezen</a><div class="card res fade" style="margin-top:16px"><div class="eyebrow">Je cijfer'+(d.open.length?' (voorlopig, tot je de open vragen hebt nagekeken)':'')+'</div><div class="grade" id="gr">-</div><p><b id="pp">0</b> van <b>'+m+'</b> punten'+(d.mc.length?' · meerkeuze '+mcScore()+'/'+d.mc.length:'')+'</p><p class="muted" id="gm" style="margin:0"></p><p class="muted" style="font-size:14px;margin:10px 0 0">Cijfer = punten : '+m+' × 9 + 1.'+(d.mc.length?' Meerkeuze en rekenen zijn nagekeken met het nakijkblad'+(d.open.length?'; bij de open vragen kijkt de AI mee en kun jij de vinkjes nog aanpassen':'')+'.':' Bedragen, procenten en keuzes zijn nagekeken met het nakijkblad van je docent; bij de uitlegvragen kijkt de AI mee en kun jij de vinkjes nog aanpassen.')+' Foute rekenantwoorden: geef jezelf de punten die je berekening waard is.</p></div>'+ovzHtml()+(d.mc.length?'<h2>Meerkeuze nagekeken</h2>':'');
   d.mc.forEach(function(q,i){var ok=a.mc[i]===q.j;h+='<div class="card q"><div class="n">Vraag '+(i+1)+(ok?" · goed":(a.mc[i]==null?" · niet beantwoord":" · fout"))+'</div><p>'+esc(q.v)+'</p><div class="opts">';
     a.perm[i].forEach(function(oi,pos){var c=oi===q.j?" right":(a.mc[i]===oi?" wrong":"");h+='<div class="opt'+c+'" style="cursor:default"><span class="l">'+"ABCD"[pos]+'</span><span>'+esc(q.o[oi])+'</span></div>';});
     h+='</div>'+(q.u?'<div class="fb">'+esc(q.u)+'</div>':"")+'</div>';});
@@ -288,7 +385,7 @@ function result(){
   app.innerHTML=h;score();runAI();
 }
 load();
-var m=/[?&]t=(t[1-4])/.exec(location.search);
+var m=/[?&]t=(t[1-9])/.exec(location.search);
 if(m&&D[m[1]])open(m[1]);else home();
 })();
 </script>

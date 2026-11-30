@@ -38,6 +38,8 @@ De docent is het meest tevreden over Economie jaar 2 mavo hoofdstuk 2. Elk nieuw
 2. **Leren: de leeromgeving per paragraaf** (`h.html?p=<pad>&par=2.1`). Hier staat de informatie: de PowerPoint als klikbare dia's met klikstappen, de filmpjes, de begrippenkaarten en "Check jezelf" (de leerdoelen als vragen, één tegelijk). Een stappenbalk (Dia's, Filmpjes, Begrippen, Check jezelf, Oefen) vinkt af wat gedaan is.
 3. **Oefenen: de oefenomgeving** (`economie/<map>/oefen.html`). Hier wordt de stof verwerkt: Overzicht met "Jouw volgende stap", Mijn route (persoonlijke oefenroute), Oefenlab (Begrippen, Leg uit, Welke formule?, Rekentrainer, Quiz, Games) en Oefentoetsen (digitaal met klok en nakijken, plus de Word-versies).
 
+**Jaar 4 draait om de schoolexamens** (sinds 30 nov 2026): op de jaarpagina staan de SE's als brede rijen onder elkaar met hun hoofdstukken erin (`rSeRij` in `economie.js`; een SE met `nr` in `SE` zet dit aan). Een SE-pagina heeft drie delen onder elkaar: leren (de hoofdstukken), oefenen (per hoofdstuk een rij) en het oefen-SE.
+
 De scheiding is de kernregel: informatie staat in de leeromgeving, verwerken en oefenen in de oefenomgeving. Lesstof en filmpjes staan niet in de oefenomgeving, en begrippen oefenen of quizzen staat niet tussen de lesstof. De twee delen gebruiken dezelfde opslag, dus afvinken in het ene telt mee in het andere.
 
 ## 4. Hoe de site is opgebouwd
@@ -57,7 +59,7 @@ index.html                      kaft: kies Economie of Geschiedenis
 │   ├── jaar.html?j=jaar-3&n=mavo   jaar en niveau
 │   ├── h.html?p=<pad>[&par=2.1]    hoofdstukpagina en leeromgeving per paragraaf
 │   ├── <map>/oefen.html, toets.html, data.json, route.json, slides/, bron/
-│   ├── se3/app.html            jaar 4 SE 1 (H1 en H2, map heet nog se3): leeromgeving in de opzet van boekje 1
+│   ├── se3/                    jaar 4 SE 1 (H1 en H2, map heet nog se3): vier oefen-SE's (toets.html); app.html verwijst door naar de SE-pagina
 │   └── apps/                   de oude lesapps van de Google Site (bron voor de bouwscripts)
 ├── losse onderdelen Geschiedenis: toets.html, spotprent.html, spotprent-opdrachten.html,
 │   racer.html, kaart.html, beeldquiz.html, verhaal.html, filmvragen.html, nakijken.html,
@@ -111,8 +113,9 @@ Alles wordt gestuurd vanuit `economie/economie.js` en `economie/data/paginas.jso
 | Jaar 4 mavo H7 "Nederland handelsland" | `j4h7` | ja | ja | nee | 1 |
 | Jaar 4 mavo H8 "Welvaart wereldwijd" | `j4h8` | ja | ja | nee | 1 |
 | Jaar 4 mavo SE H3 + H4 (SE-pagina `jaar-4/se4`) | `se34` | n.v.t. | n.v.t. | nee | 1 (oefen-SE) |
-| Jaar 4 mavo SE H1 + H2 (SE-pagina boven `j4h1`, `j4h2` en `se3`) | `se3` | n.v.t. | n.v.t. | nee | oefen-SE van `se3` |
-| Jaar 4 SE 1 (H1 en H2; map `se3`) | `se3` | eigen `app.html` zoals boekje 1 | in dezelfde app | nee | 4, plus toets op maat |
+| Jaar 4 mavo SE H1 + H2 (SE-pagina boven `j4h1`, `j4h2` en `se3`) | `se3` | n.v.t. | n.v.t. | nee | 4 oefen-SE's |
+| Jaar 4 mavo H0 rekenvaardigheden | `j4h0` | formulepagina | nee | nee | nee |
+| Jaar 4 mavo herhaling H7 + H8 (`jaar-4/se6`) en eindexamen (`jaar-4/eindexamen`) | geen | pagina in SE-opzet boven de hoofdstukken | n.v.t. | nee | nee |
 
 Alle andere hoofdstukken (jaar 2 H3 tot en met H6, jaar 3 mavo H3 tot en met H8, jaar 4 H1 tot en met H8) staan er in de overgangsvorm: de inhoud van de oude Google-pagina in de nieuwe opmaak, soms met een oude lesapp uit `economie/apps/`. De docent wil de oude Google-opzet helemaal weg hebben (besluit van 10 november). Die hoofdstukken moeten dus nog naar de opzet van hoofdstuk 3.
 
@@ -171,7 +174,7 @@ De drie speurtochten hebben elk een eigen Cloudflare Worker (codes, pestkaarten,
 | `economie/bouw-oefen.py <map>` | `oefen.html` en `data.json` (de oefenomgeving) |
 | `economie/bouw-route.py <map>` | `route.json` voor Mijn route (indeling in `SPEC` in het script) |
 | `economie/bouw-toets.py <map>` | `toets.html` uit `bron/toetsen.json` |
-| `economie/bouw-eco.py se3` | `economie/se3/app.html` uit `app.html` en `se3/bron/` |
+| `economie/bouw-eco.py` | vervallen (30 nov 2026): `se3/app.html` is een doorverwijzing naar de SE-pagina |
 
 Volgorde voor een nieuw Economie-hoofdstuk: dia's maken, `bron/` vullen, een regel in `RIJK` (en `CONFIG` in de scripts), dan `bouw-pagina.py` of `maak-lesapp.py`, `bouw-route.py`, `bouw-oefen.py` en `bouw-toets.py`. Pas nooit een gebouwd bestand met de hand aan: pas de bron of het script aan en bouw opnieuw.
 
@@ -199,7 +202,7 @@ De volledige regels staan bovenin `economie/route.js` en in `changelog.md` (11 n
 ### 6.4 Toetsen
 
 - **Digitale oefentoetsen** met klok (overleeft herladen): meerkeuze, bedragen en keuzes kijkt de pagina zelf na, uitlegvragen kijkt de AI na met het antwoordmodel van de docent. Geschiedenis: `toets.html?t=t1|t2|t3` uit `data/toetsen.js`. Economie: `economie/<map>/toets.html`.
-- **Toets op maat**: de leerling kiest onderwerpen en de AI maakt een nieuwe toets, met een controleronde tegen de lesstof. Alleen boekje 1 en Economie SE3.
+- **Toets op maat**: de leerling kiest onderwerpen en de AI maakt een nieuwe toets, met een controleronde tegen de lesstof. Alleen boekje 1. Bij Economie SE 1 is hij op 30 nov 2026 vervallen met de oude leeromgeving; hij komt terug in de nieuwe stijl.
 - **Een oefentoets is geen kopie van het proefwerk.** Hij oefent dezelfde soorten vragen, maar met andere situaties en met extra onderwerpen die niet per se in het proefwerk komen. Nooit het proefwerk met andere getallen.
 
 ### 6.5 De AI-nakijker

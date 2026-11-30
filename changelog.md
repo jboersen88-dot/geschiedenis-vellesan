@@ -1,3 +1,25 @@
+## 2026-11-30 · Economie jaar 4: de schoolexamens voorop, oude leeromgeving SE 1 eruit
+
+Opdracht van de docent (stap 1): de jaar 4-pagina en de SE-pagina's mooier, de SE's onder elkaar in plaats van in een groen blok, de online oefentoetsen anders, en alles uit de oude Google-opzet weg.
+
+- **Jaarpagina 4 mavo** (`jaar.html?j=jaar-4&n=mavo`): het jaar draait nu om de schoolexamens. Bovenaan staan SE 1, SE 2 en SE 3 als brede rijen onder elkaar, elk met zijn hoofdstukken erin (direct aan te tikken) en de knoppen "Open SE" en "Oefen-SE maken". Daaronder het eindexamen (met hoofdstuk 7 en 8) en de rekenvaardigheden. Het losse raster met acht hoofdstukken is weg: elk hoofdstuk staat nu één keer, bij zijn SE.
+- **SE-pagina's** (alle zes, ook jaar 3): het groene blok met genummerde tegels is weg. Deel 2 "Oefenen" is een lijst met per hoofdstuk één rij (Oefenen, Oefentoets). Deel 3 is het oefen-SE als groot slotblok.
+- **Oude leeromgeving SE 1** (`se3/app.html`, de opzet van boekje 1 met tabs): vervangen door een doorverwijzing naar de SE-pagina. Oude links blijven werken (`#toets` gaat naar het oefen-SE, `#lab` naar het oefenen). `bouw-eco.py` bouwt niet meer en stopt met een melding.
+- **Online oefentoetsen** (alle 29 `toets.html`, via `bouw-toets.py`): nieuw keuzescherm. Per toets een kaart met nummer of sterren, het niveau, punten, minuten en aantal vragen. De toets die aan de beurt is, is gemarkeerd. Bij een gemaakte toets staat het cijfer, bij een halve toets "Bezig". De dubbele titel ("Oefentoets 1-ster oefentoets") is weg. De toetsen van SE 1 heten nu "Oefen-SE 1" tot en met "Oefen-SE 4" en de teruglink gaat naar de SE-pagina.
+- **Rekenvaardigheden jaar 4** (`jaar-4/hoofdstuk-0-rekenvaardigheden`): van een pagina met Drive-bestanden en Nearpod naar de formulepagina zoals jaar 3 (`j4h0/data.json`): keuzehulp, formulekaart, de acht instructiefilms, de rekentraining met antwoorden.
+- **Herhaling H7 + H8** (`jaar-4/se6`) en **Eindexamen** (`jaar-4/eindexamen`): de Nearpod-links zijn weg. Het zijn nu pagina's in dezelfde opzet met de hoofdstukken in de nieuwe leer- en oefenomgeving. De herhalingspagina staat niet meer los op de jaarpagina (hoofdstuk 7 en 8 staan bij het eindexamen); het adres werkt nog.
+
+**Keuzes**
+- De **toets op maat met AI** zat alleen in de oude leeromgeving van SE 1 en is nu niet meer bereikbaar. Hij komt terug in de nieuwe stijl, samen met het nakijken per vraag (stap 2).
+- Het gecombineerde oefenlab van H1 en H2 samen is vervallen: oefenen gaat per hoofdstuk in de nieuwe oefenomgeving. De voortgang uit de oude leeromgeving staat nog op het apparaat, maar is niet meer zichtbaar.
+- Niets verwijderd: `se3/slides`, `se3/bron`, `bouw-eco.py` en de oude gegevens in `data/paginas.json` staan er nog.
+- Formulepagina jaar 4: de formules komen uit de hoofdstukken (`j4h1`-`j4h3/bron/reken.js`) en de formulepagina van jaar 3. De rekenvoorbeelden heb ik zelf gemaakt.
+- Jaar 3 en jaar 2 houden hun hoofdstukkenraster; alleen het blok met de SE's heeft daar de nieuwe rijen.
+
+**Getest**: vragencheck (5.045 vragen), linkcheck (935 links) en a11ycheck op 0. Chromium op 375, 820 en 1280 px, licht en donker, zonder consolefouten en zonder horizontaal scrollen: jaarpagina 4, 3 en 2, de SE-pagina's van jaar 4 en SE H1 + H3 van jaar 3, eindexamen, herhaling, rekenvaardigheden, de doorverwijzing, en een oefen-SE van start tot cijfer (ook "Bezig" en het cijfer op het keuzescherm).
+**Niet getest**: echte iPad; de AI-nakijker (de Worker is vanuit de testomgeving niet bereikbaar); de Drive-films van de formulepagina.
+**Controleren**: of de formules en voorbeelden op de formulepagina jaar 4 kloppen; of het klopt dat hoofdstuk 7 en 8 alleen bij het eindexamen horen; of de Nearpod-links echt weg mogen.
+
 ## 2026-11-27 · Open dag: Missie Vellesan live, met icoon voor het beginscherm
 
 - Missie Vellesan staat live op het bestaande adres (`rondleiding/`), zodat collega's hem kunnen testen.
