@@ -59,7 +59,7 @@ index.html                      kaft: kies Economie of Geschiedenis
 │   ├── jaar.html?j=jaar-3&n=mavo   jaar en niveau
 │   ├── h.html?p=<pad>[&par=2.1]    hoofdstukpagina en leeromgeving per paragraaf
 │   ├── <map>/oefen.html, toets.html, data.json, route.json, slides/, bron/
-│   ├── se3/                    jaar 4 SE 1 (H1 en H2, map heet nog se3): vier oefen-SE's (toets.html); app.html verwijst door naar de SE-pagina
+│   ├── se3/                    jaar 4 SE 1 (H1 en H2, map heet nog se3): vier oefen-SE's en de toets op maat (toets.html); app.html verwijst door naar de SE-pagina
 │   └── apps/                   de oude lesapps van de Google Site (bron voor de bouwscripts)
 ├── losse onderdelen Geschiedenis: toets.html, spotprent.html, spotprent-opdrachten.html,
 │   racer.html, kaart.html, beeldquiz.html, verhaal.html, filmvragen.html, nakijken.html,
@@ -202,7 +202,7 @@ De volledige regels staan bovenin `economie/route.js` en in `changelog.md` (11 n
 ### 6.4 Toetsen
 
 - **Digitale oefentoetsen** met klok (overleeft herladen): meerkeuze, bedragen en keuzes kijkt de pagina zelf na, uitlegvragen kijkt de AI na met het antwoordmodel van de docent. Geschiedenis: `toets.html?t=t1|t2|t3` uit `data/toetsen.js`. Economie: `economie/<map>/toets.html`.
-- **Toets op maat**: de leerling kiest onderwerpen en de AI maakt een nieuwe toets, met een controleronde tegen de lesstof. Alleen boekje 1. Bij Economie SE 1 is hij op 30 nov 2026 vervallen met de oude leeromgeving; hij komt terug in de nieuwe stijl.
+- **Toets op maat**: de leerling kiest onderwerpen en de AI maakt een nieuwe toets, met een controleronde tegen de lesstof. In boekje 1, en bij Economie jaar 4 SE 1 op het keuzescherm van het oefen-SE (`economie/se3/toets.html`, instelling `maat` in `bouw-toets.py`, 24 onderwerpen, vak `eco4`).
 - **Een oefentoets is geen kopie van het proefwerk.** Hij oefent dezelfde soorten vragen, maar met andere situaties en met extra onderwerpen die niet per se in het proefwerk komen. Nooit het proefwerk met andere getallen.
 
 ### 6.5 De AI-nakijker

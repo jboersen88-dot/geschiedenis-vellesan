@@ -130,6 +130,22 @@ input.num:focus{border-color:var(--teal);outline:none}
 .tcijfer{display:grid;place-items:center;width:54px;height:54px;border-radius:50%;border:2px solid var(--ok);font:700 19px Inter,sans-serif;font-variant-numeric:tabular-nums;color:var(--ok)}
 .tbezig{font-size:12.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--berry)}
 .tnoot{margin:18px 2px 0;font-size:13.5px;color:var(--muted)}
+.tmaat{margin-top:34px;padding:24px;border-radius:22px}.tmaat h2{margin:6px 0 8px;font-size:28px}.tmaat>p{margin:0 0 14px;max-width:52ch}.tmaat>.btn{margin-bottom:14px}
+.tmblokken{display:grid;gap:10px}.tmblok{border:1.5px solid var(--line);border-radius:16px;overflow:hidden}
+.tmblok summary{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:52px;padding:8px 16px;cursor:pointer;list-style:none}.tmblok summary::-webkit-details-marker{display:none}
+.tmblok summary b{font:700 18px Fraunces,Georgia,serif;color:var(--green)}.tmblok summary span{font-size:13.5px}
+.tmblok summary::after{content:"+";font:700 20px Inter,sans-serif;color:var(--muted)}.tmblok[open] summary::after{content:"−"}.tmblok summary span{margin-left:auto}
+.tmlijst{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:2px 14px;padding:4px 12px 12px}
+.tmlijst label{display:flex;gap:10px;align-items:center;min-height:44px;padding:4px 6px;border-radius:10px;cursor:pointer;font-size:15px}
+.tmlijst input{width:22px;height:22px;flex:none;accent-color:var(--green)}
+.tmrij{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:16px}.tmrij label{font-weight:600;font-size:15px}
+.tmrij select{min-height:44px;border:2px solid var(--line);border-radius:12px;padding:6px 12px;font:16px Inter,sans-serif;background:var(--card);color:var(--ink)}.tmrij .btn{margin-left:auto}
+#mFout{margin:10px 0 0;font-weight:600;color:var(--berry)}#mFout:empty{display:none}
+.tmwacht{margin-top:40px;padding:40px 24px;text-align:center}.tmdots{display:flex;gap:8px;justify-content:center;margin-bottom:14px}
+.tmdots i{width:12px;height:12px;border-radius:50%;background:var(--coral);animation:tmd 1.2s ease-in-out infinite}.tmdots i:nth-child(2){animation-delay:.15s}.tmdots i:nth-child(3){animation-delay:.3s}
+@keyframes tmd{0%,80%,100%{opacity:.3;transform:scale(.8)}40%{opacity:1;transform:scale(1)}}
+@media(prefers-reduced-motion:reduce){.tmdots i{animation:none}}
+@media(max-width:600px){.tmaat{padding:18px}.tmrij .btn{margin-left:0;flex:1 1 100%}}
 @media(max-width:600px){.pk{grid-template-columns:auto minmax(0,1fr);padding:16px}.pk .tnr{min-width:50px;height:50px;font-size:24px;border-radius:14px}.pk .tnr.st{width:50px;font-size:12px}.tkant{grid-column:1/-1;justify-content:space-between;flex-direction:row-reverse}.pk .go{flex:1;justify-content:center}.tcijfer{width:46px;height:46px;font-size:16px}}
 </style>
 </head>
@@ -163,7 +179,7 @@ function cap(t){return t.charAt(0).toUpperCase()+t.slice(1);}
 function cijferVan(k){var c=cur,g=null;try{cur=k;g=gradeOf(mcScore()+openScore()+rekScore(),maxPts(k));}catch(e){}cur=c;return g;}
 function home(){
   clearInterval(timer);cur=null;
-  var ks=Object.keys(D),eerste=ks.filter(function(k){return !st[k];})[0],bezig=ks.filter(function(k){return st[k]&&!st[k].done;})[0];
+  var ks=Object.keys(D).filter(function(k){return k!=="maat";}),eerste=ks.filter(function(k){return !st[k];})[0],bezig=ks.filter(function(k){return st[k]&&!st[k].done;})[0];
   var h='<div class="ttop"><a class="tbrand" href="../../index.html" aria-label="Meneer Boersen, naar de homepage">Meneer <span>Boersen</span></a><a class="tterug" href="oefen.html#toets">← Terug naar de oefenomgeving</a></div>'
     +'<header class="thero"><div class="eyebrow">Economie jaar 4 mavo · hoofdstuk 8</div><h1>Oefentoetsen</h1><p>Maak de toets zonder boek. Je rekenmachine mag. De site kijkt meteen na.</p><ul class="tregels"><li>Zonder boek</li><li>Met klok</li><li>Direct nagekeken</li></ul></header><div class="pick">';
   ks.forEach(function(k,i){var d=D[k],a=st[k],ster=+(/^(\d)-ster/.exec(d.t)||[0,0])[1],nm=d.t.replace(/^\d-ster\s+/,"");
@@ -176,8 +192,10 @@ function home(){
       +'<span class="ttx"><b>'+esc(nm)+'</b>'+(ster?'<span class="tster">'+ster+(ster>1?" sterren":" ster")+'</span>':"")+(chips.length?'<span class="tchips">'+chips.join("")+'</span>':"")
       +'<small>'+maxPts(k)+' punten · '+d.min+' minuten · '+nv+' vragen</small></span>'
       +'<span class="tkant">'+stand+'<span class="go">'+(a?(a.done?"Bekijk resultaat":"Ga verder"):"Start")+' <i aria-hidden="true">→</i></span></span></button>';});
-  app.innerHTML=h+'</div><p class="tnoot">Je antwoorden blijven op dit apparaat bewaard.</p>';
+  app.innerHTML=h+'</div>'+maatKaart()+'<p class="tnoot">Je antwoorden blijven op dit apparaat bewaard.</p>';
 }
+function maatKaart(){return "";}
+function maatLaad(){}
 app.addEventListener("click",function(e){
   var p=e.target.closest(".pk");if(p){open(p.dataset.k);return;}
   var o=e.target.closest(".opt");if(o&&!o.disabled){var q=+o.dataset.q;st[cur].mc[q]=+o.dataset.i;save();
@@ -245,13 +263,13 @@ function rekEx(r){var h='<div class="card q"><div class="n">'+OPG+' '+r.nr+' · 
   return h+'<div class="rk"><label class="muted" style="font-size:13.5px" for="rc-'+r.nr+'">Je berekening (mag ook op papier; hier wordt niets mee nagekeken)</label><textarea class="s" id="rc-'+r.nr+'" data-c="'+r.nr+'">'+esc((st[cur].calc||{})[r.nr]||"")+'</textarea></div></div>';}
 function exam(){
   var d=D[cur],a=st[cur],n=0;
-  var h='<div class="bar"><span class="t" id="clk">--:--</span><div class="pr"><i id="pr"></i></div><small id="pn"></small></div><div class="eyebrow" style="margin-top:18px">Oefentoets</div><h1>'+esc(d.t.replace("Oefentoets ","Toets "))+'</h1><p class="muted">'+maxPts(cur)+' punten · '+d.min+' minuten · zonder boek, een rekenmachine mag.'+(d.mc.length?' Meerkeuze: kies één antwoord.':'')+(d.open.length?' Open vragen: schrijf in hele zinnen.':'')+(d.mc.length?' '+REK+': vul bij bedragen en procenten alleen je antwoord in':' Bedragen en procenten: vul alleen je antwoord in')+', met een komma (bijvoorbeeld 12,50).'+(d.mc.length?'':' Uitlegvragen: schrijf in hele zinnen.')+'</p>'+(d.mc.length?'<h2>Deel A · Meerkeuze</h2>':'');
+  var h='<div class="bar"><span class="t" id="clk">--:--</span><div class="pr"><i id="pr"></i></div><small id="pn"></small></div><div class="eyebrow" style="margin-top:18px">Oefentoets</div><h1>'+esc(d.t.replace("Oefentoets ","Toets "))+'</h1><p class="muted">'+maxPts(cur)+' punten · '+d.min+' minuten · zonder boek, een rekenmachine mag.'+(d.mc.length?' Meerkeuze: kies één antwoord.':'')+(d.open.length?' Open vragen: schrijf in hele zinnen.':'')+(d.rek.length?(d.mc.length?' '+REK+': vul bij bedragen en procenten alleen je antwoord in':' Bedragen en procenten: vul alleen je antwoord in')+', met een komma (bijvoorbeeld 12,50).':'')+(d.mc.length?'':' Uitlegvragen: schrijf in hele zinnen.')+'</p>'+(d.mc.length?'<h2>Deel A · Meerkeuze</h2>':'');
   d.mc.forEach(function(q,i){n++;h+='<div class="card q fade" style="animation-delay:'+Math.min(i,8)*30+'ms"><div class="n">Vraag '+n+' · 1 punt</div><p>'+esc(q.v)+'</p><div class="opts" role="radiogroup" aria-label="Antwoorden">';
     a.perm[i].forEach(function(oi,pos){h+='<button class="opt" role="radio" aria-checked="'+(a.mc[i]===oi)+'" data-q="'+i+'" data-i="'+oi+'"><span class="l">'+"ABCD"[pos]+'</span><span>'+esc(q.o[oi])+'</span></button>';});
     h+="</div></div>";});
   if(d.open.length){h+='<h2>Deel B · Open vragen</h2>';
     d.open.forEach(function(o){h+='<div class="card q"><div class="n">Vraag '+o.nr+' · '+o.p+' punt'+(o.p>1?"en":"")+'</div>'+(o.b?bronHtml(o.b):"")+'<p>'+qtext(o.v)+'</p><textarea data-o="'+o.nr+'" aria-label="Antwoord vraag '+o.nr+'" placeholder="Typ hier je antwoord">'+esc(a.open[o.nr]||"")+'</textarea></div>';});}
-  if(d.mc.length)h+='<h2>Deel '+(d.open.length?"C":"B")+' · '+REK+'</h2>';
+  if(d.mc.length&&d.rek.length)h+='<h2>Deel '+(d.open.length?"C":"B")+' · '+REK+'</h2>';
   d.rek.forEach(function(r){h+=rekEx(r);});
   h+='<div class="stick"><button class="btn" id="hand">Inleveren en nakijken</button></div>';
   app.innerHTML=h;prog();clearInterval(timer);tick();timer=setInterval(tick,1000);
@@ -373,18 +391,18 @@ function bestand(){var naam=document.getElementById("lnaam").value.trim(),klas=d
 app.addEventListener("click",function(e){if(e.target.closest("#mkfile"))bestand();});
 function result(){
   var d=D[cur],a=st[cur],m=maxPts(cur);
-  var h='<a class="muted" href="#" id="home">← Andere toets kiezen</a><div class="card res fade" style="margin-top:16px"><div class="eyebrow">Je cijfer'+(d.open.length?' (voorlopig, tot je de open vragen hebt nagekeken)':'')+'</div><div class="grade" id="gr">-</div><p><b id="pp">0</b> van <b>'+m+'</b> punten'+(d.mc.length?' · meerkeuze '+mcScore()+'/'+d.mc.length:'')+'</p><p class="muted" id="gm" style="margin:0"></p><p class="muted" style="font-size:14px;margin:10px 0 0">Cijfer = punten : '+m+' × 9 + 1.'+(d.mc.length?' Meerkeuze en rekenen zijn nagekeken met het nakijkblad'+(d.open.length?'; bij de open vragen kijkt de AI mee en kun jij de vinkjes nog aanpassen':'')+'.':' Bedragen, procenten en keuzes zijn nagekeken met het nakijkblad van je docent; bij de uitlegvragen kijkt de AI mee en kun jij de vinkjes nog aanpassen.')+' Foute rekenantwoorden: geef jezelf de punten die je berekening waard is.</p></div>'+ovzHtml()+(d.mc.length?'<h2>Meerkeuze nagekeken</h2>':'');
+  var h='<a class="muted" href="#" id="home">← Andere toets kiezen</a><div class="card res fade" style="margin-top:16px"><div class="eyebrow">Je cijfer'+(d.open.length?' (voorlopig, tot je de open vragen hebt nagekeken)':'')+'</div><div class="grade" id="gr">-</div><p><b id="pp">0</b> van <b>'+m+'</b> punten'+(d.mc.length?' · meerkeuze '+mcScore()+'/'+d.mc.length:'')+'</p><p class="muted" id="gm" style="margin:0"></p><p class="muted" style="font-size:14px;margin:10px 0 0">Cijfer = punten : '+m+' × 9 + 1.'+(d.maat?' De meerkeuze is nagekeken; bij de open vragen kijkt de AI mee en kun jij de vinkjes nog aanpassen.':d.mc.length?' Meerkeuze en rekenen zijn nagekeken met het nakijkblad'+(d.open.length?'; bij de open vragen kijkt de AI mee en kun jij de vinkjes nog aanpassen':'')+'.':' Bedragen, procenten en keuzes zijn nagekeken met het nakijkblad van je docent; bij de uitlegvragen kijkt de AI mee en kun jij de vinkjes nog aanpassen.')+(d.rek.length?' Foute rekenantwoorden: geef jezelf de punten die je berekening waard is.':'')+(d.maat?' De AI heeft deze vragen gemaakt. Klopt een vraag niet? Zeg het tegen je docent.':'')+'</p></div>'+ovzHtml()+(d.mc.length?'<h2>Meerkeuze nagekeken</h2>':'');
   d.mc.forEach(function(q,i){var ok=a.mc[i]===q.j;h+='<div class="card q"><div class="n">Vraag '+(i+1)+(ok?" · goed":(a.mc[i]==null?" · niet beantwoord":" · fout"))+'</div><p>'+esc(q.v)+'</p><div class="opts">';
     a.perm[i].forEach(function(oi,pos){var c=oi===q.j?" right":(a.mc[i]===oi?" wrong":"");h+='<div class="opt'+c+'" style="cursor:default"><span class="l">'+"ABCD"[pos]+'</span><span>'+esc(q.o[oi])+'</span></div>';});
     h+='</div>'+(q.u?'<div class="fb">'+esc(q.u)+'</div>':"")+'</div>';});
   if(d.open.length){h+='<h2>Open vragen nakijken</h2>';
     d.open.forEach(function(o){h+='<div class="card q"><div class="n">Vraag '+o.nr+' · '+o.p+' punt'+(o.p>1?"en":"")+'</div>'+(o.b?bronHtml(o.b):"")+'<p>'+qtext(o.v)+'</p>'+openRes(o)+'</div>';});}
-  h+='<h2>'+(d.mc.length?REK+' nagekeken':'Je antwoorden nagekeken')+'</h2>';
+  if(d.rek.length)h+='<h2>'+(d.mc.length?REK+' nagekeken':'Je antwoorden nagekeken')+'</h2>';
   d.rek.forEach(function(r){h+=rekRes(r);});
   h+='<div style="margin-top:26px;display:flex;gap:10px;flex-wrap:wrap"><button class="btn ghost" id="again">Deze toets opnieuw maken</button><a class="btn" href="'+LAB+'">Oefen verder in het Oefenlab</a></div>';
   app.innerHTML=h;score();runAI();
 }
-load();
+load();maatLaad();
 var m=/[?&]t=(t[1-9])/.exec(location.search);
 if(m&&D[m[1]])open(m[1]);else home();
 })();

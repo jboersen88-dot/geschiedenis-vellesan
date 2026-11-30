@@ -1,3 +1,23 @@
+## 2026-11-30 · Economie SE 1: het materiaal uit de oude leeromgeving terug, geordend
+
+Vraag van de docent: in de oude leeromgeving van SE 1 (`se3/app.html`) zat veel bruikbaar materiaal. Hergebruik wat kan, orden het, en laat leerlingen zien wat ze kunnen gebruiken en waarom.
+
+Wat erin zat en waar het nu staat:
+- **Begrippen, sorteeroefeningen, rekentrainer, films en dia's**: stonden al in de nieuwe hoofdstukken 1 en 2. Niets dubbel gezet.
+- **40 quizvragen** (5 per paragraaf) die alleen in de oude leeromgeving stonden: toegevoegd aan de quiz van hoofdstuk 1 en 2 (`j4h1/bron/lesapp.json`, `j4h2/bron/lesapp.json`; nu 150 en 155 vragen).
+- **Papieren werk** (4 opdrachten en 4 oefen-SE's, elk met nakijkblad, op Google Drive): staat op de SE 1-pagina onder "Ik oefen liever op papier", ingeklapt.
+- **Toets op maat met AI**: terug, op het keuzescherm van het oefen-SE (`se3/toets.html`, via `bouw-toets.py`, instelling `maat`). De leerling kiest uit 24 onderwerpen van H1 en H2 en 8, 12 of 16 meerkeuzevragen; de AI maakt daar 2 open vragen bij. De toets loopt door hetzelfde scherm als de oefen-SE's (klok, nakijken, cijfer, verbeteren met feedback). Nieuwe opslag: `gs-eco-se3-maat-v1`. Zonder Worker verschijnt de kaart niet; lukt het maken niet, dan staat er een melding en blijven de oefen-SE's bruikbaar.
+
+**Geordend met een keuzehulp.** Deel 2 van de SE 1-pagina heet nu "Wat heb jij nodig?" met vier rijen. Elke rij zegt in de woorden van de leerling waarvoor hij is: "Ik ken de stof nog niet goed." (begrippen, quiz, games), "Rekenen gaat nog niet goed." (rekentrainer en alle formules), "Kan ik dit hoofdstuk al?" (oefentoets per hoofdstuk) en "Ik oefen liever op papier." De andere SE-pagina's krijgen dezelfde keuzehulp (zonder papier, dat is er daar niet).
+
+**Keuzes**
+- De voortgangsring, het gecombineerde oefenlab en de voortgangscode van de oude leeromgeving komen niet terug: de hoofdstukken hebben hun eigen route en voortgang.
+- De toets op maat heeft geen rekenopgaven (de Worker maakt meerkeuze en open vragen). Rekenen oefent de leerling in de rekentrainer.
+
+**Getest**: vragencheck (5.125 vragen), linkcheck en a11ycheck op 0. Chromium op 375, 820 en 1280 px, licht en donker, zonder consolefouten: de SE 1-pagina, en de toets op maat van kiezen tot cijfer met een nagebootste Worker (ook de melding als de Worker niet antwoordt, en terugkomen na herladen).
+**Niet getest**: de toets op maat met de echte Worker (niet bereikbaar vanuit de testomgeving; de aanvraag is dezelfde als in de oude leeromgeving); echte iPad; de Drive-links van het papieren werk.
+**Controleren**: maak één toets op maat op de live site; open een paar papieren opdrachten.
+
 ## 2026-11-30 · Economie jaar 4: de schoolexamens voorop, oude leeromgeving SE 1 eruit
 
 Opdracht van de docent (stap 1): de jaar 4-pagina en de SE-pagina's mooier, de SE's onder elkaar in plaats van in een groen blok, de online oefentoetsen anders, en alles uit de oude Google-opzet weg.
@@ -10,7 +30,7 @@ Opdracht van de docent (stap 1): de jaar 4-pagina en de SE-pagina's mooier, de S
 - **Herhaling H7 + H8** (`jaar-4/se6`) en **Eindexamen** (`jaar-4/eindexamen`): de Nearpod-links zijn weg. Het zijn nu pagina's in dezelfde opzet met de hoofdstukken in de nieuwe leer- en oefenomgeving. De herhalingspagina staat niet meer los op de jaarpagina (hoofdstuk 7 en 8 horen bij jaar 3); het adres werkt nog.
 
 **Keuzes**
-- De **toets op maat met AI** zat alleen in de oude leeromgeving van SE 1 en is nu niet meer bereikbaar. Hij komt terug in de nieuwe stijl, samen met het nakijken per vraag (stap 2).
+- De **toets op maat met AI** zat alleen in de oude leeromgeving van SE 1. Hij staat nu bij het oefen-SE (zie het stuk hierboven).
 - Het gecombineerde oefenlab van H1 en H2 samen is vervallen: oefenen gaat per hoofdstuk in de nieuwe oefenomgeving. De voortgang uit de oude leeromgeving staat nog op het apparaat, maar is niet meer zichtbaar.
 - Niets verwijderd: `se3/slides`, `se3/bron`, `bouw-eco.py` en de oude gegevens in `data/paginas.json` staan er nog.
 - Formulepagina jaar 4: de formules komen uit de hoofdstukken (`j4h1`-`j4h3/bron/reken.js`) en de formulepagina van jaar 3. De rekenvoorbeelden heb ik zelf gemaakt.
