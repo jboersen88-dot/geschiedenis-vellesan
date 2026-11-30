@@ -1,0 +1,143 @@
+[
+ {
+  "par": "1.2",
+  "film": "1EN_S_SEca6zPTW3gp4XepzGCes8qs4-y",
+  "k": "Instructiefilm",
+  "t": "Welke formule gebruik je?",
+  "d": "De drie basisformules voor procenten, met een stappenplan om de juiste te kiezen.",
+  "lab": "formule",
+  "mode": "",
+  "btn": "Oefen: welke formule?"
+ },
+ {
+  "par": "1.3",
+  "k": "Uitleg in stappen",
+  "t": "Rekenen met indexcijfers",
+  "d": "Wat is een indexcijfer en hoe reken je ermee? Tik stap voor stap door de uitleg van meneer Boersen.",
+  "lab": "reken",
+  "mode": "index",
+  "btn": "Oefen: indexcijfer",
+  "stappen": [
+   {
+    "kop": "Wat is een indexcijfer?",
+    "b": [
+     [
+      "p",
+      "Een indexcijfer vergelijkt een getal met een basisjaar."
+     ],
+     [
+      "p",
+      "Het basisjaar is altijd 100."
+     ],
+     [
+      "schaal",
+      [
+       [
+        "8% daling",
+        "92"
+       ],
+       [
+        "basisjaar",
+        "100"
+       ],
+       [
+        "6% stijging",
+        "106"
+       ]
+      ]
+     ]
+    ]
+   },
+   {
+    "kop": "Boven of onder de 100?",
+    "b": [
+     [
+      "p",
+      "Boven de 100: een stijging ten opzichte van het basisjaar."
+     ],
+     [
+      "p",
+      "Onder de 100: een daling ten opzichte van het basisjaar."
+     ],
+     [
+      "klein",
+      "Het basisjaar is het jaar waarmee je vergelijkt. Vorig jaar verdiende je € 4,50 per uur, nu € 5,00. Je vergelijkt met vorig jaar, dus vorig jaar is het basisjaar."
+     ]
+    ]
+   },
+   {
+    "kop": "De formule",
+    "b": [
+     [
+      "p",
+      "Schrijf eerst de formule op:"
+     ],
+     [
+      "f",
+      "Indexcijfer = (nieuw getal : getal in het basisjaar) × 100"
+     ],
+     [
+      "klein",
+      "Zoek dus eerst uit welk jaar het basisjaar is."
+     ]
+    ]
+   },
+   {
+    "kop": "Voorbeeld: een telefoon",
+    "b": [
+     [
+      "p",
+      "Vorig jaar kostte een iPhone 7 € 460. Nu kost hij € 370."
+     ],
+     [
+      "ol",
+      [
+       "Basisjaar: vorig jaar (€ 460).",
+       "Invullen: (370 : 460) × 100 = 80,4",
+       "Onder de 100, dus een daling.",
+       "100 − 80,4 = 19,6% goedkoper."
+      ]
+     ]
+    ]
+   },
+   {
+    "kop": "Elk jaar kan het basisjaar zijn",
+    "b": [
+     [
+      "p",
+      "Een biertje in Amsterdam kostte in 2012 € 3,20 en in 2013 € 3,28. Basisjaar: 2012."
+     ],
+     [
+      "f",
+      "(3,28 : 3,20) × 100 = 102,5"
+     ],
+     [
+      "klein",
+      "Neem je 2014 als basisjaar (€ 3,40)? Dan komen 2012 en 2013 onder de 100, want die prijzen waren lager."
+     ]
+    ]
+   },
+   {
+    "kop": "Andersom: van indexcijfer naar bedrag",
+    "b": [
+     [
+      "f",
+      "Bedrag = (indexcijfer : 100) × bedrag in het basisjaar"
+     ],
+     [
+      "p",
+      "In 2012 (basisjaar) kost iets € 270. Het indexcijfer van 2013 is 109."
+     ],
+     [
+      "f",
+      "(109 : 100) × 270 = € 294,30"
+     ],
+     [
+      "klein",
+      "Let op: 109 is geen bedrag in euro's, maar een indexcijfer."
+     ]
+    ]
+   }
+  ]
+ }
+]
