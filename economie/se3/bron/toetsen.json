@@ -359,390 +359,304 @@
   "rek_basis": [
    {
     "nr": 1,
-    "titel": "Koopkracht van Mila",
-    "tekst": "Mila verdient €1.850 per maand. Haar loon stijgt met 2,3%. De inflatie is dat jaar 1,6%.",
+    "titel": "Welk soort inkomen?",
+    "tekst": "Een primair inkomen verdien je zelf, met werk of met bezit. Een overdrachtsinkomen krijg je zonder dat je er iets voor terug doet. Kies bij elke situatie.",
     "delen": [
      {
-      "id": "a",
-      "v": "Bereken haar nieuwe maandloon (2 decimalen).",
-      "velden": [
-       {
-        "type": "num",
-        "ans": [
-         1892.55
-        ],
-        "p": 2,
-        "eenh": "€",
-        "tol": 0.005
-       }
-      ],
-      "uitw": [
-       "1.850 × 1,023 = €1.892,55",
-       "2 p: 1 p voor de factor 1,023 en 1 p voor het antwoord"
-      ]
-     },
-     {
-      "id": "b",
-      "v": "Bereken het verschil tussen haar loonstijging en de inflatie, in procentpunten.",
-      "velden": [
-       {
-        "type": "num",
-        "ans": [
-         0.7
-        ],
-        "p": 1,
-        "eenh": "procentpunt",
-        "tol": 0.005
-       }
-      ],
-      "uitw": [
-       "2,3 − 1,6 = 0,7 procentpunt"
-      ]
-     },
-     {
-      "id": "c",
-      "v": "Neemt haar koopkracht toe of af?",
+      "id": "",
+      "v": "Welk soort inkomen is het?",
       "velden": [
        {
         "type": "keuze",
         "opties": [
-         "Toe",
-         "Af"
+         "Primair inkomen",
+         "Overdrachtsinkomen"
+        ],
+        "j": 1,
+        "p": 1,
+        "label": "Daan krijgt elke maand zakgeld van zijn ouders."
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Primair inkomen",
+         "Overdrachtsinkomen"
         ],
         "j": 0,
-        "p": 1
-       }
-      ],
-      "uitw": [
-       "Haar koopkracht neemt toe, want haar loon stijgt harder dan de prijzen."
-      ]
-     },
-     {
-      "id": "d",
-      "v": "Bereken hoeveel euro haar loon in totaal stijgt (2 decimalen).",
-      "velden": [
-       {
-        "type": "num",
-        "ans": [
-         42.55
-        ],
         "p": 1,
-        "eenh": "€",
-        "tol": 0.005
+        "label": "Fatima krijgt loon van haar bijbaan bij de bakker."
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Primair inkomen",
+         "Overdrachtsinkomen"
+        ],
+        "j": 1,
+        "p": 1,
+        "label": "Opa Henk krijgt AOW."
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Primair inkomen",
+         "Overdrachtsinkomen"
+        ],
+        "j": 0,
+        "p": 1,
+        "label": "Iris verhuurt een garagebox en krijgt elke maand huur."
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Primair inkomen",
+         "Overdrachtsinkomen"
+        ],
+        "j": 1,
+        "p": 1,
+        "label": "Mevrouw Bos krijgt kinderbijslag."
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Primair inkomen",
+         "Overdrachtsinkomen"
+        ],
+        "j": 0,
+        "p": 1,
+        "label": "Ruben krijgt dividend op zijn aandelen."
        }
       ],
       "uitw": [
-       "1.892,55 − 1.850 = €42,55 (of 1.850 × 0,023 = €42,55)"
+       "Zelf verdiend met werk (loon, winst) of bezit (huur, rente, dividend) = primair inkomen.",
+       "Gekregen zonder tegenprestatie (zakgeld, uitkering, toeslag) = overdrachtsinkomen."
       ]
      }
     ],
-    "p": 5
+    "ond": "inkomen",
+    "kalc": false,
+    "p": 6
    },
    {
     "nr": 2,
-    "titel": "Indexcijfer van brood",
-    "tekst": "De prijs van een brood is dit jaar €2,35. Het indexcijfer van brood is dit jaar 106,0, met 2017 als basisjaar.",
+    "titel": "Het loon van Yusuf",
+    "tekst": "Yusuf verdient €2.140 per maand. Zijn loon stijgt met 3,5%. De inflatie is dat jaar 2,8%.",
     "delen": [
      {
       "id": "a",
-      "v": "Bereken de prijs van een brood in het basisjaar 2017 (2 decimalen).",
+      "v": "Hoeveel euro stijgt het loon van Yusuf per maand?",
       "velden": [
+       {
+        "type": "open",
+        "nr": "B2f",
+        "p": 1,
+        "label": "Schrijf hier de formule die je gaat gebruiken",
+        "v": "Je berekent een percentage van een bedrag. Schrijf de formule op die je gebruikt.",
+        "model": "(percentage : 100) × totaal",
+        "g": [
+         {
+          "t": "de juiste formule: (percentage : 100) × totaal",
+          "p": 1
+         }
+        ],
+        "h": [
+         "E4-1.2"
+        ],
+        "ph": "Schrijf hier de formule"
+       },
+       {
+        "type": "open",
+        "nr": "B2b",
+        "p": 1,
+        "label": "Schrijf hier je berekening",
+        "v": "Yusuf verdient €2.140 per maand. Zijn loon stijgt met 3,5%. De inflatie is dat jaar 2,8%. Hoeveel euro stijgt het loon van Yusuf per maand? Schrijf de berekening op.",
+        "model": "(3,5 : 100) × 2.140 = 74,90",
+        "g": [
+         {
+          "t": "een juiste berekening met de goede getallen: (3,5 : 100) × 2.140 = 74,90",
+          "p": 1
+         }
+        ],
+        "h": [
+         "E4-1.2"
+        ],
+        "ph": "Schrijf hier je berekening"
+       },
        {
         "type": "num",
         "ans": [
-         2.22
+         74.9
         ],
-        "p": 2,
+        "p": 1,
         "eenh": "€",
-        "tol": 0.005
+        "tol": 0.005,
+        "label": "Loonstijging per maand"
        }
       ],
       "uitw": [
-       "2,35 : 106,0 × 100 = €2,22",
-       "2 p: 1 p voor de berekening en 1 p voor het antwoord"
+       "(percentage : 100) × totaal",
+       "(3,5 : 100) × 2.140 = €74,90"
       ]
      },
      {
       "id": "b",
-      "v": "Volgend jaar wordt een indexcijfer van 109,4 verwacht. Bereken de verwachte prijs (2 decimalen).",
+      "v": "Wat is zijn nieuwe loon per maand?",
       "velden": [
        {
         "type": "num",
         "ans": [
-         2.43
+         2214.9
         ],
-        "p": 2,
+        "p": 1,
         "eenh": "€",
         "tol": 0.005
        }
       ],
       "uitw": [
-       "2,2170 × 109,4 : 100 = €2,43",
-       "Ook goed: 2,22 × 109,4 : 100 = €2,43"
+       "2.140 + 74,90 = €2.214,90"
+      ]
+     },
+     {
+      "id": "c",
+      "v": "Stijgt of daalt de koopkracht van Yusuf?",
+      "velden": [
+       {
+        "type": "keuze",
+        "opties": [
+         "Stijgt",
+         "Daalt"
+        ],
+        "j": 0,
+        "p": 1,
+        "label": ""
+       }
+      ],
+      "uitw": [
+       "Zijn koopkracht stijgt. Zijn loon stijgt met 3,5% en de prijzen stijgen met 2,8%. Het loon stijgt dus meer dan de prijzen."
       ]
      }
     ],
-    "p": 4
+    "ond": "koopkracht",
+    "kalc": false,
+    "p": 5
    },
    {
     "nr": 3,
-    "titel": "Enkelvoudige rente van Timo",
-    "tekst": "Timo zet €4.175 op een spaarrekening tegen 1,8% enkelvoudige rente per jaar, voor 3 jaar.",
+    "titel": "Duurder naar de bioscoop",
+    "tekst": "Een bioscoopkaartje kostte vorig jaar €11,50. Nu kost het €12,25.",
     "delen": [
      {
-      "id": "a",
-      "v": "Bereken de rente die hij per jaar ontvangt (2 decimalen).",
+      "id": "",
+      "v": "Met hoeveel procent is de prijs gestegen? Rond af op 1 decimaal.",
       "velden": [
        {
-        "type": "num",
-        "ans": [
-         75.15
+        "type": "open",
+        "nr": "B3f",
+        "p": 1,
+        "label": "Schrijf hier de formule die je gaat gebruiken",
+        "v": "Je berekent een stijging in procenten. Schrijf de formule op die je gebruikt.",
+        "model": "(nieuw − oud) : oud × 100",
+        "g": [
+         {
+          "t": "de juiste formule: (nieuw − oud) : oud × 100",
+          "p": 1
+         }
         ],
-        "p": 2,
-        "eenh": "€",
-        "tol": 0.005
-       }
-      ],
-      "uitw": [
-       "4.175 × 0,018 = €75,15 per jaar"
-      ]
-     },
-     {
-      "id": "b",
-      "v": "Bereken de totale rente na 3 jaar (2 decimalen).",
-      "velden": [
+        "h": [
+         "E4-1.3"
+        ],
+        "ph": "Schrijf hier de formule"
+       },
+       {
+        "type": "open",
+        "nr": "B3b",
+        "p": 1,
+        "label": "Schrijf hier je berekening",
+        "v": "Een bioscoopkaartje kostte vorig jaar €11,50. Nu kost het €12,25. Met hoeveel procent is de prijs gestegen? Schrijf de berekening op.",
+        "model": "(12,25 − 11,50) : 11,50 × 100 = 6,5",
+        "g": [
+         {
+          "t": "een juiste berekening met de goede getallen: (12,25 − 11,50) : 11,50 × 100 = 6,5",
+          "p": 1
+         }
+        ],
+        "h": [
+         "E4-1.3"
+        ],
+        "ph": "Schrijf hier je berekening"
+       },
        {
         "type": "num",
         "ans": [
-         225.45
+         6.5
         ],
         "p": 1,
-        "eenh": "€",
-        "tol": 0.005
+        "eenh": "%",
+        "tol": 0.05,
+        "label": "Stijging"
        }
       ],
       "uitw": [
-       "75,15 × 3 = €225,45"
-      ]
-     },
-     {
-      "id": "c",
-      "v": "Bereken het eindbedrag (inleg + rente).",
-      "velden": [
-       {
-        "type": "num",
-        "ans": [
-         4400.45
-        ],
-        "p": 2,
-        "eenh": "€",
-        "tol": 0.005
-       }
-      ],
-      "uitw": [
-       "4.175 + 225,45 = €4.400,45"
+       "(nieuw − oud) : oud × 100",
+       "(12,25 − 11,50) : 11,50 × 100 = 6,5%"
       ]
      }
     ],
-    "p": 5
+    "ond": "procent",
+    "kalc": false,
+    "p": 3
    },
    {
     "nr": 4,
-    "titel": "Samengestelde rente van Noor",
-    "tekst": "Noor zet €2.900 op een spaarrekening met 2,2% samengestelde rente per jaar, voor 4 jaar.",
+    "titel": "Het indexcijfer van koffie",
+    "tekst": "Een pak koffie kostte in het basisjaar €4,80. Dit jaar kost hetzelfde pak €5,52.",
     "delen": [
      {
       "id": "a",
-      "v": "Bereken de groeifactor bij 2,2% rente.",
+      "v": "Bereken het indexcijfer van dit jaar. Rond af op 1 decimaal.",
       "velden": [
+       {
+        "type": "open",
+        "nr": "B4b",
+        "p": 1,
+        "label": "Schrijf hier je berekening",
+        "v": "Een pak koffie kostte in het basisjaar €4,80. Dit jaar kost hetzelfde pak €5,52. Bereken het indexcijfer van dit jaar. Schrijf de berekening op.",
+        "model": "(5,52 : 4,80) × 100 = 115,0",
+        "g": [
+         {
+          "t": "een juiste berekening met de goede getallen: (5,52 : 4,80) × 100 = 115,0",
+          "p": 1
+         }
+        ],
+        "h": [
+         "E4-1.3"
+        ],
+        "ph": "Schrijf hier je berekening"
+       },
        {
         "type": "num",
         "ans": [
-         1.022
+         115.0
         ],
         "p": 1,
         "eenh": "",
-        "tol": 0.0005
+        "tol": 0.05,
+        "label": "Indexcijfer"
        }
       ],
       "uitw": [
-       "1 + 2,2 : 100 = 1,022"
+       "(prijs van dit jaar : prijs in het basisjaar) × 100",
+       "(5,52 : 4,80) × 100 = 115,0"
       ]
      },
      {
       "id": "b",
-      "v": "Bereken het eindbedrag na 4 jaar (2 decimalen).",
+      "v": "Met hoeveel procent is de prijs gestegen sinds het basisjaar?",
       "velden": [
        {
         "type": "num",
         "ans": [
-         3163.75
-        ],
-        "p": 2,
-        "eenh": "€",
-        "tol": 0.005
-       }
-      ],
-      "uitw": [
-       "2.900 × 1,022 × 1,022 × 1,022 × 1,022 = 2.900 × 1,022⁴ = €3.163,75",
-       "2 p: 1 p voor de macht 4 (vier keer de factor) en 1 p voor het antwoord"
-      ]
-     },
-     {
-      "id": "c",
-      "v": "Bereken hoeveel rente Noor in totaal heeft ontvangen.",
-      "velden": [
-       {
-        "type": "num",
-        "ans": [
-         263.75
-        ],
-        "p": 1,
-        "eenh": "€",
-        "tol": 0.005
-       }
-      ],
-      "uitw": [
-       "3.163,75 − 2.900 = €263,75"
-      ]
-     }
-    ],
-    "p": 4
-   },
-   {
-    "nr": 5,
-    "titel": "Kredietkosten van Wesley",
-    "tekst": "Wesley wil €6.000 lenen via een persoonlijke lening. Gebruik onderstaande tabel met de maandelijkse termijnen.",
-    "delen": [
-     {
-      "id": "a",
-      "v": "Wesley kiest voor 60 maanden looptijd. Welk maandbedrag hoort hierbij in de tabel?",
-      "velden": [
-       {
-        "type": "num",
-        "ans": [
-         113.33
-        ],
-        "p": 1,
-        "eenh": "€ per maand",
-        "tol": 0.005
-       }
-      ],
-      "uitw": [
-       "€113,33 per maand (rij €6.000, kolom 60 mnd)"
-      ]
-     },
-     {
-      "id": "b",
-      "v": "Bereken de totale kredietkosten van deze lening (2 decimalen).",
-      "velden": [
-       {
-        "type": "num",
-        "ans": [
-         799.8
-        ],
-        "p": 2,
-        "eenh": "€",
-        "tol": 0.005
-       }
-      ],
-      "uitw": [
-       "113,33 × 60 = €6.799,80",
-       "6.799,80 − 6.000 = €799,80 kredietkosten"
-      ]
-     },
-     {
-      "id": "c",
-      "v": "Bereken de kredietkosten in procenten van het geleende bedrag (2 decimalen).",
-      "velden": [
-       {
-        "type": "num",
-        "ans": [
-         13.33
-        ],
-        "p": 2,
-        "eenh": "%",
-        "tol": 0.005
-       }
-      ],
-      "uitw": [
-       "799,80 : 6.000 × 100 = 13,33%"
-      ]
-     }
-    ],
-    "tabel": [
-     [
-      "Netto krediet",
-      "36 mnd",
-      "48 mnd",
-      "60 mnd"
-     ],
-     [
-      "€ 6.000",
-      "178,50",
-      "137,65",
-      "113,33"
-     ],
-     [
-      "€ 9.000",
-      "267,70",
-      "206,40",
-      "169,90"
-     ]
-    ],
-    "p": 5
-   },
-   {
-    "nr": 6,
-    "titel": "Beleggen in aandelen van Sem",
-    "tekst": "Sem koopt 150 aandelen voor €18,45 per aandeel. Na een jaar verkoopt hij ze weer voor €19,75 per aandeel. Tussentijds ontving hij in totaal €0,35 dividend per aandeel.",
-    "delen": [
-     {
-      "id": "a",
-      "v": "Bereken de totale aankoopwaarde (inleg) van de aandelen.",
-      "velden": [
-       {
-        "type": "num",
-        "ans": [
-         2767.5
-        ],
-        "p": 1,
-        "eenh": "€",
-        "tol": 0.005
-       }
-      ],
-      "uitw": [
-       "150 × 18,45 = €2.767,50"
-      ]
-     },
-     {
-      "id": "b",
-      "v": "Bereken het totale rendement in euro's (koerswinst + dividend samen).",
-      "velden": [
-       {
-        "type": "num",
-        "ans": [
-         247.5
-        ],
-        "p": 2,
-        "eenh": "€",
-        "tol": 0.005
-       }
-      ],
-      "uitw": [
-       "Koerswinst: (19,75 − 18,45) × 150 = €195,00",
-       "Dividend: 0,35 × 150 = €52,50",
-       "Totaal rendement: 195,00 + 52,50 = €247,50"
-      ]
-     },
-     {
-      "id": "c",
-      "v": "Bereken het rendement in procenten van zijn inleg (1 decimaal).",
-      "velden": [
-       {
-        "type": "num",
-        "ans": [
-         8.9
+         15.0
         ],
         "p": 1,
         "eenh": "%",
@@ -750,47 +664,27 @@
        }
       ],
       "uitw": [
-       "247,50 : 2.767,50 × 100 = 8,9%"
+       "Het basisjaar is 100. 115,0 − 100 = 15,0%"
       ]
      }
     ],
-    "p": 4
-   }
-  ],
-  "rek_verd": [
+    "ond": "koopkracht",
+    "kalc": false,
+    "p": 3
+   },
    {
-    "nr": 1,
-    "titel": "Samengestelde rente en koopkracht van Sanne",
-    "tekst": "Sanne zet €3.750 op een spaarrekening met 2,6% samengestelde rente per jaar, voor 3 jaar. In diezelfde periode stijgen de prijzen (inflatie) met gemiddeld 2,1% per jaar.",
+    "nr": 5,
+    "titel": "Het spaardeposito van Lotte",
+    "tekst": "Lotte zet €2.600 op een spaardeposito. Ze krijgt 2,5% enkelvoudige rente per jaar. Het geld staat 4 jaar vast.",
     "delen": [
      {
       "id": "a",
-      "v": "Bereken het eindbedrag van haar spaargeld na 3 jaar (2 decimalen).",
+      "v": "Hoeveel rente krijgt Lotte per jaar?",
       "velden": [
        {
         "type": "num",
         "ans": [
-         4050.17
-        ],
-        "p": 3,
-        "eenh": "€",
-        "tol": 0.005
-       }
-      ],
-      "uitw": [
-       "Groeifactor: 1 + 2,6 : 100 = 1,026",
-       "3.750 × 1,026 × 1,026 × 1,026 = 3.750 × 1,026³ = €4.050,17",
-       "3 p: 1 p groeifactor, 1 p drie jaar (macht 3), 1 p antwoord"
-      ]
-     },
-     {
-      "id": "b",
-      "v": "Bereken hoeveel rente zij in totaal heeft ontvangen.",
-      "velden": [
-       {
-        "type": "num",
-        "ans": [
-         300.17
+         65.0
         ],
         "p": 1,
         "eenh": "€",
@@ -798,12 +692,470 @@
        }
       ],
       "uitw": [
-       "4.050,17 − 3.750 = €300,17"
+       "(2,5 : 100) × 2.600 = €65,00 per jaar"
+      ]
+     },
+     {
+      "id": "b",
+      "v": "Hoeveel rente krijgt ze in totaal na 4 jaar?",
+      "velden": [
+       {
+        "type": "num",
+        "ans": [
+         260.0
+        ],
+        "p": 1,
+        "eenh": "€",
+        "tol": 0.005
+       }
+      ],
+      "uitw": [
+       "Bij enkelvoudige rente krijg je elk jaar hetzelfde bedrag.",
+       "65,00 × 4 = €260,00"
       ]
      },
      {
       "id": "c",
-      "v": "Is de koopkracht van haar spaargeld toegenomen of afgenomen? Onderbouw je antwoord met een vergelijking tussen het rentepercentage en het inflatiepercentage.",
+      "v": "Hoeveel geld krijgt ze na 4 jaar terug van de bank?",
+      "velden": [
+       {
+        "type": "num",
+        "ans": [
+         2860.0
+        ],
+        "p": 1,
+        "eenh": "€",
+        "tol": 0.005
+       }
+      ],
+      "uitw": [
+       "2.600 + 260 = €2.860,00"
+      ]
+     }
+    ],
+    "ond": "sparen",
+    "p": 3
+   },
+   {
+    "nr": 6,
+    "titel": "De spaarrekening van Jayden",
+    "tekst": "Jayden zet €1.500 op een spaarrekening met 3% samengestelde rente per jaar. Het geld blijft 3 jaar staan.",
+    "delen": [
+     {
+      "id": "a",
+      "v": "Wat is de groeifactor bij 3% rente?",
+      "velden": [
+       {
+        "type": "num",
+        "ans": [
+         1.03
+        ],
+        "p": 1,
+        "eenh": "",
+        "tol": 0.0005
+       }
+      ],
+      "uitw": [
+       "1 + (3 : 100) = 1,03"
+      ]
+     },
+     {
+      "id": "b",
+      "v": "Hoeveel staat er na 3 jaar op de rekening? Rond af op 2 decimalen.",
+      "velden": [
+       {
+        "type": "open",
+        "nr": "B6b",
+        "p": 1,
+        "label": "Schrijf hier je berekening",
+        "v": "Jayden zet €1.500 op een spaarrekening met 3% samengestelde rente per jaar. Het geld blijft 3 jaar staan. Hoeveel staat er na 3 jaar op de rekening? Schrijf de berekening op.",
+        "model": "1.500 × 1,03 × 1,03 × 1,03 = 1.639,09",
+        "g": [
+         {
+          "t": "een juiste berekening met de goede getallen: 1.500 × 1,03 × 1,03 × 1,03 = 1.639,09",
+          "p": 1
+         }
+        ],
+        "h": [
+         "E4-2.2"
+        ],
+        "ph": "Schrijf hier je berekening"
+       },
+       {
+        "type": "num",
+        "ans": [
+         1639.09
+        ],
+        "p": 1,
+        "eenh": "€",
+        "tol": 0.005,
+        "label": "Bedrag na 3 jaar"
+       }
+      ],
+      "uitw": [
+       "1.500 × 1,03 × 1,03 × 1,03 = €1.639,09",
+       "Elk jaar doe je één keer × de groeifactor."
+      ]
+     },
+     {
+      "id": "c",
+      "v": "Hoeveel rente heeft Jayden in totaal gekregen?",
+      "velden": [
+       {
+        "type": "num",
+        "ans": [
+         139.09
+        ],
+        "p": 1,
+        "eenh": "€",
+        "tol": 0.005
+       }
+      ],
+      "uitw": [
+       "1.639,09 − 1.500 = €139,09"
+      ]
+     }
+    ],
+    "ond": "sparen",
+    "kalc": false,
+    "p": 4
+   },
+   {
+    "nr": 7,
+    "titel": "Romy leent voor een scooter",
+    "tekst": "Romy wil €4.000 lenen voor een scooter. Ze kiest een persoonlijke lening. In de tabel staat wat je per maand betaalt.",
+    "delen": [
+     {
+      "id": "a",
+      "v": "Romy betaalt terug in 36 maanden. Hoeveel betaalt ze per maand?",
+      "velden": [
+       {
+        "type": "num",
+        "ans": [
+         122.9
+        ],
+        "p": 1,
+        "eenh": "€ per maand",
+        "tol": 0.005
+       }
+      ],
+      "uitw": [
+       "€122,90 per maand (rij € 4.000, kolom 36 maanden)"
+      ]
+     },
+     {
+      "id": "b",
+      "v": "Hoeveel betaalt ze in totaal terug?",
+      "velden": [
+       {
+        "type": "num",
+        "ans": [
+         4424.4
+        ],
+        "p": 1,
+        "eenh": "€",
+        "tol": 0.005
+       }
+      ],
+      "uitw": [
+       "122,90 × 36 = €4.424,40"
+      ]
+     },
+     {
+      "id": "c",
+      "v": "Hoeveel euro zijn de kredietkosten?",
+      "velden": [
+       {
+        "type": "num",
+        "ans": [
+         424.4
+        ],
+        "p": 1,
+        "eenh": "€",
+        "tol": 0.005
+       }
+      ],
+      "uitw": [
+       "4.424,40 − 4.000 = €424,40"
+      ]
+     },
+     {
+      "id": "d",
+      "v": "Hoeveel procent van het geleende bedrag zijn de kredietkosten? Rond af op 1 decimaal.",
+      "velden": [
+       {
+        "type": "open",
+        "nr": "B7f",
+        "p": 1,
+        "label": "Schrijf hier de formule die je gaat gebruiken",
+        "v": "Je berekent hoeveel procent een deel is van het geheel. Schrijf de formule op die je gebruikt.",
+        "model": "(deel : geheel) × 100",
+        "g": [
+         {
+          "t": "de juiste formule: (deel : geheel) × 100",
+          "p": 1
+         }
+        ],
+        "h": [
+         "E4-2.3"
+        ],
+        "ph": "Schrijf hier de formule"
+       },
+       {
+        "type": "open",
+        "nr": "B7b",
+        "p": 1,
+        "label": "Schrijf hier je berekening",
+        "v": "Romy leent €4.000. De kredietkosten zijn €424,40. Hoeveel procent van het geleende bedrag zijn de kredietkosten? Schrijf de berekening op.",
+        "model": "(424,40 : 4.000) × 100 = 10,6",
+        "g": [
+         {
+          "t": "een juiste berekening met de goede getallen: (424,40 : 4.000) × 100 = 10,6",
+          "p": 1
+         }
+        ],
+        "h": [
+         "E4-2.3"
+        ],
+        "ph": "Schrijf hier je berekening"
+       },
+       {
+        "type": "num",
+        "ans": [
+         10.6
+        ],
+        "p": 1,
+        "eenh": "%",
+        "tol": 0.05,
+        "label": "Kredietkosten"
+       }
+      ],
+      "uitw": [
+       "(deel : geheel) × 100",
+       "(424,40 : 4.000) × 100 = 10,6%"
+      ]
+     },
+     {
+      "id": "e",
+      "v": "Romy kiest toch voor 48 maanden. Zijn de kredietkosten dan hoger of lager dan bij 36 maanden?",
+      "velden": [
+       {
+        "type": "keuze",
+        "opties": [
+         "Hoger",
+         "Lager"
+        ],
+        "j": 0,
+        "p": 1,
+        "label": ""
+       }
+      ],
+      "uitw": [
+       "Hoger. 95,30 × 48 = €4.574,40. De kredietkosten zijn dan €574,40.",
+       "Hoe langer je leent, hoe meer rente je betaalt."
+      ]
+     }
+    ],
+    "ond": "lenen",
+    "tabel": [
+     [
+      "Je leent",
+      "24 maanden",
+      "36 maanden",
+      "48 maanden"
+     ],
+     [
+      "€ 4.000",
+      "€ 178,40",
+      "€ 122,90",
+      "€ 95,30"
+     ],
+     [
+      "€ 8.000",
+      "€ 356,80",
+      "€ 245,80",
+      "€ 190,60"
+     ]
+    ],
+    "kalc": false,
+    "p": 7
+   },
+   {
+    "nr": 8,
+    "titel": "Goed of fout?",
+    "tekst": "",
+    "delen": [
+     {
+      "id": "a",
+      "v": "Bij een doorlopend krediet is de rente variabel.",
+      "velden": [
+       {
+        "type": "keuze",
+        "opties": [
+         "Goed",
+         "Fout"
+        ],
+        "j": 0,
+        "p": 1,
+        "label": ""
+       }
+      ],
+      "uitw": [
+       "Goed. Bij een persoonlijke lening staat de rente vast, bij een doorlopend krediet kan de rente veranderen."
+      ],
+      "ond": "lenen"
+     },
+     {
+      "id": "b",
+      "v": "Bij huurkoop ben je meteen eigenaar van het product.",
+      "velden": [
+       {
+        "type": "keuze",
+        "opties": [
+         "Goed",
+         "Fout"
+        ],
+        "j": 1,
+        "p": 1,
+        "label": ""
+       }
+      ],
+      "uitw": [
+       "Fout. Bij huurkoop ben je pas eigenaar na de laatste termijn. Bij koop op afbetaling ben je meteen eigenaar."
+      ],
+      "ond": "lenen"
+     },
+     {
+      "id": "c",
+      "v": "Welzijn gaat over hoeveel je met je inkomen kunt kopen.",
+      "velden": [
+       {
+        "type": "keuze",
+        "opties": [
+         "Goed",
+         "Fout"
+        ],
+        "j": 1,
+        "p": 1,
+        "label": ""
+       }
+      ],
+      "uitw": [
+       "Fout. Dat is koopkracht. Welzijn gaat over hoe goed je leven is, zoals gezondheid en geluk."
+      ],
+      "ond": "koopkracht"
+     },
+     {
+      "id": "d",
+      "v": "Als de ECB de rente verhoogt, wordt lenen minder aantrekkelijk.",
+      "velden": [
+       {
+        "type": "keuze",
+        "opties": [
+         "Goed",
+         "Fout"
+        ],
+        "j": 0,
+        "p": 1,
+        "label": ""
+       }
+      ],
+      "uitw": [
+       "Goed. Lenen wordt duurder. Mensen lenen minder en sparen meer."
+      ],
+      "ond": "geld"
+     },
+     {
+      "id": "e",
+      "v": "Pinnen in de winkel is betalen met chartaal geld.",
+      "velden": [
+       {
+        "type": "keuze",
+        "opties": [
+         "Goed",
+         "Fout"
+        ],
+        "j": 1,
+        "p": 1,
+        "label": ""
+       }
+      ],
+      "uitw": [
+       "Fout. Pinnen is betalen met giraal geld. Chartaal geld is contant geld: munten en briefjes."
+      ],
+      "ond": "geld"
+     }
+    ],
+    "ond": "geld",
+    "kalc": false,
+    "p": 5
+   }
+  ],
+  "rek_verd": [
+   {
+    "nr": 1,
+    "titel": "Het spaargeld van Amira",
+    "tekst": "Amira zet €5.200 op een spaarrekening met 1,8% samengestelde rente per jaar. Het geld blijft 4 jaar staan. In die jaren stijgen de prijzen met gemiddeld 2,4% per jaar.",
+    "delen": [
+     {
+      "id": "a",
+      "v": "Hoeveel staat er na 4 jaar op de rekening? Rond af op 2 decimalen.",
+      "velden": [
+       {
+        "type": "open",
+        "nr": "V1b",
+        "p": 1,
+        "label": "Schrijf hier je berekening",
+        "v": "Amira zet €5.200 op een spaarrekening met 1,8% samengestelde rente per jaar. Het geld blijft 4 jaar staan. In die jaren stijgen de prijzen met gemiddeld 2,4% per jaar. Hoeveel staat er na 4 jaar op de rekening? Schrijf de berekening op.",
+        "model": "5.200 × 1,018 × 1,018 × 1,018 × 1,018 = 5.584,63",
+        "g": [
+         {
+          "t": "een juiste berekening met de goede getallen: 5.200 × 1,018 × 1,018 × 1,018 × 1,018 = 5.584,63",
+          "p": 1
+         }
+        ],
+        "h": [
+         "E4-2.2"
+        ],
+        "ph": "Schrijf hier je berekening"
+       },
+       {
+        "type": "num",
+        "ans": [
+         5584.63
+        ],
+        "p": 2,
+        "eenh": "€",
+        "tol": 0.005,
+        "label": "Bedrag na 4 jaar"
+       }
+      ],
+      "uitw": [
+       "Groeifactor: 1 + (1,8 : 100) = 1,018",
+       "5.200 × 1,018 × 1,018 × 1,018 × 1,018 = €5.584,63"
+      ]
+     },
+     {
+      "id": "b",
+      "v": "Hoeveel rente heeft Amira in totaal gekregen?",
+      "velden": [
+       {
+        "type": "num",
+        "ans": [
+         384.63
+        ],
+        "p": 1,
+        "eenh": "€",
+        "tol": 0.005
+       }
+      ],
+      "uitw": [
+       "5.584,63 − 5.200 = €384,63"
+      ]
+     },
+     {
+      "id": "c",
+      "v": "Is de koopkracht van haar spaargeld toegenomen of afgenomen? Leg uit met de rente en de inflatie.",
       "velden": [
        {
         "type": "keuze",
@@ -811,67 +1163,70 @@
          "Toegenomen",
          "Afgenomen"
         ],
-        "j": 0,
-        "p": 1
+        "j": 1,
+        "p": 1,
+        "label": ""
        },
        {
         "type": "open",
-        "nr": "R1c",
+        "nr": "V1c",
         "p": 1,
-        "label": "Onderbouwing: vergelijk het rentepercentage met het inflatiepercentage",
-        "v": "Sanne zet €3.750 op een spaarrekening met 2,6% samengestelde rente per jaar, voor 3 jaar. In diezelfde periode stijgen de prijzen (inflatie) met gemiddeld 2,1% per jaar. Is de koopkracht van haar spaargeld toegenomen of afgenomen? Onderbouw je antwoord met een vergelijking tussen het rentepercentage en het inflatiepercentage.",
-        "model": "De koopkracht van haar spaargeld is toegenomen: de rente (2,6%) is hoger dan de inflatie (2,1%). De reële rente is 2,6 − 2,1 = +0,5% per jaar.",
+        "label": "Leg uit met de rente en de inflatie",
+        "v": "Amira zet €5.200 op een spaarrekening met 1,8% samengestelde rente per jaar. Het geld blijft 4 jaar staan. In die jaren stijgen de prijzen met gemiddeld 2,4% per jaar. Is de koopkracht van haar spaargeld toegenomen of afgenomen? Leg uit met de rente en de inflatie.",
+        "model": "De koopkracht van haar spaargeld is afgenomen. De rente (1,8%) is lager dan de inflatie (2,4%). De prijzen stijgen dus sneller dan haar spaargeld.",
         "g": [
          {
-          "t": "vergelijking: de rente (2,6%) is hoger dan de inflatie (2,1%) / de reële rente is +0,5% per jaar.",
+          "t": "vergelijking: de rente (1,8%) is lager dan de inflatie (2,4%), of: de prijzen stijgen sneller dan het spaargeld",
           "p": 1
          }
         ],
         "h": [
-         "E4-2.2"
+         "E4-2.2",
+         "E4-1.4"
         ]
        }
       ],
       "uitw": [
-       "De koopkracht van haar spaargeld is toegenomen: de rente (2,6%) is hoger dan de inflatie (2,1%). De reële rente is 2,6 − 2,1 = +0,5% per jaar.",
-       "2 p: 1 p voor de vergelijking, 1 p voor de conclusie"
+       "Afgenomen. De rente (1,8%) is lager dan de inflatie (2,4%).",
+       "De prijzen stijgen sneller dan haar spaargeld. Ze kan er minder mee kopen."
       ]
      }
     ],
+    "ond": "sparen",
+    "kalc": false,
     "p": 6
    },
    {
     "nr": 2,
-    "titel": "CPI en koopkracht van Bilal",
-    "tekst": "Gebruik onderstaande tabel om de CPI te berekenen.",
+    "titel": "De CPI en het loon van Tess",
+    "tekst": "Het CBS berekent de CPI met wegingsfactoren. Gebruik de tabel.",
     "delen": [
      {
       "id": "a",
-      "v": "Bereken de CPI (2 decimalen).",
+      "v": "Bereken de CPI. Rond af op 1 decimaal.",
       "velden": [
        {
         "type": "num",
         "ans": [
-         102.12,
-         102.118
+         102.9
         ],
         "p": 2,
         "eenh": "",
-        "tol": 0.005
+        "tol": 0.05
        }
       ],
       "uitw": [
-       "32 × 102,8 = 3.289,6",
-       "18 × 105,3 = 1.895,4",
-       "16 × 98,7 = 1.579,2",
-       "34 × 101,4 = 3.447,6",
-       "Totaal 10.211,8 : 100 = CPI 102,12",
-       "2 p: 1 p voor de wegingsfactoren × indexcijfers, 1 p voor het delen door 100"
+       "30 × 104,2 = 3.126",
+       "20 × 106,5 = 2.130",
+       "15 × 97,6 = 1.464",
+       "35 × 102,0 = 3.570",
+       "Samen 10.290. Dan 10.290 : 100 = 102,9",
+       "2 p: 1 p voor wegingsfactor × indexcijfer, 1 p voor het delen door 100"
       ]
      },
      {
       "id": "b",
-      "v": "Bilals loon stijgt dit jaar met 1,9%. Bereken met behulp van de CPI of zijn koopkracht is gestegen of gedaald, en met hoeveel procentpunt (2 decimalen).",
+      "v": "Het loon van Tess stijgt dit jaar met 3,4%. Is haar koopkracht gestegen of gedaald? En met hoeveel procentpunt? Rond af op 1 decimaal.",
       "velden": [
        {
         "type": "keuze",
@@ -879,32 +1234,30 @@
          "Gestegen",
          "Gedaald"
         ],
-        "j": 1,
+        "j": 0,
         "p": 1,
-        "label": "Zijn koopkracht is"
+        "label": "Haar koopkracht is"
        },
        {
         "type": "num",
         "ans": [
-         0.22,
-         0.21
+         0.5
         ],
         "p": 2,
         "eenh": "procentpunt",
-        "tol": 0.005,
-        "abs": true,
-        "label": "Met hoeveel procentpunt (zonder min-teken)"
+        "tol": 0.05,
+        "label": "Met hoeveel procentpunt",
+        "abs": true
        }
       ],
       "uitw": [
-       "Inflatie: 102,12 − 100 = 2,12%",
-       "Reële verandering: 1,9 − 2,12 = −0,22 procentpunt",
-       "Zijn koopkracht is gedaald, met 0,22 procentpunt.",
-       "3 p: 1 p inflatie, 1 p berekening, 1 p conclusie",
-       "Met de exacte methode (101,9 : 102,12 × 100 = 99,79, dus −0,21%) is het ook goed."
+       "De inflatie is 102,9 − 100 = 2,9%",
+       "3,4 − 2,9 = 0,5 procentpunt",
+       "Haar loon stijgt meer dan de prijzen. Haar koopkracht is gestegen."
       ]
      }
     ],
+    "ond": "koopkracht",
     "tabel": [
      [
       "Onderdeel",
@@ -913,71 +1266,217 @@
      ],
      [
       "Wonen",
-      "32",
-      "102,8"
+      "30",
+      "104,2"
      ],
      [
       "Voeding",
-      "18",
-      "105,3"
+      "20",
+      "106,5"
      ],
      [
       "Vervoer",
-      "16",
-      "98,7"
+      "15",
+      "97,6"
      ],
      [
       "Overig",
-      "34",
-      "101,4"
+      "35",
+      "102,0"
      ]
     ],
     "p": 5
    },
    {
     "nr": 3,
-    "titel": "Kredietkosten van Elif",
-    "tekst": "Elif leent €7.500 en betaalt dit terug in 84 maandelijkse termijnen van €98,35.",
+    "titel": "Noah vergelijkt twee leningen",
+    "tekst": "Noah wil €9.000 lenen met een persoonlijke lening. In de tabel staat wat je per maand betaalt.",
     "delen": [
      {
       "id": "a",
-      "v": "Bereken de totale kredietkosten van deze lening (2 decimalen).",
+      "v": "Bereken de kredietkosten als Noah in 60 maanden terugbetaalt.",
       "velden": [
        {
         "type": "num",
         "ans": [
-         761.4
+         1344.0
         ],
-        "p": 1,
+        "p": 2,
         "eenh": "€",
         "tol": 0.005
        }
       ],
       "uitw": [
-       "98,35 × 84 = €8.261,40",
-       "8.261,40 − 7.500 = €761,40"
+       "172,40 × 60 = €10.344,00",
+       "10.344 − 9.000 = €1.344,00"
       ]
      },
      {
       "id": "b",
-      "v": "Bereken de kredietkosten in procenten van het geleende bedrag (2 decimalen).",
+      "v": "Hoeveel procent van het geleende bedrag zijn deze kredietkosten? Rond af op 1 decimaal.",
       "velden": [
        {
         "type": "num",
         "ans": [
-         10.15
+         14.9
+        ],
+        "p": 1,
+        "eenh": "%",
+        "tol": 0.05
+       }
+      ],
+      "uitw": [
+       "(1.344 : 9.000) × 100 = 14,9%"
+      ]
+     },
+     {
+      "id": "c",
+      "v": "Hoeveel euro kredietkosten bespaart Noah als hij in 36 maanden terugbetaalt in plaats van in 60 maanden?",
+      "velden": [
+       {
+        "type": "num",
+        "ans": [
+         570.0
         ],
         "p": 2,
-        "eenh": "%",
+        "eenh": "€",
         "tol": 0.005
        }
       ],
       "uitw": [
-       "761,40 : 7.500 × 100 = 10,15%"
+       "271,50 × 36 = €9.774,00. De kredietkosten zijn dan 9.774 − 9.000 = €774,00",
+       "1.344 − 774 = €570,00 minder"
+      ]
+     },
+     {
+      "id": "d",
+      "v": "Leg uit waarom de kredietkosten hoger zijn als je langer over het terugbetalen doet.",
+      "velden": [
+       {
+        "type": "open",
+        "nr": "V3d",
+        "p": 1,
+        "label": "Jouw uitleg",
+        "v": "Leg uit waarom de kredietkosten van een lening hoger zijn als je langer over het terugbetalen doet.",
+        "model": "Je hebt het geld langer geleend. Je betaalt dus langer rente over de lening.",
+        "g": [
+         {
+          "t": "je leent het geld langer, dus je betaalt langer (en daardoor meer) rente",
+          "p": 1
+         }
+        ],
+        "h": [
+         "E4-2.3"
+        ]
+       }
+      ],
+      "uitw": [
+       "Je leent het geld langer. Daardoor betaal je langer rente."
       ]
      }
     ],
-    "p": 3
+    "ond": "lenen",
+    "tabel": [
+     [
+      "Je leent",
+      "36 maanden",
+      "60 maanden",
+      "84 maanden"
+     ],
+     [
+      "€ 6.000",
+      "€ 181,00",
+      "€ 114,95",
+      "€ 87,20"
+     ],
+     [
+      "€ 9.000",
+      "€ 271,50",
+      "€ 172,40",
+      "€ 130,80"
+     ]
+    ],
+    "p": 6
+   },
+   {
+    "nr": 4,
+    "titel": "Zoë belegt in aandelen",
+    "tekst": "Zoë koopt 80 aandelen voor €24,50 per aandeel. Na een jaar verkoopt ze alle aandelen voor €23,10 per aandeel. In dat jaar kreeg ze €1,10 dividend per aandeel.",
+    "delen": [
+     {
+      "id": "a",
+      "v": "Hoeveel euro koersverlies heeft Zoë in totaal?",
+      "velden": [
+       {
+        "type": "num",
+        "ans": [
+         112.0
+        ],
+        "p": 1,
+        "eenh": "€",
+        "tol": 0.005,
+        "abs": true
+       }
+      ],
+      "uitw": [
+       "24,50 − 23,10 = €1,40 verlies per aandeel",
+       "80 × 1,40 = €112,00"
+      ]
+     },
+     {
+      "id": "b",
+      "v": "Tel het koersverlies en het dividend bij elkaar. Heeft Zoë winst of verlies gemaakt? En hoeveel euro?",
+      "velden": [
+       {
+        "type": "keuze",
+        "opties": [
+         "Winst",
+         "Verlies"
+        ],
+        "j": 1,
+        "p": 1,
+        "label": "Zoë heeft"
+       },
+       {
+        "type": "num",
+        "ans": [
+         24.0
+        ],
+        "p": 1,
+        "eenh": "€",
+        "tol": 0.005,
+        "label": "Bedrag (zonder min-teken)",
+        "abs": true
+       }
+      ],
+      "uitw": [
+       "Dividend: 80 × 1,10 = €88,00",
+       "88 − 112 = −€24,00. Ze heeft €24,00 verlies."
+      ]
+     },
+     {
+      "id": "c",
+      "v": "Hoeveel procent van haar inleg is dit verlies? Rond af op 1 decimaal.",
+      "velden": [
+       {
+        "type": "num",
+        "ans": [
+         1.2
+        ],
+        "p": 1,
+        "eenh": "%",
+        "tol": 0.05,
+        "abs": true
+       }
+      ],
+      "uitw": [
+       "Inleg: 80 × 24,50 = €1.960,00",
+       "(24 : 1.960) × 100 = 1,2%"
+      ]
+     }
+    ],
+    "ond": "beleggen",
+    "p": 4
    }
   ]
  },
@@ -986,7 +1485,7 @@
    "n": 1,
    "th": "Basis",
    "rk": "Basis",
-   "min": 50,
+   "min": 60,
    "mc": "mc_basis",
    "open": null,
    "rek": "rek_basis"
@@ -995,7 +1494,7 @@
    "n": 2,
    "th": "Verdieping",
    "rk": "Basis",
-   "min": 50,
+   "min": 60,
    "mc": "mc_verd",
    "open": "open_verd",
    "rek": "rek_basis"
@@ -1004,7 +1503,7 @@
    "n": 3,
    "th": "Basis",
    "rk": "Verdieping",
-   "min": 35,
+   "min": 45,
    "mc": "mc_basis",
    "open": null,
    "rek": "rek_verd"
@@ -1013,10 +1512,47 @@
    "n": 4,
    "th": "Verdieping",
    "rk": "Verdieping",
-   "min": 35,
+   "min": 45,
    "mc": "mc_verd",
    "open": "open_verd",
    "rek": "rek_verd"
+  }
+ },
+ "onderwerpen": {
+  "inkomen": {
+   "t": "Soorten inkomen",
+   "par": "§1.1",
+   "tip": "Leer het verschil tussen primair inkomen en overdrachtsinkomen. Oefen het sorteren in de oefenomgeving van hoofdstuk 1."
+  },
+  "procent": {
+   "t": "Rekenen met procenten",
+   "par": "§1.2 en §1.3",
+   "tip": "Schrijf altijd eerst de formule op. Oefen de drie formules in de rekentrainer van hoofdstuk 1."
+  },
+  "koopkracht": {
+   "t": "Koopkracht, indexcijfers en inflatie",
+   "par": "§1.3 en §1.4",
+   "tip": "Vergelijk steeds het loon met de prijzen. Oefen indexcijfers en de CPI in de rekentrainer van hoofdstuk 1."
+  },
+  "sparen": {
+   "t": "Sparen en rente",
+   "par": "§2.2",
+   "tip": "Enkelvoudig: elk jaar hetzelfde bedrag. Samengesteld: elk jaar keer de groeifactor. Oefen in de rekentrainer van hoofdstuk 2."
+  },
+  "beleggen": {
+   "t": "Beleggen",
+   "par": "§2.2",
+   "tip": "Rendement is koerswinst of koersverlies plus dividend. Oefen in de rekentrainer van hoofdstuk 2."
+  },
+  "lenen": {
+   "t": "Lenen en kredietkosten",
+   "par": "§2.3",
+   "tip": "Kredietkosten = alles wat je terugbetaalt min wat je leende. Oefen met de tabel in de rekentrainer van hoofdstuk 2."
+  },
+  "geld": {
+   "t": "Geld, banken en de ECB",
+   "par": "§2.4",
+   "tip": "Leer chartaal en giraal geld en wat de ECB met de rente doet. Oefen de begrippen van §2.4."
   }
  }
 }

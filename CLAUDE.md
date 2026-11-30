@@ -83,7 +83,7 @@ Houd leren en oefenen gescheiden. Geen lesstof in de oefenomgeving, geen oefenin
 - Inhoud staat in databestanden, pagina's komen uit bouwscripts. Pas nooit een gebouwd bestand met de hand aan:
   - `boekje-2/app.html`: `python3 -I boekje-2/bouw.py` (ook na elke wijziging aan `app.html`)
   - `economie/<map>/oefen.html`, `route.json`, `toets.html`: `bouw-oefen.py`, `bouw-route.py`, `bouw-toets.py`
-  - `economie/se3/app.html`: `bouw-eco.py se3`
+  - `economie/se3/app.html` is een doorverwijzing naar de SE-pagina; `bouw-eco.py` is vervallen
 - Verbeteringen horen in `economie/economie.js`, `economie/economie.css` en de bouwscripts, zodat alle hoofdstukken ze krijgen.
 - Verander nooit een bestaande localStorage-sleutel of deep link. Nieuwe opslag krijgt een nieuwe sleutel.
 - Beelden verkleinen (ongeveer 1200 px breed, dia's 1280 px met JPG-kwaliteit 0,6). Geen mp4 voor de lessite in de repo: films spelen via Google Drive.
