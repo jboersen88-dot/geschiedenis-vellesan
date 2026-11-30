@@ -1,6 +1,10 @@
 # Bouwt economie/<naam>/app.html uit de leeromgeving van boekje 1 (../app.html) met de Economie-inhoud uit <naam>/bron/.
 # Gebruik: python3 -I economie/bouw-eco.py se3   (vanuit de root van de repo)
 # Een nieuw hoofdstuk = een nieuwe bron/data.json (+ reken.js, lab-html.inc) en een regel in CONFIG.
+# VERVALLEN (30 nov 2026): economie/se3/app.html is nu een doorverwijzing naar de SE-pagina (h.html?p=jaar-4/se-h1-h2-h8).
+# De oude leeromgeving in de opzet van boekje 1 wordt niet meer gebouwd. Dit script blijft alleen staan als naslag.
+import sys
+sys.exit("bouw-eco.py is vervallen: economie/se3/app.html is een doorverwijzing naar de SE-pagina. Zie changelog 2026-11-30.")
 import json, re, os, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))

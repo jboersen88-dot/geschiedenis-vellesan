@@ -1,0 +1,199 @@
+{
+ "key": "eco-j4h0-v1",
+ "groepen": [
+  {
+   "t": "Rekenen met procenten",
+   "sub": "De drie formules die je het vaakst gebruikt. Leer ze uit je hoofd.",
+   "f": [
+    {
+     "id": "euro",
+     "naam": "Van procenten naar euro's",
+     "f": "(percentage : 100) × totaal",
+     "w": "Je weet het percentage en het totaal, en je zoekt een bedrag of een aantal.",
+     "vb": "20% korting op een hoodie van €79,95: (20 : 100) × 79,95 = €15,99 korting."
+    },
+    {
+     "id": "procent",
+     "naam": "Van euro's naar procenten",
+     "f": "(deel : geheel) × 100",
+     "w": "Je zoekt welk percentage een deel is van het geheel.",
+     "vb": "9 van de 26 leerlingen hebben een nieuwe telefoon: (9 : 26) × 100 = 34,6%."
+    },
+    {
+     "id": "verandering",
+     "naam": "Stijging of daling in procenten",
+     "f": "(nieuw − oud) : oud × 100",
+     "w": "Iets wordt duurder of goedkoper en je zoekt met hoeveel procent.",
+     "vb": "Een telefoon was €480 en is nu €372 waard: (372 − 480) : 480 × 100 = −22,5%. De waarde is met 22,5% gedaald."
+    }
+   ]
+  },
+  {
+   "t": "Geld op je rekening",
+   "sub": "Je saldo, en omrekenen van week naar maand.",
+   "f": [
+    {
+     "id": "saldo",
+     "naam": "Nieuw saldo",
+     "f": "oud saldo + ontvangsten − betalingen",
+     "w": "Ontvangsten komen erbij, betalingen gaan eraf. Een negatief saldo is een tekort.",
+     "vb": "Oud saldo €245,60, €182,50 ontvangen en €77,45 betaald: 245,60 + 182,50 − 77,45 = €350,65."
+    },
+    {
+     "id": "weekmaand",
+     "naam": "Van week naar maand",
+     "f": "(weekbedrag × 52) : 12",
+     "w": "Een jaar heeft 52 weken en 12 maanden. Nooit × 4! Van maand naar week doe je (maandbedrag × 12) : 52.",
+     "vb": "€35 per week: (35 × 52) : 12 = €151,67 per maand."
+    }
+   ]
+  },
+  {
+   "t": "Sparen en lenen",
+   "sub": "Rente op je spaargeld en de kosten van een lening.",
+   "f": [
+    {
+     "id": "enkel",
+     "naam": "Enkelvoudige rente",
+     "f": "(percentage : 100) × bedrag × aantal jaren",
+     "w": "Je krijgt elk jaar rente over hetzelfde bedrag. De rente blijft dus elk jaar gelijk.",
+     "vb": "€800 tegen 3% rente, 2 jaar lang: (3 : 100) × 800 × 2 = €48 rente."
+    },
+    {
+     "id": "samen",
+     "naam": "Samengestelde rente",
+     "f": "bedrag × groeifactor ^ aantal jaren",
+     "w": "Je krijgt ook rente over de rente van de jaren ervoor. Bij 3% is de groeifactor 1,03.",
+     "vb": "€800 tegen 3% rente, 2 jaar lang: 800 × 1,03 ^ 2 = €848,72."
+    },
+    {
+     "id": "krediet",
+     "naam": "Kredietkosten",
+     "f": "(termijn × aantal termijnen) − krediet",
+     "w": "Je betaalt meer terug dan je hebt geleend. Het verschil zijn de kredietkosten.",
+     "vb": "Je leent €1.200 en betaalt 24 termijnen van €55: (55 × 24) − 1.200 = €120 kredietkosten."
+    },
+    {
+     "id": "kredpct",
+     "naam": "Kredietkosten in procenten",
+     "f": "(kredietkosten : krediet) × 100",
+     "w": "Zo zie je hoeveel procent van het geleende bedrag je extra betaalt.",
+     "vb": "€120 kredietkosten op een krediet van €1.200: (120 : 1.200) × 100 = 10%."
+    }
+   ]
+  },
+  {
+   "t": "Btw",
+   "sub": "Van de verkoopprijs zonder btw naar de prijs die de consument betaalt, en terug.",
+   "f": [
+    {
+     "id": "btw",
+     "naam": "Consumentenprijs berekenen",
+     "f": "(verkoopprijs : 100) × (100 + btw)",
+     "w": "Je weet de prijs zonder btw. Het hoge tarief is 21%, het lage tarief is 9%.",
+     "vb": "Een fiets kost €400 zonder btw: (400 : 100) × 121 = €484 consumentenprijs."
+    },
+    {
+     "id": "exbtw",
+     "naam": "Prijs zonder btw berekenen",
+     "f": "(prijs inclusief btw : 121) × 100",
+     "w": "Je weet de prijs met btw en je zoekt de prijs zonder btw. Bij 9% btw deel je door 109.",
+     "vb": "Een broodje kost €3,27 met 9% btw: (3,27 : 109) × 100 = €3,00 zonder btw."
+    }
+   ]
+  },
+  {
+   "t": "Je eigen bedrijf",
+   "sub": "Van omzet tot de winst die overblijft.",
+   "f": [
+    {
+     "id": "omzet",
+     "naam": "Omzet",
+     "f": "afzet × verkoopprijs",
+     "w": "De afzet is het aantal producten dat je verkoopt. De omzet is het geld dat daarvoor binnenkomt.",
+     "vb": "Je verkoopt 250 taarten van €12: 250 × 12 = €3.000 omzet."
+    },
+    {
+     "id": "bruto",
+     "naam": "Brutowinst",
+     "f": "omzet − inkoopwaarde",
+     "w": "De inkoopwaarde is wat je zelf voor de verkochte producten hebt betaald.",
+     "vb": "Omzet €3.000, inkoopprijs €5 per taart: 3.000 − (250 × 5) = €1.750 brutowinst."
+    },
+    {
+     "id": "netto",
+     "naam": "Nettowinst",
+     "f": "omzet − inkoopwaarde − bedrijfskosten",
+     "w": "Bedrijfskosten zijn bijvoorbeeld huur, loon en energie.",
+     "vb": "Omzet €3.000, inkoopwaarde €1.250, bedrijfskosten €1.100: 3.000 − 1.250 − 1.100 = €650 nettowinst."
+    }
+   ]
+  }
+ ],
+ "afronden": "Rond geldbedragen af op 2 decimalen (€15,99) en procenten op 1 decimaal (34,6%). Schrijf altijd je berekening op.",
+ "films": [
+  {
+   "film": "1EN_S_SEca6zPTW3gp4XepzGCes8qs4-y",
+   "t": "De juiste formule kiezen",
+   "d": "Wanneer gebruik je welke van de drie procentformules?"
+  },
+  {
+   "film": "16N5D3Uk7W3dtGwI9u8KE6zPuN2LAx5CF",
+   "t": "Van week naar maand",
+   "d": "Keer 52 en gedeeld door 12. Niet keer 4!"
+  },
+  {
+   "film": "1KdQINFxxpyh7JLHi9YqdycUH6Di-6WE8",
+   "t": "Nieuw saldo berekenen",
+   "d": "Oud saldo, wat erbij komt en wat eraf gaat."
+  },
+  {
+   "film": "1TgF29g54LEn3vBRlNB4fuTv54pTHCDPM",
+   "t": "Enkelvoudige rente",
+   "d": "Elk jaar rente over hetzelfde bedrag."
+  },
+  {
+   "film": "14riFlgfNjXvP-xpfhnzkqRpW4E5jhPvA",
+   "t": "Samengestelde rente",
+   "d": "Rente over je rente."
+  },
+  {
+   "film": "18FpPk9_R6FqpiOS07g3hirX5b8HsAU8G",
+   "t": "Kredietkosten berekenen",
+   "d": "Wat kost lenen je extra?"
+  },
+  {
+   "film": "1osYJVj1xUW4hJOTmEq6H1eo-9CIS9oOe",
+   "t": "Omzet, bruto- en nettowinst",
+   "d": "Van omzet naar de winst die je overhoudt."
+  },
+  {
+   "film": "1O9SYzXDgU4Do2idOkxv4AGYMXMMUellm",
+   "t": "Consumentenprijs berekenen",
+   "d": "Van de verkoopprijs zonder btw naar de prijs die de consument betaalt."
+  }
+ ],
+ "ppt": [
+  "Belangrijkste formules van economie",
+  "1plD5nkBkiIdYwxWlUxZhMcwfafeNggVu"
+ ],
+ "mat": {
+  "rt": [
+   "Rekentraining economie",
+   [
+    [
+     "Opgaven",
+     "1e9LqIYOHxYZa0ejBgQTM1FHW8Ej8HVDP"
+    ],
+    [
+     "Met antwoorden",
+     "1vpl0kvhReOkuUGf0_Vbg1j25ireeSUHB"
+    ]
+   ],
+   "Schrijf je berekening altijd helemaal op. Kijk daarna zelf na."
+  ]
+ },
+ "extra": [
+  "rt"
+ ]
+}

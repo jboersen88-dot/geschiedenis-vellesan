@@ -1164,6 +1164,204 @@
    "Bijvoorbeeld alles per maand."
   ],
   [
+   "2.1",
+   "Wat is een begroting (budgetplan)?",
+   [
+    "Een overzicht van de verwachte inkomsten en uitgaven voor de komende periode",
+    "Een lijst met alle spullen die je al in huis hebt en wat ze waard zijn",
+    "Een lening die je bij de bank afsluit voor een grote uitgave",
+    "Een overzicht van al je schulden en aan wie je die moet terugbetalen"
+   ],
+   "Met een begroting weet je vooraf of je genoeg geld hebt."
+  ],
+  [
+   "2.1",
+   "Wat is budgetteren?",
+   [
+    "Je inkomsten en uitgaven op elkaar afstemmen",
+    "Zo veel mogelijk geld opzij zetten",
+    "Een lening afsluiten bij de bank",
+    "Alleen je vaste lasten op tijd betalen"
+   ],
+   "Je zorgt dat je niet meer uitgeeft dan je ontvangt."
+  ],
+  [
+   "2.1",
+   "Wat is de belangrijkste regel bij budgetteren?",
+   [
+    "Niet meer uitgeven dan er binnenkomt",
+    "Altijd alles opmaken",
+    "Alleen incidentele uitgaven doen",
+    "Nooit sparen"
+   ],
+   "Anders krijg je een tekort."
+  ],
+  [
+   "2.1",
+   "Je betaalt elke maand contributie voor de sportschool. Wat voor uitgave is dit?",
+   [
+    "Een vaste last",
+    "Een dagelijkse uitgave",
+    "Een incidentele uitgave",
+    "Een reservering"
+   ],
+   "Het wordt op een vast moment afgeschreven."
+  ],
+  [
+   "2.1",
+   "Boodschappen en persoonlijke verzorging horen bij...",
+   [
+    "huishoudelijke (dagelijkse) uitgaven",
+    "vaste lasten per maand",
+    "incidentele uitgaven",
+    "reserveringen voor later"
+   ],
+   "Hier heb je keuzemogelijkheden, dus je kunt er snel op bezuinigen."
+  ],
+  [
+   "2.1",
+   "Op welke uitgave kun je het snelst bezuinigen?",
+   [
+    "Uitgaan",
+    "De hypotheek",
+    "Gas, water en licht",
+    "De verzekering"
+   ],
+   "Bij huishoudelijke uitgaven heb je een keuze. Vaste lasten liggen vast."
+  ],
+  [
+   "2.1",
+   "Een onverwachte autoreparatie is een...",
+   [
+    "incidentele uitgave",
+    "vaste last",
+    "dagelijkse uitgave",
+    "inkomen uit bezit"
+   ],
+   "Incidentele uitgaven zijn eenmalig, onverwacht en vaak groot."
+  ],
+  [
+   "2.1",
+   "Je wilt over 8 maanden €1.200 hebben voor een vakantie en hebt al €400 gespaard. Hoeveel reserveer je per maand?",
+   [
+    "€100",
+    "€150",
+    "€50",
+    "€200"
+   ],
+   "(1.200 − 400) : 8 = €100."
+  ],
+  [
+   "2.1",
+   "Je wilt over 10 maanden een scooter van €1.500 kopen en hebt nog niets gespaard. Hoeveel reserveer je per maand?",
+   [
+    "€150",
+    "€15",
+    "€1.500",
+    "€100"
+   ],
+   "1.500 : 10 = €150."
+  ],
+  [
+   "2.1",
+   "Je verdient €60 per week. Hoeveel is dat per maand?",
+   [
+    "€260",
+    "€240",
+    "€720",
+    "€5"
+   ],
+   "60 × 52 : 12 = €260. Niet × 4: een maand is langer dan 4 weken."
+  ],
+  [
+   "2.1",
+   "Hoe reken je een maandbedrag om naar een weekbedrag?",
+   [
+    "× 12 : 52",
+    "× 52 : 12",
+    "× 4",
+    "× 12"
+   ],
+   "Eerst naar een jaarbedrag (× 12), dan naar een weekbedrag (: 52)."
+  ],
+  [
+   "2.1",
+   "Een gezin heeft €2.600 aan inkomsten en €2.850 aan uitgaven per maand. Wat is er?",
+   [
+    "Een tekort van €250",
+    "Een overschot van €250",
+    "Een begroting in balans",
+    "Een tekort van €5.450"
+   ],
+   "2.600 − 2.850 = −250: de uitgaven zijn hoger dan de inkomsten."
+  ],
+  [
+   "2.1",
+   "Waarom reserveer je geld?",
+   [
+    "Om een grote incidentele uitgave te kunnen betalen",
+    "Om elk jaar meer rente van de bank te krijgen",
+    "Om geen belasting te hoeven betalen over je geld",
+    "Om een lening sneller af te lossen dan afgesproken"
+   ],
+   "Door elke maand een deel opzij te zetten, is het geld er als de rekening komt."
+  ],
+  [
+   "2.1",
+   "Maaike verdient €60 per week met haar bijbaan. Per maand betaalt ze €40 abonnement en €25 contributie. Hoeveel houdt ze per maand over?",
+   [
+    "€195",
+    "€175",
+    "€260",
+    "€325"
+   ],
+   "€60 × 52 : 12 = €260 per maand. €260 − €40 − €25 = €195. Rekenen met 4 weken geeft het foute antwoord €175."
+  ],
+  [
+   "2.1",
+   "Je reserveert €720 voor een laptop over 9 maanden. Hoeveel is dat ongeveer per week?",
+   [
+    "€18,46",
+    "€13,85",
+    "€80,00",
+    "€20,00"
+   ],
+   "€720 : 9 = €80 per maand. €80 × 12 : 52 = ongeveer €18,46 per week."
+  ],
+  [
+   "2.1",
+   "Je krijgt €240 per maand en hebt €135 vaste lasten per maand plus €25 per week aan boodschappen. Wat is het resultaat van je budget?",
+   [
+    "Een tekort van ongeveer €3,33 per maand",
+    "Een overschot van ongeveer €5 per maand",
+    "Precies in balans: inkomsten = uitgaven",
+    "Een tekort van ongeveer €20 per maand"
+   ],
+   "€25 × 52 : 12 = €108,33 per maand. €240 − €135 − €108,33 = −€3,33: een tekort."
+  ],
+  [
+   "2.1",
+   "Waarom is een doorlopend krediet geen goede oplossing voor een tekort in je begroting?",
+   [
+    "Je lost het tekort niet op, want je moet de schuld later met rente terugbetalen",
+    "Je mag een doorlopend krediet alleen gebruiken voor je vaste lasten",
+    "Een doorlopend krediet heeft altijd een lagere rente dan een spaarrekening",
+    "Met een doorlopend krediet verdwijnt je tekort na een paar maanden vanzelf"
+   ],
+   "Een tekort los je op door minder uit te geven of meer te verdienen. Lenen maakt het later duurder."
+  ],
+  [
+   "2.1",
+   "Wat is het verschil tussen je zorgverzekering en een nieuwe wasmachine als uitgave?",
+   [
+    "Een vaste last tegenover een incidentele uitgave",
+    "Een incidentele uitgave tegenover een vaste last",
+    "Een dagelijkse uitgave tegenover een vaste last",
+    "Allebei zijn ze een vaste last, zonder verschil"
+   ],
+   "Een zorgverzekering betaal je met vaste regelmaat. Een wasmachine is een grote uitgave die je niet vaak doet."
+  ],
+  [
    "2.2",
    "Welke drie spaarmotieven zijn er?",
    [
@@ -1382,545 +1580,6 @@
     "Je koopt goud dat bij de bank in een kluis wordt bewaard"
    ],
    "Over een obligatie krijg je een afgesproken vaste rente."
-  ],
-  [
-   "2.3",
-   "Wat is GEEN leenmotief?",
-   [
-    "Je wilt rente ontvangen",
-    "Een tijdelijk geldtekort overbruggen",
-    "Een dure aankoop niet willen uitstellen",
-    "Een huis kopen"
-   ],
-   "Rente ontvangen is een reden om te sparen, niet om te lenen."
-  ],
-  [
-   "2.3",
-   "Wat zijn kredietkosten?",
-   [
-    "Alles wat je méér terugbetaalt dan je hebt geleend",
-    "Het bedrag dat je in het begin bij de bank leent",
-    "De rente die je over je spaargeld van de bank krijgt",
-    "De kosten die je elk jaar voor je bankpas betaalt"
-   ],
-   "Vooral rente, soms ook administratiekosten."
-  ],
-  [
-   "2.3",
-   "Hoe bereken je de kredietkosten?",
-   [
-    "Termijnbedrag × aantal termijnen − krediet",
-    "Krediet × rente × aantal termijnen",
-    "Krediet : aantal termijnen − rente",
-    "Termijnbedrag + krediet − aflossing"
-   ],
-   "Eerst bereken je wat je in totaal terugbetaalt, daarna haal je het geleende bedrag eraf."
-  ],
-  [
-   "2.3",
-   "Je leent €3.000 en betaalt 24 termijnen van €140. Wat zijn de kredietkosten?",
-   [
-    "€360",
-    "€3.360",
-    "€140",
-    "€2.860"
-   ],
-   "€140 × 24 = €3.360. €3.360 − €3.000 = €360."
-  ],
-  [
-   "2.3",
-   "Je leent €5.000 en betaalt in totaal €5.600 terug. Hoeveel procent van het geleende bedrag zijn de kredietkosten?",
-   [
-    "12%",
-    "6%",
-    "112%",
-    "60%"
-   ],
-   "(€600 : €5.000) × 100 = 12%."
-  ],
-  [
-   "2.3",
-   "Waarom moet de looptijd van een lening korter zijn dan de levensduur van wat je koopt?",
-   [
-    "Anders betaal je nog af terwijl het product al kapot is",
-    "Anders is de rente lager en verdient de bank er te weinig aan",
-    "Dat is goedkoper voor de bank, die dan minder kosten maakt",
-    "Omdat de ECB dat voor alle leningen in Europa verplicht"
-   ],
-   "Je wilt geen schuld hebben voor iets dat je niet meer hebt."
-  ],
-  [
-   "2.3",
-   "Wat is een consumptief krediet?",
-   [
-    "Een lening om een consumptiegoed te kopen",
-    "Een lening voor de aankoop van een huis",
-    "Spaargeld dat je opzijzet voor later",
-    "Een belegging in aandelen of obligaties"
-   ],
-   "Bijvoorbeeld een lening voor een keuken of een caravan."
-  ],
-  [
-   "2.3",
-   "Welke kredietvorm heeft een vaste looptijd, een vaste rente en vaste termijnen?",
-   [
-    "Persoonlijke lening",
-    "Doorlopend krediet",
-    "Salariskrediet",
-    "Private lease"
-   ],
-   "Bij een persoonlijke lening ligt alles vooraf vast."
-  ],
-  [
-   "2.3",
-   "Bij welke kredietvorm kun je tot een grens steeds opnieuw geld opnemen?",
-   [
-    "Doorlopend krediet",
-    "Persoonlijke lening",
-    "Hypotheek",
-    "Koop op afbetaling"
-   ],
-   "De rente van een doorlopend krediet is variabel."
-  ],
-  [
-   "2.3",
-   "Wat is een salariskrediet?",
-   [
-    "Rood mogen staan op je betaalrekening",
-    "Een lening voor de aankoop van een huis",
-    "Een spaarrekening bij je werkgever",
-    "Elke maand een vast deel van je loon sparen"
-   ],
-   "Hoeveel je rood mag staan, hangt af van je salaris."
-  ],
-  [
-   "2.3",
-   "Waarom is rood staan duur?",
-   [
-    "De rente is hoog",
-    "Er is geen rente",
-    "De bank geeft je korting",
-    "Je hoeft niet af te lossen"
-   ],
-   "Over een debetsaldo betaal je een hoge rente."
-  ],
-  [
-   "2.3",
-   "Wat is koop op afbetaling?",
-   [
-    "Je koopt iets bij de winkel en betaalt in termijnen",
-    "Je huurt een auto per maand en levert hem daarna in",
-    "Je spaart eerst het hele bedrag en koopt het daarna",
-    "Je betaalt het hele bedrag meteen contant aan de kassa"
-   ],
-   "De leverancier geeft je krediet. De rente is vaak hoog."
-  ],
-  [
-   "2.3",
-   "Wat is waar over private lease?",
-   [
-    "Je betaalt een vast bedrag per maand, maar de auto wordt nooit van jou",
-    "De auto is na een jaar betalen helemaal van jou geworden",
-    "Je betaalt zelf het onderhoud en de reparaties van de auto",
-    "Het is een soort hypotheek, maar dan voor een auto"
-   ],
-   "Onderhoud, belasting en verzekering zitten in het maandbedrag."
-  ],
-  [
-   "2.3",
-   "Wat is een hypothecaire lening?",
-   [
-    "Een lening voor de aankoop van een woning",
-    "Een lening voor de aankoop van een auto",
-    "Een doorlopend krediet bij een winkel",
-    "Een studieschuld bij DUO na je opleiding"
-   ],
-   "Een hypotheek loopt meestal 30 jaar."
-  ],
-  [
-   "2.3",
-   "Wat is het onderpand bij een hypotheek?",
-   [
-    "Het huis",
-    "Je auto",
-    "Je spaargeld",
-    "Je loon"
-   ],
-   "Het huis is de zekerheid voor de bank."
-  ],
-  [
-   "2.3",
-   "Wat mag de bank doen als je je hypotheek niet meer betaalt?",
-   [
-    "Het huis verkopen",
-    "Je loon verdubbelen",
-    "De rente op nul zetten",
-    "Niets"
-   ],
-   "Daarom is het huis het onderpand."
-  ],
-  [
-   "2.3",
-   "Wat kan er gebeuren als je een schuld niet op tijd terugbetaalt?",
-   [
-    "Er komen extra kosten bij en er kan beslag worden gelegd",
-    "De schuld verdwijnt na een paar maanden vanzelf",
-    "De rente die je over de schuld betaalt wordt lager",
-    "Je krijgt een deel van het geleende geld terug"
-   ],
-   "In ernstige gevallen kan de rechter beslag leggen op je spullen."
-  ],
-  [
-   "2.4",
-   "Welke drie geldfuncties zijn er?",
-   [
-    "Ruilmiddel, spaarmiddel en rekenmiddel",
-    "Ruilmiddel, leenmiddel en betaalmiddel",
-    "Spaarmiddel, beleggingsmiddel en rekenmiddel",
-    "Productiemiddel, ruilmiddel en spaarmiddel"
-   ],
-   "Kopen, bewaren en de waarde uitdrukken."
-  ],
-  [
-   "2.4",
-   "Je koopt een broodje in de kantine. Welke geldfunctie gebruik je?",
-   [
-    "Ruilmiddel",
-    "Spaarmiddel",
-    "Rekenmiddel",
-    "Leenmiddel"
-   ],
-   "Je ruilt geld tegen een product."
-  ],
-  [
-   "2.4",
-   "Je zegt: “Die fiets is €400 waard.” Welke geldfunctie is dit?",
-   [
-    "Rekenmiddel",
-    "Ruilmiddel",
-    "Spaarmiddel",
-    "Betaalmiddel"
-   ],
-   "Je drukt de waarde van iets uit in geld."
-  ],
-  [
-   "2.4",
-   "Je zet je verjaardagsgeld op je spaarrekening voor later. Welke geldfunctie is dit?",
-   [
-    "Spaarmiddel",
-    "Ruilmiddel",
-    "Rekenmiddel",
-    "Leenmiddel"
-   ],
-   "Je bewaart het geld om later uit te geven."
-  ],
-  [
-   "2.4",
-   "Wat is chartaal geld?",
-   [
-    "Munten en bankbiljetten",
-    "Geld op je bankrekening",
-    "Een creditcard",
-    "Aandelen"
-   ],
-   "Chartaal geld kun je vastpakken."
-  ],
-  [
-   "2.4",
-   "Welke betaling is met giraal geld?",
-   [
-    "Betalen met iDEAL",
-    "Betalen met een briefje van €10",
-    "Muntjes in een automaat",
-    "Contant betalen op de markt"
-   ],
-   "Giraal geld staat op een rekening en is onzichtbaar."
-  ],
-  [
-   "2.4",
-   "Wat is een creditsaldo?",
-   [
-    "Je hebt geld tegoed op je rekening",
-    "Je staat rood op je rekening",
-    "Je hebt een lening bij de bank",
-    "Je hebt nog geen bankrekening"
-   ],
-   "Credit = positief saldo."
-  ],
-  [
-   "2.4",
-   "Wat is een debetsaldo?",
-   [
-    "Je staat rood (negatief saldo)",
-    "Je hebt geld tegoed op je rekening",
-    "Je hebt geld gespaard op de bank",
-    "Je hebt rente gekregen van de bank"
-   ],
-   "Over een debetsaldo betaal je hoge rente."
-  ],
-  [
-   "2.4",
-   "Je oude saldo is €320. Je ontvangt €150 en betaalt €205. Wat is je nieuwe saldo?",
-   [
-    "€265",
-    "€675",
-    "€375",
-    "−€265"
-   ],
-   "€320 + €150 − €205 = €265 (credit)."
-  ],
-  [
-   "2.4",
-   "Waar komt het aanbod van geld bij de bank vandaan?",
-   [
-    "Van spaarders",
-    "Van gezinnen en bedrijven die willen lenen",
-    "Van de Belastingdienst",
-    "Van winkels"
-   ],
-   "Spaarders zetten geld op de bank en krijgen daar rente voor."
-  ],
-  [
-   "2.4",
-   "Wie vragen geld bij de bank?",
-   [
-    "Gezinnen en bedrijven die willen lenen",
-    "Spaarders die rente willen",
-    "De ECB in Frankfurt",
-    "Het Nibud voor zijn adviezen"
-   ],
-   "Gezinnen lenen vooral voor consumptiegoederen, bedrijven om te investeren."
-  ],
-  [
-   "2.4",
-   "Waarom wordt rente ‘de prijs van geld’ genoemd?",
-   [
-    "Wie leent betaalt rente, wie spaart krijgt rente",
-    "Omdat geld altijd duur is om te maken en te drukken",
-    "Omdat de overheid elk jaar de prijs van geld vaststelt",
-    "Omdat munten van metaal zijn en metaal een prijs heeft"
-   ],
-   "Rente is de vergoeding voor het gebruik van geld."
-  ],
-  [
-   "2.4",
-   "Hoe verdient een bank geld aan sparen en lenen?",
-   [
-    "De rente op leningen is hoger dan de rente op spaargeld",
-    "De bank betaalt spaarders meer rente dan ze van leners ontvangt",
-    "De bank deelt gratis geld uit en krijgt daar later meer voor terug",
-    "De bank int belasting over het spaargeld van al haar klanten"
-   ],
-   "Het renteverschil is de winst van de bank."
-  ],
-  [
-   "2.4",
-   "Wat doet de ECB?",
-   [
-    "Ze bepaalt de basisrente voor de landen van de eurozone",
-    "Ze berekent elke maand het CPI voor Nederland",
-    "Ze geeft gezinnen advies over hun budgetplan",
-    "Ze verstrekt hypotheken aan gezinnen die een huis kopen"
-   ],
-   "Banken baseren hun eigen rente op de rente van de ECB."
-  ],
-  [
-   "2.4",
-   "De ECB verhoogt de rente. Wat is het meest waarschijnlijke gevolg?",
-   [
-    "Mensen gaan meer sparen en minder lenen, dus de bestedingen dalen",
-    "Mensen gaan minder sparen en meer lenen, dus de bestedingen stijgen",
-    "Lenen wordt goedkoper, dus mensen kopen meer huizen en auto's",
-    "De prijzen stijgen sneller, omdat er meer geld in omloop komt"
-   ],
-   "Hoge rente maakt sparen aantrekkelijk en lenen duur."
-  ],
-  [
-   "2.4",
-   "Waarom helpt een hogere rente tegen inflatie?",
-   [
-    "Er wordt minder geleend en besteed, dus de vraag naar producten daalt",
-    "De bank verlaagt zelf de prijzen van producten in de winkels",
-    "De lonen stijgen, zodat mensen de hogere prijzen kunnen betalen",
-    "Er komt meer geld in omloop, zodat de prijzen omlaag gaan"
-   ],
-   "Minder vraag remt de prijsstijgingen af."
-  ],
-  [
-   "2.4",
-   "Wat kan de ECB doen bij deflatie?",
-   [
-    "De rente verlagen, zodat lenen en besteden aantrekkelijker worden",
-    "De rente verhogen, zodat sparen aantrekkelijker wordt dan besteden",
-    "De prijzen van alle producten in de eurozone vastzetten",
-    "De lonen van werknemers in de eurozone verlagen"
-   ],
-   "Lagere rente moet de bestedingen weer op gang brengen."
-  ],
-  [
-   "2.4",
-   "Waarom vraagt een bank een hogere rente bij een risicovolle lening?",
-   [
-    "De kans dat het geld niet terugkomt is groter",
-    "Risicovolle leningen zijn kleiner, dus dat moet",
-    "De ECB verplicht banken om dat altijd te doen",
-    "Spaarders willen dat de bank veel risico neemt"
-   ],
-   "Meer risico = hogere prijs voor het geld."
-  ],
-  [
-   "2.4",
-   "Welke kosten heeft een bank?",
-   [
-    "Personeel, gebouwen en computersystemen",
-    "Alleen de rente die ze aan de ECB betaalt",
-    "Geen, want een bank heeft geen kosten",
-    "Alleen de btw over de leningen die ze geeft"
-   ],
-   "Daarom moet een bank genoeg verdienen aan het renteverschil en aan andere diensten."
-  ],
-  [
-   "2.1",
-   "Wat is een begroting (budgetplan)?",
-   [
-    "Een overzicht van de verwachte inkomsten en uitgaven voor de komende periode",
-    "Een lijst met alle spullen die je al in huis hebt en wat ze waard zijn",
-    "Een lening die je bij de bank afsluit voor een grote uitgave",
-    "Een overzicht van al je schulden en aan wie je die moet terugbetalen"
-   ],
-   "Met een begroting weet je vooraf of je genoeg geld hebt."
-  ],
-  [
-   "2.1",
-   "Wat is budgetteren?",
-   [
-    "Je inkomsten en uitgaven op elkaar afstemmen",
-    "Zo veel mogelijk geld opzij zetten",
-    "Een lening afsluiten bij de bank",
-    "Alleen je vaste lasten op tijd betalen"
-   ],
-   "Je zorgt dat je niet meer uitgeeft dan je ontvangt."
-  ],
-  [
-   "2.1",
-   "Wat is de belangrijkste regel bij budgetteren?",
-   [
-    "Niet meer uitgeven dan er binnenkomt",
-    "Altijd alles opmaken",
-    "Alleen incidentele uitgaven doen",
-    "Nooit sparen"
-   ],
-   "Anders krijg je een tekort."
-  ],
-  [
-   "2.1",
-   "Je betaalt elke maand contributie voor de sportschool. Wat voor uitgave is dit?",
-   [
-    "Een vaste last",
-    "Een dagelijkse uitgave",
-    "Een incidentele uitgave",
-    "Een reservering"
-   ],
-   "Het wordt op een vast moment afgeschreven."
-  ],
-  [
-   "2.1",
-   "Boodschappen en persoonlijke verzorging horen bij...",
-   [
-    "huishoudelijke (dagelijkse) uitgaven",
-    "vaste lasten per maand",
-    "incidentele uitgaven",
-    "reserveringen voor later"
-   ],
-   "Hier heb je keuzemogelijkheden, dus je kunt er snel op bezuinigen."
-  ],
-  [
-   "2.1",
-   "Op welke uitgave kun je het snelst bezuinigen?",
-   [
-    "Uitgaan",
-    "De hypotheek",
-    "Gas, water en licht",
-    "De verzekering"
-   ],
-   "Bij huishoudelijke uitgaven heb je een keuze. Vaste lasten liggen vast."
-  ],
-  [
-   "2.1",
-   "Een onverwachte autoreparatie is een...",
-   [
-    "incidentele uitgave",
-    "vaste last",
-    "dagelijkse uitgave",
-    "inkomen uit bezit"
-   ],
-   "Incidentele uitgaven zijn eenmalig, onverwacht en vaak groot."
-  ],
-  [
-   "2.1",
-   "Je wilt over 8 maanden €1.200 hebben voor een vakantie en hebt al €400 gespaard. Hoeveel reserveer je per maand?",
-   [
-    "€100",
-    "€150",
-    "€50",
-    "€200"
-   ],
-   "(1.200 − 400) : 8 = €100."
-  ],
-  [
-   "2.1",
-   "Je wilt over 10 maanden een scooter van €1.500 kopen en hebt nog niets gespaard. Hoeveel reserveer je per maand?",
-   [
-    "€150",
-    "€15",
-    "€1.500",
-    "€100"
-   ],
-   "1.500 : 10 = €150."
-  ],
-  [
-   "2.1",
-   "Je verdient €60 per week. Hoeveel is dat per maand?",
-   [
-    "€260",
-    "€240",
-    "€720",
-    "€5"
-   ],
-   "60 × 52 : 12 = €260. Niet × 4: een maand is langer dan 4 weken."
-  ],
-  [
-   "2.1",
-   "Hoe reken je een maandbedrag om naar een weekbedrag?",
-   [
-    "× 12 : 52",
-    "× 52 : 12",
-    "× 4",
-    "× 12"
-   ],
-   "Eerst naar een jaarbedrag (× 12), dan naar een weekbedrag (: 52)."
-  ],
-  [
-   "2.1",
-   "Een gezin heeft €2.600 aan inkomsten en €2.850 aan uitgaven per maand. Wat is er?",
-   [
-    "Een tekort van €250",
-    "Een overschot van €250",
-    "Een begroting in balans",
-    "Een tekort van €5.450"
-   ],
-   "2.600 − 2.850 = −250: de uitgaven zijn hoger dan de inkomsten."
-  ],
-  [
-   "2.1",
-   "Waarom reserveer je geld?",
-   [
-    "Om een grote incidentele uitgave te kunnen betalen",
-    "Om elk jaar meer rente van de bank te krijgen",
-    "Om geen belasting te hoeven betalen over je geld",
-    "Om een lening sneller af te lossen dan afgesproken"
-   ],
-   "Door elke maand een deel opzij te zetten, is het geld er als de rekening komt."
   ],
   [
    "2.2",
@@ -2143,6 +1802,248 @@
    "Groeifactor 1,018. 7.200 × 1,018^22 = €10.660,65."
   ],
   [
+   "2.2",
+   "Je zet €1.500 vast tegen 2% enkelvoudige rente voor 3 jaar. Wat is je eindbedrag?",
+   [
+    "€1.590",
+    "€90",
+    "€1.591,81",
+    "€1.530"
+   ],
+   "Rente: 2 : 100 × 1.500 × 3 = €90. Eindbedrag: €1.500 + €90 = €1.590."
+  ],
+  [
+   "2.2",
+   "Je zet €1.000 twee jaar vast tegen 5% rente. Hoeveel meer rente levert samengestelde rente op dan enkelvoudige rente?",
+   [
+    "€2,50",
+    "€5,00",
+    "€102,50",
+    "€0,25"
+   ],
+   "Samengesteld: €1.000 × 1,05² − €1.000 = €102,50. Enkelvoudig: 5 : 100 × 1.000 × 2 = €100. Verschil: €2,50."
+  ],
+  [
+   "2.2",
+   "Een spaarrekening geeft 1,5% rente en de inflatie is 0,5%. Wat is de reële rente en wat betekent die?",
+   [
+    "+1%: je kunt er later meer van kopen",
+    "−1%: je kunt er later minder van kopen",
+    "+2%: je kunt er later meer van kopen",
+    "−2%: je kunt er later minder van kopen"
+   ],
+   "Reële rente = nominale rente − inflatie = 1,5% − 0,5% = 1%. Je spaargeld groeit sneller dan de prijzen."
+  ],
+  [
+   "2.2",
+   "Anna belegt €500 en haar belegging is nu €450 waard. Bart spaart €500 een jaar tegen 2%. Wie heeft er nu meer en hoeveel?",
+   [
+    "Bart, €60 meer",
+    "Anna, €60 meer",
+    "Bart, €10 meer",
+    "Bart, €50 meer"
+   ],
+   "Bart: €500 × 1,02 = €510. Anna: €450. Verschil: €510 − €450 = €60."
+  ],
+  [
+   "2.2",
+   "Waarom kiest iemand die geen risico wil lopen eerder voor een spaardeposito dan voor aandelen?",
+   [
+    "De rente ligt vast, maar een aandeel kan in koers dalen",
+    "Bij een spaardeposito kun je op elk moment bij je geld",
+    "Een aandeel levert altijd minder op dan een spaardeposito",
+    "Bij aandelen betaal je rente aan de bank over het bedrag"
+   ],
+   "Bij een spaardeposito weet je de opbrengst, bij beleggen kun je geld verliezen als de koers daalt."
+  ],
+  [
+   "2.3",
+   "Wat is GEEN leenmotief?",
+   [
+    "Je wilt rente ontvangen",
+    "Een tijdelijk geldtekort overbruggen",
+    "Een dure aankoop niet willen uitstellen",
+    "Een huis kopen"
+   ],
+   "Rente ontvangen is een reden om te sparen, niet om te lenen."
+  ],
+  [
+   "2.3",
+   "Wat zijn kredietkosten?",
+   [
+    "Alles wat je méér terugbetaalt dan je hebt geleend",
+    "Het bedrag dat je in het begin bij de bank leent",
+    "De rente die je over je spaargeld van de bank krijgt",
+    "De kosten die je elk jaar voor je bankpas betaalt"
+   ],
+   "Vooral rente, soms ook administratiekosten."
+  ],
+  [
+   "2.3",
+   "Hoe bereken je de kredietkosten?",
+   [
+    "Termijnbedrag × aantal termijnen − krediet",
+    "Krediet × rente × aantal termijnen",
+    "Krediet : aantal termijnen − rente",
+    "Termijnbedrag + krediet − aflossing"
+   ],
+   "Eerst bereken je wat je in totaal terugbetaalt, daarna haal je het geleende bedrag eraf."
+  ],
+  [
+   "2.3",
+   "Je leent €3.000 en betaalt 24 termijnen van €140. Wat zijn de kredietkosten?",
+   [
+    "€360",
+    "€3.360",
+    "€140",
+    "€2.860"
+   ],
+   "€140 × 24 = €3.360. €3.360 − €3.000 = €360."
+  ],
+  [
+   "2.3",
+   "Je leent €5.000 en betaalt in totaal €5.600 terug. Hoeveel procent van het geleende bedrag zijn de kredietkosten?",
+   [
+    "12%",
+    "6%",
+    "112%",
+    "60%"
+   ],
+   "(€600 : €5.000) × 100 = 12%."
+  ],
+  [
+   "2.3",
+   "Waarom moet de looptijd van een lening korter zijn dan de levensduur van wat je koopt?",
+   [
+    "Anders betaal je nog af terwijl het product al kapot is",
+    "Anders is de rente lager en verdient de bank er te weinig aan",
+    "Dat is goedkoper voor de bank, die dan minder kosten maakt",
+    "Omdat de ECB dat voor alle leningen in Europa verplicht"
+   ],
+   "Je wilt geen schuld hebben voor iets dat je niet meer hebt."
+  ],
+  [
+   "2.3",
+   "Wat is een consumptief krediet?",
+   [
+    "Een lening om een consumptiegoed te kopen",
+    "Een lening voor de aankoop van een huis",
+    "Spaargeld dat je opzijzet voor later",
+    "Een belegging in aandelen of obligaties"
+   ],
+   "Bijvoorbeeld een lening voor een keuken of een caravan."
+  ],
+  [
+   "2.3",
+   "Welke kredietvorm heeft een vaste looptijd, een vaste rente en vaste termijnen?",
+   [
+    "Persoonlijke lening",
+    "Doorlopend krediet",
+    "Salariskrediet",
+    "Private lease"
+   ],
+   "Bij een persoonlijke lening ligt alles vooraf vast."
+  ],
+  [
+   "2.3",
+   "Bij welke kredietvorm kun je tot een grens steeds opnieuw geld opnemen?",
+   [
+    "Doorlopend krediet",
+    "Persoonlijke lening",
+    "Hypotheek",
+    "Koop op afbetaling"
+   ],
+   "De rente van een doorlopend krediet is variabel."
+  ],
+  [
+   "2.3",
+   "Wat is een salariskrediet?",
+   [
+    "Rood mogen staan op je betaalrekening",
+    "Een lening voor de aankoop van een huis",
+    "Een spaarrekening bij je werkgever",
+    "Elke maand een vast deel van je loon sparen"
+   ],
+   "Hoeveel je rood mag staan, hangt af van je salaris."
+  ],
+  [
+   "2.3",
+   "Waarom is rood staan duur?",
+   [
+    "De rente is hoog",
+    "Er is geen rente",
+    "De bank geeft je korting",
+    "Je hoeft niet af te lossen"
+   ],
+   "Over een debetsaldo betaal je een hoge rente."
+  ],
+  [
+   "2.3",
+   "Wat is koop op afbetaling?",
+   [
+    "Je koopt iets bij de winkel en betaalt in termijnen",
+    "Je huurt een auto per maand en levert hem daarna in",
+    "Je spaart eerst het hele bedrag en koopt het daarna",
+    "Je betaalt het hele bedrag meteen contant aan de kassa"
+   ],
+   "De leverancier geeft je krediet. De rente is vaak hoog."
+  ],
+  [
+   "2.3",
+   "Wat is waar over private lease?",
+   [
+    "Je betaalt een vast bedrag per maand, maar de auto wordt nooit van jou",
+    "De auto is na een jaar betalen helemaal van jou geworden",
+    "Je betaalt zelf het onderhoud en de reparaties van de auto",
+    "Het is een soort hypotheek, maar dan voor een auto"
+   ],
+   "Onderhoud, belasting en verzekering zitten in het maandbedrag."
+  ],
+  [
+   "2.3",
+   "Wat is een hypothecaire lening?",
+   [
+    "Een lening voor de aankoop van een woning",
+    "Een lening voor de aankoop van een auto",
+    "Een doorlopend krediet bij een winkel",
+    "Een studieschuld bij DUO na je opleiding"
+   ],
+   "Een hypotheek loopt meestal 30 jaar."
+  ],
+  [
+   "2.3",
+   "Wat is het onderpand bij een hypotheek?",
+   [
+    "Het huis",
+    "Je auto",
+    "Je spaargeld",
+    "Je loon"
+   ],
+   "Het huis is de zekerheid voor de bank."
+  ],
+  [
+   "2.3",
+   "Wat mag de bank doen als je je hypotheek niet meer betaalt?",
+   [
+    "Het huis verkopen",
+    "Je loon verdubbelen",
+    "De rente op nul zetten",
+    "Niets"
+   ],
+   "Daarom is het huis het onderpand."
+  ],
+  [
+   "2.3",
+   "Wat kan er gebeuren als je een schuld niet op tijd terugbetaalt?",
+   [
+    "Er komen extra kosten bij en er kan beslag worden gelegd",
+    "De schuld verdwijnt na een paar maanden vanzelf",
+    "De rente die je over de schuld betaalt wordt lager",
+    "Je krijgt een deel van het geleende geld terug"
+   ],
+   "In ernstige gevallen kan de rechter beslag leggen op je spullen."
+  ],
+  [
    "2.3",
    "Demi leent €5.000 voor 5 jaar en betaalt elke maand €100,49. Wat zijn de kredietkosten?",
    [
@@ -2319,6 +2220,270 @@
    "36 × 462,96 = 16.666,56. Kredietkosten 1.666,56. (1.666,56 : 15.000) × 100 = 11,1%."
   ],
   [
+   "2.3",
+   "Je leent €4.000 en betaalt 36 termijnen van €125. Hoeveel procent van het geleende bedrag zijn de kredietkosten?",
+   [
+    "12,5%",
+    "11,1%",
+    "125%",
+    "112,5%"
+   ],
+   "€125 × 36 = €4.500. Kredietkosten: €4.500 − €4.000 = €500. €500 : €4.000 × 100 = 12,5%."
+  ],
+  [
+   "2.3",
+   "Je koopt een tv van €900 op afbetaling en betaalt 24 termijnen van €50. Wat zijn de kredietkosten?",
+   [
+    "€300",
+    "€1.200",
+    "€850",
+    "€100"
+   ],
+   "€50 × 24 = €1.200. Kredietkosten: €1.200 − €900 = €300."
+  ],
+  [
+   "2.3",
+   "Wat gebeurt er aan het einde van een private leasecontract?",
+   [
+    "Niets: je levert de auto in, want hij is nooit van jou geworden",
+    "De auto, want je hebt hem tijdens de looptijd helemaal afbetaald",
+    "Een deel van je geld terug, omdat je het onderhoud zelf betaalde",
+    "Een hypotheek waarbij de auto het onderpand voor de bank is"
+   ],
+   "Bij private lease zitten onderhoud, belasting en verzekering in het maandbedrag, maar de auto wordt nooit van jou."
+  ],
+  [
+   "2.3",
+   "Waarom kun je bij een doorlopend krediet minder goed vooraf zien wat het kost dan bij een persoonlijke lening?",
+   [
+    "De rente is variabel, bij een persoonlijke lening liggen rente en termijnen vast",
+    "De rente is vast, bij een persoonlijke lening verandert de rente elke maand",
+    "De looptijd is vast, bij een persoonlijke lening bepaal je die telkens zelf",
+    "Je mag niets opnemen, bij een persoonlijke lening mag dat tot een grens"
+   ],
+   "Bij een persoonlijke lening ligt alles vooraf vast. Bij een doorlopend krediet mag je steeds opnieuw opnemen en is de rente variabel."
+  ],
+  [
+   "2.3",
+   "Esra wil een keuken van €6.000 kopen en die in 60 maanden met vaste termijnen en een vaste rente terugbetalen. Welke kredietvorm past hierbij?",
+   [
+    "Persoonlijke lening",
+    "Doorlopend krediet",
+    "Salariskrediet",
+    "Hypothecaire lening"
+   ],
+   "Een persoonlijke lening heeft een vaste looptijd, een vaste rente en vaste termijnen."
+  ],
+  [
+   "2.4",
+   "Welke drie geldfuncties zijn er?",
+   [
+    "Ruilmiddel, spaarmiddel en rekenmiddel",
+    "Ruilmiddel, leenmiddel en betaalmiddel",
+    "Spaarmiddel, beleggingsmiddel en rekenmiddel",
+    "Productiemiddel, ruilmiddel en spaarmiddel"
+   ],
+   "Kopen, bewaren en de waarde uitdrukken."
+  ],
+  [
+   "2.4",
+   "Je koopt een broodje in de kantine. Welke geldfunctie gebruik je?",
+   [
+    "Ruilmiddel",
+    "Spaarmiddel",
+    "Rekenmiddel",
+    "Leenmiddel"
+   ],
+   "Je ruilt geld tegen een product."
+  ],
+  [
+   "2.4",
+   "Je zegt: “Die fiets is €400 waard.” Welke geldfunctie is dit?",
+   [
+    "Rekenmiddel",
+    "Ruilmiddel",
+    "Spaarmiddel",
+    "Betaalmiddel"
+   ],
+   "Je drukt de waarde van iets uit in geld."
+  ],
+  [
+   "2.4",
+   "Je zet je verjaardagsgeld op je spaarrekening voor later. Welke geldfunctie is dit?",
+   [
+    "Spaarmiddel",
+    "Ruilmiddel",
+    "Rekenmiddel",
+    "Leenmiddel"
+   ],
+   "Je bewaart het geld om later uit te geven."
+  ],
+  [
+   "2.4",
+   "Wat is chartaal geld?",
+   [
+    "Munten en bankbiljetten",
+    "Geld op je bankrekening",
+    "Een creditcard",
+    "Aandelen"
+   ],
+   "Chartaal geld kun je vastpakken."
+  ],
+  [
+   "2.4",
+   "Welke betaling is met giraal geld?",
+   [
+    "Betalen met iDEAL",
+    "Betalen met een briefje van €10",
+    "Muntjes in een automaat",
+    "Contant betalen op de markt"
+   ],
+   "Giraal geld staat op een rekening en is onzichtbaar."
+  ],
+  [
+   "2.4",
+   "Wat is een creditsaldo?",
+   [
+    "Je hebt geld tegoed op je rekening",
+    "Je staat rood op je rekening",
+    "Je hebt een lening bij de bank",
+    "Je hebt nog geen bankrekening"
+   ],
+   "Credit = positief saldo."
+  ],
+  [
+   "2.4",
+   "Wat is een debetsaldo?",
+   [
+    "Je staat rood (negatief saldo)",
+    "Je hebt geld tegoed op je rekening",
+    "Je hebt geld gespaard op de bank",
+    "Je hebt rente gekregen van de bank"
+   ],
+   "Over een debetsaldo betaal je hoge rente."
+  ],
+  [
+   "2.4",
+   "Je oude saldo is €320. Je ontvangt €150 en betaalt €205. Wat is je nieuwe saldo?",
+   [
+    "€265",
+    "€675",
+    "€375",
+    "−€265"
+   ],
+   "€320 + €150 − €205 = €265 (credit)."
+  ],
+  [
+   "2.4",
+   "Waar komt het aanbod van geld bij de bank vandaan?",
+   [
+    "Van spaarders",
+    "Van gezinnen en bedrijven die willen lenen",
+    "Van de Belastingdienst",
+    "Van winkels"
+   ],
+   "Spaarders zetten geld op de bank en krijgen daar rente voor."
+  ],
+  [
+   "2.4",
+   "Wie vragen geld bij de bank?",
+   [
+    "Gezinnen en bedrijven die willen lenen",
+    "Spaarders die rente willen",
+    "De ECB in Frankfurt",
+    "Het Nibud voor zijn adviezen"
+   ],
+   "Gezinnen lenen vooral voor consumptiegoederen, bedrijven om te investeren."
+  ],
+  [
+   "2.4",
+   "Waarom wordt rente ‘de prijs van geld’ genoemd?",
+   [
+    "Wie leent betaalt rente, wie spaart krijgt rente",
+    "Omdat geld altijd duur is om te maken en te drukken",
+    "Omdat de overheid elk jaar de prijs van geld vaststelt",
+    "Omdat munten van metaal zijn en metaal een prijs heeft"
+   ],
+   "Rente is de vergoeding voor het gebruik van geld."
+  ],
+  [
+   "2.4",
+   "Hoe verdient een bank geld aan sparen en lenen?",
+   [
+    "De rente op leningen is hoger dan de rente op spaargeld",
+    "De bank betaalt spaarders meer rente dan ze van leners ontvangt",
+    "De bank deelt gratis geld uit en krijgt daar later meer voor terug",
+    "De bank int belasting over het spaargeld van al haar klanten"
+   ],
+   "Het renteverschil is de winst van de bank."
+  ],
+  [
+   "2.4",
+   "Wat doet de ECB?",
+   [
+    "Ze bepaalt de basisrente voor de landen van de eurozone",
+    "Ze berekent elke maand het CPI voor Nederland",
+    "Ze geeft gezinnen advies over hun budgetplan",
+    "Ze verstrekt hypotheken aan gezinnen die een huis kopen"
+   ],
+   "Banken baseren hun eigen rente op de rente van de ECB."
+  ],
+  [
+   "2.4",
+   "De ECB verhoogt de rente. Wat is het meest waarschijnlijke gevolg?",
+   [
+    "Mensen gaan meer sparen en minder lenen, dus de bestedingen dalen",
+    "Mensen gaan minder sparen en meer lenen, dus de bestedingen stijgen",
+    "Lenen wordt goedkoper, dus mensen kopen meer huizen en auto's",
+    "De prijzen stijgen sneller, omdat er meer geld in omloop komt"
+   ],
+   "Hoge rente maakt sparen aantrekkelijk en lenen duur."
+  ],
+  [
+   "2.4",
+   "Waarom helpt een hogere rente tegen inflatie?",
+   [
+    "Er wordt minder geleend en besteed, dus de vraag naar producten daalt",
+    "De bank verlaagt zelf de prijzen van producten in de winkels",
+    "De lonen stijgen, zodat mensen de hogere prijzen kunnen betalen",
+    "Er komt meer geld in omloop, zodat de prijzen omlaag gaan"
+   ],
+   "Minder vraag remt de prijsstijgingen af."
+  ],
+  [
+   "2.4",
+   "Wat kan de ECB doen bij deflatie?",
+   [
+    "De rente verlagen, zodat lenen en besteden aantrekkelijker worden",
+    "De rente verhogen, zodat sparen aantrekkelijker wordt dan besteden",
+    "De prijzen van alle producten in de eurozone vastzetten",
+    "De lonen van werknemers in de eurozone verlagen"
+   ],
+   "Lagere rente moet de bestedingen weer op gang brengen."
+  ],
+  [
+   "2.4",
+   "Waarom vraagt een bank een hogere rente bij een risicovolle lening?",
+   [
+    "De kans dat het geld niet terugkomt is groter",
+    "Risicovolle leningen zijn kleiner, dus dat moet",
+    "De ECB verplicht banken om dat altijd te doen",
+    "Spaarders willen dat de bank veel risico neemt"
+   ],
+   "Meer risico = hogere prijs voor het geld."
+  ],
+  [
+   "2.4",
+   "Welke kosten heeft een bank?",
+   [
+    "Personeel, gebouwen en computersystemen",
+    "Alleen de rente die ze aan de ECB betaalt",
+    "Geen, want een bank heeft geen kosten",
+    "Alleen de btw over de leningen die ze geeft"
+   ],
+   "Daarom moet een bank genoeg verdienen aan het renteverschil en aan andere diensten."
+  ],
+  [
    "2.4",
    "Wat zijn voordelen van een creditcard?",
    [
@@ -2471,6 +2636,61 @@
     "€1.150,02"
    ],
    "1.556,78 + 435,70 − 138,94 = €1.853,54."
+  ],
+  [
+   "2.4",
+   "Je saldo is €85,40. Je pint €120 en ontvangt €20. Wat is je nieuwe saldo?",
+   [
+    "−€14,60, een debetsaldo",
+    "€14,60, een creditsaldo",
+    "−€34,60, een debetsaldo",
+    "€225,40, een creditsaldo"
+   ],
+   "€85,40 − €120 + €20 = −€14,60. Een negatief saldo is een debetsaldo: je staat rood."
+  ],
+  [
+   "2.4",
+   "De ECB verlaagt de rente. Wat is het meest waarschijnlijke gevolg?",
+   [
+    "Sparen is minder aantrekkelijk en lenen goedkoper, dus men geeft meer uit",
+    "Sparen wordt aantrekkelijker en lenen duurder, dus de bestedingen dalen",
+    "Sparen en lenen worden allebei duurder, dus de bestedingen blijven gelijk",
+    "Banken stoppen met lenen, dus de prijzen in de eurozone dalen sterk"
+   ],
+   "Lage rente maakt lenen goedkoop en sparen onaantrekkelijk, dus mensen geven meer uit."
+  ],
+  [
+   "2.4",
+   "De inflatie in de eurozone is hoog. Hoe kan de ECB de prijsstijging afremmen?",
+   [
+    "Rente omhoog: minder lenen en besteden, dus de vraag naar producten daalt",
+    "Rente omlaag: meer lenen en besteden, dus de vraag naar producten daalt",
+    "Rente omhoog: meer lenen en besteden, dus de vraag naar producten daalt",
+    "Rente omlaag: minder lenen en besteden, dus de vraag naar producten stijgt"
+   ],
+   "Een hogere rente remt de vraag af en dat remt de prijsstijging af."
+  ],
+  [
+   "2.4",
+   "Een bank betaalt spaarders 2% rente en rekent leners 6% rente. Wat verdient de bank in een jaar over €10.000 dat gespaard en helemaal uitgeleend is?",
+   [
+    "€400",
+    "€800",
+    "€600",
+    "€200"
+   ],
+   "Renteverschil: 6% − 2% = 4%. 4 : 100 × €10.000 = €400."
+  ],
+  [
+   "2.4",
+   "Lisa vindt een jas van €80 duurder dan schoenen van €60 en betaalt de jas met haar pinpas. Welke twee geldfuncties gebruikt ze?",
+   [
+    "Rekenmiddel en ruilmiddel",
+    "Spaarmiddel en rekenmiddel",
+    "Ruilmiddel en spaarmiddel",
+    "Ruilmiddel en leenmiddel"
+   ],
+   "Waarden vergelijken is rekenmiddel. Betalen met je pinpas is ruilmiddel."
   ]
  ],
  "SORT": [

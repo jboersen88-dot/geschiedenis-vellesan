@@ -13,6 +13,70 @@
 **Niet getest**: op een echte iPad, en het echte AI-nakijken vanaf deze pagina zelf (de Worker is vanuit mijn werkomgeving niet bereikbaar; dat kan pas als de pagina live staat).
 **Controleren**: open na het samenvoegen één link, maak één open vraag en tik op Laat nakijken. Klopt de feedback?
 
+## 2026-11-30 · Economie SE 1: de opgaven van de vier oefen-SE's opnieuw geschreven
+
+De vier online oefen-SE's van SE 1 (`se3/bron/toetsen.json`) hadden dezelfde rekenopgaven als de oefen-SE's op papier, met de oude opzet. De opgaven zijn nieuw geschreven volgens de regels van de docent van 27 november.
+
+- **Oefen-SE 1 en 2** (8 opgaven): een indeelvraag met 6 situaties (primair inkomen of overdrachtsinkomen), loon en koopkracht, prijsstijging in procenten, indexcijfer, enkelvoudige en samengestelde rente, lenen met een tabel, en een opgave "Goed of fout?" met 5 stellingen.
+- **Oefen-SE 3 en 4** (4 opgaven, verdieping): sparen en koopkracht, de CPI met wegingsfactoren, twee looptijden van een lening vergelijken met een tabel, beleggen met koersverlies. Hier hoeft de leerling geen formule op te schrijven, wel twee stappen te combineren of uit te leggen.
+- **Formule en berekening**: alleen bij de drie procentformules schrijft de leerling eerst de formule op ("Schrijf hier de formule die je gaat gebruiken"). De berekening is een eigen vak dat de AI nakijkt. Bij plus- en minsommen is er geen berekening.
+- Procenten op 1 decimaal, formules met haakjes in de uitwerking.
+- Nieuw na het inleveren: het overzicht "Waar sta je?" per onderwerp, met een tip waar je verder oefent.
+- Andere situaties en getallen dan op papier. De oefen-SE's op papier blijven daarnaast bestaan (SE 1-pagina, "Ik oefen liever op papier").
+
+**Keuzes**
+- De toetsen zijn langer geworden: oefen-SE 1 en 2 hebben 52 punten en 60 minuten (was 43 en 50), oefen-SE 3 en 4 hebben 37 punten en 45 minuten (was 30 en 35).
+- De meerkeuzevragen en de vier open vragen zijn niet veranderd. Ze voldoen aan de regels, maar zijn nog gelijk aan die van de oefen-SE's op papier.
+- Wie al een oefen-SE online had gemaakt, ziet bij het resultaat de nieuwe opgaven met zijn oude antwoorden. Opnieuw maken lost dat op.
+
+**Getest**: vragencheck, linkcheck en a11ycheck op 0. Chromium op 375, 820 en 1280 px, licht en donker: alle vier de oefen-SE's ingevuld met de antwoorden van het nakijkblad, alle velden worden goed gerekend en het overzicht per onderwerp klopt. De AI was daarbij nagebootst.
+**Niet getest**: het nakijken van formule en berekening door de echte AI; echte iPad.
+**Controleren**: de nieuwe opgaven en uitwerkingen (alle sommen zijn nagerekend, maar de docent kent de stof); of 60 en 45 minuten passen.
+
+## 2026-11-30 · Economie SE 1: het materiaal uit de oude leeromgeving terug, geordend
+
+Vraag van de docent: in de oude leeromgeving van SE 1 (`se3/app.html`) zat veel bruikbaar materiaal. Hergebruik wat kan, orden het, en laat leerlingen zien wat ze kunnen gebruiken en waarom.
+
+Wat erin zat en waar het nu staat:
+- **Begrippen, sorteeroefeningen, rekentrainer, films en dia's**: stonden al in de nieuwe hoofdstukken 1 en 2. Niets dubbel gezet.
+- **40 quizvragen** (5 per paragraaf) die alleen in de oude leeromgeving stonden: toegevoegd aan de quiz van hoofdstuk 1 en 2 (`j4h1/bron/lesapp.json`, `j4h2/bron/lesapp.json`; nu 150 en 155 vragen).
+- **Papieren werk** (4 opdrachten en 4 oefen-SE's, elk met nakijkblad, op Google Drive): staat op de SE 1-pagina onder "Ik oefen liever op papier", ingeklapt.
+- **Toets op maat met AI**: terug, op het keuzescherm van het oefen-SE (`se3/toets.html`, via `bouw-toets.py`, instelling `maat`). De leerling kiest uit 24 onderwerpen van H1 en H2 en 8, 12 of 16 meerkeuzevragen; de AI maakt daar 2 open vragen bij. De toets loopt door hetzelfde scherm als de oefen-SE's (klok, nakijken, cijfer, verbeteren met feedback). Nieuwe opslag: `gs-eco-se3-maat-v1`. Zonder Worker verschijnt de kaart niet; lukt het maken niet, dan staat er een melding en blijven de oefen-SE's bruikbaar.
+
+**Geordend met een keuzehulp.** Deel 2 van de SE 1-pagina heet nu "Wat heb jij nodig?" met vier rijen. Elke rij zegt in de woorden van de leerling waarvoor hij is: "Ik ken de stof nog niet goed." (begrippen, quiz, games), "Rekenen gaat nog niet goed." (rekentrainer en alle formules), "Kan ik dit hoofdstuk al?" (oefentoets per hoofdstuk) en "Ik oefen liever op papier." De andere SE-pagina's krijgen dezelfde keuzehulp (zonder papier, dat is er daar niet).
+
+**Keuzes**
+- De voortgangsring, het gecombineerde oefenlab en de voortgangscode van de oude leeromgeving komen niet terug: de hoofdstukken hebben hun eigen route en voortgang.
+- De toets op maat heeft geen rekenopgaven (de Worker maakt meerkeuze en open vragen). Rekenen oefent de leerling in de rekentrainer.
+
+**Getest**: vragencheck (5.125 vragen), linkcheck en a11ycheck op 0. Chromium op 375, 820 en 1280 px, licht en donker, zonder consolefouten: de SE 1-pagina, en de toets op maat van kiezen tot cijfer met een nagebootste Worker (ook de melding als de Worker niet antwoordt, en terugkomen na herladen).
+**Niet getest**: de toets op maat met de echte Worker (niet bereikbaar vanuit de testomgeving; de aanvraag is dezelfde als in de oude leeromgeving); echte iPad; de Drive-links van het papieren werk.
+**Controleren**: maak één toets op maat op de live site; open een paar papieren opdrachten.
+
+## 2026-11-30 · Economie jaar 4: de schoolexamens voorop, oude leeromgeving SE 1 eruit
+
+Opdracht van de docent (stap 1): de jaar 4-pagina en de SE-pagina's mooier, de SE's onder elkaar in plaats van in een groen blok, de online oefentoetsen anders, en alles uit de oude Google-opzet weg.
+
+- **Jaarpagina 4 mavo** (`jaar.html?j=jaar-4&n=mavo`): het jaar draait nu om de schoolexamens. Bovenaan staan SE 1, SE 2 en SE 3 als brede rijen onder elkaar, elk met zijn hoofdstukken erin (direct aan te tikken) en de knoppen "Open SE" en "Oefen-SE maken". Daaronder het eindexamen en de rekenvaardigheden. Het losse raster met acht hoofdstukken is weg: elk hoofdstuk staat nu één keer, bij zijn SE.
+- **SE-pagina's** (alle zes, ook jaar 3): het groene blok met genummerde tegels is weg. Deel 2 "Oefenen" is een lijst met per hoofdstuk één rij (Oefenen, Oefentoets). Deel 3 is het oefen-SE als groot slotblok.
+- **Oude leeromgeving SE 1** (`se3/app.html`, de opzet van boekje 1 met tabs): vervangen door een doorverwijzing naar de SE-pagina. Oude links blijven werken (`#toets` gaat naar het oefen-SE, `#lab` naar het oefenen). `bouw-eco.py` bouwt niet meer en stopt met een melding.
+- **Online oefentoetsen** (alle 29 `toets.html`, via `bouw-toets.py`): nieuw keuzescherm. Per toets een kaart met nummer of sterren, het niveau, punten, minuten en aantal vragen. De toets die aan de beurt is, is gemarkeerd. Bij een gemaakte toets staat het cijfer, bij een halve toets "Bezig". De dubbele titel ("Oefentoets 1-ster oefentoets") is weg. De toetsen van SE 1 heten nu "Oefen-SE 1" tot en met "Oefen-SE 4" en de teruglink gaat naar de SE-pagina.
+- **Rekenvaardigheden jaar 4** (`jaar-4/hoofdstuk-0-rekenvaardigheden`): van een pagina met Drive-bestanden en Nearpod naar de formulepagina zoals jaar 3 (`j4h0/data.json`): keuzehulp, formulekaart, de acht instructiefilms, de rekentraining met antwoorden.
+- **Herhaling H7 + H8** (`jaar-4/se6`) en **Eindexamen** (`jaar-4/eindexamen`): de Nearpod-links zijn weg. Het zijn nu pagina's in dezelfde opzet met de hoofdstukken in de nieuwe leer- en oefenomgeving. De herhalingspagina staat niet meer los op de jaarpagina (hoofdstuk 7 en 8 horen bij jaar 3); het adres werkt nog.
+
+**Keuzes**
+- De **toets op maat met AI** zat alleen in de oude leeromgeving van SE 1. Hij staat nu bij het oefen-SE (zie het stuk hierboven).
+- Het gecombineerde oefenlab van H1 en H2 samen is vervallen: oefenen gaat per hoofdstuk in de nieuwe oefenomgeving. De voortgang uit de oude leeromgeving staat nog op het apparaat, maar is niet meer zichtbaar.
+- Niets verwijderd: `se3/slides`, `se3/bron`, `bouw-eco.py` en de oude gegevens in `data/paginas.json` staan er nog.
+- Formulepagina jaar 4: de formules komen uit de hoofdstukken (`j4h1`-`j4h3/bron/reken.js`) en de formulepagina van jaar 3. De rekenvoorbeelden heb ik zelf gemaakt.
+- Jaar 3 en jaar 2 houden hun hoofdstukkenraster; alleen het blok met de SE's heeft daar de nieuwe rijen.
+
+**Getest**: vragencheck (5.045 vragen), linkcheck (935 links) en a11ycheck op 0. Chromium op 375, 820 en 1280 px, licht en donker, zonder consolefouten en zonder horizontaal scrollen: jaarpagina 4, 3 en 2, de SE-pagina's van jaar 4 en SE H1 + H3 van jaar 3, eindexamen, herhaling, rekenvaardigheden, de doorverwijzing, en een oefen-SE van start tot cijfer (ook "Bezig" en het cijfer op het keuzescherm).
+**Niet getest**: echte iPad; de AI-nakijker (de Worker is vanuit de testomgeving niet bereikbaar); de Drive-films van de formulepagina.
+**Controleren**: of de formules en voorbeelden op de formulepagina jaar 4 kloppen; of de Nearpod-links echt weg mogen.
+
+**Aanvulling (zelfde dag)**: de docent meldt dat hoofdstuk 7 en 8 in jaar 3 worden afgesloten met een SE, niet meer in jaar 4. Ze staan daarom niet meer los op de jaarpagina van jaar 4. Bij het eindexamen staat nu één zin daarover; op de eindexamenpagina zelf staan nog alle acht hoofdstukken om te herhalen.
+
 ## 2026-11-30 · Economie 4 mavo H1: filmpjes bij 1.2 en uitleg indexcijfers bij 1.3
 
 - **1.3**: de uitleg over indexcijfers van meneer Boersen (Word-bestand "Economie Jaar 3 hoofdstuk 1 werken met indexcijfers" op OneDrive) staat nu bij de filmpjes (`economie/h.html?p=jaar-4/hoofdstuk-1-verdien-je-genoeg&par=1.3#films`). Er is geen video over indexcijfers (gezocht op OneDrive, in beide Google Drives en in de map met filmpjes die Joost in Downloads zette), dus het is een uitleg in 6 klikstappen op de plek van een filmpje: wat is een indexcijfer, boven of onder de 100, de formule, het voorbeeld van de iPhone, elk jaar kan het basisjaar zijn (biertje), en andersom van indexcijfer naar bedrag. Daaronder "Oefen: indexcijfer" naar de rekentrainer. Eigen, kortere zinnen; alleen de voorbeelden en getallen uit het document; formules met haakjes.
