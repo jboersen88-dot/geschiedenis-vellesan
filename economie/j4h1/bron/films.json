@@ -10,6 +10,16 @@
   "btn": "Oefen: welke formule?"
  },
  {
+  "par": "1.2",
+  "film": "11nF5GctCqXtxdOPyhYKPJHwosguGQf6t",
+  "k": "Instructiefilm",
+  "t": "Producten vergelijken in procenten",
+  "d": "Hoeveel procent is een tv bij de ene winkel duurder dan bij de andere? Zo reken je het uit.",
+  "lab": "reken",
+  "mode": "pct",
+  "btn": "Oefen: procent verandering"
+ },
+ {
   "par": "1.3",
   "k": "Uitleg in stappen",
   "t": "Rekenen met indexcijfers",
