@@ -1,3 +1,15 @@
+## 2026-12-01 · SE-pagina's: de filmpjes terug op één plek
+
+- In de oude leeromgeving van SE 1 stonden alle filmpjes in een eigen tabblad. Sinds die is vervangen door de SE-pagina stonden ze alleen nog per paragraaf, dus op de SE-pagina zag je ze niet meer.
+- Nu heeft elke SE-pagina (met 2 of 3 hoofdstukken) onder Leren een blok "Kijk en luister": kies een hoofdstuk en je ziet al zijn filmpjes en de uitleg in stappen, op volgorde van de paragrafen. Bij elk filmpje staat de paragraaf, een oefenknop en een link naar de paragraaf. Eén hoofdstuk tegelijk.
+- Komt uit `data.json` van elk hoofdstuk (`seFilms` in `economie.js`), dus nieuwe filmpjes verschijnen vanzelf. Dubbele films binnen een hoofdstuk worden één keer getoond; films zonder paragraaf niet.
+- De oude link `se3/app.html#films` gaat nu naar dit blok.
+- Versienummer van `economie.js` en `economie.css` opgehoogd (`20261201b`).
+
+**Getest**: Chromium op 375 (licht), 820 (donker) en 1280 px: SE 1 toont 3 filmpjes bij H1 en 14 bij H2, wisselen van hoofdstuk werkt, de uitleg in stappen klikt door, geen horizontaal scrollen, geen consolefouten. Checks op 0.
+**Niet getest**: afspelen (Drive is geblokkeerd in de testomgeving), echte iPad.
+**Controleren**: kijk op de SE 1-pagina bij "Kijk en luister" of je alle filmpjes ziet die je verwacht.
+
 ## 2026-12-01 · Nieuwe versie komt meteen door (versienummer achter economie.js en economie.css)
 
 De docent zag na het live zetten nog de oude SE-pagina, met een Oefenlab dat niet goed stond. Oorzaak: de browser bewaart `economie.js` en `economie.css` een tijd. Dan kan de nieuwe pagina met de oude opmaak worden getoond.
