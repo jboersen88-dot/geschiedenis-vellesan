@@ -169,6 +169,8 @@ fetch("data.json").then(function(r){return r.json();}).then(function(d){D=d;LL=d
   /* de naam staat niet in de repo maar in de link van de docent: ?l=<code>&n=<naam> */
   LL.naam=(new URLSearchParams(location.search).get("n")||"").replace(/[<>]/g,"").replace(/\s+/g," ").trim().slice(0,60)||"jou";
   document.title="Oefenvragen voor "+LL.naam+" · herkansing economie";laad();
+  /* onthoud op dit apparaat welk eigen oefen-SE van deze leerling is, zodat de oefen-SE-pagina het laat zien (nieuwe sleutel, 1 dec 2026) */
+  try{localStorage.setItem("eco-mijn-oefen-se-v1",JSON.stringify(LL.naam==="jou"?{l:slug}:{l:slug,n:LL.naam}));}catch(e){}
   var h=location.hash.replace("#","");if(h&&/^\d\.\d[AB]$/.test(h)&&LL.vragen.indexOf(h.slice(0,3))>=0)vraag(h);else start();
 }).catch(function(){app.innerHTML='<p style="padding:40px 0">De vragen konden niet geladen worden. Controleer je internet en laad de pagina opnieuw.</p>';});
 
@@ -186,7 +188,7 @@ function volgende(){for(var i=0;i<LL.vragen.length;i++){var s=stand(LL.vragen[i]
 /* ---------- startscherm ---------- */
 function start(){history.replaceState(null,"",location.pathname+location.search);
   var klaar=LL.vragen.filter(function(n){var s=stand(n);return s==="goed"||s==="bgoed"||s==="bfout";}).length,tot=LL.vragen.length,nv=volgende();
-  var h=bar()+'<section class="hero fade"><div class="eyebrow">Economie 4 mavo · '+esc(D.toets)+'</div><h1>Oefenen voor de herkansing</h1>'+
+  var h=bar()+'<section class="hero fade"><div class="eyebrow">Economie 4 mavo · '+esc(D.toets)+'</div><h1>Jouw eigen oefen-SE</h1>'+
     '<div class="naam">Voor '+esc(LL.naam)+' · '+esc(LL.klas)+'</div>'+
     '<p class="muted">Deze vragen gaan over onderwerpen uit hoofdstuk 1 en 2 die je nog lastig vindt. Het is geen toets: werk in je eigen tempo. De herkansing is '+esc(D.datum)+'.</p></section>'+
     '<div class="card fade"><h2 style="font-size:22px">Zo werk je</h2><ol class="steps">'+
@@ -201,6 +203,7 @@ function start(){history.replaceState(null,"",location.pathname+location.search)
   Object.keys(per).forEach(function(o){h+='<div class="ond"><h3>'+o+'. '+esc(D.onderwerpen[o])+'</h3><div class="chips">'+per[o].map(function(n){var s=stand(n);
     return '<button class="chip s-'+s+'" type="button" data-go="'+n+(s==="doeb"||s==="bfout"?"B":"A")+'">Vraag '+n+'<small>'+STL[s]+'</small></button>';}).join("")+'</div></div>';});
   if(klaar)h+='<div class="acts" style="margin-top:28px"><button class="btn ghost" type="button" data-a="eind">Bekijk je resultaat</button></div>';
+  h+='<p class="muted" style="margin-top:34px;font-size:15px">Wil je ook een gewoon oefen-SE maken, met klok? <a href="../se3/toets.html">Naar alle oefen-SE\'s</a></p>';
   app.innerHTML=h;window.scrollTo(0,0);}
 
 /* ---------- vraagscherm ---------- */

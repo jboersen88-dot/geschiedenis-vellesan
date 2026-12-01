@@ -1,3 +1,17 @@
+## 2026-12-01 · Oefen-SE's: nieuwe opmaak, één vraag tegelijk en de eigen oefen-SE's vindbaar
+
+De docent vond de opmaak van `economie/se3/toets.html` lelijk en kon de oefen-SE's voor de drie leerlingen (herkansing H1 en H2) niet vinden op de site.
+
+- **Eigen oefen-SE vindbaar.** Op het keuzescherm van het oefen-SE van SE 1 staat een blok "Voor jou gemaakt". Heeft de leerling zijn link al eens geopend op dat apparaat, dan staat bovenaan een groot blok "Jouw eigen oefen-SE" met zijn naam. Anders vult hij zijn code in (de code staat in de link, na `l=`). Een verkeerde code geeft een melding. De naam staat alleen op het apparaat (nieuwe sleutel `eco-mijn-oefen-se-v1`), niet in de repo. Leerlingen die hun link al eerder openden, worden ook herkend (via hun voortgang), maar dan zonder naam.
+- De persoonlijke pagina heet nu "Jouw eigen oefen-SE" en heeft onderaan een link naar alle oefen-SE's. De vragen zijn niet veranderd: de Word-bestanden van vandaag zijn dezelfde als die online staan (vraagnummers per leerling vergeleken: 16, 25 en 25). AI-nakijken zat er al in.
+- **Nieuwe opmaak keuzescherm** (alle 29 online oefentoetsen, via `bouw-toets.py`), in de stijl van de SE-pagina's: foto-hero (lege toetszaal, Unsplash, `economie/img/toets.jpg`) met een knop voor de toets die aan de beurt is, rustige rijen per toets met het niveau als tekst, en de toets op maat als groen slotblok.
+- **Toets maken: één vraag tegelijk.** Onderin Vorige en Volgende, in het midden "Vraag 3 van 24". Daarop tikken geeft een overzicht van alle vragen (beantwoord, half, nog open) met **Inleveren en nakijken**. De plek in de toets wordt onthouden (veld `pos` in de bestaande opslag; geen nieuwe sleutel). Bovenaan staat de naam van de toets (Oefen-SE 1 in plaats van "Toets 1") en het deel. Klok, nakijken en AI zijn niet veranderd.
+- SE 1-pagina: de tekst bij het oefen-SE noemt de toets op maat en de eigen oefen-SE.
+
+**Getest**: vragencheck, linkcheck en a11ycheck op 0. Chromium op 375 px (licht en donker) en 820 px (licht en donker): keuzescherm, verkeerde code, toets starten, vooruit en terug, overzicht, naar een vraag springen, herladen (zelfde vraag terug), inleveren, resultaat, en de eigen oefen-SE na het openen van een persoonlijke link. Ook de toetsen van j2h2 (sterren, alleen rekenen), se56, j4h1, j3vh2 en se13. Geen consolefouten, geen horizontaal scrollen.
+**Niet getest**: echte iPad; de AI zelf (Worker niet bereikbaar vanuit de testomgeving; er is niets aan het nakijken veranderd).
+**Controleren**: open één persoonlijke link en daarna `economie/se3/toets.html` op dezelfde iPad: staat "Jouw eigen oefen-SE" bovenaan?
+
 ## 2026-11-30 · SE-pagina's: het Oefenlab zichtbaar, leren en oefenen duidelijk gesplitst
 
 De docent miste op de SE 1-pagina de link naar het Oefenlab en de splitsing tussen leren (informatie) en oefenen, zoals op de voorbeeldpagina van jaar 2 hoofdstuk 2.

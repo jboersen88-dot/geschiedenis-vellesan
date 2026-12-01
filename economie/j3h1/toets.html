@@ -105,48 +105,99 @@ input.num:focus{border-color:var(--teal);outline:none}
 .send input{min-height:44px;border:2px solid var(--line);border-radius:12px;padding:8px 12px;font:16px Inter,sans-serif;background:var(--card);color:var(--ink)}
 .send input:focus{border-color:var(--teal);outline:none}#sendmsg{margin:10px 0 0;font-size:14px}
 @media(prefers-reduced-motion:reduce){.ovbar i{transition:none}}
-.ttop{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:6px 0 14px;border-bottom:1px solid var(--line)}
-.tbrand{font:700 19px Fraunces,Georgia,serif;color:var(--green);text-decoration:none;white-space:nowrap}.tterug{text-align:right}.tbrand span{color:var(--berry)}
-.tterug{font-size:14.5px;font-weight:600;color:var(--muted);text-decoration:none;padding:10px 0}.tterug:hover{color:var(--ink)}
-.thero{padding:34px 0 6px}.thero h1{font-size:clamp(40px,8vw,64px);font-weight:700;line-height:1;margin-top:10px}
-.thero p{margin:14px 0 0;max-width:46ch;font-size:17px;color:var(--muted)}
+/* ---------- keuzescherm (1 dec 2026): in de stijl van de SE-pagina's: foto-hero, rustige rijen, eigen oefen-SE, toets op maat als slotblok ---------- */
+.thero{position:relative;isolation:isolate;overflow:hidden;border-radius:28px;margin:0 0 30px;color:#f6f0e6;background:var(--green-2);min-height:clamp(380px,56vw,470px);display:flex;flex-direction:column}
+.thero-img{position:absolute;inset:0;z-index:-2;background:url(../img/toets.jpg) center 40%/cover;transform:scale(1.06);animation:thIn 1.4s var(--ease-out) forwards}
+.thero:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(18,58,48,.62) 0%,rgba(18,58,48,.42) 30%,rgba(18,58,48,.86) 68%,rgba(18,58,48,.97) 100%)}
+@keyframes thIn{to{transform:scale(1)}}
+.ttop{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px clamp(18px,4vw,34px)}
+.tbrand{font:700 19px Fraunces,Georgia,serif;color:#f6f0e6;text-decoration:none;white-space:nowrap}.tbrand span{color:var(--coral)}
+.tterug{font-size:14.5px;font-weight:600;color:rgba(246,240,230,.82);text-decoration:none;padding:10px 0;text-align:right}.tterug:hover{color:#fff}
+.thero-in{margin-top:auto;padding:0 clamp(18px,4vw,34px) clamp(22px,4vw,34px)}
+.thero .eyebrow{color:var(--coral)}
+.thero h1{font-size:clamp(46px,9vw,76px);font-weight:700;line-height:.95;margin-top:12px;color:#f6f0e6}
+.thero p{margin:14px 0 0;max-width:42ch;font-size:17px;color:rgba(246,240,230,.86)}
 .tregels{list-style:none;margin:16px 0 0;padding:0;display:flex;gap:8px;flex-wrap:wrap}
-.tregels li{font-size:13px;font-weight:700;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--card)}
-.pick{gap:12px;margin-top:26px}
-.pk{grid-template-columns:auto minmax(0,1fr) auto;gap:6px 18px;align-items:center;padding:18px 20px;border-radius:22px;width:100%}
-.pk .tnr{display:grid;place-items:center;min-width:62px;height:62px;padding:0 10px;border-radius:18px;background:color-mix(in srgb,var(--line) 55%,transparent);font:700 30px/1 Fraunces,Georgia,serif;color:var(--green);letter-spacing:.02em}
-.pk .tnr.st{font-size:15px;letter-spacing:.06em;width:62px;padding:0}
-.pk.nu{border-color:var(--berry);box-shadow:0 0 0 1px var(--berry),var(--shadow)}.pk.nu .tnr{background:var(--berry);color:#fff}
-.pk.af .tnr{background:var(--ok-soft)}
-.pk .ttx{display:flex;flex-direction:column;gap:6px;min-width:0}.pk b{font:700 22px/1.15 Fraunces,Georgia,serif}
-.pk small{grid-column:auto;font-size:14px}
-.tster{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--berry);margin-top:-2px}
-.tchips{display:flex;gap:6px;flex-wrap:wrap}.tchips span{font-size:12.5px;font-weight:700;padding:4px 10px;border-radius:999px;background:color-mix(in srgb,var(--line) 60%,transparent)}
-.tchips span.zw{background:var(--green-2);color:#f3efe0}
+.tregels li{font-size:13px;font-weight:600;padding:6px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.26);background:rgba(255,255,255,.08);color:#f6f0e6;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.tcta{display:inline-flex;align-items:center;gap:10px;margin-top:22px;min-height:52px;padding:12px 22px;border:0;border-radius:999px;background:var(--coral);color:#3a1412;font:700 16px Inter,sans-serif;cursor:pointer;box-shadow:0 10px 30px rgba(255,141,144,.28);transition:transform .2s var(--ease-out)}
+.tcta i,.pk .go i,.tpers .go i,.tnav i{font-style:normal;transition:transform .2s var(--ease-out)}
+.tcta:active{transform:scale(.97)}
+@media(hover:hover) and (pointer:fine){.tcta:hover i,.pk:hover .go i,.tpers.mijn:hover .go i{transform:translateX(3px)}}
+.tsec{margin-top:8px}.tsec h2,.tpers h2{font-size:clamp(26px,4.4vw,32px);margin:6px 0 16px}
+.pick{display:grid;gap:10px;margin:0}
+.pk{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 18px;align-items:center;width:100%;padding:16px 18px 16px 16px;border-radius:20px;background:var(--card);border:1px solid var(--line);box-shadow:none;text-align:left;font:inherit;color:inherit;cursor:pointer;transition:transform .2s var(--ease-out),border-color .2s var(--ease-out),box-shadow .2s var(--ease-out)}
+.pk .tnr{display:grid;place-items:center;width:56px;height:56px;border-radius:16px;background:var(--green-2);color:#f6f0e6;font:700 28px/1 Fraunces,Georgia,serif}
+.pk .tnr.st{font-size:13px;letter-spacing:.08em;color:#ffd36b}
+.pk.nu{border-color:color-mix(in srgb,var(--coral) 70%,var(--line));box-shadow:var(--shadow)}.pk.nu .tnr{background:var(--coral);color:#3a1412}
+.pk.af .tnr{background:var(--ok-soft);color:var(--ok)}
+.pk .ttx{display:flex;flex-direction:column;gap:4px;min-width:0}
+.pk b{font:700 21px/1.15 Fraunces,Georgia,serif;color:var(--green)}
+.tnu{font-size:11.5px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--berry)}
+.tster{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--berry)}
+.tniv{display:flex;gap:4px 14px;flex-wrap:wrap;font-size:14px;color:var(--muted)}
+.tniv em{font-style:normal;font-weight:700;color:var(--ink)}.tniv em:before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;margin:0 5px 1px 3px;background:var(--teal)}.tniv em.v:before{background:var(--berry);margin-left:13px;box-shadow:-10px 0 0 0 var(--berry)}
+.pk small{font-size:13.5px;color:var(--muted)}
 .tkant{display:flex;align-items:center;gap:14px}
-.pk .go{grid-row:auto;grid-column:auto;display:inline-flex;align-items:center;gap:8px;white-space:nowrap;padding:11px 18px;border-radius:999px;background:var(--coral);color:#3a1412;font-weight:700;font-size:15px}
-.pk .go i{font-style:normal;transition:transform .2s var(--ease-out)}.pk:hover .go i{transform:translateX(3px)}
-.pk:not(.nu) .go{background:transparent;border:1.5px solid var(--line);color:var(--ink)}
-.tcijfer{display:grid;place-items:center;width:54px;height:54px;border-radius:50%;border:2px solid var(--ok);font:700 19px Inter,sans-serif;font-variant-numeric:tabular-nums;color:var(--ok)}
-.tbezig{font-size:12.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--berry)}
-.tnoot{margin:18px 2px 0;font-size:13.5px;color:var(--muted)}
-.tmaat{margin-top:34px;padding:24px;border-radius:22px}.tmaat h2{margin:6px 0 8px;font-size:28px}.tmaat>p{margin:0 0 14px;max-width:52ch}.tmaat>.btn{margin-bottom:14px}
-.tmblokken{display:grid;gap:10px}.tmblok{border:1.5px solid var(--line);border-radius:16px;overflow:hidden}
+.pk .go{display:inline-flex;align-items:center;gap:8px;white-space:nowrap;padding:10px 16px;border-radius:999px;border:1.5px solid var(--line);font-weight:700;font-size:15px;color:var(--ink)}
+.pk.nu .go{background:var(--coral);border-color:var(--coral);color:#3a1412}
+.tcijfer{display:grid;place-items:center;width:50px;height:50px;border-radius:50%;border:2px solid var(--ok);font:700 18px Inter,sans-serif;font-variant-numeric:tabular-nums;color:var(--ok)}
+.tbezig{font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--berry)}
+.pk:active{transform:scale(.99)}
+@media(hover:hover) and (pointer:fine){.pk:hover{transform:translateY(-2px);border-color:var(--coral);box-shadow:var(--shadow)}}
+/* eigen oefen-SE */
+.tpers{display:block;margin:34px 0 0;padding:22px;border-radius:22px;border:1px solid var(--line);background:var(--card)}
+.tpers>p{max-width:52ch;margin:0 0 14px}
+.tpcode label{display:block;font-weight:600;font-size:15px;margin-bottom:6px}
+.tprij{display:flex;gap:10px;flex-wrap:wrap}
+.tpcode input{flex:1 1 200px;max-width:320px;min-height:48px;border:2px solid var(--line);border-radius:12px;padding:8px 14px;font:17px Inter,sans-serif;letter-spacing:.06em;background:var(--card);color:var(--ink)}
+.tpcode input:focus{border-color:var(--teal);outline:none}.tpcode .btn{min-height:48px;padding:0 24px}
+#tpm{margin:10px 0 0;font-weight:600;color:var(--berry)}#tpm:empty{display:none}
+.tpers.mijn{display:flex;align-items:center;gap:18px;margin:0 0 30px;text-decoration:none;color:#f6f0e6;background:linear-gradient(135deg,var(--teal),var(--green-2));border:0;box-shadow:var(--shadow);transition:transform .2s var(--ease-out)}
+.tpers-tx{display:flex;flex-direction:column;gap:4px;flex:1;min-width:0}.tpers.mijn .eyebrow{color:#ffd0d1}
+.tpers.mijn b{font:700 clamp(22px,4vw,28px)/1.1 Fraunces,Georgia,serif}.tpers.mijn .tpers-tx>span:last-child{color:rgba(246,240,230,.86);font-size:15px}
+.tpers .go{display:inline-flex;align-items:center;gap:8px;white-space:nowrap;padding:12px 20px;border-radius:999px;background:var(--coral);color:#3a1412;font-weight:700}
+.tpers.mijn:active{transform:scale(.99)}
+/* toets op maat: slotblok zoals op de SE-pagina */
+.tmaat{position:relative;overflow:hidden;isolation:isolate;margin-top:34px;padding:26px;border-radius:24px;background:var(--green-2);border:0;color:#f6f0e6}
+.tmaat:before{content:"AI";position:absolute;right:-8px;top:-30px;z-index:-1;font:700 170px/1 Fraunces,Georgia,serif;color:rgba(255,255,255,.06)}
+.tmaat .eyebrow{color:var(--coral)}.tmaat h2{margin:6px 0 8px;font-size:clamp(26px,4.4vw,32px);color:#f6f0e6}.tmaat>p{margin:0 0 16px;max-width:52ch;color:rgba(246,240,230,.82)!important}.tmaat>.btn{margin-bottom:14px;color:#f6f0e6;border-color:rgba(255,255,255,.3)}
+.tmblokken{display:grid;gap:10px}.tmblok{border:1px solid rgba(255,255,255,.18);border-radius:16px;overflow:hidden;background:rgba(255,255,255,.05)}
 .tmblok summary{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:52px;padding:8px 16px;cursor:pointer;list-style:none}.tmblok summary::-webkit-details-marker{display:none}
-.tmblok summary b{font:700 18px Fraunces,Georgia,serif;color:var(--green)}.tmblok summary span{font-size:13.5px}
-.tmblok summary::after{content:"+";font:700 20px Inter,sans-serif;color:var(--muted)}.tmblok[open] summary::after{content:"−"}.tmblok summary span{margin-left:auto}
-.tmlijst{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:2px 14px;padding:4px 12px 12px}
+.tmblok summary b{font:700 18px Fraunces,Georgia,serif;color:#f6f0e6}.tmblok summary span{font-size:13.5px;margin-left:auto;color:rgba(246,240,230,.75)!important}
+.tmblok summary:after{content:"+";font:700 20px Inter,sans-serif;color:rgba(246,240,230,.75)}.tmblok[open] summary:after{content:"−"}
+.tmlijst{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:2px 14px;padding:4px 12px 12px}
 .tmlijst label{display:flex;gap:10px;align-items:center;min-height:44px;padding:4px 6px;border-radius:10px;cursor:pointer;font-size:15px}
-.tmlijst input{width:22px;height:22px;flex:none;accent-color:var(--green)}
-.tmrij{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:16px}.tmrij label{font-weight:600;font-size:15px}
-.tmrij select{min-height:44px;border:2px solid var(--line);border-radius:12px;padding:6px 12px;font:16px Inter,sans-serif;background:var(--card);color:var(--ink)}.tmrij .btn{margin-left:auto}
-#mFout{margin:10px 0 0;font-weight:600;color:var(--berry)}#mFout:empty{display:none}
+.tmlijst input{width:22px;height:22px;flex:none;accent-color:var(--coral)}
+.tmrij{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:18px}.tmrij label{font-weight:600;font-size:15px}
+.tmrij select{min-height:44px;border:1px solid rgba(255,255,255,.3);border-radius:12px;padding:6px 12px;font:16px Inter,sans-serif;background:rgba(255,255,255,.08);color:#f6f0e6}.tmrij select option{color:#201a14}
+.tmrij .btn{margin-left:auto;background:var(--coral);color:#3a1412}
+#mFout{margin:10px 0 0;font-weight:600;color:#ffd0d1}#mFout:empty{display:none}
+.tmaat :focus-visible{outline-color:var(--coral)}
 .tmwacht{margin-top:40px;padding:40px 24px;text-align:center}.tmdots{display:flex;gap:8px;justify-content:center;margin-bottom:14px}
 .tmdots i{width:12px;height:12px;border-radius:50%;background:var(--coral);animation:tmd 1.2s ease-in-out infinite}.tmdots i:nth-child(2){animation-delay:.15s}.tmdots i:nth-child(3){animation-delay:.3s}
 @keyframes tmd{0%,80%,100%{opacity:.3;transform:scale(.8)}40%{opacity:1;transform:scale(1)}}
-@media(prefers-reduced-motion:reduce){.tmdots i{animation:none}}
-@media(max-width:600px){.tmaat{padding:18px}.tmrij .btn{margin-left:0;flex:1 1 100%}}
-@media(max-width:600px){.pk{grid-template-columns:auto minmax(0,1fr);padding:16px}.pk .tnr{min-width:50px;height:50px;font-size:24px;border-radius:14px}.pk .tnr.st{width:50px;font-size:12px}.tkant{grid-column:1/-1;justify-content:space-between;flex-direction:row-reverse}.pk .go{flex:1;justify-content:center}.tcijfer{width:46px;height:46px;font-size:16px}}
+.tnoot{margin:20px 2px 0;font-size:13.5px;color:var(--muted)}
+/* ---------- toets maken: één vraag tegelijk ---------- */
+.tkop{margin:22px 0 4px}.tkop h1{font-size:clamp(26px,5vw,36px);margin-top:4px}.tkop h1:empty{display:none}.tkop .tuitleg{margin:8px 0 0;font-size:15px;max-width:62ch}
+body.examen .card.q{display:none}
+body.examen .card.q.toon{display:block;animation:in .28s var(--ease-out) both!important;animation-delay:0s!important}
+body.examen .card.q:focus{outline:none}
+.tnav{justify-content:space-between;align-items:center;gap:10px}.tnav .btn{min-width:122px}
+.tnr-k{min-height:44px;padding:6px 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:600 14.5px Inter,sans-serif;cursor:pointer;white-space:nowrap}
+.tnr-k:after{content:" ▾";color:var(--muted)}
+.tovz{margin-top:16px}.tovz-st{margin:0;font-weight:600}.tovz:focus{outline:none}
+.tovz-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(52px,1fr));gap:8px;margin:14px 0}
+.tq{display:inline-grid;place-items:center;min-height:48px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:700 16px Inter,sans-serif;cursor:pointer;font-variant-numeric:tabular-nums}
+.tq.af{background:var(--green-2);border-color:var(--green-2);color:#f6f0e6}.tq.half{border-color:var(--teal);background:var(--sel)}.tq.hier{box-shadow:0 0 0 3px var(--coral)}
+.tovz-leg{display:flex;align-items:center;gap:6px 8px;flex-wrap:wrap;font-size:13.5px}.tovz-leg .tq{width:18px;min-height:18px;height:18px;border-radius:5px;cursor:default;margin-left:8px}.tovz-leg .tq:first-child{margin-left:0}
+.tovz-knop{display:flex;gap:10px;flex-wrap:wrap;justify-content:space-between;margin-top:16px}
+body.ovz-open .tnav{display:none}
+@media(prefers-reduced-motion:reduce){.thero-img{animation:none;transform:none}.tmdots i{animation:none}}
+@media(max-width:600px){.thero{border-radius:22px;margin:0 -4px 24px}.ttop{padding:12px 18px}.tbrand{font-size:17px}.tterug{font-size:13px}.tmaat,.tpers{padding:18px}.tmrij .btn{margin-left:0;flex:1 1 100%}
+  .pk{grid-template-columns:auto minmax(0,1fr);gap:4px 14px;padding:14px}.pk .tnr{width:48px;height:48px;font-size:24px;border-radius:14px}.pk .tnr.st{font-size:11px}
+  .tkant{grid-column:1/-1;justify-content:space-between;flex-direction:row-reverse;margin-top:6px}.pk .go{flex:1;justify-content:center}.tcijfer{width:44px;height:44px;font-size:15px}
+  .tpers.mijn{flex-direction:column;align-items:stretch}.tpers .go{justify-content:center}
+  .tnav .btn{min-width:0;padding:10px 14px}.tovz-knop .btn{flex:1 1 100%}}
 </style>
 </head>
 <body>
@@ -177,25 +228,71 @@ function maxPts(k){return D[k].mc.length+D[k].open.reduce(function(a,o){return a
 /* ---------- keuzescherm ---------- */
 function cap(t){return t.charAt(0).toUpperCase()+t.slice(1);}
 function cijferVan(k){var c=cur,g=null;try{cur=k;g=gradeOf(mcScore()+openScore()+rekScore(),maxPts(k));}catch(e){}cur=c;return g;}
+/* de naam van een toets zoals de leerling hem kent: Oefen-SE 2, Oefentoets 1 ster */
+function tNaam(k){var d=D[k];if(!d)return "";var nm=d.t.replace(/^\d-ster\s+/,"");return false&&/^Oefentoets \d+$/.test(nm)?nm.replace("Oefentoets","Oefen-SE"):cap(nm);}
+function tNiv(x){return '<em class="'+(x==="Verdieping"?"v":"b")+'">'+esc(x.toLowerCase())+'</em>';}
 function home(){
-  clearInterval(timer);cur=null;
-  var ks=Object.keys(D).filter(function(k){return k!=="maat";}),eerste=ks.filter(function(k){return !st[k];})[0],bezig=ks.filter(function(k){return st[k]&&!st[k].done;})[0];
-  var h='<div class="ttop"><a class="tbrand" href="../../index.html" aria-label="Meneer Boersen, naar de homepage">Meneer <span>Boersen</span></a><a class="tterug" href="oefen.html#toets">← Terug naar de oefenomgeving</a></div>'
-    +'<header class="thero"><div class="eyebrow">Economie jaar 3 mavo · hoofdstuk 1</div><h1>Oefentoetsen</h1><p>Maak de toets zonder boek. Je rekenmachine mag. De site kijkt meteen na.</p><ul class="tregels"><li>Zonder boek</li><li>Met klok</li><li>Direct nagekeken</li></ul></header><div class="pick">';
-  ks.forEach(function(k,i){var d=D[k],a=st[k],ster=+(/^(\d)-ster/.exec(d.t)||[0,0])[1],nm=d.t.replace(/^\d-ster\s+/,"");
-    nm=false&&/^Oefentoets \d+$/.test(nm)?nm.replace("Oefentoets","Oefen-SE"):cap(nm);
-    var chips=d.th?['<span class="'+(d.th==="Verdieping"?"zw":"")+'">Theorie: '+esc(d.th.toLowerCase())+'</span>','<span class="'+(d.rk==="Verdieping"?"zw":"")+'">Rekenen: '+esc(d.rk.toLowerCase())+'</span>']
-      :String(d.sub||"").split(" · ").filter(function(x){return x&&!/^\d sterr?(en)?$/.test(x)&&nm.toLowerCase().indexOf(x.toLowerCase())<0;}).map(function(x){return '<span>'+esc(x)+'</span>';});
-    var nv=d.mc.length+d.open.length+d.rek.length,g=a&&a.done?cijferVan(k):null,nu=bezig?k===bezig:k===eerste;
+  clearInterval(timer);cur=null;document.body.classList.remove("examen");
+  var ks=Object.keys(D).filter(function(k){return k!=="maat";}),eerste=ks.filter(function(k){return !st[k];})[0],bezig=ks.filter(function(k){return st[k]&&!st[k].done;})[0],nu=bezig||eerste,mijn=persMijn();
+  var h='<header class="thero"><div class="thero-img" aria-hidden="true"></div><div class="ttop"><a class="tbrand" href="../../index.html" aria-label="Meneer Boersen, naar de homepage">Meneer <span>Boersen</span></a><a class="tterug" href="oefen.html#toets">← Terug naar de oefenomgeving</a></div>'
+    +'<div class="thero-in"><div class="eyebrow">Economie jaar 3 mavo · hoofdstuk 1</div><h1>Oefentoetsen</h1><p>Maak de toets zonder boek. Je rekenmachine mag. De site kijkt meteen na.</p><ul class="tregels"><li>Zonder boek</li><li>Met klok</li><li>Direct nagekeken</li></ul>'
+    +(nu?'<button class="tcta" type="button" data-k="'+nu+'">'+(bezig?"Ga verder met ":"Start ")+esc(tNaam(nu))+' <i aria-hidden="true">→</i></button>':'')+'</div></header>'
+    +(mijn?persKaart(mijn):'')
+    +'<section class="tsec" aria-labelledby="tkies"><div class="eyebrow">'+(ks.length>1?"Kies zelf":"De toets")+'</div><h2 id="tkies">'+(ks.length>1?(false?"Alle oefen-SE's":"Alle oefentoetsen"):esc(tNaam(ks[0])))+'</h2><div class="pick">';
+  ks.forEach(function(k,i){var d=D[k],a=st[k],ster=+(/^(\d)-ster/.exec(d.t)||[0,0])[1],nm=tNaam(k);
+    var niv=d.th?'<span>Theorie '+tNiv(d.th)+'</span><span>Rekenen '+tNiv(d.rk)+'</span>'
+      :String(d.sub||"").split(" · ").filter(function(x){return x&&!/^\d sterr?(en)?$/.test(x)&&nm.toLowerCase().indexOf(x.toLowerCase())<0;}).map(function(x){return '<span>'+esc(x)+'</span>';}).join("");
+    var nv=d.mc.length+d.open.length+d.rek.length,g=a&&a.done?cijferVan(k):null,isNu=k===nu;
     var stand=a?(a.done?'<span class="tcijfer" aria-label="Je cijfer">'+(g==null?"✓":g.toFixed(1).replace(".",","))+'</span>':'<span class="tbezig">Bezig</span>'):"";
-    h+='<button class="card pk'+(nu?" nu":"")+(a&&a.done?" af":"")+'" data-k="'+k+'"><span class="tnr'+(ster?" st":"")+'" aria-hidden="true">'+(ster?"★★★".slice(0,ster):(i+1))+'</span>'
-      +'<span class="ttx"><b>'+esc(nm)+'</b>'+(ster?'<span class="tster">'+ster+(ster>1?" sterren":" ster")+'</span>':"")+(chips.length?'<span class="tchips">'+chips.join("")+'</span>':"")
+    h+='<button class="pk'+(isNu?" nu":"")+(a&&a.done?" af":"")+'" type="button" data-k="'+k+'"><span class="tnr'+(ster?" st":"")+'" aria-hidden="true">'+(ster?"★★★".slice(0,ster):(i+1))+'</span>'
+      +'<span class="ttx">'+(isNu?'<span class="tnu">'+(bezig?"Ga hier verder":"Aan de beurt")+'</span>':'')+'<b>'+esc(nm)+'</b>'+(ster?'<span class="tster">'+ster+(ster>1?" sterren":" ster")+'</span>':"")+(niv?'<span class="tniv">'+niv+'</span>':"")
       +'<small>'+maxPts(k)+' punten · '+d.min+' minuten · '+nv+' vragen</small></span>'
-      +'<span class="tkant">'+stand+'<span class="go">'+(a?(a.done?"Bekijk resultaat":"Ga verder"):"Start")+' <i aria-hidden="true">→</i></span></span></button>';});
-  app.innerHTML=h+'</div>'+maatKaart()+'<p class="tnoot">Je antwoorden blijven op dit apparaat bewaard.</p>';
+      +'<span class="tkant">'+stand+'<span class="go">'+(a?(a.done?"Resultaat":"Verder"):"Start")+' <i aria-hidden="true">→</i></span></span></button>';});
+  app.innerHTML=h+'</div></section>'+(mijn?'':persKaart(null))+maatKaart()+'<p class="tnoot">Je antwoorden blijven op dit apparaat bewaard. Foto: Unsplash.</p>';
 }
+app.addEventListener("click",function(e){var c=e.target.closest(".tcta");if(c){open(c.dataset.k);window.scrollTo(0,0);}});
 function maatKaart(){return "";}
 function maatLaad(){}
+/* ---------- eigen oefen-SE: persoonlijke oefenvragen die de docent voor één leerling maakte (economie/herkansing). Namen staan niet in de repo, alleen in de link van de docent en op het apparaat. ---------- */
+var PK="",PURL="",PPRE="";
+function persMijn(){if(!PURL)return null;try{var x=JSON.parse(localStorage.getItem(PK));if(x&&/^[a-z0-9]{3,12}$/.test(x.l))return x;}catch(e){}
+  /* wie zijn link al eerder opende, heeft wel voortgang maar nog geen naam op dit apparaat */
+  try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k&&k.indexOf(PPRE)===0&&/^[a-z0-9]{3,12}$/.test(k.slice(PPRE.length)))return {l:k.slice(PPRE.length)};}}catch(e){}return null;}
+function persUrl(x){return PURL+"oefen.html?l="+encodeURIComponent(x.l)+(x.n?"&n="+encodeURIComponent(x.n):"");}
+function persKaart(x){if(!PURL)return "";
+  if(x)return '<a class="tpers mijn" href="'+escA(persUrl(x))+'"><span class="tpers-tx"><span class="eyebrow">Voor jou gemaakt</span><b>Jouw eigen oefen-SE</b><span>'+(x.n?'Gemaakt voor '+esc(x.n)+'. ':'')+'Vragen over wat jij nog lastig vindt. De AI kijkt je antwoorden na.</span></span><span class="go">Open <i aria-hidden="true">→</i></span></a>';
+  return '<section class="tpers" aria-labelledby="tpk"><div class="eyebrow">Voor jou gemaakt</div><h2 id="tpk">Eigen oefen-SE</h2><p class="muted">Heeft meneer Boersen een oefen-SE voor jou gemaakt? Open de link die je van hem kreeg. Of vul hier je code in.</p>'
+    +'<form class="tpcode" id="tpf" novalidate><label for="tpc">Jouw code</label><span class="tprij"><input id="tpc" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="12" placeholder="bijvoorbeeld a1b2c3"><button class="btn" type="submit">Open</button></span></form><p id="tpm" role="status"></p></section>';}
+app.addEventListener("submit",function(e){if(e.target.id!=="tpf")return;e.preventDefault();
+  var c=(document.getElementById("tpc").value||"").toLowerCase().replace(/[^a-z0-9]/g,""),m=document.getElementById("tpm");
+  if(!c){m.textContent="Vul eerst je code in.";return;}
+  function ga(){try{localStorage.setItem(PK,JSON.stringify({l:c}));}catch(x){}location.href=persUrl({l:c});}
+  fetch(PURL+"data.json").then(function(r){return r.json();}).then(function(d){if(d&&d.leerlingen&&d.leerlingen[c])ga();else m.textContent="Deze code ken ik niet. Kijk of je hem goed hebt overgenomen, of vraag meneer Boersen.";}).catch(ga);});
+/* ---------- één vraag tegelijk: Vorige, Volgende en een overzicht van alle vragen met Inleveren ---------- */
+function pqs(){return [].slice.call(app.querySelectorAll(".card.q"));}
+function pAf(c){var v=[].slice.call(c.querySelectorAll("input.num,textarea[data-o]")),g=[].slice.call(c.querySelectorAll(".opts,.stepper")),n=v.length+g.length,
+  k=v.filter(function(x){return x.value.trim();}).length+g.filter(function(x){return x.querySelector('[aria-checked=true],[aria-pressed=true]');}).length;
+  return !n||k===n?"af":k?"half":"";}
+function pager(){var qs=pqs(),deel="",a=st[cur];
+  [].forEach.call(app.children,function(el){if(el.tagName==="H2"){deel=el.textContent;el.hidden=true;}else if(el.classList.contains("q"))el.dataset.deel=deel;});
+  qs.forEach(function(c,i){c.tabIndex=-1;c.setAttribute("aria-label","Vraag "+(i+1)+" van "+qs.length);});
+  var p=+a.pos||0;pGa(p>=0&&p<qs.length?p:0,true);}
+function pGa(i,stil){var qs=pqs(),o=document.getElementById("tovz"),u=document.querySelector(".tuitleg");if(!qs.length)return;
+  if(i>=qs.length){pOvz();return;}i=Math.max(0,i);st[cur].pos=i;save();o.hidden=true;document.body.classList.remove("ovz-open");
+  qs.forEach(function(c,j){c.classList.toggle("toon",j===i);});
+  var c=qs[i],d=document.getElementById("tdeel");if(d)d.textContent=c.dataset.deel||REK;if(u)u.hidden=i>0;
+  document.getElementById("pv").disabled=i===0;document.getElementById("pnr").textContent="Vraag "+(i+1)+" van "+qs.length;
+  var vo=document.getElementById("pvo");vo.innerHTML=i===qs.length-1?'Klaar <i aria-hidden="true">→</i>':'Volgende <i aria-hidden="true">→</i>';
+  if(!stil){window.scrollTo(0,0);c.focus({preventScroll:true});}}
+function pOvz(){var qs=pqs(),o=document.getElementById("tovz"),m=missing(),cur0=+st[cur].pos||0;
+  qs.forEach(function(c){c.classList.remove("toon");});var u=document.querySelector(".tuitleg");if(u)u.hidden=true;
+  var d=document.getElementById("tdeel");if(d)d.textContent="Overzicht";document.body.classList.add("ovz-open");
+  o.querySelector(".tovz-grid").innerHTML=qs.map(function(c,j){var s=pAf(c);return '<button type="button" class="tq '+s+(j===cur0?" hier":"")+'" data-pq="'+j+'" aria-label="Vraag '+(j+1)+(s==="af"?", beantwoord":s==="half"?", half beantwoord":", nog niet beantwoord")+'">'+(j+1)+'</button>';}).join("");
+  o.querySelector(".tovz-st").textContent=m?"Je hebt nog "+m+" antwoord"+(m>1?"en":"")+" open. Tik op een vraag om hem te maken.":"Je hebt alles beantwoord. Kijk het nog eens na, of lever in.";
+  o.hidden=false;window.scrollTo(0,0);o.focus({preventScroll:true});}
+app.addEventListener("click",function(e){if(!cur||!st[cur]||st[cur].done)return;
+  var t=e.target.closest("#pv,#pvo,#pnr,[data-pq],#pterug");if(!t)return;var p=+st[cur].pos||0;
+  if(t.id==="pv")pGa(p-1);else if(t.id==="pvo")pGa(p+1);else if(t.id==="pnr")pOvz();else if(t.id==="pterug")pGa(p);else pGa(+t.dataset.pq);});
 app.addEventListener("click",function(e){
   var p=e.target.closest(".pk");if(p){open(p.dataset.k);return;}
   var o=e.target.closest(".opt");if(o&&!o.disabled){var q=+o.dataset.q;st[cur].mc[q]=+o.dataset.i;save();
@@ -263,7 +360,7 @@ function rekEx(r){var h='<div class="card q"><div class="n">'+OPG+' '+r.nr+' · 
   return h+'<div class="rk"><label class="muted" style="font-size:13.5px" for="rc-'+r.nr+'">Je berekening (mag ook op papier; hier wordt niets mee nagekeken)</label><textarea class="s" id="rc-'+r.nr+'" data-c="'+r.nr+'">'+esc((st[cur].calc||{})[r.nr]||"")+'</textarea></div></div>';}
 function exam(){
   var d=D[cur],a=st[cur],n=0;
-  var h='<div class="bar"><span class="t" id="clk">--:--</span><div class="pr"><i id="pr"></i></div><small id="pn"></small></div><div class="eyebrow" style="margin-top:18px">Oefentoets</div><h1>'+esc(d.t.replace("Oefentoets ","Toets "))+'</h1><p class="muted">'+maxPts(cur)+' punten · '+d.min+' minuten · zonder boek, een rekenmachine mag.'+(d.mc.length?' Meerkeuze: kies één antwoord.':'')+(d.open.length?' Open vragen: schrijf in hele zinnen.':'')+(d.rek.length?(d.mc.length?' '+REK+': vul bij bedragen en procenten alleen je antwoord in':' Bedragen en procenten: vul alleen je antwoord in')+', met een komma (bijvoorbeeld 12,50).':'')+(d.mc.length?'':' Uitlegvragen: schrijf in hele zinnen.')+'</p>'+(d.mc.length?'<h2>Deel A · Meerkeuze</h2>':'');
+  var h='<div class="bar"><span class="t" id="clk">--:--</span><div class="pr"><i id="pr"></i></div><small id="pn"></small></div><header class="tkop"><div class="eyebrow">'+esc(tNaam(cur))+'</div><h1 id="tdeel"></h1><p class="muted tuitleg">'+maxPts(cur)+' punten · '+d.min+' minuten · zonder boek, een rekenmachine mag.'+(d.mc.length?' Meerkeuze: kies één antwoord.':'')+(d.open.length?' Open vragen: schrijf in hele zinnen.':'')+(d.rek.length?(d.mc.length?' '+REK+': vul bij bedragen en procenten alleen je antwoord in':' Bedragen en procenten: vul alleen je antwoord in')+', met een komma (bijvoorbeeld 12,50).':'')+(d.mc.length?'':' Uitlegvragen: schrijf in hele zinnen.')+'</p></header>'+(d.mc.length?'<h2>Deel A · Meerkeuze</h2>':'');
   d.mc.forEach(function(q,i){n++;h+='<div class="card q fade" style="animation-delay:'+Math.min(i,8)*30+'ms"><div class="n">Vraag '+n+' · 1 punt</div><p>'+esc(q.v)+'</p><div class="opts" role="radiogroup" aria-label="Antwoorden">';
     a.perm[i].forEach(function(oi,pos){h+='<button class="opt" role="radio" aria-checked="'+(a.mc[i]===oi)+'" data-q="'+i+'" data-i="'+oi+'"><span class="l">'+"ABCD"[pos]+'</span><span>'+esc(q.o[oi])+'</span></button>';});
     h+="</div></div>";});
@@ -271,11 +368,12 @@ function exam(){
     d.open.forEach(function(o){h+='<div class="card q"><div class="n">Vraag '+o.nr+' · '+o.p+' punt'+(o.p>1?"en":"")+'</div>'+(o.b?bronHtml(o.b):"")+'<p>'+qtext(o.v)+'</p><textarea data-o="'+o.nr+'" aria-label="Antwoord vraag '+o.nr+'" placeholder="Typ hier je antwoord">'+esc(a.open[o.nr]||"")+'</textarea></div>';});}
   if(d.mc.length&&d.rek.length)h+='<h2>Deel '+(d.open.length?"C":"B")+' · '+REK+'</h2>';
   d.rek.forEach(function(r){h+=rekEx(r);});
-  h+='<div class="stick"><button class="btn" id="hand">Inleveren en nakijken</button></div>';
-  app.innerHTML=h;prog();clearInterval(timer);tick();timer=setInterval(tick,1000);
+  h+='<section class="card tovz" id="tovz" tabindex="-1" hidden aria-labelledby="tdeel"><p class="tovz-st"></p><div class="tovz-grid"></div><p class="tovz-leg muted"><span class="tq af"></span>beantwoord <span class="tq half"></span>half <span class="tq"></span>nog open</p><div class="tovz-knop"><button class="btn ghost" type="button" id="pterug">← Terug naar de vraag</button><button class="btn" type="button" id="hand">Inleveren en nakijken</button></div></section>'
+    +'<nav class="stick tnav" aria-label="Vragen"><button class="btn ghost" type="button" id="pv"><i aria-hidden="true">←</i> Vorige</button><button class="tnr-k" type="button" id="pnr" aria-haspopup="true" title="Alle vragen"></button><button class="btn" type="button" id="pvo"></button></nav>';
+  app.innerHTML=h;document.body.classList.add("examen");pager();prog();clearInterval(timer);tick();timer=setInterval(tick,1000);
 }
 function tick(){var c=document.getElementById("clk");if(!c||!cur||!st[cur])return;var s=Math.round((st[cur].end-Date.now())/1000);c.textContent=fmt(s);c.classList.toggle("low",s<300);if(s<=0){clearInterval(timer);alert("De tijd is om. Je toets wordt nu nagekeken.");finish();}}
-function finish(){clearInterval(timer);st[cur].done=true;save();result();window.scrollTo(0,0);}
+function finish(){document.body.classList.remove("examen","ovz-open");clearInterval(timer);st[cur].done=true;save();result();window.scrollTo(0,0);}
 
 /* ---------- nakijken ---------- */
 function mcScore(){var a=st[cur],n=0;D[cur].mc.forEach(function(q,i){if(a.mc[i]===q.j)n++;});return n;}
