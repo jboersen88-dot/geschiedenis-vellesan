@@ -202,9 +202,9 @@ De volledige regels staan bovenin `economie/route.js` en in `changelog.md` (11 n
 
 ### 6.4 Toetsen
 
-- **Digitale oefentoetsen** met klok (overleeft herladen): meerkeuze, bedragen en keuzes kijkt de pagina zelf na, uitlegvragen kijkt de AI na met het antwoordmodel van de docent. Geschiedenis: `toets.html?t=t1|t2|t3` uit `data/toetsen.js`. Economie: `economie/<map>/toets.html`.
+- **Digitale oefentoetsen** met klok (overleeft herladen), één vraag tegelijk met Vorige, Volgende en een overzicht van alle vragen (economie, sinds 1 dec 2026): meerkeuze, bedragen en keuzes kijkt de pagina zelf na, uitlegvragen kijkt de AI na met het antwoordmodel van de docent. Geschiedenis: `toets.html?t=t1|t2|t3` uit `data/toetsen.js`. Economie: `economie/<map>/toets.html`.
 - **Toets op maat**: de leerling kiest onderwerpen en de AI maakt een nieuwe toets, met een controleronde tegen de lesstof. In boekje 1, en bij Economie jaar 4 SE 1 op het keuzescherm van het oefen-SE (`economie/se3/toets.html`, instelling `maat` in `bouw-toets.py`, 24 onderwerpen, vak `eco4`).
-- **Oefenvragen per leerling** (herkansing economie 4 mavo H1 en H2, 30 nov 2026): `economie/herkansing/oefen.html?l=<code>&n=<naam>`, inhoud in `economie/herkansing/data.json` (vraagparen A en B, per code een lijst vragen en rekenhulp). Namen staan niet in de repo, alleen in de link. Na elke vraag "Laat nakijken"; bij een fout volgt vraag B. Niet gelinkt vanaf de site.
+- **Oefenvragen per leerling** (herkansing economie 4 mavo H1 en H2, 30 nov 2026): `economie/herkansing/oefen.html?l=<code>&n=<naam>`, inhoud in `economie/herkansing/data.json` (vraagparen A en B, per code een lijst vragen en rekenhulp). Namen staan niet in de repo, alleen in de link. Na elke vraag "Laat nakijken"; bij een fout volgt vraag B. Leerlingen vinden hun eigen oefen-SE ook op `economie/se3/toets.html`: met hun code, of vanzelf als ze hun link eerder op dat apparaat openden (sleutel `eco-mijn-oefen-se-v1`; instelling `persoonlijk` in `bouw-toets.py`).
 - **Een oefentoets is geen kopie van het proefwerk.** Hij oefent dezelfde soorten vragen, maar met andere situaties en met extra onderwerpen die niet per se in het proefwerk komen. Nooit het proefwerk met andere getallen.
 
 ### 6.5 De AI-nakijker
