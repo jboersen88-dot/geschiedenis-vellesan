@@ -1,3 +1,11 @@
+## 2026-12-01 · Economie 4 mavo 1.2: film "Producten vergelijken in procenten"
+
+- De instructiefilm van meneer Boersen over procentuele vergelijkingen (tv bij bol.com en Wehkamp) staat bij de filmpjes van 1.2, met "Oefen: procent verandering" naar de rekentrainer. Toegevoegd in `economie/j4h1/bron/films.json`, `data.json` opnieuw gebouwd.
+
+**Getest**: Chromium op 375 en 820 px: de kaart staat bij 1.2, geen consolefouten. Checks op 0.
+**Niet getest**: afspelen. De film stond op 1 december nog privé op Drive.
+**Controleren**: zet de film op Drive op "Iedereen met de link", anders zien leerlingen hem niet.
+
 ## 2026-11-30 · SE-pagina's: het Oefenlab zichtbaar, leren en oefenen duidelijk gesplitst
 
 De docent miste op de SE 1-pagina de link naar het Oefenlab en de splitsing tussen leren (informatie) en oefenen, zoals op de voorbeeldpagina van jaar 2 hoofdstuk 2.
