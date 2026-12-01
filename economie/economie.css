@@ -546,3 +546,11 @@ html:has(body.rijk){scroll-behavior:smooth}
 .rlabp:not([hidden]){animation:rlabin .35s var(--ease-out)}@keyframes rlabin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.rlabp:not([hidden]){animation:none}}
 .rook{padding-top:56px}
+
+/* SE-pagina: filmpjes per hoofdstuk (seFilms in economie.js) */
+.rfk{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px}
+.rfk button{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:8px 20px 8px 8px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:600 16px Inter,sans-serif;cursor:pointer;transition:border-color .2s var(--ease-out),background .2s var(--ease-out)}
+.rfk button b{display:grid;place-items:center;min-width:36px;height:36px;padding:0 8px;border-radius:999px;background:color-mix(in srgb,var(--teal) 16%,transparent);font-weight:800;font-size:14px}
+.rfk button[aria-pressed="true"]{border-color:#1f5f4e;background:#1f5f4e;color:#fff}.rfk button[aria-pressed="true"] b{background:rgba(255,255,255,.2)}
+.rfk button:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.rfpar{font-size:14px;font-weight:600;color:var(--muted);text-decoration:none;padding-top:4px}.rfpar:hover{text-decoration:underline}
