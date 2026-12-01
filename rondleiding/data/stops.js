@@ -6,7 +6,9 @@ window.RONDLEIDING = {
   basisUrl: "https://jboersen88-dot.github.io/geschiedenis-vellesan/rondleiding/",
   qrVerplicht: true,
   titel: "Missie Vellesan",
-  intro: { clip: "media/intro.mp4", poster: "media/intro.jpg" },
+  // Startfilm. "staand" voor iPad en telefoon (1080x1920), "breed" (drieluik, 2560x1440) voor laptop en digibord.
+  intro: { clip: "media/start-staand.mp4", poster: "media/start-staand.jpg",
+           clipBreed: "media/start-breed.mp4", posterBreed: "media/start-breed.jpg" },
   voiceover: "voiceover/",            // map met <id>.mp3 van de vertelstem (mag leeg zijn)
   kluis: { code: "1926", hint: "Het is het jaar waarin het oude gebouw is gebouwd." },
   // Pijlen in de radar (heads-up display). De iPad weet waar je bent door de laatst gescande poster

@@ -346,7 +346,9 @@
     var hasAgent = !!state.agent;
     var vid = null;
     if (D.intro && D.intro.clip) {
-      vid = el("video", { class: "intro-bg", src: D.intro.clip, poster: D.intro.poster, muted: true, autoplay: true, loop: true, playsinline: true, "aria-hidden": "true", preload: "auto" });
+      /* breed scherm: drieluik van drie staande films, zodat niets uitvergroot hoeft te worden */
+      var breed = D.intro.clipBreed && window.matchMedia && window.matchMedia("(min-aspect-ratio: 5/4)").matches;
+      vid = el("video", { class: "intro-bg", src: breed ? D.intro.clipBreed : D.intro.clip, poster: breed ? D.intro.posterBreed : D.intro.poster, muted: true, autoplay: true, loop: true, playsinline: true, "aria-hidden": "true", preload: "auto" });
       vid.muted = true; vid.setAttribute("webkit-playsinline", "");
       if (reduced) vid.removeAttribute("autoplay");
       var pp = vid.play && !reduced ? vid.play() : null; if (pp && pp.catch) pp.catch(function () {});
@@ -359,7 +361,6 @@
     });
     var view = show([
       vid, el("div", { class: "intro-shade", "aria-hidden": "true" }),
-      el("div", { class: "intro-scan", "aria-hidden": "true" }),
       el("div", { class: "intro-wrap" },
         el("div", { class: "intro-badge" }, el("span", { class: "dot" }), "Open dag · Vellesan College"),
         letters,
