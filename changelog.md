@@ -1,3 +1,12 @@
+## 2026-12-01 · Nieuwe versie komt meteen door (versienummer achter economie.js en economie.css)
+
+De docent zag na het live zetten nog de oude SE-pagina, met een Oefenlab dat niet goed stond. Oorzaak: de browser bewaart `economie.js` en `economie.css` een tijd. Dan kan de nieuwe pagina met de oude opmaak worden getoond.
+
+- `economie/h.html`, `jaar.html` en `index.html` laden beide bestanden nu met een versienummer (`?v=20261201`). Na elke wijziging aan die bestanden gaat het nummer omhoog (staat in `CLAUDE.md`), zodat iedereen meteen de nieuwe versie krijgt.
+
+**Getest**: de drie controles op 0; SE 1-pagina en jaarpagina in Chromium zonder consolefouten.
+**Niet getest**: Safari op een echte iPad.
+
 ## 2026-12-01 · SE-pagina's: nieuw titelblad en het hele Oefenlab op de pagina
 
 De docent vond de SE 1-pagina lelijk en miste het Oefenlab zoals op de andere pagina's.
