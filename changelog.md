@@ -1,3 +1,32 @@
+## 2026-12-01 · Nieuwe versie komt meteen door (versienummer achter economie.js en economie.css)
+
+De docent zag na het live zetten nog de oude SE-pagina, met een Oefenlab dat niet goed stond. Oorzaak: de browser bewaart `economie.js` en `economie.css` een tijd. Dan kan de nieuwe pagina met de oude opmaak worden getoond.
+
+- `economie/h.html`, `jaar.html` en `index.html` laden beide bestanden nu met een versienummer (`?v=20261201`). Na elke wijziging aan die bestanden gaat het nummer omhoog (staat in `CLAUDE.md`), zodat iedereen meteen de nieuwe versie krijgt.
+
+**Getest**: de drie controles op 0; SE 1-pagina en jaarpagina in Chromium zonder consolefouten.
+**Niet getest**: Safari op een echte iPad.
+
+## 2026-12-01 · SE-pagina's: nieuw titelblad en het hele Oefenlab op de pagina
+
+De docent vond de SE 1-pagina lelijk en miste het Oefenlab zoals op de andere pagina's.
+
+- **Titelblad** (alle SE-pagina's met twee of drie hoofdstukken): de uitgerekte, wazige foto over de hele breedte is weg. Links staat nu "Schoolexamen 1" met de uitleg, twee knoppen (Begin met leren, Naar het Oefenlab) en de hoofdstukken als knopjes. Rechts staan de beelden van de hoofdstukken als kaarten, scherp op hun eigen formaat, met een rond etiket "SE 1".
+- **Deel 2 · Oefenen is nu het Oefenlab zelf**, in de groene band van de hoofdstukpagina's. De leerling kiest eerst het hoofdstuk en ziet dan de zes onderdelen met één zin uitleg: Begrippen, Leg uit, Welke formule?, Rekentrainer, Quiz en Games. Elke tegel opent dat onderdeel direct in de oefenomgeving van het hoofdstuk. Eronder: Mijn route (voor wie niet weet waar te beginnen) en de oefentoets van het hoofdstuk.
+- De formules en het papieren werk staan in een eigen blok "Ook handig".
+- `se3/toets.html` en `bouw-toets.py` zijn niet aangeraakt (daar werkt een andere thread aan).
+
+**Getest**: vragencheck, linkcheck en a11ycheck op 0. Chromium op 375, 820 en 1280 px, licht en donker, zonder consolefouten: SE 1 (ook wisselen van hoofdstuk in het Oefenlab en de links van alle tegels), SE 2 met drie hoofdstukken, SE 3, SE 1 van jaar 3, de herhaling H7 + H8 en het eindexamen.
+**Niet getest**: echte iPad.
+
+## 2026-12-01 · Economie 4 mavo 1.2: film "Producten vergelijken in procenten"
+
+- De instructiefilm van meneer Boersen over procentuele vergelijkingen (tv bij bol.com en Wehkamp) staat bij de filmpjes van 1.2, met "Oefen: procent verandering" naar de rekentrainer. Toegevoegd in `economie/j4h1/bron/films.json`, `data.json` opnieuw gebouwd.
+
+**Getest**: Chromium op 375 en 820 px: de kaart staat bij 1.2, geen consolefouten. Checks op 0.
+**Niet getest**: afspelen. De film stond op 1 december nog privé op Drive.
+**Controleren**: zet de film op Drive op "Iedereen met de link", anders zien leerlingen hem niet.
+
 ## 2026-12-01 · Oefen-SE's: nieuwe opmaak, één vraag tegelijk en de eigen oefen-SE's vindbaar
 
 De docent vond de opmaak van `economie/se3/toets.html` lelijk en kon de oefen-SE's voor de drie leerlingen (herkansing H1 en H2) niet vinden op de site.

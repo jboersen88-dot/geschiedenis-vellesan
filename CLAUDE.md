@@ -85,6 +85,7 @@ Houd leren en oefenen gescheiden. Geen lesstof in de oefenomgeving, geen oefenin
   - `economie/<map>/oefen.html`, `route.json`, `toets.html`: `bouw-oefen.py`, `bouw-route.py`, `bouw-toets.py`
   - `economie/se3/app.html` is een doorverwijzing naar de SE-pagina; `bouw-eco.py` is vervallen
 - Verbeteringen horen in `economie/economie.js`, `economie/economie.css` en de bouwscripts, zodat alle hoofdstukken ze krijgen.
+- Verander je `economie.js` of `economie.css`, zet dan in `economie/h.html`, `jaar.html` en `index.html` het versienummer achter beide bestanden op de datum van vandaag (`?v=JJJJMMDD`, bij een tweede wijziging op dezelfde dag een letter erachter). Anders houdt de browser van leerlingen het oude bestand vast.
 - Verander nooit een bestaande localStorage-sleutel of deep link. Nieuwe opslag krijgt een nieuwe sleutel.
 - Beelden verkleinen (ongeveer 1200 px breed, dia's 1280 px met JPG-kwaliteit 0,6). Geen mp4 voor de lessite in de repo: films spelen via Google Drive.
 
