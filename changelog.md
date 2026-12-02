@@ -1,3 +1,20 @@
+## 2026-12-01 · Open dag: scherpe startfilm en scherpere posterbeelden
+
+De docent vond de startfilm van Missie Vellesan lelijk: op een breed scherm zag je alleen een korrelig stuk muur met een deur. Oorzaak: de oude startfilm was maar 540 × 960 pixels en staand gefilmd. Op een breed scherm werd er een smalle strook uitgeknipt en zo'n zes keer uitvergroot.
+
+- Nieuwe startfilm, opnieuw geknipt uit de originele opnames (niet uit de oude clips). Waar de opname 4K is (techniek, aula met leerlingen, lokalen in het nieuwe deel) is er netjes verkleind. De HDR-kleuren van de iPhone zijn goed omgezet, gestabiliseerd, licht verscherpt.
+- Twee versies, de pagina kiest zelf:
+  - `media/start-staand.mp4` (1080 × 1920, 15,6 s, 7,6 MB) voor iPad en telefoon rechtop: hal, aula, bibliotheek, tekenlokaal, biologie, techniek, talenlokaal, aula met leerlingen.
+  - `media/start-breed.mp4` (2560 × 1440, 10 s, 10,2 MB) voor laptop, digibord en iPad dwars: een drieluik van drie staande films naast elkaar die om beurten wisselen. Zo hoeft niets uitvergroot te worden.
+- De oude `intro.mp4` en `intro.jpg` zijn weg. Het zoom-effect op de achtergrond is kleiner (1,01 → 1,05 in plaats van 1,08 → 1,18) en de streepjes-laag (scanlijnen) is weg; beide maakten het beeld zachter.
+- Posterbeelden van alle stops (`media/s*.jpg`, `b*.jpg`) zijn nu 1080 × 1920 in plaats van 720 × 1280, met per film het scherpste beeld uit de eerste seconden.
+- Werkbestanden en het knipscript staan op de Mac in `Documents/OPEN DAG /_claude_werk/intro2/` (`shot.sh`).
+
+**Niet veranderd, eerlijk gezegd**: de filmpjes bij de stops zijn al 1080 × 1920. De hoofdopname (IMG_9193, de rondgang door het oude gebouw) is op de iPhone in 1080p gefilmd, dus hoger dan dit kan niet uit dat materiaal. Alleen echt opnieuw filmen in 4K geeft daar meer detail.
+
+**Getest**: de drie controles op 0; startscherm in Chromium op 375, 820 (licht) en 1440 px (donker): goede film gekozen, speelt af, geen horizontaal scrollen, geen consolefouten.
+**Niet getest**: Safari op een echte iPad, en of oudere iPads de brede film (2560 × 1440) soepel afspelen als ze dwars worden gehouden.
+**Controleren**: of de shots in de startfilm de goede indruk van de school geven.
 ## 2026-12-01 · SE-pagina's opnieuw geordend: twee delen, geen losse blokken
 
 De docent vond de SE-pagina weer onoverzichtelijk ("deze hoeven niet los") en vroeg om een onderzoek naar een betere ordening.
