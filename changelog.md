@@ -15,6 +15,38 @@ De docent vond de startfilm van Missie Vellesan lelijk: op een breed scherm zag 
 **Getest**: de drie controles op 0; startscherm in Chromium op 375, 820 (licht) en 1440 px (donker): goede film gekozen, speelt af, geen horizontaal scrollen, geen consolefouten.
 **Niet getest**: Safari op een echte iPad, en of oudere iPads de brede film (2560 × 1440) soepel afspelen als ze dwars worden gehouden.
 **Controleren**: of de shots in de startfilm de goede indruk van de school geven.
+## 2026-12-01 · SE-pagina's opnieuw geordend: twee delen, geen losse blokken
+
+De docent vond de SE-pagina weer onoverzichtelijk ("deze hoeven niet los") en vroeg om een onderzoek naar een betere ordening.
+
+**Onderzoek (SE 1 op 820 px, iPad)**
+- De pagina was 8514 px hoog: ruim zeven schermen. De voorbeeldpagina (jaar 2 hoofdstuk 2) heeft twee delen: Leren en Oefenen.
+- Er stonden zes blokken met elk een eigen grote kop: Leren, Kijk en luister, Het Oefenlab, Formules en papier, Oefen-SE en Verder.
+- Het blok met filmpjes was 4201 px hoog. Door een fout stonden de filmpjes van beide hoofdstukken tegelijk open (`hidden` werkte niet op `.rfilms`). Het Oefenlab begon daardoor pas na vijf schermen.
+- De leerling moest drie keer een hoofdstuk kiezen: bij de knopjes in het titelblad, bij de filmpjes en in het Oefenlab.
+- "Formules en papier" en het oefen-SE zijn hulp bij het oefenen, maar stonden als losse blokken onder het Oefenlab.
+
+**Nieuwe indeling** (alle SE-pagina's met twee of drie hoofdstukken)
+- **Deel 1 · Leren**: de hoofdstukken als kaarten, met daaronder "Alle filmpjes". Eén speler met de gekozen film (paragraaf en oefenknop erbij) en een lijst ernaast om uit te kiezen. Eén hoofdstuk tegelijk.
+- **Deel 2 · Oefenen**: het Oefenlab. Per hoofdstuk acht tegels: Mijn route, de zes onderdelen en de oefentoets van het hoofdstuk. Daaronder "Voor heel SE 1": het oefen-SE, alle formules en oefenen op papier (klapt uit).
+- Weg: de blokken "Formules en papier" en "Deel 3 · Test jezelf", het gestippelde vak onder het Oefenlab en de hoofdstukknopjes in het titelblad (de kaarten staan er direct onder).
+- Kiest de leerling bij de filmpjes een hoofdstuk, dan staat het Oefenlab ook op dat hoofdstuk. Andersom niet: dan zou de pagina verspringen.
+- SE 1 is nu 4330 px hoog op de iPad (was 8514). De ankers `#leren`, `#filmpjes`, `#oefenen` en `#oefense` werken nog.
+
+**Getest**: vragencheck, linkcheck en a11ycheck op 0. Chromium op 375, 820 en 1280 px, licht en donker, zonder consolefouten: SE 1 (hoofdstuk wisselen, film kiezen en starten, uitleg in stappen, papier uitklappen, alle links van de tegels) en de andere SE-pagina's van jaar 3 en 4.
+**Niet getest**: echte iPad. Films spelen via Drive en YouTube; die zijn vanuit de testomgeving niet bereikbaar.
+
+## 2026-12-01 · SE-pagina's: de filmpjes terug op één plek
+
+- In de oude leeromgeving van SE 1 stonden alle filmpjes in een eigen tabblad. Sinds die is vervangen door de SE-pagina stonden ze alleen nog per paragraaf, dus op de SE-pagina zag je ze niet meer.
+- Nu heeft elke SE-pagina (met 2 of 3 hoofdstukken) onder Leren een blok "Kijk en luister": kies een hoofdstuk en je ziet al zijn filmpjes en de uitleg in stappen, op volgorde van de paragrafen. Bij elk filmpje staat de paragraaf, een oefenknop en een link naar de paragraaf. Eén hoofdstuk tegelijk.
+- Komt uit `data.json` van elk hoofdstuk (`seFilms` in `economie.js`), dus nieuwe filmpjes verschijnen vanzelf. Dubbele films binnen een hoofdstuk worden één keer getoond; films zonder paragraaf niet.
+- De oude link `se3/app.html#films` gaat nu naar dit blok.
+- Versienummer van `economie.js` en `economie.css` opgehoogd (`20261201b`).
+
+**Getest**: Chromium op 375 (licht), 820 (donker) en 1280 px: SE 1 toont 3 filmpjes bij H1 en 14 bij H2, wisselen van hoofdstuk werkt, de uitleg in stappen klikt door, geen horizontaal scrollen, geen consolefouten. Checks op 0.
+**Niet getest**: afspelen (Drive is geblokkeerd in de testomgeving), echte iPad.
+**Controleren**: kijk op de SE 1-pagina bij "Kijk en luister" of je alle filmpjes ziet die je verwacht.
 
 ## 2026-12-01 · Nieuwe versie komt meteen door (versienummer achter economie.js en economie.css)
 
