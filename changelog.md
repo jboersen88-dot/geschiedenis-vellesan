@@ -1,3 +1,7 @@
+## 2026-12-11 · Oude films bij hoofdstuk 3 (jaar 3 mavo) weggehaald
+
+Joost: "de oude films mag je eraf halen". De oude instructiefilms Enkelvoudige rente (3.2) en Kredietkosten uitrekenen (3.3) zijn uit de lijst gehaald; daarvoor staan de nieuwe uitlegfilms er. Keuze: Nieuw saldo uitrekenen (3.1) en Samengestelde rente (3.2) blijven staan, omdat daar nog geen nieuwe film voor is. De films zelf staan nog op Drive. Getest: filmlijst SE 3.13 op 375 en 820 px, drie checks op 0.
+
 ## 2026-12-11 · Drie nieuwe uitlegfilms bij hoofdstuk 3 (jaar 3 mavo)
 
 Joost wilde de nieuwe films uit zijn project "uitleg films maken" bij "Alle filmpjes" van hoofdstuk 3. Gevonden in zijn map Downloads: Enkelvoudige rente (3.2), Kredietkosten (3.3) en Wisselkoersen (3.4). Ze staan achter de bestaande films van dezelfde paragraaf, met het label "Nieuwe uitlegfilm", en ook op de paragraafpagina's.

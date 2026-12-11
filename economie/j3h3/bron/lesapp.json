@@ -251,16 +251,6 @@
   },
   {
    "par": "3.2",
-   "film": "1TgF29g54LEn3vBRlNB4fuTv54pTHCDPM",
-   "k": "Instructiefilm",
-   "t": "Enkelvoudige rente",
-   "d": "Het stappenplan voor de rente op een spaardeposito.",
-   "lab": "reken",
-   "mode": "enkel",
-   "btn": "Oefen: enkelvoudige rente"
-  },
-  {
-   "par": "3.2",
    "film": "14riFlgfNjXvP-xpfhnzkqRpW4E5jhPvA",
    "k": "Instructiefilm",
    "t": "Samengestelde rente",
@@ -268,16 +258,6 @@
    "lab": "reken",
    "mode": "samen",
    "btn": "Oefen: samengestelde rente"
-  },
-  {
-   "par": "3.3",
-   "film": "18FpPk9_R6FqpiOS07g3hirX5b8HsAU8G",
-   "k": "Instructiefilm",
-   "t": "Kredietkosten uitrekenen",
-   "d": "Hoeveel betaal je extra voor een lening? In euro's en in procenten.",
-   "lab": "reken",
-   "mode": "krediet",
-   "btn": "Oefen: kredietkosten"
   }
  ],
  "CARDS": [
