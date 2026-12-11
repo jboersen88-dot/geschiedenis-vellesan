@@ -84,9 +84,7 @@ MAT = {}
 VERS = []
 FILMS = [
  dict(par="3.1", film="1KdQINFxxpyh7JLHi9YqdycUH6Di-6WE8", k="Instructiefilm", t="Nieuw saldo uitrekenen", d="Stap voor stap: het nieuwe saldo, en terugrekenen naar het oude saldo.", lab="reken", mode="saldo", btn="Oefen: saldo"),
- dict(par="3.2", film="1TgF29g54LEn3vBRlNB4fuTv54pTHCDPM", k="Instructiefilm", t="Enkelvoudige rente", d="Het stappenplan voor de rente op een spaardeposito.", lab="reken", mode="enkel", btn="Oefen: enkelvoudige rente"),
  dict(par="3.2", film="14riFlgfNjXvP-xpfhnzkqRpW4E5jhPvA", k="Instructiefilm", t="Samengestelde rente", d="Rente op rente uitrekenen met het stappenplan.", lab="reken", mode="samen", btn="Oefen: samengestelde rente"),
- dict(par="3.3", film="18FpPk9_R6FqpiOS07g3hirX5b8HsAU8G", k="Instructiefilm", t="Kredietkosten uitrekenen", d="Hoeveel betaal je extra voor een lening? In euro's en in procenten.", lab="reken", mode="krediet", btn="Oefen: kredietkosten"),
 ]
 CARDS = [
  ["3.1", "Directe ruil", "Ruilen zonder geld: een product voor een product.", "Je fiets ruilen tegen een gitaar."],
