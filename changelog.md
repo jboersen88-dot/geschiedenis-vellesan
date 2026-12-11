@@ -1,3 +1,56 @@
+## 2026-12-11 · Economie jaar 3 mavo opnieuw opgebouwd: Informatie, Leerlab en de toetsen uit het PTA
+
+**Na de review door een Opus-agent (zelfde dag):** de agent rekende alle antwoorden van de drie toetsen zelf na en vond geen fouten in antwoorden of PTA-gegevens. Verbeterd: de formule staat bij het nakijken niet meer drie keer; vraag 8d (1 ster) heeft nu 4 keuzes; "Op de kaart" is "Bij elke pizzeria"; Mila (3 sterren, rood staan) is 19 jaar; op de Informatie-pagina staat bij de hoofdstukken uit het boek van jaar 4 hoe ze in het PTA heten; een bouwbestand van Python (`__pycache__`) is uit de repo gehaald en er is een `.gitignore`. Niet gedaan: de taalfout "vraagen" in de melding bij inleveren zit in alle bestaande toetsen (ook op main) en vraagt het opnieuw bouwen van alle toetsen; dat is apart werk.
+
+De docent: de startpagina van 3 mavo klopte niet. De hoofdstukken stonden er los op, en de SE's klopten niet met het PTA.
+
+**Startpagina** (`economie/jaar.html?j=jaar-3&n=mavo`)
+- Geen losse hoofdstukken meer. Twee deuren: **Informatie** (leren) en **Leerlab** (oefenen). Daaronder de toetsen uit het PTA.
+- Informatie (`&deel=informatie`): de 8 hoofdstukken van het boek van 3 mavo, hoofdstuk 7 en 8 uit het boek van 4 mavo (voor SE 3.22) en de rekenvaardigheden. Bij elk hoofdstuk staat bij welke toets het hoort.
+- Leerlab (`&deel=leerlab`): kies een hoofdstuk, daarna zie je alles om te oefenen: begrippen, leg uit, welke formule, rekentrainer, quiz, games, de oefentoets en de opdrachten op papier. Het hoofdstuk van het SE dat nu komt (H3) staat voor.
+- Code: `jaarPta` in `economie.js`. Een niveau met `pta:1` in `JAREN` krijgt deze opzet.
+
+**Toetsen volgens het PTA 3M** (uit de schermafbeelding van de docent)
+- SE 3.11: hoofdstuk 1, 5%, periode 1, 50 minuten, herkansbaar. Pagina `jaar-3/mavo/se-1` (was "SE H1 + H3").
+- PO 3.12: praktische opdracht over hoofdstuk 2 en 4, 5%, periode 1, niet herkansbaar. Nieuwe pagina `jaar-3/mavo/po-h2-h4`.
+- SE 3.13: hoofdstuk 3, 5%, SE-week periode 1 (januari), 50 minuten, herkansbaar. Nieuwe pagina `jaar-3/mavo/se-3-13-h3`. Staat op de startpagina als "Nu aan de beurt".
+- SE 3.21: hoofdstuk 5 en 6, 7,5%, periode 2, 50 minuten. Pagina `jaar-3/mavo/se-3-h5-h6` (pad is gelijk gebleven).
+- SE 3.22: hoofdstuk 7 en 8 (boek 4 mavo) en hoofdstuk 8 (boek 3 mavo), 12,5%, SE-week periode 2, 100 minuten. Pagina `jaar-3/mavo/se4-h7-h8` (pad is gelijk gebleven).
+- Geen deep link is veranderd. De twee nieuwe pagina's staan niet in `paginas.json`; `economie.js` voegt ze toe bij het laden.
+- De SE-pagina's laten de feiten uit het PTA zien (vorm, weging, periode, duur, herkansing). Een SE over één hoofdstuk heeft geen keuzeknoppen meer.
+
+**Drie digitale oefentoetsen hoofdstuk 3** (`economie/j3h3/toets.html`, `?t=t2`, `t3`, `t4`)
+- 1 ster (46 punten, 45 minuten), 2 sterren (58 punten, 60 minuten), 3 sterren (56 punten, 60 minuten). Heel hoofdstuk 3: 3.1 tot en met 3.4.
+- **Eerlijk**: de drie oefentoetsen uit het gesprek "oefentoetsen hoofdstuk 3 mavo" heb ik niet kunnen vinden (niet in de repo, de projectbestanden, de Mac, OneDrive of Google Drive). Deze drie zijn daarom nieuw geschreven, naar het voorbeeld van de oefentoetsen van de docent ("Oefentoets H3.1 en 3.2 geld en rente" en "hoofdstuk 3 Oefentoets"): bronnen, deelvragen, afronden, andere situaties en getallen.
+- Regels van 27 november gevolgd: formule alleen bij de procentformules, daarna de berekening; bij 3 sterren geen formule; indeelvragen met 5 of 6 situaties; lenen met een tabel; stellingen als "Goed of fout?".
+- Nakijken: bedragen, procenten en keuzes kijkt de site na. De formule, de berekening en de uitleg gaan naar de AI-nakijker (Haiku via de Worker, zelfde als bij jaar 2 H2). Lukt dat niet, dan kijkt de leerling zelf na met het antwoordmodel.
+- Alle antwoorden worden in `j3h3/bron/toetsen.py` uitgerekend en gecontroleerd, niet overgetypt.
+- De oude "Oefentoets A" (t1) staat er nog, als vierde. Opslagsleutel `eco-j3h3-toets-v1` is niet veranderd.
+- De oefenomgeving van H3 (`oefen.html`) is herbouwd en toont nu alle vier.
+
+**Keuzes**
+- "Leerlab" is de naam op de jaarpagina. In de oefenomgeving van een hoofdstuk heet het nog Oefenlab.
+- Hoofdstuk 7 (boek 3 mavo) hoort volgens het PTA bij SE 4.21 in jaar 4. Het staat wel bij Informatie en in het Leerlab, zonder toets erbij.
+- De titels van H7 en H8 uit het boek van 4 mavo zijn op de site "Nederland handelsland" en "Welvaart wereldwijd". In de PTA-lijst staan de titels uit het PTA.
+- Het oude oefen-SE over H1 en H3 samen (`se13/toets.html`) bestaat nog, maar er wijst geen knop meer naar. Het past niet meer bij het PTA.
+- Bij 3 sterren vul je een negatief saldo in zonder minteken ("hoeveel stond zij rood"), omdat het cijfertoetsenbord van de iPhone geen min heeft.
+
+**Getest**
+- `vragencheck`, `linkcheck`, `a11ycheck`: 0 fouten.
+- Browser (Chromium) op 375 en 820 px, licht en donker: startpagina, Informatie, Leerlab, alle vijf de toetspagina's, de toets zelf. Geen consolefouten, geen horizontaal scrollen. Jaar 2, jaar 4 en 3 havo/vwo nog nagelopen.
+- De drie toetsen automatisch ingevuld met alle goede antwoorden: 10,0. Met een onbereikbare Worker: nette melding en zelf nakijken.
+- Een aparte controle heeft alle sommen nagerekend en de pagina's naast het PTA gelegd. Daarna een tweede review.
+
+**Niet getest**
+- De echte AI-nakijker: de Worker is vanaf mijn werkplek niet bereikbaar. Getest met een nagebootst antwoord.
+- Een echte iPad in Safari.
+
+**Controleer als docent**
+- Maak op de iPad één toets en kijk of de AI de berekening en de uitleg goed nakijkt.
+- Lees de drie toetsen door: kloppen de vragen met wat je in de les doet (bijvoorbeeld het woord "renteverschil" en de koerstabel "U koopt / U verkoopt")?
+- Het oefen-SE bij SE 3.22 gaat alleen over H7 en H8 uit het boek van 4 mavo, nog niet over "Over de grens".
+- Mag het oude oefen-SE H1 + H3 weg, of wil je het terug op een pagina?
+
 ## 2026-12-01 · Open dag: scherpe startfilm en scherpere posterbeelden
 
 De docent vond de startfilm van Missie Vellesan lelijk: op een breed scherm zag je alleen een korrelig stuk muur met een deur. Oorzaak: de oude startfilm was maar 540 × 960 pixels en staand gefilmd. Op een breed scherm werd er een smalle strook uitgeknipt en zo'n zes keer uitvergroot.

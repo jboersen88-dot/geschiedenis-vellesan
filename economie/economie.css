@@ -587,3 +587,41 @@ html:has(body.rijk){scroll-behavior:smooth}
 .rlijst button[aria-pressed=true]{border-color:#1f5f4e;background:color-mix(in srgb,var(--teal) 12%,var(--card))}.rlijst button[aria-pressed=true] b{background:#1f5f4e;color:#fff}
 .rlijst button:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
 @media (max-width:760px){.rkijk-p{grid-template-columns:1fr}}
+
+/* ---------- jaarpagina in twee delen met het PTA (jaar 3 mavo, 11 dec 2026) ---------- */
+.rpta{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.rpta li{padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:var(--bg);font-size:13px;font-weight:700;color:var(--ink);line-height:1.2}
+.rhero .rpta{margin:16px 0 4px}
+.rhero .rpta li{border-color:rgba(255,255,255,.3);background:rgba(255,255,255,.1);color:#f6f0e6}
+.rstof{margin:2px 0 4px;padding-left:20px;font-size:15.5px;line-height:1.5;color:var(--ink)}
+.rse.rptar .rse-tx h3{margin-bottom:2px}
+.rse.rptar .rse-acties{margin-top:12px}
+.rse.rptar .rse-nr b,.rse.kort.rptar .rse-nr b{font-size:clamp(44px,5.4vw,60px);letter-spacing:-.02em}
+.rse.rptar.nu{border-color:var(--teal);box-shadow:0 0 0 2px var(--teal),0 22px 50px -30px rgba(18,58,48,.6)}
+.rnu{align-self:flex-start;padding:5px 12px;border-radius:999px;background:#1f5f4e;color:#fff;font-size:12.5px;font-weight:800;letter-spacing:.04em;margin-bottom:4px}
+.rhero-se.lang{width:clamp(96px,11vw,132px)}
+.rhero-se.lang b{font-size:clamp(28px,3.4vw,40px);letter-spacing:-.02em}
+.rchaps.rdeuren .rchap{aspect-ratio:auto;min-height:clamp(300px,36vw,420px);display:flex;flex-direction:column;justify-content:flex-end}
+.rchaps.rdeuren .rchap .body{position:relative;padding-top:96px}
+.rchaps.rdeuren .rchap h3{font-size:clamp(34px,4.6vw,52px)}
+.rsteps.rdelen a[aria-current=page]{border-color:var(--teal)}
+.rlabk.veel{gap:8px}
+.rlabk.veel button{flex:0 0 auto;min-height:48px;padding:6px 14px 6px 6px;font-size:13.5px}
+.rlabk.veel button:not(:has(span)){padding-right:6px}
+.rlabkop{display:flex;align-items:center;gap:16px;margin:6px 0 18px;padding:12px 16px 12px 12px;border-radius:22px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.06)}
+.rlabkop img{flex:none;width:84px;height:64px;border-radius:14px;object-fit:cover}
+.rlabkop div{flex:1;min-width:0}
+.rlabkop small{display:block;font-size:12.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--coral)}
+.rlabkop h3{margin:2px 0 0;font-size:clamp(22px,3vw,30px);line-height:1.1;color:var(--green-fg)}
+.rlabvol .rhead p a{color:inherit;font-weight:700}
+@media (max-width:680px){
+  .rlabk.veel button{flex:0 0 auto}
+  .rlabkop{flex-wrap:wrap}
+  .rlabkop .rbtn{flex:1 1 100%;justify-content:center}
+  .rse.rptar .rse-nr b,.rse.kort.rptar .rse-nr b{font-size:48px}
+  .rhero-se.lang{width:84px}.rhero-se.lang b{font-size:26px}
+}
+.rchap.rdeur:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,40,33,.05) 20%,rgba(13,40,33,.82) 78%);pointer-events:none}
+.rchap.rdeur .body,.rchap.rdeur .num{z-index:1}
+.rchap.rdeur img{filter:brightness(.62)}
+@media (max-width:430px){.rhero.se h1.kort{font-size:32px}.rhero-se.lang{width:76px}.rhero-se.lang b{font-size:24px}}

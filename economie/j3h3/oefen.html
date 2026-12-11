@@ -418,6 +418,7 @@ nav.tabs button span{display:flex!important;flex-direction:column;line-height:1.
 .btn.ghost{background:var(--card)}
 .card{border-radius:var(--r)}
 .otoets{margin-bottom:16px}.otoets>p{max-width:720px}
+.ogroep{font-size:clamp(20px,2.6vw,26px);margin:26px 0 -4px}
 .ovgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px;margin:18px 0 14px}
 .ovcard{display:flex;flex-direction:column;gap:6px;padding:20px;border:1.5px solid var(--line);border-radius:22px;background:var(--card);text-decoration:none;color:var(--ink);transition:border-color .16s,transform .16s var(--ease-out)}
 .ovcard:hover{border-color:var(--berry)}.ovcard:active{transform:scale(.98)}
@@ -529,7 +530,7 @@ nav.tabs button span{display:flex!important;flex-direction:column;line-height:1.
 
 <!-- TOETS -->
 <section class="panel" id="toets" hidden>
-<div class="card pad otoets"><div class="eyebrow">Oefentoetsen</div><h2>Maak de toets hier, met klok en automatisch nakijken</h2><p class="muted">Maak de toets zonder boek en zonder hulp, je rekenmachine mag. Bedragen, procenten en keuzes worden direct nagekeken met het nakijkblad van je docent; bij de uitlegvragen kijkt de AI mee. Er zijn 1 versies, met andere vragen. Werkt ook op de iPad. De toetsen gaan over §3.1 t/m §3.4.</p><div class="ovgrid"><a class="ovcard" href="toets.html?t=t1"><h3>Oefentoets A</h3><p>50 punten · 19 vragen · 60 minuten</p><span class="btn">Maak de toets →</span></a></div></div>
+<div class="card pad otoets"><div class="eyebrow">Oefentoetsen</div><h2>Maak de toets hier, met klok en automatisch nakijken</h2><p class="muted">Maak de toets zonder boek en zonder hulp, je rekenmachine mag. Bedragen, procenten en keuzes worden direct nagekeken met het nakijkblad van je docent; bij de uitlegvragen kijkt de AI mee. Kies je niveau: 1, 2 of 3 sterren. Werkt ook op de iPad. De toetsen gaan over §3.1 t/m §3.4.</p><div class="ovgrid"><a class="ovcard" href="toets.html?t=t2"><h3>1-ster oefentoets hoofdstuk 3</h3><p>46 punten · 10 vragen · 45 minuten</p><span class="btn">Maak de toets →</span></a><a class="ovcard" href="toets.html?t=t3"><h3>2-ster oefentoets hoofdstuk 3</h3><p>58 punten · 10 vragen · 60 minuten</p><span class="btn">Maak de toets →</span></a><a class="ovcard" href="toets.html?t=t4"><h3>3-ster oefentoets hoofdstuk 3</h3><p>56 punten · 10 vragen · 60 minuten</p><span class="btn">Maak de toets →</span></a><a class="ovcard" href="toets.html?t=t1"><h3>Oefentoets A</h3><p>50 punten · 19 vragen · 60 minuten</p><span class="btn">Maak de toets →</span></a></div></div>
 <div hidden>
 <div class="card pad" style="margin-bottom:16px">
 <div class="eyebrow">Kies je oefening</div><h2>Oefentoets en oefenvragen</h2>
@@ -1159,7 +1160,7 @@ function route(){var h=location.hash.slice(1).split("/");
 if(h[0]==="toets")show("toets");
 else if(h[0]==="route"){show("route");if(window.EcoRouteApp){if(h[1]==="doel"&&h[2])EcoRouteApp.focus(h[2]);else EcoRouteApp.home();}}
 else if(h[0]==="lab"){show("lab");
-  if(h[1]==="reken"){showLab("reken");if(h[2]){mode=h[2];newR();}}
+  if(h[1]==="reken"){showLab("reken");if(h[2]){if(RGEN[h[2]])mode=h[2];newR();}}
   else if(h[1]==="quiz"){showLab("quiz");if(h[2]==="fouten")startQuiz("fouten");else if(h[2]){quizPar=h[2];quizHome();}}
   else if(h[1]==="begrippen"){showLab("begrippen");if(h[2]){cardFilter=h[2];renderFlash();}}
   else if(h[1])showLab(h[1]);}
