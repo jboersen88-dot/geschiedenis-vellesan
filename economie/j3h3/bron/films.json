@@ -1,0 +1,35 @@
+[
+ {
+  "par": "3.2",
+  "mp4": "j3h3/films/enkelvoudige-rente.mp4",
+  "poster": "j3h3/films/enkelvoudige-rente.jpg",
+  "k": "Nieuwe uitlegfilm",
+  "t": "Enkelvoudige rente",
+  "d": "Elk jaar dezelfde rente. Je rekent het jaar voor jaar uit.",
+  "lab": "reken",
+  "mode": "enkel",
+  "btn": "Oefen: enkelvoudige rente"
+ },
+ {
+  "par": "3.3",
+  "mp4": "j3h3/films/kredietkosten.mp4",
+  "poster": "j3h3/films/kredietkosten.jpg",
+  "k": "Nieuwe uitlegfilm",
+  "t": "Kredietkosten",
+  "d": "Kredietkosten berekenen met de tabel: termijnbedrag × aantal termijnen − geleend bedrag.",
+  "lab": "reken",
+  "mode": "krediet",
+  "btn": "Oefen: kredietkosten"
+ },
+ {
+  "par": "3.4",
+  "mp4": "j3h3/films/wisselkoersen.mp4",
+  "poster": "j3h3/films/wisselkoersen.jpg",
+  "k": "Nieuwe uitlegfilm",
+  "t": "Wisselkoersen",
+  "d": "Euro's omrekenen naar vreemd geld en terug, met een verhoudingstabel.",
+  "lab": "reken",
+  "mode": "valuta",
+  "btn": "Oefen: vreemd geld"
+ }
+]
