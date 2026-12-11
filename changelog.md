@@ -1,3 +1,11 @@
+## 2026-12-11 · Drie nieuwe uitlegfilms bij hoofdstuk 3 (jaar 3 mavo)
+
+Joost wilde de nieuwe films uit zijn project "uitleg films maken" bij "Alle filmpjes" van hoofdstuk 3. Gevonden in zijn map Downloads: Enkelvoudige rente (3.2), Kredietkosten (3.3) en Wisselkoersen (3.4). Ze staan achter de bestaande films van dezelfde paragraaf, met het label "Nieuwe uitlegfilm", en ook op de paragraafpagina's.
+
+Hoe: de films stonden niet op Google Drive en uploaden via de koppeling lukt niet bij deze grootte. Omdat Joost ze meteen nodig had, staan ze verkleind (1280 px, samen 11,6 MB) op de site zelf in `economie/j3h3/films/`. Dat is een bewuste uitzondering op de regel "geen mp4 in de repo"; wil Joost ze later op Drive, dan kan het `mp4`-veld in `j3h3/bron/films.json` vervangen worden door een Drive-id. `economie.js` kent nu naast `film` (Drive) en `yt` ook `mp4` met `poster` (`fPoster`, `fKnop`). `bouw-oefen.py` sorteert extra films op paragraaf.
+
+Getest: afspelen in de filmlijst van SE 3.13 en op paragraaf 3.4, op 375 en 820 px, geen consolefouten; de filmlijst van 4 mavo SE 1 is onveranderd; de drie checks op 0. Niet getest: echte iPad met Safari. Niet toegevoegd: de film "Bank, rente en bankrun" (1 dec, andere stijl, 21 MB); Joost is gevraagd of die er ook bij moet.
+
 ## 2026-12-11 · Oud oefen-SE H1 + H3 (jaar 3 mavo) weggehaald
 
 Joost zei ja op de vraag of het oude oefen-SE over hoofdstuk 1 en 3 weg mag (het past niet meer bij het PTA en was nergens meer gelinkt). `economie/se13/bron/` is verwijderd, de instelling in `bouw-toets.py` ook. `economie/se13/toets.html` is nu een doorverwijzing naar de toetsen van jaar 3, zodat oude links en bladwijzers blijven werken. Voortgang die leerlingen op hun eigen apparaat hadden bij dit oefen-SE is niet meer te zien. Getest: de drie checks op 0, doorverwijzing in de browser. De oude bestanden staan nog in de git-geschiedenis.

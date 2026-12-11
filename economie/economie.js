@@ -561,7 +561,7 @@ function paragraaf(p,j,n,c,D,x){
   cards=(D.cards||[]).map(function(cd,m){return {i:m,c:cd};}).filter(function(o){return o.c[0]===x.id;}),known=S.known||{},nk=cards.filter(function(o){return known[o.i];}).length,
   /* stappen van deze paragraaf: dia's, filmpjes, begrippen, check jezelf, oefenen */
   geen=!D.deck[dvp]&&!x.file,stappen=(geen?[]:[["#lesstof","Dia's",""]]).concat(films.length?[["#films","Filmpjes",""]]:[]).concat(x.imgs.length>3?[["#beelden","In beeld",""]]:[]).concat(cards.length?[["#begrippen","Begrippen",nk===cards.length?"af":""]]:[]).concat([["#vragen","Check jezelf",d===x.q.length?"af":""],[oq,"Oefen","oef"]]),
-  film=function(f){if(f.stappen)return uitlegKaart(f,zonder?oef:oef+doel(f));var id=f.yt||f.film;return '<div class="rfilm io"><div class="yt"><img src="'+(f.yt?"https://i.ytimg.com/vi/"+esc(id)+"/hqdefault.jpg":"https://drive.google.com/thumbnail?id="+esc(id)+"&sz=w1200")+'" alt="" loading="lazy" onerror="this.remove()"><button '+(f.yt?'data-yt':'data-film')+'="'+esc(id)+'" aria-label="Speel film af: '+esc(f.t)+'"><span></span></button></div><div class="rfilm-tx"><div class="eyebrow">'+esc(f.k)+'</div><h3>'+esc(f.t)+'</h3><p>'+esc(f.d)+'</p><a class="rlink" href="'+(zonder?oef:oef+doel(f))+'">'+esc(f.btn)+' →</a></div></div>';},
+  film=function(f){if(f.stappen)return uitlegKaart(f,zonder?oef:oef+doel(f));var id=f.yt||f.film;return '<div class="rfilm io"><div class="yt"><img src="'+fPoster(f)+'" alt="" loading="lazy" onerror="this.remove()"><button '+fKnop(f)+' aria-label="Speel film af: '+esc(f.t)+'"><span></span></button></div><div class="rfilm-tx"><div class="eyebrow">'+esc(f.k)+'</div><h3>'+esc(f.t)+'</h3><p>'+esc(f.d)+'</p><a class="rlink" href="'+(zonder?oef:oef+doel(f))+'">'+esc(f.btn)+' →</a></div></div>';},
   mat=x.x.map(function(m){var M=D.mat[m];return M[1].map(function(l){var url=/^https?:/.test(l[1]);return '<a class="file" href="'+rLink(l[1])+'" target="_blank" rel="noopener"><span class="ic '+(url?"web\">WEB":/powerpoint/i.test(l[0])?"ppt\">PPT":"doc\">DOC")+'</span><span>'+esc(M[0])+'<small>'+esc(l[0])+(url?' · opent in een nieuw tabblad':' · opent in Google Drive')+'</small></span></a>';}).join("");}).join("");
   document.title=x.id+" "+x.t+" · Leeromgeving · Economie";
   document.body.innerHTML=rNav([[rUrl(p),t],[rUrl(p,x.id),"Leeromgeving",1]],oef,zonder?"Oefenstof":"")
@@ -705,17 +705,20 @@ function sePagina(p,j,n,s){
    Eén speler met de gekozen film (paragraaf en oefenknop erbij) en ernaast de lijst om uit te kiezen. */
 var SEF=[];
 function seFilms(d,i,X){var el=$("sefilms"+i);if(!el)return;var gezien={},ids=X.pars.map(function(p){return p.id;});
-  var fs=(X.films||[]).filter(function(f){var id=f.stappen?"u"+f.t:(f.yt||f.film);if(ids.indexOf(f.par)<0||!id||gezien[id])return false;gezien[id]=1;return true;})
+  var fs=(X.films||[]).filter(function(f){var id=f.stappen?"u"+f.t:(f.mp4||f.yt||f.film);if(ids.indexOf(f.par)<0||!id||gezien[id])return false;gezien[id]=1;return true;})
     .sort(function(a,b){return ids.indexOf(a.par)-ids.indexOf(b.par);});
   if(!fs.length){el.innerHTML='<p class="muted">Bij dit hoofdstuk staan nog geen filmpjes.</p>';return;}
   SEF[i]={d:d,X:X,fs:fs};
   el.innerHTML='<div class="rspeler" id="sespeler'+i+'" aria-live="polite"></div><ol class="rlijst" aria-label="Filmpjes hoofdstuk '+d.nr+'">'+fs.map(function(f,k){return '<li><button type="button" data-sefilm="'+i+','+k+'" aria-pressed="'+(k===0)+'"><b>'+esc(f.par)+'</b><span>'+esc(f.t)+'<small>'+esc(f.k)+'</small></span></button></li>';}).join("")+'</ol>';
   seSpeel(i,0);}
+/* een film is een Drive-film (film), een YouTube-film (yt) of een eigen uitlegfilm die op de site zelf staat (mp4 met poster, pad vanaf economie/) */
+function fPoster(f){return f.mp4?esc(f.poster||""):f.yt?"https://i.ytimg.com/vi/"+esc(f.yt)+"/hqdefault.jpg":"https://drive.google.com/thumbnail?id="+esc(f.film)+"&sz=w1200";}
+function fKnop(f){return f.mp4?'data-mp4="'+esc(f.mp4)+'"':(f.yt?'data-yt':'data-film')+'="'+esc(f.yt||f.film)+'"';}
 function seSpeel(i,k){var S=SEF[i],el=$("sespeler"+i);if(!S||!el)return;var f=S.fs[k],d=S.d,X=S.X;
   var oef=X.oefen?X.oefen.replace(/^[^/]+\//,d.c.map+"/")+(f.lab==="reken"?"#lab/reken"+(f.mode?"/"+f.mode:""):f.lab==="quiz"?"#lab/quiz/"+(f.qpar||f.par):"#lab/"+f.lab):"h.html?p="+encodeURIComponent(d.pad)+"&par="+f.par,
     par='<a class="rfpar" href="h.html?p='+encodeURIComponent(d.pad)+'&par='+f.par+'">Paragraaf '+f.par+' →</a>',id=f.yt||f.film;
   el.innerHTML=f.stappen?uitlegKaart(f,oef).replace('<div class="eyebrow">','<div class="eyebrow">'+f.par+' · ').replace('</a></div></div>','</a>'+par+'</div></div>')
-    :'<div class="rfilm"><div class="yt"><img src="'+(f.yt?"https://i.ytimg.com/vi/"+esc(id)+"/hqdefault.jpg":"https://drive.google.com/thumbnail?id="+esc(id)+"&sz=w1200")+'" alt="" onerror="this.remove()"><button '+(f.yt?'data-yt':'data-film')+'="'+esc(id)+'" aria-label="Speel film af: '+esc(f.t)+'"><span></span></button></div><div class="rfilm-tx"><div class="eyebrow">'+esc(f.par+" · "+f.k)+'</div><h3>'+esc(f.t)+'</h3><p>'+esc(f.d)+'</p><a class="rlink" href="'+oef+'">'+esc(f.btn)+' →</a>'+par+'</div></div>';
+    :'<div class="rfilm"><div class="yt"><img src="'+fPoster(f)+'" alt="" onerror="this.remove()"><button '+fKnop(f)+' aria-label="Speel film af: '+esc(f.t)+'"><span></span></button></div><div class="rfilm-tx"><div class="eyebrow">'+esc(f.par+" · "+f.k)+'</div><h3>'+esc(f.t)+'</h3><p>'+esc(f.d)+'</p><a class="rlink" href="'+oef+'">'+esc(f.btn)+' →</a>'+par+'</div></div>';
   el.querySelectorAll(".io").forEach(function(x){x.classList.add("in");});
   document.querySelectorAll('[data-sefilm^="'+i+',"]').forEach(function(x){x.setAttribute("aria-pressed",x.dataset.sefilm===i+","+k?"true":"false");});}
 /* Google Sites gebruikt koppen ook voor gewone zinnen: alleen korte koppen of paragraafkoppen tellen als kop */
@@ -760,6 +763,7 @@ document.addEventListener("click",function(e){
     return;}
   var d=e.target.closest("[data-drive]");if(d){var v=$("viewer");$("vtitel").textContent=d.dataset.naam;$("vframe").src="https://drive.google.com/file/d/"+d.dataset.drive+"/preview";$("vopen").href="https://drive.google.com/file/d/"+d.dataset.drive+"/view";v.showModal();return;}
   if(e.target.closest("#vdicht")||e.target.id==="viewer"){$("viewer").close();return;}
+  var mv=e.target.closest("[data-mp4]");if(mv){mv.parentNode.innerHTML='<video src="'+esc(mv.dataset.mp4)+'" controls autoplay playsinline></video>';return;}
   var fm=e.target.closest("[data-film]");if(fm){fm.parentNode.innerHTML='<iframe src="https://drive.google.com/file/d/'+fm.dataset.film+'/preview" title="Film" allow="autoplay; fullscreen" allowfullscreen></iframe>';return;}
   var y=e.target.closest("[data-yt]");if(y){y.parentNode.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+y.dataset.yt+'?autoplay=1&rel=0" title="Film" allow="autoplay; encrypted-media; fullscreen" allowfullscreen></iframe>';}
 });
