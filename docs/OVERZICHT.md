@@ -38,6 +38,8 @@ De docent is het meest tevreden over Economie jaar 2 mavo hoofdstuk 2. Elk nieuw
 2. **Leren: de leeromgeving per paragraaf** (`h.html?p=<pad>&par=2.1`). Hier staat de informatie: de PowerPoint als klikbare dia's met klikstappen, de filmpjes, de begrippenkaarten en "Check jezelf" (de leerdoelen als vragen, één tegelijk). Een stappenbalk (Dia's, Filmpjes, Begrippen, Check jezelf, Oefen) vinkt af wat gedaan is.
 3. **Oefenen: de oefenomgeving** (`economie/<map>/oefen.html`). Hier wordt de stof verwerkt: Overzicht met "Jouw volgende stap", Mijn route (persoonlijke oefenroute), Oefenlab (Begrippen, Leg uit, Welke formule?, Rekentrainer, Quiz, Games) en Oefentoetsen (digitaal met klok en nakijken, plus de Word-versies).
 
+**Jaar 3 mavo heeft een jaarpagina in twee delen** (sinds 11 dec 2026): Informatie (`jaar.html?j=jaar-3&n=mavo&deel=informatie`, de hoofdstukken) en Leerlab (`&deel=leerlab`, oefenen per hoofdstuk), met op de startpagina de toetsen uit het PTA 3M (SE 3.11, PO 3.12, SE 3.13, SE 3.21, SE 3.22). Code: `jaarPta` in `economie.js`; een niveau met `pta:1` krijgt deze opzet, een SE met `pta:{...}` komt in de lijst. Het oude oefen-SE H1 + H3 (`se13/toets.html`) bestaat nog, maar is nergens meer gelinkt.
+
 **Jaar 4 draait om de schoolexamens** (sinds 30 nov 2026): op de jaarpagina staan de SE's als brede rijen onder elkaar met hun hoofdstukken erin (`rSeRij` in `economie.js`; een SE met `nr` in `SE` zet dit aan). Een SE-pagina heeft drie delen onder elkaar: leren (de hoofdstukken), oefenen (per hoofdstuk een rij) en het oefen-SE.
 
 De scheiding is de kernregel: informatie staat in de leeromgeving, verwerken en oefenen in de oefenomgeving. Lesstof en filmpjes staan niet in de oefenomgeving, en begrippen oefenen of quizzen staat niet tussen de lesstof. De twee delen gebruiken dezelfde opslag, dus afvinken in het ene telt mee in het andere.
@@ -98,9 +100,11 @@ Alles wordt gestuurd vanuit `economie/economie.js` en `economie/data/paginas.jso
 | Jaar 3 mavo H5 "Is er werk voor jou?" | `j3h5` | ja | ja | nee | 1 |
 | Jaar 3 mavo H6 "Productie en markt" | `j3h6` | ja | ja | nee | 1 |
 | Jaar 3 mavo H8 "Over de grens" | `j3h8` | ja (8.3 zonder PowerPoint) | ja | nee | 1 |
-| Jaar 3 mavo SE H1 + H3 (SE-pagina `jaar-3/mavo/se-1`) | `se13` | n.v.t. | n.v.t. | nee | 1 (oefen-SE) |
-| Jaar 3 mavo SE H5 + H6 (SE-pagina `jaar-3/mavo/se-3-h5-h6`) | `j3se56` | n.v.t. | n.v.t. | nee | 1 (oefen-SE) |
-| Jaar 3 mavo SE H7 + H8 (SE-pagina `jaar-3/mavo/se4-h7-h8`, stof van 4 mavo H7 en H8) | `j3se78` | n.v.t. | n.v.t. | nee | 1 (oefen-SE) |
+| Jaar 3 mavo SE 3.11, H1 (SE-pagina `jaar-3/mavo/se-1`) | n.v.t. | n.v.t. | n.v.t. | nee | de oefentoets van H1 |
+| Jaar 3 mavo PO 3.12, H2 + H4 (pagina `jaar-3/mavo/po-h2-h4`) | n.v.t. | n.v.t. | n.v.t. | nee | nee |
+| Jaar 3 mavo SE 3.13, H3 (SE-pagina `jaar-3/mavo/se-3-13-h3`) | `j3h3` | n.v.t. | n.v.t. | nee | 3 oefentoetsen (1, 2 en 3 sterren) met AI-nakijker, plus oefentoets A |
+| Jaar 3 mavo SE 3.21, H5 + H6 (SE-pagina `jaar-3/mavo/se-3-h5-h6`) | `j3se56` | n.v.t. | n.v.t. | nee | 1 (oefen-SE) |
+| Jaar 3 mavo SE 3.22, H7 + H8 (SE-pagina `jaar-3/mavo/se4-h7-h8`, stof van 4 mavo H7 en H8 en 3 mavo H8) | `j3se78` | n.v.t. | n.v.t. | nee | 1 (oefen-SE) |
 | Jaar 3 havo/vwo H2 "De rol van geld" | `j3vh2` | ja | ja | ja | 2 |
 | Jaar 4 mavo H1 "Verdien je genoeg?" | `j4h1` | ja | ja | nee | 1 |
 | Jaar 4 mavo H2 "Geld moet rollen" | `j4h2` | ja | ja | nee | 1 |

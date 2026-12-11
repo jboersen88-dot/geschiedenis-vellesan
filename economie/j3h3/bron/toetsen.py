@@ -91,10 +91,12 @@ def g(x, d=2):
 
 
 def eu(x):
-    return ("−" if x < 0 else "") + "€" + g(abs(x))
+    """Bedrag in euro, altijd met 2 decimalen."""
+    t = g(abs(x))
+    return ("−" if x < 0 else "") + "€" + (t if "," in t else t + ",00")
 
 
-assert g(1234.5) == "1.234,50" and g(80) == "80" and g(-438.88) == "−438,88" and eu(17550.44) == "€17.550,44" and g(39.3, 1) == "39,3" and g(0.6) == "0,60"
+assert g(1234.5) == "1.234,50" and g(80) == "80" and g(-438.88) == "−438,88" and eu(17550.44) == "€17.550,44" and eu(60) == "€60,00" and g(39.3, 1) == "39,3" and g(0.6) == "0,60"
 
 F_PCT = "(percentage : 100) × totaal"
 F_DEEL = "(deel : geheel) × 100"
@@ -175,7 +177,7 @@ rek_1 = [
    deel("a", "Bereken het totaal van de afschrijvingen.", [num(97.45, "Totaal af", "€", tol=0.005)], "19,95 + 32,50 + 45,00 = €97,45"),
    deel("b", "Bereken het nieuwe saldo van Noor.", [num(r1_saldo, "Nieuw saldo", "€", tol=0.005)], "Nieuw saldo = oud saldo + bij − af = 215,40 + 148,00 − 97,45 = " + eu(r1_saldo)),
    deel("c", "Is het nieuwe saldo een creditsaldo of een debetsaldo?", [keuze("Het saldo is een", ["Creditsaldo", "Debetsaldo"], 0)], "Het saldo is positief. Dat is een creditsaldo."),
-  ], tekst="Noor heeft €215,40 op haar betaalrekening. Rond af op 2 decimalen.",
+  ], tekst="Noor heeft €215,40 op haar betaalrekening. In de tabel zie je wat er deze week bij komt en af gaat. Rond af op 2 decimalen.",
   tabel=[["Omschrijving", "Bij", "Af"], ["Loon bijbaan", "€148,00", ""], ["Telefoonabonnement", "", "€19,95"], ["Bioscoop en eten", "", "€32,50"], ["Kleding", "", "€45,00"]]),
  op(5, "Waarom sparen zij?", "sparen", [
    deel("", "Kies bij elke persoon het juiste spaarmotief.", [
@@ -189,9 +191,9 @@ rek_1 = [
    deel("a", "Bereken hoeveel rente Yara per jaar krijgt.", [
      form("1-6f", F_PCT, "Je berekent hoeveel euro rente iemand krijgt bij een rentepercentage."),
      ber("1-6b", "Yara zet €2.400 op een spaardeposito tegen 2,5% enkelvoudige rente per jaar. Bereken hoeveel rente Yara per jaar krijgt.", "(2,5 : 100) × 2.400 = 60"),
-     num(r1_rj, "Rente per jaar", "€", tol=0.005)], [F_PCT, "(2,5 : 100) × 2.400 = €60"]),
-   deel("b", "Bereken hoeveel rente Yara in 4 jaar in totaal krijgt.", [num(r1_rt, "Totale rente", "€", tol=0.005)], "Elk jaar dezelfde rente: 60 × 4 = €240"),
-   deel("c", "Bereken hoeveel geld Yara na 4 jaar heeft.", [num(r1_spaar + r1_rt, "Eindbedrag", "€", tol=0.005)], "2.400 + 240 = €2.640"),
+     num(r1_rj, "Rente per jaar", "€", tol=0.005)], [F_PCT, "(2,5 : 100) × 2.400 = €60,00"]),
+   deel("b", "Bereken hoeveel rente Yara in 4 jaar in totaal krijgt.", [num(r1_rt, "Totale rente", "€", tol=0.005)], "Elk jaar dezelfde rente: 60 × 4 = €240,00"),
+   deel("c", "Bereken hoeveel geld Yara na 4 jaar heeft.", [num(r1_spaar + r1_rt, "Eindbedrag", "€", tol=0.005)], "2.400 + 240 = €2.640,00"),
   ], tekst="Yara zet €2.400 op een spaardeposito. Het geld staat 4 jaar vast. Zij krijgt 2,5% enkelvoudige rente per jaar."),
  op(7, "Samengestelde rente", "rente", [
    deel("a", "Welke groeifactor hoort bij 3% rente?", [num(1.03, "Groeifactor", "", tol=0.0001)], "(3 : 100) + 1 = 1,03"),
@@ -219,7 +221,7 @@ rek_1 = [
  op(10, "Aandelen en vreemd geld", "bank", [
    deel("a", "Bereken de winst van Lars in euro's.", [
      ber("1-10a", "Lars koopt 10 aandelen voor €12 per aandeel. Later verkoopt hij ze voor €15 per aandeel. Bereken zijn winst in euro's.", "(15 − 12) × 10 = 30"),
-     num(30, "Winst", "€", tol=0.005)], "(verkoopprijs − aankoopprijs) × aantal aandelen = (15 − 12) × 10 = €30"),
+     num(30, "Winst", "€", tol=0.005)], "(verkoopprijs − aankoopprijs) × aantal aandelen = (15 − 12) × 10 = €30,00"),
    deel("b", "Noem een nadeel van beleggen in aandelen.", [open_("1-10b", "Noem een nadeel van beleggen in aandelen.", "Nadeel van beleggen", "Je loopt risico: de koers kan dalen. Dan zijn je aandelen minder waard en ben je een deel van je geld kwijt.", ["je loopt risico: de koers kan dalen, je kunt (een deel van) je geld kwijtraken"])], "Bij beleggen loop je risico. De koers kan dalen."),
    deel("c", "Lars gaat naar Amerika. Hij wisselt €200. Voor €1 krijgt hij 1,10 dollar. Bereken hoeveel dollar hij krijgt.", [num(220, "Dollar", "", tol=0.005)], "200 × 1,10 = 220 dollar"),
   ], tekst="Lars koopt 10 aandelen voor €12 per aandeel. Later verkoopt hij ze voor €15 per aandeel."),
@@ -261,7 +263,7 @@ rek_2 = [
    deel("b", "Bereken het bedrag dat erbij kwam in rij b.", [num(r2_b, "Bij", "€", tol=0.005)], ["965,40 − 288,15 = 677,25", "1.102,73 − 677,25 = " + eu(r2_b)]),
    deel("c", "Bereken het oude saldo in rij c.", [num(r2_c, "Oud saldo", "€", tol=0.005)], "Oud saldo = nieuw saldo − bij + af = 987,25 − 64,50 + 318,75 = " + eu(r2_c)),
   ], tekst="Nieuw saldo = oud saldo + bij − af. In elke rij mist één bedrag. Rond af op 2 decimalen.",
-  tabel=[["Rij", "Oud saldo", "Bij", "Af", "Nieuw saldo"], ["a", "€1.284,56", "€312,90", "€457,38", "?"], ["b", "€965,40", "?", "€288,15", "€1.102,73"], ["c", "?", "€64,50", "€318,75", "€987,25"]]),
+  tabel=[["", "Oud saldo", "Bij", "Af", "Nieuw saldo"], ["a", "€1.284,56", "€312,90", "€457,38", "?"], ["b", "€965,40", "?", "€288,15", "€1.102,73"], ["c", "?", "€64,50", "€318,75", "€987,25"]]),
  op(4, "Sparen bij de bank", "sparen", [
    deel("a", "Kies bij elke persoon het juiste spaarmotief.", [
      keuze("Kim legt geld opzij voor een reis naar Spanje", MOTIEF, 0),
@@ -290,7 +292,7 @@ rek_2 = [
      form("2-6f", F_DEEL, "Je berekent hoeveel procent een deel is van een geheel."),
      ber("2-6d", "Mees zette €4.250 op de bank en kreeg in 8 jaar €968,77 rente. Bereken hoeveel procent de rente is van het bedrag dat hij op de rekening zette.", "(968,77 : 4.250) × 100 = 22,8"),
      num(r2_p, "Rente in procenten", "%")], [F_DEEL, "(968,77 : 4.250) × 100 = " + g(r2_p, 1) + "%"]),
-  ], tekst="Mees zet €4.250 op een spaarrekening. Hij krijgt 2,6% samengestelde rente per jaar en laat het geld 8 jaar staan."),
+  ], tekst="Mees zet €4.250 op een spaarrekening. Hij krijgt 2,6% samengestelde rente per jaar en laat het geld 8 jaar staan. Rond tussendoor niet af."),
  op(7, "Rente en inflatie", "sparen", [
    deel("", "De spaarrente is 1,5%. De inflatie is 3%. Leg uit wat er gebeurt met de koopkracht van je spaargeld.", [open_("2-7", "De spaarrente is 1,5%. De inflatie is 3%. Leg uit wat er gebeurt met de koopkracht van je spaargeld.", "Uitleg", "De prijzen stijgen harder dan je spaargeld groeit. Je kunt met je spaargeld minder kopen. De koopkracht van je spaargeld daalt.", ["de prijzen stijgen harder dan het spaargeld groeit (inflatie hoger dan de rente)", "de koopkracht daalt: je kunt minder kopen met je spaargeld"])], "De prijzen stijgen met 3%, je spaargeld groeit maar 1,5%. De koopkracht van je spaargeld daalt.")]),
  op(8, "Lenen voor een auto", "lenen", [
@@ -310,7 +312,7 @@ rek_2 = [
    deel("", "Kies bij elke situatie de juiste vorm van krediet.", [
      keuze("Tessa leent €4.000 in één keer en betaalt 36 vaste termijnen", KRED, 0),
      keuze("Familie Visser leent geld om een huis te kopen", KRED, 2),
-     keuze("Joris koopt een bank en betaalt de winkel in 12 termijnen", KRED, 3),
+     keuze("Joris koopt een tv en betaalt de winkel in 12 termijnen", KRED, 3),
      keuze("Emma mag tot €5.000 opnemen en wat zij aflost opnieuw opnemen", KRED, 1),
      keuze("Het huis is het onderpand voor de bank", KRED, 2)],
      ["Persoonlijke lening: bedrag in één keer, vaste termijnen.", "Doorlopend krediet: opnemen tot een maximum, afgelost geld opnieuw opnemen.", "Hypothecaire lening: lening voor een huis, het huis is het onderpand.", "Koop op afbetaling: je betaalt de winkel in termijnen."])]),
@@ -331,8 +333,8 @@ rek_2 = [
 # ---------------------------------------------------------------- 3 sterren
 r3_bij = round(540.25 + 24.95, 2); r3_af = round(18.50 + 12.99 + 63.47 + 35.00, 2); r3_oud = round(96.30 - r3_bij + r3_af, 2)
 assert (r3_bij, r3_af, r3_oud) == (565.20, 129.96, -338.94), (r3_bij, r3_af, r3_oud)
-r3_l = 5000 + 3.2 / 100 * 5000 * 10; r3_o = round(5000 * 1.028 ** 10, 2); r3_v = round(r3_l - r3_o, 2)
-assert (r3_l, r3_o, r3_v) == (6600, 6590.24, 9.76), (r3_l, r3_o, r3_v)
+r3_l = 5000 + 3.2 / 100 * 5000 * 10; r3_o = round(5000 * 1.027 ** 10, 2); r3_v = round(r3_l - r3_o, 2)
+assert (r3_l, r3_o, r3_v) == (6600, 6526.41, 73.59), (r3_l, r3_o, r3_v)
 r3_e = round(9400 * 1.031 ** 12, 2); r3_r = round(r3_e - 9400, 2); r3_p = round(r3_r / 9400 * 100, 1)
 assert (r3_e, r3_r, r3_p) == (13559.13, 4159.13, 44.2), (r3_e, r3_r, r3_p)
 r3_ka = round(48 * 305.16 - 12500, 2); r3_kb = round(72 * 219.17 - 12500, 2); r3_kv = round(r3_kb - r3_ka, 2); r3_kp = round(r3_kb / 12500 * 100, 1)
@@ -354,7 +356,7 @@ rek_3 = [
      keuze("Het briefje van €20 dat opa op de toonbank legt", SOORT, 0),
      keuze("Het bedrag dat een klant bij de kapper pint", SOORT, 1),
      keuze("De €1.200 op de spaarrekening van de kapper", SOORT, 2),
-     keuze("Het wisselgeld in de kassa van vorig jaar", SOORT, 0),
+     keuze("De munten die vorig jaar nog in de kassa lagen", SOORT, 0),
      keuze("Het bedrag dat de kapper via de bank-app overmaakt", SOORT, 1),
      keuze("Het saldo op de betaalrekening van de kapsalon", SOORT, 1)],
      ["Chartaal geld: munten en bankbiljetten.", "Giraal geld: geld op een betaalrekening, bijvoorbeeld bij pinnen en overmaken.", "Geld op een spaarrekening is geen giraal geld."]),
@@ -362,20 +364,20 @@ rek_3 = [
   ], tekst="Kapsalon Knip neemt alleen nog pinbetalingen aan. De kapper zegt: \"Ik hoef 's avonds geen geld meer te tellen en naar de bank te brengen. En er ligt geen geld meer in de zaak dat gestolen kan worden.\" Opa Henk betaalt liever contant. Vorige maand was er een storing. Een uur lang kon niemand betalen."),
  op(3, "Het bankafschrift van Mila", "saldo", [
    deel("a", "Bereken het totaal van de bijschrijvingen en het totaal van de afschrijvingen.", [num(r3_bij, "Totaal bij", "€", tol=0.005), num(r3_af, "Totaal af", "€", tol=0.005)], ["Bij: 540,25 + 24,95 = " + eu(r3_bij), "Af: 18,50 + 12,99 + 63,47 + 35,00 = " + eu(r3_af)]),
-   deel("b", "Bereken het saldo van Mila op 25 oktober, vóór deze bij- en afschrijvingen. Is het saldo negatief? Zet dan een min voor het bedrag.", [num(r3_oud, "Saldo op 25 oktober", "€", tol=0.005)], ["Oud saldo = nieuw saldo − bij + af", "96,30 − 565,20 + 129,96 = " + eu(r3_oud)]),
-   deel("c", "Was het saldo op 25 oktober een creditsaldo of een debetsaldo?", [keuze("Het saldo was een", ["Creditsaldo", "Debetsaldo"], 1)], "Het saldo was negatief: Mila stond rood. Dat is een debetsaldo."),
+   deel("b", "Mila stond op 25 oktober rood. Bereken hoeveel euro zij toen rood stond, vóór deze bij- en afschrijvingen.", [dict(num(-r3_oud, "Rood op 25 oktober", "€", tol=0.005), abs=True)], ["Oud saldo = nieuw saldo − bij + af", "96,30 − 565,20 + 129,96 = " + eu(r3_oud), "Mila stond " + eu(-r3_oud) + " rood."]),
+   deel("c", "Hoe heet zo'n saldo?", [keuze("Het saldo was een", ["Creditsaldo", "Debetsaldo"], 1)], "Het saldo was negatief: Mila stond rood. Dat is een debetsaldo."),
   ], tekst="Mila kijkt op 31 oktober in haar bank-app. Haar saldo is dan €96,30. Dit zijn de bij- en afschrijvingen sinds 25 oktober. Rond af op 2 decimalen.",
-  tabel=[["Datum", "Omschrijving", "Bij", "Af"], ["25-10", "Loon bijbaan", "€540,25", ""], ["26-10", "Telefoonabonnement", "", "€18,50"], ["27-10", "Muziek-app", "", "€12,99"], ["28-10", "Terugbetaling webshop", "€24,95", ""], ["29-10", "Supermarkt", "", "€63,47"], ["30-10", "Sportschool", "", "€35,00"]]),
+  tabel=[["Datum", "Omschrijving", "Bij", "Af"], ["25 okt", "Loon bijbaan", "€540,25", ""], ["26 okt", "Telefoonabonnement", "", "€18,50"], ["27 okt", "Muziek-app", "", "€12,99"], ["28 okt", "Terugbetaling webshop", "€24,95", ""], ["29 okt", "Supermarkt", "", "€63,47"], ["30 okt", "Sportschool", "", "€35,00"]]),
  op(4, "Lisa en Omar sparen", "rente", [
    deel("a", "Bereken hoeveel geld Lisa na 10 jaar heeft.", [
      ber("3-4a", "Lisa zet €5.000 op een spaardeposito tegen 3,2% enkelvoudige rente per jaar, voor 10 jaar. Bereken hoeveel geld zij na 10 jaar heeft.", "(3,2 : 100) × 5.000 = 160 per jaar; 160 × 10 = 1.600; 5.000 + 1.600 = 6.600"),
-     num(r3_l, "Eindbedrag Lisa", "€", tol=0.005)], ["(3,2 : 100) × 5.000 = €160 per jaar", "160 × 10 = €1.600", "5.000 + 1.600 = " + eu(r3_l)]),
+     num(r3_l, "Eindbedrag Lisa", "€", tol=0.005)], ["(3,2 : 100) × 5.000 = €160,00 per jaar", "160 × 10 = €1.600,00", "5.000 + 1.600 = " + eu(r3_l)]),
    deel("b", "Bereken hoeveel geld Omar na 10 jaar heeft. Rond af op 2 decimalen.", [
-     ber("3-4b", "Omar zet €5.000 op een spaarrekening met 2,8% samengestelde rente per jaar, voor 10 jaar. Bereken hoeveel geld hij na 10 jaar heeft.", "5.000 × (1,028 ^ 10) = 6.590,24"),
-     num(r3_o, "Eindbedrag Omar", "€", tol=0.01)], "5.000 × (1,028 ^ 10) = " + eu(r3_o)),
-   deel("c", "Wie heeft na 10 jaar het meeste geld? Bereken ook het verschil.", [keuze("Het meeste geld heeft", ["Lisa", "Omar"], 0), num(r3_v, "Verschil", "€", tol=0.02)], "Lisa: 6.600 − 6.590,24 = " + eu(r3_v) + " meer."),
-   deel("d", "Omar krijgt een lager percentage dan Lisa. Toch scheelt het eindbedrag maar weinig. Leg uit hoe dat komt.", [open_("3-4d", "Lisa krijgt 3,2% enkelvoudige rente, Omar 2,8% samengestelde rente. Na 10 jaar scheelt het eindbedrag maar weinig, terwijl Omar een lager percentage krijgt. Leg uit hoe dat komt.", "Uitleg", "Bij Omar komt de rente elk jaar bij het spaargeld. Hij krijgt daarna ook rente over die rente, dus zijn rente wordt elk jaar hoger. Lisa krijgt elk jaar hetzelfde bedrag.", ["bij Omar wordt de rente bij het spaargeld opgeteld: rente op rente, de rente groeit elk jaar", "Lisa krijgt elk jaar hetzelfde bedrag (rente over alleen het beginbedrag)"])], "Samengestelde rente is rente op rente. De rente van Omar groeit elk jaar, die van Lisa blijft gelijk."),
-  ], tekst="Lisa en Omar krijgen allebei €5.000. Lisa zet het geld 10 jaar op een spaardeposito tegen 3,2% enkelvoudige rente per jaar. Omar zet het 10 jaar op een spaarrekening met 2,8% samengestelde rente per jaar."),
+     ber("3-4b", "Omar zet €5.000 op een spaarrekening met 2,7% samengestelde rente per jaar, voor 10 jaar. Bereken hoeveel geld hij na 10 jaar heeft.", "5.000 × (1,027 ^ 10) = 6.526,41"),
+     num(r3_o, "Eindbedrag Omar", "€", tol=0.01)], "5.000 × (1,027 ^ 10) = " + eu(r3_o)),
+   deel("c", "Wie heeft na 10 jaar het meeste geld? Bereken ook het verschil.", [keuze("Het meeste geld heeft", ["Lisa", "Omar"], 0), num(r3_v, "Verschil", "€", tol=0.02)], "Lisa: 6.600,00 − 6.526,41 = " + eu(r3_v) + " meer."),
+   deel("d", "Omar krijgt elk jaar meer rente dan het jaar ervoor. Lisa krijgt elk jaar hetzelfde bedrag. Leg uit hoe dat komt. Vertel wat er bij Omar gebeurt en wat bij Lisa.", [open_("3-4d", "Lisa krijgt enkelvoudige rente, Omar samengestelde rente. Omar krijgt elk jaar meer rente dan het jaar ervoor. Lisa krijgt elk jaar hetzelfde bedrag. Leg uit hoe dat komt. Vertel wat er bij Omar gebeurt en wat bij Lisa.", "Uitleg over Omar en over Lisa", "Bij Omar komt de rente elk jaar bij het spaargeld. Hij krijgt daarna ook rente over die rente, dus zijn rente wordt elk jaar hoger. Lisa krijgt elk jaar rente over alleen het beginbedrag.", ["Omar: de rente wordt bij het spaargeld opgeteld, hij krijgt rente op rente", "Lisa: zij krijgt elk jaar rente over alleen het beginbedrag"])], "Samengestelde rente is rente op rente. De rente van Omar groeit elk jaar, die van Lisa blijft gelijk."),
+  ], tekst="Lisa en Omar krijgen allebei €5.000. Lisa zet het geld 10 jaar op een spaardeposito tegen 3,2% enkelvoudige rente per jaar. Omar zet het 10 jaar op een spaarrekening met 2,7% samengestelde rente per jaar. Rond tussendoor niet af."),
  op(5, "Twaalf jaar sparen", "rente", [
    deel("a", "Bereken hoeveel geld er na 12 jaar op de rekening staat. Rond af op 2 decimalen.", [
      ber("3-5a", "Noa zet €9.400 op een spaarrekening met 3,1% samengestelde rente per jaar. Bereken hoeveel geld er na 12 jaar op de rekening staat.", "9.400 × (1,031 ^ 12) = 13.559,13"),
@@ -384,7 +386,7 @@ rek_3 = [
      ber("3-5b", "Noa zet €9.400 op de bank. Na 12 jaar staat er €13.559,13. Bereken hoeveel procent de rente van 12 jaar is van het bedrag dat zij op de rekening zette.", "13.559,13 − 9.400 = 4.159,13; (4.159,13 : 9.400) × 100 = 44,2"),
      num(r3_p, "Rente in procenten", "%")], ["Rente: 13.559,13 − 9.400 = " + eu(r3_r), "(4.159,13 : 9.400) × 100 = " + g(r3_p, 1) + "%"]),
    deel("c", "In die 12 jaar zijn de prijzen met 30% gestegen. Is de koopkracht van het spaargeld van Noa gestegen of gedaald? Leg uit.", [open_("3-5c", "Het spaargeld van Noa is in 12 jaar met 44,2% gegroeid. In die 12 jaar zijn de prijzen met 30% gestegen. Is de koopkracht van haar spaargeld gestegen of gedaald? Leg uit.", "Gestegen of gedaald, met uitleg", "De koopkracht is gestegen. Het spaargeld is harder gegroeid (44,2%) dan de prijzen zijn gestegen (30%). Noa kan er dus meer mee kopen.", ["de koopkracht is gestegen", "uitleg: het spaargeld groeide harder (44,2%) dan de prijzen stegen (30%)"])], "Het spaargeld groeide met 44,2%, de prijzen stegen 30%. De koopkracht is gestegen."),
-  ], tekst="Noa zet €9.400 op een spaarrekening. Zij krijgt 3,1% samengestelde rente per jaar en laat het geld 12 jaar staan."),
+  ], tekst="Noa zet €9.400 op een spaarrekening. Zij krijgt 3,1% samengestelde rente per jaar en laat het geld 12 jaar staan. Rond tussendoor niet af."),
  op(6, "Een nieuwe keuken", "lenen", [
    deel("a", "Bereken de kredietkosten bij 48 maanden.", [
      ber("3-6a", "Familie Bakker leent €12.500. Zij betaalt 48 maanden lang €305,16 per maand. Bereken de kredietkosten.", "(48 × 305,16) − 12.500 = 14.647,68 − 12.500 = 2.147,68"),
@@ -418,7 +420,7 @@ rek_3 = [
    deel("c", "Bereken hoeveel procent dat is van zijn inleg. Rond af op 1 decimaal.", [
      ber("3-9c", "Ayoub koopt 60 aandelen voor €18,50 per aandeel. Hij verdient in totaal €315. Bereken hoeveel procent dat is van zijn inleg.", "60 × 18,50 = 1.110; (315 : 1.110) × 100 = 28,4"),
      num(r3_op, "Verdiend in procenten", "%")], ["Inleg: 60 × 18,50 = " + eu(r3_in), "(315 : 1.110) × 100 = " + g(r3_op, 1) + "%"]),
-   deel("d", "Ayoub zegt: \"Met aandelen verdien je altijd meer dan met sparen.\" Leg uit waarom dat niet klopt.", [open_("3-9d", "Iemand zegt: \"Met aandelen verdien je altijd meer dan met sparen.\" Leg uit waarom dat niet klopt.", "Uitleg", "Bij beleggen loop je risico. De koers van een aandeel kan ook dalen. Dan maak je verlies en ben je een deel van je inleg kwijt. Bij sparen is dat niet zo.", ["de koers kan dalen: je kunt verlies maken / een deel van je inleg kwijtraken", "beleggen heeft dus risico (winst is niet zeker), sparen niet"])], "De koers kan ook dalen. Dan maak je verlies. Beleggen heeft risico."),
+   deel("d", "Ayoub zegt: \"Met aandelen verdien je altijd meer dan met sparen.\" Leg uit waarom dat niet klopt.", [open_("3-9d", "Iemand zegt: \"Met aandelen verdien je altijd meer dan met sparen.\" Leg uit waarom dat niet klopt.", "Uitleg", "Bij beleggen loop je risico. De koers van een aandeel kan ook dalen. Dan maak je verlies en ben je een deel van je inleg kwijt. Bij sparen is dat niet zo.", ["beleggen heeft risico: de koers kan dalen, je kunt verlies maken (winst is niet zeker)"])], "De koers kan ook dalen. Dan maak je verlies. Beleggen heeft risico."),
   ], tekst="Ayoub koopt 60 aandelen voor €18,50 per aandeel. In dat jaar krijgt hij €0,65 dividend per aandeel. Na een jaar verkoopt hij de aandelen voor €23,10 per aandeel."),
  op(10, "Op reis naar Amerika", "bank", [
    deel("a", "Bereken hoeveel dollar Yasmin krijgt voor €600.", [num(r3_d, "Dollar", "", tol=0.005)], "Zij koopt dollars: €1 = 1,06 dollar. 600 × 1,06 = 636 dollar"),
@@ -433,8 +435,8 @@ rek_3 = [
 BLOK = dict(mc_a=mc_a, rek_a=rek_a, mc_geen=[], rek_1=rek_1, rek_2=rek_2, rek_3=rek_3)
 TOETSEN = dict(
  t2=dict(n=2, t="1-ster oefentoets hoofdstuk 3", sub="1 ster · heel hoofdstuk 3", ster=1, min=45, mc="mc_geen", open=None, rek="rek_1"),
- t3=dict(n=3, t="2-ster oefentoets hoofdstuk 3", sub="2 sterren · heel hoofdstuk 3", ster=2, min=50, mc="mc_geen", open=None, rek="rek_2"),
- t4=dict(n=4, t="3-ster oefentoets hoofdstuk 3", sub="3 sterren · heel hoofdstuk 3", ster=3, min=50, mc="mc_geen", open=None, rek="rek_3"),
+ t3=dict(n=3, t="2-ster oefentoets hoofdstuk 3", sub="2 sterren · heel hoofdstuk 3", ster=2, min=60, mc="mc_geen", open=None, rek="rek_2"),
+ t4=dict(n=4, t="3-ster oefentoets hoofdstuk 3", sub="3 sterren · heel hoofdstuk 3", ster=3, min=60, mc="mc_geen", open=None, rek="rek_3"),
  t1=dict(n=1, t="oefentoets A", sub="Meerkeuze en opgaven", min=60, mc="mc_a", open=None, rek="rek_a"))
 schrijf(__file__, BLOK, TOETSEN)
 _p = os.path.join(os.path.dirname(os.path.abspath(__file__)), "toetsen.json")

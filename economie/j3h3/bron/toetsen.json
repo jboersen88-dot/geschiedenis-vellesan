@@ -1035,7 +1035,7 @@
    {
     "nr": 4,
     "titel": "Het saldo van Noor",
-    "tekst": "Noor heeft €215,40 op haar betaalrekening. Rond af op 2 decimalen.",
+    "tekst": "Noor heeft €215,40 op haar betaalrekening. In de tabel zie je wat er deze week bij komt en af gaat. Rond af op 2 decimalen.",
     "p": 3,
     "delen": [
      {
@@ -1257,7 +1257,7 @@
       ],
       "uitw": [
        "(percentage : 100) × totaal",
-       "(2,5 : 100) × 2.400 = €60"
+       "(2,5 : 100) × 2.400 = €60,00"
       ]
      },
      {
@@ -1276,7 +1276,7 @@
        }
       ],
       "uitw": [
-       "Elk jaar dezelfde rente: 60 × 4 = €240"
+       "Elk jaar dezelfde rente: 60 × 4 = €240,00"
       ]
      },
      {
@@ -1295,7 +1295,7 @@
        }
       ],
       "uitw": [
-       "2.400 + 240 = €2.640"
+       "2.400 + 240 = €2.640,00"
       ]
      }
     ],
@@ -1603,7 +1603,7 @@
        }
       ],
       "uitw": [
-       "(verkoopprijs − aankoopprijs) × aantal aandelen = (15 − 12) × 10 = €30"
+       "(verkoopprijs − aankoopprijs) × aantal aandelen = (15 − 12) × 10 = €30,00"
       ]
      },
      {
@@ -1896,7 +1896,7 @@
     ],
     "tabel": [
      [
-      "Rij",
+      "",
       "Oud saldo",
       "Bij",
       "Af",
@@ -2135,7 +2135,7 @@
    {
     "nr": 6,
     "titel": "De spaarrekening van Mees",
-    "tekst": "Mees zet €4.250 op een spaarrekening. Hij krijgt 2,6% samengestelde rente per jaar en laat het geld 8 jaar staan.",
+    "tekst": "Mees zet €4.250 op een spaarrekening. Hij krijgt 2,6% samengestelde rente per jaar en laat het geld 8 jaar staan. Rond tussendoor niet af.",
     "p": 7,
     "delen": [
      {
@@ -2548,7 +2548,7 @@
         ],
         "j": 3,
         "p": 1,
-        "label": "Joris koopt een bank en betaalt de winkel in 12 termijnen"
+        "label": "Joris koopt een tv en betaalt de winkel in 12 termijnen"
        },
        {
         "type": "keuze",
@@ -2624,7 +2624,7 @@
        }
       ],
       "uitw": [
-       "(verkoopprijs − aankoopprijs) × aantal aandelen = (26,15 − 22,40) × 36 = €135"
+       "(verkoopprijs − aankoopprijs) × aantal aandelen = (26,15 − 22,40) × 36 = €135,00"
       ]
      },
      {
@@ -2856,7 +2856,7 @@
         ],
         "j": 0,
         "p": 1,
-        "label": "Het wisselgeld in de kassa van vorig jaar"
+        "label": "De munten die vorig jaar nog in de kassa lagen"
        },
        {
         "type": "keuze",
@@ -2958,27 +2958,29 @@
      },
      {
       "id": "b",
-      "v": "Bereken het saldo van Mila op 25 oktober, vóór deze bij- en afschrijvingen. Is het saldo negatief? Zet dan een min voor het bedrag.",
+      "v": "Mila stond op 25 oktober rood. Bereken hoeveel euro zij toen rood stond, vóór deze bij- en afschrijvingen.",
       "velden": [
        {
         "type": "num",
         "ans": [
-         -338.94
+         338.94
         ],
         "p": 1,
         "eenh": "€",
         "tol": 0.005,
-        "label": "Saldo op 25 oktober"
+        "label": "Rood op 25 oktober",
+        "abs": true
        }
       ],
       "uitw": [
        "Oud saldo = nieuw saldo − bij + af",
-       "96,30 − 565,20 + 129,96 = −€338,94"
+       "96,30 − 565,20 + 129,96 = −€338,94",
+       "Mila stond €338,94 rood."
       ]
      },
      {
       "id": "c",
-      "v": "Was het saldo op 25 oktober een creditsaldo of een debetsaldo?",
+      "v": "Hoe heet zo'n saldo?",
       "velden": [
        {
         "type": "keuze",
@@ -3004,37 +3006,37 @@
       "Af"
      ],
      [
-      "25-10",
+      "25 okt",
       "Loon bijbaan",
       "€540,25",
       ""
      ],
      [
-      "26-10",
+      "26 okt",
       "Telefoonabonnement",
       "",
       "€18,50"
      ],
      [
-      "27-10",
+      "27 okt",
       "Muziek-app",
       "",
       "€12,99"
      ],
      [
-      "28-10",
+      "28 okt",
       "Terugbetaling webshop",
       "€24,95",
       ""
      ],
      [
-      "29-10",
+      "29 okt",
       "Supermarkt",
       "",
       "€63,47"
      ],
      [
-      "30-10",
+      "30 okt",
       "Sportschool",
       "",
       "€35,00"
@@ -3046,7 +3048,7 @@
    {
     "nr": 4,
     "titel": "Lisa en Omar sparen",
-    "tekst": "Lisa en Omar krijgen allebei €5.000. Lisa zet het geld 10 jaar op een spaardeposito tegen 3,2% enkelvoudige rente per jaar. Omar zet het 10 jaar op een spaarrekening met 2,8% samengestelde rente per jaar.",
+    "tekst": "Lisa en Omar krijgen allebei €5.000. Lisa zet het geld 10 jaar op een spaardeposito tegen 3,2% enkelvoudige rente per jaar. Omar zet het 10 jaar op een spaarrekening met 2,7% samengestelde rente per jaar. Rond tussendoor niet af.",
     "p": 8,
     "delen": [
      {
@@ -3081,9 +3083,9 @@
        }
       ],
       "uitw": [
-       "(3,2 : 100) × 5.000 = €160 per jaar",
-       "160 × 10 = €1.600",
-       "5.000 + 1.600 = €6.600"
+       "(3,2 : 100) × 5.000 = €160,00 per jaar",
+       "160 × 10 = €1.600,00",
+       "5.000 + 1.600 = €6.600,00"
       ]
      },
      {
@@ -3096,11 +3098,11 @@
         "p": 1,
         "label": "Schrijf hier je berekening",
         "ph": "Schrijf hier je berekening",
-        "v": "Omar zet €5.000 op een spaarrekening met 2,8% samengestelde rente per jaar, voor 10 jaar. Bereken hoeveel geld hij na 10 jaar heeft. Schrijf de berekening op.",
-        "model": "5.000 × (1,028 ^ 10) = 6.590,24",
+        "v": "Omar zet €5.000 op een spaarrekening met 2,7% samengestelde rente per jaar, voor 10 jaar. Bereken hoeveel geld hij na 10 jaar heeft. Schrijf de berekening op.",
+        "model": "5.000 × (1,027 ^ 10) = 6.526,41",
         "g": [
          {
-          "t": "een juiste berekening met de goede getallen: 5.000 × (1,028 ^ 10) = 6.590,24",
+          "t": "een juiste berekening met de goede getallen: 5.000 × (1,027 ^ 10) = 6.526,41",
           "p": 1
          }
         ],
@@ -3109,7 +3111,7 @@
        {
         "type": "num",
         "ans": [
-         6590.24
+         6526.41
         ],
         "p": 1,
         "eenh": "€",
@@ -3118,7 +3120,7 @@
        }
       ],
       "uitw": [
-       "5.000 × (1,028 ^ 10) = €6.590,24"
+       "5.000 × (1,027 ^ 10) = €6.526,41"
       ]
      },
      {
@@ -3138,7 +3140,7 @@
        {
         "type": "num",
         "ans": [
-         9.76
+         73.59
         ],
         "p": 1,
         "eenh": "€",
@@ -3147,30 +3149,30 @@
        }
       ],
       "uitw": [
-       "Lisa: 6.600 − 6.590,24 = €9,76 meer."
+       "Lisa: 6.600,00 − 6.526,41 = €73,59 meer."
       ]
      },
      {
       "id": "d",
-      "v": "Omar krijgt een lager percentage dan Lisa. Toch scheelt het eindbedrag maar weinig. Leg uit hoe dat komt.",
+      "v": "Omar krijgt elk jaar meer rente dan het jaar ervoor. Lisa krijgt elk jaar hetzelfde bedrag. Leg uit hoe dat komt. Vertel wat er bij Omar gebeurt en wat bij Lisa.",
       "velden": [
        {
         "type": "open",
         "nr": "3-4d",
         "p": 2,
-        "label": "Uitleg",
-        "model": "Bij Omar komt de rente elk jaar bij het spaargeld. Hij krijgt daarna ook rente over die rente, dus zijn rente wordt elk jaar hoger. Lisa krijgt elk jaar hetzelfde bedrag.",
+        "label": "Uitleg over Omar en over Lisa",
+        "model": "Bij Omar komt de rente elk jaar bij het spaargeld. Hij krijgt daarna ook rente over die rente, dus zijn rente wordt elk jaar hoger. Lisa krijgt elk jaar rente over alleen het beginbedrag.",
         "g": [
          {
-          "t": "bij Omar wordt de rente bij het spaargeld opgeteld: rente op rente, de rente groeit elk jaar",
+          "t": "Omar: de rente wordt bij het spaargeld opgeteld, hij krijgt rente op rente",
           "p": 1
          },
          {
-          "t": "Lisa krijgt elk jaar hetzelfde bedrag (rente over alleen het beginbedrag)",
+          "t": "Lisa: zij krijgt elk jaar rente over alleen het beginbedrag",
           "p": 1
          }
         ],
-        "v": "Lisa krijgt 3,2% enkelvoudige rente, Omar 2,8% samengestelde rente. Na 10 jaar scheelt het eindbedrag maar weinig, terwijl Omar een lager percentage krijgt. Leg uit hoe dat komt.",
+        "v": "Lisa krijgt enkelvoudige rente, Omar samengestelde rente. Omar krijgt elk jaar meer rente dan het jaar ervoor. Lisa krijgt elk jaar hetzelfde bedrag. Leg uit hoe dat komt. Vertel wat er bij Omar gebeurt en wat bij Lisa.",
         "h": []
        }
       ],
@@ -3185,7 +3187,7 @@
    {
     "nr": 5,
     "titel": "Twaalf jaar sparen",
-    "tekst": "Noa zet €9.400 op een spaarrekening. Zij krijgt 3,1% samengestelde rente per jaar en laat het geld 12 jaar staan.",
+    "tekst": "Noa zet €9.400 op een spaarrekening. Zij krijgt 3,1% samengestelde rente per jaar en laat het geld 12 jaar staan. Rond tussendoor niet af.",
     "p": 6,
     "delen": [
      {
@@ -3610,7 +3612,7 @@
     "nr": 9,
     "titel": "Aandelen met dividend",
     "tekst": "Ayoub koopt 60 aandelen voor €18,50 per aandeel. In dat jaar krijgt hij €0,65 dividend per aandeel. Na een jaar verkoopt hij de aandelen voor €23,10 per aandeel.",
-    "p": 7,
+    "p": 6,
     "delen": [
      {
       "id": "a",
@@ -3644,7 +3646,7 @@
        }
       ],
       "uitw": [
-       "(23,10 − 18,50) × 60 = €276"
+       "(23,10 − 18,50) × 60 = €276,00"
       ]
      },
      {
@@ -3663,8 +3665,8 @@
        }
       ],
       "uitw": [
-       "Dividend: 0,65 × 60 = €39",
-       "276 + 39 = €315"
+       "Dividend: 0,65 × 60 = €39,00",
+       "276 + 39 = €315,00"
       ]
      },
      {
@@ -3699,7 +3701,7 @@
        }
       ],
       "uitw": [
-       "Inleg: 60 × 18,50 = €1.110",
+       "Inleg: 60 × 18,50 = €1.110,00",
        "(315 : 1.110) × 100 = 28,4%"
       ]
      },
@@ -3710,16 +3712,12 @@
        {
         "type": "open",
         "nr": "3-9d",
-        "p": 2,
+        "p": 1,
         "label": "Uitleg",
         "model": "Bij beleggen loop je risico. De koers van een aandeel kan ook dalen. Dan maak je verlies en ben je een deel van je inleg kwijt. Bij sparen is dat niet zo.",
         "g": [
          {
-          "t": "de koers kan dalen: je kunt verlies maken / een deel van je inleg kwijtraken",
-          "p": 1
-         },
-         {
-          "t": "beleggen heeft dus risico (winst is niet zeker), sparen niet",
+          "t": "beleggen heeft risico: de koers kan dalen, je kunt verlies maken (winst is niet zeker)",
           "p": 1
          }
         ],
@@ -3793,7 +3791,7 @@
       ],
       "uitw": [
        "Over: 636 − 548 = 88 dollar",
-       "Zij verkoopt dollars: €1 = 1,10 dollar. 88 : 1,10 = €80"
+       "Zij verkoopt dollars: €1 = 1,10 dollar. 88 : 1,10 = €80,00"
       ]
      }
     ],
@@ -3828,7 +3826,7 @@
    "t": "2-ster oefentoets hoofdstuk 3",
    "sub": "2 sterren · heel hoofdstuk 3",
    "ster": 2,
-   "min": 50,
+   "min": 60,
    "mc": "mc_geen",
    "open": null,
    "rek": "rek_2"
@@ -3838,7 +3836,7 @@
    "t": "3-ster oefentoets hoofdstuk 3",
    "sub": "3 sterren · heel hoofdstuk 3",
    "ster": 3,
-   "min": 50,
+   "min": 60,
    "mc": "mc_geen",
    "open": null,
    "rek": "rek_3"
@@ -3861,13 +3859,13 @@
   },
   {
    "n": 3,
-   "min": 50,
+   "min": 60,
    "pts": 58
   },
   {
    "n": 4,
-   "min": 50,
-   "pts": 57
+   "min": 60,
+   "pts": 56
   },
   {
    "n": 1,

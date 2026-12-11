@@ -598,7 +598,7 @@ html:has(body.rijk){scroll-behavior:smooth}
 .rse.rptar .rse-acties{margin-top:12px}
 .rse.rptar .rse-nr b,.rse.kort.rptar .rse-nr b{font-size:clamp(44px,5.4vw,60px);letter-spacing:-.02em}
 .rse.rptar.nu{border-color:var(--teal);box-shadow:0 0 0 2px var(--teal),0 22px 50px -30px rgba(18,58,48,.6)}
-.rnu{align-self:flex-start;padding:5px 12px;border-radius:999px;background:var(--teal);color:#fff;font-size:12.5px;font-weight:800;letter-spacing:.04em;margin-bottom:4px}
+.rnu{align-self:flex-start;padding:5px 12px;border-radius:999px;background:#1f5f4e;color:#fff;font-size:12.5px;font-weight:800;letter-spacing:.04em;margin-bottom:4px}
 .rhero-se.lang{width:clamp(96px,11vw,132px)}
 .rhero-se.lang b{font-size:clamp(28px,3.4vw,40px);letter-spacing:-.02em}
 .rchaps.rdeuren .rchap{aspect-ratio:auto;min-height:clamp(300px,36vw,420px);display:flex;flex-direction:column;justify-content:flex-end}
@@ -624,3 +624,4 @@ html:has(body.rijk){scroll-behavior:smooth}
 .rchap.rdeur:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,40,33,.05) 20%,rgba(13,40,33,.82) 78%);pointer-events:none}
 .rchap.rdeur .body,.rchap.rdeur .num{z-index:1}
 .rchap.rdeur img{filter:brightness(.62)}
+@media (max-width:430px){.rhero.se h1.kort{font-size:32px}.rhero-se.lang{width:76px}.rhero-se.lang b{font-size:24px}}

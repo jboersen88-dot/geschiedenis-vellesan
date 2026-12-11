@@ -325,7 +325,7 @@ s = rep(s, '<section class="panel" id="toets" hidden>',
         '<section class="panel" id="toets" hidden>\n<div class="card pad otoets"><div class="eyebrow">Oefentoetsen</div><h2>Maak de toets hier, met klok en automatisch nakijken</h2>'
         '<p class="muted">Maak de toets zonder boek en zonder hulp, je rekenmachine mag. Bedragen, procenten en keuzes worden direct nagekeken met het nakijkblad van je docent; bij de uitlegvragen kijkt de AI mee. %s Werkt ook op de iPad.%s</p>'
         '%s%s</div>\n<div hidden>'
-        % ("Kies je niveau: 1, 2 of 3 sterren." if isinstance(docx, str) else "Er zijn %d versies, met andere vragen." % len(TJ["toetsen"]), over, kaarten, papier))
+        % ("Kies je niveau: 1, 2 of 3 sterren." if isinstance(docx, str) or any(t.get("ster") for t in TJ["toetsen"].values()) else "Er zijn %d versies, met andere vragen." % len(TJ["toetsen"]), over, kaarten, papier))
 s = rex(s, r"</section>(\s*<!-- FILMPJES -->)", r"</div></section>\g<1>", groepen=True)
 s = rep(s, 'if(name==="toets")loadToets();', "")
 
