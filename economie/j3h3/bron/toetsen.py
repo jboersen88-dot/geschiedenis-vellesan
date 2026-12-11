@@ -106,13 +106,13 @@ F_NO = "(nieuw − oud) : oud × 100"
 def form(nr, model, wat):
     """Veld: de formule opschrijven (alleen bij de drie procentformules). Wordt nagekeken door de AI."""
     return dict(type="open", nr=nr, p=1, label="Schrijf hier de formule die je gaat gebruiken", ph="Schrijf hier de formule",
-                v=wat + " Schrijf de formule op die je gebruikt.", model=model, g=[dict(t="de juiste formule: " + model, p=1)], h=[])
+                v=wat + " Schrijf de formule op die je gebruikt.", model=model, g=[dict(t="de juiste formule", p=1)], h=[])
 
 
 def ber(nr, vraag, model):
     """Veld: de berekening opschrijven. Wordt nagekeken door de AI."""
     return dict(type="open", nr=nr, p=1, label="Schrijf hier je berekening", ph="Schrijf hier je berekening",
-                v=vraag + " Schrijf de berekening op.", model=model, g=[dict(t="een juiste berekening met de goede getallen: " + model, p=1)], h=[])
+                v=vraag + " Schrijf de berekening op.", model=model, g=[dict(t="een juiste berekening met de goede getallen", p=1)], h=[])
 
 
 def numa(antw, label, eenh="", tol=0.005, p=1):
@@ -207,7 +207,7 @@ rek_1 = [
      ber("1-8b", "Iris leent €2.000 en betaalt 24 maanden lang €90,45 per maand. Bereken hoeveel zij in totaal terugbetaalt.", "24 × 90,45 = 2.170,80"),
      num(r1_tot, "Totaal terugbetaald", "€", tol=0.005)], "termijnbedrag × aantal termijnen = 90,45 × 24 = " + eu(r1_tot)),
    deel("c", "Bereken de kredietkosten.", [num(r1_kk, "Kredietkosten", "€", tol=0.005)], "Kredietkosten = totaal terugbetaald − krediet = 2.170,80 − 2.000 = " + eu(r1_kk)),
-   deel("d", "Iris betaalt elke maand een deel van de lening terug. Hoe heet dat terugbetalen?", [keuze("Dat heet", ["Aflossen", "Beleggen", "Sparen"], 0)], "Aflossen is het terugbetalen van (een deel van) het geleende bedrag."),
+   deel("d", "Iris betaalt elke maand een deel van de lening terug. Hoe heet dat terugbetalen?", [keuze("Dat heet", ["Aflossen", "Beleggen", "Sparen", "Lenen"], 0)], "Aflossen is het terugbetalen van (een deel van) het geleende bedrag."),
   ], tekst="Iris leent €2.000 voor een laptop. Zij betaalt de lening in 24 maanden terug. De bank gebruikt deze tabel met het termijnbedrag per maand.",
   tabel=[["Krediet", "12 maanden", "24 maanden", "36 maanden"], ["€1.000", "€86,99", "€45,23", "€31,34"], ["€2.000", "€173,98", "€90,45", "€62,67"], ["€3.000", "€260,97", "€135,68", "€94,01"]]),
  op(9, "Sparen en lenen bij de bank", "bank", [
@@ -253,7 +253,7 @@ rek_2 = [
      keuze("Jip ziet aan de prijzen welke pizzeria goedkoper is", FUNC, 1),
      keuze("Jip betaalt de pizza", FUNC, 0),
      keuze("Jip zet de rest van zijn loon opzij voor een fiets", FUNC, 2),
-     keuze("Op de kaart staat bij elke pizza een prijs", FUNC, 1),
+     keuze("Bij elke pizzeria staat de prijs van een pizza", FUNC, 1),
      keuze("Zijn zus bewaart haar zakgeld in een spaarpot", FUNC, 2)],
      ["Prijzen vergelijken of waarde aangeven: rekenmiddel.", "Betalen: ruilmiddel.", "Bewaren voor later: spaarmiddel."]),
    deel("b", "Mila ruilt haar boek tegen de oortjes van Sophie. Is dit directe of indirecte ruil? Leg uit waarom.", [open_("2-2b", "Mila ruilt haar boek tegen de oortjes van een vriendin. Er komt geen geld aan te pas. Is dit directe of indirecte ruil? Leg uit waarom.", "Directe of indirecte ruil, met uitleg", "Directe ruil. Mila ruilt een product direct tegen een ander product. Er wordt geen geld gebruikt.", ["directe ruil", "uitleg: product tegen product, zonder geld"])], "Directe ruil: product tegen product, zonder geld ertussen."),
@@ -366,7 +366,7 @@ rek_3 = [
    deel("a", "Bereken het totaal van de bijschrijvingen en het totaal van de afschrijvingen.", [num(r3_bij, "Totaal bij", "€", tol=0.005), num(r3_af, "Totaal af", "€", tol=0.005)], ["Bij: 540,25 + 24,95 = " + eu(r3_bij), "Af: 18,50 + 12,99 + 63,47 + 35,00 = " + eu(r3_af)]),
    deel("b", "Mila stond op 25 oktober rood. Bereken hoeveel euro zij toen rood stond, vóór deze bij- en afschrijvingen.", [dict(num(-r3_oud, "Rood op 25 oktober", "€", tol=0.005), abs=True)], ["Oud saldo = nieuw saldo − bij + af", "96,30 − 565,20 + 129,96 = " + eu(r3_oud), "Mila stond " + eu(-r3_oud) + " rood."]),
    deel("c", "Hoe heet zo'n saldo?", [keuze("Het saldo was een", ["Creditsaldo", "Debetsaldo"], 1)], "Het saldo was negatief: Mila stond rood. Dat is een debetsaldo."),
-  ], tekst="Mila kijkt op 31 oktober in haar bank-app. Haar saldo is dan €96,30. Dit zijn de bij- en afschrijvingen sinds 25 oktober. Rond af op 2 decimalen.",
+  ], tekst="Mila is 19 jaar. Zij kijkt op 31 oktober in haar bank-app. Haar saldo is dan €96,30. Dit zijn de bij- en afschrijvingen sinds 25 oktober. Rond af op 2 decimalen.",
   tabel=[["Datum", "Omschrijving", "Bij", "Af"], ["25 okt", "Loon bijbaan", "€540,25", ""], ["26 okt", "Telefoonabonnement", "", "€18,50"], ["27 okt", "Muziek-app", "", "€12,99"], ["28 okt", "Terugbetaling webshop", "€24,95", ""], ["29 okt", "Supermarkt", "", "€63,47"], ["30 okt", "Sportschool", "", "€35,00"]]),
  op(4, "Lisa en Omar sparen", "rente", [
    deel("a", "Bereken hoeveel geld Lisa na 10 jaar heeft.", [

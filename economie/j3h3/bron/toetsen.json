@@ -1222,7 +1222,7 @@
         "model": "(percentage : 100) × totaal",
         "g": [
          {
-          "t": "de juiste formule: (percentage : 100) × totaal",
+          "t": "de juiste formule",
           "p": 1
          }
         ],
@@ -1238,7 +1238,7 @@
         "model": "(2,5 : 100) × 2.400 = 60",
         "g": [
          {
-          "t": "een juiste berekening met de goede getallen: (2,5 : 100) × 2.400 = 60",
+          "t": "een juiste berekening met de goede getallen",
           "p": 1
          }
         ],
@@ -1341,7 +1341,7 @@
         "model": "1.500 × (1,03 ^ 2) = 1.591,35 (ook goed: 1.500 × 1,03 × 1,03)",
         "g": [
          {
-          "t": "een juiste berekening met de goede getallen: 1.500 × (1,03 ^ 2) = 1.591,35 (ook goed: 1.500 × 1,03 × 1,03)",
+          "t": "een juiste berekening met de goede getallen",
           "p": 1
          }
         ],
@@ -1405,7 +1405,7 @@
         "model": "24 × 90,45 = 2.170,80",
         "g": [
          {
-          "t": "een juiste berekening met de goede getallen: 24 × 90,45 = 2.170,80",
+          "t": "een juiste berekening met de goede getallen",
           "p": 1
          }
         ],
@@ -1454,7 +1454,8 @@
         "opties": [
          "Aflossen",
          "Beleggen",
-         "Sparen"
+         "Sparen",
+         "Lenen"
         ],
         "j": 0,
         "p": 1,
@@ -1585,7 +1586,7 @@
         "model": "(15 − 12) × 10 = 30",
         "g": [
          {
-          "t": "een juiste berekening met de goede getallen: (15 − 12) × 10 = 30",
+          "t": "een juiste berekening met de goede getallen",
           "p": 1
          }
         ],
@@ -1777,7 +1778,7 @@
         ],
         "j": 1,
         "p": 1,
-        "label": "Op de kaart staat bij elke pizza een prijs"
+        "label": "Bij elke pizzeria staat de prijs van een pizza"
        },
        {
         "type": "keuze",
@@ -2052,7 +2053,7 @@
         "model": "(percentage : 100) × totaal",
         "g": [
          {
-          "t": "de juiste formule: (percentage : 100) × totaal",
+          "t": "de juiste formule",
           "p": 1
          }
         ],
@@ -2068,7 +2069,7 @@
         "model": "(2,15 : 100) × 6.800 = 146,20",
         "g": [
          {
-          "t": "een juiste berekening met de goede getallen: (2,15 : 100) × 6.800 = 146,20",
+          "t": "een juiste berekening met de goede getallen",
           "p": 1
          }
         ],
@@ -2171,7 +2172,7 @@
         "model": "4.250 × (1,026 ^ 8) = 5.218,77",
         "g": [
          {
-          "t": "een juiste berekening met de goede getallen: 4.250 × (1,026 ^ 8) = 5.218,77",
+          "t": "een juiste berekening met de goede getallen",
           "p": 1
          }
         ],
@@ -2225,7 +2226,7 @@
         "model": "(deel : geheel) × 100",
         "g": [
          {
-          "t": "de juiste formule: (deel : geheel) × 100",
+          "t": "de juiste formule",
           "p": 1
          }
         ],
@@ -2241,7 +2242,7 @@
         "model": "(968,77 : 4.250) × 100 = 22,8",
         "g": [
          {
-          "t": "een juiste berekening met de goede getallen: (968,77 : 4.250) × 100 = 22,8",
+          "t": "een juiste berekening met de goede getallen",
           "p": 1
          }
         ],
@@ -2354,7 +2355,7 @@
         "model": "(36 × 235,02) − 7.500 = 8.460,72 − 7.500 = 960,72",
         "g": [
          {
-          "t": "een juiste berekening met de goede getallen: (36 × 235,02) − 7.500 = 8.460,72 − 7.500 = 960,72",
+          "t": "een juiste berekening met de goede getallen",
           "p": 1
          }
         ],
@@ -2408,7 +2409,7 @@
         "model": "(deel : geheel) × 100",
         "g": [
          {
-          "t": "de juiste formule: (deel : geheel) × 100",
+          "t": "de juiste formule",
           "p": 1
          }
         ],
@@ -2424,7 +2425,7 @@
         "model": "(1.624,20 : 7.500) × 100 = 21,7",
         "g": [
          {
-          "t": "een juiste berekening met de goede getallen: (1.624,20 : 7.500) × 100 = 21,7",
+          "t": "een juiste berekening met de goede getallen",
           "p": 1
          }
         ],
@@ -2606,7 +2607,7 @@
         "model": "(26,15 − 22,40) × 36 = 135",
         "g": [
          {
-          "t": "een juiste berekening met de goede getallen: (26,15 − 22,40) × 36 = 135",
+          "t": "een juiste berekening met de goede getallen",
           "p": 1
          }
         ],
@@ -2641,7 +2642,7 @@
         "model": "(deel : geheel) × 100, of (nieuw − oud) : oud × 100",
         "g": [
          {
-          "t": "de juiste formule: (deel : geheel) × 100, of (nieuw − oud) : oud × 100",
+          "t": "de juiste formule",
           "p": 1
          }
         ],
@@ -2657,7 +2658,7 @@
         "model": "(135 : 806,40) × 100 = 16,7 (ook goed: (26,15 − 22,40) : 22,40 × 100 = 16,7)",
         "g": [
          {
-          "t": "een juiste berekening met de goede getallen: (135 : 806,40) × 100 = 16,7 (ook goed: (26,15 − 22,40) : 22,40 × 100 = 16,7)",
+          "t": "een juiste berekening met de goede getallen",
           "p": 1
          }
         ],
@@ -2923,7 +2924,7 @@
    {
     "nr": 3,
     "titel": "Het bankafschrift van Mila",
-    "tekst": "Mila kijkt op 31 oktober in haar bank-app. Haar saldo is dan €96,30. Dit zijn de bij- en afschrijvingen sinds 25 oktober. Rond af op 2 decimalen.",
+    "tekst": "Mila is 19 jaar. Zij kijkt op 31 oktober in haar bank-app. Haar saldo is dan €96,30. Dit zijn de bij- en afschrijvingen sinds 25 oktober. Rond af op 2 decimalen.",
     "p": 4,
     "delen": [
      {
@@ -3065,7 +3066,7 @@
         "model": "(3,2 : 100) × 5.000 = 160 per jaar; 160 × 10 = 1.600; 5.000 + 1.600 = 6.600",
         "g": [
          {
-          "t": "een juiste berekening met de goede getallen: (3,2 : 100) × 5.000 = 160 per jaar; 160 × 10 = 1.600; 5.000 + 1.600 = 6.600",
+          "t": "een juiste berekening met de goede getallen",
           "p": 1
          }
         ],
@@ -3102,7 +3103,7 @@
         "model": "5.000 × (1,027 ^ 10) = 6.526,41",
         "g": [
          {
-          "t": "een juiste berekening met de goede getallen: 5.000 × (1,027 ^ 10) = 6.526,41",
+          "t": "een juiste berekening met de goede getallen",
           "p": 1
          }
         ],
@@ -3204,7 +3205,7 @@
         "model": "9.400 × (1,031 ^ 12) = 13.559,13",
         "g": [
          {
-          "t": "een juiste berekening met de goede getallen: 9.400 × (1,031 ^ 12) = 13.559,13",
+          "t": "een juiste berekening met de goede getallen",
           "p": 1
          }
         ],
@@ -3240,7 +3241,7 @@
         "model": "13.559,13 − 9.400 = 4.159,13; (4.159,13 : 9.400) × 100 = 44,2",
         "g": [
          {
-          "t": "een juiste berekening met de goede getallen: 13.559,13 − 9.400 = 4.159,13; (4.159,13 : 9.400) × 100 = 44,2",
+          "t": "een juiste berekening met de goede getallen",
           "p": 1
          }
         ],
@@ -3314,7 +3315,7 @@
         "model": "(48 × 305,16) − 12.500 = 14.647,68 − 12.500 = 2.147,68",
         "g": [
          {
-          "t": "een juiste berekening met de goede getallen: (48 × 305,16) − 12.500 = 14.647,68 − 12.500 = 2.147,68",
+          "t": "een juiste berekening met de goede getallen",
           "p": 1
          }
         ],
@@ -3349,7 +3350,7 @@
         "model": "(72 × 219,17) − 12.500 = 3.280,24; 3.280,24 − 2.147,68 = 1.132,56",
         "g": [
          {
-          "t": "een juiste berekening met de goede getallen: (72 × 219,17) − 12.500 = 3.280,24; 3.280,24 − 2.147,68 = 1.132,56",
+          "t": "een juiste berekening met de goede getallen",
           "p": 1
          }
         ],
@@ -3385,7 +3386,7 @@
         "model": "(3.280,24 : 12.500) × 100 = 26,2",
         "g": [
          {
-          "t": "een juiste berekening met de goede getallen: (3.280,24 : 12.500) × 100 = 26,2",
+          "t": "een juiste berekening met de goede getallen",
           "p": 1
          }
         ],
@@ -3628,7 +3629,7 @@
         "model": "(23,10 − 18,50) × 60 = 276",
         "g": [
          {
-          "t": "een juiste berekening met de goede getallen: (23,10 − 18,50) × 60 = 276",
+          "t": "een juiste berekening met de goede getallen",
           "p": 1
          }
         ],
@@ -3683,7 +3684,7 @@
         "model": "60 × 18,50 = 1.110; (315 : 1.110) × 100 = 28,4",
         "g": [
          {
-          "t": "een juiste berekening met de goede getallen: 60 × 18,50 = 1.110; (315 : 1.110) × 100 = 28,4",
+          "t": "een juiste berekening met de goede getallen",
           "p": 1
          }
         ],
@@ -3772,7 +3773,7 @@
         "model": "636 − 548 = 88 dollar; 88 : 1,10 = 80",
         "g": [
          {
-          "t": "een juiste berekening met de goede getallen: 636 − 548 = 88 dollar; 88 : 1,10 = 80",
+          "t": "een juiste berekening met de goede getallen",
           "p": 1
          }
         ],

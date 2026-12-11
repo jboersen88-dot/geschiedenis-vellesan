@@ -1,5 +1,7 @@
 ## 2026-12-11 · Economie jaar 3 mavo opnieuw opgebouwd: Informatie, Leerlab en de toetsen uit het PTA
 
+**Na de review door een Opus-agent (zelfde dag):** de agent rekende alle antwoorden van de drie toetsen zelf na en vond geen fouten in antwoorden of PTA-gegevens. Verbeterd: de formule staat bij het nakijken niet meer drie keer; vraag 8d (1 ster) heeft nu 4 keuzes; "Op de kaart" is "Bij elke pizzeria"; Mila (3 sterren, rood staan) is 19 jaar; op de Informatie-pagina staat bij de hoofdstukken uit het boek van jaar 4 hoe ze in het PTA heten; een bouwbestand van Python (`__pycache__`) is uit de repo gehaald en er is een `.gitignore`. Niet gedaan: de taalfout "vraagen" in de melding bij inleveren zit in alle bestaande toetsen (ook op main) en vraagt het opnieuw bouwen van alle toetsen; dat is apart werk.
+
 De docent: de startpagina van 3 mavo klopte niet. De hoofdstukken stonden er los op, en de SE's klopten niet met het PTA.
 
 **Startpagina** (`economie/jaar.html?j=jaar-3&n=mavo`)
