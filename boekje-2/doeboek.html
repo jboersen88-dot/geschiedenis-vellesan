@@ -10,7 +10,7 @@
 <noscript><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"></noscript>
 <link rel="stylesheet" href="stijl.css">
 <style>
-/* Doe-boek van boekje 2: één pagina voor hoofdstuk 1, 2 en 3 (?h=1, ?h=2 of ?h=3). De vragen staan in data/doeboek-h1.js, -h2.js en -h3.js. */
+/* Doe-boek van boekje 2: één pagina voor hoofdstuk 1 t/m 4 (?h=1 t/m ?h=4). De vragen staan in data/doeboek-h1.js t/m -h4.js. */
 :root{--berry:var(--coral-d);--ok-b:#2e9b6b}
 .hero{padding-block:26px 40px}
 .hero h1{font-size:clamp(28px,5vw,44px)}
@@ -289,10 +289,10 @@ function init(){
   try{A=JSON.parse(localStorage.getItem(D.key)||"{}")||{};}catch(e){A={};}
   cur=Math.min(+(A._b||0),D.blokken.length-1);
   $("tabs").hidden=$("nav").hidden=$("klein").hidden=false;draw(false);}
-if(HN==="1"||HN==="2"||HN==="3"){var s=document.createElement("script");s.src=["data","doeboek-h"+HN+".js"].join("/");s.onload=init;
+if(HN==="1"||HN==="2"||HN==="3"||HN==="4"){var s=document.createElement("script");s.src=["data","doeboek-h"+HN+".js"].join("/");s.onload=init;
   s.onerror=function(){$("blok").innerHTML='<p class="card">Dit doe-boek kon niet geladen worden. Probeer het later opnieuw.</p>';};document.head.appendChild(s);}
-else{$("h1").textContent="Kies je doe-boek";$("hv").textContent="Drie doe-boeken bij de PowerPoints van boekje 2. Je antwoorden blijven bewaard op dit apparaat.";
-  $("blok").innerHTML='<div class="keuze"><a href="doeboek.html?h=1"><b>Hoofdstuk 1 · Arm in de 19e eeuw</b><span>Liefdadigheid, zwaar werk, wonen, de vier groepen in het parlement en de eerste wetten.</span></a><a href="doeboek.html?h=2"><b>Hoofdstuk 2 · Crisis, ellende en schaamte</b><span>Beurskrach, hulp en steun, werkverschaffing, bezuinigen en het Plan van de Arbeid.</span></a><a href="doeboek.html?h=3"><b>Hoofdstuk 3 · Nooit meer armoede!</b><span>Samenwerken na de oorlog, Drees en de Marshallhulp, de vier wetten, de loongolf en steeds meer hulp.</span></a></div>';}
+else{$("h1").textContent="Kies je doe-boek";$("hv").textContent="Vier doe-boeken bij de PowerPoints van boekje 2. Je antwoorden blijven bewaard op dit apparaat.";
+  $("blok").innerHTML='<div class="keuze"><a href="doeboek.html?h=1"><b>Hoofdstuk 1 · Arm in de 19e eeuw</b><span>Liefdadigheid, zwaar werk, wonen, de vier groepen in het parlement en de eerste wetten.</span></a><a href="doeboek.html?h=2"><b>Hoofdstuk 2 · Crisis, ellende en schaamte</b><span>Beurskrach, hulp en steun, werkverschaffing, bezuinigen en het Plan van de Arbeid.</span></a><a href="doeboek.html?h=3"><b>Hoofdstuk 3 · Nooit meer armoede!</b><span>Samenwerken na de oorlog, Drees en de Marshallhulp, de vier wetten, de loongolf en steeds meer hulp.</span></a><a href="doeboek.html?h=4"><b>Hoofdstuk 4 · De toekomst van de verzorgingsstaat</b><span>Te duur geworden, uitkeringen omlaag, participatiesamenleving, flexwerk en de partijen.</span></a></div>';}
 })();
 </script>
 </body>
