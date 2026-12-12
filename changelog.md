@@ -1,3 +1,12 @@
+## 2026-12-12 · Knoppen "Leren" en "Oefenen": de kop valt niet meer onder de balk
+
+- **Wat**: op hoofdstuk- en SE-pagina's met de balk "1 Leren · 2 Oefenen" sprong een tik op "Oefenen" (of "Naar het Oefenlab") net te ver. De kleine kop "Deel 2 · Oefenen" en de bovenkant van "Het Oefenlab." vielen weg onder de vaste balk bovenin. Gevonden bij het nalopen van de SE 3.13-pagina op 375 px; jaar 2 H2 had hetzelfde.
+- **Hoe**: `.rblk` (de grote blokken Leren en Oefenen) heeft nu `scroll-margin-top`. Na de sprong staat de kop 140 px van boven, net onder de balk, op 375, 820 en 1280 px.
+- SE 3.13: de inleiding zei "maak de drie oefentoetsen", maar er zijn er vier (A, 1, 2 en 3 sterren) plus de toets op maat. Nu: "Leer eerst de stof. Oefen daarna en maak de oefentoetsen."
+- Versie van `economie.js` en `economie.css`: `?v=20261212c`.
+
+Getest: de drie checks op 0; in de browser op 375 (licht), 820 (donker) en 1280 px: de sprong naar Leren en Oefenen op SE 3.13 en jaar 2 H2 (kop staat onder de balk), en de startpagina, de jaarpagina van jaar 3 (start, Informatie, Leerlab), hoofdstuk 3, jaar 2 H2 en SE 1 van jaar 4: geen horizontaal scrollen, geen consolefouten. Niet getest op een echte iPad.
+
 ## 2026-12-12 · Vragenbank H3: kredietkosten 3 sterren met een uitlegvraag
 
 - **Wat**: de leerling-agents vonden dat sommige 3-sterrenvragen vooral meer rekenwerk waren. Bij kredietkosten op 3 sterren (6 vragen) komt er nu een vraag d bij: "Leg uit waarom … niet een kortere looptijd kiest. Leg ook uit waarom … niet een langere looptijd kiest." Zo combineert de leerling de tabel, het maximale bedrag per maand en de kredietkosten, en legt het uit (3 sterren volgens CLAUDE.md: twee stappen combineren of uitleggen). Nagekeken door de AI op twee punten: korter is het bedrag per maand te hoog, langer betaal je langer rente.
