@@ -455,9 +455,14 @@ function oPts(o){var v=(st[cur].open[o.nr]||"").trim()?st[cur].self[o.nr]:null;i
 function rPts(r){var s=0;r.delen.forEach(function(dl){var q=deelPts(r,dl);s+=q.p+q.ex;dl.velden.forEach(function(f){if(f.type==="open")s+=oPts(f);});});return s;}
 function ovzData(){var m={},W=OW(),a=st[cur];function nw(k){return m[k]=m[k]||{k:k,p:0,max:0,fout:[],fm:[]};}
   D[cur].mc.forEach(function(q,i){if(!q.ond||!W[q.ond])return;var x=nw(q.ond);x.max++;if(a.mc[i]===q.j)x.p++;else x.fm.push(i+1);});
-  D[cur].rek.forEach(function(r){r.delen.forEach(function(dl){var k=dl.ond||r.ond;if(!k||!W[k])return;
-    var x=nw(k),q=deelPts(r,dl),p=q.p+q.ex,mx=dp(dl);dl.velden.forEach(function(f){if(f.type==="open")p+=oPts(f);});
-    x.p+=p;x.max+=mx;if(p<mx)x.fout.push(r.nr+(dl.id||""));});});
+  D[cur].rek.forEach(function(r){r.delen.forEach(function(dl){var k=dl.ond||r.ond,q=deelPts(r,dl),id=r.nr+(dl.id||"");
+    /* een deelvraag met stellingen over verschillende onderwerpen: elk veld telt bij zijn eigen onderwerp (f.ond) */
+    if(dl.velden.some(function(f){return f.ond;})){dl.velden.forEach(function(f,i){var kf=f.ond||k;if(!kf||!W[kf])return;
+        var x=nw(kf),p=f.type==="open"?oPts(f):fieldOk(f,q.ok[i])?f.p:0;x.p+=p;x.max+=f.p;if(p<f.p&&x.fout.indexOf(id)<0)x.fout.push(id);});
+      if(q.ex&&k&&W[k])nw(k).p+=q.ex;return;}
+    if(!k||!W[k])return;
+    var x=nw(k),p=q.p+q.ex,mx=dp(dl);dl.velden.forEach(function(f){if(f.type==="open")p+=oPts(f);});
+    x.p+=p;x.max+=mx;if(p<mx)x.fout.push(id);});});
   return Object.keys(W).filter(function(k){return m[k]&&m[k].max;}).map(function(k){var x=m[k];x.pct=x.p/x.max;x.st=x.pct>=0.8?2:x.pct>=0.55?1:0;return x;});}
 /* waar het fout ging: vraag 2, 5 en opgave 3a */
 function foutTx(x){var a=[];if(x.fm.length)a.push("vraag "+x.fm.join(", "));if(x.fout.length)a.push(OPG.toLowerCase()+" "+x.fout.join(", "));return a.join(" en ");}

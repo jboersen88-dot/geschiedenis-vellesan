@@ -67,7 +67,11 @@ def ruil(b):
         ("De bloemenman ruilt een bos tulpen tegen een zak kaas van de kaasboer.", 0),
         ("De kaasboer betaalt de marktmeester €30 voor zijn plek.", 1)],
         ["Product tegen product, zonder geld: directe ruil.", "Zit er geld tussen, dan is het indirecte ruil."],
-        tekst="Op de markt wordt veel geruild. Lees elke situatie goed: gaat er geld heen en weer, of niet?")
+        tekst="Op de markt wordt veel geruild. Lees elke situatie goed: gaat er geld heen en weer, of niet?",
+        waarom=("Leg uit waarom de ruil tussen Hira en de groenteboer directe ruil is, en de verkoop van de koekjes aan de klant indirecte ruil.", "Twee ruilen, met uitleg",
+                "Hira en de groenteboer ruilen koekjes tegen appels, zonder geld: directe ruil. De groenteboer verkoopt de koekjes voor €4: daar zit geld tussen, dus indirecte ruil.",
+                ["Hira en de groenteboer: product tegen product, zonder geld, dus directe ruil",
+                 "de verkoop aan de klant: de koekjes worden geruild voor geld, dus indirecte ruil"]))
 
 
 # ------------------------------------------------------------------ de drie geldfuncties
@@ -119,9 +123,12 @@ def functies(b):
         ("Hij ziet dat de scooter in de ene winkel €80 duurder is dan in de andere.", 1),
         ("Hij betaalt de scooter van €1.150 met zijn pinpas.", 0),
         ("De €50 die overblijft, houdt hij apart voor later.", 2),
-        ("Hij betaalt de verzekering van de scooter via de bank-app.", 0)],
+        ("Hij betaalt een helm via de bank-app.", 0)],
         ["Prijzen zoeken en vergelijken: rekenmiddel.", "Geld opzij zetten voor later: spaarmiddel.", "Betalen: ruilmiddel."],
-        tekst="Ilias wil een scooter. Hij zoekt uit wat die kost, spaart tien maanden en koopt hem dan. Lees elk stukje goed.")
+        tekst="Ilias wil een scooter. Hij zoekt uit wat die kost, spaart tien maanden en koopt hem dan. Lees elk stukje goed.",
+        waarom=("Ilias zoekt op drie websites wat de scooter kost. Leg uit waarom hij geld dan als rekenmiddel gebruikt.", "Uitleg",
+                "Hij drukt de waarde van de scooter uit in geld: de prijs in euro's. Zo kan hij de prijzen op de drie websites vergelijken.",
+                ["hij drukt de waarde van de scooter uit in geld (de prijs)", "zo kan hij de prijzen met elkaar vergelijken"]))
 
 
 # ------------------------------------------------------------------ chartaal en giraal geld

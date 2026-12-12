@@ -150,11 +150,16 @@ class Bank:
         velden = [keuze(z, ["Goed", "Fout"], 0 if w else 1) for z, w in stellingen]
         return self.opgave(ond, s, "gf", titel, [deel("", "Goed of fout?", velden, uitleg)], tekst=tekst)
 
-    def indeel(self, ond, s, titel, opdracht, categorieen, situaties, uitleg, tekst=""):
-        """situaties = [(situatie, index van de juiste categorie)]; 5 of 6 situaties."""
+    def indeel(self, ond, s, titel, opdracht, categorieen, situaties, uitleg, tekst="", waarom=None):
+        """situaties = [(situatie, index van de juiste categorie)]; 5 of 6 situaties.
+        waarom = (vraag, label, model, punten): een tweede deel waarin de leerling één keuze uitlegt (voor 3 sterren)."""
         assert 5 <= len(situaties) <= 6, (titel, len(situaties))
         velden = [keuze(z, categorieen, j) for z, j in situaties]
-        return self.opgave(ond, s, "indeel", titel, [deel("", opdracht, velden, uitleg)], tekst=tekst)
+        delen = [deel("a" if waarom else "", opdracht, velden, uitleg)]
+        if waarom:
+            vraag, label, model, punten = waarom
+            delen.append(deel("b", vraag, [open_((tekst + " " if tekst else "") + vraag, label, model, punten)], model))
+        return self.opgave(ond, s, "indeel", titel, delen, tekst=tekst)
 
     def uitleg(self, ond, s, titel, vraag, label, model, punten, tekst="", ai_vraag=None):
         f = open_(ai_vraag or ((tekst + " " if tekst else "") + vraag), label, model, punten)
@@ -203,6 +208,7 @@ class Bank:
                 # niet alles hetzelfde antwoord
                 assert len({f["j"] for f in velden}) == 2, q["id"] + ": alle stellingen hetzelfde antwoord"
             if q["soort"] == "indeel":
+                velden = [f for f in velden if f["type"] == "keuze"]  # een uitlegdeel (waarom) telt hier niet mee
                 cats = velden[0]["opties"]
                 gebruikt = {f["j"] for f in velden}
                 if len(gebruikt) < 2:

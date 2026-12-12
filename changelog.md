@@ -1,3 +1,14 @@
+## 2026-12-12 · SE 3.13: tweede controleronde (niveau van de vragen, oefentoets A per onderwerp)
+
+- **Niveau**: 11 vragen in de vragenbank pasten niet bij hun sterren. Bij 2 sterren pas je nu toe in een situatie (de rente van Lars en Noor, lenen bij een bank of een webwinkel, provisie bij geld wisselen, wie een lening met onderpand heeft). Bij 3 sterren combineer je twee stappen (koopkracht met een fiets die duurder wordt, welke lening Lotte heeft, een spaardeposito voor een reis) of leg je na het indelen één keuze uit (markt, scooter van Ilias, spaarmotief van Teun).
+- **Controle**: een controle-agent op een lichter model las de herschreven vragen na. Verwerkt: een onaf antwoord, een vraag waarin niet stond wat werd nagekeken, een stelling die niet in de lesstof staat, een moeilijk woord.
+- **Oefentoets A** heeft nu onderwerpen per vraag. Daarna zie je ook "Waar sta je?" en het advies voor de toets op maat. Bij Goed of fout telt elke stelling bij haar eigen onderwerp (eerst telde de hele opgave bij "geld").
+- **Edu-Racer**: korte versies van de veranderde vragen aangepast.
+
+Getest: de drie checks op 0; vragenbank en racer gebouwd zonder fouten; oefentoets A leeg inleveren geeft het overzicht per onderwerp en het advies; toets op maat 3 sterren theorie toont de indeelvragen met een uitlegdeel (375 px, donker, geen consolefouten). Alle economietoetsen opnieuw gebouwd.
+
+Controleren door de docent: de 11 herschreven vragen in het beoordelingsplatform (ids: motief-2-03, lenen-2-02, bank-2-02, vormen-2-02, inflatie-3-06, vormen-3-02, lenen-3-03, motief-3-02, ruil-3-03, functies-3-03, motief-3-03).
+
 ## 2026-12-12 · SE 3.13 (H3 jaar 3): toets op maat uit een vragenbank, Edu-Racer, alle PowerPoints op de SE-pagina
 
 De docent vroeg om de oefentoetsenpagina van SE 3.13 anders in te delen: bovenaan de kant-en-klare oefentoetsen ("kijk welke onderwerpen je nog moet oefenen"), daaronder een toets op maat (onderwerpen aanvinken, 1, 2 of 3 sterren kiezen, toets uit een vragenbank). Daarnaast de race-game in het Oefenlab en bij Informatie duidelijk dat alle uitleg en alle PowerPoints er staan.

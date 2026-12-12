@@ -37,9 +37,10 @@ def lenen(b):
         ("Gezin Aydin leent €350.000 voor een appartement.", 2),
         ("Floor leent €100 van haar zus tot haar zakgeld binnenkomt.", 0)],
         ["Kort tekort tot er weer geld binnenkomt: tijdelijk geldtekort.", "Iets duurs wat lang meegaat, zoals een auto of wasmachine: dure aankoop.", "Een woning: een huis kopen."])
-    b.mc("lenen", 2, "Welke drie dingen bepalen hoe hoog de kredietkosten zijn?", "De geldverstrekker, de looptijd en de economie",
-         ["De geldverstrekker, je leeftijd en je hobby's", "De looptijd, je spaarmotief en je woonplaats", "De economie, je pinpas en je telefoonabonnement"],
-         "De kredietkosten hangen af van de geldverstrekker, hoe lang je leent en hoe het gaat met de economie.")
+    b.mc("lenen", 2, "Mees wil €2.000 lenen voor 24 maanden. Bank A vraagt 9% rente per jaar, een webwinkel 14%. Hoe betaalt hij de laagste kredietkosten?",
+         "Lenen bij bank A, die vraagt minder rente",
+         ["Lenen bij de webwinkel, die is sneller klaar", "Het maakt niet uit, het bedrag is hetzelfde", "Lenen bij de webwinkel, daar koop je direct"],
+         "De kredietkosten hangen af van de geldverstrekker, de looptijd en de economie. Bij hetzelfde bedrag en dezelfde looptijd betaal je bij de laagste rente de minste kredietkosten.")
     b.mc("lenen", 2, "Mats leent €3.000. Hij betaalt in totaal €3.420 terug. Wat klopt?", "Hij betaalt €420 aan kredietkosten",
          ["Hij betaalt €3.420 aan kredietkosten", "Hij heeft €420 te weinig afgelost", "Hij krijgt €420 rente van de bank"],
          "Kredietkosten = wat je meer terugbetaalt: 3.420 − 3.000 = €420.")
@@ -53,11 +54,12 @@ def lenen(b):
          "Cas, want hij betaalt €384 minder kredietkosten",
          ["Isa, want zij betaalt €384 minder kredietkosten", "Isa, want zij betaalt per maand €82 minder", "Ze betalen allebei evenveel kredietkosten"],
          "Cas: 24 × 180 = 4.320, kredietkosten €320. Isa: 48 × 98 = 4.704, kredietkosten €704. Cas betaalt 704 − 320 = €384 minder.")
-    b.gf("lenen", 3, [("Bij een langere looptijd betaal je per maand minder, maar in totaal meer.", True),
-                      ("Wie een lening sneller aflost, betaalt meestal minder kredietkosten.", True),
-                      ("De kredietkosten zijn bij elke geldverstrekker even hoog.", False),
-                      ("Aflossen en kredietkosten betalen is hetzelfde.", False)],
-         ["Hoe langer je leent, hoe langer je rente betaalt.", "Elke geldverstrekker vraagt een eigen rente.", "Aflossen is het geleende bedrag terugbetalen. Kredietkosten betaal je daarbovenop."])
+    b.gf("lenen", 3, [("Lisa leent €4.000 en betaalt in totaal €4.600 terug. Haar kredietkosten zijn €600.", True),
+                      ("Bij een langere looptijd zijn de kredietkosten hoger.", True),
+                      ("Twee geldverstrekkers lenen allebei €2.000 uit voor 24 maanden. Dan zijn de kredietkosten altijd even hoog.", False),
+                      ("Joep leent €3.000 en betaalt in totaal €3.300 terug. Hij heeft dan €3.300 afgelost.", False)],
+         ["Kredietkosten = wat je meer terugbetaalt: 4.600 − 4.000 = €600.", "Hoe langer je leent, hoe langer je rente betaalt.", "Elke geldverstrekker vraagt een eigen rente.",
+          "Joep heeft €3.000 afgelost: het geleende bedrag. De €300 daarboven zijn de kredietkosten."])
 
 
 # ------------------------------------------------------------------ kredietkosten berekenen (eigen tabellen, annuïteit)
@@ -209,9 +211,9 @@ def vormen(b):
                  ("Dewi koopt een telefoon en betaalt de webshop in 24 termijnen.", 2)],
              ["Koop op afbetaling: je betaalt de winkel in termijnen.", "Doorlopend krediet: een maximum, opnemen wanneer je wilt, afgelost mag je opnieuw lenen.",
               "Persoonlijke lening: alles in één keer, vast aantal maanden.", "Salariskrediet: rood staan op je betaalrekening."])
-    b.mc("vormen", 2, "Wat is een onderpand?", "Bezit dat de bank mag verkopen als je niet betaalt",
-         ["Het bedrag dat je elke maand aan de bank betaalt", "Het deel van je loon dat de bank mag houden", "De rente die je extra betaalt voor je lening"],
-         "Een onderpand is bezit dat de bank mag verkopen als je de lening niet terugbetaalt, zoals het huis bij een hypothecaire lening.")
+    b.mc("vormen", 2, "Wie heeft een lening met een onderpand?", "Anna, die €250.000 leent voor een huis",
+         ["Bram, die €5.000 leent voor een keuken", "Chris, die €200 rood staat op zijn rekening", "Dina, die €2.000 opneemt van haar krediet"],
+         "Een onderpand is bezit dat de bank mag verkopen als je de lening niet terugbetaalt. Bij een hypothecaire lening is dat het huis.")
     b.mc("vormen", 2, "Kai heeft een doorlopend krediet met een maximum van €5.000. Hij neemt €1.200 op. Over welk bedrag betaalt hij rente?",
          "€1.200", ["€5.000", "€3.800", "€6.200"],
          "Bij een doorlopend krediet betaal je rente over het bedrag dat je echt hebt opgenomen.")
@@ -222,10 +224,10 @@ def vormen(b):
              "Nadeel: de rente is vaak variabel. Die kan stijgen.",
              ["voordeel: steeds opnieuw opnemen tot het maximum, of alleen rente over wat je opneemt", "nadeel: de rente is vaak variabel, dus die kan stijgen"],
              tekst="Nina wil haar huis in stukjes verbouwen. De bank biedt haar een doorlopend krediet of een persoonlijke lening aan.")
-    b.mc("vormen", 3, "Familie Yilmaz koopt een huis met een hypothecaire lening. Na een paar jaar kunnen ze de lening niet meer betalen. Wat mag de bank dan doen?",
-         "Het huis verkopen om de lening terug te krijgen",
-         ["De rente van hun spaarrekening houden", "Hun salaris een jaar lang zelf uitbetalen", "De lening omzetten in een doorlopend krediet"],
-         "Bij een hypothecaire lening is het huis het onderpand. Betaal je niet, dan mag de bank het huis verkopen.")
+    b.mc("vormen", 3, "Lotte leent €6.000 voor een keuken. Ze krijgt het hele bedrag in één keer en betaalt het terug in een vast aantal maanden. Wat ze heeft afgelost, kan ze niet opnieuw opnemen. Welke vorm van krediet heeft Lotte?",
+         "Een persoonlijke lening",
+         ["Een doorlopend krediet", "Een salariskrediet", "Een hypothecaire lening"],
+         "Bij een persoonlijke lening krijg je het bedrag in één keer en betaal je het terug in een vast aantal maanden. Een hypothecaire lening is voor een huis, en bij een doorlopend krediet mag je afgeloste bedragen opnieuw opnemen.")
     b.indeel("vormen", 3, "Welke vorm past het best?", "Kies bij elke situatie de vorm van krediet die het best past.",
              ["Persoonlijke lening", "Doorlopend krediet", "Hypothecaire lening", "Salariskrediet"], [
                  ("Je wilt een appartement kopen en dertig jaar lang terugbetalen.", 2),

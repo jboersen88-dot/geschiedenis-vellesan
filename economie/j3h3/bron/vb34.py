@@ -46,9 +46,10 @@ def bank(b):
                      ("Als je geld wisselt, rekent de bank vaak provisie.", True),
                      ("Het geld van spaarders mag de bank uitlenen.", True)],
          ["De bank verdient aan het verschil in rente, aan provisie (bijvoorbeeld bij geld wisselen) en aan extra diensten zoals beleggen."])
-    b.mc("bank", 2, "Op welke drie manieren verdient een bank geld?", "Rente op leningen, provisie en extra diensten",
-         ["Rente aan spaarders, belasting en subsidie", "Provisie, belastingen en geld drukken", "Dividend, zakgeld en boetes van de politie"],
-         "De bank verdient aan rente op leningen, aan provisie (bijvoorbeeld bij geld wisselen) en aan extra diensten zoals beleggen.")
+    b.mc("bank", 2, "Kim wisselt bij de bank €300 om naar Britse ponden. Zij leent niets en spaart niets. Waaraan verdient de bank bij Kim?",
+         "Aan de provisie die Kim betaalt",
+         ["Aan de rente op een lening van Kim", "Aan het dividend dat Kim krijgt", "Aan de spaarrente die Kim krijgt"],
+         "Een bank verdient aan rente op leningen, aan provisie en aan extra diensten. Bij het wisselen van geld rekent de bank provisie. Kim leent niets, dus rente speelt hier geen rol.")
     r = random.Random(361)
     for p in personen(3611, 3):
         S = heel(r, 10000, 50000, 5000)
