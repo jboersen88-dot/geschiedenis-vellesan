@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <noscript><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"></noscript>
-<link rel="stylesheet" href="spel.css?v=20261212d">
+<link rel="stylesheet" href="spel.css?v=20261212e">
 </head>
 <body>
 
@@ -25,7 +25,7 @@
   </div>
   <div class="hud-midden">
     <div class="energie" role="progressbar" aria-label="Energie" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100" id="hEnergie"><i id="hEnergieBalk"></i></div>
-    <small>energie · <span id="hHut">berghut</span></small>
+    <small><span class="smal-weg">energie · </span><span id="hHut">berghut</span></small>
   </div>
   <div class="hud-rechts">
     <div class="hud-munt"><span class="munt-icoon" aria-hidden="true"></span><span id="hMunt">0</span></div>
@@ -91,29 +91,36 @@
       <button type="button" role="tab" id="tabTricks" aria-controls="pTricks" aria-selected="false">Tricks</button>
     </div>
     <div id="pOpdr" role="tabpanel" aria-labelledby="tabOpdr">
-      <p class="niveau">Niveau <span id="sNiveau">1</span> van 6</p>
+      <p class="niveau">Niveau <span id="sNiveau">1</span> van 8</p>
       <ul id="sOpdrLijst" class="opdr"></ul>
     </div>
     <div id="pUitleg" role="tabpanel" aria-labelledby="tabUitleg" hidden>
       <ul class="uitleg">
-        <li><b>Links</b> en <b>Rechts</b>: sturen. Blijf op de piste en pak de munten.</li>
-        <li><b>Spring</b> bij een schans of een rots. Houd vast voor een hogere sprong.</li>
-        <li>In de lucht: <b>Links</b> of <b>Rechts</b> is draaien, <b>Flip</b> is een backflip.</li>
-        <li><b>Indy</b> en <b>Method</b> in de lucht: je pakt je board vast.</li>
-        <li>Laat op tijd los en land recht. Dan tellen je punten.</li>
+        <li><b>Links</b> en <b>Rechts</b>: carven. Houd vast voor een scherpe bocht. Dwars remt.</li>
+        <li><b>Spring</b> bij een schans. Houd vast: dan zweef je langer.</li>
+        <li>In de lucht: <b>Links</b> of <b>Rechts</b> is draaien, <b>Flip</b> is een backflip. Samen is een cork.</li>
+        <li><b>Indy</b> en <b>Method</b> in de lucht: je pakt je board vast. Lang vasthouden is een tweak.</li>
+        <li>Land op een rail, box of de kabel van de skilift en glij. <b>Links/Rechts</b> wisselt, <b>Indy</b> en <b>Method</b> zijn nose en tail press.</li>
+        <li><b>Flip</b> op de grond: butter. Je combo blijft dan staan.</li>
+        <li>Land je na een 180, dan rijd je <b>switch</b> (andersom). Tricks tellen dan extra.</li>
         <li>Je <b>energie</b> loopt leeg. Goede antwoorden in de berghut vullen haar bij.</li>
-        <li class="toetsen"><b>Op de laptop</b>: ← en → sturen en draaien, spatie of ↑ springen, ↓ of F flip, Z Indy, X Method, P of Esc pauze. Bij een vraag: 1, 2, 3 of 4 en dan Enter. Enter start ook een nieuwe rit.</li>
       </ul>
     </div>
     <div id="pTricks" role="tabpanel" aria-labelledby="tabTricks" hidden>
       <ul class="tricks">
-        <li><b>180, 360…</b><span>Draaien in de lucht, per halve draai</span><i>200</i></li>
-        <li><b>Backflip</b><span>Achterover een heel rondje</span><i>500</i></li>
-        <li><b>Indy</b><span>Board vast tussen je voeten</span><i>150+</i></li>
-        <li><b>Method</b><span>Board achter je omhoog</span><i>150+</i></li>
+        <li><b>180 tot 1080</b><span>Draaien in de lucht</span><i>200+</i></li>
+        <li><b>Backflip</b><span>Flip in de lucht</span><i>500</i></li>
+        <li><b>Cork</b><span>Flip en draaien tegelijk</span><i>1000+</i></li>
+        <li><b>Indy, Method</b><span>Board vastpakken (Z, X)</span><i>150+</i></li>
         <li><b>Raket</b><span>Indy en Method tegelijk</span><i>250+</i></li>
-        <li><b>Rail</b><span>Land op de balk en glij</span><i>300 per sec.</i></li>
-        <li><b>Combo</b><span>Elke gelande trick maakt de volgende meer waard</span><i>tot ×8</i></li>
+        <li><b>Tweak</b><span>Een grab lang vasthouden</span><i>+250</i></li>
+        <li><b>50-50</b><span>Recht over een rail</span><i>280/sec.</i></li>
+        <li><b>Boardslide</b><span>Dwars over een rail</span><i>380/sec.</i></li>
+        <li><b>Press</b><span>Op je neus of tail over de rail</span><i>460/sec.</i></li>
+        <li><b>Liftkabel</b><span>Grinden over de skilift</span><i>×2</i></li>
+        <li><b>Butter</b><span>Op je tail over de sneeuw</span><i>220/sec.</i></li>
+        <li><b>Switch</b><span>Andersom rijden</span><i>×1,25</i></li>
+        <li><b>Combo</b><span>Elke gelande trick telt zwaarder</span><i>tot ×8</i></li>
       </ul>
     </div>
     <div class="schakels">
@@ -169,7 +176,7 @@
 </main>
 
 <noscript><p style="padding:24px;font-family:sans-serif">Dit spel heeft JavaScript nodig.</p></noscript>
-<script src="vragen/sets.js?v=20261212d"></script>
-<script src="spel.js?v=20261212d"></script>
+<script src="vragen/sets.js?v=20261212e"></script>
+<script src="spel.js?v=20261212e"></script>
 </body>
 </html>

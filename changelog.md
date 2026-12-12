@@ -12,6 +12,45 @@ Getest: `toetsen.py` en `bouw-toets.py j3h3` gebouwd; de drie checks op 0. In de
 
 Controleren door de docent: of je het eens bent dat spaargeld geen giraal geld is (zo staat het in de les); de agents twijfelden daar het vaakst.
 
+## 2026-12-12 · Boekje 1: doe-boeken H1 en H2, nu voor alle vier de hoofdstukken een doe-boek
+
+- **Doe-boek H1 "De industriële revolutie in Engeland"** (`data/doeboek-b1-h1.js`, 23 vragen in 4 blokken) en **doe-boek H2 "De industriële revolutie in Nederland"** (`data/doeboek-b1-h2.js`, 10 vragen in 2 blokken; kort, want de PowerPoint heeft maar een paar dia's met tekst). Door Claude geschreven bij de dia's van de docent; alle feiten komen van de dia's. Een controle-agent heeft beide naast de dia's gelegd: de sleutels klopten. De stoommachine (dia 12 van H1 is alleen een plaatje) is op de dia zelf nagekeken.
+- Pagina: `boekje-2/doeboek.html?b=1&h=1` en `?b=1&h=2`, eigen opslag (`gv-doeboek-b1-h1`, `-h2`).
+- Startpagina boekje 1, Stap 2: één regel "Doe-boeken" met de knoppen H1, H2, H3 en H4. In het Oefenmateriaal van boekje 1 staan vier tegels.
+
+Getest: H1 en H2, alle blokken, op 375 (donker) en 820 px zonder horizontaal scrollen of fouten; startpagina boekje 1 op 375 px; de drie checks op 0. Niet getest: AI-feedback.
+
+Controleren door de docent: doe-boek H1, H2 en H3 van boekje 1 (nog niet door jou gezien).
+
+## 2026-12-12 · Poederrit: een echt skigebied om te ontdekken
+
+Wensen van de docent: scherpere bochten die er echt uitzien als snowboarden, hoge rails en meer tricks, langere hangtime, een skilift om op te grinden, hoogteverschil, een open berg om te ontdekken, liftstoeltjes die bewegen, en energie kwijt als je in de lucht een boom raakt.
+
+- **Sturen en carven**: het board heeft nu een richting. Je kunt bijna dwars op de berg sturen (scherpe bochten), de rijder leunt mee in de bocht, er stuift sneeuw aan de buitenkant en je laat sporen achter. Laat je los, dan draai je vanzelf weer naar beneden. De camera draait mee.
+- **Berg**: de piste daalt in stukken, met steile stroken, golven en bulten. Steil gaat sneller, vlak langzamer.
+- **Open berg**: links en rechts van de hoofdpiste liggen zijpistes (gele paaltjes) met eigen schansen, rails en munten. Daartussen ligt poeder (iets langzamer) en bos met doorgangen. Verborgen: schansen in het poeder, een huisje aan het eind van een zijpiste ("Verborgen huisje!", bonus) en herten die ineens oversteken (botsen = vallen, eroverheen springen = bonus). Helemaal aan de rand duwt een steile wand je terug.
+- **Tricks**: cork (Flip + sturen), tweak (grab langer vasthouden), switch (na een halve draai achterstevoren rijden, ×1,25), butter (Flip op de grond), op rails 50-50, boardslide, noseslide, tailslide en press. Spins tot 1440.
+- **Rails**: lage boxen, gewone rails en hoge rails met een schans ervoor.
+- **Skilift**: ongeveer elke 270 meter een lift met masten. Een grote schans brengt je op de kabel; grinden levert dubbele punten op en eraf springen geeft een megasprong. Aan de tweede kabel rijden echte stoeltjes naar boven die een beetje schommelen, soms met iemand erin.
+- **Hangtime**: zwaartekracht in de lucht lager en langer zweven als je de springknop vasthoudt. Een gewone sprong duurt nu ongeveer 1,3 seconde.
+- **Bomen**: raak je op de grond een boom, dan val je. Ga je tijdens een sprong door een boomkruin, dan val je niet, maar kost het 5% energie en wat snelheid ("Tak geraakt!").
+- **Opdrachten**: niveau 7 en 8 erbij (boardslide, switch, butter, huisje, hoge rail, cork, liftkabel).
+- Op de telefoon staat boven de energiebalk alleen "berghut over … m", zodat de tekst past.
+- Versie `?v=20261212e`.
+
+Getest (Chromium): rit op 375, 820 en 1280 px zonder consolefouten; bocht tot de maximale hoek met meeleunen; sprong ongeveer 1,3 tot 1,4 seconde in de lucht; schans naar de liftkabel en grinden; stoeltjes bewegen; door een boomkruin springen kost 5% energie zonder val; de drie checks op 0; ongeveer 45 beelden per seconde in de testbrowser. Niet getest: op een echte iPad in Safari (de open berg tekent meer bomen; als het daar hapert, kan het bos dunner). De test met de hoge rail heb ik niet automatisch rond gekregen; die is met de hand nog te proberen.
+
+Controleren door de docent: tempo en hoe scherp de bochten zijn, of de zijpistes te vinden zijn, en of de energie bij een tak genoeg straft.
+## 2026-12-12 · Boekje 1: doe-boek H3 "De sociale verhoudingen in Nederland"
+
+- **Nieuw doe-boek voor boekje 1, H3** (`data/doeboek-b1-h3.js`): 27 vragen in 5 blokken bij de 27 dia's van de docent (sociale kwestie, Kinderwetje, vakbonden en SDAP, Eerste Wereldoorlog, cao, crisisjaren). Door Claude geschreven; alle feiten en getallen komen van de dia's. Een controle-agent heeft de vragen naast de dia's gelegd: de sleutels klopten, drie open vragen zijn daarna aangepast zodat het antwoord echt op de genoemde dia staat. Het aantal werklozen van dia 26 is bewust niet gebruikt (elders op de site staat een ander getal).
+- Het doe-boek draait op dezelfde pagina als de doe-boeken van boekje 2: `boekje-2/doeboek.html?b=1&h=3`. Eigen opslag (`gv-doeboek-b1-h3`). De doe-boeken van boekje 2 zijn niet veranderd.
+- Te vinden via de startpagina van boekje 1 (Stap 2) en de tegel "Doe-boek H3" in het Oefenmateriaal van boekje 1.
+
+Getest: alle vijf blokken op 375 (donker) en 820 px, zonder horizontaal scrollen of fouten; doe-boek H3 van boekje 2 en het keuzescherm werken nog; de drie checks op 0. Niet getest: AI-feedback.
+
+Controleren door de docent: het hele doe-boek (nog niet door jou gezien). Voor H1 en H2 van boekje 1 is er nog geen doe-boek.
+
 ## 2026-12-12 · Vragenbank H3 (jaar 3 mavo): twee toetsrondes met leerling-agents, 60 vragen duidelijker
 
 - **Wat**: vier leerling-agents (Sonnet) maakten alle 240 vragen van de toets op maat blind, zonder sleutel, zoals een leerling dat doet. Van de 492 antwoorden die de site zelf nakijkt, klopten er 491 met de sleutel (bij de ene fout zat de agent ernaast, de sleutel klopte). Tweede ronde: de 44 vragen met een tabel (saldo, kredietkosten) opnieuw, nu met de tabel erbij: 168 van 168 goed. De 38 aangepaste vragen nog een keer: 91 van 91 goed.
