@@ -78,6 +78,108 @@ assert g(1234.5, 2) == "1.234,50" and g(80) == "80" and g("0.0165") == "0,0165" 
 assert rnd("2.675", 2) == D("2.68") and rnd("1.005", 2) == D("1.01")
 
 
+# ---------------------------------------------------------------- één vak voor berekening en antwoord
+# Joost (12 dec 2026, beoordelingsplatform): "die formules hoeven ze niet op te schrijven. doe dit bij alle rekenvragen.
+# Dit wil ik alleen bij het rekenen met de basisformules in het begin van het jaar. ze moeten de berekeningen opschrijven
+# en het antwoord in hetzelfde vakje. Haiku kan dit ook gewoon nakijken."
+# een_vak() haalt het formulevak weg en voegt een berekeningsvak en het getal erna samen tot één open veld.
+def _nl(x, d):
+    t = "{:,.{}f}".format(x, d)
+    return t.replace(",", "#").replace(".", ",").replace("#", ".")
+
+
+def _getal(f):
+    uit = []
+    for a in f["ans"]:
+        if f["eenh"] == "€":
+            uit.append("€" + _nl(a, 2))
+        elif f["eenh"] == "%":
+            uit.append(_nl(a, 1) + "%")
+        else:
+            d = 0 if round(a) == a else (2 if round(a, 2) == a else 4)
+            uit.append(_nl(a, d) + (" " + f["eenh"] if f["eenh"] else ""))
+    return " of ".join(uit)
+
+
+def is_formule(f):
+    return f["type"] == "open" and (f.get("form") or f.get("label", "").startswith("Schrijf hier de formule"))
+
+
+def is_berekening(f):
+    return f["type"] == "open" and (f.get("ber") or f.get("label") == "Schrijf hier je berekening")
+
+
+def _extra(n):
+    extra = ""
+    if n.get("abs"):
+        extra += " (met of zonder minteken)"
+    if n["eenh"] == "€" and n.get("tol", 0) > 0.006:
+        extra += " (een paar cent verschil door afronden is ook goed)"
+    return extra
+
+
+def rekendeel(v):
+    return ("Bereken" in v or "Hoeveel" in v) and not v.startswith("Zoek")
+
+
+def een_vak(velden, tekst=None, deel=None):
+    """tekst: de tekst van de opgave; deel: het deel (v, uitw). Met deel worden ook losse getallen bij een rekenvraag één open vak."""
+    vs = een_vak_basis(velden)
+    nums = [f for f in vs if f["type"] == "num"]
+    if deel is None or not nums or not rekendeel(deel["v"]):
+        return vs
+    labs = [n["label"][:1].lower() + n["label"][1:] for n in nums]
+    vraag = ((tekst or "") + " " + deel["v"]).strip()
+    m = dict(type="open", p=sum(n["p"] for n in nums), label="Berekening en antwoord: " + " en ".join(labs), ph="Schrijf je berekening en je antwoord",
+             v=vraag + " Schrijf de berekening en het antwoord op.",
+             model=" ".join(deel.get("uitw", [])).strip() or "; ".join(_getal(n) for n in nums),
+             g=[dict(t="het juiste antwoord" + (" voor " + l if len(nums) > 1 else "") + ": " + _getal(n) + _extra(n) + ", met een berekening", p=n["p"]) for n, l in zip(nums, labs)],
+             h=[], een=1)
+    uit, gedaan = [], False
+    for f in vs:
+        if f["type"] == "num":
+            if not gedaan:
+                uit.append(m)
+                gedaan = True
+        else:
+            uit.append(f)
+    return uit
+
+
+def een_vak_basis(velden):
+    vs = [f for f in velden if not is_formule(f)]
+    uit, i = [], 0
+    while i < len(vs):
+        f = vs[i]
+        if is_berekening(f) and i + 1 < len(vs) and vs[i + 1]["type"] == "num":
+            n = vs[i + 1]
+            extra = _extra(n)
+            lab = n["label"][:1].lower() + n["label"][1:]
+            m = dict(type="open", p=f["p"] + n["p"], label="Berekening en antwoord: " + lab, ph="Schrijf je berekening en je antwoord",
+                     v=f["v"].replace(" Schrijf de berekening op.", " Schrijf de berekening en het antwoord op."),
+                     model=f["model"].rstrip(".") + ". Antwoord: " + _getal(n),
+                     g=[dict(t="een juiste berekening met de goede getallen", p=f["p"]), dict(t="het juiste antwoord: " + _getal(n) + extra, p=n["p"])],
+                     h=[], een=1)
+            if "nr" in f:
+                m["nr"] = f["nr"]
+            uit.append(m)
+            i += 2
+        else:
+            uit.append(f)
+            i += 1
+    return uit
+
+
+def een_vak_opgaven(opgaven):
+    """Voor kant-en-klare toetsen: pas een_vak toe op alle delen en tel de punten opnieuw."""
+    for o in opgaven:
+        for d in o.get("delen", []):
+            d["velden"] = een_vak(d["velden"], o.get("tekst"), d)
+        if "delen" in o:
+            o["p"] = sum(f["p"] for d in o["delen"] for f in d["velden"])
+    return opgaven
+
+
 # ---------------------------------------------------------------- velden (zelfde vorm als de toetsen in bouw-toets.py)
 def num(ans, label, eenh="€", tol=0.005, p=1, abs_=False):
     a = ans if isinstance(ans, (list, tuple)) else [ans]
@@ -231,6 +333,17 @@ class Bank:
         if fout:
             print("\n".join("FOUT " + f for f in fout))
             sys.exit(1)
+        # rek: rekenonderwerp (voor "Alleen rekenen" / "Alleen theorie" in de toets op maat). Niet opgegeven: minstens de helft van de vragen heeft een rekenveld.
+        for o in self.ond:
+            if "rek" not in o:
+                qs = [q for q in self.vragen if q["ond"] == o["id"]]
+                num = [q for q in qs if any(f["type"] == "num" for d in q.get("delen", []) for f in d["velden"])]
+                o["rek"] = bool(qs) and 2 * len(num) >= len(qs)
+        for q in self.vragen:  # één vak voor berekening en antwoord (Joost, 12 dec 2026)
+            if "delen" in q:
+                for d in q["delen"]:
+                    d["velden"] = een_vak(d["velden"], q.get("tekst"), d if q.get("soort") == "reken" else None)
+                q["p"] = sum(f["p"] for d in q["delen"] for f in d["velden"])
         for q in self.vragen:  # vingerafdruk: een oordeel van de docent hoort bij deze versie van de vraag
             q["h"] = hashlib.sha1(json.dumps({k: v for k, v in q.items() if k != "h"}, ensure_ascii=False, sort_keys=True).encode()).hexdigest()[:8]
             # open velden krijgen een vast nummer: nodig voor het nakijken in de toets
@@ -240,12 +353,6 @@ class Bank:
                     if f["type"] == "open":
                         n += 1
                         f["nr"] = "%s-%d" % (q["id"], n)
-        # rek: rekenonderwerp (voor "Alleen rekenen" / "Alleen theorie" in de toets op maat). Niet opgegeven: minstens de helft van de vragen heeft een rekenveld.
-        for o in self.ond:
-            if "rek" not in o:
-                qs = [q for q in self.vragen if q["ond"] == o["id"]]
-                num = [q for q in qs if any(f["type"] == "num" for d in q.get("delen", []) for f in d["velden"])]
-                o["rek"] = bool(qs) and 2 * len(num) >= len(qs)
         data = dict(map=self.map, hoofdstuk=self.hoofdstuk, titel=self.titel, pars=self.pars, onderwerpen=self.ond, vragen=self.vragen)
         json.dump(data, open(uit, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
         t = self.telling()

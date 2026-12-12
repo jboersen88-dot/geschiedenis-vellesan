@@ -43,7 +43,7 @@ Houd leren en oefenen gescheiden. Geen lesstof in de oefenomgeving, geen oefenin
 
 **Rekenen**
 - Formules altijd met haakjes, zo: (nieuw − oud) : oud × 100, (deel : geheel) × 100, (percentage : 100) × totaal.
-- Eerst de formule laten opschrijven of opzoeken, dan het getal. Geen meerkeuze voor de formule.
+- Een apart formulevak alleen bij de basisformules aan het begin van het jaar. Verder schrijft de leerling de berekening en het antwoord samen in één vak; de AI kijkt na (besluit 8 in `docs/besluiten.md`). Geen meerkeuze voor de formule.
 - Geld op 2 decimalen, procenten op 1 decimaal.
 
 **Niveaus**

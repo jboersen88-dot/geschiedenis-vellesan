@@ -333,14 +333,20 @@
       "v": "Bereken het totaal van de uitgaven.",
       "velden": [
        {
-        "type": "num",
-        "ans": [
-         105.85
-        ],
+        "type": "open",
         "p": 1,
-        "eenh": "€",
-        "tol": 0.005,
-        "label": "Uitgaven"
+        "label": "Berekening en antwoord: uitgaven",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Jip heeft een oud saldo van €248,60. Deze week komt het loon van zijn bijbaan binnen: €164,00. Hij betaalt €27,50 aan de sportschool, €59,95 aan een webshop en €18,40 in de supermarkt. Bereken het totaal van de uitgaven. Schrijf de berekening en het antwoord op.",
+        "model": "27,50 + 59,95 + 18,40 = €105,85",
+        "g": [
+         {
+          "t": "het juiste antwoord: €105,85, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1
        }
       ],
       "uitw": [
@@ -352,14 +358,20 @@
       "v": "Bereken het nieuwe saldo van Jip.",
       "velden": [
        {
-        "type": "num",
-        "ans": [
-         306.75
-        ],
+        "type": "open",
         "p": 1,
-        "eenh": "€",
-        "tol": 0.005,
-        "label": "Nieuw saldo"
+        "label": "Berekening en antwoord: nieuw saldo",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Jip heeft een oud saldo van €248,60. Deze week komt het loon van zijn bijbaan binnen: €164,00. Hij betaalt €27,50 aan de sportschool, €59,95 aan een webshop en €18,40 in de supermarkt. Bereken het nieuwe saldo van Jip. Schrijf de berekening en het antwoord op.",
+        "model": "Nieuw saldo = oud saldo + ontvangsten − uitgaven = 248,60 + 164,00 − 105,85 = €306,75",
+        "g": [
+         {
+          "t": "het juiste antwoord: €306,75, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1
        }
       ],
       "uitw": [
@@ -390,14 +402,20 @@
       "v": "Het nieuwe saldo van Tess is €412,30. Er kwam €85,00 bij en er ging €126,45 af. Bereken het oude saldo van Tess.",
       "velden": [
        {
-        "type": "num",
-        "ans": [
-         453.75
-        ],
+        "type": "open",
         "p": 1,
-        "eenh": "€",
-        "tol": 0.005,
-        "label": "Oud saldo"
+        "label": "Berekening en antwoord: oud saldo",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Jip heeft een oud saldo van €248,60. Deze week komt het loon van zijn bijbaan binnen: €164,00. Hij betaalt €27,50 aan de sportschool, €59,95 aan een webshop en €18,40 in de supermarkt. Het nieuwe saldo van Tess is €412,30. Er kwam €85,00 bij en er ging €126,45 af. Bereken het oude saldo van Tess. Schrijf de berekening en het antwoord op.",
+        "model": "Oud saldo = nieuw saldo − ontvangsten + uitgaven = 412,30 − 85,00 + 126,45 = €453,75",
+        "g": [
+         {
+          "t": "het juiste antwoord: €453,75, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1
        }
       ],
       "uitw": [
@@ -418,14 +436,20 @@
       "v": "Bereken hoeveel rente Omar per jaar krijgt.",
       "velden": [
        {
-        "type": "num",
-        "ans": [
-         80
-        ],
+        "type": "open",
         "p": 1,
-        "eenh": "€",
-        "tol": 0.005,
-        "label": "Rente per jaar"
+        "label": "Berekening en antwoord: rente per jaar",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Omar zet €3.200 op een spaardeposito. Het geld staat 5 jaar vast tegen 2,5% enkelvoudige rente per jaar. Zijn zus Lina zet ook €3.200 op de bank, op een spaarrekening met 2,5% samengestelde rente per jaar. Ook zij laat het geld 5 jaar staan. Bereken hoeveel rente Omar per jaar krijgt. Schrijf de berekening en het antwoord op.",
+        "model": "(2,5 : 100) × 3.200 = €80",
+        "g": [
+         {
+          "t": "het juiste antwoord: €80,00, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1
        }
       ],
       "uitw": [
@@ -437,14 +461,20 @@
       "v": "Bereken hoeveel rente Omar in 5 jaar in totaal krijgt.",
       "velden": [
        {
-        "type": "num",
-        "ans": [
-         400
-        ],
+        "type": "open",
         "p": 1,
-        "eenh": "€",
-        "tol": 0.005,
-        "label": "Totale rente"
+        "label": "Berekening en antwoord: totale rente",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Omar zet €3.200 op een spaardeposito. Het geld staat 5 jaar vast tegen 2,5% enkelvoudige rente per jaar. Zijn zus Lina zet ook €3.200 op de bank, op een spaarrekening met 2,5% samengestelde rente per jaar. Ook zij laat het geld 5 jaar staan. Bereken hoeveel rente Omar in 5 jaar in totaal krijgt. Schrijf de berekening en het antwoord op.",
+        "model": "80 × 5 = €400",
+        "g": [
+         {
+          "t": "het juiste antwoord: €400,00, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1
        }
       ],
       "uitw": [
@@ -475,14 +505,20 @@
       "v": "Bereken hoeveel er na 5 jaar op de rekening van Lina staat. Rond af op 2 decimalen.",
       "velden": [
        {
-        "type": "num",
-        "ans": [
-         3620.51
-        ],
+        "type": "open",
         "p": 1,
-        "eenh": "€",
-        "tol": 0.01,
-        "label": "Eindbedrag"
+        "label": "Berekening en antwoord: eindbedrag",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Omar zet €3.200 op een spaardeposito. Het geld staat 5 jaar vast tegen 2,5% enkelvoudige rente per jaar. Zijn zus Lina zet ook €3.200 op de bank, op een spaarrekening met 2,5% samengestelde rente per jaar. Ook zij laat het geld 5 jaar staan. Bereken hoeveel er na 5 jaar op de rekening van Lina staat. Rond af op 2 decimalen. Schrijf de berekening en het antwoord op.",
+        "model": "3.200 × (1,025 ^ 5) = €3.620,51",
+        "g": [
+         {
+          "t": "het juiste antwoord: €3.620,51 (een paar cent verschil door afronden is ook goed), met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1
        }
       ],
       "uitw": [
@@ -531,14 +567,20 @@
       "v": "Bereken hoeveel Roos in totaal terugbetaalt.",
       "velden": [
        {
-        "type": "num",
-        "ans": [
-         2604
-        ],
+        "type": "open",
         "p": 1,
-        "eenh": "€",
-        "tol": 0.005,
-        "label": "Totaal terugbetaald"
+        "label": "Berekening en antwoord: totaal terugbetaald",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Roos leent €2.400 voor een scooter. Zij krijgt het hele bedrag in één keer. Zij betaalt 24 maanden lang €108,50 per maand terug. Bereken hoeveel Roos in totaal terugbetaalt. Schrijf de berekening en het antwoord op.",
+        "model": "24 × 108,50 = €2.604",
+        "g": [
+         {
+          "t": "het juiste antwoord: €2.604,00, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1
        }
       ],
       "uitw": [
@@ -550,14 +592,20 @@
       "v": "Bereken de kredietkosten.",
       "velden": [
        {
-        "type": "num",
-        "ans": [
-         204
-        ],
+        "type": "open",
         "p": 1,
-        "eenh": "€",
-        "tol": 0.005,
-        "label": "Kredietkosten"
+        "label": "Berekening en antwoord: kredietkosten",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Roos leent €2.400 voor een scooter. Zij krijgt het hele bedrag in één keer. Zij betaalt 24 maanden lang €108,50 per maand terug. Bereken de kredietkosten. Schrijf de berekening en het antwoord op.",
+        "model": "Kredietkosten = (termijnbedrag × aantal termijnen) − krediet = 2.604 − 2.400 = €204",
+        "g": [
+         {
+          "t": "het juiste antwoord: €204,00, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1
        }
       ],
       "uitw": [
@@ -569,14 +617,20 @@
       "v": "Bereken hoeveel procent de kredietkosten zijn van het geleende bedrag. Rond af op 1 decimaal.",
       "velden": [
        {
-        "type": "num",
-        "ans": [
-         8.5
-        ],
+        "type": "open",
         "p": 1,
-        "eenh": "%",
-        "tol": 0.05,
-        "label": "Kredietkosten in procenten"
+        "label": "Berekening en antwoord: kredietkosten in procenten",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Roos leent €2.400 voor een scooter. Zij krijgt het hele bedrag in één keer. Zij betaalt 24 maanden lang €108,50 per maand terug. Bereken hoeveel procent de kredietkosten zijn van het geleende bedrag. Rond af op 1 decimaal. Schrijf de berekening en het antwoord op.",
+        "model": "(kredietkosten : krediet) × 100 = (204 : 2.400) × 100 = 8,5%",
+        "g": [
+         {
+          "t": "het juiste antwoord: 8,5%, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1
        }
       ],
       "uitw": [
@@ -645,14 +699,20 @@
       "v": "Bereken de winst van Bas in euro's.",
       "velden": [
        {
-        "type": "num",
-        "ans": [
-         67.5
-        ],
+        "type": "open",
         "p": 1,
-        "eenh": "€",
-        "tol": 0.005,
-        "label": "Winst"
+        "label": "Berekening en antwoord: winst",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Bas koopt 25 aandelen voor €18,40 per aandeel. Een jaar later verkoopt hij ze voor €21,10 per aandeel. Bereken de winst van Bas in euro's. Schrijf de berekening en het antwoord op.",
+        "model": "(verkoopprijs − aankoopprijs) × aantal aandelen = (21,10 − 18,40) × 25 = €67,50",
+        "g": [
+         {
+          "t": "het juiste antwoord: €67,50, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1
        }
       ],
       "uitw": [
@@ -664,14 +724,20 @@
       "v": "Bereken hoeveel procent winst dat is van zijn inleg: het bedrag dat hij voor de aandelen betaalde. Rond af op 1 decimaal.",
       "velden": [
        {
-        "type": "num",
-        "ans": [
-         14.7
-        ],
+        "type": "open",
         "p": 1,
-        "eenh": "%",
-        "tol": 0.05,
-        "label": "Winst in procenten"
+        "label": "Berekening en antwoord: winst in procenten",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Bas koopt 25 aandelen voor €18,40 per aandeel. Een jaar later verkoopt hij ze voor €21,10 per aandeel. Bereken hoeveel procent winst dat is van zijn inleg: het bedrag dat hij voor de aandelen betaalde. Rond af op 1 decimaal. Schrijf de berekening en het antwoord op.",
+        "model": "Inleg: 25 × 18,40 = €460. (67,50 : 460) × 100 = 14,7%",
+        "g": [
+         {
+          "t": "het juiste antwoord: 14,7%, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1
        }
       ],
       "uitw": [
@@ -707,14 +773,20 @@
       "v": "Bas gaat naar Zwitserland en wisselt €250. Voor €1 krijgt hij 0,95 Zwitserse frank. Bereken hoeveel frank hij krijgt.",
       "velden": [
        {
-        "type": "num",
-        "ans": [
-         237.5
-        ],
+        "type": "open",
         "p": 1,
-        "eenh": "",
-        "tol": 0.005,
-        "label": "Zwitserse frank"
+        "label": "Berekening en antwoord: zwitserse frank",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Bas koopt 25 aandelen voor €18,40 per aandeel. Een jaar later verkoopt hij ze voor €21,10 per aandeel. Bas gaat naar Zwitserland en wisselt €250. Voor €1 krijgt hij 0,95 Zwitserse frank. Bereken hoeveel frank hij krijgt. Schrijf de berekening en het antwoord op.",
+        "model": "250 × 0,95 = 237,50 frank",
+        "g": [
+         {
+          "t": "het juiste antwoord: 237,50, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1
        }
       ],
       "uitw": [
@@ -726,14 +798,20 @@
       "v": "Na de vakantie heeft Bas nog 38 frank over. Hij wisselt ze terug tegen dezelfde koers: €1 = 0,95 frank. De bank rekent geen kosten. Bereken hoeveel euro hij terugkrijgt.",
       "velden": [
        {
-        "type": "num",
-        "ans": [
-         40
-        ],
+        "type": "open",
         "p": 1,
-        "eenh": "€",
-        "tol": 0.005,
-        "label": "Terug in euro"
+        "label": "Berekening en antwoord: terug in euro",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Bas koopt 25 aandelen voor €18,40 per aandeel. Een jaar later verkoopt hij ze voor €21,10 per aandeel. Na de vakantie heeft Bas nog 38 frank over. Hij wisselt ze terug tegen dezelfde koers: €1 = 0,95 frank. De bank rekent geen kosten. Bereken hoeveel euro hij terugkrijgt. Schrijf de berekening en het antwoord op.",
+        "model": "38 : 0,95 = €40,00",
+        "g": [
+         {
+          "t": "het juiste antwoord: €40,00, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1
        }
       ],
       "uitw": [
@@ -1071,14 +1149,20 @@
       "v": "Bereken het totaal van de afschrijvingen.",
       "velden": [
        {
-        "type": "num",
-        "ans": [
-         97.45
-        ],
+        "type": "open",
         "p": 1,
-        "eenh": "€",
-        "tol": 0.005,
-        "label": "Totaal af"
+        "label": "Berekening en antwoord: totaal af",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Noor heeft €215,40 op haar betaalrekening. In de tabel zie je wat er deze week bij komt en af gaat. Rond af op 2 decimalen. Bereken het totaal van de afschrijvingen. Schrijf de berekening en het antwoord op.",
+        "model": "19,95 + 32,50 + 45,00 = €97,45",
+        "g": [
+         {
+          "t": "het juiste antwoord: €97,45, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1
        }
       ],
       "uitw": [
@@ -1090,14 +1174,20 @@
       "v": "Bereken het nieuwe saldo van Noor.",
       "velden": [
        {
-        "type": "num",
-        "ans": [
-         265.95
-        ],
+        "type": "open",
         "p": 1,
-        "eenh": "€",
-        "tol": 0.005,
-        "label": "Nieuw saldo"
+        "label": "Berekening en antwoord: nieuw saldo",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Noor heeft €215,40 op haar betaalrekening. In de tabel zie je wat er deze week bij komt en af gaat. Rond af op 2 decimalen. Bereken het nieuwe saldo van Noor. Schrijf de berekening en het antwoord op.",
+        "model": "Nieuw saldo = oud saldo + bij − af = 215,40 + 148,00 − 97,45 = €265,95",
+        "g": [
+         {
+          "t": "het juiste antwoord: €265,95, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1
        }
       ],
       "uitw": [
@@ -1234,7 +1324,7 @@
     "nr": 6,
     "titel": "Enkelvoudige rente",
     "tekst": "Yara zet €2.400 op een spaardeposito. Het geld staat 4 jaar vast. Zij krijgt 2,5% enkelvoudige rente per jaar.",
-    "p": 5,
+    "p": 4,
     "delen": [
      {
       "id": "a",
@@ -1242,45 +1332,24 @@
       "velden": [
        {
         "type": "open",
-        "nr": "1-6f",
-        "p": 1,
-        "label": "Schrijf hier de formule die je gaat gebruiken",
-        "ph": "Schrijf hier de formule",
-        "v": "Je berekent hoeveel euro rente iemand krijgt bij een rentepercentage. Schrijf de formule op die je gebruikt.",
-        "model": "(percentage : 100) × totaal",
-        "g": [
-         {
-          "t": "de juiste formule",
-          "p": 1
-         }
-        ],
-        "h": []
-       },
-       {
-        "type": "open",
-        "nr": "1-6b",
-        "p": 1,
-        "label": "Schrijf hier je berekening",
-        "ph": "Schrijf hier je berekening",
-        "v": "Yara zet €2.400 op een spaardeposito tegen 2,5% enkelvoudige rente per jaar. Bereken hoeveel rente Yara per jaar krijgt. Schrijf de berekening op.",
-        "model": "(2,5 : 100) × 2.400 = 60",
+        "p": 2,
+        "label": "Berekening en antwoord: rente per jaar",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Yara zet €2.400 op een spaardeposito tegen 2,5% enkelvoudige rente per jaar. Bereken hoeveel rente Yara per jaar krijgt. Schrijf de berekening en het antwoord op.",
+        "model": "(2,5 : 100) × 2.400 = 60. Antwoord: €60,00",
         "g": [
          {
           "t": "een juiste berekening met de goede getallen",
           "p": 1
+         },
+         {
+          "t": "het juiste antwoord: €60,00",
+          "p": 1
          }
         ],
-        "h": []
-       },
-       {
-        "type": "num",
-        "ans": [
-         60.0
-        ],
-        "p": 1,
-        "eenh": "€",
-        "tol": 0.005,
-        "label": "Rente per jaar"
+        "h": [],
+        "een": 1,
+        "nr": "1-6b"
        }
       ],
       "uitw": [
@@ -1293,14 +1362,20 @@
       "v": "Bereken hoeveel rente Yara in 4 jaar in totaal krijgt.",
       "velden": [
        {
-        "type": "num",
-        "ans": [
-         240.0
-        ],
+        "type": "open",
         "p": 1,
-        "eenh": "€",
-        "tol": 0.005,
-        "label": "Totale rente"
+        "label": "Berekening en antwoord: totale rente",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Yara zet €2.400 op een spaardeposito. Het geld staat 4 jaar vast. Zij krijgt 2,5% enkelvoudige rente per jaar. Bereken hoeveel rente Yara in 4 jaar in totaal krijgt. Schrijf de berekening en het antwoord op.",
+        "model": "Elk jaar dezelfde rente: 60 × 4 = €240,00",
+        "g": [
+         {
+          "t": "het juiste antwoord: €240,00, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1
        }
       ],
       "uitw": [
@@ -1312,14 +1387,20 @@
       "v": "Bereken hoeveel geld Yara na 4 jaar in totaal heeft: haar spaargeld plus de rente.",
       "velden": [
        {
-        "type": "num",
-        "ans": [
-         2640.0
-        ],
+        "type": "open",
         "p": 1,
-        "eenh": "€",
-        "tol": 0.005,
-        "label": "Eindbedrag"
+        "label": "Berekening en antwoord: eindbedrag",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Yara zet €2.400 op een spaardeposito. Het geld staat 4 jaar vast. Zij krijgt 2,5% enkelvoudige rente per jaar. Bereken hoeveel geld Yara na 4 jaar in totaal heeft: haar spaargeld plus de rente. Schrijf de berekening en het antwoord op.",
+        "model": "2.400 + 240 = €2.640,00",
+        "g": [
+         {
+          "t": "het juiste antwoord: €2.640,00, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1
        }
       ],
       "uitw": [
@@ -1361,29 +1442,24 @@
       "velden": [
        {
         "type": "open",
-        "nr": "1-7b",
-        "p": 1,
-        "label": "Schrijf hier je berekening",
-        "ph": "Schrijf hier je berekening",
-        "v": "Jesse zet €1.500 op een spaarrekening met 3% samengestelde rente per jaar. Bereken hoeveel geld er na 2 jaar op de rekening staat. Schrijf de berekening op.",
-        "model": "1.500 × (1,03 ^ 2) = 1.591,35 (ook goed: 1.500 × 1,03 × 1,03)",
+        "p": 2,
+        "label": "Berekening en antwoord: eindbedrag",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Jesse zet €1.500 op een spaarrekening met 3% samengestelde rente per jaar. Bereken hoeveel geld er na 2 jaar op de rekening staat. Schrijf de berekening en het antwoord op.",
+        "model": "1.500 × (1,03 ^ 2) = 1.591,35 (ook goed: 1.500 × 1,03 × 1,03). Antwoord: €1.591,35",
         "g": [
          {
           "t": "een juiste berekening met de goede getallen",
           "p": 1
+         },
+         {
+          "t": "het juiste antwoord: €1.591,35",
+          "p": 1
          }
         ],
-        "h": []
-       },
-       {
-        "type": "num",
-        "ans": [
-         1591.35
-        ],
-        "p": 1,
-        "eenh": "€",
-        "tol": 0.005,
-        "label": "Eindbedrag"
+        "h": [],
+        "een": 1,
+        "nr": "1-7b"
        }
       ],
       "uitw": [
@@ -1425,29 +1501,24 @@
       "velden": [
        {
         "type": "open",
-        "nr": "1-8b",
-        "p": 1,
-        "label": "Schrijf hier je berekening",
-        "ph": "Schrijf hier je berekening",
-        "v": "Iris leent €2.000 en betaalt 24 maanden lang €90,45 per maand. Bereken hoeveel zij in totaal terugbetaalt. Schrijf de berekening op.",
-        "model": "24 × 90,45 = 2.170,80",
+        "p": 2,
+        "label": "Berekening en antwoord: totaal terugbetaald",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Iris leent €2.000 en betaalt 24 maanden lang €90,45 per maand. Bereken hoeveel zij in totaal terugbetaalt. Schrijf de berekening en het antwoord op.",
+        "model": "24 × 90,45 = 2.170,80. Antwoord: €2.170,80",
         "g": [
          {
           "t": "een juiste berekening met de goede getallen",
           "p": 1
+         },
+         {
+          "t": "het juiste antwoord: €2.170,80",
+          "p": 1
          }
         ],
-        "h": []
-       },
-       {
-        "type": "num",
-        "ans": [
-         2170.8
-        ],
-        "p": 1,
-        "eenh": "€",
-        "tol": 0.005,
-        "label": "Totaal terugbetaald"
+        "h": [],
+        "een": 1,
+        "nr": "1-8b"
        }
       ],
       "uitw": [
@@ -1459,14 +1530,20 @@
       "v": "Bereken de kredietkosten. Gebruik je antwoord van vraag b.",
       "velden": [
        {
-        "type": "num",
-        "ans": [
-         170.8
-        ],
+        "type": "open",
         "p": 1,
-        "eenh": "€",
-        "tol": 0.005,
-        "label": "Kredietkosten"
+        "label": "Berekening en antwoord: kredietkosten",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Iris leent €2.000 voor een laptop. Zij betaalt de lening in 24 maanden terug. De bank gebruikt deze tabel met het termijnbedrag per maand. Bereken de kredietkosten. Gebruik je antwoord van vraag b. Schrijf de berekening en het antwoord op.",
+        "model": "Kredietkosten = totaal terugbetaald − krediet = 2.170,80 − 2.000 = €170,80",
+        "g": [
+         {
+          "t": "het juiste antwoord: €170,80, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1
        }
       ],
       "uitw": [
@@ -1606,29 +1683,24 @@
       "velden": [
        {
         "type": "open",
-        "nr": "1-10a",
-        "p": 1,
-        "label": "Schrijf hier je berekening",
-        "ph": "Schrijf hier je berekening",
-        "v": "Lars koopt 10 aandelen voor €12 per aandeel. Later verkoopt hij ze voor €15 per aandeel. Bereken zijn winst in euro's. Schrijf de berekening op.",
-        "model": "(15 − 12) × 10 = 30",
+        "p": 2,
+        "label": "Berekening en antwoord: winst",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Lars koopt 10 aandelen voor €12 per aandeel. Later verkoopt hij ze voor €15 per aandeel. Bereken zijn winst in euro's. Schrijf de berekening en het antwoord op.",
+        "model": "(15 − 12) × 10 = 30. Antwoord: €30,00",
         "g": [
          {
           "t": "een juiste berekening met de goede getallen",
           "p": 1
+         },
+         {
+          "t": "het juiste antwoord: €30,00",
+          "p": 1
          }
         ],
-        "h": []
-       },
-       {
-        "type": "num",
-        "ans": [
-         30
-        ],
-        "p": 1,
-        "eenh": "€",
-        "tol": 0.005,
-        "label": "Winst"
+        "h": [],
+        "een": 1,
+        "nr": "1-10a"
        }
       ],
       "uitw": [
@@ -1664,14 +1736,20 @@
       "v": "Lars gaat naar Amerika. Hij wisselt €200. Voor €1 krijgt hij 1,10 dollar. Bereken hoeveel dollar hij krijgt.",
       "velden": [
        {
-        "type": "num",
-        "ans": [
-         220
-        ],
+        "type": "open",
         "p": 1,
-        "eenh": "",
-        "tol": 0.005,
-        "label": "Dollar"
+        "label": "Berekening en antwoord: dollar",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Lars koopt 10 aandelen voor €12 per aandeel. Later verkoopt hij ze voor €15 per aandeel. Lars gaat naar Amerika. Hij wisselt €200. Voor €1 krijgt hij 1,10 dollar. Bereken hoeveel dollar hij krijgt. Schrijf de berekening en het antwoord op.",
+        "model": "200 × 1,10 = 220 dollar",
+        "g": [
+         {
+          "t": "het juiste antwoord: 220, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1
        }
       ],
       "uitw": [
@@ -1874,14 +1952,20 @@
       "v": "Bereken het nieuwe saldo in rij a.",
       "velden": [
        {
-        "type": "num",
-        "ans": [
-         1140.08
-        ],
+        "type": "open",
         "p": 1,
-        "eenh": "€",
-        "tol": 0.005,
-        "label": "Nieuw saldo"
+        "label": "Berekening en antwoord: nieuw saldo",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Nieuw saldo = oud saldo + bij − af. In elke rij mist één bedrag. Rond af op 2 decimalen. Bereken het nieuwe saldo in rij a. Schrijf de berekening en het antwoord op.",
+        "model": "1.284,56 + 312,90 − 457,38 = €1.140,08",
+        "g": [
+         {
+          "t": "het juiste antwoord: €1.140,08, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1
        }
       ],
       "uitw": [
@@ -1893,14 +1977,20 @@
       "v": "Bereken het bedrag dat erbij kwam in rij b.",
       "velden": [
        {
-        "type": "num",
-        "ans": [
-         425.48
-        ],
+        "type": "open",
         "p": 1,
-        "eenh": "€",
-        "tol": 0.005,
-        "label": "Bij"
+        "label": "Berekening en antwoord: bij",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Nieuw saldo = oud saldo + bij − af. In elke rij mist één bedrag. Rond af op 2 decimalen. Bereken het bedrag dat erbij kwam in rij b. Schrijf de berekening en het antwoord op.",
+        "model": "965,40 − 288,15 = 677,25 1.102,73 − 677,25 = €425,48",
+        "g": [
+         {
+          "t": "het juiste antwoord: €425,48, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1
        }
       ],
       "uitw": [
@@ -1913,14 +2003,20 @@
       "v": "Bereken het oude saldo in rij c.",
       "velden": [
        {
-        "type": "num",
-        "ans": [
-         1241.5
-        ],
+        "type": "open",
         "p": 1,
-        "eenh": "€",
-        "tol": 0.005,
-        "label": "Oud saldo"
+        "label": "Berekening en antwoord: oud saldo",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Nieuw saldo = oud saldo + bij − af. In elke rij mist één bedrag. Rond af op 2 decimalen. Bereken het oude saldo in rij c. Schrijf de berekening en het antwoord op.",
+        "model": "Oud saldo = nieuw saldo − bij + af = 987,25 − 64,50 + 318,75 = €1.241,50",
+        "g": [
+         {
+          "t": "het juiste antwoord: €1.241,50, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1
        }
       ],
       "uitw": [
@@ -2070,7 +2166,7 @@
     "nr": 5,
     "titel": "Het spaardeposito van Fatima",
     "tekst": "Fatima zet €6.800 op een spaardeposito met een looptijd van 6 jaar. Zij krijgt 2,15% enkelvoudige rente per jaar.",
-    "p": 5,
+    "p": 4,
     "delen": [
      {
       "id": "a",
@@ -2078,45 +2174,24 @@
       "velden": [
        {
         "type": "open",
-        "nr": "2-5f",
-        "p": 1,
-        "label": "Schrijf hier de formule die je gaat gebruiken",
-        "ph": "Schrijf hier de formule",
-        "v": "Je berekent hoeveel euro rente iemand krijgt bij een rentepercentage. Schrijf de formule op die je gebruikt.",
-        "model": "(percentage : 100) × totaal",
-        "g": [
-         {
-          "t": "de juiste formule",
-          "p": 1
-         }
-        ],
-        "h": []
-       },
-       {
-        "type": "open",
-        "nr": "2-5b",
-        "p": 1,
-        "label": "Schrijf hier je berekening",
-        "ph": "Schrijf hier je berekening",
-        "v": "Fatima zet €6.800 op een spaardeposito tegen 2,15% enkelvoudige rente per jaar. Bereken hoeveel rente zij per jaar krijgt. Schrijf de berekening op.",
-        "model": "(2,15 : 100) × 6.800 = 146,20",
+        "p": 2,
+        "label": "Berekening en antwoord: rente per jaar",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Fatima zet €6.800 op een spaardeposito tegen 2,15% enkelvoudige rente per jaar. Bereken hoeveel rente zij per jaar krijgt. Schrijf de berekening en het antwoord op.",
+        "model": "(2,15 : 100) × 6.800 = 146,20. Antwoord: €146,20",
         "g": [
          {
           "t": "een juiste berekening met de goede getallen",
           "p": 1
+         },
+         {
+          "t": "het juiste antwoord: €146,20",
+          "p": 1
          }
         ],
-        "h": []
-       },
-       {
-        "type": "num",
-        "ans": [
-         146.2
-        ],
-        "p": 1,
-        "eenh": "€",
-        "tol": 0.005,
-        "label": "Rente per jaar"
+        "h": [],
+        "een": 1,
+        "nr": "2-5b"
        }
       ],
       "uitw": [
@@ -2129,14 +2204,20 @@
       "v": "Bereken hoeveel rente Fatima in 6 jaar in totaal krijgt.",
       "velden": [
        {
-        "type": "num",
-        "ans": [
-         877.2
-        ],
+        "type": "open",
         "p": 1,
-        "eenh": "€",
-        "tol": 0.005,
-        "label": "Totale rente"
+        "label": "Berekening en antwoord: totale rente",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Fatima zet €6.800 op een spaardeposito met een looptijd van 6 jaar. Zij krijgt 2,15% enkelvoudige rente per jaar. Bereken hoeveel rente Fatima in 6 jaar in totaal krijgt. Schrijf de berekening en het antwoord op.",
+        "model": "146,20 × 6 = €877,20",
+        "g": [
+         {
+          "t": "het juiste antwoord: €877,20, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1
        }
       ],
       "uitw": [
@@ -2148,14 +2229,20 @@
       "v": "Bereken welk bedrag Fatima na 6 jaar heeft.",
       "velden": [
        {
-        "type": "num",
-        "ans": [
-         7677.2
-        ],
+        "type": "open",
         "p": 1,
-        "eenh": "€",
-        "tol": 0.005,
-        "label": "Eindbedrag"
+        "label": "Berekening en antwoord: eindbedrag",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Fatima zet €6.800 op een spaardeposito met een looptijd van 6 jaar. Zij krijgt 2,15% enkelvoudige rente per jaar. Bereken welk bedrag Fatima na 6 jaar heeft. Schrijf de berekening en het antwoord op.",
+        "model": "6.800 + 877,20 = €7.677,20",
+        "g": [
+         {
+          "t": "het juiste antwoord: €7.677,20, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1
        }
       ],
       "uitw": [
@@ -2170,21 +2257,27 @@
     "nr": 6,
     "titel": "De spaarrekening van Mees",
     "tekst": "Mees zet €4.250 op een spaarrekening. Hij krijgt 2,6% samengestelde rente per jaar en laat het geld 8 jaar staan. Rond tussendoor niet af.",
-    "p": 7,
+    "p": 6,
     "delen": [
      {
       "id": "a",
       "v": "Bereken de groeifactor.",
       "velden": [
        {
-        "type": "num",
-        "ans": [
-         1.026
-        ],
+        "type": "open",
         "p": 1,
-        "eenh": "",
-        "tol": 0.0001,
-        "label": "Groeifactor"
+        "label": "Berekening en antwoord: groeifactor",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Mees zet €4.250 op een spaarrekening. Hij krijgt 2,6% samengestelde rente per jaar en laat het geld 8 jaar staan. Rond tussendoor niet af. Bereken de groeifactor. Schrijf de berekening en het antwoord op.",
+        "model": "(2,6 : 100) + 1 = 1,026",
+        "g": [
+         {
+          "t": "het juiste antwoord: 1,0260, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1
        }
       ],
       "uitw": [
@@ -2197,29 +2290,24 @@
       "velden": [
        {
         "type": "open",
-        "nr": "2-6b",
-        "p": 1,
-        "label": "Schrijf hier je berekening",
-        "ph": "Schrijf hier je berekening",
-        "v": "Mees zet €4.250 op een spaarrekening met 2,6% samengestelde rente per jaar. Bereken hoeveel geld er na 8 jaar op de rekening staat. Schrijf de berekening op.",
-        "model": "4.250 × (1,026 ^ 8) = 5.218,77",
+        "p": 2,
+        "label": "Berekening en antwoord: eindbedrag",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Mees zet €4.250 op een spaarrekening met 2,6% samengestelde rente per jaar. Bereken hoeveel geld er na 8 jaar op de rekening staat. Schrijf de berekening en het antwoord op.",
+        "model": "4.250 × (1,026 ^ 8) = 5.218,77. Antwoord: €5.218,77",
         "g": [
          {
           "t": "een juiste berekening met de goede getallen",
           "p": 1
+         },
+         {
+          "t": "het juiste antwoord: €5.218,77 (een paar cent verschil door afronden is ook goed)",
+          "p": 1
          }
         ],
-        "h": []
-       },
-       {
-        "type": "num",
-        "ans": [
-         5218.77
-        ],
-        "p": 1,
-        "eenh": "€",
-        "tol": 0.01,
-        "label": "Eindbedrag"
+        "h": [],
+        "een": 1,
+        "nr": "2-6b"
        }
       ],
       "uitw": [
@@ -2231,14 +2319,20 @@
       "v": "Bereken hoeveel euro rente Mees in 8 jaar heeft gekregen.",
       "velden": [
        {
-        "type": "num",
-        "ans": [
-         968.77
-        ],
+        "type": "open",
         "p": 1,
-        "eenh": "€",
-        "tol": 0.01,
-        "label": "Rente in 8 jaar"
+        "label": "Berekening en antwoord: rente in 8 jaar",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Mees zet €4.250 op een spaarrekening. Hij krijgt 2,6% samengestelde rente per jaar en laat het geld 8 jaar staan. Rond tussendoor niet af. Bereken hoeveel euro rente Mees in 8 jaar heeft gekregen. Schrijf de berekening en het antwoord op.",
+        "model": "5.218,77 − 4.250 = €968,77",
+        "g": [
+         {
+          "t": "het juiste antwoord: €968,77 (een paar cent verschil door afronden is ook goed), met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1
        }
       ],
       "uitw": [
@@ -2251,45 +2345,24 @@
       "velden": [
        {
         "type": "open",
-        "nr": "2-6f",
-        "p": 1,
-        "label": "Schrijf hier de formule die je gaat gebruiken",
-        "ph": "Schrijf hier de formule",
-        "v": "Je berekent hoeveel procent een deel is van een geheel. Schrijf de formule op die je gebruikt.",
-        "model": "(deel : geheel) × 100",
-        "g": [
-         {
-          "t": "de juiste formule",
-          "p": 1
-         }
-        ],
-        "h": []
-       },
-       {
-        "type": "open",
-        "nr": "2-6d",
-        "p": 1,
-        "label": "Schrijf hier je berekening",
-        "ph": "Schrijf hier je berekening",
-        "v": "Mees zette €4.250 op de bank en kreeg in 8 jaar €968,77 rente. Bereken hoeveel procent de rente is van het bedrag dat hij op de rekening zette. Schrijf de berekening op.",
-        "model": "(968,77 : 4.250) × 100 = 22,8",
+        "p": 2,
+        "label": "Berekening en antwoord: rente in procenten",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Mees zette €4.250 op de bank en kreeg in 8 jaar €968,77 rente. Bereken hoeveel procent de rente is van het bedrag dat hij op de rekening zette. Schrijf de berekening en het antwoord op.",
+        "model": "(968,77 : 4.250) × 100 = 22,8. Antwoord: 22,8%",
         "g": [
          {
           "t": "een juiste berekening met de goede getallen",
           "p": 1
+         },
+         {
+          "t": "het juiste antwoord: 22,8%",
+          "p": 1
          }
         ],
-        "h": []
-       },
-       {
-        "type": "num",
-        "ans": [
-         22.8
-        ],
-        "p": 1,
-        "eenh": "%",
-        "tol": 0.05,
-        "label": "Rente in procenten"
+        "h": [],
+        "een": 1,
+        "nr": "2-6d"
        }
       ],
       "uitw": [
@@ -2343,7 +2416,7 @@
     "nr": 8,
     "titel": "Lenen voor een auto",
     "tekst": "Ruben wil €7.500 lenen voor een tweedehands auto. De bank gebruikt deze tabel met het termijnbedrag per maand.",
-    "p": 10,
+    "p": 9,
     "delen": [
      {
       "id": "a",
@@ -2380,29 +2453,24 @@
       "velden": [
        {
         "type": "open",
-        "nr": "2-8b",
-        "p": 1,
-        "label": "Schrijf hier je berekening",
-        "ph": "Schrijf hier je berekening",
-        "v": "Ruben leent €7.500. Hij betaalt 36 maanden lang €235,02 per maand. Bereken de kredietkosten. Schrijf de berekening op.",
-        "model": "(36 × 235,02) − 7.500 = 8.460,72 − 7.500 = 960,72",
+        "p": 2,
+        "label": "Berekening en antwoord: kredietkosten 36 maanden",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Ruben leent €7.500. Hij betaalt 36 maanden lang €235,02 per maand. Bereken de kredietkosten. Schrijf de berekening en het antwoord op.",
+        "model": "(36 × 235,02) − 7.500 = 8.460,72 − 7.500 = 960,72. Antwoord: €960,72",
         "g": [
          {
           "t": "een juiste berekening met de goede getallen",
           "p": 1
+         },
+         {
+          "t": "het juiste antwoord: €960,72",
+          "p": 1
          }
         ],
-        "h": []
-       },
-       {
-        "type": "num",
-        "ans": [
-         960.72
-        ],
-        "p": 1,
-        "eenh": "€",
-        "tol": 0.005,
-        "label": "Kredietkosten 36 maanden"
+        "h": [],
+        "een": 1,
+        "nr": "2-8b"
        }
       ],
       "uitw": [
@@ -2414,14 +2482,20 @@
       "v": "Bereken de kredietkosten bij 60 maanden.",
       "velden": [
        {
-        "type": "num",
-        "ans": [
-         1624.2
-        ],
+        "type": "open",
         "p": 1,
-        "eenh": "€",
-        "tol": 0.005,
-        "label": "Kredietkosten 60 maanden"
+        "label": "Berekening en antwoord: kredietkosten 60 maanden",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Ruben wil €7.500 lenen voor een tweedehands auto. De bank gebruikt deze tabel met het termijnbedrag per maand. Bereken de kredietkosten bij 60 maanden. Schrijf de berekening en het antwoord op.",
+        "model": "(152,07 × 60) − 7.500 = 9.124,20 − 7.500 = €1.624,20",
+        "g": [
+         {
+          "t": "het juiste antwoord: €1.624,20, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1
        }
       ],
       "uitw": [
@@ -2434,45 +2508,24 @@
       "velden": [
        {
         "type": "open",
-        "nr": "2-8f",
-        "p": 1,
-        "label": "Schrijf hier de formule die je gaat gebruiken",
-        "ph": "Schrijf hier de formule",
-        "v": "Je berekent hoeveel procent een deel is van een geheel. Schrijf de formule op die je gebruikt.",
-        "model": "(deel : geheel) × 100",
-        "g": [
-         {
-          "t": "de juiste formule",
-          "p": 1
-         }
-        ],
-        "h": []
-       },
-       {
-        "type": "open",
-        "nr": "2-8d",
-        "p": 1,
-        "label": "Schrijf hier je berekening",
-        "ph": "Schrijf hier je berekening",
-        "v": "Ruben leent €7.500. De kredietkosten zijn €1.624,20. Bereken hoeveel procent de kredietkosten zijn van het geleende bedrag. Schrijf de berekening op.",
-        "model": "(1.624,20 : 7.500) × 100 = 21,7",
+        "p": 2,
+        "label": "Berekening en antwoord: kredietkosten in procenten",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Ruben leent €7.500. De kredietkosten zijn €1.624,20. Bereken hoeveel procent de kredietkosten zijn van het geleende bedrag. Schrijf de berekening en het antwoord op.",
+        "model": "(1.624,20 : 7.500) × 100 = 21,7. Antwoord: 21,7%",
         "g": [
          {
           "t": "een juiste berekening met de goede getallen",
           "p": 1
+         },
+         {
+          "t": "het juiste antwoord: 21,7%",
+          "p": 1
          }
         ],
-        "h": []
-       },
-       {
-        "type": "num",
-        "ans": [
-         21.7
-        ],
-        "p": 1,
-        "eenh": "%",
-        "tol": 0.05,
-        "label": "Kredietkosten in procenten"
+        "h": [],
+        "een": 1,
+        "nr": "2-8d"
        }
       ],
       "uitw": [
@@ -2624,7 +2677,7 @@
     "nr": 10,
     "titel": "Beleggen en vreemd geld",
     "tekst": "Sanne koopt 36 aandelen voor €22,40 per aandeel. Een jaar later verkoopt zij ze voor €26,15 per aandeel. Daarna gaat zij op reis. De bank gebruikt de koersen in de tabel.",
-    "p": 7,
+    "p": 6,
     "delen": [
      {
       "id": "a",
@@ -2632,29 +2685,24 @@
       "velden": [
        {
         "type": "open",
-        "nr": "2-10a",
-        "p": 1,
-        "label": "Schrijf hier je berekening",
-        "ph": "Schrijf hier je berekening",
-        "v": "Sanne koopt 36 aandelen voor €22,40 per aandeel. Een jaar later verkoopt zij ze voor €26,15 per aandeel. Bereken haar winst in euro's. Schrijf de berekening op.",
-        "model": "(26,15 − 22,40) × 36 = 135",
+        "p": 2,
+        "label": "Berekening en antwoord: winst",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Sanne koopt 36 aandelen voor €22,40 per aandeel. Een jaar later verkoopt zij ze voor €26,15 per aandeel. Bereken haar winst in euro's. Schrijf de berekening en het antwoord op.",
+        "model": "(26,15 − 22,40) × 36 = 135. Antwoord: €135,00",
         "g": [
          {
           "t": "een juiste berekening met de goede getallen",
           "p": 1
+         },
+         {
+          "t": "het juiste antwoord: €135,00",
+          "p": 1
          }
         ],
-        "h": []
-       },
-       {
-        "type": "num",
-        "ans": [
-         135.0
-        ],
-        "p": 1,
-        "eenh": "€",
-        "tol": 0.005,
-        "label": "Winst"
+        "h": [],
+        "een": 1,
+        "nr": "2-10a"
        }
       ],
       "uitw": [
@@ -2667,45 +2715,24 @@
       "velden": [
        {
         "type": "open",
-        "nr": "2-10f",
-        "p": 1,
-        "label": "Schrijf hier de formule die je gaat gebruiken",
-        "ph": "Schrijf hier de formule",
-        "v": "Je berekent hoeveel procent de winst is van de inleg. Schrijf de formule op die je gebruikt.",
-        "model": "(deel : geheel) × 100, of (nieuw − oud) : oud × 100",
-        "g": [
-         {
-          "t": "de juiste formule",
-          "p": 1
-         }
-        ],
-        "h": []
-       },
-       {
-        "type": "open",
-        "nr": "2-10b",
-        "p": 1,
-        "label": "Schrijf hier je berekening",
-        "ph": "Schrijf hier je berekening",
-        "v": "Sanne legt 36 × €22,40 = €806,40 in en maakt €135 winst. Bereken hoeveel procent winst dat is van haar inleg. Schrijf de berekening op.",
-        "model": "(135 : 806,40) × 100 = 16,7 (ook goed: (26,15 − 22,40) : 22,40 × 100 = 16,7)",
+        "p": 2,
+        "label": "Berekening en antwoord: winst in procenten",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Sanne legt 36 × €22,40 = €806,40 in en maakt €135 winst. Bereken hoeveel procent winst dat is van haar inleg. Schrijf de berekening en het antwoord op.",
+        "model": "(135 : 806,40) × 100 = 16,7 (ook goed: (26,15 − 22,40) : 22,40 × 100 = 16,7). Antwoord: 16,7%",
         "g": [
          {
           "t": "een juiste berekening met de goede getallen",
           "p": 1
+         },
+         {
+          "t": "het juiste antwoord: 16,7%",
+          "p": 1
          }
         ],
-        "h": []
-       },
-       {
-        "type": "num",
-        "ans": [
-         16.7
-        ],
-        "p": 1,
-        "eenh": "%",
-        "tol": 0.05,
-        "label": "Winst in procenten"
+        "h": [],
+        "een": 1,
+        "nr": "2-10b"
        }
       ],
       "uitw": [
@@ -2719,14 +2746,20 @@
       "v": "Sanne gaat naar Engeland en wisselt €350 om naar ponden. Zij koopt dus ponden van de bank. Bereken hoeveel pond zij krijgt.",
       "velden": [
        {
-        "type": "num",
-        "ans": [
-         294.0
-        ],
+        "type": "open",
         "p": 1,
-        "eenh": "",
-        "tol": 0.005,
-        "label": "Pond"
+        "label": "Berekening en antwoord: pond",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Sanne koopt 36 aandelen voor €22,40 per aandeel. Een jaar later verkoopt zij ze voor €26,15 per aandeel. Daarna gaat zij op reis. De bank gebruikt de koersen in de tabel. Sanne gaat naar Engeland en wisselt €350 om naar ponden. Zij koopt dus ponden van de bank. Bereken hoeveel pond zij krijgt. Schrijf de berekening en het antwoord op.",
+        "model": "Zij koopt ponden: €1 = 0,84 pond. 350 × 0,84 = 294 pond",
+        "g": [
+         {
+          "t": "het juiste antwoord: 294, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1
        }
       ],
       "uitw": [
@@ -2738,14 +2771,20 @@
       "v": "Na de reis heeft Sanne nog 45 pond over. Zij verkoopt die ponden weer aan de bank. Bereken hoeveel euro zij terugkrijgt. Rond af op 2 decimalen.",
       "velden": [
        {
-        "type": "num",
-        "ans": [
-         51.14
-        ],
+        "type": "open",
         "p": 1,
-        "eenh": "€",
-        "tol": 0.005,
-        "label": "Terug in euro"
+        "label": "Berekening en antwoord: terug in euro",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Sanne koopt 36 aandelen voor €22,40 per aandeel. Een jaar later verkoopt zij ze voor €26,15 per aandeel. Daarna gaat zij op reis. De bank gebruikt de koersen in de tabel. Na de reis heeft Sanne nog 45 pond over. Zij verkoopt die ponden weer aan de bank. Bereken hoeveel euro zij terugkrijgt. Rond af op 2 decimalen. Schrijf de berekening en het antwoord op.",
+        "model": "Zij verkoopt ponden: €1 = 0,88 pond. 45 : 0,88 = €51,14",
+        "g": [
+         {
+          "t": "het juiste antwoord: €51,14, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1
        }
       ],
       "uitw": [
@@ -2970,24 +3009,24 @@
       "v": "Bereken het totaal van de bijschrijvingen. Bereken ook het totaal van de afschrijvingen.",
       "velden": [
        {
-        "type": "num",
-        "ans": [
-         565.2
+        "type": "open",
+        "p": 2,
+        "label": "Berekening en antwoord: totaal bij en totaal af",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Mila is 19 jaar. Zij kijkt op 31 oktober in haar bank-app. Haar saldo is dan €96,30. Dit zijn de bij- en afschrijvingen vanaf 25 oktober. Rond af op 2 decimalen. Bereken het totaal van de bijschrijvingen. Bereken ook het totaal van de afschrijvingen. Schrijf de berekening en het antwoord op.",
+        "model": "Bij: 540,25 + 24,95 = €565,20 Af: 18,50 + 12,99 + 63,47 + 35,00 = €129,96",
+        "g": [
+         {
+          "t": "het juiste antwoord voor totaal bij: €565,20, met een berekening",
+          "p": 1
+         },
+         {
+          "t": "het juiste antwoord voor totaal af: €129,96, met een berekening",
+          "p": 1
+         }
         ],
-        "p": 1,
-        "eenh": "€",
-        "tol": 0.005,
-        "label": "Totaal bij"
-       },
-       {
-        "type": "num",
-        "ans": [
-         129.96
-        ],
-        "p": 1,
-        "eenh": "€",
-        "tol": 0.005,
-        "label": "Totaal af"
+        "h": [],
+        "een": 1
        }
       ],
       "uitw": [
@@ -3000,15 +3039,20 @@
       "v": "Mila stond rood vlak voordat haar loon op 25 oktober binnenkwam. Bereken hoeveel euro zij toen rood stond. Vul het bedrag in zonder minteken.",
       "velden": [
        {
-        "type": "num",
-        "ans": [
-         338.94
-        ],
+        "type": "open",
         "p": 1,
-        "eenh": "€",
-        "tol": 0.005,
-        "label": "Rood vóór het loon",
-        "abs": true
+        "label": "Berekening en antwoord: rood vóór het loon",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Mila is 19 jaar. Zij kijkt op 31 oktober in haar bank-app. Haar saldo is dan €96,30. Dit zijn de bij- en afschrijvingen vanaf 25 oktober. Rond af op 2 decimalen. Mila stond rood vlak voordat haar loon op 25 oktober binnenkwam. Bereken hoeveel euro zij toen rood stond. Vul het bedrag in zonder minteken. Schrijf de berekening en het antwoord op.",
+        "model": "Oud saldo = nieuw saldo − bij + af 96,30 − 565,20 + 129,96 = −€338,94 Mila stond €338,94 rood.",
+        "g": [
+         {
+          "t": "het juiste antwoord: €338,94 (met of zonder minteken), met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1
        }
       ],
       "uitw": [
@@ -3096,29 +3140,24 @@
       "velden": [
        {
         "type": "open",
-        "nr": "3-4a",
-        "p": 1,
-        "label": "Schrijf hier je berekening",
-        "ph": "Schrijf hier je berekening",
-        "v": "Lisa zet €5.000 op een spaardeposito tegen 3,2% enkelvoudige rente per jaar, voor 10 jaar. Bereken hoeveel geld zij na 10 jaar heeft. Schrijf de berekening op.",
-        "model": "(3,2 : 100) × 5.000 = 160 per jaar; 160 × 10 = 1.600; 5.000 + 1.600 = 6.600",
+        "p": 2,
+        "label": "Berekening en antwoord: eindbedrag Lisa",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Lisa zet €5.000 op een spaardeposito tegen 3,2% enkelvoudige rente per jaar, voor 10 jaar. Bereken hoeveel geld zij na 10 jaar heeft. Schrijf de berekening en het antwoord op.",
+        "model": "(3,2 : 100) × 5.000 = 160 per jaar; 160 × 10 = 1.600; 5.000 + 1.600 = 6.600. Antwoord: €6.600,00",
         "g": [
          {
           "t": "een juiste berekening met de goede getallen",
           "p": 1
+         },
+         {
+          "t": "het juiste antwoord: €6.600,00",
+          "p": 1
          }
         ],
-        "h": []
-       },
-       {
-        "type": "num",
-        "ans": [
-         6600.0
-        ],
-        "p": 1,
-        "eenh": "€",
-        "tol": 0.005,
-        "label": "Eindbedrag Lisa"
+        "h": [],
+        "een": 1,
+        "nr": "3-4a"
        }
       ],
       "uitw": [
@@ -3133,29 +3172,24 @@
       "velden": [
        {
         "type": "open",
-        "nr": "3-4b",
-        "p": 1,
-        "label": "Schrijf hier je berekening",
-        "ph": "Schrijf hier je berekening",
-        "v": "Omar zet €5.000 op een spaarrekening met 2,7% samengestelde rente per jaar, voor 10 jaar. Bereken hoeveel geld hij na 10 jaar heeft. Schrijf de berekening op.",
-        "model": "5.000 × (1,027 ^ 10) = 6.526,41",
+        "p": 2,
+        "label": "Berekening en antwoord: eindbedrag Omar",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Omar zet €5.000 op een spaarrekening met 2,7% samengestelde rente per jaar, voor 10 jaar. Bereken hoeveel geld hij na 10 jaar heeft. Schrijf de berekening en het antwoord op.",
+        "model": "5.000 × (1,027 ^ 10) = 6.526,41. Antwoord: €6.526,41",
         "g": [
          {
           "t": "een juiste berekening met de goede getallen",
           "p": 1
+         },
+         {
+          "t": "het juiste antwoord: €6.526,41 (een paar cent verschil door afronden is ook goed)",
+          "p": 1
          }
         ],
-        "h": []
-       },
-       {
-        "type": "num",
-        "ans": [
-         6526.41
-        ],
-        "p": 1,
-        "eenh": "€",
-        "tol": 0.01,
-        "label": "Eindbedrag Omar"
+        "h": [],
+        "een": 1,
+        "nr": "3-4b"
        }
       ],
       "uitw": [
@@ -3177,14 +3211,20 @@
         "label": "Het meeste geld heeft"
        },
        {
-        "type": "num",
-        "ans": [
-         73.59
-        ],
+        "type": "open",
         "p": 1,
-        "eenh": "€",
-        "tol": 0.02,
-        "label": "Verschil"
+        "label": "Berekening en antwoord: verschil",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Lisa en Omar krijgen allebei €5.000. Lisa zet het geld 10 jaar op een spaardeposito tegen 3,2% enkelvoudige rente per jaar. Omar zet het 10 jaar op een spaarrekening met 2,7% samengestelde rente per jaar. Rond tussendoor niet af. Wie heeft na 10 jaar het meeste geld? Bereken ook het verschil. Reken met je antwoorden van vraag a en b. Schrijf de berekening en het antwoord op.",
+        "model": "Lisa: 6.600,00 − 6.526,41 = €73,59 meer.",
+        "g": [
+         {
+          "t": "het juiste antwoord: €73,59 (een paar cent verschil door afronden is ook goed), met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1
        }
       ],
       "uitw": [
@@ -3235,29 +3275,24 @@
       "velden": [
        {
         "type": "open",
-        "nr": "3-5a",
-        "p": 1,
-        "label": "Schrijf hier je berekening",
-        "ph": "Schrijf hier je berekening",
-        "v": "Noa zet €9.400 op een spaarrekening met 3,1% samengestelde rente per jaar. Bereken hoeveel geld er na 12 jaar op de rekening staat. Schrijf de berekening op.",
-        "model": "9.400 × (1,031 ^ 12) = 13.559,13",
+        "p": 2,
+        "label": "Berekening en antwoord: eindbedrag",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Noa zet €9.400 op een spaarrekening met 3,1% samengestelde rente per jaar. Bereken hoeveel geld er na 12 jaar op de rekening staat. Schrijf de berekening en het antwoord op.",
+        "model": "9.400 × (1,031 ^ 12) = 13.559,13. Antwoord: €13.559,13",
         "g": [
          {
           "t": "een juiste berekening met de goede getallen",
           "p": 1
+         },
+         {
+          "t": "het juiste antwoord: €13.559,13 (een paar cent verschil door afronden is ook goed)",
+          "p": 1
          }
         ],
-        "h": []
-       },
-       {
-        "type": "num",
-        "ans": [
-         13559.13
-        ],
-        "p": 1,
-        "eenh": "€",
-        "tol": 0.01,
-        "label": "Eindbedrag"
+        "h": [],
+        "een": 1,
+        "nr": "3-5a"
        }
       ],
       "uitw": [
@@ -3271,29 +3306,24 @@
       "velden": [
        {
         "type": "open",
-        "nr": "3-5b",
-        "p": 1,
-        "label": "Schrijf hier je berekening",
-        "ph": "Schrijf hier je berekening",
-        "v": "Noa zet €9.400 op de bank. Na 12 jaar staat er €13.559,13. Bereken hoeveel procent de rente van 12 jaar is van het bedrag dat zij op de rekening zette. Schrijf de berekening op.",
-        "model": "13.559,13 − 9.400 = 4.159,13; (4.159,13 : 9.400) × 100 = 44,2",
+        "p": 2,
+        "label": "Berekening en antwoord: rente in procenten",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Noa zet €9.400 op de bank. Na 12 jaar staat er €13.559,13. Bereken hoeveel procent de rente van 12 jaar is van het bedrag dat zij op de rekening zette. Schrijf de berekening en het antwoord op.",
+        "model": "13.559,13 − 9.400 = 4.159,13; (4.159,13 : 9.400) × 100 = 44,2. Antwoord: 44,2%",
         "g": [
          {
           "t": "een juiste berekening met de goede getallen",
           "p": 1
+         },
+         {
+          "t": "het juiste antwoord: 44,2%",
+          "p": 1
          }
         ],
-        "h": []
-       },
-       {
-        "type": "num",
-        "ans": [
-         44.2
-        ],
-        "p": 1,
-        "eenh": "%",
-        "tol": 0.05,
-        "label": "Rente in procenten"
+        "h": [],
+        "een": 1,
+        "nr": "3-5b"
        }
       ],
       "uitw": [
@@ -3345,29 +3375,24 @@
       "velden": [
        {
         "type": "open",
-        "nr": "3-6a",
-        "p": 1,
-        "label": "Schrijf hier je berekening",
-        "ph": "Schrijf hier je berekening",
-        "v": "Familie Bakker leent €12.500. Zij betaalt 48 maanden lang €305,16 per maand. Bereken de kredietkosten. Schrijf de berekening op.",
-        "model": "(48 × 305,16) − 12.500 = 14.647,68 − 12.500 = 2.147,68",
+        "p": 2,
+        "label": "Berekening en antwoord: kredietkosten 48 maanden",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Familie Bakker leent €12.500. Zij betaalt 48 maanden lang €305,16 per maand. Bereken de kredietkosten. Schrijf de berekening en het antwoord op.",
+        "model": "(48 × 305,16) − 12.500 = 14.647,68 − 12.500 = 2.147,68. Antwoord: €2.147,68",
         "g": [
          {
           "t": "een juiste berekening met de goede getallen",
           "p": 1
+         },
+         {
+          "t": "het juiste antwoord: €2.147,68",
+          "p": 1
          }
         ],
-        "h": []
-       },
-       {
-        "type": "num",
-        "ans": [
-         2147.68
-        ],
-        "p": 1,
-        "eenh": "€",
-        "tol": 0.005,
-        "label": "Kredietkosten 48 maanden"
+        "h": [],
+        "een": 1,
+        "nr": "3-6a"
        }
       ],
       "uitw": [
@@ -3380,29 +3405,24 @@
       "velden": [
        {
         "type": "open",
-        "nr": "3-6b",
-        "p": 1,
-        "label": "Schrijf hier je berekening",
-        "ph": "Schrijf hier je berekening",
-        "v": "Familie Bakker leent €12.500. Bij 48 maanden zijn de kredietkosten €2.147,68. Bij 72 maanden is het termijnbedrag €219,17 per maand. Bereken hoeveel euro de familie meer aan kredietkosten betaalt bij 72 maanden. Schrijf de berekening op.",
-        "model": "(72 × 219,17) − 12.500 = 3.280,24; 3.280,24 − 2.147,68 = 1.132,56",
+        "p": 2,
+        "label": "Berekening en antwoord: meer kredietkosten",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Familie Bakker leent €12.500. Bij 48 maanden zijn de kredietkosten €2.147,68. Bij 72 maanden is het termijnbedrag €219,17 per maand. Bereken hoeveel euro de familie meer aan kredietkosten betaalt bij 72 maanden. Schrijf de berekening en het antwoord op.",
+        "model": "(72 × 219,17) − 12.500 = 3.280,24; 3.280,24 − 2.147,68 = 1.132,56. Antwoord: €1.132,56",
         "g": [
          {
           "t": "een juiste berekening met de goede getallen",
           "p": 1
+         },
+         {
+          "t": "het juiste antwoord: €1.132,56",
+          "p": 1
          }
         ],
-        "h": []
-       },
-       {
-        "type": "num",
-        "ans": [
-         1132.56
-        ],
-        "p": 1,
-        "eenh": "€",
-        "tol": 0.005,
-        "label": "Meer kredietkosten"
+        "h": [],
+        "een": 1,
+        "nr": "3-6b"
        }
       ],
       "uitw": [
@@ -3416,29 +3436,24 @@
       "velden": [
        {
         "type": "open",
-        "nr": "3-6c",
-        "p": 1,
-        "label": "Schrijf hier je berekening",
-        "ph": "Schrijf hier je berekening",
-        "v": "Familie Bakker leent €12.500. Bij 72 maanden zijn de kredietkosten €3.280,24. Bereken hoeveel procent de kredietkosten zijn van het geleende bedrag. Schrijf de berekening op.",
-        "model": "(3.280,24 : 12.500) × 100 = 26,2",
+        "p": 2,
+        "label": "Berekening en antwoord: kredietkosten in procenten",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Familie Bakker leent €12.500. Bij 72 maanden zijn de kredietkosten €3.280,24. Bereken hoeveel procent de kredietkosten zijn van het geleende bedrag. Schrijf de berekening en het antwoord op.",
+        "model": "(3.280,24 : 12.500) × 100 = 26,2. Antwoord: 26,2%",
         "g": [
          {
           "t": "een juiste berekening met de goede getallen",
           "p": 1
+         },
+         {
+          "t": "het juiste antwoord: 26,2%",
+          "p": 1
          }
         ],
-        "h": []
-       },
-       {
-        "type": "num",
-        "ans": [
-         26.2
-        ],
-        "p": 1,
-        "eenh": "%",
-        "tol": 0.05,
-        "label": "Kredietkosten in procenten"
+        "h": [],
+        "een": 1,
+        "nr": "3-6c"
        }
       ],
       "uitw": [
@@ -3659,29 +3674,24 @@
       "velden": [
        {
         "type": "open",
-        "nr": "3-9a",
-        "p": 1,
-        "label": "Schrijf hier je berekening",
-        "ph": "Schrijf hier je berekening",
-        "v": "Ayoub koopt 60 aandelen voor €18,50 per aandeel en verkoopt ze een jaar later voor €23,10 per aandeel. Bereken zijn koerswinst in euro's. Schrijf de berekening op.",
-        "model": "(23,10 − 18,50) × 60 = 276",
+        "p": 2,
+        "label": "Berekening en antwoord: koerswinst",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Ayoub koopt 60 aandelen voor €18,50 per aandeel en verkoopt ze een jaar later voor €23,10 per aandeel. Bereken zijn koerswinst in euro's. Schrijf de berekening en het antwoord op.",
+        "model": "(23,10 − 18,50) × 60 = 276. Antwoord: €276,00",
         "g": [
          {
           "t": "een juiste berekening met de goede getallen",
           "p": 1
+         },
+         {
+          "t": "het juiste antwoord: €276,00",
+          "p": 1
          }
         ],
-        "h": []
-       },
-       {
-        "type": "num",
-        "ans": [
-         276.0
-        ],
-        "p": 1,
-        "eenh": "€",
-        "tol": 0.005,
-        "label": "Koerswinst"
+        "h": [],
+        "een": 1,
+        "nr": "3-9a"
        }
       ],
       "uitw": [
@@ -3693,14 +3703,20 @@
       "v": "Bereken hoeveel Ayoub in totaal heeft verdiend: de koerswinst en het dividend van alle 60 aandelen samen.",
       "velden": [
        {
-        "type": "num",
-        "ans": [
-         315.0
-        ],
+        "type": "open",
         "p": 1,
-        "eenh": "€",
-        "tol": 0.005,
-        "label": "Totaal verdiend"
+        "label": "Berekening en antwoord: totaal verdiend",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Ayoub koopt 60 aandelen voor €18,50 per aandeel. In dat jaar krijgt hij €0,65 dividend per aandeel. Na een jaar verkoopt hij de aandelen voor €23,10 per aandeel. Bereken hoeveel Ayoub in totaal heeft verdiend: de koerswinst en het dividend van alle 60 aandelen samen. Schrijf de berekening en het antwoord op.",
+        "model": "Dividend: 0,65 × 60 = €39,00 276 + 39 = €315,00",
+        "g": [
+         {
+          "t": "het juiste antwoord: €315,00, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1
        }
       ],
       "uitw": [
@@ -3714,29 +3730,24 @@
       "velden": [
        {
         "type": "open",
-        "nr": "3-9c",
-        "p": 1,
-        "label": "Schrijf hier je berekening",
-        "ph": "Schrijf hier je berekening",
-        "v": "Ayoub koopt 60 aandelen voor €18,50 per aandeel. Hij verdient in totaal €315. Bereken hoeveel procent dat is van zijn inleg. Schrijf de berekening op.",
-        "model": "60 × 18,50 = 1.110; (315 : 1.110) × 100 = 28,4",
+        "p": 2,
+        "label": "Berekening en antwoord: verdiend in procenten",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Ayoub koopt 60 aandelen voor €18,50 per aandeel. Hij verdient in totaal €315. Bereken hoeveel procent dat is van zijn inleg. Schrijf de berekening en het antwoord op.",
+        "model": "60 × 18,50 = 1.110; (315 : 1.110) × 100 = 28,4. Antwoord: 28,4%",
         "g": [
          {
           "t": "een juiste berekening met de goede getallen",
           "p": 1
+         },
+         {
+          "t": "het juiste antwoord: 28,4%",
+          "p": 1
          }
         ],
-        "h": []
-       },
-       {
-        "type": "num",
-        "ans": [
-         28.4
-        ],
-        "p": 1,
-        "eenh": "%",
-        "tol": 0.05,
-        "label": "Verdiend in procenten"
+        "h": [],
+        "een": 1,
+        "nr": "3-9c"
        }
       ],
       "uitw": [
@@ -3783,14 +3794,20 @@
       "v": "Yasmin koopt dollars van de bank. Bereken hoeveel dollar zij krijgt voor €600.",
       "velden": [
        {
-        "type": "num",
-        "ans": [
-         636.0
-        ],
+        "type": "open",
         "p": 1,
-        "eenh": "",
-        "tol": 0.005,
-        "label": "Dollar"
+        "label": "Berekening en antwoord: dollar",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Yasmin gaat naar Amerika. Zij wisselt €600 om naar dollars. De bank gebruikt de koersen in de tabel. Yasmin koopt dollars van de bank. Bereken hoeveel dollar zij krijgt voor €600. Schrijf de berekening en het antwoord op.",
+        "model": "Zij koopt dollars: €1 = 1,06 dollar. 600 × 1,06 = 636 dollar",
+        "g": [
+         {
+          "t": "het juiste antwoord: 636, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1
        }
       ],
       "uitw": [
@@ -3803,29 +3820,24 @@
       "velden": [
        {
         "type": "open",
-        "nr": "3-10b",
-        "p": 1,
-        "label": "Schrijf hier je berekening",
-        "ph": "Schrijf hier je berekening",
-        "v": "Yasmin heeft 636 dollar en geeft 548 dollar uit. De rest wisselt zij terug naar euro's. De bank rekent bij terugwisselen: €1 = 1,10 dollar. Bereken hoeveel euro zij terugkrijgt. Schrijf de berekening op.",
-        "model": "636 − 548 = 88 dollar; 88 : 1,10 = 80",
+        "p": 2,
+        "label": "Berekening en antwoord: terug in euro",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Yasmin heeft 636 dollar en geeft 548 dollar uit. De rest wisselt zij terug naar euro's. De bank rekent bij terugwisselen: €1 = 1,10 dollar. Bereken hoeveel euro zij terugkrijgt. Schrijf de berekening en het antwoord op.",
+        "model": "636 − 548 = 88 dollar; 88 : 1,10 = 80. Antwoord: €80,00",
         "g": [
          {
           "t": "een juiste berekening met de goede getallen",
           "p": 1
+         },
+         {
+          "t": "het juiste antwoord: €80,00",
+          "p": 1
          }
         ],
-        "h": []
-       },
-       {
-        "type": "num",
-        "ans": [
-         80.0
-        ],
-        "p": 1,
-        "eenh": "€",
-        "tol": 0.005,
-        "label": "Terug in euro"
+        "h": [],
+        "een": 1,
+        "nr": "3-10b"
        }
       ],
       "uitw": [
@@ -3894,12 +3906,12 @@
   {
    "n": 2,
    "min": 45,
-   "pts": 46
+   "pts": 45
   },
   {
    "n": 3,
    "min": 60,
-   "pts": 58
+   "pts": 54
   },
   {
    "n": 4,
