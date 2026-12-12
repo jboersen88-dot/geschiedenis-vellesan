@@ -84,6 +84,9 @@ h2.klein{font-family:var(--letter);font-size:13px;font-weight:800;letter-spacing
 .tricks span{color:var(--zacht)}
 .tricks i{font-style:normal;font-weight:800;color:var(--teal);font-size:13px;white-space:nowrap}
 .schakel{display:flex;align-items:center;gap:10px;min-height:44px;margin-top:10px;font-size:14px;font-weight:600;color:var(--zacht)}
+.schakels{display:flex;gap:20px;flex-wrap:wrap;margin-top:10px}
+.schakels .schakel{margin-top:0}
+.schakel.midden{justify-content:center;margin-top:4px}
 .schakel input{width:20px;height:20px;accent-color:var(--teal)}
 
 /* Vraag */

@@ -1,3 +1,10 @@
+## 2026-12-12 · Poederrit: board recht van achteren, en eigen muziek
+
+- **Board recht**: het board stond standaard schuin, dat maakte sturen lastig (opmerking van de docent). Nu wijst het board recht vooruit en zie je de snowboarder goed van achteren. In een bocht draait het board een klein beetje mee. De snowboarder is ook iets groter.
+- **Muziek**: een eigen elektronische beat (a-mineur, 120 tellen per minuut), die het spel zelf maakt met Web Audio. Geen muziekbestand en geen bestaand nummer, dus geen rechtenprobleem en niets extra te laden. De muziek wordt voller als je harder gaat, klinkt gedempt in de berghut en bij pauze, en stopt aan het eind van de rit. Schakelaar "Muziek" op het startscherm en in het pauzescherm; staat standaard aan. "Geluidjes" (de piepjes bij munten en tricks) staat apart en blijft standaard uit. De keuze wordt bewaard in de bestaande opslag (`gv-snowboard-v1`, nieuw veld `muziek`).
+
+Getest (Chromium): muziek speelt na "Start de rit", schakelaar in het pauzescherm zet hem uit en dat blijft bewaard; een rit op 375, 820 en 1280 px zonder consolefouten; de drie checks op 0. Een fragment van 20 seconden staat in de projectmap. Niet getest: hoe het klinkt op een iPad-speaker, en of Safari op de iPad de muziek pas start na de eerste tik (dat hoort zo).
+
 ## 2026-12-12 · Poederrit: nu in echte 3D, met een bredere piste en meer diepte
 
 De docent vond de eerste versie te vlak: hij miste het 3D-effect, de breedte en de diepte. Het beeld is opnieuw gebouwd.

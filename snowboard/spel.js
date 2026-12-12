@@ -23,8 +23,8 @@ function klem(v, a, b) { return v < a ? a : v > b ? b : v; }
 function mix(a, b, t) { return a + (b - a) * t; }
 
 // ---------------------------------------------------------------- opslag (alleen op dit apparaat)
-var data = { geluid: false, opdr: {}, sets: {} };
-try { var ruw = localStorage.getItem(SLEUTEL); if (ruw) { var d0 = JSON.parse(ruw); if (d0 && typeof d0 === 'object') { data.geluid = !!d0.geluid; data.opdr = d0.opdr || {}; data.sets = d0.sets || {}; } } } catch (e) {}
+var data = { geluid: false, muziek: true, opdr: {}, sets: {} };
+try { var ruw = localStorage.getItem(SLEUTEL); if (ruw) { var d0 = JSON.parse(ruw); if (d0 && typeof d0 === 'object') { data.geluid = !!d0.geluid; if (typeof d0.muziek === 'boolean') data.muziek = d0.muziek; data.opdr = d0.opdr || {}; data.sets = d0.sets || {}; } } } catch (e) {}
 function bewaar() { try { localStorage.setItem(SLEUTEL, JSON.stringify(data)); } catch (e) {} }
 function setData(id) { if (!data.sets[id]) data.sets[id] = { best: 0, ritten: 0, gezien: {}, fout: {} }; return data.sets[id]; }
 
@@ -67,6 +67,84 @@ function piep(f, duur, soort, vol, f2) {
     o.connect(g); g.connect(actx.destination); o.start(t); o.stop(t + duur + 0.02);
   } catch (e) {}
 }
+
+// ---------------------------------------------------------------- muziek
+// Eigen muziek, elke keer in de browser gemaakt met Web Audio: geen bestanden, geen bestaande nummers.
+// Rustige elektronische beat in a-mineur (Am, F, C, G), 120 tellen per minuut. Wordt voller als je harder gaat.
+var MZ = { aan: false, ctx: null, uit: null, filter: null, ruis: null, klok: 0, stap: 0, volgende: 0, intens: 0 };
+var BPM = 120, ZESTIENDE = 60 / BPM / 4;
+var AKKOORD = [[57, 60, 64], [53, 57, 60], [48, 52, 55], [55, 59, 62]];   // Am, F, C, G (midi)
+var BAS = [45, 41, 36, 43];
+var ARP = [0, 1, 2, 1, 2, 0, 1, 2];
+function hz(m) { return 440 * Math.pow(2, (m - 69) / 12); }
+function mzCtx() {
+  if (MZ.ctx) return MZ.ctx;
+  var AC = window.AudioContext || window.webkitAudioContext; if (!AC) return null;
+  try { MZ.ctx = actx || new AC(); actx = MZ.ctx; } catch (e) { return null; }
+  var x = MZ.ctx;
+  MZ.uit = x.createGain(); MZ.uit.gain.value = 0;
+  MZ.filter = x.createBiquadFilter(); MZ.filter.type = 'lowpass'; MZ.filter.frequency.value = 18000;
+  var comp = x.createDynamicsCompressor(); comp.threshold.value = -16; comp.ratio.value = 4;
+  MZ.uit.connect(MZ.filter); MZ.filter.connect(comp); comp.connect(x.destination);
+  var n = x.sampleRate, buf = x.createBuffer(1, n, n), d = buf.getChannelData(0);
+  for (var i = 0; i < n; i++) d[i] = Math.random() * 2 - 1;
+  MZ.ruis = buf;
+  return x;
+}
+function noot(t, f, duur, soort, vol, filt, glijNaar) {
+  var x = MZ.ctx, o = x.createOscillator(), g = x.createGain();
+  o.type = soort; o.frequency.setValueAtTime(f, t); if (glijNaar) o.frequency.exponentialRampToValueAtTime(glijNaar, t + duur);
+  g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + 0.008); g.gain.exponentialRampToValueAtTime(0.0001, t + duur);
+  if (filt) { var b = x.createBiquadFilter(); b.type = 'lowpass'; b.frequency.setValueAtTime(filt, t); b.frequency.exponentialRampToValueAtTime(Math.max(120, filt * 0.25), t + duur); o.connect(b); b.connect(g); }
+  else o.connect(g);
+  g.connect(MZ.uit); o.start(t); o.stop(t + duur + 0.05);
+}
+function tik(t, duur, vol, soort, freq) {
+  var x = MZ.ctx, s = x.createBufferSource(), b = x.createBiquadFilter(), g = x.createGain();
+  s.buffer = MZ.ruis; b.type = soort; b.frequency.value = freq; if (soort === 'bandpass') b.Q.value = 0.9;
+  g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(0.0001, t + duur);
+  s.connect(b); b.connect(g); g.connect(MZ.uit); s.start(t, Math.random() * 0.5); s.stop(t + duur + 0.02);
+}
+function mzStap(t, s) {
+  var maat = Math.floor(s / 16) % 4, i = s % 16, ak = AKKOORD[maat], vol = MZ.intens, deel = Math.floor(s / 64) % 4;
+  // kick op elke tel, clap op 2 en 4
+  if (i % 4 === 0) noot(t, 150, 0.32, 'sine', 0.9, 0, 42);
+  if (i === 4 || i === 12) { tik(t, 0.16, 0.32, 'bandpass', 1500); tik(t + 0.012, 0.12, 0.2, 'bandpass', 2300); }
+  // hi-hats: halve tellen, bij vaart ook zestienden
+  if (i % 4 === 2) tik(t, 0.06, 0.16, 'highpass', 8000);
+  else if (vol > 0.45 && i % 2 === 1) tik(t, 0.03, 0.07, 'highpass', 9500);
+  // bas: pompend op de achtste noten tussen de kicks
+  if (i % 4 === 2 || (i % 4 === 3 && vol > 0.3)) noot(t, hz(BAS[maat]), ZESTIENDE * 1.6, 'sawtooth', 0.22, 700 + vol * 700);
+  if (i === 0) noot(t, hz(BAS[maat] - 12), ZESTIENDE * 3, 'sine', 0.35);
+  // akkoord: zachte stoot op tel 1 en de "en" van 3
+  if (i === 0 || i === 10) ak.forEach(function (m, k) { noot(t + k * 0.004, hz(m), ZESTIENDE * (i === 0 ? 7 : 5), 'sawtooth', 0.045, 2200); noot(t, hz(m) * 1.004, ZESTIENDE * (i === 0 ? 7 : 5), 'square', 0.02, 1600); });
+  // arpeggio: hoog en helder, alleen in het tweede en vierde deel of bij vaart
+  if ((deel % 2 === 1 || vol > 0.6) && i % 2 === 0) noot(t, hz(ak[ARP[(i / 2) % 8]] + 12), ZESTIENDE * 1.8, 'triangle', 0.1, 5000);
+  // overgang na elke vier maten: korte roffel
+  if (s % 64 >= 60) tik(t, 0.08, 0.12 + (s % 64 - 60) * 0.04, 'bandpass', 900 + (s % 64 - 60) * 500);
+}
+function mzLoop() {
+  if (!MZ.aan || !MZ.ctx) return;
+  var nu = MZ.ctx.currentTime;
+  if (MZ.volgende < nu) MZ.volgende = nu + 0.05;
+  while (MZ.volgende < nu + 0.12) { mzStap(MZ.volgende, MZ.stap); MZ.stap++; MZ.volgende += ZESTIENDE; }
+}
+function mzZet(volume, helder) {        // volume 0..1, helder: 1 = open, 0 = gedempt (berghut, pauze)
+  if (!MZ.ctx) return;
+  var t = MZ.ctx.currentTime;
+  MZ.uit.gain.cancelScheduledValues(t); MZ.uit.gain.setTargetAtTime(volume * 0.5, t, 0.25);
+  MZ.filter.frequency.cancelScheduledValues(t); MZ.filter.frequency.setTargetAtTime(helder ? 18000 : 650, t, 0.3);
+}
+function muziekStart() {
+  if (!data.muziek) return;
+  var x = mzCtx(); if (!x) return;
+  try { if (x.state === 'suspended') x.resume(); } catch (e) {}
+  if (!MZ.aan) { MZ.aan = true; MZ.stap = 0; MZ.volgende = x.currentTime + 0.08; clearInterval(MZ.klok); MZ.klok = setInterval(mzLoop, 25); }
+  mzZet(1, true);
+}
+function muziekStop() { if (!MZ.aan) return; MZ.aan = false; clearInterval(MZ.klok); mzZet(0, false); }
+function muziekDemp() { if (MZ.aan) mzZet(0.55, false); }
+function muziekOpen() { if (MZ.aan) mzZet(1, true); else muziekStart(); }
 
 // ---------------------------------------------------------------- wereld
 var zaad = 1;
@@ -337,7 +415,7 @@ function stap(dt) {
 
   // energie
   spel.energie -= INST.energieVerbruik * dt;
-  ST.meter = R.z / METER;
+  ST.meter = R.z / METER; MZ.intens = klem((R.v - 650) / 800, 0, 1);
   if (spel.energie <= 0 && R.grond && R.val <= 0) { spel.energie = 0; einde('Je energie is op'); return; }
 
   // deeltjes
@@ -486,7 +564,7 @@ function rots3(x, y, z, s, n, K) {
 }
 
 // de snowboarder in 3D: dezelfde gewrichten als in de 2D-versie, nu als ronde staven
-var RS = 1.3;
+var RS = 1.5;
 function rijder3() {
   var hurk = klem(R.hurk, 0, 1), g = R.grabNu, been = 0, lp = R.pitch, a;
   if (g === 'indy') hurk = 0.85; else if (g === 'method') { hurk = 0.6; been = -0.75; } else if (g === 'raket') { hurk = 0.1; been = 0.8; }
@@ -777,7 +855,7 @@ function gewricht(naam, x, y, z, lijfPitch) {
   var x1 = x * cl + y * sl, y1 = -x * sl + y * cl;
   var draai = gl ? 34 * RS : 34, cp = Math.cos(lijfPitch), sp = Math.sin(lijfPitch), yy = y1 - draai;
   var z2 = z * cp - yy * sp, y2 = draai + yy * cp + z * sp;
-  var yw = R.yaw + (R.rail ? 0 : 0.5 - R.lean * 0.5), cy = Math.cos(yw), sy = Math.sin(yw);
+  var yw = R.yaw + (R.rail ? 0 : -R.lean * 0.18), cy = Math.cos(yw), sy = Math.sin(yw);
   var x3 = x1 * cy + z2 * sy, z3 = -x1 * sy + z2 * cy;
   if (gl) { J[naam] = { X: R.x + x3, Y: R.y + y2 + 2, Z: R.z + z3 }; return; }
   pr(R.x + x3, R.y + y2 + 2, R.z + z3);
@@ -928,7 +1006,7 @@ function kiesVragen(n) {
 }
 function toon(id) { ['schermStof', 'schermStart', 'schermVraag', 'schermPauze', 'schermEind'].forEach(function (s) { $(s).hidden = s !== id; }); $('hud').hidden = !(staat === 'spel' || staat === 'vraag' || staat === 'pauze'); }
 function vragenStart() {
-  staat = 'vraag'; losAlles(); hut.lijst = kiesVragen(INST.vragenPerHut); hut.i = 0; hut.fout = 0;
+  staat = 'vraag'; losAlles(); muziekDemp(); hut.lijst = kiesVragen(INST.vragenPerHut); hut.i = 0; hut.fout = 0;
   piep(440, 0.25, 'sine', 0.06, 660); toon('schermVraag'); vraagToon();
 }
 function vraagToon() {
@@ -966,7 +1044,7 @@ $('bVerder').addEventListener('click', function () {
   hut.i++;
   if (hut.i < hut.lijst.length) { vraagToon(); return; }
   spel.foutloosRij = hut.fout ? 0 : spel.foutloosRij + 1; ST.foutloos = Math.max(ST.foutloos, spel.foutloosRij);
-  spel.etappe++; staat = 'spel'; R.veilig = 1.2; laatste = 0; toon(''); cv.focus(); tip('', 'Etappe ' + spel.etappe + '. Het gaat steeds sneller!');
+  spel.etappe++; staat = 'spel'; R.veilig = 1.2; laatste = 0; toon(''); cv.focus(); muziekOpen(); tip('', 'Etappe ' + spel.etappe + '. Het gaat steeds sneller!');
 });
 
 // ---------------------------------------------------------------- schermen
@@ -988,12 +1066,12 @@ function startScherm() {
     i.addEventListener('change', function () { HOOFDSTUK = h; }); l.appendChild(i); l.appendChild(s); fs.appendChild(l);
   });
   fs.hidden = hs.length < 2;
-  $('sGeluid').checked = data.geluid;
+  $('sGeluid').checked = data.geluid; $('sMuziek').checked = data.muziek;
   toon('schermStart');
 }
-function start() { ritNieuw(); staat = 'spel'; hudOud = {}; laatste = 0; toon(''); hud(); tip('begin', 'Stuur met Links en Rechts. Pak de munten!'); cv.focus(); }
+function start() { muziekStart(); ritNieuw(); staat = 'spel'; hudOud = {}; laatste = 0; toon(''); hud(); tip('begin', 'Stuur met Links en Rechts. Pak de munten!'); cv.focus(); }
 function einde(reden) {
-  staat = 'eind'; losAlles();
+  staat = 'eind'; losAlles(); muziekStop();
   var sd = setData(SET.id), score = Math.round(spel.score), record = score > sd.best && score > 0;
   sd.ritten++; if (record) sd.best = score; bewaar();
   $('eBoven').textContent = reden || 'Rit klaar'; $('eScore').textContent = score + ' punten';
@@ -1023,7 +1101,7 @@ function stofScherm() {
 }
 function laadSet(id, zetAdres) {
   if (!/^[a-z0-9]+$/.test(id)) { stofScherm(); return; }
-  var s = document.createElement('script'); s.src = 'vragen/' + id + '.js?v=20261212b';
+  var s = document.createElement('script'); s.src = 'vragen/' + id + '.js?v=20261212c';
   s.onload = function () {
     if (!window.SNOW_SET || window.SNOW_SET.id !== id || !window.SNOW_SET.vragen.length) { s.onerror(); return; }
     SET = window.SNOW_SET; HOOFDSTUK = '';
@@ -1043,11 +1121,14 @@ $('bOpnieuw').addEventListener('click', start);
 $('bNaarStart').addEventListener('click', startScherm);
 $('bAndereStof').addEventListener('click', function () { try { history.replaceState(null, '', location.pathname); } catch (e) {} stofScherm(); });
 $('sGeluid').addEventListener('change', function () { data.geluid = this.checked; bewaar(); piep(660, 0.12, 'sine', 0.06); });
-function pauze() { if (staat !== 'spel') return; staat = 'pauze'; losAlles(); toon('schermPauze'); $('bDoor').focus(); }
+function pauze() { if (staat !== 'spel') return; staat = 'pauze'; losAlles(); muziekDemp(); $('pMuziek').checked = data.muziek; toon('schermPauze'); $('bDoor').focus(); }
 $('bPauze').addEventListener('click', pauze);
-$('bDoor').addEventListener('click', function () { staat = 'spel'; laatste = 0; toon(''); cv.focus(); });
+$('bDoor').addEventListener('click', function () { staat = 'spel'; laatste = 0; toon(''); cv.focus(); muziekOpen(); });
+function zetMuziek(aan) { data.muziek = aan; bewaar(); $('sMuziek').checked = aan; $('pMuziek').checked = aan; if (!aan) muziekStop(); else if (staat === 'spel') muziekStart(); else if (staat === 'pauze') { muziekStart(); muziekDemp(); } }
+$('sMuziek').addEventListener('change', function () { zetMuziek(this.checked); });
+$('pMuziek').addEventListener('change', function () { zetMuziek(this.checked); });
 $('bStop').addEventListener('click', function () { einde('Rit gestopt'); });
-document.addEventListener('visibilitychange', function () { if (document.hidden) pauze(); });
+document.addEventListener('visibilitychange', function () { if (document.hidden) { pauze(); if (MZ.ctx) try { MZ.ctx.suspend(); } catch (e) {} } else if (MZ.ctx) { try { MZ.ctx.resume(); } catch (e) {} } });
 
 // ---------------------------------------------------------------- besturing
 var KNOPPEN = { kLinks: 'l', kRechts: 'r', kSpring: 'spring', kFlip: 'flip', kIndy: 'indy', kMethod: 'method' };
@@ -1096,5 +1177,5 @@ wereldNieuw(); genereer(6000);
 var gekozen = (location.search.match(/[?&]set=([a-z0-9]+)/) || [])[1];
 if (gekozen) laadSet(gekozen, false); else stofScherm();
 requestAnimationFrame(lus);
-window.__poederrit = { R: function () { return R; }, spel: function () { return spel; }, ST: function () { return ST; }, W: W, toets: toets, staat: function () { return staat; }, druk: druk };
+window.__poederrit = { MZ: MZ, mzStap: mzStap, R: function () { return R; }, spel: function () { return spel; }, ST: function () { return ST; }, W: W, toets: toets, staat: function () { return staat; }, druk: druk };
 })();
