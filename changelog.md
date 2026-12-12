@@ -12,6 +12,27 @@
 - Aantal vragen, antwoordvakken en punten zijn gelijk gebleven, dus een half gemaakte oefentoets blijft kloppen. Het beoordelingsplatform heeft de nieuwe versie van de vragen.
 
 Getest: `vragen.py`, `toetsen.py`, `bouw-toets.py j3h3`, `lesapp.py`, `maak-lesapp.py j3h3`, `bouw-oefen.py j3h3` en `bouw-racer.py j3h3` gebouwd; de drie checks op 0; de vier oefentoetsen ingevuld met de sleutel op 375 px (licht) en 820 px (donker): nergens "fout", geen horizontaal scrollen, geen consolefouten; Oefenlab en racer op 375 en 820 px zonder fouten. Niet getest: het nakijken van de open vragen door de AI (Worker niet bereikbaar vanuit de testomgeving).
+## 2026-12-12 · Poederrit: veeg-tricks lukken altijd, trick-knoppen weg op de iPad
+
+- **Nooit meer scheef landen door vegen**: een geveegde trick komt er alleen bij als hij nog voor de landing af kan. Veeg je te laat, dan hoor je een zacht tikje en krijg je één keer de tip "Veeg vroeg in je sprong". Zo kun je wild vegen zonder te vallen.
+- **Hobbeltjes**: op een bobbel ben je heel even los van de grond. Een veeg omhoog gaf daar eerst een mislukte flip. Nu telt een laag hobbeltje als grond: veeg omhoog is dan gewoon springen.
+- **iPad en telefoon**: de knoppen Indy, Method en Flip rechtsonder zijn weg. Daar staat nu een klein geheugensteuntje ("Veeg: ↑ spring · flip, ←→ 360, ↓ grab") boven de knop Spring. Op de laptop blijven alle knoppen en toetsen.
+- Een zacht geluidje bij elke geveegde trick.
+- Versie `?v=20261212i`.
+
+Getest (Chromium, iPad- en iPhone-emulatie, licht en donker): echte veegbewegingen op het scherm, acht combinaties (backflip, 360, 720, grab, cork, dubbele backflip, dubbele cork, vijf vegen achter elkaar): nul keer scheef geland. Vinger links vasthouden in de lucht stuurt bij (ongeveer 200 tot 250 eenheden opzij in een halve seconde). Geen horizontaal scrollen, geen consolefouten, de drie checks op 0. Niet getest op een echte iPad: dat doet de docent.
+
+## 2026-12-12 · Proef: een hero met diepte (twee lagen uit Gemini)
+
+Nano Banana 3 kan een los voorwerp met doorzichtige achtergrond maken. Daarmee is een proef gebouwd: `economie/proef-diepte.html`. De kamer en het koffertje van Prinsjesdag zijn twee losse lagen (`economie/img/foto/diepte/`). Bij scrollen en bij bewegen van de muis schuift het koffertje iets anders dan de kamer, zodat het beeld diepte krijgt. Bij het openen zoomt de kamer rustig in en komt het koffertje erbij. Alleen `transform` en `opacity`; met "minder beweging" aan staat alles stil.
+
+Erbij: één beeld uit Flow, `economie/img/foto/j4h5/se-overheid-belasting` (bureau met blauwe envelop, uitzicht op het Binnenhof), bedoeld als hero voor de SE over H5 en H6. In Flow is daarna alleen het schrift aangepast: het gekrabbel werd de kop "Te betalen belasting". Wat Flow kan staat in `docs/beelden-gemini.md`.
+
+Ook erbij: vijf beelden voor geschiedenis boekje 1 (`img/flow/b1-kinderwetje`, `b1-staking`, `b1-distributie`, `b1-nijverheid`, `b1-gloeilampen`), zonder tekst, mensen van achteren of op afstand. Ze zijn nog niet geplaatst. Het zijn verbeeldingen, geen historische foto's; de docent kijkt of kleding, machines en werkplaats kloppen met wat hij vertelt.
+
+De pagina is een proef en is nergens gelinkt. Ze is nog geen onderdeel van `economie.js`; dat komt pas als de docent het wil.
+
+Getest: 375, 820 en 1280 px, licht en donker, geen horizontaal scrollen, geen consolefouten, de drie checks op 0. Niet getest: op een echte iPad in Safari. Wat de docent moet controleren: of hij dit effect op de hoofdstukpagina's wil.
 
 ## 2026-12-12 · Vragenbank H3: geen twee bijna gelijke vragen bij "De bank"
 
@@ -29,6 +50,7 @@ Getest: `vragen.py` (240 vragen, alleen bank-2-05 veranderd), de drie checks op 
 - Versie `?v=20261212h`.
 
 Getest (Chromium): veeg-tricks geven nette landingen (cork, backflip, dubbele backflip); vinger rechts in de lucht stuurt bij zonder te draaien; pijltje links in de lucht draait en stuurt; echte veegbewegingen met iPad-emulatie komen aan; geen consolefouten; de drie checks op 0. Niet getest op een echte iPad: dat doet de docent.
+
 ## 2026-12-12 · Edu-Racer H3: gespeeld door een leerling-agent
 
 - **Wat**: een leerling-agent (Sonnet) speelde de Edu-Racer van H3 blind: de 57 korte vragen die je tijdens het racen krijgt, alle 59 rekenvragen en de 10 sorteersets (94 kaartjes). Alles klopte met de sleutel (210 van 210).

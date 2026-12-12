@@ -157,6 +157,16 @@ h2.klein{font-family:var(--letter);font-size:13px;font-weight:800;letter-spacing
   .smal-weg{display:none}
   .paneel{padding:22px 18px 20px;border-radius:22px}
 }
+/* iPad en telefoon: tricks doe je met vegen, dus geen trick-knoppen maar een kort geheugensteuntje */
+.veeg-hint{display:none}
+@media (pointer:coarse){
+  .knoppen.rechts{grid-template-columns:auto;grid-template-areas:"h" "s";justify-items:end}
+  #kIndy,#kMethod,#kFlip{display:none}
+  .knop.spring{width:96px}
+  .veeg-hint{grid-area:h;display:flex;flex-direction:column;gap:3px;padding:9px 12px;border-radius:14px;background:var(--knop);color:var(--knop-tekst);font-size:12px;font-weight:700;line-height:1.2;box-shadow:0 4px 14px rgba(23,51,44,.12);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);opacity:.92;pointer-events:none}
+  .veeg-hint b{font-family:var(--kop);font-size:13px}
+  .veeg-hint i{display:inline-block;min-width:24px;font-style:normal;color:var(--teal)}
+}
 @media (prefers-reduced-motion:reduce){
   .scherm,.paneel,.na{animation:none}
   *{transition-duration:.01ms!important}
