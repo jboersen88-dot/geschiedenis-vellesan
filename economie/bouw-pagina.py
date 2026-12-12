@@ -66,6 +66,14 @@ for p in C["pars"]:
 assert all(k in C["mat"] for k in C["extra"])
 sl = lambda f: json.load(open(os.path.join(OUT, "slides", f), encoding="utf-8")) if os.path.exists(os.path.join(OUT, "slides", f)) else {}
 pars = [dict(p, g=[], gi=[]) for p in C["pars"]]
+# antwoorden bij Check jezelf (12 dec 2026): <naam>/bron/check.json, zelfde volgorde als de vragen
+_cj = os.path.join(OUT, "bron", "check.json")
+if os.path.exists(_cj):
+    CHECK = json.load(open(_cj, encoding="utf-8"))
+    for p in pars:
+        if CHECK.get(p["id"]):
+            assert len(CHECK[p["id"]]) == len(p["q"]), p["id"]
+            p["a"] = CHECK[p["id"]]
 data = dict(key=C["key"], oefen=None, pars=pars, cards=[], films=C.get("films", []), mat=C["mat"], extra=C["extra"], deck=sl("deck.json"), steps=sl("steps.json"))
 os.makedirs(OUT, exist_ok=True)
 json.dump(data, open(os.path.join(OUT, "data.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))

@@ -1,0 +1,46 @@
+{
+ "5.1": [
+  "De vraag is alles wat mensen willen kopen.",
+  "Het aanbod is alles wat producenten te koop aanbieden.",
+  "Wordt een product duurder, dan neemt de vraag af.",
+  "Een concrete markt kun je bezoeken, zoals een winkel, een webshop of de weekmarkt. Een abstracte markt is alle vraag en aanbod samen, zoals de woningmarkt. Die kun je niet bezoeken.",
+  "Bij een tekort stijgt de vraag meer dan het aanbod. Dan stijgt de prijs.",
+  "Bij een overschot stijgt het aanbod meer dan de vraag. Dan daalt de prijs.",
+  "Sociale invloed komt van vrienden, familie en bekenden. Zij willen niets aan je verdienen. Commerciële invloed komt van fabrikanten en winkeliers, zij willen er wel aan verdienen.",
+  "Marketing is alles wat bedrijven doen om meer te verkopen. Reclame is de bekendste vorm.",
+  "Prijs, product, plaats en promotie."
+ ],
+ "5.2": [
+  "Een groothandel koopt goederen in grote hoeveelheden bij fabrieken en verkoopt ze door aan winkels.",
+  "De detailhandel zijn winkels die per klant een klein aantal producten aan consumenten verkopen, zoals een supermarkt of een webshop.",
+  "De inkoopprijs is de prijs die een winkelier betaalt voor een product dat hij later wil verkopen.",
+  "De brutowinstopslag is het bedrag dat de winkelier bij de inkoopprijs optelt. Daarmee betaalt hij zijn kosten en maakt hij winst.",
+  "Verkoopprijs = inkoopprijs + brutowinstopslag. Bijvoorbeeld € 40 + € 34 = € 74. Dit is de prijs zonder btw.",
+  "Concurrenten zijn bedrijven die in jouw omgeving dezelfde soort producten aanbieden.",
+  "Hoge huur, inrichting, verwarming en personeel.",
+  "Een webwinkel heeft minder kosten, bijvoorbeeld geen duur winkelpand. Daardoor kan de opslag lager zijn.",
+  "Verzendkosten en retouren."
+ ],
+ "5.3": [
+  "Btw is belasting over de toegevoegde waarde.",
+  "Exclusief btw is de prijs zonder btw: de verkoopprijs. Inclusief btw is de prijs met btw: dit betaalt de consument.",
+  "21% voor de meeste producten, zoals een fiets. 9% voor eten en drinken, boeken en medicijnen, zoals een brood.",
+  "Omzetbelasting.",
+  "De winkelier draagt de btw af aan de Belastingdienst.",
+  "De consumentenprijs is de prijs die de consument betaalt: de verkoopprijs plus de btw.",
+  "Consumentenprijs = verkoopprijs + btw. De btw is (btw-percentage : 100) × verkoopprijs. Bijvoorbeeld € 200 + € 42 = € 242.",
+  "121%. De verkoopprijs is 100% en de btw 21%.",
+  "Deel door 121 bij 21% btw (of door 109 bij 9%): (consumentenprijs : 121) × 100 = verkoopprijs. Bijvoorbeeld (€ 484 : 121) × 100 = € 400."
+ ],
+ "5.4": [
+  "De inkoopprijs is de prijs per product. De inkoopwaarde is het totale bedrag dat de winkelier betaalt voor de inkoop van zijn producten.",
+  "De afzet is het aantal producten dat je verkoopt.",
+  "De omzet is het geld dat je ontvangt door de verkoop. Omzet = afzet × verkoopprijs.",
+  "Brutowinst = omzet − inkoopwaarde. Bijvoorbeeld € 25.000 − € 10.000 = € 15.000.",
+  "Huur, loon, verzekering, energie en reclame.",
+  "De nettowinst is wat overblijft van de brutowinst na de bedrijfskosten. Nettowinst = brutowinst − bedrijfskosten.",
+  "Wat na de kosten overblijft, houdt de ondernemer zelf over. Dat is zijn inkomen.",
+  "Brutowinst is omzet − inkoopwaarde. Nettowinst is wat overblijft van de brutowinst na de bedrijfskosten.",
+  "De btw gaat naar de overheid, dus de ondernemer verdient er niets aan. De btw heeft geen gevolgen voor de winst."
+ ]
+}

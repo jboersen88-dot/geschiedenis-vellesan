@@ -185,6 +185,7 @@ De drie speurtochten hebben elk een eigen Cloudflare Worker (codes, pestkaarten,
 | `economie/bouw-oefen.py <map>` | `oefen.html` en `data.json` (de oefenomgeving) |
 | `economie/bouw-route.py <map>` | `route.json` voor Mijn route (indeling in `SPEC` in het script) |
 | `economie/<map>/bron/films.json` | extra filmpjes per paragraaf voor de leeromgeving: Drive-films (`film`) of een uitleg in klikstappen (`stappen`); `bouw-oefen.py` zet ze in `data.json` |
+| `economie/<map>/bron/check.json` | antwoorden bij Check jezelf per paragraaf (`{"6.1": [...]}`, zelfde volgorde als de vragen); `bouw-oefen.py` en `bouw-pagina.py` zetten ze als `a` in `data.json`. Een lege string: de site toont dan de passende begrippen |
 | `economie/bouw-toets.py <map>` | `toets.html` uit `bron/toetsen.json`. Instelling `bank` in `CONFIG`: toets op maat uit `<map>/vragenbank.json` (zie 6.4); `img`: eigen beeld in de hero |
 | `economie/vragenbank.py` + `economie/<map>/bron/vragen.py` | `economie/<map>/vragenbank.json`: vragen per onderwerp en per niveau (1, 2 en 3 sterren) voor de toets op maat. Rekenvragen komen uit generatoren met vaste seeds; het script controleert de regels uit CLAUDE.md. H3 jaar 3: `python3 -I economie/j3h3/bron/vragen.py` |
 | `economie/bouw-racer.py <map>` | `economie/<map>/racer.html` uit `economie/racer/sjabloon.html` en `<map>/bron/racer.json`. `bouw-oefen.py` zet dan vanzelf een tegel Edu-Racer bij de games (`#lab/racer`). H3 jaar 3: 149 vragen |
