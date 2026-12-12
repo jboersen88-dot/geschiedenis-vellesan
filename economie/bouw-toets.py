@@ -373,7 +373,7 @@ function bestand(){var naam=document.getElementById("lnaam").value.trim(),klas=d
 app.addEventListener("click",function(e){if(e.target.closest("#mkfile"))bestand();});
 function result(){
   var d=D[cur],a=st[cur],m=maxPts(cur);
-  var h='<a class="muted" href="#" id="home">← Andere toets kiezen</a><div class="card res fade" style="margin-top:16px"><div class="eyebrow">Je cijfer'+(d.ao.length?' (voorlopig, tot je de open vragen hebt nagekeken)':'')+'</div><div class="grade" id="gr">-</div><p><b id="pp">0</b> van <b>'+m+'</b> punten'+(d.mc.length?' · meerkeuze '+mcScore()+'/'+d.mc.length:'')+'</p><p class="muted" id="gm" style="margin:0"></p><p class="muted" style="font-size:14px;margin:10px 0 0">Cijfer = punten : '+m+' × 9 + 1.'+(d.maat?' De meerkeuze is nagekeken; bij de open vragen kijkt de AI mee en kun jij de vinkjes nog aanpassen.':d.mc.length?' Meerkeuze en rekenen zijn nagekeken met het nakijkblad'+(d.ao.length?'; bij de open vragen kijkt de AI mee en kun jij de vinkjes nog aanpassen':'')+'.':' Bedragen, procenten en keuzes zijn nagekeken met het nakijkblad van je docent; bij de uitlegvragen kijkt de AI mee en kun jij de vinkjes nog aanpassen.')+(d.rek.some(function(r){return r.delen.some(function(dl){return deelPts(r,dl).max>0;});})?' Foute rekenantwoorden: geef jezelf de punten die je berekening waard is.':'')+(d.maat?' De AI heeft deze vragen gemaakt. Klopt een vraag niet? Zeg het tegen je docent.':'')+'</p></div>'+ovzHtml()+(d.mc.length?'<h2>Meerkeuze nagekeken</h2>':'');
+  var h='<a class="muted" href="#" id="home">← Andere toets kiezen</a><div class="card res fade" style="margin-top:16px"><div class="eyebrow">Je cijfer'+(d.ao.length?' (voorlopig)':'')+'</div><div class="grade" id="gr">-</div><p><b id="pp">0</b> van <b>'+m+'</b> punten'+(d.mc.length?' · meerkeuze '+mcScore()+'/'+d.mc.length:'')+'</p><p class="muted" id="gm" style="margin:0"></p><p class="muted" style="font-size:14px;margin:10px 0 0">Cijfer = punten : '+m+' × 9 + 1.'+(d.maat?' De meerkeuze is nagekeken; bij de open vragen kijkt de AI mee en kun jij de vinkjes nog aanpassen.':d.mc.length?' Meerkeuze en rekenen zijn nagekeken met het nakijkblad'+(d.ao.length?'; bij de open vragen kijkt de AI mee en kun jij de vinkjes nog aanpassen':'')+'.':' Bedragen, procenten en keuzes zijn nagekeken met het nakijkblad van je docent; bij de uitlegvragen kijkt de AI mee en kun jij de vinkjes nog aanpassen.')+(d.rek.some(function(r){return r.delen.some(function(dl){return deelPts(r,dl).max>0;});})?' Foute rekenantwoorden: geef jezelf de punten die je berekening waard is.':'')+(d.maat?' De AI heeft deze vragen gemaakt. Klopt een vraag niet? Zeg het tegen je docent.':'')+'</p></div>'+ovzHtml()+(d.mc.length?'<h2>Meerkeuze nagekeken</h2>':'');
   d.mc.forEach(function(q,i){var ok=a.mc[i]===q.j;h+='<div class="card q"><div class="n">Vraag '+(i+1)+(ok?" · goed":(a.mc[i]==null?" · niet beantwoord":" · fout"))+'</div><p>'+esc(q.v)+'</p><div class="opts">';
     a.perm[i].forEach(function(oi,pos){var c=oi===q.j?" right":(a.mc[i]===oi?" wrong":"");h+='<div class="opt'+c+'" style="cursor:default"><span class="l">'+"ABCD"[pos]+'</span><span>'+esc(q.o[oi])+'</span></div>';});
     h+='</div>'+(q.u?'<div class="fb">'+esc(q.u)+'</div>':"")+'</div>';});
@@ -398,7 +398,7 @@ function cijferVan(k){var c=cur,g=null;try{cur=k;g=gradeOf(mcScore()+openScore()
 function tNaam(k){var d=D[k];if(!d)return "";var nm=d.t.replace(/^\d-ster\s+/,"");return __SE__&&/^Oefentoets \d+$/.test(nm)?nm.replace("Oefentoets","Oefen-SE"):cap(nm);}
 function tNiv(x){return '<em class="'+(x==="Verdieping"?"v":"b")+'">'+esc(x.toLowerCase())+'</em>';}
 function home(){
-  clearInterval(timer);cur=null;document.body.classList.remove("examen");
+  clearInterval(timer);cur=null;document.body.classList.remove("examen","ovz-open");
   var ks=Object.keys(D).filter(function(k){return k!=="maat"&&k!=="op";}),eerste=ks.filter(function(k){return !st[k];})[0],bezig=ks.filter(function(k){return st[k]&&!st[k].done;})[0],nu=bezig||eerste,mijn=persMijn();
   var h='<header class="thero"><div class="thero-img" aria-hidden="true"></div><div class="ttop"><a class="tbrand" href="../../index.html" aria-label="Meneer Boersen, naar de homepage">Meneer <span>Boersen</span></a><a class="tterug" href="__TERUG__">← __TERUGTX__</a></div>'
     +'<div class="thero-in"><div class="eyebrow">__CTX__</div><h1>__KOP__</h1><p>Maak de toets zonder boek. Je rekenmachine mag. De site kijkt meteen na.</p><ul class="tregels"><li>Zonder boek</li><li>Met klok</li><li>Direct nagekeken</li></ul>'
@@ -677,6 +677,7 @@ app.addEventListener("submit",function(e){if(e.target.id!=="tpf")return;e.preven
 HOME += PERS.replace("__PKEY__", _P["key"] if _P else "").replace("__PURL__", _P["map"] if _P else "").replace("__PPRE__", _P["pre"] if _P else "")
 PAGER = r"""/* ---------- één vraag tegelijk: Vorige, Volgende en een overzicht van alle vragen met Inleveren ---------- */
 function pqs(){return [].slice.call(app.querySelectorAll(".card.q"));}
+function pOpen(){return pqs().filter(function(c){return pAf(c)!=="af";}).length;}
 function pAf(c){var v=[].slice.call(c.querySelectorAll("input.num,textarea[data-o]")),g=[].slice.call(c.querySelectorAll(".opts,.stepper")),n=v.length+g.length,
   k=v.filter(function(x){return x.value.trim();}).length+g.filter(function(x){return x.querySelector('[aria-checked=true],[aria-pressed=true]');}).length;
   return !n||k===n?"af":k?"half":"";}
@@ -695,7 +696,7 @@ function pOvz(){var qs=pqs(),o=document.getElementById("tovz"),m=missing(),cur0=
   qs.forEach(function(c){c.classList.remove("toon");});var u=document.querySelector(".tuitleg");if(u)u.hidden=true;
   var d=document.getElementById("tdeel");if(d)d.textContent="Overzicht";document.body.classList.add("ovz-open");
   o.querySelector(".tovz-grid").innerHTML=qs.map(function(c,j){var s=pAf(c);return '<button type="button" class="tq '+s+(j===cur0?" hier":"")+'" data-pq="'+j+'" aria-label="Vraag '+(j+1)+(s==="af"?", beantwoord":s==="half"?", half beantwoord":", nog niet beantwoord")+'">'+(j+1)+'</button>';}).join("");
-  o.querySelector(".tovz-st").textContent=m?"Je hebt nog "+m+" antwoord"+(m>1?"en":"")+" open. Tik op een vraag om hem te maken.":"Je hebt alles beantwoord. Kijk het nog eens na, of lever in.";
+  var vn=pOpen();o.querySelector(".tovz-st").textContent=m?(vn?"Nog niet af: "+vn+" van de "+qs.length+" vragen. Tik op een vraag om hem te maken.":"Er staat nog een antwoord open. Tik op een vraag om hem na te kijken."):"Je hebt alles beantwoord. Kijk het nog eens na, of lever in.";
   o.hidden=false;window.scrollTo(0,0);o.focus({preventScroll:true});}
 app.addEventListener("click",function(e){if(!cur||!st[cur]||st[cur].done)return;
   var t=e.target.closest("#pv,#pvo,#pnr,[data-pq],#pterug");if(!t)return;var p=+st[cur].pos||0;
@@ -818,13 +819,25 @@ s = rep(s, """<div class="eyebrow" style="margin-top:18px">Oefentoets</div><h1>'
         """<header class="tkop"><div class="eyebrow">'+esc(tNaam(cur))+'</div><h1 id="tdeel"></h1><p class="muted tuitleg">'""")
 s = rep(s, """'</p>'+(d.mc.length?'<h2>Deel A · Meerkeuze</h2>':'')""", """'</p></header>'+(d.mc.length?'<h2>Deel A · Meerkeuze</h2>':'')""")
 s = rep(s, """h+='<div class="stick"><button class="btn" id="hand">Inleveren en nakijken</button></div>';""",
-        """h+='<section class="card tovz" id="tovz" tabindex="-1" hidden aria-labelledby="tdeel"><p class="tovz-st"></p><div class="tovz-grid"></div><p class="tovz-leg muted"><span class="tq af"></span>beantwoord <span class="tq half"></span>half <span class="tq"></span>nog open</p><div class="tovz-knop"><button class="btn ghost" type="button" id="pterug">← Terug naar de vraag</button><button class="btn" type="button" id="hand">Inleveren en nakijken</button></div></section>'
+        """h+='<section class="card tovz" id="tovz" tabindex="-1" hidden aria-labelledby="tdeel"><p class="tovz-st"></p><div class="tovz-grid"></div><p class="tovz-leg muted"><span class="tq af"></span>beantwoord <span class="tq half"></span>half <span class="tq"></span>nog open</p><div class="tovz-knop"><button class="btn ghost" type="button" id="pterug">← Terug naar de vraag</button><button class="btn" type="button" id="hand">Inleveren en nakijken</button><button class="btn ghost" type="button" id="home">Stoppen, later verder</button></div></section>'
     +'<nav class="stick tnav" aria-label="Vragen"><button class="btn ghost" type="button" id="pv"><i aria-hidden="true">←</i> Vorige</button><button class="tnr-k" type="button" id="pnr" aria-haspopup="true" title="Alle vragen"></button><button class="btn" type="button" id="pvo"></button></nav>';""")
 s = rep(s, "app.innerHTML=h;prog();clearInterval(timer);tick();timer=setInterval(tick,1000);",
         "app.innerHTML=h;document.body.classList.add(\"examen\");pager();prog();clearInterval(timer);tick();timer=setInterval(tick,1000);")
 s = rep(s, "function finish(){clearInterval(timer);", "function finish(){document.body.classList.remove(\"examen\",\"ovz-open\");clearInterval(timer);if(st[cur]&&!st[cur].done)st[cur].af=Date.now();")
 # melding bij inleveren (taalfout 'vraagen' uit het sjabloon)
-s = rep(s, '"Je hebt "+miss+" vraag"+(miss>1?"en":"")+" nog niet beantwoord. Toch inleveren?"', '"Je hebt nog "+miss+" antwoord"+(miss>1?"en":"")+" open. Toch inleveren?"')
+s = rep(s, '"Je hebt "+miss+" vraag"+(miss>1?"en":"")+" nog niet beantwoord. Toch inleveren?"', '(pqs().length&&pOpen()?"Nog niet af: "+pOpen()+" van de "+pqs().length+" vragen. Toch inleveren?":"Er staat nog een antwoord open. Toch inleveren?")')
+
+# donkere modus: kleine gekleurde tekst (labels, cijfer, meldingen) kreeg contrast van ongeveer 3:1. Lichtere tinten, alleen voor tekst.
+_i = s.index("</style>")
+s = s[:_i] + """/* tekstkleuren met genoeg contrast in licht en donker (12 dec 2026) */
+:root{--berry-t:#c2484d;--bad-t:#c0392b;--ok-t:#1d8a5a;--teal-t:#2f8f86}
+:root[data-theme=dark]{--berry-t:#ff8d90;--bad-t:#ff8a80;--ok-t:#6fd39b;--teal-t:#5cc4b9}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--berry-t:#ff8d90;--bad-t:#ff8a80;--ok-t:#6fd39b;--teal-t:#5cc4b9}}
+.eyebrow,.pk .go,.q .n,.tnu,.tster,.tbezig,#tpm{color:var(--berry-t)}
+.bar .t.low,.grade.bad,.leeg,.tbfout{color:var(--bad-t)}
+.pk.af .tnr,.tcijfer{color:var(--ok-t)}
+.tbcnt,.tbo em{color:var(--teal-t)}
+""" + s[_i:]
 
 # ---------- controle ----------
 for gone in ["Geschiedenis", "gv-toets", "HF[", "data/toetsen.js"]:
