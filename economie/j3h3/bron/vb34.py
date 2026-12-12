@@ -127,7 +127,7 @@ def beleggen(b):
     b.indeel("beleggen", 2, "Sparen of beleggen?", "Kies bij elke situatie: sparen of beleggen.", ["Sparen", "Beleggen"], [
         ("Rosa koopt 20 aandelen van een sportmerk.", 1),
         ("Emre zet €2.000 op een spaarrekening.", 0),
-        ("Een verzamelaar koopt een oude sportauto, omdat die later meer waard wordt.", 1),
+        ("Daan koopt een oude sportauto, omdat die later meer waard wordt.", 1),
         ("Zara zet haar geld 3 jaar vast op een spaardeposito.", 0),
         ("Iemand koopt een appartement om het later duurder te verkopen.", 1),
         ("Wout laat zijn geld op de bank staan voor een vaste rente.", 0)],

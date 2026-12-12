@@ -1,3 +1,17 @@
+## 2026-12-12 · H3: de verbeteringen van vandaag nagelopen door een nieuwe leerling-agent
+
+- **Wat**: een nieuwe leerling-agent (Sonnet) maakte blind alleen de vragen die vandaag zijn aangepast: 27 opgaven uit de vier oefentoetsen, 3 vragen uit de vragenbank, 7 onderdelen van het Oefenlab en 13 uit de Edu-Racer (197 antwoordvakken). Alle 152 gesloten antwoorden klopten en de 45 open antwoorden kwamen overeen met het nakijkmodel. De verbeteringen werken dus. Wat de agent nog onduidelijk vond, is aangepast:
+  - **Wisselkoers met twee koersen** (oefentoets 2 en 3 sterren): de vraag zegt nu "Zij koopt dus ponden van de bank" en "Zij verkoopt die ponden weer aan de bank" (bij dollars net zo). Zo weet je welke kolom van de tabel je neemt.
+  - **Bankafschrift van Mila** (3 sterren): "het saldo op 25 oktober" kon twee dingen zijn, vóór of na haar loon van die dag. Nu: "vlak voordat haar loon op 25 oktober binnenkwam".
+  - **De bank in het midden** (3 sterren): het woord "renteverschil" staat niet in de les; de les zegt "verschil in rente". De vraag zegt nu: "Gebruik de twee percentages."
+  - **Koerswinst** (3 sterren): de vraag legt het woord uit ("Die winst heet koerswinst"). In de Edu-Racer staat nu "de winst op de aandelen plus het dividend".
+  - **Geldfuncties** (2 sterren): "Jip rekent uit hoeveel euro hij nog nodig heeft" leek ook op sparen. Nu: "De fiets kost in de winkel €350" (rekenmiddel).
+  - **Sorteren sparen of beleggen** (Oefenlab en racer): "De waarde kan dalen" past ook bij spaargeld (koopkracht). Nu: "De koers kan dalen".
+  - **Edu-Racer**: korte vragen zijn echte vragen ("Meer rente, zelfde percentage?", "Spaargeld +1%, fiets +3%: koopkracht?"). Het foute antwoord "Rente kan niet dalen" was bij een spaardeposito half waar; nu "Spaarders krijgen dividend". In de sorteerset enkelvoudige of samengestelde rente zijn twee kaartjes weg die hetzelfde zeiden als een ander kaartje; er kwam een voorbeeld met getallen bij ("€1.000 met 2%: elk jaar €20 rente").
+  - **Vragenbank** beleggen-2-01: "Een verzamelaar koopt een oude sportauto" werd "Daan koopt een oude sportauto".
+- Aantal vragen, antwoordvakken en punten zijn gelijk gebleven, dus een half gemaakte oefentoets blijft kloppen. Het beoordelingsplatform heeft de nieuwe versie van de vragen.
+
+Getest: `vragen.py`, `toetsen.py`, `bouw-toets.py j3h3`, `lesapp.py`, `maak-lesapp.py j3h3`, `bouw-oefen.py j3h3` en `bouw-racer.py j3h3` gebouwd; de drie checks op 0; de vier oefentoetsen ingevuld met de sleutel op 375 px (licht) en 820 px (donker): nergens "fout", geen horizontaal scrollen, geen consolefouten; Oefenlab en racer op 375 en 820 px zonder fouten. Niet getest: het nakijken van de open vragen door de AI (Worker niet bereikbaar vanuit de testomgeving).
 ## 2026-12-12 · Poederrit: veeg-tricks lukken altijd, trick-knoppen weg op de iPad
 
 - **Nooit meer scheef landen door vegen**: een geveegde trick komt er alleen bij als hij nog voor de landing af kan. Veeg je te laat, dan hoor je een zacht tikje en krijg je één keer de tip "Veeg vroeg in je sprong". Zo kun je wild vegen zonder te vallen.
