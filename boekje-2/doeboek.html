@@ -137,7 +137,7 @@ function save(){try{localStorage.setItem(D.key,JSON.stringify(A));}catch(e){}}
 function L(i){return "ABCDEF"[i];}
 function sk(q,pi){return q.n+"_"+pi;}
 function norm(s){return String(s==null?"":s).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^a-z0-9]/g,"");}
-function num(s){s=String(s).trim().replace(/\s/g,"").replace(/[−–]/g,"-").replace(/^[€ƒ$]/,"").replace(/(procent|km|uur|gulden|cent|jaar|keer|dollar|meter|m|\$|€|ƒ|%)+$/i,"");
+function num(s){s=String(s).trim().replace(/\s/g,"").replace(/[−–]/g,"-").replace(/^[€ƒ$]/,"").replace(/(procent|km|uur|gulden|cent|jaar|keer|dollar|meter|miljard|miljoen|euro|werkenden|mensen|m|x|×|\$|€|ƒ|%)+$/i,"");
   if(/^-?\d{1,3}(\.\d{3})+(,\d+)?$/.test(s))s=s.replace(/\./g,"");s=s.replace(",",".");return /^-?\d+(\.\d+)?$/.test(s)?parseFloat(s):NaN;}
 /* k: getal · {r:[min,max]} · "tekst|tekst" (komt voor in antwoord) · [alternatieven] */
 function keyok(v,k){if(Array.isArray(k))return k.some(function(x){return keyok(v,x);});
@@ -284,7 +284,7 @@ $("copy").onclick=function(){var s=copyText(),b=$("copy");
 $("wis").onclick=function(){if(confirm("Alle antwoorden van dit doe-boek wissen van dit apparaat?")){A={};try{localStorage.removeItem(D.key);}catch(e){}cur=0;draw(true);}};
 function init(){
   D=window.DOEBOEK;document.title="Doe-boek H"+D.h+" · "+D.titel+" · Boekje 2";
-  $("eb").textContent="Boekje 2 · doe-boek · hoofdstuk "+D.h;$("h1").textContent=D.titel;$("hv").innerHTML="Hoofdvraag: <b>"+esc(D.hv)+"</b> Werk de blokken door, bij de dia’s van de PowerPoint.";
+  $("eb").textContent="Boekje 2 · doe-boek · hoofdstuk "+D.h;$("h1").textContent=D.titel;$("hv").innerHTML="Hoofdvraag: <b>"+esc(D.hv)+"</b> Werk de blokken door, bij de dia’s van de PowerPoint. <a href=\"app.html#H"+D.h+"\" style=\"color:inherit;font-weight:700\">Open de dia’s</a>";
   Q=D.vragen;Q.forEach(function(q){q.P=q.P||[q];});
   try{A=JSON.parse(localStorage.getItem(D.key)||"{}")||{};}catch(e){A={};}
   cur=Math.min(+(A._b||0),D.blokken.length-1);

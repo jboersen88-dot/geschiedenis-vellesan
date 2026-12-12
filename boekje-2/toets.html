@@ -125,7 +125,7 @@ textarea:focus{border-color:var(--teal);outline:none}
 (function(){
 "use strict";
 var KEY="gv-toets-sz-v1",D=window.OEFENTOETSEN,app=document.getElementById("app"),st={},cur=null,timer=null,view="home";
-var LBL={mc:"Meerkeuze",mm:"Meerdere goed",kop:"Koppelen",gf:"Goed of fout",kies:"Wie ben ik?",inv:"Invultekst",open:"Open vraag"};
+var LBL={mc:"Meerkeuze",mm:"Meerdere goed",kop:"Koppelen",gf:"Goed of fout",kies:"Kies het goede woord",inv:"Invultekst",open:"Open vraag"};
 function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
 function load(){try{st=JSON.parse(localStorage.getItem(KEY))||{};}catch(e){st={};}}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(st));}catch(e){}}
@@ -164,10 +164,10 @@ function qHtml(q,i){var a=st[cur].ans[i],p=st[cur].perm[i],h='<div class="card q
   if(q.titel)h+='<h3 style="margin-top:6px">'+esc(q.titel)+'</h3>';
   if(q.t==="mc"){h+='<p class="v">'+esc(q.v)+'</p><div class="opts" role="radiogroup" aria-label="Antwoorden">'+p.map(function(oi,pos){return '<button class="opt" role="radio" aria-checked="'+(a===oi)+'" data-mc="'+i+'" data-i="'+oi+'"><span class="l">'+"ABCD"[pos]+'</span><span>'+esc(q.o[oi])+'</span></button>';}).join("")+'</div>';}
   else if(q.t==="mm"){a=a||[];h+='<p class="v">'+esc(q.v)+'</p><p class="hint">Meerdere antwoorden zijn goed. Tik alle goede antwoorden aan.</p><div class="opts" role="group" aria-label="Antwoorden">'+p.map(function(oi,pos){return '<button class="opt" aria-pressed="'+(a.indexOf(oi)>=0)+'" data-mm="'+i+'" data-i="'+oi+'"><span class="l">'+"ABCDE"[pos]+'</span><span>'+esc(q.keuzes[oi])+'</span></button>';}).join("")+'</div>';}
-  else if(q.t==="kop"){a=a||[];h+='<p class="v">'+esc(q.v)+'</p><ul class="leg">'+p.map(function(ri,pos){return '<li><b>'+"abcd"[pos]+'</b><span>'+esc(q.rechts[ri])+'</span></li>';}).join("")+'</ul>'+
+  else if(q.t==="kop"){a=a||[];h+='<p class="v">'+esc(q.v)+'</p><p class="hint">Elke letter gebruik je één keer.</p><ul class="leg">'+p.map(function(ri,pos){return '<li><b>'+"abcd"[pos]+'</b><span>'+esc(q.rechts[ri])+'</span></li>';}).join("")+'</ul>'+
     q.links.map(function(l,j){return '<div class="rij"><span class="st">'+esc(l)+'</span>'+sel(i,j,p.map(function(ri,pos){return [ri,"abcd"[pos]];}),a[j],l)+'</div>';}).join("");}
   else if(q.t==="gf"){a=a||[];h+='<p class="v">'+esc(q.v)+'</p>'+q.items.map(function(it,j){return '<div class="rij"><span class="st">'+esc(it[0])+'</span><span class="gfk" role="group" aria-label="Goed of fout"><button data-gf="'+i+'" data-j="'+j+'" data-w="1" aria-pressed="'+(a[j]===true)+'">Goed</button><button data-gf="'+i+'" data-j="'+j+'" data-w="0" aria-pressed="'+(a[j]===false)+'">Fout</button></span></div>';}).join("");}
-  else if(q.t==="kies"){a=a||[];h+='<p class="v">'+esc(q.v)+'</p>'+q.items.map(function(it,j){return '<div class="rij"><span class="st">'+esc(it[0])+'</span>'+sel(i,j,q.bank.map(function(b){return [b,b];}),a[j],"Naam bij uitspraak "+(j+1))+'</div>';}).join("");}
+  else if(q.t==="kies"){a=a||[];h+='<p class="v">'+esc(q.v)+'</p>'+q.items.map(function(it,j){return '<div class="rij"><span class="st">'+esc(it[0])+'</span>'+sel(i,j,q.bank.map(function(b){return [b,b];}),a[j],"Antwoord bij zin "+(j+1))+'</div>';}).join("");}
   else if(q.t==="inv"){a=a||[];h+='<p class="v">'+esc(q.v)+'</p><div class="bank" aria-label="Woorden">'+q.bank.map(function(b){return '<span>'+esc(b)+'</span>';}).join("")+'</div>'+q.zinnen.map(function(z,j){return '<p class="zin">'+esc(z[0])+' '+sel(i,j,q.bank.map(function(b){return [b,b];}),a[j],"Woord "+(j+1))+(/^[.,’‘'"]/.test(z[2])?"":" ")+esc(z[2])+'</p>';}).join("");}
   else{a=a||[];h+=(q.intro?'<p class="v">'+esc(q.intro)+'</p>':'')+bronHtml(q.bron)+q.delen.map(function(d,j){var n=d.g.reduce(function(x,g){return x+g.p;},0);return '<div class="deel"><label for="o'+i+'_'+j+'">'+esc(d.v)+' <span class="muted">('+n+'p)</span></label><textarea id="o'+i+'_'+j+'" data-o="'+i+'" data-j="'+j+'" placeholder="Typ hier je antwoord">'+esc(a[j]||"")+'</textarea></div>';}).join("");}
   return h+'</div>';}
@@ -178,7 +178,7 @@ function exam(){view="exam";var a=st[cur],i=Math.min(a.cur||0,Q().length-1),last
 function prog(){var b=document.getElementById("pr");if(b)b.style.transform="scaleX("+(nDone()/Q().length)+")";}
 function overzicht(){view="ov";var a=st[cur],n=nDone(),t=Q().length,h='<div class="bar"><span class="t" id="clk" aria-label="Tijd over">--:--</span><div class="pr" aria-hidden="true"><i id="pr"></i></div></div><div class="eyebrow" style="margin-top:18px">Overzicht</div><h1>'+esc(D[cur].t)+'</h1><p class="muted">'+n+' van '+t+' vragen beantwoord. Tik op een nummer om naar die vraag te gaan.</p><div class="ov">';
   Q().forEach(function(q,i){h+='<button data-go="'+i+'" class="'+(done(q,a.ans[i])?"af":"")+'" aria-current="'+(i===a.cur)+'" aria-label="Vraag '+(i+1)+(done(q,a.ans[i])?", beantwoord":", nog niet beantwoord")+'">'+(i+1)+'</button>';});
-  h+='</div>'+(n<t?'<div class="melding">Je hebt '+(t-n)+' vraag'+(t-n>1?"en":"")+' nog niet af. Je mag toch inleveren.</div>':'')+'<div class="stick"><button class="btn ghost" data-go="'+(a.cur||0)+'">Terug naar de vraag</button><button class="btn" id="hand">Inleveren en nakijken</button></div>';
+  h+='</div>'+(n<t?'<div class="melding">Je hebt '+(t-n)+' vraag'+(t-n>1?"en":"")+' nog niet af. Je mag toch inleveren.</div>':'')+'<div class="stick"><button class="btn ghost" data-go="'+(a.cur||0)+'">Terug naar de vraag</button><button class="btn" id="hand">Inleveren en nakijken</button></div><div id="hz" class="melding" role="alertdialog" aria-label="Inleveren?" hidden>Inleveren? Daarna kun je niets meer veranderen. <button class="btn" id="hja" style="margin-left:8px">Ja, lever in</button> <button class="btn ghost" id="hnee">Nee, terug</button></div>';
   app.innerHTML=h;prog();tick();}
 function tick(){var c=document.getElementById("clk");if(!cur||!st[cur]||st[cur].done)return;var s=Math.round((st[cur].end-Date.now())/1000);if(c){c.textContent=fmt(s);c.classList.toggle("low",s<300);}if(s<=0)finish(true);}
 function finish(tijd){clearInterval(timer);st[cur].done=true;st[cur].tijdOp=!!tijd;save();result();window.scrollTo(0,0);}
@@ -244,7 +244,9 @@ app.addEventListener("click",function(e){var t=e.target,b;
   if(t.closest("#next")){go((a.cur||0)+1);return;}
   if(t.closest("#ovb")||t.closest("#ovb2")){overzicht();window.scrollTo(0,0);return;}
   if((b=t.closest("[data-go]"))){go(+b.dataset.go);return;}
-  if(t.closest("#hand")){finish(false);return;}
+  if(t.closest("#hand")){var z=document.getElementById("hz");z.hidden=false;document.getElementById("hja").focus();return;}
+  if(t.closest("#hja")){finish(false);return;}
+  if(t.closest("#hnee")){document.getElementById("hz").hidden=true;return;}
   if(t.closest("#again")){document.getElementById("zeker").hidden=false;document.getElementById("ja").focus();return;}
   if(t.closest("#nee")){document.getElementById("zeker").hidden=true;return;}
   if(t.closest("#ja")){start(cur);return;}
