@@ -253,11 +253,11 @@ rek_2 = [
      keuze("Jip ziet aan de prijzen welke pizzeria goedkoper is", FUNC, 1),
      keuze("Jip betaalt de pizza", FUNC, 0),
      keuze("Jip zet de rest van zijn loon opzij voor een fiets", FUNC, 2),
-     keuze("Jip rekent uit hoeveel euro hij nog nodig heeft voor de fiets", FUNC, 1),
+     keuze("De fiets kost in de winkel €350", FUNC, 1),
      keuze("Zijn zus bewaart haar zakgeld in een spaarpot", FUNC, 2)],
-     ["Prijzen vergelijken of uitrekenen hoeveel geld je nodig hebt: rekenmiddel.", "Betalen: ruilmiddel.", "Bewaren voor later: spaarmiddel."]),
+     ["Prijzen vergelijken of zien wat iets in euro's kost: rekenmiddel.", "Betalen: ruilmiddel.", "Bewaren voor later: spaarmiddel."]),
    deel("b", "Mila ruilt haar boek tegen de oortjes van Sophie. Is dit directe of indirecte ruil? Leg uit waarom.", [open_("2-2b", "Mila ruilt haar boek tegen de oortjes van een vriendin. Er komt geen geld aan te pas. Is dit directe of indirecte ruil? Leg uit waarom.", "Directe of indirecte ruil, met uitleg", "Directe ruil. Mila ruilt een product direct tegen een ander product. Er wordt geen geld gebruikt.", ["directe ruil", "uitleg: product tegen product, zonder geld"])], "Directe ruil: product tegen product, zonder geld ertussen."),
-  ], tekst="Jip loopt door de stad. Bij de ene pizzeria kost een pizza €9,50, bij de andere €11,00. Hij ziet meteen welke goedkoper is. Hij koopt de pizza van €9,50 en betaalt met zijn pinpas. Wat hij overhoudt van zijn loon, zet hij opzij voor een nieuwe fiets. Hij rekent uit hoeveel euro hij nog nodig heeft. Zijn zus bewaart haar zakgeld in een spaarpot. Zijn vriendin Mila ruilt haar boek tegen de oortjes van Sophie."),
+  ], tekst="Jip loopt door de stad. Bij de ene pizzeria kost een pizza €9,50, bij de andere €11,00. Hij ziet meteen welke goedkoper is. Hij koopt de pizza van €9,50 en betaalt met zijn pinpas. Wat hij overhoudt van zijn loon, zet hij opzij voor een nieuwe fiets. In de winkel kost die fiets €350. Zijn zus bewaart haar zakgeld in een spaarpot. Zijn vriendin Mila ruilt haar boek tegen de oortjes van Sophie."),
  op(3, "Vul het ontbrekende bedrag in", "saldo", [
    deel("a", "Bereken het nieuwe saldo in rij a.", [num(r2_a, "Nieuw saldo", "€", tol=0.005)], "1.284,56 + 312,90 − 457,38 = " + eu(r2_a)),
    deel("b", "Bereken het bedrag dat erbij kwam in rij b.", [num(r2_b, "Bij", "€", tol=0.005)], ["965,40 − 288,15 = 677,25", "1.102,73 − 677,25 = " + eu(r2_b)]),
@@ -324,8 +324,8 @@ rek_2 = [
      form("2-10f", F_DEEL + ", of " + F_NO, "Je berekent hoeveel procent de winst is van de inleg."),
      ber("2-10b", "Sanne legt 36 × €22,40 = €806,40 in en maakt €135 winst. Bereken hoeveel procent winst dat is van haar inleg.", "(135 : 806,40) × 100 = 16,7 (ook goed: (26,15 − 22,40) : 22,40 × 100 = 16,7)"),
      num(r2_wp, "Winst in procenten", "%")], ["Inleg: 36 × 22,40 = €806,40", F_DEEL, "(135 : 806,40) × 100 = " + g(r2_wp, 1) + "%"]),
-   deel("c", "Sanne gaat naar Engeland en wisselt €350 om naar ponden. Bereken hoeveel pond zij krijgt.", [num(r2_pond, "Pond", "", tol=0.005)], "Zij koopt ponden: €1 = 0,84 pond. 350 × 0,84 = 294 pond"),
-   deel("d", "Na de reis heeft Sanne nog 45 pond over. Bereken hoeveel euro zij terugkrijgt. Rond af op 2 decimalen.", [num(r2_terug, "Terug in euro", "€", tol=0.005)], "Zij verkoopt ponden: €1 = 0,88 pond. 45 : 0,88 = " + eu(r2_terug)),
+   deel("c", "Sanne gaat naar Engeland en wisselt €350 om naar ponden. Zij koopt dus ponden van de bank. Bereken hoeveel pond zij krijgt.", [num(r2_pond, "Pond", "", tol=0.005)], "Zij koopt ponden: €1 = 0,84 pond. 350 × 0,84 = 294 pond"),
+   deel("d", "Na de reis heeft Sanne nog 45 pond over. Zij verkoopt die ponden weer aan de bank. Bereken hoeveel euro zij terugkrijgt. Rond af op 2 decimalen.", [num(r2_terug, "Terug in euro", "€", tol=0.005)], "Zij verkoopt ponden: €1 = 0,88 pond. 45 : 0,88 = " + eu(r2_terug)),
   ], tekst="Sanne koopt 36 aandelen voor €22,40 per aandeel. Een jaar later verkoopt zij ze voor €26,15 per aandeel. Daarna gaat zij op reis. De bank gebruikt de koersen in de tabel.",
   tabel=[["Jij koopt ponden van de bank", "Jij verkoopt ponden aan de bank"], ["€1 = 0,84 pond", "€1 = 0,88 pond"]]),
 ]
@@ -364,9 +364,9 @@ rek_3 = [
   ], tekst="Kapsalon Knip neemt alleen nog pinbetalingen aan. De kapper zegt: \"Ik hoef 's avonds geen geld meer te tellen en naar de bank te brengen. En er ligt geen geld meer in de zaak dat gestolen kan worden.\" Opa Henk betaalt liever contant. Vorige maand was er een storing. Een uur lang kon niemand betalen."),
  op(3, "Het bankafschrift van Mila", "saldo", [
    deel("a", "Bereken het totaal van de bijschrijvingen en het totaal van de afschrijvingen.", [num(r3_bij, "Totaal bij", "€", tol=0.005), num(r3_af, "Totaal af", "€", tol=0.005)], ["Bij: 540,25 + 24,95 = " + eu(r3_bij), "Af: 18,50 + 12,99 + 63,47 + 35,00 = " + eu(r3_af)]),
-   deel("b", "Mila stond op 25 oktober rood. Bereken hoeveel euro zij toen rood stond, vóór deze bij- en afschrijvingen. Vul het bedrag in zonder minteken.", [dict(num(-r3_oud, "Rood op 25 oktober", "€", tol=0.005), abs=True)], ["Oud saldo = nieuw saldo − bij + af", "96,30 − 565,20 + 129,96 = " + eu(r3_oud), "Mila stond " + eu(-r3_oud) + " rood."]),
-   deel("c", "Hoe heet het saldo dat Mila op 25 oktober had?", [keuze("Het saldo was een", ["Creditsaldo", "Debetsaldo"], 1)], "Het saldo was negatief: Mila stond rood. Dat is een debetsaldo."),
-  ], tekst="Mila is 19 jaar. Zij kijkt op 31 oktober in haar bank-app. Haar saldo is dan €96,30. Dit zijn de bij- en afschrijvingen sinds 25 oktober. Rond af op 2 decimalen.",
+   deel("b", "Mila stond rood vlak voordat haar loon op 25 oktober binnenkwam. Bereken hoeveel euro zij toen rood stond. Vul het bedrag in zonder minteken.", [dict(num(-r3_oud, "Rood vóór het loon", "€", tol=0.005), abs=True)], ["Oud saldo = nieuw saldo − bij + af", "96,30 − 565,20 + 129,96 = " + eu(r3_oud), "Mila stond " + eu(-r3_oud) + " rood."]),
+   deel("c", "Hoe heet het saldo dat Mila had vlak voordat haar loon binnenkwam?", [keuze("Het saldo was een", ["Creditsaldo", "Debetsaldo"], 1)], "Het saldo was negatief: Mila stond rood. Dat is een debetsaldo."),
+  ], tekst="Mila is 19 jaar. Zij kijkt op 31 oktober in haar bank-app. Haar saldo is dan €96,30. Dit zijn de bij- en afschrijvingen vanaf 25 oktober. Rond af op 2 decimalen.",
   tabel=[["Datum", "Omschrijving", "Bij", "Af"], ["25 okt", "Loon bijbaan", "€540,25", ""], ["26 okt", "Telefoonabonnement", "", "€18,50"], ["27 okt", "Muziek-app", "", "€12,99"], ["28 okt", "Terugbetaling webshop", "€24,95", ""], ["29 okt", "Supermarkt", "", "€63,47"], ["30 okt", "Sportschool", "", "€35,00"]]),
  op(4, "Lisa en Omar sparen", "rente", [
    deel("a", "Bereken hoeveel geld Lisa na 10 jaar heeft.", [
@@ -411,9 +411,9 @@ rek_3 = [
    deel("b", "De rente op een hypothecaire lening is lager dan op een persoonlijke lening. Leg uit waarom.", [open_("3-7b", "De rente op een hypothecaire lening is lager dan de rente op een persoonlijke lening. Leg uit waarom.", "Uitleg", "Bij een hypothecaire lening is het huis het onderpand. Betaalt de lener niet, dan kan de bank het huis verkopen. De bank loopt minder risico en vraagt daarom minder rente.", ["het huis is het onderpand (de bank kan het huis verkopen als er niet betaald wordt)", "de bank loopt minder risico en vraagt daarom een lagere rente"])], "Het huis is het onderpand. De bank loopt minder risico en vraagt minder rente."),
   ]),
  op(8, "De bank in het midden", "bank", [
-   deel("", "Spaarders krijgen bij een bank 1,5% rente. Leners betalen bij die bank 6% rente. Leg uit hoe de bank geld verdient aan sparen en lenen. Gebruik het woord renteverschil en de twee percentages.", [open_("3-8", "Spaarders krijgen bij een bank 1,5% rente. Leners betalen bij die bank 6% rente. Leg uit hoe de bank geld verdient aan sparen en lenen. Gebruik het woord renteverschil en de twee percentages.", "Uitleg met het woord renteverschil", "De bank leent het spaargeld van spaarders uit aan leners. Spaarders krijgen 1,5% rente, leners betalen 6% rente. Dat renteverschil is voor de bank.", ["de bank leent spaargeld uit: spaarders krijgen 1,5%, leners betalen 6% (leners betalen meer rente)", "het renteverschil is voor de bank (daar verdient de bank aan)"])], "Spaarders krijgen 1,5%, leners betalen 6%. Het renteverschil is voor de bank.")]),
+   deel("", "Spaarders krijgen bij een bank 1,5% rente. Leners betalen bij die bank 6% rente. Leg uit hoe de bank geld verdient aan sparen en lenen. Gebruik de twee percentages.", [open_("3-8", "Spaarders krijgen bij een bank 1,5% rente. Leners betalen bij die bank 6% rente. Leg uit hoe de bank geld verdient aan sparen en lenen. Gebruik de twee percentages.", "Uitleg met de twee percentages", "De bank leent het spaargeld van spaarders uit aan leners. Spaarders krijgen 1,5% rente, leners betalen 6% rente. Het verschil in rente is voor de bank.", ["de bank leent spaargeld uit: spaarders krijgen 1,5%, leners betalen 6% (leners betalen meer rente)", "het verschil in rente is voor de bank (daar verdient de bank aan)"])], "Spaarders krijgen 1,5%, leners betalen 6%. Het verschil in rente is voor de bank.")]),
  op(9, "Aandelen met dividend", "bank", [
-   deel("a", "Bereken de koerswinst van Ayoub in euro's.", [
+   deel("a", "Ayoub verkoopt zijn aandelen duurder dan hij ze kocht. Die winst heet koerswinst. Bereken de koerswinst van Ayoub in euro's.", [
      ber("3-9a", "Ayoub koopt 60 aandelen voor €18,50 per aandeel en verkoopt ze een jaar later voor €23,10 per aandeel. Bereken zijn koerswinst in euro's.", "(23,10 − 18,50) × 60 = 276"),
      num(r3_kw, "Koerswinst", "€", tol=0.005)], "(23,10 − 18,50) × 60 = " + eu(r3_kw)),
    deel("b", "Bereken hoeveel Ayoub in totaal heeft verdiend: de koerswinst en het dividend van alle 60 aandelen samen.", [num(r3_tot, "Totaal verdiend", "€", tol=0.005)], ["Dividend: 0,65 × 60 = " + eu(r3_div), "276 + 39 = " + eu(r3_tot)]),
@@ -423,8 +423,8 @@ rek_3 = [
    deel("d", "Ayoub zegt: \"Met aandelen verdien je altijd meer dan met sparen.\" Leg uit waarom dat niet klopt.", [open_("3-9d", "Iemand zegt: \"Met aandelen verdien je altijd meer dan met sparen.\" Leg uit waarom dat niet klopt.", "Uitleg", "Bij beleggen loop je risico. De koers van een aandeel kan ook dalen. Dan maak je verlies en ben je een deel van je inleg kwijt. Bij sparen is dat niet zo.", ["beleggen heeft risico: de koers kan dalen, je kunt verlies maken (winst is niet zeker)"])], "De koers kan ook dalen. Dan maak je verlies. Beleggen heeft risico."),
   ], tekst="Ayoub koopt 60 aandelen voor €18,50 per aandeel. In dat jaar krijgt hij €0,65 dividend per aandeel. Na een jaar verkoopt hij de aandelen voor €23,10 per aandeel."),
  op(10, "Op reis naar Amerika", "bank", [
-   deel("a", "Bereken hoeveel dollar Yasmin krijgt voor €600.", [num(r3_d, "Dollar", "", tol=0.005)], "Zij koopt dollars: €1 = 1,06 dollar. 600 × 1,06 = 636 dollar"),
-   deel("b", "Yasmin geeft op reis 548 dollar uit. De rest wisselt zij terug. Bereken hoeveel euro zij terugkrijgt. Rond af op 2 decimalen.", [
+   deel("a", "Yasmin koopt dollars van de bank. Bereken hoeveel dollar zij krijgt voor €600.", [num(r3_d, "Dollar", "", tol=0.005)], "Zij koopt dollars: €1 = 1,06 dollar. 600 × 1,06 = 636 dollar"),
+   deel("b", "Yasmin geeft op reis 548 dollar uit. De rest verkoopt zij weer aan de bank. Bereken hoeveel euro zij terugkrijgt. Rond af op 2 decimalen.", [
      ber("3-10b", "Yasmin heeft 636 dollar en geeft 548 dollar uit. De rest wisselt zij terug naar euro's. De bank rekent bij terugwisselen: €1 = 1,10 dollar. Bereken hoeveel euro zij terugkrijgt.", "636 − 548 = 88 dollar; 88 : 1,10 = 80"),
      num(r3_eur, "Terug in euro", "€", tol=0.005)], ["Over: 636 − 548 = 88 dollar", "Zij verkoopt dollars: €1 = 1,10 dollar. 88 : 1,10 = " + eu(r3_eur)]),
   ], tekst="Yasmin gaat naar Amerika. Zij wisselt €600 om naar dollars. De bank gebruikt de koersen in de tabel.",

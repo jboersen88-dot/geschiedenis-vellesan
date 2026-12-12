@@ -1762,7 +1762,7 @@
    {
     "nr": 2,
     "titel": "Een zaterdag in de stad",
-    "tekst": "Jip loopt door de stad. Bij de ene pizzeria kost een pizza €9,50, bij de andere €11,00. Hij ziet meteen welke goedkoper is. Hij koopt de pizza van €9,50 en betaalt met zijn pinpas. Wat hij overhoudt van zijn loon, zet hij opzij voor een nieuwe fiets. Hij rekent uit hoeveel euro hij nog nodig heeft. Zijn zus bewaart haar zakgeld in een spaarpot. Zijn vriendin Mila ruilt haar boek tegen de oortjes van Sophie.",
+    "tekst": "Jip loopt door de stad. Bij de ene pizzeria kost een pizza €9,50, bij de andere €11,00. Hij ziet meteen welke goedkoper is. Hij koopt de pizza van €9,50 en betaalt met zijn pinpas. Wat hij overhoudt van zijn loon, zet hij opzij voor een nieuwe fiets. In de winkel kost die fiets €350. Zijn zus bewaart haar zakgeld in een spaarpot. Zijn vriendin Mila ruilt haar boek tegen de oortjes van Sophie.",
     "p": 7,
     "delen": [
      {
@@ -1811,7 +1811,7 @@
         ],
         "j": 1,
         "p": 1,
-        "label": "Jip rekent uit hoeveel euro hij nog nodig heeft voor de fiets"
+        "label": "De fiets kost in de winkel €350"
        },
        {
         "type": "keuze",
@@ -1826,7 +1826,7 @@
        }
       ],
       "uitw": [
-       "Prijzen vergelijken of uitrekenen hoeveel geld je nodig hebt: rekenmiddel.",
+       "Prijzen vergelijken of zien wat iets in euro's kost: rekenmiddel.",
        "Betalen: ruilmiddel.",
        "Bewaren voor later: spaarmiddel."
       ]
@@ -2716,7 +2716,7 @@
      },
      {
       "id": "c",
-      "v": "Sanne gaat naar Engeland en wisselt €350 om naar ponden. Bereken hoeveel pond zij krijgt.",
+      "v": "Sanne gaat naar Engeland en wisselt €350 om naar ponden. Zij koopt dus ponden van de bank. Bereken hoeveel pond zij krijgt.",
       "velden": [
        {
         "type": "num",
@@ -2735,7 +2735,7 @@
      },
      {
       "id": "d",
-      "v": "Na de reis heeft Sanne nog 45 pond over. Bereken hoeveel euro zij terugkrijgt. Rond af op 2 decimalen.",
+      "v": "Na de reis heeft Sanne nog 45 pond over. Zij verkoopt die ponden weer aan de bank. Bereken hoeveel euro zij terugkrijgt. Rond af op 2 decimalen.",
       "velden": [
        {
         "type": "num",
@@ -2962,7 +2962,7 @@
    {
     "nr": 3,
     "titel": "Het bankafschrift van Mila",
-    "tekst": "Mila is 19 jaar. Zij kijkt op 31 oktober in haar bank-app. Haar saldo is dan €96,30. Dit zijn de bij- en afschrijvingen sinds 25 oktober. Rond af op 2 decimalen.",
+    "tekst": "Mila is 19 jaar. Zij kijkt op 31 oktober in haar bank-app. Haar saldo is dan €96,30. Dit zijn de bij- en afschrijvingen vanaf 25 oktober. Rond af op 2 decimalen.",
     "p": 4,
     "delen": [
      {
@@ -2997,7 +2997,7 @@
      },
      {
       "id": "b",
-      "v": "Mila stond op 25 oktober rood. Bereken hoeveel euro zij toen rood stond, vóór deze bij- en afschrijvingen. Vul het bedrag in zonder minteken.",
+      "v": "Mila stond rood vlak voordat haar loon op 25 oktober binnenkwam. Bereken hoeveel euro zij toen rood stond. Vul het bedrag in zonder minteken.",
       "velden": [
        {
         "type": "num",
@@ -3007,7 +3007,7 @@
         "p": 1,
         "eenh": "€",
         "tol": 0.005,
-        "label": "Rood op 25 oktober",
+        "label": "Rood vóór het loon",
         "abs": true
        }
       ],
@@ -3019,7 +3019,7 @@
      },
      {
       "id": "c",
-      "v": "Hoe heet het saldo dat Mila op 25 oktober had?",
+      "v": "Hoe heet het saldo dat Mila had vlak voordat haar loon binnenkwam?",
       "velden": [
        {
         "type": "keuze",
@@ -3617,30 +3617,30 @@
     "delen": [
      {
       "id": "",
-      "v": "Spaarders krijgen bij een bank 1,5% rente. Leners betalen bij die bank 6% rente. Leg uit hoe de bank geld verdient aan sparen en lenen. Gebruik het woord renteverschil en de twee percentages.",
+      "v": "Spaarders krijgen bij een bank 1,5% rente. Leners betalen bij die bank 6% rente. Leg uit hoe de bank geld verdient aan sparen en lenen. Gebruik de twee percentages.",
       "velden": [
        {
         "type": "open",
         "nr": "3-8",
         "p": 2,
-        "label": "Uitleg met het woord renteverschil",
-        "model": "De bank leent het spaargeld van spaarders uit aan leners. Spaarders krijgen 1,5% rente, leners betalen 6% rente. Dat renteverschil is voor de bank.",
+        "label": "Uitleg met de twee percentages",
+        "model": "De bank leent het spaargeld van spaarders uit aan leners. Spaarders krijgen 1,5% rente, leners betalen 6% rente. Het verschil in rente is voor de bank.",
         "g": [
          {
           "t": "de bank leent spaargeld uit: spaarders krijgen 1,5%, leners betalen 6% (leners betalen meer rente)",
           "p": 1
          },
          {
-          "t": "het renteverschil is voor de bank (daar verdient de bank aan)",
+          "t": "het verschil in rente is voor de bank (daar verdient de bank aan)",
           "p": 1
          }
         ],
-        "v": "Spaarders krijgen bij een bank 1,5% rente. Leners betalen bij die bank 6% rente. Leg uit hoe de bank geld verdient aan sparen en lenen. Gebruik het woord renteverschil en de twee percentages.",
+        "v": "Spaarders krijgen bij een bank 1,5% rente. Leners betalen bij die bank 6% rente. Leg uit hoe de bank geld verdient aan sparen en lenen. Gebruik de twee percentages.",
         "h": []
        }
       ],
       "uitw": [
-       "Spaarders krijgen 1,5%, leners betalen 6%. Het renteverschil is voor de bank."
+       "Spaarders krijgen 1,5%, leners betalen 6%. Het verschil in rente is voor de bank."
       ]
      }
     ],
@@ -3655,7 +3655,7 @@
     "delen": [
      {
       "id": "a",
-      "v": "Bereken de koerswinst van Ayoub in euro's.",
+      "v": "Ayoub verkoopt zijn aandelen duurder dan hij ze kocht. Die winst heet koerswinst. Bereken de koerswinst van Ayoub in euro's.",
       "velden": [
        {
         "type": "open",
@@ -3780,7 +3780,7 @@
     "delen": [
      {
       "id": "a",
-      "v": "Bereken hoeveel dollar Yasmin krijgt voor €600.",
+      "v": "Yasmin koopt dollars van de bank. Bereken hoeveel dollar zij krijgt voor €600.",
       "velden": [
        {
         "type": "num",
@@ -3799,7 +3799,7 @@
      },
      {
       "id": "b",
-      "v": "Yasmin geeft op reis 548 dollar uit. De rest wisselt zij terug. Bereken hoeveel euro zij terugkrijgt. Rond af op 2 decimalen.",
+      "v": "Yasmin geeft op reis 548 dollar uit. De rest verkoopt zij weer aan de bank. Bereken hoeveel euro zij terugkrijgt. Rond af op 2 decimalen.",
       "velden": [
        {
         "type": "open",

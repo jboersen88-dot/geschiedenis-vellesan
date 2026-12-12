@@ -43,13 +43,13 @@
       "motief-1-02": {"begrip": "Geld voor als iets tegenvalt", "goed": "Sparen uit voorzorg", "fout": ["Sparen voor een doel", "Sparen voor de rente", "Sparen voor een spaardeposito"], "groep": "spaarmotief"},
       "motief-2-02": {"begrip": "Geld laten groeien", "goed": "Sparen voor de rente", "fout": ["Sparen voor een doel", "Sparen uit voorzorg", "Sparen voor een spaardeposito"], "groep": "spaarmotief"},
       "motief-3-02": {"begrip": "Sparen voor een reis over 4 jaar", "goed": "Spaardeposito van 4 jaar", "fout": ["Spaardeposito van 10 jaar", "Betaalrekening", "Aandelen"]},
-      "motief-2-03": {"begrip": "Zelfde bank en percentage, meer rente", "goed": "Hoger spaarbedrag", "fout": ["Hoger rentepercentage", "Lager spaarbedrag", "Ander spaarmotief"]},
+      "motief-2-03": {"begrip": "Meer rente, zelfde percentage?", "goed": "Hoger spaarbedrag", "fout": ["Hoger rentepercentage", "Lager spaarbedrag", "Ander spaarmotief"]},
       "spaarvorm-1-01": {"begrip": "Spaardeposito", "goed": "Je geld staat vast", "fout": ["Elke dag geld opnemen", "Lenen voor een huis", "Stukje van een bedrijf"], "groep": "vast"},
       "spaarvorm-1-02": {"begrip": "Variabele rente", "goed": "Rente kan veranderen", "fout": ["Rente blijft hetzelfde", "Rente op rente", "Rente alleen bij vastzetten"]},
       "spaarvorm-2-01": {"begrip": "Zeker weten hoeveel rente", "goed": "Spaardeposito met vaste rente", "fout": ["Spaarrekening, variabele rente", "Betaalrekening met creditsaldo", "Een doorlopend krediet"], "groep": "vast"},
       "inflatie-1-01": {"begrip": "Inflatie", "goed": "De prijzen stijgen", "fout": ["De prijzen dalen", "De rente stijgt", "De lonen dalen"]},
       "inflatie-1-02": {"begrip": "Inflatie van 4%", "goed": "Gemiddeld 4% duurder", "fout": ["Gemiddeld 4% goedkoper", "4% rente op spaargeld", "4% meer loon per jaar"]},
-      "inflatie-3-06": {"begrip": "Spaargeld +1%, fiets +3%", "goed": "Koopkracht gedaald", "fout": ["Koopkracht gestegen", "Koopkracht gelijk", "Minder euro's gespaard"]},
+      "inflatie-3-06": {"begrip": "Spaargeld +1%, fiets +3%: koopkracht?", "goed": "Koopkracht gedaald", "fout": ["Koopkracht gestegen", "Koopkracht gelijk", "Minder euro's gespaard"]},
       "lenen-1-01": {"begrip": "Aflossen", "goed": "Geleend geld terugbetalen", "fout": ["Rente over spaargeld krijgen", "Een nieuwe lening", "Geld pinnen"]},
       "lenen-1-02": {"begrip": "Kredietkosten", "goed": "Meer terugbetalen dan geleend", "fout": ["Het hele geleende bedrag", "Maandelijks geld opzij zetten", "Kosten van nieuwe pinpas"]},
       "lenen-2-02": {"begrip": "Laagste kredietkosten: 9% of 14% rente?", "goed": "Lenen tegen 9%", "fout": ["Lenen tegen 14%", "Maakt niet uit", "Lenen voor langer"]},
@@ -62,7 +62,7 @@
       "bank-2-02": {"begrip": "Kosten voor geld wisselen", "goed": "Provisie", "fout": ["Leenrente", "Dividend", "Spaarrente"]},
       "beleggen-1-01": {"begrip": "Aandeel", "goed": "Stukje van een bedrijf", "fout": ["Lening aan de bank", "Deel van je spaargeld", "Soort vreemd geld"]},
       "beleggen-1-02": {"begrip": "Beleggen", "goed": "Kopen voor meer waarde", "fout": ["Niet alles uitgeven", "Lenen voor een huis", "Geld wisselen"]},
-      "beleggen-2-02": {"begrip": "Sparen is veiliger, want…", "goed": "Aandeel kan dalen", "fout": ["Sparen levert meer op", "Dividend is altijd zeker", "Rente kan niet dalen"]}
+      "beleggen-2-02": {"begrip": "Sparen is veiliger, want…", "goed": "Aandeel kan dalen", "fout": ["Sparen levert meer op", "Dividend is altijd zeker", "Spaarders krijgen dividend"]}
     }
   },
 
@@ -184,10 +184,9 @@
      "uitleg": {"links": "Enkelvoudige rente: elk jaar rente over hetzelfde bedrag.", "rechts": "Samengestelde rente: rente op rente. De rente komt elk jaar bij je spaargeld."},
      "uit": [{"lesapp": 2}],
      "zonder": ["Rente per jaar × aantal jaren"],
-     "extra": [{"tekst": "De rente telt niet mee voor het jaar erna", "bak": "links"},
+     "extra": [{"tekst": "€1.000 met 2%: elk jaar €20 rente", "bak": "links"},
                {"tekst": "(percentage : 100) × spaarbedrag × aantal jaren", "bak": "links"},
-               {"tekst": "Beginbedrag × (groeifactor ^ aantal jaren)", "bak": "rechts"},
-               {"tekst": "Elk jaar rente over een hoger bedrag", "bak": "rechts"}]},
+               {"tekst": "Beginbedrag × (groeifactor ^ aantal jaren)", "bak": "rechts"}]},
     {"hoofdstuk": "3.2", "links": "Koopkracht stijgt", "rechts": "Koopkracht daalt",
      "uitleg": {"links": "Rente hoger dan inflatie: je spaargeld groeit harder dan de prijzen.", "rechts": "Inflatie hoger dan rente: de prijzen stijgen harder dan je spaargeld."},
      "uit": [{"vragenbank": "inflatie-2-01", "links": "De koopkracht stijgt", "rechts": "De koopkracht daalt"}],

@@ -498,7 +498,7 @@ function stap(dt) {
     else R.hoek += (0 - R.hoek) * Math.min(1, dt * 0.6);
     R.lean += (0 - R.lean) * Math.min(1, dt * 6); R.hurk += (0.25 - R.hurk) * Math.min(1, dt * 6);
     // veeg-tricks draaien vanzelf af, net op tijd voor de landing
-    var hBoven = Math.max(0, R.y - grond(R.x, R.z)), tLand = (R.vy + Math.sqrt(Math.max(0, R.vy * R.vy + 2 * GL * hBoven))) / GL;
+    var tLand = tijdTotLanden();
     var corkNu = (toets.flip || R.autoPitch) && (draaiK !== 0 || R.autoYaw);
     if (R.autoYaw) { var ry = Math.min(24, Math.max(10.5, Math.abs(R.autoYaw) / Math.max(0.15, tLand - 0.08))), dyA = Math.sign(R.autoYaw) * Math.min(Math.abs(R.autoYaw), ry * dt); R.yaw += dyA; P.yaw += dyA; R.autoYaw -= dyA; if (Math.abs(R.autoYaw) < 1e-4) R.autoYaw = 0; R.yawV = 0; }
     else R.yawV += (draaiK * 10.5 - R.yawV) * Math.min(1, dt * 12);
@@ -1500,14 +1500,29 @@ function vingerNeer(e) {
   vingers[e.pointerId] = e.clientX < window.innerWidth / 2 ? 'l' : 'r'; vingerKant();
 }
 // vegen = vette tricks: omhoog springen (op de grond) of flip (in de lucht), opzij 360, omlaag grab
+function tijdTotLanden() { var h = Math.max(0, R.y - grond(R.x, R.z)); return (R.vy + Math.sqrt(Math.max(0, R.vy * R.vy + 2 * GL * h))) / GL; }
 function veegTrick(r) {
   if (staat !== 'spel' || R.val > 0) return;
-  if (R.grond || R.rail) { if (r === 'op') { springBuffer = 0.14; } return; }
-  if (r === 'op') R.autoPitch = (R.autoPitch || 0) + TAU;
-  else if (r === 'links' || r === 'rechts') R.autoYaw = (R.autoYaw || 0) + (r === 'rechts' ? TAU : -TAU);
+  var laag = !R.grond && !R.rail && R.y - grond(R.x, R.z) < 45 && P.lucht < 0.3 && R.vy < 250;   // een hobbeltje telt als grond
+  if (R.grond || R.rail || laag) {
+    if (r !== 'op') return;
+    if (laag) { P.wasSwitch = R.switch; opstijgen(Math.max(R.vy, 0) + 660); stuif(6, 160, 0); piep(300, 0.1, 'square', 0.04, 520); }
+    else springBuffer = 0.14;
+    return;
+  }
+  // alleen een trick erbij als die nog voor de landing af kan: zo land je altijd recht
+  var tijd = tijdTotLanden() - 0.1;
+  if (r === 'op') { if (((R.autoPitch || 0) + TAU) / tijd > 21) return veegTeLaat(); R.autoPitch = (R.autoPitch || 0) + TAU; }
+  else if (r === 'links' || r === 'rechts') {
+    var nieuw = (R.autoYaw || 0) + (r === 'rechts' ? TAU : -TAU);
+    if (Math.abs(nieuw) / tijd > 23) return veegTeLaat();
+    R.autoYaw = nieuw;
+  }
   else if (r === 'neer') { R.autoGrabSoort = R.autoGrab > 0 ? (R.autoGrabSoort === 'indy' ? 'method' : 'raket') : 'indy'; R.autoGrab = 0.85; }
+  piep(r === 'neer' ? 520 : 610, 0.05, 'sine', 0.035, r === 'neer' ? 420 : 820);
   if (!spel.tips.veeg2) tip('veeg2', 'Veeg vaker voor een dubbele trick!');
 }
+function veegTeLaat() { piep(200, 0.06, 'triangle', 0.03); if (!spel.tips.telaat) tip('telaat', 'Te laat voor nog een trick. Veeg vroeg in je sprong!'); }
 function vingerBeweeg(e) {
   var v = veeg[e.pointerId];
   if (v && !v.klaar) {
@@ -1553,5 +1568,5 @@ wereldNieuw(); genereer(6000);
 var gekozen = (location.search.match(/[?&]set=([a-z0-9]+)/) || [])[1];
 if (gekozen) laadSet(gekozen, false); else stofScherm();
 requestAnimationFrame(lus);
-window.__poederrit = { MZ: MZ, mzStap: mzStap, R: function () { return R; }, spel: function () { return spel; }, ST: function () { return ST; }, W: W, toets: toets, staat: function () { return staat; }, druk: druk, bosRij: bosRij, landschap: landschap, veegTrick: veegTrick, veeg: function () { return veeg; } };
+window.__poederrit = { MZ: MZ, mzStap: mzStap, R: function () { return R; }, spel: function () { return spel; }, ST: function () { return ST; }, W: W, toets: toets, staat: function () { return staat; }, druk: druk, bosRij: bosRij, landschap: landschap, veegTrick: veegTrick, tijdTotLanden: tijdTotLanden, veeg: function () { return veeg; } };
 })();
