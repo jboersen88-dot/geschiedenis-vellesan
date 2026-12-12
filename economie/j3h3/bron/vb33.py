@@ -1,7 +1,7 @@
 # Vragenbank H3, paragraaf 3.3 Geld lenen kost geld! Onderwerpen: lenen, kosten, vormen.
 import random
 from decimal import Decimal as D
-from vragenbank import num, keuze, form, ber, deel, g, eu, ek, pc, rnd, F_DEEL
+from vragenbank import num, keuze, form, ber, deel, open_, g, eu, ek, pc, rnd, F_DEEL
 from vbhulp import personen
 
 FORM_KK = "Je berekent hoeveel procent de kredietkosten zijn van het geleende bedrag."
@@ -184,7 +184,14 @@ def kosten3(b):
                  [ber("%s leent %s en betaalt %s aan kredietkosten. Bereken hoeveel procent van het geleende bedrag de kredietkosten zijn." % (p.n, ek(k), eu(kk)),
                       "(%s : %s) × 100 = %s" % (g(kk, 2), g(k), g(P, 1))),
                   num(P, "Kredietkosten in procenten", eenh="%", tol=0.05)],
-                 ["(%s : %s) × 100 = %s" % (g(kk, 2), g(k), pc(P, 1))])],
+                 ["(%s : %s) × 100 = %s" % (g(kk, 2), g(k), pc(P, 1))]),
+            deel("d", "Leg uit waarom %s niet een kortere looptijd kiest. Leg ook uit waarom %s niet een langere looptijd kiest." % (p.n, p.hij),
+                 [open_("%s kan elke maand niet meer dan %s betalen en kiest een lening van %d maanden. Leg uit waarom %s niet een kortere looptijd kiest. Leg ook uit waarom %s niet een langere looptijd kiest." % (p.n, ek(M), n, p.hij, p.hij),
+                        "Kortere en langere looptijd",
+                        "Bij een kortere looptijd is het bedrag per maand hoger dan %s. Dat kan %s niet betalen. Bij een langere looptijd betaalt %s langer rente. Dan zijn de kredietkosten hoger." % (ek(M), p.n, p.hij),
+                        ["kortere looptijd: het bedrag per maand is te hoog (hoger dan %s)" % ek(M),
+                         "langere looptijd: je betaalt langer rente, dus hogere kredietkosten"])],
+                 ["Korter: het bedrag per maand is hoger dan %s." % ek(M), "Langer: je betaalt langer rente, dus de kredietkosten zijn hoger."])],
             tekst="%s wil %s lenen voor %s. %s kan elke maand niet meer dan %s betalen. De bank gebruikt deze tabel met het termijnbedrag per maand."
                   % (p.n, ek(k), waarvoor(r, k), p.Hij, ek(M)),
             tabel=maaktabel(T))

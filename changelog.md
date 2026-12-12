@@ -1,3 +1,10 @@
+## 2026-12-12 · Vragenbank H3: kredietkosten 3 sterren met een uitlegvraag
+
+- **Wat**: de leerling-agents vonden dat sommige 3-sterrenvragen vooral meer rekenwerk waren. Bij kredietkosten op 3 sterren (6 vragen) komt er nu een vraag d bij: "Leg uit waarom … niet een kortere looptijd kiest. Leg ook uit waarom … niet een langere looptijd kiest." Zo combineert de leerling de tabel, het maximale bedrag per maand en de kredietkosten, en legt het uit (3 sterren volgens CLAUDE.md: twee stappen combineren of uitleggen). Nagekeken door de AI op twee punten: korter is het bedrag per maand te hoog, langer betaal je langer rente.
+- Saldo, bank en valuta op 3 sterren zijn bekeken en blijven zo: die combineren al twee stappen (eerste dag in de plus, provisie en terugwisselen, prijs omrekenen en vergelijken).
+
+Getest: `vragen.py` (240 vragen), `bouw-toets.py j3h3`, `bouw-racer.py j3h3`; de drie checks op 0; in de browser een toets op maat met kredietkosten op 3 sterren ingevuld met de sleutel: nergens "fout", geen horizontaal scrollen, geen consolefouten. Niet getest: het nakijken van de nieuwe uitlegvraag door de AI (Worker niet bereikbaar vanuit de testomgeving).
+
 ## 2026-12-12 · Oefenlab H3 (jaar 3 mavo): nagelopen door een leerling-agent
 
 - **Wat**: een leerling-agent (Sonnet) maakte blind de 49 quizvragen, de 6 sorteeropdrachten en 18 sommen uit de Rekentrainer van H3, en las de 41 begrippen na. Alles klopte met de sleutel: 88 van 88 en 18 van 18.
