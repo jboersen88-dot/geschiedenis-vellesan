@@ -1,3 +1,18 @@
+## 2026-12-12 · Boekje 2: controle door een agent, 17 verbeteringen verwerkt
+
+Een controle-agent heeft beide oefentoetsen als leerling gemaakt en alles naast het materiaal van de docent gelegd: 98 onderdelen (toets A 25, toets B 18, doe-boek H3 43, 9 bolletjes en 3 slotvragen). Geen foute antwoordsleutels gevonden. Wel verbeterpunten, die zijn verwerkt:
+
+- **Doe-boek H3 vraag 26**: ook de afgeronde bedragen van de dia (1582 en 1419) tellen nu goed, en een euroteken vóór het getal mag.
+- **Doe-boek H3 meerkeuze**: het goede antwoord stond 9 keer op rij op B en daarna 8 keer op A (de volgorde van het papieren doe-boek). De antwoorden staan nu door elkaar. Wie vóór vandaag 14:00 al meerkeuzevragen in doe-boek H3 had gemaakt, kan daar een ander antwoord aangevinkt zien.
+- Doe-boek H3: onderschrift van de affiche (vraag 14) klopt nu met de affiche; "zo veel"; overal "sociaaldemocraten".
+- **Oefentoets B**: vraag over Jos heet nu "Opnieuw gekeurd" en past bij het boek (Balkenende, herkeuren); Armenwet bij het koppelen noemt nu eerst de kerk; "slechts" is "alleen"; een onlogisch fout antwoord vervangen; bij twee open vragen staat wat niet gevraagd wordt nu als extra tussen haakjes.
+- **Oefentoets A** vraag 23c: de extra zin uit de bespreking van de docent staat bij het nakijkpunt.
+- **Bolletjes**: het echtpaar Jans heeft nu tekst en nakijkpunten; de AOW is "voor iedereen vanaf 65 jaar (nu 67)"; bij Drees staat dat hij niet alle wetten zelf bedacht; de slotvragen verklappen het antwoord niet meer; overal het label "AI-illustratie".
+
+Niet gedaan, wel gemeld door de agent: oefentoets B heeft geen bronvraag en mist Marshallhulp, Lubbers en Kok en de partijen; doe-boek H3 vraag 34 heeft lange antwoorden (tekst van de docent, niet ingekort); de loongolf staat in de tijdlijn op 1964 terwijl het boek "halverwege de jaren zestig" zegt.
+
+Getest: de drie checks op 0, doe-boek H3 en beide toetsen laden zonder fouten.
+
 ## 2026-12-12 · Boekje 2: vier nieuwe beelden uit Gemini, met bolletjes bij H3 en H4
 
 Joost wilde beelden uit zijn Gemini-omgeving, in zijn vaste promptstijl ("A cinematic photograph illustrating ..., documentary style, photorealistic, 8k resolution"). Vier beelden gemaakt met Nano Banana 3 en verkleind naar 1400 px (150 tot 230 KB) in `img/flow/sz-*.jpg`:
