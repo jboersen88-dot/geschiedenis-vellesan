@@ -50,31 +50,37 @@ body:not(.eenb) .stap{display:none}
 <body>
 <header class="top"><div class="wrap">
   <a class="brand" href="../index.html">Meneer <span>Boersen</span></a>
-  <nav><a class="hide-s" href="index.html">Boekje 2</a><a href="app.html">Leeromgeving</a><a class="hide-s" href="onderzoek.html">Kijkwijzer</a></nav>
+  <nav><a class="hide-s" id="xTerug" href="index.html">Boekje 2</a><a id="xApp" href="app.html">Leeromgeving</a><a class="hide-s" id="xKijk" href="onderzoek.html">Kijkwijzer</a></nav>
 </div></header>
 <section class="hero"><div class="wrap">
-  <div class="eyebrow">Boekje 2 · examentraining</div>
+  <div class="eyebrow" id="xEye">Boekje 2 · examentraining</div>
   <h1>Oefen met examenvragen</h1>
-  <p>Elf vragen over het hele boekje, één vraag tegelijk. Maak eerst je antwoord. Tik dan op "Toon nakijkpunten" en kijk jezelf na. Je antwoorden worden bewaard.</p>
+  <p id="xIntro">Elf vragen over het hele boekje, één vraag tegelijk. Maak eerst je antwoord. Tik dan op "Toon nakijkpunten" en kijk jezelf na. Je antwoorden worden bewaard.</p>
 </div></section>
 <svg class="wave" viewBox="0 0 1200 46" preserveAspectRatio="none" aria-hidden="true" style="background:var(--green)"><path d="M0,24 C200,46 400,2 600,20 C800,38 1000,8 1200,26 L1200,46 L0,46 Z"/></svg>
 <div class="wrap" style="padding-top:22px"><div class="vnav" id="vnav" role="group" aria-label="Kies een vraag"></div></div>
 <main class="wrap stack een" id="qs" style="padding-top:12px"></main>
 <div class="wrap"><div class="stap"><button class="btn ghost" id="vorige">← Vorige</button><button class="btn" id="volgende">Volgende →</button></div></div>
-<div class="wrap"><p class="muted" id="klaar" hidden style="margin:0 0 18px">Dit was de laatste vraag. Je score staat hieronder. Verder oefenen? Maak een <a href="toets.html">oefentoets</a>.</p></div>
+<div class="wrap"><p class="muted" id="klaar" hidden style="margin:0 0 18px">Dit was de laatste vraag. Je score staat hieronder. Verder oefenen? Maak een <a id="xToets" href="toets.html">oefentoets</a>.</p></div>
 <div class="wrap" style="padding-bottom:24px">
   <div class="score" role="status"><span>Score</span><div class="bar"><i id="sBar"></i></div><b id="sTxt">0 / 0</b><button class="btn ghost" id="reset" style="color:var(--green-fg);border-color:rgba(255,255,255,.25)">Opnieuw</button></div>
 </div>
-<footer><div class="wrap">De bronnen komen uit de examentraining van je boekje.</div></footer>
+<footer><div class="wrap" id="xVoet">De bronnen komen uit de examentraining van je boekje.</div></footer>
 
 <script>
+/* ?b=1: dezelfde pagina met de bronvragen van boekje 1 (data/examen-b1.js, eigen sleutels b1-examen-*) */
 (function(){
-var LS="b2-examen-";
+if(/[?&]b=1(&|$)/.test(location.search)){var sc=document.createElement("script");sc.src="../data/examen-b1.js";sc.onload=function(){start(window.EXAMEN_B1);};document.head.appendChild(sc);}
+else start(null);
+function start(X){
+var LS=X?"b1-examen-":"b2-examen-";
+if(X){document.title=X.titel;var tx={xEye:X.eyebrow,xIntro:X.intro,xTerug:X.terugTxt,xVoet:X.voet};for(var id in tx)document.getElementById(id).textContent=tx[id];
+  document.getElementById("xTerug").href=X.terug;document.getElementById("xToets").href=X.toets;document.getElementById("xApp").href="../app.html";document.getElementById("xKijk").hidden=true;}
 function get(k){try{return localStorage.getItem(LS+k);}catch(e){return null;}}
 function put(k,v){try{localStorage.setItem(LS+k,v);}catch(e){}}
 function esc(t){return String(t).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
 
-var BR={
+var BR=X?X.BR:{
  1:{t:null,i:"img/bronnen/exam-bron1-bankgebouw.jpg",a:"Foto van een leegstaand bankgebouw",c:"Bron 1 · Een leegstaand bankgebouw in Iowa, Verenigde Staten."},
  2:{t:"We krijgen zo langzamerhand een volk waarin er geen enkele man meer is die niet op krukken loopt. En ik vraag mij af: is dat nou waarlijk de weg om een krachtig volk te behouden? Dat wordt met geld alleen, met het strooien van geld uit de gemeenschap, niet verkregen.",c:"Bron 2 · Minister-president Colijn in de jaren dertig."},
  3:{t:"Hooggeachte vader Drees, als ik u zo maar noemen mag! Eindelijk heb ik dan ook voor de eerste keer de […] ontvangen. Ik zou daar toch graag een keer iemand voor danken. En dat doe ik dan bij deze U! Want u hebt daar toch maar voor gezorgd.",c:"Bron 3 · Een brief van mevrouw R. van Eekelen aan minister-president Drees."},
@@ -84,7 +90,7 @@ var BR={
 };
 
 /* type: multi (meerdere juist), keuze (keuze + uitleg), open */
-var Q=[
+var Q=X?X.Q:[
  {type:"multi",q:"Welke uitspraken over de armenzorg passen bij de negentiende eeuw? Kies alle juiste.",opts:[
    ["Armen kunnen terecht bij de kerk voor een warme maaltijd.",true],
    ["We gaan op huisbezoek bij arme gezinnen om te kijken of ze zich netjes gedragen.",true],
@@ -166,6 +172,7 @@ main.addEventListener("click",function(){setTimeout(teken,0);});main.addEventLis
 var rb=document.getElementById("reset"),rz=false;
 rb.onclick=function(){if(!rz){rz=true;rb.textContent="Alles wissen?";setTimeout(function(){rz=false;rb.textContent="Opnieuw";},4000);return;}try{Object.keys(localStorage).forEach(function(k){if(k.indexOf(LS)===0)localStorage.removeItem(k);});}catch(e){}location.reload();};
 restore();score();teken();
+}
 })();
 </script>
 </body>

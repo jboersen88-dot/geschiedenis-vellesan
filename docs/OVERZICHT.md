@@ -54,7 +54,7 @@ index.html                      kaft: kies Economie of Geschiedenis
 │   ├── boekje-1.html           De industriële samenleving in Nederland
 │   │   └── app.html            leeromgeving boekje 1 (alles in één pagina met tabs)
 │   └── boekje-2/               Sociale zekerheid en verzorgingsstaat in Nederland
-│       ├── index.html, app.html (gebouwd), onderzoek.html, examentraining.html
+│       ├── index.html, app.html (gebouwd), onderzoek.html, examentraining.html (`?b=1` = bronvragen boekje 1, data `data/examen-b1.js`)
 │       └── doeboek.html?h=1|2
 ├── economie/
 │   ├── index.html              start Economie
