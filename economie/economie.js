@@ -168,16 +168,16 @@ var SE={"jaar-4/se-h1-h2-h8":{nr:1,naam:"Hoofdstuk 1 en 2",kort:"Inkomen en cons
   delen:["jaar-4/hoofdstuk-5-kan-de-overheid-dat-regelen","jaar-4/hoofdstuk-6-de-overheid-en-ons-inkomen"],
   toets:["se56/toets.html?van=se","Oefen-SE","Oefen-SE's en starttoetsen over hoofdstuk 5 en 6, met klok. De site kijkt meteen na en laat zien wat je nog moet oefenen."],
   /* kies: de keuze in het Oefenlab (seKies): één hoofdstuk of allebei samen. sleutel = de opslag op het apparaat.
-     Toetsen: <map>/toets.html per hoofdstuk en bank voor allebei samen; ?van=se zet daar de terugknop naar deze pagina; #maat&... zet de toets op maat klaar; een starttoets is een toets op maat met alle onderwerpen van één soort, 1 vraag per onderwerp (rekenen 1 ster, theorie 2 sterren: allebei ongeveer 35 minuten).
+     Toetsen: <map>/toets.html per hoofdstuk en bank voor allebei samen; ?van=se zet daar de terugknop naar deze pagina; #maat&... zet de toets op maat klaar; een starttoets is een toets op maat met alle onderwerpen van één soort, 1 vraag per onderwerp (1 ster).
      start = de starttoetsen bij "allebei samen" (rekenen of theorie). h = per hoofdstuk van delen: soort (klein op de knop), tx (één zin boven het paneel),
      toets = de tekst op de tegel met de kant-en-klare toetsen, maat = de tekst op de tegel van de toets op maat, en eventueel
      stappen: de onderdelen als genummerde route. Een onderdeel heeft par (Uitleg), mode (rekentrainer: oefen.html#lab/reken/<mode>; twee soorten: [[mode,letter,naam],...]) en ond (onderwerp in de vragenbank), of theorie:1.
      weg = tegels die niet nog eens bij "Meer oefenen" komen, labTx = eigen tekst op een tegel daar. */
   kies:{sleutel:"eco-se56-keuze-v1",bank:"se56/toets.html?van=se",
-    start:{rek:"se56/toets.html?van=se#maat&soort=rek&s=1&n=1",theorie:"se56/toets.html?van=se#maat&soort=theorie&s=2&n=1"},
+    start:{rek:"se56/toets.html?van=se#maat&soort=rek&s=1&n=1",theorie:"se56/toets.html?van=se#maat&soort=theorie&s=1&n=1"},
     h:[{soort:"Vooral leren",tx:"Begrippen en theorie. Oefen met kaartjes, quiz, games en oefentoetsen.",
        toets:"Een kant-en-klare oefentoets over het hele hoofdstuk. Je ziet daarna wat je nog moet oefenen.",
-       maat:"Kies zelf de onderwerpen van hoofdstuk 5 en 1, 2 of 3 sterren."},
+       maat:"Kies zelf de onderwerpen van hoofdstuk 5 en het niveau: 1, 2 of 3 sterren."},
       {soort:"Vooral rekenen",tx:"Oefen per onderdeel, van belastbaar inkomen tot geld terug of bijbetalen.",
        toets:"Een kant-en-klare oefentoets over hoofdstuk 6, met klok. Per onderdeel oefen je met de toets op maat.",
        stappen:[{t:"Belastbaar inkomen",tx:"Loon, eigen woning en aftrekposten.",par:"6.1",mode:"belastbaar",ond:"belastbaar"},
@@ -744,8 +744,8 @@ function seKiesStand(k,D){var st={h:D[0].c.map,soort:"rek"};
 /* de drie stappen bij "samen" als genummerde tegels: de links van stap 1 en 2 volgen de keuze rekenen (rek) of theorie */
 function seKiesDrie(s,D,v){var k=s.kies,t=s.toets||[k.bank,"Oefen-SE"],nrs=D.map(function(d){return d.nr;}),wat=v==="theorie"?"Theorie":"Rekenen",
     teg=function(nr,href,chip,cls,kop,tx){return '<a href="'+esc(href)+'"><b>'+nr+'</b><span class="rk-chip'+cls+'">'+chip+'</span><h3>'+kop+'</h3><p>'+tx+'</p><span class="arr" aria-hidden="true">→</span></a>';};
-  return teg(1,k.start[v],wat,'','Starttoets','Kijk wat je al kunt. Daarna zie je per onderwerp wat je nog moet oefenen.')
-    +teg(2,k.bank+'#maat&soort='+v,wat,'','Toets op maat','Kies zelf de onderwerpen en 1, 2 of 3 sterren.')
+  return teg(1,k.start[v],wat,'','Starttoets','Eén vraag per onderwerp, ongeveer 35 minuten. Daarna zie je wat je nog moet oefenen.')
+    +teg(2,k.bank+'#maat&soort='+v,wat,'','Toets op maat','Kies zelf je onderwerpen en het niveau: 1, 2 of 3 sterren.')
     +teg(3,t[0],'Rekenen en theorie',' alle',esc(t[1]),'Een hele toets over hoofdstuk '+nrs.slice(0,-1).join(", ")+' en '+nrs[nrs.length-1]+', met klok.');}
 function seKies(s,D){var k=s.kies,N=D.length,st=seKiesStand(k,D),aan=st.h==="samen"?N:Math.max(0,D.map(function(d){return d.c.map;}).indexOf(st.h)),TEL=["","één","twee","drie","vier","vijf","zes","zeven","acht"],
     knop=function(i,b,t,klein){return '<button type="button" data-sehk="'+i+'" aria-pressed="'+(i===aan)+'"><b>'+b+'</b><span>'+esc(t)+(klein?'<small>'+esc(klein)+'</small>':'')+'</span></button>';},
@@ -753,7 +753,7 @@ function seKies(s,D){var k=s.kies,N=D.length,st=seKiesStand(k,D),aan=st.h==="sam
     /* één onderdeel van de route: nummer, naam, één zin en drie knoppen */
     stap=function(d,x,i){var lab=d.c.map+'/oefen.html#lab/',ms=Array.isArray(x.mode)?x.mode:[[x.mode,"",""]],
         /* [link, tekst op de knop, naam voor de schermlezer, oefenknop?]; twee soorten sommen: "Oefen a" en "Oefen b" */
-        kn=x.theorie?[[lab+'begrippen','Begrippen'],[lab+'quiz','Quiz',0,1],[k.bank+'#maat&h='+d.c.map+'&soort=theorie','Toets']]
+        kn=x.theorie?[[lab+'begrippen','Begrippen'],[lab+'quiz','Quiz',0,1],[k.bank+'#maat&h='+d.c.map+'&soort=theorie&n=1','Toets']]
           :[['h.html?p='+encodeURIComponent(d.pad)+'&par='+x.par,'Uitleg']].concat(ms.map(function(m){return [lab+'reken/'+m[0],ms.length>1?'Oefen '+m[1]:'Oefenen',m[2]?'Oefenen: '+m[2]:0,1];})).concat([[k.bank+'#maat&ond='+x.ond,'Toets']]);
       return '<li><b aria-hidden="true">'+(i+1)+'</b><div class="rk-o"><h4>'+esc(x.t)+'</h4><p>'+esc(x.tx)+'</p></div><div class="rk-k'+(kn.length>3?' vier':'')+'">'
         +kn.map(function(g){return '<a'+(g[3]?' class="doe"':'')+' href="'+esc(g[0])+'" aria-label="'+esc((g[2]||g[1])+": "+x.t)+'">'+g[1]+'</a>';}).join("")+'</div></li>';},
@@ -761,7 +761,7 @@ function seKies(s,D){var k=s.kies,N=D.length,st=seKiesStand(k,D),aan=st.h==="sam
       if(c.stappen)return tx+'<div class="rk-route"><h3>De '+(TEL[c.stappen.length]||c.stappen.length)+' onderdelen</h3><ol role="list">'+c.stappen.map(function(x,m){return stap(d,x,m);}).join("")+'</ol></div>'
         +'<details class="rk-meer"><summary><span>Meer oefenen bij hoofdstuk '+d.nr+'<small>'+(c.weg?'Je volgende stap, alle sommen, leg uit, games en de oefentoets.':'Begrippen, leg uit, quiz, games en de oefentoets.')+'</small></span><i aria-hidden="true"></i></summary><div class="roef lab">'+labTegels(d,false,c)+'</div></details>';
       return tx+'<div class="roef lab rk3">'+seTeg(d.c.map+'/toets.html?van=se','','Test jezelf','Oefentoetsen hoofdstuk '+d.nr,esc(c.toets||'Kant-en-klare toetsen. Je ziet daarna wat je nog moet oefenen.'),'start')
-        +seTeg(esc(k.bank+'#maat&h='+d.c.map),'','Op maat','Toets op maat',esc(c.maat||'Kies zelf de onderwerpen en 1, 2 of 3 sterren.'),'start')+labTegels(d,true,c)+'</div>';};
+        +seTeg(d.c.map+'/toets.html?van=se#maat','','Op maat','Toets op maat',esc(c.maat||'Kies zelf je onderwerpen en het niveau: 1, 2 of 3 sterren.'),'start')+labTegels(d,true,c)+'</div>';};
   seKiesGedrag(s,D,st);
   return '<div class="rlabk rkk" style="--n:'+(N+1)+'" role="group" aria-label="Kies wat je wilt oefenen">'+D.map(function(d,i){return knop(i,'H'+d.nr,d.c.kop.join(""),(k.h[i]||{}).soort);}).join("")
     +knop(N,D.map(function(d){return 'H'+d.nr;}).join(" + "),N===2?"Allebei samen":"Alles samen","Door elkaar")+'</div>'
