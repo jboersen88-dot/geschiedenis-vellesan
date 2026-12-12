@@ -45,19 +45,20 @@ def motief(b):
     b.mc("motief", 2, "Dex heeft al €3.000 gespaard. Hij heeft het geld voorlopig niet nodig. Hij zoekt een rekening met een hoge rente. Welk spaarmotief past het best?",
          "Sparen voor de rente", ["Sparen voor een doel", "Sparen uit voorzorg", "Sparen voor een lening"],
          "Dex wil dat zijn geld meer wordt. Dat is sparen voor de rente.")
-    b.mc("motief", 2, "Welke drie dingen bepalen hoeveel rente je krijgt?", "Het percentage, het bedrag en de spaartijd",
-         ["Het percentage, je leeftijd en je woonplaats", "Het bedrag, je inkomen en je spaarmotief", "De spaartijd, je bank-app en je pinpas"],
-         "De rente hangt af van het rentepercentage, de hoogte van het spaarbedrag en hoe lang je spaart.")
+    b.mc("motief", 2, "Lars en Noor sparen allebei een jaar bij dezelfde bank, tegen hetzelfde rentepercentage. Noor krijgt meer rente dan Lars. Hoe kan dat?",
+         "Noor heeft een hoger spaarbedrag",
+         ["Noor is een paar jaar ouder dan Lars", "Noor spaart voor een duurder doel dan Lars", "Noor woont dichter bij een bankkantoor"],
+         "De rente hangt af van het percentage, het bedrag en hoe lang je spaart. Percentage en spaartijd zijn gelijk, dus het bedrag maakt het verschil.")
 
     b.uitleg("motief", 3, "Welk motief past niet?",
              "Bij welk spaarmotief past een spaardeposito het minst? Leg uit waarom.", "Spaarmotief, met uitleg",
              "Sparen uit voorzorg. Je weet niet wanneer je het geld nodig hebt. Bij een spaardeposito staat het geld vast, dus je kunt er niet meteen bij.",
              ["sparen uit voorzorg", "uitleg: je weet niet wanneer je het geld nodig hebt, en bij een spaardeposito staat het geld vast"],
              tekst="Bij een spaardeposito staat je geld een afgesproken tijd vast. Je krijgt er een vaste rente voor.")
-    b.mc("motief", 3, "Gezin Bakker heeft €4.000 op een spaarrekening voor als de wasmachine of de auto kapotgaat. Ze willen dit geld 3 jaar vastzetten op een spaardeposito. Wat is het grootste nadeel?",
-         "Bij een onverwachte reparatie kunnen ze er niet bij",
-         ["Ze krijgen over het geld helemaal geen rente meer", "De bank mag de rente elk moment verlagen", "Ze moeten elk jaar opnieuw geld storten"],
-         "Het gezin spaart uit voorzorg. Bij een spaardeposito staat het geld vast. Bij een onverwachte reparatie kunnen ze er dan niet bij.")
+    b.mc("motief", 3, "Mila spaart voor een wereldreis over 4 jaar. Tot die tijd heeft ze het geld niet nodig. Welke keuze past het best bij haar?",
+         "Een spaardeposito van 4 jaar met een vaste rente",
+         ["Een spaardeposito van 10 jaar met een vaste rente", "Een betaalrekening, daar staat het geld het veiligst", "Aandelen, dan weet ze zeker wat ze na 4 jaar heeft"],
+         "Mila spaart voor een doel en weet wanneer ze het geld nodig heeft. Bij een spaardeposito van 4 jaar krijgt ze een vaste rente en komt het geld vrij als ze op reis gaat. Bij 10 jaar kan ze er dan nog niet bij.")
     b.indeel("motief", 3, "Lees goed: waarom sparen zij?", "Kies bij elke situatie het juiste spaarmotief.", MOTIEVEN, [
         ("Amira wil over twee jaar haar rijbewijs halen. Zij zet elke maand €40 opzij.", 0),
         ("Teun heeft een erfenis gekregen. Hij heeft het geld niet nodig en zoekt de bank met de hoogste rente.", 2),
@@ -65,7 +66,10 @@ def motief(b):
         ("Opa en oma sparen voor een cruise als ze 50 jaar getrouwd zijn.", 0),
         ("Hugo zet zijn geld bij een andere bank, omdat hij daar meer rente krijgt.", 2),
         ("Een bakker legt elke maand iets opzij voor als zijn oven onverwacht kapotgaat.", 1)],
-        ["Een doel: je weet waarvoor je spaart.", "Voorzorg: geld voor iets onverwachts, zoals ziekte of een kapotte oven.", "Rente: je wilt dat je geld meer wordt."])
+        ["Een doel: je weet waarvoor je spaart.", "Voorzorg: geld voor iets onverwachts, zoals ziekte of een kapotte oven.", "Rente: je wilt dat je geld meer wordt."],
+        waarom=("Teun heeft een erfenis gekregen. Hij heeft het geld niet nodig en zoekt de bank met de hoogste rente. Noem zijn spaarmotief en leg uit waarom de hoogste rente daarbij past.", "Spaarmotief, met uitleg",
+                "Teun spaart voor de rente. Hij heeft het geld niet nodig en wil dat het zoveel mogelijk groeit. Bij de bank met de hoogste rente krijgt hij de meeste rente.",
+                ["Teun spaart voor de rente", "hij heeft het geld niet nodig en wil dat het zoveel mogelijk groeit, dus kiest hij de hoogste rente"]))
 
 
 # ------------------------------------------------------------------ vaste en variabele rente, spaardeposito
@@ -423,6 +427,7 @@ def inflatie(b):
              "Opa heeft wel elk jaar meer euro's. Maar de prijzen stijgen harder (3%) dan zijn spaargeld (1%). Hij kan met zijn geld steeds minder kopen: de koopkracht van zijn spaargeld daalt.",
              ["de inflatie (3%) is hoger dan de rente (1%)", "opa kan met zijn geld minder kopen: de koopkracht daalt"],
              tekst="Opa zegt: “Mijn spaargeld wordt elk jaar meer, dus ik word steeds rijker.” Hij krijgt 1% rente. De inflatie is 3%.")
-    b.mc("inflatie", 3, "De rente op een spaardeposito is 2,5%. De inflatie is ook 2,5%. Wat gebeurt er met de koopkracht van het spaargeld?",
-         "Die blijft ongeveer gelijk", ["Die stijgt met ongeveer 2,5%", "Die daalt met ongeveer 2,5%", "Die stijgt met ongeveer 5%"],
-         "Het spaargeld groeit even hard als de prijzen. Je kunt er ongeveer evenveel mee kopen.")
+    b.mc("inflatie", 3, "Sanne heeft €2.000 op een spaarrekening met 1% rente. De inflatie is 3%. Een fiets kost nu €2.000. Na een jaar heeft Sanne €2.020 en kost de fiets €2.060. Wat klopt?",
+         "Ze kan de fiets niet kopen: haar koopkracht is gedaald",
+         ["Ze kan de fiets nog kopen: haar spaargeld is gegroeid", "Ze kan de fiets niet kopen: haar spaargeld is minder", "Ze kan de fiets nog kopen: haar koopkracht is gestegen"],
+         "Haar geld groeit met 1%: €2.020. De fiets wordt 3% duurder: €2.060. Ze komt €40 tekort. De prijzen stijgen harder dan haar spaargeld: de koopkracht daalt.")
