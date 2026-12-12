@@ -49,7 +49,7 @@
     "v": "Oma zet €8.000 drie jaar vast. Zij krijgt elk jaar hetzelfde percentage. Wat is dit?",
     "o": [
      "Een spaardeposito",
-     "Een aandeel",
+     "Een pakket aandelen",
      "Een salariskrediet",
      "Een doorlopend krediet"
     ],
@@ -3814,8 +3814,8 @@
  "toetsen": {
   "t2": {
    "n": 2,
-   "t": "1-ster oefentoets hoofdstuk 3",
-   "sub": "1 ster · heel hoofdstuk 3",
+   "t": "1-ster oefentoets · Basis",
+   "sub": "1 ster · alle onderwerpen van hoofdstuk 3",
    "ster": 1,
    "min": 45,
    "mc": "mc_geen",
@@ -3824,8 +3824,8 @@
   },
   "t3": {
    "n": 3,
-   "t": "2-ster oefentoets hoofdstuk 3",
-   "sub": "2 sterren · heel hoofdstuk 3",
+   "t": "2-ster oefentoets · Toepassen",
+   "sub": "2 sterren · alle onderwerpen van hoofdstuk 3",
    "ster": 2,
    "min": 60,
    "mc": "mc_geen",
@@ -3834,8 +3834,8 @@
   },
   "t4": {
    "n": 4,
-   "t": "3-ster oefentoets hoofdstuk 3",
-   "sub": "3 sterren · heel hoofdstuk 3",
+   "t": "3-ster oefentoets · Uitdaging",
+   "sub": "3 sterren · alle onderwerpen van hoofdstuk 3",
    "ster": 3,
    "min": 60,
    "mc": "mc_geen",
