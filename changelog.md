@@ -1,3 +1,23 @@
+## 2026-12-12 · Poederrit: een echt skigebied om te ontdekken
+
+Wensen van de docent: scherpere bochten die er echt uitzien als snowboarden, hoge rails en meer tricks, langere hangtime, een skilift om op te grinden, hoogteverschil, een open berg om te ontdekken, liftstoeltjes die bewegen, en energie kwijt als je in de lucht een boom raakt.
+
+- **Sturen en carven**: het board heeft nu een richting. Je kunt bijna dwars op de berg sturen (scherpe bochten), de rijder leunt mee in de bocht, er stuift sneeuw aan de buitenkant en je laat sporen achter. Laat je los, dan draai je vanzelf weer naar beneden. De camera draait mee.
+- **Berg**: de piste daalt in stukken, met steile stroken, golven en bulten. Steil gaat sneller, vlak langzamer.
+- **Open berg**: links en rechts van de hoofdpiste liggen zijpistes (gele paaltjes) met eigen schansen, rails en munten. Daartussen ligt poeder (iets langzamer) en bos met doorgangen. Verborgen: schansen in het poeder, een huisje aan het eind van een zijpiste ("Verborgen huisje!", bonus) en herten die ineens oversteken (botsen = vallen, eroverheen springen = bonus). Helemaal aan de rand duwt een steile wand je terug.
+- **Tricks**: cork (Flip + sturen), tweak (grab langer vasthouden), switch (na een halve draai achterstevoren rijden, ×1,25), butter (Flip op de grond), op rails 50-50, boardslide, noseslide, tailslide en press. Spins tot 1440.
+- **Rails**: lage boxen, gewone rails en hoge rails met een schans ervoor.
+- **Skilift**: ongeveer elke 270 meter een lift met masten. Een grote schans brengt je op de kabel; grinden levert dubbele punten op en eraf springen geeft een megasprong. Aan de tweede kabel rijden echte stoeltjes naar boven die een beetje schommelen, soms met iemand erin.
+- **Hangtime**: zwaartekracht in de lucht lager en langer zweven als je de springknop vasthoudt. Een gewone sprong duurt nu ongeveer 1,3 seconde.
+- **Bomen**: raak je op de grond een boom, dan val je. Ga je tijdens een sprong door een boomkruin, dan val je niet, maar kost het 5% energie en wat snelheid ("Tak geraakt!").
+- **Opdrachten**: niveau 7 en 8 erbij (boardslide, switch, butter, huisje, hoge rail, cork, liftkabel).
+- Op de telefoon staat boven de energiebalk alleen "berghut over … m", zodat de tekst past.
+- Versie `?v=20261212e`.
+
+Getest (Chromium): rit op 375, 820 en 1280 px zonder consolefouten; bocht tot de maximale hoek met meeleunen; sprong ongeveer 1,3 tot 1,4 seconde in de lucht; schans naar de liftkabel en grinden; stoeltjes bewegen; door een boomkruin springen kost 5% energie zonder val; de drie checks op 0; ongeveer 45 beelden per seconde in de testbrowser. Niet getest: op een echte iPad in Safari (de open berg tekent meer bomen; als het daar hapert, kan het bos dunner). De test met de hoge rail heb ik niet automatisch rond gekregen; die is met de hand nog te proberen.
+
+Controleren door de docent: tempo en hoe scherp de bochten zijn, of de zijpistes te vinden zijn, en of de energie bij een tak genoeg straft.
+
 ## 2026-12-12 · Hoofdstuk 3 (jaar 3 mavo) met de nieuwe foto's uit Gemini
 
 - **Wat**: hoofdstuk 3 "De bank en jouw geld" had platte icoonplaatjes. Nu staan overal de nieuwe AI-foto's uit Gemini: de hero (een leerling aan de balie van een bank), de vier paragraafkaarten, de beelden per paragraaf, de oefenomgeving, de SE 3.13-pagina, de rij van SE 3.13 en de Leerlab-deur op de jaarpagina. De onderschriften pasten al bij de nieuwe foto's.
