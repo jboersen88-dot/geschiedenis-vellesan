@@ -180,7 +180,7 @@ var SE={"jaar-4/se-h1-h2-h8":{nr:1,naam:"Hoofdstuk 1 en 2",kort:"Inkomen en cons
   delen:["jaar-3/mavo/hoofdstuk-2-wat-voor-consument-ben-jij","jaar-3/mavo/hoofdstuk-4-ben-je-verzekerd"],beeld:"Foto's: Unsplash (gratis licentie) · beelden gemaakt voor deze site"},
   "jaar-3/mavo/se-3-13-h3":{nr:"3.13",naam:"Hoofdstuk 3",kort:"De bank en jouw geld",kop:["SE 3.13: hoofdstuk ","3"],hero:"j3h3/bank-h",
   pta:{vorm:"Schriftelijk",weging:"5%",periode:"Periode 1, in de SE-week",duur:"50 minuten",herkans:1,nu:"Nu aan de beurt · SE-week in januari",stof:["Hoofdstuk 3: De bank en jouw geld"]},
-  intro:"Dit schoolexamen maak je in de SE-week van januari. Het gaat over hoofdstuk 3. Leer eerst de stof, oefen daarna en maak de drie oefentoetsen.",
+  intro:"Dit schoolexamen maak je in de SE-week van januari. Het gaat over hoofdstuk 3. Leer eerst de stof. Oefen daarna en maak de oefentoetsen.",
   delen:["jaar-3/mavo/hoofdstuk-3-de-bank-en-jouw-geld"],
   toets:["j3h3/toets.html?van=se","Oefentoetsen H3","Kant-en-klare oefentoetsen over heel hoofdstuk 3, met 1, 2 en 3 sterren. Zo zie je welke onderwerpen je nog moet oefenen."],
   maat:["j3h3/toets.html?van=se#maat","Toets op maat","Kies zelf je onderwerpen en je niveau. Je krijgt een toets met alleen die vragen."],beeld:"Beelden: AI-illustraties, gemaakt voor deze site"},
