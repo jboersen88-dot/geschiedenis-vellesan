@@ -1,3 +1,17 @@
+## 2026-12-12 · Boekje 2: vier nieuwe beelden uit Gemini, met bolletjes bij H3 en H4
+
+Joost wilde beelden uit zijn Gemini-omgeving, in zijn vaste promptstijl ("A cinematic photograph illustrating ..., documentary style, photorealistic, 8k resolution"). Vier beelden gemaakt met Nano Banana 3 en verkleind naar 1400 px (150 tot 230 KB) in `img/flow/sz-*.jpg`:
+- **AOW, jaren vijftig** (ouder echtpaar met envelop): kaart hoofdstuk 3 en de Lesstof van H3.
+- **Wederopbouw op de werf** (arbeider en directeur geven een hand): Lesstof H3.
+- **Flexwerk** (fietsbezorger in de regen, vrouw met rollator): kaart hoofdstuk 4 en de Lesstof van H4.
+- **Schoolbank met schrift**: bovenaan de oefentoets-pagina, met het label "AI-illustratie".
+
+De drie beelden in de Lesstof hebben elk drie klikbare bolletjes met een vraag en nakijkpunten (`data/galerij.js`). De teksten komen uit de dia's en het antwoordenblad van de docent. Daarmee is het open punt "bolletjes voor het plaatje van H3" af.
+
+Getest: startpagina, toetspagina en de bolletjes bij H3 en H4 op 375 px (licht) en 820 px (donker); de drie checks op 0. Niet getest: de AI-knop bij de bolletjes (Worker niet bereikbaar vanuit de bouwomgeving).
+
+Wat de docent moet controleren: of de beelden passen (het zijn illustraties, geen echte foto's) en de vragen bij de bolletjes.
+
 ## 2026-12-12 · Geschiedenis 3 mavo, boekje 2 aangevuld: dia's H3 en H4, doe-boek H3, twee oefentoetsen
 
 Joost: van het tweede boekje (Sociale zekerheid en verzorgingsstaat) stond nog weinig op de site. Het materiaal komt van zijn OneDrive.
