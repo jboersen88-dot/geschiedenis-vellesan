@@ -28,23 +28,23 @@ def ruil(b):
          "Bilal ruilt geld voor een broodje. Er zit geld tussen: indirecte ruil.")
     b.gf("ruil", 1, [("Twee mensen ruilen spullen zonder geld. Dat is directe ruil.", True),
                      ("Je koopt een spel en betaalt met je pinpas. Dat is directe ruil.", False),
-                     ("Ruilhandel is een ander woord voor directe ruil.", True),
+                     ("Een product ruilen voor geld is indirecte ruil.", True),
                      ("Bij indirecte ruil gebruik je geen geld.", False)],
-         ["Directe ruil (ruilhandel): product tegen product, zonder geld.", "Indirecte ruil: je ruilt een product of dienst voor geld. Ook betalen met je pinpas is indirecte ruil."])
+         ["Directe ruil: product tegen product, zonder geld.", "Indirecte ruil: je ruilt een product of dienst voor geld. Ook betalen met je pinpas is indirecte ruil."])
 
     b.mc("ruil", 2, "Welke situatie is indirecte ruil?", "Je krijgt €10 voor het uitlaten van de hond van de buren",
          ["Je ruilt een spelletje met je neef tegen een ander spelletje", "Je helpt je buurman verhuizen en hij repareert je fiets",
           "Je geeft je vriend een voetbal en krijgt zijn pet"],
          "Bij indirecte ruil krijg je geld voor een product of een dienst. De hond uitlaten is een dienst, je krijgt er geld voor.")
-    b.mc("ruil", 2, "Anouk geeft Cas bijles wiskunde. Cas maakt in ruil haar fiets. Wat voor ruil is dit?",
+    b.mc("ruil", 2, "Anouk ruilt haar spelcomputer tegen de fiets van Cas. Allebei zijn ze ongeveer €50 waard. Ze betalen elkaar niets. Wat voor ruil is dit?",
          "Directe ruil, want er gaat geen geld heen en weer",
-         ["Indirecte ruil, want bijles geven is een dienst", "Indirecte ruil, want ze ruilen twee diensten", "Directe ruil, want Cas krijgt een product terug"],
-         "Er komt geen geld aan te pas. Dan is het directe ruil, ook als je diensten ruilt.")
+         ["Indirecte ruil, want de spullen zijn allebei €50 waard", "Indirecte ruil, want ze ruilen twee producten", "Geen ruil, want ze betalen elkaar niets"],
+         "Anouk en Cas ruilen een product tegen een product, zonder geld. Dat is directe ruil. Dat de spullen €50 waard zijn, maakt niet uit: er wordt niet betaald.")
     b.indeel("ruil", 2, "Directe of indirecte ruil?", "Kies bij elke situatie: directe ruil of indirecte ruil.", RUIL, [
         ("Stijn verkoopt zijn oude skateboard voor €25.", 1),
         ("Twee vriendinnen ruilen een spijkerbroek tegen een trui.", 0),
         ("Je betaalt de kapper €18 voor het knippen.", 1),
-        ("Een boer geeft de dierenarts eieren. Daarvoor onderzoekt de dierenarts de koe van de boer.", 0),
+        ("Een boer geeft de bakker een doos eieren. Daarvoor krijgt hij twee broden.", 0),
         ("Jade past op de kinderen van de buren en krijgt €12.", 1),
         ("Twee klasgenoten ruilen voetbalplaatjes.", 0)],
         ["Zonder geld: directe ruil.", "Een product of dienst voor geld: indirecte ruil."])
@@ -58,7 +58,7 @@ def ruil(b):
              tekst="Elif ruilt haar oude telefoon met Wout tegen zijn sneakers. Een week later verkoopt Wout de telefoon voor €80 aan zijn neef.")
     b.mc("ruil", 3, "Youssef repareert de fiets van zijn buurvrouw. Zij betaalt hem €15. Met dat geld koopt Youssef een pizza. Hoe vaak is er hier sprake van indirecte ruil?",
          "Twee keer: de fiets maken en de pizza kopen",
-         ["Eén keer: alleen het kopen van de pizza", "Eén keer: alleen het maken van de fiets", "Geen keer: er gaat geen product heen en weer"],
+         ["Eén keer: alleen het kopen van de pizza", "Eén keer: alleen het maken van de fiets", "Drie keer: fiets maken, betalen en pizza kopen"],
          "Youssef ruilt een dienst (de fiets maken) voor geld. Daarna ruilt hij geld voor een product (de pizza). Twee keer zit er geld tussen.")
     b.indeel("ruil", 3, "Ruilen op de markt", "Kies bij elke ruil: directe ruil of indirecte ruil.", RUIL, [
         ("Hira geeft de groenteboer een tas zelfgebakken koekjes en krijgt een kilo appels.", 0),
@@ -155,9 +155,10 @@ def soorten(b):
          "Chartaal geld is contant geld. Alleen het geld in de portemonnee is contant.")
     b.gf("soorten", 2, [("Als je pint, betaal je met giraal geld.", True),
                         ("Een lopende rekening is een andere naam voor een spaarrekening.", False),
-                        ("In Nederland is de euro het wettelijk betaalmiddel.", True),
-                        ("Als je contant geld op je betaalrekening stort, wordt het chartaal geld.", False)],
-         ["Een lopende rekening is een betaalrekening.", "Contant geld dat je op je betaalrekening stort, wordt giraal geld."])
+                        ("Geld op je spaarrekening is giraal geld.", False),
+                        ("Als je met je telefoon betaalt, gebruik je giraal geld.", True)],
+         ["Een lopende rekening is een betaalrekening.", "Pinnen en betalen met je telefoon: je betaalt met giraal geld van je betaalrekening.",
+          "Geld op een spaarrekening is geen giraal geld."])
 
     r = random.Random(313)
     for p in personen(3131, 4):
@@ -172,8 +173,8 @@ def soorten(b):
                  ["Contant: %s + %s − %s = %s" % (g(contant, 2), g(op, 2), g(uit, 2), eu(chart))]),
             deel("b", "Hoeveel giraal geld heeft %s nu?" % p.n, [num(gir, "Giraal geld")],
                  ["Op de betaalrekening: %s − %s = %s" % (g(rek, 2), g(op, 2), eu(gir))]),
-            deel("c", "Wat deed het opnemen bij de pinautomaat met het totaal van het geld van %s?" % p.n,
-                 [keuze("Door het opnemen", ["bleef het totaal gelijk", "werd het totaal groter", "werd het totaal kleiner"], 0)],
+            deel("c", "Heeft %s door het opnemen bij de pinautomaat meer, minder of evenveel geld in totaal?" % p.n,
+                 [keuze("Door het opnemen heeft %s in totaal" % p.n, ["evenveel geld", "meer geld", "minder geld"], 0)],
                  ["Bij het opnemen wordt giraal geld chartaal geld. Het totaal blijft gelijk. Alleen het betalen bij de snackbar maakt het minder."])],
             tekst="%s heeft %s contant in %s portemonnee en %s op %s betaalrekening. %s neemt %s op bij de pinautomaat. Daarna betaalt %s %s contant bij de snackbar."
                   % (p.n, eu(contant), p.zijn, ek(rek), p.zijn, p.Hij, ek(op), p.hij, eu(uit)))
@@ -216,9 +217,9 @@ def saldo1(b):
         bn, afn = r.choice(BIJN), r.sample(AFN, 3)
         tabel = [["Omschrijving", "Bij", "Af"], [bn, eu(bij), ""]] + [[n, "", eu(x)] for n, x in zip(afn, af)]
         b.reken("saldo", 1, "Het saldo van %s" % p.n, [
-            deel("a", "Bereken het totaal van de afschrijvingen.", [num(sum(af), "Totaal af")], ["%s = %s" % (som(af), eu(sum(af)))]),
-            deel("b", "Bereken het nieuwe saldo van %s." % p.n + (" Let op: het saldo kan ook negatief zijn." if i % 2 else ""),
-                 [num(abs(nieuw), "Nieuw saldo", abs_=True) if neg else num(nieuw, "Nieuw saldo")],
+            deel("a", "Bereken het totaal van alles wat eraf gaat (Af).", [num(sum(af), "Totaal af")], ["%s = %s" % (som(af), eu(sum(af)))]),
+            deel("b", "Bereken het nieuwe saldo van %s. Is het saldo negatief? Vul het bedrag dan in zonder minteken." % p.n,
+                 [num(abs(nieuw), "Nieuw saldo", abs_=True)],
                  ["Nieuw saldo = oud saldo + bij − af = %s + %s − %s = %s" % (g(oud, 2), g(bij, 2), g(sum(af), 2), eu(nieuw))]),
             deel("c", "Is het nieuwe saldo een creditsaldo of een debetsaldo?", [keuze("Het saldo is een", SALDO, 1 if neg else 0)],
                  ["Het saldo is negatief: %s staat rood. Dat is een debetsaldo." % p.n if neg else "Het saldo is positief. Dat is een creditsaldo."])],
@@ -239,11 +240,11 @@ def saldo2(b):
         rijen = [[bn[0], eu(bij[0]), ""], [afn[0], "", eu(af[0])], [bn[1], eu(bij[1]), ""], [afn[1], "", eu(af[1])], [afn[2], "", eu(af[2])]]
         verschil = sum(bij) - sum(af)
         b.reken("saldo", 2, "Terugrekenen met %s" % p.n, [
-            deel("a", "Bereken het totaal van de bijschrijvingen en het totaal van de afschrijvingen.",
+            deel("a", "Bereken het totaal van alles wat erbij kwam (Bij) en het totaal van alles wat eraf ging (Af).",
                  [num(sum(bij), "Totaal bij"), num(sum(af), "Totaal af")], ["Bij: %s = %s" % (som(bij), eu(sum(bij))), "Af: %s = %s" % (som(af), eu(sum(af)))]),
             deel("b", "Bereken het saldo aan het begin van de week.", [num(oud, "Oud saldo")],
                  ["Oud saldo = nieuw saldo − bij + af", "%s − %s + %s = %s" % (g(nieuw, 2), g(sum(bij), 2), g(sum(af), 2), eu(oud))]),
-            deel("c", "Is het saldo deze week gestegen of gedaald? Bereken ook met hoeveel euro.",
+            deel("c", "Is het saldo deze week gestegen of gedaald? Bereken ook met hoeveel euro. Vul het bedrag in zonder minteken.",
                  [keuze("Het saldo is", ["gestegen", "gedaald"], 0 if verschil > 0 else 1), num(abs(verschil), "Verschil", abs_=True)],
                  ["Bij − af = %s − %s = %s" % (g(sum(bij), 2), g(sum(af), 2), eu(verschil)),
                   "Het saldo is %s %s." % (eu(abs(verschil)), "gestegen" if verschil > 0 else "gedaald")])],
@@ -286,13 +287,13 @@ def saldo3(b):
         stap = ["%s: %s %s %s = %s" % (data[k], g(start if k == 0 else loop[k - 1], 2), "+" if c == "B" else "−", g(bedr[k], 2), g(loop[k], 2))
                 for k, c in enumerate(pat)]
         b.reken("saldo", 3, "%s staat rood" % p.n, [
-            deel("a", "Bereken het totaal van de bijschrijvingen en het totaal van de afschrijvingen.",
+            deel("a", "Bereken het totaal van alles wat erbij kwam (Bij) en het totaal van alles wat eraf ging (Af).",
                  [num(tb, "Totaal bij"), num(ta, "Totaal af")], ["Bij: %s" % eu(tb), "Af: %s" % eu(ta)]),
-            deel("b", "Bereken het saldo aan het eind van de week. Is dat een creditsaldo of een debetsaldo?",
+            deel("b", "Bereken het saldo aan het eind van de week. Vul het bedrag in zonder minteken. Is het een creditsaldo of een debetsaldo?",
                  [num(abs(eind), "Saldo aan het eind", abs_=True), keuze("Het saldo is een", SALDO, 0 if eind > 0 else 1)],
                  ["Nieuw saldo = oud saldo + bij − af = %s + %s − %s = %s" % (g(start, 2), g(tb, 2), g(ta, 2), eu(eind)),
                   "Dat is een %s." % ("creditsaldo" if eind > 0 else "debetsaldo")]),
-            deel("c", "Op welke dag stond %s voor het eerst weer in de plus?" % p.n, [keuze("Voor het eerst in de plus op", data, eerste)],
+            deel("c", "Op welke dag stond %s voor het eerst weer in de plus (een creditsaldo)?" % p.n, [keuze("Voor het eerst in de plus op", data, eerste)],
                  ["Reken het saldo na elke regel uit:"] + stap)],
-            tekst="Op %d %s stond %s %s rood. In de tabel zie je de bij- en afschrijvingen van de dagen daarna." % (d0, maand, p.n, eu(-start)),
+            tekst="Op %d %s stond %s %s rood. In de tabel zie je wat er de dagen daarna bijkwam en afging." % (d0, maand, p.n, eu(-start)),
             tabel=[["Datum", "Omschrijving", "Bij", "Af"]] + rijen)

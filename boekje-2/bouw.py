@@ -98,6 +98,8 @@ def doeboek_tegel(h):
             f'<span>Het hele doe-boek online: {n} vragen in {blokken} blokken, met controle en AI-feedback. Zonder downloaden.</span></a>')
 s = re.sub(r'<a class="gtile" href="doeboek\.html".*?</a>', lambda m: "\n          ".join(doeboek_tegel(h) for h in (1, 2, 3, 4)), s, count=1, flags=re.S)
 s = re.sub(r'<a class="gtile" href="verhaal\.html".*?</a>', "", s, flags=re.S)
+s, n_b1 = re.subn(r'<a class="gtile" href="boekje-2/doeboek\.html\?b=1[^"]*".*?</a>\s*', "", s, flags=re.S)  # doe-boek H3 van boekje 1 hoort niet in boekje 2
+assert n_b1 == 1
 assert s.count("doeboek.html?h=") == 4
 s = s.replace('href="kaart.html"', 'href="../kaart.html"').replace('href="beeldquiz.html"', 'href="../beeldquiz.html"')
 assert s.count("toets.html?t=") == 2

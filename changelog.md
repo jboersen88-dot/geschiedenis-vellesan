@@ -17,6 +17,34 @@ Wensen van de docent: scherpere bochten die er echt uitzien als snowboarden, hog
 Getest (Chromium): rit op 375, 820 en 1280 px zonder consolefouten; bocht tot de maximale hoek met meeleunen; sprong ongeveer 1,3 tot 1,4 seconde in de lucht; schans naar de liftkabel en grinden; stoeltjes bewegen; door een boomkruin springen kost 5% energie zonder val; de drie checks op 0; ongeveer 45 beelden per seconde in de testbrowser. Niet getest: op een echte iPad in Safari (de open berg tekent meer bomen; als het daar hapert, kan het bos dunner). De test met de hoge rail heb ik niet automatisch rond gekregen; die is met de hand nog te proberen.
 
 Controleren door de docent: tempo en hoe scherp de bochten zijn, of de zijpistes te vinden zijn, en of de energie bij een tak genoeg straft.
+## 2026-12-12 · Boekje 1: doe-boek H3 "De sociale verhoudingen in Nederland"
+
+- **Nieuw doe-boek voor boekje 1, H3** (`data/doeboek-b1-h3.js`): 27 vragen in 5 blokken bij de 27 dia's van de docent (sociale kwestie, Kinderwetje, vakbonden en SDAP, Eerste Wereldoorlog, cao, crisisjaren). Door Claude geschreven; alle feiten en getallen komen van de dia's. Een controle-agent heeft de vragen naast de dia's gelegd: de sleutels klopten, drie open vragen zijn daarna aangepast zodat het antwoord echt op de genoemde dia staat. Het aantal werklozen van dia 26 is bewust niet gebruikt (elders op de site staat een ander getal).
+- Het doe-boek draait op dezelfde pagina als de doe-boeken van boekje 2: `boekje-2/doeboek.html?b=1&h=3`. Eigen opslag (`gv-doeboek-b1-h3`). De doe-boeken van boekje 2 zijn niet veranderd.
+- Te vinden via de startpagina van boekje 1 (Stap 2) en de tegel "Doe-boek H3" in het Oefenmateriaal van boekje 1.
+
+Getest: alle vijf blokken op 375 (donker) en 820 px, zonder horizontaal scrollen of fouten; doe-boek H3 van boekje 2 en het keuzescherm werken nog; de drie checks op 0. Niet getest: AI-feedback.
+
+Controleren door de docent: het hele doe-boek (nog niet door jou gezien). Voor H1 en H2 van boekje 1 is er nog geen doe-boek.
+
+## 2026-12-12 · Vragenbank H3 (jaar 3 mavo): twee toetsrondes met leerling-agents, 60 vragen duidelijker
+
+- **Wat**: vier leerling-agents (Sonnet) maakten alle 240 vragen van de toets op maat blind, zonder sleutel, zoals een leerling dat doet. Van de 492 antwoorden die de site zelf nakijkt, klopten er 491 met de sleutel (bij de ene fout zat de agent ernaast, de sleutel klopte). Tweede ronde: de 44 vragen met een tabel (saldo, kredietkosten) opnieuw, nu met de tabel erbij: 168 van 168 goed. De 38 aangepaste vragen nog een keer: 91 van 91 goed.
+- **Verbeterd** (ongeveer 60 vragen, alleen in de bronbestanden `j3h3/bron/vb31.py` t/m `vb34.py`):
+  - Waar de agents twijfelden wat er bedoeld werd, staat nu precies wat er nagekeken wordt: "Rond af op 2 decimalen", "Reken verder met je antwoord van vraag a", "Vul het bedrag in zonder minteken" bij een negatief saldo of een verlies, "procent van het geleende bedrag".
+  - Saldo: het nieuwe saldo mag zonder minteken; met minteken wordt het ook goed gerekend.
+  - Aandelen 3 sterren: eerst het bedrag, daarna kiezen: winst of verlies. Getallen waarbij de uitkomst bijna 0 is, of aandelen en sparen bijna gelijk, komen niet meer voor.
+  - Meerkeuze: foute antwoorden die ook goed konden zijn, zijn vervangen (onder andere bij spaarmotieven, spaarvormen, beleggen en de rente voor leners en spaarders).
+  - Indeelvraag "Waarom lenen mensen?" heeft nu vier groepen, met een eigen plek voor een onverwachte tegenvaller.
+  - Stellingen over ruil en giraal geld zijn korter en hebben maar één goed antwoord.
+  - Kredietkosten 1 ster: geen twee keer dezelfde vraag meer.
+- **Edu-Racer H3**: korte antwoorden en uitleg volgen de nieuwe vragen.
+- Opslagsleutels en deep links zijn niet veranderd. De vingerafdruk (`h`) van de aangepaste vragen is nieuw, dus het beoordelingsplatform laat die vragen opnieuw zien.
+
+Getest: `vragen.py` (240 vragen), `bouw-racer.py j3h3`, `bouw-toets.py j3h3`; de drie checks op 0. In de browser (375 px) vier toetsen op maat ingevuld met de sleutel (aandelen, saldo, kredietkosten op 1 en 3 sterren; soorten geld, inflatie, samengestelde rente op 3; enkelvoudige rente, valuta, bank op 2): nergens "fout", geen horizontaal scrollen, geen consolefouten. Niet getest: de AI-nakijker bij de open vragen (de Worker is vanuit de testomgeving niet bereikbaar) en een echte iPad.
+
+Controleren door de docent: of saldo, kredietkosten, bank en valuta op 3 sterren moeilijk genoeg zijn. De agents vonden die soms vooral meer rekenwerk.
+
 ## 2026-12-12 · Boekje 1: drie stappen op de startpagina, minder Drive, telefoon
 
 Een controle-agent heeft boekje 1 en de geschiedenispagina's nagelopen (375 en 820 px, licht en donker): geen fouten in de pagina's, wel deze punten.

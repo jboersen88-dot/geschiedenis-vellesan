@@ -133,7 +133,7 @@ select.ok,input.ok{border-color:var(--ok-b)}select.no,input.no{border-color:var(
    Vraag: {n, b (blok), d (dia), l (label), v (vraag), bron, br, i (beeld), t (type) of P:[onderdelen]}.
    Typen: mc (o,k) · mm (o,m) · jo (items,ch) · co (items,u) · vo (items) · ke (steps,bank,k) · wi (items) · fl (f) · tb (cols,rows) · ta · sc · ze. p = nakijkpunten voor de AI. */
 var $=function(i){return document.getElementById(i);},esc=GV_AI.esc;
-var sp=location.search.match(/[?&]h=(\d)/),HN=sp?sp[1]:"";
+var sp=location.search.match(/[?&]h=(\d)/),HN=sp?sp[1]:"",B1=/[?&]b=1(&|$)/.test(location.search); /* ?b=1&h=3: doe-boek van boekje 1, data in ../data/doeboek-b1-h<n>.js */
 var D,A={},cur=0,Q=[];
 function save(){try{localStorage.setItem(D.key,JSON.stringify(A));}catch(e){}}
 function L(i){return "ABCDEFGHIJ"[i];}
@@ -285,13 +285,15 @@ $("copy").onclick=function(){var s=copyText(),b=$("copy");
   setTimeout(function(){b.textContent="Kopieer mijn antwoorden";},2200);};
 $("wis").onclick=function(){if(confirm("Alle antwoorden van dit doe-boek wissen van dit apparaat?")){A={};try{localStorage.removeItem(D.key);}catch(e){}cur=0;draw(true);}};
 function init(){
-  D=window.DOEBOEK;document.title="Doe-boek H"+D.h+" · "+D.titel+" · Boekje 2";
-  $("eb").textContent="Boekje 2 · doe-boek · hoofdstuk "+D.h;$("h1").textContent=D.titel;$("hv").innerHTML="Hoofdvraag: <b>"+esc(D.hv)+"</b> Werk de blokken door, bij de dia’s van de PowerPoint. <a href=\"app.html#H"+D.h+"\" style=\"color:inherit;font-weight:700\">Open de dia’s</a>";
+  D=window.DOEBOEK;var BK=D.boek||"Boekje 2";document.title="Doe-boek H"+D.h+" · "+D.titel+" · "+BK;
+  if(D.terug){var nv=document.querySelector(".top nav");nv.innerHTML='<a class="hide-s" href="'+D.terug+'">'+BK+'</a><a href="'+(D.lab||"app.html#oefen")+'">Leeromgeving</a>';}
+  if(D.lab){var kl=document.querySelector("#klaar a");if(kl)kl.href=D.lab;}
+  $("eb").textContent=BK+" · doe-boek · hoofdstuk "+D.h;$("h1").textContent=D.titel;$("hv").innerHTML="Hoofdvraag: <b>"+esc(D.hv)+"</b> Werk de blokken door, bij de dia’s van de PowerPoint. <a href=\""+(D.dias||"app.html#H"+D.h)+"\" style=\"color:inherit;font-weight:700\">Open de dia’s</a>";
   Q=D.vragen;Q.forEach(function(q){q.P=q.P||[q];});
   try{A=JSON.parse(localStorage.getItem(D.key)||"{}")||{};}catch(e){A={};}
   cur=Math.min(+(A._b||0),D.blokken.length-1);
   $("tabs").hidden=$("nav").hidden=$("klein").hidden=false;draw(false);}
-if(HN==="1"||HN==="2"||HN==="3"||HN==="4"){var s=document.createElement("script");s.src=["data","doeboek-h"+HN+".js"].join("/");s.onload=init;
+if(B1&&HN==="3"||!B1&&(HN==="1"||HN==="2"||HN==="3"||HN==="4")){var s=document.createElement("script");s.src=B1?["..","data","doeboek-b1-h"+HN+".js"].join("/"):["data","doeboek-h"+HN+".js"].join("/");s.onload=init;
   s.onerror=function(){$("blok").innerHTML='<p class="card">Dit doe-boek kon niet geladen worden. Probeer het later opnieuw.</p>';};document.head.appendChild(s);}
 else{$("h1").textContent="Kies je doe-boek";$("hv").textContent="Vier doe-boeken bij de PowerPoints van boekje 2. Je antwoorden blijven bewaard op dit apparaat.";
   $("blok").innerHTML='<div class="keuze"><a href="doeboek.html?h=1"><b>Hoofdstuk 1 · Arm in de 19e eeuw</b><span>Liefdadigheid, zwaar werk, wonen, de vier groepen in het parlement en de eerste wetten.</span></a><a href="doeboek.html?h=2"><b>Hoofdstuk 2 · Crisis, ellende en schaamte</b><span>Beurskrach, hulp en steun, werkverschaffing, bezuinigen en het Plan van de Arbeid.</span></a><a href="doeboek.html?h=3"><b>Hoofdstuk 3 · Nooit meer armoede!</b><span>Samenwerken na de oorlog, Drees en de Marshallhulp, de vier wetten, de loongolf en steeds meer hulp.</span></a><a href="doeboek.html?h=4"><b>Hoofdstuk 4 · De toekomst van de verzorgingsstaat</b><span>Te duur geworden, uitkeringen omlaag, participatiesamenleving, flexwerk en de partijen.</span></a></div>';}
