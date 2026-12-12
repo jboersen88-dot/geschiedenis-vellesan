@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Poederrit · snowboarden en je stof herhalen</title>
+<meta name="description" content="Poederrit: snowboard de berg af, doe tricks, pak munten en herhaal je stof bij elke berghut.">
+<meta name="theme-color" content="#1f5f4e">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"></noscript>
+<link rel="stylesheet" href="spel.css?v=20261212d">
+</head>
+<body>
+
+<canvas id="lucht" aria-hidden="true"></canvas>
+<canvas id="spel" role="img" aria-label="De piste in 3D. Een snowboarder rijdt de berg af."></canvas>
+
+<!-- Tijdens de rit -->
+<div id="hud" hidden>
+  <div class="hud-links">
+    <div class="hud-score"><span id="hScore">0</span><small>punten</small></div>
+    <div class="hud-combo" id="hCombo" hidden>combo ×<span id="hComboN">2</span></div>
+  </div>
+  <div class="hud-midden">
+    <div class="energie" role="progressbar" aria-label="Energie" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100" id="hEnergie"><i id="hEnergieBalk"></i></div>
+    <small>energie · <span id="hHut">berghut</span></small>
+  </div>
+  <div class="hud-rechts">
+    <div class="hud-munt"><span class="munt-icoon" aria-hidden="true"></span><span id="hMunt">0</span></div>
+    <div class="hud-afstand"><span id="hSnel">0</span> km/u</div>
+    <div class="hud-afstand"><span id="hAfstand">0</span> m</div>
+    <button type="button" class="rond" id="bPauze" aria-label="Pauze">
+      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="5" y="4" width="5" height="16" rx="1.5" fill="currentColor"/><rect x="14" y="4" width="5" height="16" rx="1.5" fill="currentColor"/></svg>
+    </button>
+  </div>
+  <div id="trick" aria-hidden="true"></div>
+  <div id="tip" role="status"></div>
+
+  <div class="knoppen links">
+    <button type="button" class="knop draai" id="kLinks" aria-label="Naar links sturen. In de lucht: naar links draaien">
+      <svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>Links</span><kbd class="toets">←</kbd>
+    </button>
+    <button type="button" class="knop draai" id="kRechts" aria-label="Naar rechts sturen. In de lucht: naar rechts draaien">
+      <svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>Rechts</span><kbd class="toets">→</kbd>
+    </button>
+  </div>
+  <div class="knoppen rechts">
+    <button type="button" class="knop grab" id="kIndy" aria-label="Grab: Indy">Indy<kbd class="toets">Z</kbd></button>
+    <button type="button" class="knop grab" id="kMethod" aria-label="Grab: Method">Method<kbd class="toets">X</kbd></button>
+    <button type="button" class="knop grab hoog" id="kFlip" aria-label="Backflip">Flip<kbd class="toets">↓</kbd></button>
+    <button type="button" class="knop spring" id="kSpring" aria-label="Springen">Spring<kbd class="toets">spatie</kbd></button>
+  </div>
+</div>
+
+<!-- Stap 1: kies je stof -->
+<main id="schermStof" class="scherm" hidden>
+  <div class="paneel">
+    <a class="terug" href="../index.html">← Terug naar de lessite</a>
+    <p class="boven">Snowboardgame</p>
+    <h1>Poederrit</h1>
+    <p class="intro">Rijd de berg af. Doe tricks. Herhaal je stof bij elke berghut.</p>
+    <h2 class="klein">Kies je stof</h2>
+    <div id="stofLijst" class="stoflijst"></div>
+    <p id="stofFout" class="melding" hidden></p>
+  </div>
+</main>
+
+<!-- Stap 2: klaar voor de start -->
+<main id="schermStart" class="scherm" hidden>
+  <div class="paneel">
+    <button type="button" class="terug" id="bAndereStof">← Andere stof</button>
+    <p class="boven" id="sVak"></p>
+    <h1 id="sTitel">Poederrit</h1>
+    <p class="label-check" id="sCheck" hidden>Vragen nog niet door de docent gecontroleerd</p>
+    <div class="cijfers">
+      <div><b id="sRecord">0</b><span>record</span></div>
+      <div><b id="sRitten">0</b><span>ritten</span></div>
+      <div><b id="sOpdr">0</b><span>opdrachten</span></div>
+    </div>
+    <fieldset class="chips" id="sHoofdstukken">
+      <legend>Vragen over</legend>
+    </fieldset>
+    <button type="button" class="groot" id="bStart">Start de rit<kbd class="toets licht">Enter</kbd></button>
+    <div class="tabs" role="tablist" aria-label="Meer">
+      <button type="button" role="tab" id="tabOpdr" aria-controls="pOpdr" aria-selected="true">Opdrachten</button>
+      <button type="button" role="tab" id="tabUitleg" aria-controls="pUitleg" aria-selected="false">Zo speel je</button>
+      <button type="button" role="tab" id="tabTricks" aria-controls="pTricks" aria-selected="false">Tricks</button>
+    </div>
+    <div id="pOpdr" role="tabpanel" aria-labelledby="tabOpdr">
+      <p class="niveau">Niveau <span id="sNiveau">1</span> van 6</p>
+      <ul id="sOpdrLijst" class="opdr"></ul>
+    </div>
+    <div id="pUitleg" role="tabpanel" aria-labelledby="tabUitleg" hidden>
+      <ul class="uitleg">
+        <li><b>Links</b> en <b>Rechts</b>: sturen. Blijf op de piste en pak de munten.</li>
+        <li><b>Spring</b> bij een schans of een rots. Houd vast voor een hogere sprong.</li>
+        <li>In de lucht: <b>Links</b> of <b>Rechts</b> is draaien, <b>Flip</b> is een backflip.</li>
+        <li><b>Indy</b> en <b>Method</b> in de lucht: je pakt je board vast.</li>
+        <li>Laat op tijd los en land recht. Dan tellen je punten.</li>
+        <li>Je <b>energie</b> loopt leeg. Goede antwoorden in de berghut vullen haar bij.</li>
+        <li class="toetsen"><b>Op de laptop</b>: ← en → sturen en draaien, spatie of ↑ springen, ↓ of F flip, Z Indy, X Method, P of Esc pauze. Bij een vraag: 1, 2, 3 of 4 en dan Enter. Enter start ook een nieuwe rit.</li>
+      </ul>
+    </div>
+    <div id="pTricks" role="tabpanel" aria-labelledby="tabTricks" hidden>
+      <ul class="tricks">
+        <li><b>180, 360…</b><span>Draaien in de lucht, per halve draai</span><i>200</i></li>
+        <li><b>Backflip</b><span>Achterover een heel rondje</span><i>500</i></li>
+        <li><b>Indy</b><span>Board vast tussen je voeten</span><i>150+</i></li>
+        <li><b>Method</b><span>Board achter je omhoog</span><i>150+</i></li>
+        <li><b>Raket</b><span>Indy en Method tegelijk</span><i>250+</i></li>
+        <li><b>Rail</b><span>Land op de balk en glij</span><i>300 per sec.</i></li>
+        <li><b>Combo</b><span>Elke gelande trick maakt de volgende meer waard</span><i>tot ×8</i></li>
+      </ul>
+    </div>
+    <div class="schakels">
+      <label class="schakel"><input type="checkbox" id="sMuziek"> Muziek</label>
+      <label class="schakel"><input type="checkbox" id="sGeluid"> Geluidjes</label>
+    </div>
+  </div>
+</main>
+
+<!-- Berghut: één vraag tegelijk -->
+<div id="schermVraag" class="scherm laag" role="dialog" aria-modal="true" aria-labelledby="vKop" hidden>
+  <div class="paneel smal">
+    <p class="boven" id="vKop">Berghut · vraag 1 van 3</p>
+    <h2 id="vVraag" tabindex="-1"></h2>
+    <div id="vOpties" class="opties"></div>
+    <div id="vNa" class="na" hidden>
+      <p id="vOordeel" class="oordeel"></p>
+      <p id="vUitleg" class="uitlegtekst"></p>
+      <button type="button" class="groot" id="bVerder">Verder</button>
+    </div>
+  </div>
+</div>
+
+<!-- Pauze -->
+<div id="schermPauze" class="scherm laag" role="dialog" aria-modal="true" aria-labelledby="pKop" hidden>
+  <div class="paneel smal midden">
+    <h2 id="pKop">Pauze</h2>
+    <button type="button" class="groot" id="bDoor">Verder rijden</button>
+    <label class="schakel midden"><input type="checkbox" id="pMuziek"> Muziek</label>
+    <button type="button" class="tweede" id="bStop">Stop de rit</button>
+  </div>
+</div>
+
+<!-- Einde van de rit -->
+<main id="schermEind" class="scherm" hidden>
+  <div class="paneel">
+    <p class="boven" id="eBoven">Rit klaar</p>
+    <h1 id="eScore" tabindex="-1">0</h1>
+    <p class="intro" id="eRecord"></p>
+    <div class="cijfers">
+      <div><b id="eAfstand">0</b><span>meter</span></div>
+      <div><b id="eVragen">0</b><span>vragen goed</span></div>
+      <div><b id="eSprong">0</b><span>beste sprong</span></div>
+    </div>
+    <ul id="eOpdr" class="opdr"></ul>
+    <button type="button" class="groot" id="bOpnieuw">Nog een rit<kbd class="toets licht">Enter</kbd></button>
+    <button type="button" class="tweede" id="bNaarStart">Terug naar de start</button>
+    <div id="eFoutBlok" hidden>
+      <h2 class="klein">Nog even oefenen</h2>
+      <ul id="eFout" class="foutlijst"></ul>
+    </div>
+  </div>
+</main>
+
+<noscript><p style="padding:24px;font-family:sans-serif">Dit spel heeft JavaScript nodig.</p></noscript>
+<script src="vragen/sets.js?v=20261212d"></script>
+<script src="spel.js?v=20261212d"></script>
+</body>
+</html>

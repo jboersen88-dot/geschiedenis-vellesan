@@ -135,6 +135,14 @@ def rex(t, pat, new, groepen=False):
 js = open(os.path.join(ECO, "economie.js"), encoding="utf-8").read()
 m = re.search(r"^var RIJK=(.*?);\n(?=var |/\*)", js, re.M | re.S)
 R = jsobj(re.sub(r"/\*.*?\*/", "", m.group(1), flags=re.S))[C["pad"]]
+
+
+def beeld(f, klein=False):
+    """Pad naar een beeld van dit hoofdstuk, vanuit economie/<map>/. Zelfde regel als rSrc in economie.js:
+    met foto:1 in RIJK de AI-illustraties in img/foto/<map>/ (-h en -k wijzen naar dezelfde foto, -k of klein = de -s-versie)."""
+    if not R.get("foto"):
+        return "../img/%s/%s.jpg" % (name, f)
+    return "../img/foto/%s/%s%s.webp" % (name, re.sub(r"-[hk]$", "", f), "-s" if klein or f.endswith("-k") else "")
 assert R["map"] == name, R["map"]
 
 # ---------- data voor de leeromgeving ----------
@@ -211,8 +219,8 @@ s = rex(s, r'<div class="top">.*?</nav>\s*</div>',
         '<div class="ogal">%s</div></div></div></section>\n'
         '<div class="otabs"><div class="owrap"><nav class="tabs" role="tablist">%s</nav></div></div>'
         % (TERUG, TERUG, C["hoofdstuk"], LES, C["eyebrow"], C["nr"], C["kop"][0], C["kop"][1], LES,
-           "".join('<img src="../img/%s/%s.jpg" alt="" loading="lazy">' % (name, b) for b in C["beelden"]), tabs))
-s = rep(s, "</main>", '</main>\n<footer class="ofoot"><div class="owrap"><span>Meneer Boersen · Vellesan College · %s</span><span>Je voortgang wordt op dit apparaat bewaard, in deze browser.</span></div></footer>' % C["eyebrow"])
+           "".join('<img src="%s" alt="" loading="lazy">' % beeld(b, True) for b in C["beelden"]), tabs))
+s = rep(s, "</main>", '</main>\n<footer class="ofoot"><div class="owrap"><span>Meneer Boersen · Vellesan College · %s%s</span><span>Je voortgang wordt op dit apparaat bewaard, in deze browser.</span></div></footer>' % (C["eyebrow"], " · Beelden: AI-illustraties" if R.get("foto") else ""))
 # de uitleg onder de tabbladen staat alleen op het overzicht; in het oefenlab en bij de toetsen is de balk compact en blijft hij staan
 s = rep(s, "<body>", '<body class="ostart">')
 # voortgang uit de leeromgeving (alleen qs/known, nog geen goals) werd niet ingelezen en daarna overschreven: elk object telt
@@ -254,7 +262,7 @@ s = rep(s, "<span>'+d+' van '+n+' leerdoelen</span>", "<span>'+d+' van '+n+' vra
 s = s.replace('textContent=t[0]+" van "+t[1]+" leerdoelen";', 'textContent=t[0]+" van "+t[1]+" vragen";')  # alleen in apps met een hoofdstukkop
 
 # paragraafkaarten op het overzicht: dezelfde foto en kleur als de kaarten op de hoofdstukpagina
-OK = {p["id"]: [R["kleur"][p["id"]][0], "../img/%s/%s.jpg" % (name, R.get("kaart", {}).get(p["id"]) or p["imgs"][0][0]), R["kleur"][p["id"]][1]] for p in pars}
+OK = {p["id"]: [R["kleur"][p["id"]][0], beeld(R.get("kaart", {}).get(p["id"]) or p["imgs"][0][0], True), R["kleur"][p["id"]][1]] for p in pars}
 s = rep(s, "function renderCards(){", "var OK=%s;\nfunction renderCards(){" % json.dumps(OK, ensure_ascii=False))
 s = rep(s, """<div class="band" style="background:linear-gradient(135deg,'+p.c+',color-mix(in srgb,'+p.c+' 70%,#000))"><b>'+p.id+'</b></div>""",
         """<div class="band" style="--c:'+OK[p.id][0]+'"><img src="'+OK[p.id][1]+'" alt="" loading="lazy"><b>'+p.id+'</b></div>""")
@@ -431,6 +439,29 @@ nav.tabs button span{display:flex!important;flex-direction:column;line-height:1.
   .otabs nav.tabs button .i{width:30px;height:30px;padding:6px;border-radius:9px}}
 @media (max-width:400px){.otabs nav.tabs button .i{display:none}}
 </style>""")
+
+# Edu-Racer: alleen bij hoofdstukken met een racer.html (gebouwd door bouw-racer.py) een tegel bij de games.
+# Het spel draait als losse pagina in een iframe; uit beeld (ander tabblad, weggescrold) gaat het op pauze.
+# Deep link #lab/racer opent het spel meteen.
+if os.path.exists(os.path.join(OUT, "racer.html")) and 'data-game="racer"' not in s:
+    RJ = os.path.join(OUT, "bron", "racer.json")
+    RC = json.load(open(RJ, encoding="utf-8")) if os.path.exists(RJ) else {}
+    doel = RC.get("instellingen", {}).get("doelTankstops", 7)
+    em = "<em>Theorie + rekenen</em>" + ("<em>%s</em>" % RC["melding"] if RC.get("melding") else "")
+    tegel = ("'<button class=\"gtile\" data-game=\"racer\"><span class=\"gico\" aria-hidden=\"true\">🏎️</span><b>Edu-Racer</b>"
+             "<span>Race over de weg, ontwijk auto\\'s en overstekers, en tank bij met goede antwoorden. Haal jij alle %d tankstops?</span>%s</button>'+\n" % (doel, em))
+    m = re.search(r"\n'<button class=\"gtile\" data-game=\"memory\">[^\n]*\n", s)
+    assert m, "memory-tegel niet gevonden"
+    s = s[:m.end()] + tegel + s[m.end():]
+    s = rep(s, 'f.srcdoc=window.EDU_RACER_HTML||"<p>Het spel kon niet laden.</p>";',
+            'f.src="racer.html";\n'
+            '  if("IntersectionObserver" in window){var io=new IntersectionObserver(function(es){\n'
+            '    if(!f.isConnected){io.disconnect();return;}\n'
+            '    if(!es[es.length-1].isIntersecting){try{var w=f.contentWindow;w.document.dispatchEvent(new w.KeyboardEvent("keydown",{key:"p"}));}catch(e){}}\n'
+            '  });io.observe(f);}')
+    s = rep(s, '  else if(h[1])showLab(h[1]);}', '  else if(h[1]==="racer"){showLab("games");startRacer();}\n  else if(h[1])showLab(h[1]);}')
+    # donkere tekst op de lichte tegel (wit op geel/koraal is slecht leesbaar)
+    s = rep(s, "</style>", ".gtile[data-game=racer]{color:#3a1412}.gtile em+em{margin-top:0}\n</style>")
 
 for gone in ["Plus+Jakarta", 'data-tab="les"', 'data-tab="films"', 'class="top"']:
     assert gone not in s, gone

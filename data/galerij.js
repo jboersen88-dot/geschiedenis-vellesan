@@ -421,6 +421,180 @@ window.GALERIJ = {
         vraag: "Waarom kwam er van het Plan van de Arbeid weinig terecht?",
         punten: [{ t: "De SDAP zat niet in de regering", p: 1 }, { t: "In 1939 kwam de SDAP in de regering, maar toen was het te laat door de oorlog", p: 1 }] }
     ]
+  },
+
+  /* Boekje 2, hoofdstuk 3 en 4: AI-illustraties uit de Gemini-omgeving van de docent (12 dec 2026). Teksten uit zijn dia's en antwoordenblad. */
+  "../img/flow/sz-aow-1957.jpg": {
+    w: 1400, h: 788, hk: "SZ",
+    alt: "Een ouder echtpaar zit aan de keukentafel in een eenvoudig huis uit de jaren vijftig. Samen houden ze een envelop vast. Naast hen staat een kolenkachel, aan de muur hangt een kalender.",
+    intro: { tekst: "Een ouder echtpaar in de jaren vijftig (AI-illustratie). Er is post gekomen. Tik op de bolletjes.", dia: 4 },
+    slot: { tekst: "Sociaaldemocraten zoals Drees zaten in de regering en maakten sociale wetten: de Noodwet, de WW, de AOW, de ABW en de WAO. Samen is dat de verzorgingsstaat. Drees bedacht niet alle wetten zelf, maar hij begon ermee: de Noodwet van 1947.",
+      vraag: "Waarom heet Willem Drees de vader van de verzorgingsstaat?", dia: 0 },
+    hotspots: [
+      { x: 48, y: 70, naam: "De envelop", dia: 5,
+        tekst: "In 1947 kwam de Noodwet Ouderdomsvoorziening van Drees. Dat was een tijdelijke noodoplossing. In 1957 kwam de AOW.",
+        vraag: "Voor wie is de AOW? En wie betaalt ervoor?",
+        punten: [{ t: "Voor iedereen vanaf 65 jaar (nu 67)", p: 1 }, { t: "De werkenden betalen, via premies en belasting van hun brutoloon", p: 1 }] },
+      { x: 56, y: 36, naam: "Het echtpaar", dia: 3,
+        tekst: "Denk aan meneer en mevrouw Jans van de dia. Zij hadden na de oorlog veel zorgen. Hun spaargeld was weg en Kees kon door zijn reuma niet meer werken.",
+        vraag: "Waarom waren zij meneer Drees zo dankbaar?",
+        punten: [{ t: "Ze kregen elke maand geld van de overheid", p: 1 }, { t: "Daardoor kon Kees stoppen met werken", p: 1 }] },
+      { x: 80, y: 24, naam: "De kalender", dia: 0,
+        tekst: "Na de oorlog kwam de ene sociale wet na de andere.",
+        vraag: "Zet in de goede volgorde, met het jaar erbij: AOW, Noodwet, WW.",
+        punten: [{ t: "Noodwet 1947", p: 1 }, { t: "WW 1949", p: 1 }, { t: "AOW 1957", p: 1 }] }
+    ]
+  },
+
+  "../img/flow/sz-wederopbouw-werf.jpg": {
+    w: 1400, h: 788, hk: "SZ",
+    alt: "Een scheepswerf rond 1950. Een arbeider in overall en een man in pak met hoed geven elkaar een hand. Achter hen staat een groot schip in de steigers, met kranen erboven.",
+    intro: { tekst: "Een scheepswerf kort na de oorlog (AI-illustratie). Nederland wordt weer opgebouwd. Tik op de bolletjes.", dia: 11 },
+    slot: { tekst: "Samenwerken (harmoniemodel, lage lonen), de industrie en de Marshallhulp zorgden samen voor een snelle wederopbouw.",
+      vraag: "Welke van deze drie zie je op de plaat? Leg uit.", dia: 0 },
+    hotspots: [
+      { x: 49, y: 58, naam: "De handdruk", dia: 11,
+        tekst: "De regering, de werkgevers en de werknemers (vakbonden) gingen samenwerken. Dat heet het harmoniemodel.",
+        vraag: "Wat beloofden de werknemers? En wat kregen zij ervoor terug?",
+        punten: [{ t: "Geen hoger loon vragen en niet staken", p: 1 }, { t: "Werk voor iedereen en uitkeringen bij ouderdom, ziekte en werkloosheid", p: 1 }] },
+      { x: 30, y: 30, naam: "Het schip", dia: 0,
+        tekst: "De regering vond: de industrie is de toekomst van Nederland.",
+        vraag: "Hoe hielp de regering de industrie? Noem twee dingen.",
+        punten: [{ t: "Lage lonen (geleide loonpolitiek)", p: 1 }, { t: "Eén van deze drie: bedrijven stimuleren om meer te maken. Kleine fabrieken laten samenwerken. Geld van de Marshallhulp voor machines.", p: 1 }] },
+      { x: 89, y: 28, naam: "De kranen", dia: 0,
+        tekst: "Amerika gaf Europa geld: de Marshallhulp.",
+        vraag: "Welk voordeel had Amerika zelf bij de Marshallhulp?",
+        punten: [{ t: "Nederland kon daardoor ook weer Amerikaanse producten kopen", p: 1 }] }
+    ]
+  },
+
+  "../img/flow/sz-flexwerk.jpg": {
+    w: 1400, h: 788, hk: "SZ",
+    alt: "Een jonge fietsbezorger met een grote bezorgtas staat in de regen op een straat in een Nederlandse stad. Achter hem loopt een oudere vrouw met een rollator.",
+    intro: { tekst: "Een straat in Nederland, nu (AI-illustratie). Twee mensen, twee verhalen over de verzorgingsstaat. Tik op de bolletjes.", dia: 11 },
+    slot: { tekst: "De uitkeringen werden steeds duurder. Er moest iets veranderen.",
+      vraag: "Wie heeft minder zekerheid gekregen: de bezorger, de vrouw met de rollator of allebei? Leg uit.", dia: 10 },
+    hotspots: [
+      { x: 45, y: 38, naam: "De bezorger", dia: 11,
+        tekst: "Een flexwerker is een werknemer die tijdelijk werkt voor een organisatie, zonder vast contract.",
+        vraag: "Wat is het voordeel van flexwerkers voor bedrijven? En wat is het nadeel voor de flexwerker zelf?",
+        punten: [{ t: "Bedrijven: is er minder werk, dan laat je flexwerkers makkelijk gaan. Dat is goedkoper", p: 1 }, { t: "Flexwerker: geen zekerheid, vaker werkloos en een lager inkomen", p: 1 }] },
+      { x: 23, y: 44, naam: "De vrouw met de rollator", dia: 10,
+        tekst: "In een participatiesamenleving zorgt iedereen die dat kan zonder hulp van de overheid voor zichzelf en zijn omgeving.",
+        vraag: "Wat betekent dat voor ouderen? Noem twee dingen.",
+        punten: [{ t: "Ouderen blijven zo lang mogelijk zelf thuis wonen", p: 1 }, { t: "Hulp komt eerst van familie en buren, niet meteen van de overheid", p: 1 }] },
+      { x: 70, y: 22, naam: "De stad", dia: 9,
+        tekst: "Vergrijzing: een steeds groter deel van de bevolking is ouder dan 65 jaar.",
+        vraag: "Waarom is de AOW door de vergrijzing moeilijker te betalen?",
+        punten: [{ t: "Er komen meer ouderen met AOW", p: 1 }, { t: "Er zijn minder jonge werkenden die de AOW betalen", p: 1 }] }
+    ]
+  },
+
+  /* Boekje 2: vijf extra AI-illustraties (12 dec 2026). Teksten uit de dia's van H3 (dia 23, 24, 50, 51) en H4 (dia 4, 5, 8, 9, 10). */
+  "../img/flow/sz-marshallhulp.jpg": {
+    w: 1400, h: 788, hk: "SZ",
+    alt: "Een haven kort na de oorlog. Een kraan tilt een grote houten kist van een vrachtschip. Havenarbeiders kijken toe. Links staat een kapotte loods.",
+    intro: { tekst: "Een Nederlandse haven kort na de oorlog (AI-illustratie). Er komt hulp uit Amerika aan. Tik op de bolletjes.", dia: 23 },
+    slot: { tekst: "Investeren in fabrieken én in mensen: dat is het begin van de verzorgingsstaat.",
+      vraag: "Waarom past de Marshallhulp bij de ideeën van de sociaaldemocraten?", dia: 24 },
+    hotspots: [
+      { x: 37, y: 41, naam: "De kist", dia: 23,
+        tekst: "In 1947 biedt de Amerikaanse minister George Marshall Europa hulp aan. Nederland krijgt ruim 1 miljard dollar.",
+        vraag: "Waarom gaf Amerika deze hulp?",
+        punten: [{ t: "Amerika wil een sterk Europa", p: 1 }, { t: "Tegen honger, armoede en chaos", p: 1 }] },
+      { x: 70, y: 38, naam: "Het schip", dia: 24,
+        tekst: "Met de dollars herstelt Nederland wegen en bruggen. Er worden machines en grondstoffen gekocht.",
+        vraag: "Wat was daarvan het gevolg? Noem twee dingen.",
+        punten: [{ t: "Fabrieken en boeren produceren weer", p: 1 }, { t: "Meer werk en meer export: de economie groeit", p: 1 }] },
+      { x: 8, y: 36, naam: "De kapotte loods", dia: 24,
+        tekst: "In 1950 is de Nederlandse economie weer net zo groot als vóór de oorlog.",
+        vraag: "Waarvoor wilde de PvdA het Amerikaanse geld ook gebruiken?",
+        punten: [{ t: "Ook voor de zwakkeren in Nederland", p: 1 }] }
+    ]
+  },
+  "../img/flow/sz-loongolf.jpg": {
+    w: 1400, h: 788, hk: "SZ",
+    alt: "Een woonkamer in de jaren zestig. Twee mensen zitten voor een televisie. Voor het raam staat een auto. Door de open keukendeur zie je een koelkast.",
+    intro: { tekst: "Een woonkamer in de jaren zestig (AI-illustratie). Wat is hier nieuw? Tik op de bolletjes.", dia: 50 },
+    slot: { tekst: "Meer geld door de welvaart en het aardgas: zo kon de verzorgingsstaat groeien.",
+      vraag: "Leg uit wat een consumptiemaatschappij is. Gebruik de plaat.", dia: 50 },
+    hotspots: [
+      { x: 50, y: 52, naam: "De televisie", dia: 50,
+        tekst: "De geleide loonpolitiek wordt afgeschaft. De lonen stijgen soms wel 10 procent per jaar: de loongolf.",
+        vraag: "Wat gebeurt er met de koopkracht van mensen? Wat doen ze daardoor?",
+        punten: [{ t: "De koopkracht stijgt: mensen hebben meer geld dan nodig", p: 1 }, { t: "Ze kopen meer (luxe)producten", p: 1 }] },
+      { x: 21, y: 50, naam: "De auto", dia: 50,
+        tekst: "Mensen kopen auto's, televisies, wasmachines en vakanties. Dat heet een consumptiemaatschappij.",
+        vraag: "Noem twee luxeproducten die je op deze plaat ziet.",
+        punten: [{ t: "Twee van deze: de auto, de televisie, de koelkast", p: 1 }] },
+      { x: 85, y: 48, naam: "De keuken", dia: 51,
+        tekst: "De meeste Nederlanders vinden dat iedereen moet profiteren van de welvaart, ook mensen zonder werk.",
+        vraag: "Wat gebeurde er met de uitkeringen toen de lonen stegen? Wie betaalde dat?",
+        punten: [{ t: "De uitkeringen stegen mee met de lonen", p: 1 }, { t: "Werkenden betalen via belastingen en premies (en er was geld van het aardgas)", p: 1 }] }
+    ]
+  },
+  "../img/flow/sz-vergrijzing.jpg": {
+    w: 1400, h: 788, hk: "SZ",
+    alt: "Een park in de herfst. Veel ouderen zitten op bankjes of lopen met een rollator. Tussen hen lopen twee jonge werkenden.",
+    intro: { tekst: "Een park in Nederland (AI-illustratie). Tel de ouderen en de jonge werkenden. Tik op de bolletjes.", dia: 4 },
+    slot: { tekst: "Te veel mensen met een uitkering, te weinig mensen die betalen.",
+      vraag: "Leg met deze plaat uit waarom de verzorgingsstaat te duur werd.", dia: 4 },
+    hotspots: [
+      { x: 17, y: 72, naam: "De ouderen", dia: 4,
+        tekst: "Vergrijzing: er komen steeds meer ouderen. Meer ouderen betekent meer AOW.",
+        vraag: "Wat gebeurde er met de kosten van de AOW tussen 1965 en 2025?",
+        punten: [{ t: "Die stegen van 12 miljard naar 55 miljard euro", p: 1 }] },
+      { x: 62, y: 56, naam: "De twee werkenden", dia: 5,
+        tekst: "In 1970 waren er 9 werkenden per uitkering. In 1985 waren dat er nog maar 3.",
+        vraag: "Waarom is dat een probleem?",
+        punten: [{ t: "Minder werkenden moeten voor meer uitkeringen betalen", p: 1 }] },
+      { x: 42, y: 58, naam: "De rollators", dia: 8,
+        tekst: "De regering zocht oplossingen om de kosten omlaag te krijgen.",
+        vraag: "Wat veranderde er in 2012 aan de AOW?",
+        punten: [{ t: "De AOW-leeftijd ging omhoog naar 67 jaar", p: 1 }] }
+    ]
+  },
+  "../img/flow/sz-herkeuring.jpg": {
+    w: 1400, h: 788, hk: "SZ",
+    alt: "Een spreekkamer. Een arts in een witte jas zit achter een bureau met een oude computer en schrijft in een dossier. Tegenover hem zit een man met een verbonden hand.",
+    intro: { tekst: "Een keuring bij de arts (AI-illustratie). De regels voor de WAO worden strenger. Tik op de bolletjes.", dia: 8 },
+    slot: { tekst: "Doel van de strengere regels: fraude tegengaan en de kosten omlaag.",
+      vraag: "Is de herkeuring eerlijk voor de man op de plaat? Geef een argument voor en een argument tegen.", dia: 8 },
+    hotspots: [
+      { x: 64, y: 62, naam: "De verbonden hand", dia: 5,
+        tekst: "In 1970 zaten 295.000 mensen in de WAO. In 1990 waren dat er 879.000.",
+        vraag: "Waardoor kwamen er zo veel mensen in de WAO?",
+        punten: [{ t: "Er was weinig controle op wie écht niet kon werken", p: 1 }] },
+      { x: 25, y: 45, naam: "De arts", dia: 8,
+        tekst: "Onder de regering-Balkenende werd de WAO strenger: iedereen werd opnieuw gekeurd.",
+        vraag: "Wat kon de uitslag van zo'n keuring zijn?",
+        punten: [{ t: "Wie weer (voor een deel) kon werken, raakte zijn uitkering (voor een deel) kwijt", p: 1 }] },
+      { x: 60, y: 78, naam: "Het dossier", dia: 8,
+        tekst: "Vanaf 2002 controleert het UWV alle aanvragen. In 2006 wordt de WAO de WIA.",
+        vraag: "Waar kijkt de WIA naar?",
+        punten: [{ t: "Naar wat iemand nog wél kan", p: 1 }] }
+    ]
+  },
+  "../img/flow/sz-participatie.jpg": {
+    w: 1400, h: 788, hk: "SZ",
+    alt: "Een straat met rijtjeshuizen. Een jongen en een oudere man met een wandelstok lopen samen naar een voordeur. Ze dragen boodschappentassen.",
+    intro: { tekst: "Een straat in Nederland, nu (AI-illustratie). Wie helpt hier wie? Tik op de bolletjes.", dia: 10 },
+    slot: { tekst: "In een participatiesamenleving wordt er meer van burgers verwacht.",
+      vraag: "Noem een voordeel en een nadeel van de participatiesamenleving.", dia: 10 },
+    hotspots: [
+      { x: 45, y: 58, naam: "De jongen", dia: 10,
+        tekst: "Participatiesamenleving: iedereen die dat kan, zorgt zonder hulp van de overheid voor zichzelf en zijn omgeving.",
+        vraag: "Van wie komt de hulp eerst, als iemand hulp nodig heeft?",
+        punten: [{ t: "Van familie en buren, niet meteen van de overheid", p: 1 }] },
+      { x: 58, y: 57, naam: "De oudere man", dia: 10,
+        tekst: "Ouderen blijven zo lang mogelijk zelf thuis wonen.",
+        vraag: "Waarom wil de overheid dat?",
+        punten: [{ t: "De verzorgingsstaat was te duur geworden: de kosten moeten omlaag", p: 1 }] },
+      { x: 36, y: 44, naam: "De voordeur", dia: 13,
+        tekst: "Het CDA zegt: bezuinigen kan. Kijk ook of familie of vrienden kunnen helpen.",
+        vraag: "Wat vinden SP en PVV van de verzorgingsstaat?",
+        punten: [{ t: "Zij willen de verzorgingsstaat zo veel mogelijk houden", p: 1 }] }
+    ]
   }
 
 };

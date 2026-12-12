@@ -591,6 +591,14 @@ input.code{font:inherit;font-size:clamp(20px,3.6vmin,30px);letter-spacing:2px;te
   .statrij.vier{grid-template-columns:repeat(2,1fr);}
   .hud-punten small{display:none;}
 }
+/* telefoon rechtop: benzinemeter op een eigen regel, anders blijft er te weinig breedte over */
+@media (max-width:480px) and (orientation:portrait){
+  :root{--hud:126px;}
+  #hud{flex-wrap:wrap;gap:6px;}
+  #hud .hud-blok{height:50px;padding:2px 8px;flex:1 1 auto;}
+  #hud .hud-blok.tank{flex:1 1 100%;height:46px;}
+  #hud .knop.vierkant{min-width:50px;height:50px;flex:none;}
+}
 .gepauzeerd *{animation-play-state:paused !important;}
 @media (prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 </style>
@@ -2494,7 +2502,7 @@ function toonEind(terugUitGarage) {
       var set = SETS.filter(function (s) { return s.kaartjes.indexOf(it) >= 0; })[0];
       return '<div class="oefen-item"><b>' + esc(it.tekst) + '</b><span class="ant">Hoort bij: ' + esc(set ? (it.bak === 'links' ? set.links : set.rechts) : it.bak) + '</span><br>' + esc(it.uitleg) + '</div>';
     }
-    return '<div class="oefen-item"><b>' + esc(it.vraag) + '</b><span class="ant">Goed antwoord: ' + esc(it.goed) + '</span><br>' + esc(it.uitleg) + '</div>';
+    return '<div class="oefen-item"><b>' + esc(it.vraag) + '</b><span class="ant">Juiste antwoord: ' + esc(it.goed) + '</span><br>' + esc(it.uitleg) + '</div>';
   }).join('') : '<div class="oefen-item">Je had dit potje niets fout. Knap gedaan!</div>';
   var s = $('#s-eind');
   s.innerHTML = '<div class="paneel eind" style="max-height:100%">' +

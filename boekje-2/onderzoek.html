@@ -19,6 +19,7 @@
 .steps button{flex:1;border:0;border-radius:10px;padding:10px 6px;font:inherit;font-size:13px;font-weight:700;cursor:pointer;background:color-mix(in srgb,var(--green) 8%,var(--card));color:var(--muted);transition:background .2s var(--ease-out),color .2s var(--ease-out)}
 .steps button[aria-current=true]{background:var(--green);color:#fff}
 .steps button.done:not([aria-current=true]){color:var(--green)}
+@media (prefers-color-scheme:dark){.steps button.done:not([aria-current=true]){color:#8fd3bf}}
 .step-panel h3{font-size:22px;margin-bottom:8px}
 .step-panel ul{margin:0 0 14px;padding-left:20px}
 .step-panel li{margin-bottom:6px}
@@ -40,7 +41,7 @@ table.cmp textarea{min-height:70px}
 <body>
 <header class="top"><div class="wrap">
   <a class="brand" href="../index.html">Meneer <span>Boersen</span></a>
-  <nav><a class="hide-s" href="index.html">Boekje 2</a><a href="app.html">Leeromgeving</a><a href="examentraining.html">Examentraining</a></nav>
+  <nav><a class="hide-s" href="index.html">Boekje 2</a><a href="app.html">Leeromgeving</a><a class="hide-s" href="examentraining.html">Examentraining</a></nav>
 </div></header>
 <section class="hero"><div class="wrap">
   <div class="eyebrow">Boekje 2 · vaardigheden</div>

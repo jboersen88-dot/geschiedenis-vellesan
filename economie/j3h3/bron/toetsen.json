@@ -10,7 +10,8 @@
      "Indirecte ruil"
     ],
     "j": 1,
-    "u": "Er komt geen geld aan te pas."
+    "u": "Er komt geen geld aan te pas.",
+    "ond": "geld"
    },
    {
     "v": "Fleur betaalt in de kantine met haar telefoon. Met welk geld betaalt zij?",
@@ -21,7 +22,8 @@
      "Vreemd geld"
     ],
     "j": 1,
-    "u": "Het geld gaat van haar betaalrekening af."
+    "u": "Het geld gaat van haar betaalrekening af.",
+    "ond": "geld"
    },
    {
     "v": "Op het rekeningoverzicht van Tim staat −€32,10. Wat klopt?",
@@ -32,7 +34,8 @@
      "Tim heeft een spaardeposito"
     ],
     "j": 0,
-    "u": "Een negatief saldo is een debetsaldo: Tim staat rood."
+    "u": "Een negatief saldo is een debetsaldo: Tim staat rood.",
+    "ond": "saldo"
    },
    {
     "v": "Welk geld hoort níét bij het girale geld?",
@@ -43,18 +46,20 @@
      "Geld op een rekening-courant"
     ],
     "j": 1,
-    "u": "Giraal geld is geld op een betaalrekening."
+    "u": "Giraal geld is geld op een betaalrekening.",
+    "ond": "geld"
    },
    {
     "v": "Oma zet €8.000 drie jaar vast. Zij krijgt elk jaar hetzelfde percentage. Wat is dit?",
     "o": [
      "Een spaardeposito",
-     "Een aandeel",
+     "Een pakket aandelen",
      "Een salariskrediet",
      "Een doorlopend krediet"
     ],
     "j": 0,
-    "u": "Het geld staat vast tegen een vaste rente."
+    "u": "Het geld staat vast tegen een vaste rente.",
+    "ond": "sparen"
    },
    {
     "v": "Kim spaart voor een reis naar Spanje. Welk spaarmotief is dat?",
@@ -65,7 +70,8 @@
      "Sparen voor dividend"
     ],
     "j": 2,
-    "u": "Zij weet waarvoor zij spaart."
+    "u": "Zij weet waarvoor zij spaart.",
+    "ond": "sparen"
    },
    {
     "v": "De rente is 2,4%. Met welke groeifactor reken je bij samengestelde rente?",
@@ -76,7 +82,8 @@
      "0,024"
     ],
     "j": 1,
-    "u": "(2,4 : 100) + 1 = 1,024."
+    "u": "(2,4 : 100) + 1 = 1,024.",
+    "ond": "rente"
    },
    {
     "v": "De spaarrente is 1,5%. De prijzen stijgen met 4%. Wat gebeurt er?",
@@ -87,7 +94,8 @@
      "De koopkracht van het spaargeld daalt"
     ],
     "j": 3,
-    "u": "De prijzen stijgen harder dan het spaargeld groeit."
+    "u": "De prijzen stijgen harder dan het spaargeld groeit.",
+    "ond": "rente"
    },
    {
     "v": "Sven koopt een laptop en betaalt de winkel in 12 termijnen. Hoe heet dat?",
@@ -98,7 +106,8 @@
      "Spaardeposito"
     ],
     "j": 2,
-    "u": "Hij leent eigenlijk geld van de winkelier."
+    "u": "Hij leent eigenlijk geld van de winkelier.",
+    "ond": "lenen"
    },
    {
     "v": "Waarom vraagt de bank bij een hypothecaire lening minder rente dan bij een persoonlijke lening?",
@@ -109,7 +118,8 @@
      "De looptijd is veel korter"
     ],
     "j": 2,
-    "u": "Met een onderpand loopt de bank minder risico."
+    "u": "Met een onderpand loopt de bank minder risico.",
+    "ond": "lenen"
    },
    {
     "v": "Een bedrijf maakt winst en keert een deel uit aan de aandeelhouders. Hoe heet die uitkering?",
@@ -120,7 +130,8 @@
      "Provisie"
     ],
     "j": 0,
-    "u": "Dividend is winst per aandeel."
+    "u": "Dividend is winst per aandeel.",
+    "ond": "bank"
    },
    {
     "v": "Je wisselt euro's voor Britse ponden. De bank rekent daar kosten voor. Hoe heten die kosten?",
@@ -131,7 +142,8 @@
      "Aflossing"
     ],
     "j": 2,
-    "u": "Ook wel transactiekosten."
+    "u": "Ook wel transactiekosten.",
+    "ond": "bank"
    }
   ],
   "rek_a": [
@@ -153,7 +165,8 @@
         ],
         "j": 0,
         "p": 1,
-        "label": "Bij indirecte ruil gebruik je geld."
+        "label": "Bij indirecte ruil gebruik je geld.",
+        "ond": "geld"
        },
        {
         "type": "keuze",
@@ -163,7 +176,8 @@
         ],
         "j": 1,
         "p": 1,
-        "label": "Bankbiljetten zijn giraal geld."
+        "label": "Bankbiljetten zijn giraal geld.",
+        "ond": "geld"
        },
        {
         "type": "keuze",
@@ -173,7 +187,8 @@
         ],
         "j": 0,
         "p": 1,
-        "label": "Bij een variabele rente kan de bank het percentage veranderen."
+        "label": "Bij een variabele rente kan de bank het percentage veranderen.",
+        "ond": "sparen"
        },
        {
         "type": "keuze",
@@ -183,7 +198,8 @@
         ],
         "j": 1,
         "p": 1,
-        "label": "Bij enkelvoudige rente krijg je rente op rente."
+        "label": "Bij enkelvoudige rente krijg je rente op rente.",
+        "ond": "rente"
        },
        {
         "type": "keuze",
@@ -193,7 +209,8 @@
         ],
         "j": 1,
         "p": 1,
-        "label": "Beleggen is zonder risico."
+        "label": "Beleggen is zonder risico.",
+        "ond": "bank"
        }
       ],
       "uitw": [
@@ -302,7 +319,8 @@
        "Chartaal geld is contant geld. Giraal geld staat op een betaalrekening."
       ]
      }
-    ]
+    ],
+    "ond": "geld"
    },
    {
     "nr": 3,
@@ -386,7 +404,8 @@
        "Oud saldo = nieuw saldo − ontvangsten + uitgaven = 412,30 − 85,00 + 126,45 = €453,75"
       ]
      }
-    ]
+    ],
+    "ond": "saldo"
    },
    {
     "nr": 4,
@@ -498,7 +517,8 @@
        "Samengestelde rente is rente op rente."
       ]
      }
-    ]
+    ],
+    "ond": "rente"
    },
    {
     "nr": 5,
@@ -611,7 +631,8 @@
        "Hoe langer de looptijd, hoe meer rente je betaalt."
       ]
      }
-    ]
+    ],
+    "ond": "lenen"
    },
    {
     "nr": 6,
@@ -719,7 +740,8 @@
        "38 : 0,95 = €40,00"
       ]
      }
-    ]
+    ],
+    "ond": "bank"
    },
    {
     "nr": 7,
@@ -794,7 +816,8 @@
        "Lage rente voor spaarders, hogere rente voor leners."
       ]
      }
-    ]
+    ],
+    "ond": "bank"
    }
   ],
   "mc_geen": [],
@@ -817,7 +840,8 @@
         ],
         "j": 0,
         "p": 1,
-        "label": "Bij directe ruil gebruik je geen geld."
+        "label": "Bij directe ruil gebruik je geen geld.",
+        "ond": "geld"
        },
        {
         "type": "keuze",
@@ -827,7 +851,8 @@
         ],
         "j": 0,
         "p": 1,
-        "label": "Munten en bankbiljetten zijn chartaal geld."
+        "label": "Munten en bankbiljetten zijn chartaal geld.",
+        "ond": "geld"
        },
        {
         "type": "keuze",
@@ -837,7 +862,8 @@
         ],
         "j": 1,
         "p": 1,
-        "label": "Een negatief saldo heet een creditsaldo."
+        "label": "Een negatief saldo heet een creditsaldo.",
+        "ond": "saldo"
        },
        {
         "type": "keuze",
@@ -847,7 +873,8 @@
         ],
         "j": 0,
         "p": 1,
-        "label": "Bij een spaardeposito staat je geld een afgesproken tijd vast."
+        "label": "Bij een spaardeposito staat je geld een afgesproken tijd vast.",
+        "ond": "sparen"
        },
        {
         "type": "keuze",
@@ -857,7 +884,8 @@
         ],
         "j": 1,
         "p": 1,
-        "label": "Dividend is de rente die je betaalt over een lening."
+        "label": "Dividend is de rente die je betaalt over een lening.",
+        "ond": "bank"
        }
       ],
       "uitw": [
@@ -1674,7 +1702,8 @@
         ],
         "j": 0,
         "p": 1,
-        "label": "Bij indirecte ruil gebruik je geld als ruilmiddel."
+        "label": "Bij indirecte ruil gebruik je geld als ruilmiddel.",
+        "ond": "geld"
        },
        {
         "type": "keuze",
@@ -1684,7 +1713,8 @@
         ],
         "j": 1,
         "p": 1,
-        "label": "Geld op je spaarrekening hoort bij het girale geld."
+        "label": "Geld op je spaarrekening hoort bij het girale geld.",
+        "ond": "geld"
        },
        {
         "type": "keuze",
@@ -1694,7 +1724,8 @@
         ],
         "j": 1,
         "p": 1,
-        "label": "Bij een vaste rente kan de bank het percentage elk moment veranderen."
+        "label": "Bij een vaste rente kan de bank het percentage elk moment veranderen.",
+        "ond": "sparen"
        },
        {
         "type": "keuze",
@@ -1704,7 +1735,8 @@
         ],
         "j": 0,
         "p": 1,
-        "label": "Bij samengestelde rente krijg je ook rente over de rente van eerdere jaren."
+        "label": "Bij samengestelde rente krijg je ook rente over de rente van eerdere jaren.",
+        "ond": "rente"
        },
        {
         "type": "keuze",
@@ -1714,7 +1746,8 @@
         ],
         "j": 0,
         "p": 1,
-        "label": "Bij een hypothecaire lening is het huis het onderpand."
+        "label": "Bij een hypothecaire lening is het huis het onderpand.",
+        "ond": "lenen"
        }
       ],
       "uitw": [
@@ -2753,7 +2786,8 @@
         ],
         "j": 0,
         "p": 1,
-        "label": "Als je contant geld op je betaalrekening stort, wordt je chartale geld minder en je girale geld meer."
+        "label": "Als je contant geld op je betaalrekening stort, wordt je chartale geld minder en je girale geld meer.",
+        "ond": "geld"
        },
        {
         "type": "keuze",
@@ -2763,7 +2797,8 @@
         ],
         "j": 1,
         "p": 1,
-        "label": "Een debetsaldo betekent dat je geld tegoed hebt van de bank."
+        "label": "Een debetsaldo betekent dat je geld tegoed hebt van de bank.",
+        "ond": "saldo"
        },
        {
         "type": "keuze",
@@ -2773,7 +2808,8 @@
         ],
         "j": 0,
         "p": 1,
-        "label": "Is de inflatie hoger dan de spaarrente, dan daalt de koopkracht van je spaargeld."
+        "label": "Is de inflatie hoger dan de spaarrente, dan daalt de koopkracht van je spaargeld.",
+        "ond": "rente"
        },
        {
         "type": "keuze",
@@ -2783,7 +2819,8 @@
         ],
         "j": 1,
         "p": 1,
-        "label": "Bij een doorlopend krediet krijg je het hele bedrag in één keer en mag je niets opnieuw opnemen."
+        "label": "Bij een doorlopend krediet krijg je het hele bedrag in één keer en mag je niets opnieuw opnemen.",
+        "ond": "lenen"
        },
        {
         "type": "keuze",
@@ -2793,7 +2830,8 @@
         ],
         "j": 0,
         "p": 1,
-        "label": "Wissel je vreemd geld terug naar euro's, dan verkoop jij vreemd geld aan de bank."
+        "label": "Wissel je vreemd geld terug naar euro's, dan verkoop jij vreemd geld aan de bank.",
+        "ond": "bank"
        }
       ],
       "uitw": [
@@ -3814,8 +3852,8 @@
  "toetsen": {
   "t2": {
    "n": 2,
-   "t": "1-ster oefentoets hoofdstuk 3",
-   "sub": "1 ster · heel hoofdstuk 3",
+   "t": "1-ster oefentoets · Basis",
+   "sub": "1 ster · alle onderwerpen van hoofdstuk 3",
    "ster": 1,
    "min": 45,
    "mc": "mc_geen",
@@ -3824,8 +3862,8 @@
   },
   "t3": {
    "n": 3,
-   "t": "2-ster oefentoets hoofdstuk 3",
-   "sub": "2 sterren · heel hoofdstuk 3",
+   "t": "2-ster oefentoets · Toepassen",
+   "sub": "2 sterren · alle onderwerpen van hoofdstuk 3",
    "ster": 2,
    "min": 60,
    "mc": "mc_geen",
@@ -3834,8 +3872,8 @@
   },
   "t4": {
    "n": 4,
-   "t": "3-ster oefentoets hoofdstuk 3",
-   "sub": "3 sterren · heel hoofdstuk 3",
+   "t": "3-ster oefentoets · Uitdaging",
+   "sub": "3 sterren · alle onderwerpen van hoofdstuk 3",
    "ster": 3,
    "min": 60,
    "mc": "mc_geen",

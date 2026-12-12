@@ -11,7 +11,7 @@ mc_a = mc(33, [
  ("Fleur betaalt in de kantine met haar telefoon. Met welk geld betaalt zij?", ["Giraal geld", "Chartaal geld", "Vreemd geld", "Geleend geld"], "Het geld gaat van haar betaalrekening af."),
  ("Op het rekeningoverzicht van Tim staat −€32,10. Wat klopt?", ["Tim heeft een debetsaldo", "Tim heeft een creditsaldo", "Tim heeft een spaardeposito", "Tim heeft een hypotheek"], "Een negatief saldo is een debetsaldo: Tim staat rood."),
  ("Welk geld hoort níét bij het girale geld?", ["Geld op je spaarrekening", "Geld op je betaalrekening", "Geld op een lopende rekening", "Geld op een rekening-courant"], "Giraal geld is geld op een betaalrekening."),
- ("Oma zet €8.000 drie jaar vast. Zij krijgt elk jaar hetzelfde percentage. Wat is dit?", ["Een spaardeposito", "Een salariskrediet", "Een doorlopend krediet", "Een aandeel"], "Het geld staat vast tegen een vaste rente."),
+ ("Oma zet €8.000 drie jaar vast. Zij krijgt elk jaar hetzelfde percentage. Wat is dit?", ["Een spaardeposito", "Een salariskrediet", "Een doorlopend krediet", "Een pakket aandelen"], "Het geld staat vast tegen een vaste rente."),
  ("Kim spaart voor een reis naar Spanje. Welk spaarmotief is dat?", ["Sparen voor een doel", "Sparen uit voorzorg", "Sparen voor de rente", "Sparen voor dividend"], "Zij weet waarvoor zij spaart."),
  ("De rente is 2,4%. Met welke groeifactor reken je bij samengestelde rente?", ["1,024", "1,24", "0,024", "2,4"], "(2,4 : 100) + 1 = 1,024."),
  ("De spaarrente is 1,5%. De prijzen stijgen met 4%. Wat gebeurt er?", ["De koopkracht van het spaargeld daalt", "De koopkracht van het spaargeld stijgt", "Het spaargeld wordt minder in euro's", "De bank verhoogt meteen de rente"], "De prijzen stijgen harder dan het spaargeld groeit."),
@@ -431,12 +431,45 @@ rek_3 = [
   tabel=[["U koopt dollars", "U verkoopt dollars"], ["€1 = 1,06 dollar", "€1 = 1,10 dollar"]]),
 ]
 
+# ---------------------------------------------------------------- onderwerpen per vraag (12 dec 2026)
+# Oefentoets A krijgt ook onderwerpen, zodat "Waar sta je?" en het advies voor de toets op maat ook na deze toets werken.
+# Goed-of-fout-opgaven gaan over meer onderwerpen: daar telt elke stelling bij haar eigen onderwerp.
+for _q, _k in zip(mc_a, ["geld", "geld", "saldo", "geld", "sparen", "sparen", "rente", "rente", "lenen", "lenen", "bank", "bank"]):
+    _q["ond"] = _k
+assert len(mc_a) == 12
+for _o, _k in zip(rek_a, [None, "geld", "saldo", "rente", "lenen", "bank", "bank"]):
+    if _k:
+        _o["ond"] = _k
+GF_OND = {
+ "Bij indirecte ruil gebruik je geld.": "geld", "Bankbiljetten zijn giraal geld.": "geld",
+ "Bij een variabele rente kan de bank het percentage veranderen.": "sparen", "Bij enkelvoudige rente krijg je rente op rente.": "rente",
+ "Beleggen is zonder risico.": "bank",
+ "Bij directe ruil gebruik je geen geld.": "geld", "Munten en bankbiljetten zijn chartaal geld.": "geld", "Een negatief saldo heet een creditsaldo.": "saldo",
+ "Bij een spaardeposito staat je geld een afgesproken tijd vast.": "sparen", "Dividend is de rente die je betaalt over een lening.": "bank",
+ "Bij indirecte ruil gebruik je geld als ruilmiddel.": "geld", "Geld op je spaarrekening hoort bij het girale geld.": "geld",
+ "Bij een vaste rente kan de bank het percentage elk moment veranderen.": "sparen",
+ "Bij samengestelde rente krijg je ook rente over de rente van eerdere jaren.": "rente", "Bij een hypothecaire lening is het huis het onderpand.": "lenen",
+ "Als je contant geld op je betaalrekening stort, wordt je chartale geld minder en je girale geld meer.": "geld",
+ "Een debetsaldo betekent dat je geld tegoed hebt van de bank.": "saldo",
+ "Is de inflatie hoger dan de spaarrente, dan daalt de koopkracht van je spaargeld.": "rente",
+ "Bij een doorlopend krediet krijg je het hele bedrag in één keer en mag je niets opnieuw opnemen.": "lenen",
+ "Wissel je vreemd geld terug naar euro's, dan verkoop jij vreemd geld aan de bank.": "bank"}
+_gezien = set()
+for _blok in (rek_a, rek_1, rek_2, rek_3):
+    for _o in _blok:
+        for _d in _o["delen"]:
+            for _f in _d["velden"]:
+                if _f["type"] == "keuze" and _f["opties"] == ["Goed", "Fout"]:
+                    _f["ond"] = GF_OND[_f["label"]]
+                    _gezien.add(_f["label"])
+assert _gezien == set(GF_OND), set(GF_OND) - _gezien
+
 # volgorde op het keuzescherm: eerst de drie oefentoetsen voor SE 3.13, daarna de eerdere oefentoets A (t1 houdt zijn sleutel)
 BLOK = dict(mc_a=mc_a, rek_a=rek_a, mc_geen=[], rek_1=rek_1, rek_2=rek_2, rek_3=rek_3)
 TOETSEN = dict(
- t2=dict(n=2, t="1-ster oefentoets hoofdstuk 3", sub="1 ster · heel hoofdstuk 3", ster=1, min=45, mc="mc_geen", open=None, rek="rek_1"),
- t3=dict(n=3, t="2-ster oefentoets hoofdstuk 3", sub="2 sterren · heel hoofdstuk 3", ster=2, min=60, mc="mc_geen", open=None, rek="rek_2"),
- t4=dict(n=4, t="3-ster oefentoets hoofdstuk 3", sub="3 sterren · heel hoofdstuk 3", ster=3, min=60, mc="mc_geen", open=None, rek="rek_3"),
+ t2=dict(n=2, t="1-ster oefentoets · Basis", sub="1 ster · alle onderwerpen van hoofdstuk 3", ster=1, min=45, mc="mc_geen", open=None, rek="rek_1"),
+ t3=dict(n=3, t="2-ster oefentoets · Toepassen", sub="2 sterren · alle onderwerpen van hoofdstuk 3", ster=2, min=60, mc="mc_geen", open=None, rek="rek_2"),
+ t4=dict(n=4, t="3-ster oefentoets · Uitdaging", sub="3 sterren · alle onderwerpen van hoofdstuk 3", ster=3, min=60, mc="mc_geen", open=None, rek="rek_3"),
  t1=dict(n=1, t="oefentoets A", sub="Meerkeuze en opgaven", min=60, mc="mc_a", open=None, rek="rek_a"))
 schrijf(__file__, BLOK, TOETSEN)
 _p = os.path.join(os.path.dirname(os.path.abspath(__file__)), "toetsen.json")

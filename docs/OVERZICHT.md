@@ -76,7 +76,7 @@ index.html                      kaft: kies Economie of Geschiedenis
 
 - **Boekje 1** (`app.html`, ongeveer 205 KB, alles in één bestand): tabs Start, Lesstof, Oefenlab, Oefentoetsen, Oefenmateriaal en Filmpjes. 77 vragen "Kun jij dit beantwoorden?" met voortgangsring, dia-viewer met klikstappen (4 PowerPoints: 21, 9, 27 en 44 dia's), interactieve kijkplaten met bolletjes (`data/galerij.js`), quiz met 130 vragen in twee niveaus (Basis en Uitdaging), toets op maat met AI (32 onderwerpen) en de voortgangscode.
 - **Startpagina boekje 1** (`boekje-1.html`): hero met parallax, hoofdstukkaarten, tijdlijn met een beeld per jaartal en "Schat het eerst" (zes schatvragen met een schuif).
-- **Boekje 2** (`boekje-2/`): `app.html` wordt gebouwd uit de `app.html` van boekje 1 plus `boekje-2/data-bron.py`. Daarnaast de Kijkwijzer en onderzoeksopdrachten, examentraining (11 vragen met bronnen) en de doe-boeken H1 en H2 (51 en 53 vragen, datagestuurd). Dia's in `slides/SZ1` (44) en `slides/SZ2` (35). Hoofdstuk 3 en 4 hebben nog geen PowerPoint.
+- **Boekje 2** (`boekje-2/`): `app.html` wordt gebouwd uit de `app.html` van boekje 1 plus `boekje-2/data-bron.py`. Daarnaast de Kijkwijzer en onderzoeksopdrachten, examentraining (11 vragen met bronnen), de doe-boeken H1 t/m H4 (51, 53, 43 en 25 vragen, datagestuurd; H4 is door Claude gemaakt bij de dia's) en twee oefentoetsen met klok (`boekje-2/toets.html?t=a|b`, vragen in `boekje-2/data/oefentoets.js`, opslag `gv-toets-sz-v1`): A is de oefentoets van de docent, B heeft andere vragen. Dia's in `slides/SZ1` (44), `SZ2` (35), `SZ3` (65) en `SZ4` (13). De vragenbank van het Oefenlab heeft 81 vragen; dezelfde vragen zitten in de racer. De examentraining toont één vraag tegelijk (knop "Alle vragen" voor het digibord). In de Lesstof van H3 en H4 staan acht AI-illustraties uit de Gemini-omgeving van de docent (`img/flow/sz-*.jpg`) met bolletjes in `data/galerij.js`.
 - **Boekje 3 en 4**: nog niet gebouwd, wachten op lesstof.
 
 ### 4.2 Economie
@@ -95,14 +95,14 @@ Alles wordt gestuurd vanuit `economie/economie.js` en `economie/data/paginas.jso
 | Jaar 3 mavo H0 rekenvaardigheden | `j3h0` | formulepagina | nee | nee | nee |
 | Jaar 3 mavo H1 "Hoe welvarend ben jij?" | `j3h1` | ja | ja | nee | 1 |
 | Jaar 3 mavo H2 "Wat voor consument ben jij?" | `j3h2` | ja | ja | nee | 1 |
-| Jaar 3 mavo H3 "De bank en jouw geld" | `j3h3` | ja | ja | nee | 1 |
+| Jaar 3 mavo H3 "De bank en jouw geld" | `j3h3` | ja | ja, met Edu-Racer | nee | 1 |
 | Jaar 3 mavo H4 "Kies je voor zekerheid?" | `j3h4` | ja (4.2 zonder PowerPoint) | ja | nee | 1 |
 | Jaar 3 mavo H5 "Is er werk voor jou?" | `j3h5` | ja | ja | nee | 1 |
 | Jaar 3 mavo H6 "Productie en markt" | `j3h6` | ja | ja | nee | 1 |
 | Jaar 3 mavo H8 "Over de grens" | `j3h8` | ja (8.3 zonder PowerPoint) | ja | nee | 1 |
 | Jaar 3 mavo SE 3.11, H1 (SE-pagina `jaar-3/mavo/se-1`) | n.v.t. | n.v.t. | n.v.t. | nee | de oefentoets van H1 |
 | Jaar 3 mavo PO 3.12, H2 + H4 (pagina `jaar-3/mavo/po-h2-h4`) | n.v.t. | n.v.t. | n.v.t. | nee | nee |
-| Jaar 3 mavo SE 3.13, H3 (SE-pagina `jaar-3/mavo/se-3-13-h3`) | `j3h3` | n.v.t. | n.v.t. | nee | 3 oefentoetsen (1, 2 en 3 sterren) met AI-nakijker, plus oefentoets A |
+| Jaar 3 mavo SE 3.13, H3 (SE-pagina `jaar-3/mavo/se-3-13-h3`) | `j3h3` | n.v.t. | n.v.t. | nee | 3 oefentoetsen (1, 2 en 3 sterren) met AI-nakijker, plus oefentoets A; daaronder de toets op maat uit de vragenbank (240 vragen, 16 onderwerpen, 1 tot 3 sterren) |
 | Jaar 3 mavo SE 3.21, H5 + H6 (SE-pagina `jaar-3/mavo/se-3-h5-h6`) | `j3se56` | n.v.t. | n.v.t. | nee | 1 (oefen-SE) |
 | Jaar 3 mavo SE 3.22, H7 + H8 (SE-pagina `jaar-3/mavo/se4-h7-h8`, stof van 4 mavo H7 en H8 en 3 mavo H8) | `j3se78` | n.v.t. | n.v.t. | nee | 1 (oefen-SE) |
 | Jaar 3 havo/vwo H2 "De rol van geld" | `j3vh2` | ja | ja | ja | 2 |
@@ -134,7 +134,8 @@ Alle andere hoofdstukken (jaar 2 H3 tot en met H6, jaar 3 mavo H3 tot en met H8,
 | Game | Waar | Hoe het werkt |
 |---|---|---|
 | **Geschiedenis-Racer** | `racer.html` | Race over 5 rijstroken, auto ontwijkt obstakels en raapt munten. Bij elke tankstop een minigame van 5 vragen: quiz, swipen (sorteren), vallende blokken, poorten, koppelen. Goede antwoorden geven benzine. 186 vragen en 10 sorteersets bovenaan het bestand. Geen klok bij meerkeuze, 100 punten per goed antwoord. |
-| **Edu-Racer Economie** | in `economie/j2h1/oefen.html`, `j2h2/oefen.html` en `economie/apps/jaar-4_se-h1-h2-h8_1.html` | Dezelfde racemotor met economievragen (jaar 2 H2: 117 vragen en 16 sorteersets). Op de tegel staat "Vragen nog niet door de docent gecontroleerd" tot de docent ze heeft nagekeken (besluit 4). |
+| **Poederrit** | `snowboard/` | Snowboardgame in 3D: sturen, schansen, draaien, flips, grabs, rails, munten en combo's. Bij elke berghut 3 meerkeuzevragen; goede antwoorden geven energie. 18 opdrachten. Vragen komen uit de racers via `snowboard/bouw.py` (sets g1, g2, e2h1, e2h2; link met `?set=`). Opslag `gv-snowboard-v1`. |
+| **Edu-Racer Economie** | in `economie/j2h1/oefen.html`, `j2h2/oefen.html`, `j3h3/oefen.html` (los: `j3h3/racer.html`, uit `bouw-racer.py`) en `economie/apps/jaar-4_se-h1-h2-h8_1.html` | Dezelfde racemotor met economievragen (jaar 2 H2: 117 vragen en 16 sorteersets). Op de tegel staat "Vragen nog niet door de docent gecontroleerd" tot de docent ze heeft nagekeken (besluit 4). |
 | **Swipe & Scoor** | Oefenlab, Games | Kaarten naar links of rechts vegen in de goede groep (sorteersets). |
 | **Memory** | Oefenlab, Games | Begrip en omschrijving bij elkaar zoeken. |
 | **Tijdlijn en Oorzaak & gevolg** | Oefenlab Geschiedenis | Gebeurtenissen in volgorde zetten, oorzaken aan gevolgen koppelen. |
@@ -173,12 +174,16 @@ De drie speurtochten hebben elk een eigen Cloudflare Worker (codes, pestkaarten,
 | Script | Maakt |
 |---|---|
 | `boekje-2/bouw.py` | `boekje-2/app.html` uit `app.html` en `boekje-2/data-bron.py`. Draai dit na elke wijziging aan `app.html`. |
+| `boekje-2/bouw-racer.py` | `boekje-2/racer.html` uit `racer.html` (het spel) en `boekje-2/data-bron.py` (vragen, begrippen, sorteersets). Draai dit vóór `bouw.py`. |
+| `snowboard/bouw.py` | `snowboard/vragen/*.js`: de vragensets van Poederrit uit `racer.html`, `boekje-2/racer.html` en de Edu-Racer in `economie/j2h1` en `j2h2`. Draai dit na elke wijziging aan die vragenbanken (na `bouw-racer.py` en `bouw-oefen.py`). |
 | `economie/bouw-pagina.py <map>` | `data.json` voor hoofdstukpagina en leeromgeving van een hoofdstuk zonder lesapp |
 | `economie/maak-lesapp.py` | een lesapp uit `bron/lesapp.json` als er geen oude lesapp is |
 | `economie/bouw-oefen.py <map>` | `oefen.html` en `data.json` (de oefenomgeving) |
 | `economie/bouw-route.py <map>` | `route.json` voor Mijn route (indeling in `SPEC` in het script) |
 | `economie/<map>/bron/films.json` | extra filmpjes per paragraaf voor de leeromgeving: Drive-films (`film`) of een uitleg in klikstappen (`stappen`); `bouw-oefen.py` zet ze in `data.json` |
-| `economie/bouw-toets.py <map>` | `toets.html` uit `bron/toetsen.json` |
+| `economie/bouw-toets.py <map>` | `toets.html` uit `bron/toetsen.json`. Instelling `bank` in `CONFIG`: toets op maat uit `<map>/vragenbank.json` (zie 6.4); `img`: eigen beeld in de hero |
+| `economie/vragenbank.py` + `economie/<map>/bron/vragen.py` | `economie/<map>/vragenbank.json`: vragen per onderwerp en per niveau (1, 2 en 3 sterren) voor de toets op maat. Rekenvragen komen uit generatoren met vaste seeds; het script controleert de regels uit CLAUDE.md. H3 jaar 3: `python3 -I economie/j3h3/bron/vragen.py` |
+| `economie/bouw-racer.py <map>` | `economie/<map>/racer.html` uit `economie/racer/sjabloon.html` en `<map>/bron/racer.json`. `bouw-oefen.py` zet dan vanzelf een tegel Edu-Racer bij de games (`#lab/racer`). H3 jaar 3: 149 vragen |
 | `economie/bouw-eco.py` | vervallen (30 nov 2026): `se3/app.html` is een doorverwijzing naar de SE-pagina |
 
 Volgorde voor een nieuw Economie-hoofdstuk: dia's maken, `bron/` vullen, een regel in `RIJK` (en `CONFIG` in de scripts), dan `bouw-pagina.py` of `maak-lesapp.py`, `bouw-route.py`, `bouw-oefen.py` en `bouw-toets.py`. Pas nooit een gebouwd bestand met de hand aan: pas de bron of het script aan en bouw opnieuw.
@@ -207,7 +212,8 @@ De volledige regels staan bovenin `economie/route.js` en in `changelog.md` (11 n
 ### 6.4 Toetsen
 
 - **Digitale oefentoetsen** met klok (overleeft herladen), één vraag tegelijk met Vorige, Volgende en een overzicht van alle vragen (economie, sinds 1 dec 2026): meerkeuze, bedragen en keuzes kijkt de pagina zelf na, uitlegvragen kijkt de AI na met het antwoordmodel van de docent. Geschiedenis: `toets.html?t=t1|t2|t3` uit `data/toetsen.js`. Economie: `economie/<map>/toets.html`.
-- **Toets op maat**: de leerling kiest onderwerpen en de AI maakt een nieuwe toets, met een controleronde tegen de lesstof. In boekje 1, en bij Economie jaar 4 SE 1 op het keuzescherm van het oefen-SE (`economie/se3/toets.html`, instelling `maat` in `bouw-toets.py`, 24 onderwerpen, vak `eco4`).
+- **Toets op maat uit de vragenbank** (economie, sinds 12 dec 2026, eerst bij SE 3.13 H3): onder de kant-en-klare oefentoetsen kiest de leerling onderwerpen (per paragraaf, met snelknoppen Alles, Alleen rekenen, Alleen theorie), een niveau (1, 2 of 3 sterren) en 1, 2 of 3 vragen per onderwerp. De pagina stelt de toets samen uit `vragenbank.json`: eerst vragen die de leerling nog niet had. Na een toets staat er een advies met de zwakste onderwerpen (hooguit 6) en een knop die de toets op maat klaarzet. Diepe link: `toets.html#maat&soort=rek|theorie&ond=a,b&s=1-3&n=1-3`; `?van=se` zet de terug-link op de SE-pagina. Opslag: `eco-maat-<map>-v1`. Meer hoofdstukken in één bank: `bank=dict(maps=[...])`.
+- **Toets op maat met AI**: de leerling kiest onderwerpen en de AI maakt een nieuwe toets, met een controleronde tegen de lesstof. In boekje 1, en bij Economie jaar 4 SE 1 op het keuzescherm van het oefen-SE (`economie/se3/toets.html`, instelling `maat` in `bouw-toets.py`, 24 onderwerpen, vak `eco4`).
 - **Oefenvragen per leerling** (herkansing economie 4 mavo H1 en H2, 30 nov 2026): `economie/herkansing/oefen.html?l=<code>&n=<naam>`, inhoud in `economie/herkansing/data.json` (vraagparen A en B, per code een lijst vragen en rekenhulp). Namen staan niet in de repo, alleen in de link. Na elke vraag "Laat nakijken"; bij een fout volgt vraag B. Leerlingen vinden hun eigen oefen-SE ook op `economie/se3/toets.html`: met hun code, of vanzelf als ze hun link eerder op dat apparaat openden (sleutel `eco-mijn-oefen-se-v1`; instelling `persoonlijk` in `bouw-toets.py`).
 - **Een oefentoets is geen kopie van het proefwerk.** Hij oefent dezelfde soorten vragen, maar met andere situaties en met extra onderwerpen die niet per se in het proefwerk komen. Nooit het proefwerk met andere getallen.
 
@@ -286,7 +292,7 @@ De korte, bindende versie staat in [`CLAUDE.md`](../CLAUDE.md). Hieronder dezelf
 - **Beweging**: rustige fades, stap voor stap, inzoomen vanuit een overzicht. Alleen `transform` en `opacity`. Alles respecteert `prefers-reduced-motion`.
 - **Uitstraling**: licht, fris en professioneel. Niet kinderlijk (de eerste kaft met spaarvarken is om die reden vervangen) en geen standaard AI-website. De docent heeft hiervoor ontwerp-skills op de Mac staan in `~/.agents/skills/` (onder andere design-taste-frontend, high-end-visual-design, redesign-existing-projects, minimalist-ui, animate).
 - **Schermen**: perfect op iPad in Safari (820 px) en telefoon (375 px), ook 1280 px voor het digibord. Geen horizontaal scrollen.
-- **Beelden**: eigen beelden en AI-illustraties van de docent (met het label "AI-illustratie"), Unsplash, of publiek domein met bronvermelding. Verkleinen naar ongeveer 1200 px en hooguit een paar honderd KB.
+- **Beelden**: eigen beelden en AI-illustraties van de docent (met het label "AI-illustratie"), Unsplash, of publiek domein met bronvermelding. Verkleinen naar ongeveer 1200 px en hooguit een paar honderd KB. De fotobeelden uit Gemini (12 december) staan in `economie/img/foto/` en `img/flow/sz-*`; lijst en promptvorm in `docs/beelden-gemini.md`. Een hoofdstuk gebruikt ze met `foto:1` in zijn `RIJK`-regel: `rSrc` in `economie.js` en `beeld()` in `bouw-oefen.py` wijzen dan naar `img/foto/<map>/<naam>.webp` (kaarten: `-s.webp`). Staat aan voor jaar 3 mavo H3 (`j3h3`).
 
 ### Inhoud en rechten
 
@@ -347,7 +353,8 @@ Niet van de website: `app cijfercontrole/`, de drie `n8n …`-mappen, `generals/
 - Economie jaar 3 mavo H3 "De bank en jouw geld" (fase 3) en jaar 4 H5 "Kan de overheid dat regelen?" (fase 4) in de nieuwe opzet.
 - Fase 5: alle overige Economie-hoofdstukken uit de oude Google-opzet halen (jaar 2 H3 tot H6, jaar 3 mavo H4 tot H8, jaar 4 H1 tot H8).
 - Mijn route voor 3 havo/vwo H2 staat er sinds 18 nov (13 leerdoelen, zes rekensoorten in `route.js`); de docent moet de indeling in niveaus en de nieuwe rekenvragen nog nakijken. Geen AI-verdiepingsvraag: de Worker heeft geen lesstof van dit hoofdstuk.
-- Boekje 2: PowerPoints van hoofdstuk 3 en 4, bolletjes voor het plaatje van H3, oefentoetsen.
+- Boekje 2: oefentoets B, doe-boek H4, de 32 situatievragen onderaan `BANK` en de korte begrippen in de racer (`KORT` in `bouw-racer.py`) laten controleren door de docent. De sleutels van doe-boek H1 en H2 en van oefentoets A zijn op 12 december naast het antwoordenblad gelegd: geen verschillen.
+- Boekje 2, nog niet gedaan: benzinemeter van de racer is smal op de telefoon; een link als `#H3-lab` zet het filter van het Oefenlab niet op H3.
 - Boekje 3 en 4 van Geschiedenis.
 - De drie speurtochten een plek geven op de lessite.
 - Recherchebord als onderdeel op de pagina.

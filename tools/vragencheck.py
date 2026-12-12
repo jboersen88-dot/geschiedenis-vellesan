@@ -97,13 +97,16 @@ def main():
     for d, dirs, fs in os.walk(ROOT):
         dirs[:] = sorted(x for x in dirs if x not in SKIP_DIRS)
         for f in sorted(fs):
-            if not f.endswith((".html", ".js")):
+            if not f.endswith((".html", ".js")) and f != "vragenbank.json":
                 continue
             path = os.path.join(d, f)
             if os.path.normpath(path) in IGNORED:
                 continue
             text = open(path, encoding="utf-8", errors="replace").read()
-            qs = find_questions(text)
+            if f == "vragenbank.json":  # vragenbank van de toets op maat (economie/vragenbank.py): de meerkeuzevragen
+                qs = [(q["v"], q["o"], q["j"]) for q in json.loads(text)["vragen"] if q["soort"] == "mc"]
+            else:
+                qs = find_questions(text)
             if not qs:
                 continue
             rel = os.path.relpath(path, ROOT)
