@@ -268,6 +268,14 @@ CG = [
  ["H4","Werkgevers laten overtollig personeel afkeuren","Steeds meer mensen komen in de WAO"],
  ["H4","De verzorgingsstaat wordt te duur","De regeringen-Lubbers en -Kok verlagen de uitkeringen"],
  ["H4","De loonkosten in Nederland stijgen snel","Bedrijven verplaatsen fabrieken naar lagelonenlanden"],
+ ["H3","Regering, werkgevers en werknemers werken samen","Nederland wordt snel weer opgebouwd"],
+ ["H3","Kleine fabrieken gaan samenwerken","Ze kunnen betere machines kopen en goedkoper produceren"],
+ ["H3","In 1959 wordt aardgas ontdekt","De overheid verdient veel geld met de verkoop"],
+ ["H3","De sociaaldemocraten zitten na 1945 in de regering","Ze kunnen veel van hun plannen uitvoeren"],
+ ["H4","Meer echtparen gaan scheiden","Veel alleenstaande moeders vragen bijstand aan"],
+ ["H4","Sommige uitkeringen zijn hoger dan een salaris","Werken wordt minder aantrekkelijk"],
+ ["H4","Bedrijven nemen vaker mensen tijdelijk in dienst","Er komen steeds meer flexwerkers"],
+ ["H4","Deeltijdwerk wordt makkelijker gemaakt","Het wordt aantrekkelijker om een baan te hebben"],
 ]
 
 SORT = [

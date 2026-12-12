@@ -122,6 +122,7 @@ select.ok,input.ok{border-color:var(--ok-b)}select.no,input.no{border-color:var(
   <div class="tabs" id="tabs" role="group" aria-label="Blokken" hidden></div>
   <div id="blok" aria-live="off"></div>
   <div class="nav" id="nav" hidden><button class="btn ghost" id="prev">← Vorig blok</button><button class="btn ghost" id="copy">Kopieer mijn antwoorden</button><button class="btn" id="next">Volgend blok →</button></div>
+  <p id="klaar" hidden style="margin:14px 0 0;padding:14px 16px;border-radius:16px;background:var(--card);border:1px solid var(--line)"><b>Klaar met het doe-boek.</b> Wil je docent je antwoorden zien? Tik op “Kopieer mijn antwoorden” en plak ze in Teams. <a href="app.html#lab">Verder oefenen in het Oefenlab</a></p>
   <p class="klein" id="klein" hidden>Alles wordt automatisch bewaard op dit apparaat en gaat nergens naartoe, behalve de antwoorden die je zelf laat nakijken door de AI (zonder naam of klas). <button id="wis">Wis mijn antwoorden</button></p>
 </main>
 <script src="../ai.js"></script>
@@ -233,7 +234,7 @@ function draw(foc){
   A._b=cur;save();tabs();var b=D.blokken[cur];
   $("blok").innerHTML='<div class="bhead" id="bh" tabindex="-1"><h2>'+esc(b.t)+(b.p?' <span class="muted" style="font:500 16px Inter,sans-serif">'+esc(b.p)+'</span>':'')+'</h2>'+(b.s?'<p class="muted" style="margin:2px 0 0">'+esc(b.s)+'</p>':'')+'</div>'+
     Q.filter(function(q){return q.b===cur;}).map(function(q,i){return '<div class="card vc" id="q'+q.n+'" style="animation-delay:'+Math.min(i,6)*45+'ms">'+card(q)+'</div>';}).join("");
-  $("prev").style.visibility=cur?"visible":"hidden";$("next").style.visibility=cur<D.blokken.length-1?"visible":"hidden";
+  $("prev").style.visibility=cur?"visible":"hidden";$("next").style.visibility=cur<D.blokken.length-1?"visible":"hidden";$("klaar").hidden=cur<D.blokken.length-1;
   if(foc)$("bh").focus({preventScroll:true});}
 function qof(n){return Q.filter(function(x){return x.n===n;})[0];}
 function redraw(n){var q=qof(n),c=$("q"+n),ae=document.activeElement,fid=ae&&ae.id,st=ae&&ae.selectionStart,en=ae&&ae.selectionEnd;
