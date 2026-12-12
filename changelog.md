@@ -1,3 +1,12 @@
+## 2026-12-12 · Boekje 1: examentraining met bronvragen
+
+- Nieuw: `boekje-2/examentraining.html?b=1`, dezelfde pagina als bij boekje 2 (één vraag tegelijk, nakijkpunten, score), met 14 vragen bij zeven oude bronnen uit de boektekst van de docent ("industriele samenleving Stukken tekst"): Herbergram 1832, Vissering 1847, Regout 1887, Wijnen 1874, dokter Penn 1859, Tilburg 1887, brief van Anton Philips. Bronnen ingekort en in makkelijke woorden ("naar ..."); moderne boekfragmenten (Van Tijn, Van Waarden, Van het Reve) bewust niet gebruikt. Data in `data/examen-b1.js`, opslag in nieuwe sleutels `b1-examen-*`. Boekje 2 blijft precies hetzelfde (`b2-examen-*`).
+- `boekje-1.html` Stap 3 heeft nu "Examentraining"; bij Spotprenten staat een andere uitleg zodat er niet twee keer "zoals op het examen" staat.
+- Gecontroleerd door een lichte agent (Sonnet) tegen de boektekst: feiten kloppen; 11 punten over duidelijkheid verwerkt (o.a. vraag noemt alles waarop nagekeken wordt, "na 1945" in plaats van "na de oorlog", bron Wijnen niet zachter maken).
+- Keuze: de twee "kies alle juiste"-vragen hebben 5 opties, net als bij boekje 2 (geen gewone meerkeuze).
+- Getest: Playwright 375 px donker en 820 px licht, boekje 1 en boekje 2, vragen maken, nakijken, score, opslag; geen overloop, geen JS-fouten.
+- Docent: kijk de vragen en nakijkpunten na, vooral vraag 4 en 6 (eigen afleiding over de fabrikant en Regout).
+
 ## 2026-12-12 · Geschiedenis 3 mavo: link naar het Oefenlab per hoofdstuk werkt
 
 - `app.html#H3-lab` (en `boekje-2/app.html#H2-lab` enz.) opende wel het Oefenlab, maar flashcards, tijdlijn, oorzaak-gevolg en quiz stonden op "Alles". Nu staan ze meteen op dat hoofdstuk. Links zonder `-lab` blijven hetzelfde.
