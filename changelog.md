@@ -1,3 +1,17 @@
+## 2026-12-12 · H3 (3 mavo): acht onderwerpen erbij in de toets op maat
+
+Vraag van Joost: "zijn dit bij jaar 3 de enige onderwerpen? volgens mij mis ik er nog wat". Vergeleken met de PowerPoints van H3. Er kwamen acht onderwerpen bij, elk met vragen op 1, 2 en 3 sterren (nieuw bestand `economie/j3h3/bron/vb35.py`):
+- 3.1 Terugrekenen naar het oude saldo (rekenen)
+- 3.2 Waar hangt de rente van af? (theorie)
+- 3.3 Kredietkosten in procenten (rekenen) en Hypotheek en onderpand (theorie)
+- 3.4 Waar verdient de bank aan? en Sparen of beleggen? (theorie), Winst op aandelen in procenten en Geld wisselen met provisie (rekenen)
+- Nu 24 onderwerpen en 348 vragen (was 16 en 240). De bestaande 240 vragen zijn niet veranderd (vingerafdrukken gelijk). Rekenvragen volgens besluit 8: berekening en antwoord in één vak.
+- Na een kant-en-klare oefentoets zet de koppeling in `bouw-toets.py` ook de nieuwe onderwerpen klaar (bijv. saldo → ook terugrekenen; lenen → ook kredietkosten in procenten en hypotheek).
+- Feiten alleen uit de dia's (bijv. waar de rente van afhangt, waar de bank aan verdient, provisie heet ook transactiekosten).
+- Getest: een leerling-agent (sonnet) maakte alle 108 nieuwe vragen blind: 125 van 125 gesloten antwoorden goed. Zijn 41 opmerkingen grotendeels verwerkt (volgorde, lidwoorden, duidelijkere vragen, A/B afwisselen). Playwright: kiesscherm toont 24 onderwerpen op 375 en 820 px zonder horizontaal scrollen; toets op maat met alle nieuwe onderwerpen op 1, 2 en 3 sterren (rekenen en theorie) helemaal goed ingevuld geeft 0 fouten; kant-en-klare toetsen 1-4 nog goed. vragencheck, linkcheck en a11ycheck op 0.
+- Niet getest: het AI-nakijken van de rekenvakken (Worker niet bereikbaar vanuit de testomgeving).
+- Controleren: de nieuwe vragen staan ook op het beoordelingsplatform.
+
 ## 2026-12-12 · Toets op maat: na de uitslag meteen een nieuwe oefentoets, met keuze niveau en soort vragen
 
 Wens van Joost: na de starttoets ziet de leerling wat nog beter kan, en maakt dan met één knop een nieuwe oefentoets over die onderwerpen. Eerst kiest de leerling het niveau en het soort vragen.
