@@ -19,12 +19,12 @@ PARS = [
   "sum":"De Noodwet Ouderdomsvoorziening van Drees, de wederopbouw, het harmoniemodel, de verzorgingsstaat met WW, AOW, ABW en WAO, de loongolf en een overheid die steeds meer doet.",
   "img":IMG+"sz-aow-1957.jpg",
   "q":["Wat was de Noodwet Ouderdomsvoorziening?","Waarom veranderde na de oorlog de mening over de taak van de overheid?","Welke drie dingen hielpen bij de snelle wederopbouw?","Wat is een verzorgingsstaat?","Voor wie waren de WW, de AOW, de ABW en de WAO?","Waarom heet Willem Drees de vader van de verzorgingsstaat?","Wat was de loongolf?"],
-  "imgs":[[IMG+"sz-aow-1957.jpg","De eerste AOW: geld voor iedereen van 65 jaar en ouder (AI-illustratie)"],[IMG+"sz-wederopbouw-werf.jpg","Wederopbouw: werkgevers en werknemers werken samen (AI-illustratie)"],["../img/geschiedenis/wederopbouw.jpg","Meer welvaart: luxe in de woonkamer"]]},
+  "imgs":[[IMG+"sz-aow-1957.jpg","De eerste AOW: geld voor iedereen van 65 jaar en ouder (AI-illustratie)"],[IMG+"sz-wederopbouw-werf.jpg","Wederopbouw: werkgevers en werknemers werken samen (AI-illustratie)"],[IMG+"sz-marshallhulp.jpg","Marshallhulp: hulp uit Amerika komt aan in de haven (AI-illustratie)"],[IMG+"sz-loongolf.jpg","Loongolf: televisie, auto en koelkast (AI-illustratie)"]]},
  {"id":"H4","ch":1,"t":"De toekomst van de verzorgingsstaat","c":"var(--p4)","file":"","x":["kw"],
   "sum":"Waarom de verzorgingsstaat te duur werd, de bezuinigingen van Lubbers, Kok en Balkenende, de participatiesamenleving, flexwerk en de standpunten van de politieke partijen.",
   "img":IMG+"sz-flexwerk.jpg",
   "q":["Noem drie oorzaken waardoor de verzorgingsstaat in de problemen kwam.","Wat is vergrijzing?","Hoe probeerden Lubbers en Kok de verzorgingsstaat betaalbaar te houden?","Wat veranderde er met de WIA in 2006?","Wat is een participatiesamenleving?","Wat is een flexwerker?","Waarover zijn alle partijen het eens?"],
-  "imgs":[[IMG+"sz-flexwerk.jpg","Flexwerk: een bezorger zonder vast contract (AI-illustratie)"],[IMG+"demonstratie.jpg","Protest tegen de plannen van de overheid"],[IMG+"loket.jpg","Controle bij het loket"]]},
+  "imgs":[[IMG+"sz-flexwerk.jpg","Flexwerk: een bezorger zonder vast contract (AI-illustratie)"],[IMG+"sz-vergrijzing.jpg","Vergrijzing: veel ouderen, weinig jonge werkenden (AI-illustratie)"],[IMG+"sz-herkeuring.jpg","Herkeuring: de WAO wordt strenger (AI-illustratie)"],[IMG+"sz-participatie.jpg","Hulp van de buren: samen zorgen (AI-illustratie)"]]},
 ]
 
 GOALS = {
