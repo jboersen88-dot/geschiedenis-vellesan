@@ -9,6 +9,11 @@ var INST = {
   eersteHut: 15000,         // afstand tot de eerste hut (30 = 1 meter)
   hutAfstand: 30000,        // afstand tussen de hutten
   energieVerbruik: 1.25,    // procent per seconde
+  energieHutZonderVragen: 50, // als de vragen uit staan: zoveel energie erbij bij elke berghut
+  boostVerbruik: 34,        // boost: procent per seconde
+  boostLaden: 5,            // boost: procent per seconde vanzelf terug
+  boostKracht: 750,         // extra versnelling tijdens boost
+  boostSnel: 380,           // zoveel harder mag je dan
   energiePerGoed: 12,       // procent per goed antwoord
   energieBijVal: 9,         // procent per val
   energieBijTak: 5,         // procent als je in de lucht door een boomkruin gaat
@@ -24,8 +29,8 @@ function klem(v, a, b) { return v < a ? a : v > b ? b : v; }
 function mix(a, b, t) { return a + (b - a) * t; }
 
 // ---------------------------------------------------------------- opslag (alleen op dit apparaat)
-var data = { geluid: false, muziek: true, opdr: {}, sets: {} };
-try { var ruw = localStorage.getItem(SLEUTEL); if (ruw) { var d0 = JSON.parse(ruw); if (d0 && typeof d0 === 'object') { data.geluid = !!d0.geluid; if (typeof d0.muziek === 'boolean') data.muziek = d0.muziek; data.opdr = d0.opdr || {}; data.sets = d0.sets || {}; } } } catch (e) {}
+var data = { geluid: false, muziek: true, vragen: false, opdr: {}, sets: {} };   // vragen: voorlopig standaard uit (docent test eerst het snowboarden)
+try { var ruw = localStorage.getItem(SLEUTEL); if (ruw) { var d0 = JSON.parse(ruw); if (d0 && typeof d0 === 'object') { data.geluid = !!d0.geluid; if (typeof d0.muziek === 'boolean') data.muziek = d0.muziek; if (typeof d0.vragen === 'boolean') data.vragen = d0.vragen; data.opdr = d0.opdr || {}; data.sets = d0.sets || {}; } } } catch (e) {}
 function bewaar() { try { localStorage.setItem(SLEUTEL, JSON.stringify(data)); } catch (e) {} }
 function setData(id) { if (!data.sets[id]) data.sets[id] = { best: 0, ritten: 0, gezien: {}, fout: {} }; return data.sets[id]; }
 
@@ -288,7 +293,7 @@ function ruimOp(z) {
 var staat = 'stof';            // stof, start, spel, vraag, pauze, eind
 var SET = null, HOOFDSTUK = '';
 var R = {}, P = {}, ST = {}, spel = {};
-var toets = { l: false, r: false, spring: false, flip: false, indy: false, method: false };
+var toets = { l: false, r: false, spring: false, flip: false, indy: false, method: false, boost: false };
 var springBuffer = 0;
 var cam = { x: 0, y: 310, z: -540 };
 var deeltjes = [], schud = 0;
@@ -303,7 +308,7 @@ function ritNieuw() {
         hoek: 0, hoekV: 0, switch: false, railStijl: '', butter: 0, spoor: [], camHoek: 0 };
   ST = { spin: 0, munten: 0, goed: 0, grab: 0, flip: 0, combo: 1, rail: 0, rots: 0, flipGrab: false, raket: 0, sprong: 0, foutloos: 0, meter: 0,
          boardslide: 0, switchLand: 0, butter: 0, cork: 0, railHoog: 0, press: 0, lift: 0, geheim: 0 };
-  spel = { score: 0, combo: 1, comboKlok: 0, energie: 100, vragen: 0, goed: 0, fouten: [], gehad: {}, wachtHut: null, tips: {}, tijd: 0, nieuwKlaar: [], foutloosRij: 0, etappe: 1 };
+  spel = { boost: 100, score: 0, combo: 1, comboKlok: 0, energie: 100, vragen: 0, goed: 0, fouten: [], gehad: {}, wachtHut: null, tips: {}, tijd: 0, nieuwKlaar: [], foutloosRij: 0, etappe: 1 };
   sprongLeeg(); deeltjes = []; springBuffer = 0;
   cam.x = 0; cam.z = -540; cam.y = 310;
   genereer(6000);
@@ -313,7 +318,7 @@ function ritNieuw() {
 // R.hoek is de rijrichting (0 = recht de berg af). Sturen draait die richting: zo carve je echte bochten.
 // R.yaw is de draai van een trick bovenop die richting, R.switch betekent achterstevoren rijden.
 var MAXHOEK = 1.3;
-function vmax() { return 1150 + klem(R.z / 150000, 0, 1) * 520; }
+function vmax() { return 1150 + klem(R.z / 150000, 0, 1) * 520 + (R.boostAan ? INST.boostSnel : 0); }
 function railY(o, z) { return hoogte(z) + o.y + (o.dy || 0) * klem((z - o.z0) / (o.z1 - o.z0), 0, 1); }
 
 function stuif(n, kracht, kant, achter) {
@@ -396,7 +401,7 @@ function landen() {
     if (halve % 2 && !wiebel) ST.switchLand++;
     ST.raket = Math.max(ST.raket, P.raket); ST.sprong = Math.max(ST.sprong, totaal);
     if (flips > 0 && grabMax >= 0.25) ST.flipGrab = true;
-    if (!wiebel) { spel.combo = Math.min(8, spel.combo + 1); R.v += 60; }
+    if (!wiebel) { spel.combo = Math.min(8, spel.combo + 1); R.v += 60; spel.boost = Math.min(100, spel.boost + 15); }
     ST.combo = Math.max(ST.combo, spel.combo); spel.comboKlok = 5.5;
     piep(520, 0.12, 'sine', 0.07, 780);
   }
@@ -533,7 +538,7 @@ function stap(dt) {
     if (!o.weg && Math.abs(o.z - R.z) < 60 && Math.abs(o.x - R.x) < 52) {
       var my = landschap(o.x, o.z) + o.y;
       if (Math.abs(my - (R.y + 35)) < 70) {
-        o.weg = true; ST.munten++; spel.score += 25 * spel.combo; spel.energie = Math.min(100, spel.energie + INST.energiePerMunt);
+        o.weg = true; ST.munten++; spel.boost = Math.min(100, spel.boost + 6); spel.score += 25 * spel.combo; spel.energie = Math.min(100, spel.energie + INST.energiePerMunt);
         piep(880 + (ST.munten % 5) * 60, 0.07, 'sine', 0.05, 1320);
       }
     }
@@ -586,8 +591,15 @@ function stap(dt) {
 
   // berghut
   for (i = 0; i < W.hutten.length; i++) { o = W.hutten[i]; if (!o.klaar && R.z >= o.z - 420) { o.klaar = true; spel.wachtHut = o; } }
+  if (spel.wachtHut && !data.vragen) { spel.wachtHut = null; spel.energie = Math.min(100, spel.energie + INST.energieHutZonderVragen); toonTrick('Berghut', '+ energie'); }
   if (spel.wachtHut && R.grond && R.val <= 0) { spel.wachtHut = null; vragenStart(); return; }
 
+  // boost
+  R.boostAan = toets.boost && spel.boost > 0 && R.val <= 0 && !R.rail;
+  if (R.boostAan) {
+    spel.boost = Math.max(0, spel.boost - INST.boostVerbruik * dt);
+    if (R.grond) { R.v += INST.boostKracht * dt; if (Math.random() < dt * 30) stuif(1, 90, 0, 30); }
+  } else spel.boost = Math.min(100, spel.boost + INST.boostLaden * dt);
   // energie
   spel.energie -= INST.energieVerbruik * dt;
   ST.meter = R.z / METER; MZ.intens = klem((R.v - 650) / 800, 0, 1);
@@ -1287,6 +1299,7 @@ function hud() {
   zet('hScore', String(Math.round(spel.score))); zet('hMunt', String(ST.munten)); zet('hAfstand', String(Math.round(R.z / METER))); zet('hSnel', String(Math.round(R.v / METER * 3.6 / 5) * 5));
   var vh = W.hutten.filter(function (o) { return !o.klaar; })[0], hz = vh ? vh.z : W.hutZ + 400, nog = Math.max(0, Math.round((hz - 420 - R.z) / METER / 10) * 10);
   zet('hHut', nog > 0 ? 'berghut over ' + nog + ' m' : 'berghut!');
+  var bo = Math.round(spel.boost); if (hudOud.bo !== bo) { hudOud.bo = bo; $('hBoost').style.transform = 'scaleX(' + (bo / 100) + ')'; $('kBoost').classList.toggle('leeg', bo < 3); }
   var e = Math.round(klem(spel.energie, 0, 100));
   if (hudOud.e !== e) { hudOud.e = e; $('hEnergieBalk').style.transform = 'scaleX(' + (e / 100) + ')'; $('hEnergie').setAttribute('aria-valuenow', e); $('hEnergie').classList.toggle('laag', e < 25); }
   if (hudOud.c !== spel.combo) { hudOud.c = spel.combo; $('hCombo').hidden = spel.combo < 2; $('hComboN').textContent = spel.combo; }
@@ -1378,7 +1391,7 @@ function startScherm() {
     i.addEventListener('change', function () { HOOFDSTUK = h; }); l.appendChild(i); l.appendChild(s); fs.appendChild(l);
   });
   fs.hidden = hs.length < 2;
-  $('sGeluid').checked = data.geluid; $('sMuziek').checked = data.muziek;
+  $('sGeluid').checked = data.geluid; $('sMuziek').checked = data.muziek; $('sVragen').checked = data.vragen;
   toon('schermStart');
 }
 function start() { muziekStart(); ritNieuw(); staat = 'spel'; hudOud = {}; laatste = 0; toon(''); hud(); tip('begin', 'Stuur met Links en Rechts. Pak de munten!'); cv.focus(); }
@@ -1438,12 +1451,13 @@ $('bPauze').addEventListener('click', pauze);
 $('bDoor').addEventListener('click', function () { if (document.activeElement) document.activeElement.blur(); staat = 'spel'; laatste = 0; toon(''); cv.focus(); muziekOpen(); });
 function zetMuziek(aan) { data.muziek = aan; bewaar(); $('sMuziek').checked = aan; $('pMuziek').checked = aan; if (!aan) muziekStop(); else if (staat === 'spel') muziekStart(); else if (staat === 'pauze') { muziekStart(); muziekDemp(); } }
 $('sMuziek').addEventListener('change', function () { zetMuziek(this.checked); });
+$('sVragen').addEventListener('change', function () { data.vragen = this.checked; bewaar(); hudOud = {}; });
 $('pMuziek').addEventListener('change', function () { zetMuziek(this.checked); });
 $('bStop').addEventListener('click', function () { einde('Rit gestopt'); });
 document.addEventListener('visibilitychange', function () { if (document.hidden) { pauze(); if (MZ.ctx) try { MZ.ctx.suspend(); } catch (e) {} } else if (MZ.ctx) { try { MZ.ctx.resume(); } catch (e) {} } });
 
 // ---------------------------------------------------------------- besturing
-var KNOPPEN = { kLinks: 'l', kRechts: 'r', kSpring: 'spring', kFlip: 'flip', kIndy: 'indy', kMethod: 'method' };
+var KNOPPEN = { kBoost: 'boost', kLinks: 'l', kRechts: 'r', kSpring: 'spring', kFlip: 'flip', kIndy: 'indy', kMethod: 'method' };
 function druk(naam, aan) { if (aan && naam === 'spring' && !toets.spring) springBuffer = 0.14; toets[naam] = aan; }
 function losAlles() { Object.keys(toets).forEach(function (k) { toets[k] = false; }); Object.keys(KNOPPEN).forEach(function (id) { $(id).classList.remove('aan'); }); }
 Object.keys(KNOPPEN).forEach(function (id) {
@@ -1455,7 +1469,7 @@ Object.keys(KNOPPEN).forEach(function (id) {
   el.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); druk(naam, true); } });
   el.addEventListener('keyup', function (e) { if (e.key === 'Enter') { e.preventDefault(); druk(naam, false); } });
 });
-var KAART = { ArrowLeft: 'l', a: 'l', A: 'l', ArrowRight: 'r', d: 'r', D: 'r', ' ': 'spring', ArrowUp: 'spring', w: 'spring', W: 'spring', f: 'flip', F: 'flip', ArrowDown: 'flip', z: 'indy', Z: 'indy', x: 'method', X: 'method' };
+var KAART = { ArrowLeft: 'l', a: 'l', A: 'l', ArrowRight: 'r', d: 'r', D: 'r', ' ': 'spring', ArrowUp: 'spring', w: 'spring', W: 'spring', f: 'flip', F: 'flip', ArrowDown: 'flip', z: 'indy', Z: 'indy', x: 'method', X: 'method', Shift: 'boost', b: 'boost', B: 'boost' };
 window.addEventListener('keydown', function (e) {
   var bezig = document.activeElement && /^(BUTTON|INPUT|A)$/.test(document.activeElement.tagName);
   if (staat === 'vraag' && /^[1-4]$/.test(e.key) && $('vNa').hidden) { var o = $('vOpties').children[+e.key - 1]; if (o && !o.disabled) { e.preventDefault(); o.click(); } return; }
