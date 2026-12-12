@@ -32,6 +32,11 @@ a{color:inherit}
 header{display:flex;justify-content:space-between;align-items:center;padding:max(18px,env(safe-area-inset-top,0px)) max(22px,env(safe-area-inset-right,0px)) 0 max(22px,env(safe-area-inset-left,0px));font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--mu)}
 header b{color:var(--coral);font-weight:800}
 
+.verder{display:flex;align-items:center;gap:14px;width:min(560px,calc(100% - 44px));margin:0 auto 22px;padding:12px 14px 12px 18px;border-radius:18px;background:#ff8d90;color:#17302a;text-decoration:none;font:500 15px/1.3 Inter,system-ui,sans-serif;box-shadow:0 10px 26px rgba(0,0,0,.18);opacity:0;animation:fade .8s var(--ease-out) .6s forwards}
+.verder[hidden]{display:none}.verder span{flex:1;min-width:0}.verder small{display:block;font-weight:700;font-size:12.5px;opacity:.8}
+.verder b{display:block;font:700 18px/1.2 "Fraunces",Georgia,serif;overflow-wrap:anywhere}.verder i{font-style:normal;flex:none;display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:#17302a;color:#ff8d90;font-weight:700}
+.verder:focus-visible{outline:3px solid #f6f0e6;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){.verder{opacity:1;animation:none}}
 .title{padding:clamp(26px,6vh,70px) max(22px,env(safe-area-inset-left,0px)) clamp(18px,4vh,40px);text-align:center}
 .title h1{font-family:"Fraunces",Georgia,serif;font-weight:900;font-size:clamp(54px,min(13vw,21vh),184px);line-height:.88;letter-spacing:-.03em;margin:0}
 .title h1 .w{display:inline-block;white-space:nowrap}
@@ -118,6 +123,8 @@ footer{text-align:center;color:var(--mu);font-size:12.5px;padding:0 20px max(16p
     <p>leert je <em>hoe de wereld werkt</em>.</p>
   </div>
 
+  <a class="verder" id="verder" href="#" hidden><span><small>Verder waar je was</small><b id="verder-t"></b><span id="verder-s"></span></span><i aria-hidden="true">→</i></a>
+
   <nav class="choose" aria-label="Kies je vak">
     <a class="door" href="economie/index.html" style="--c:#f2c46b">
       <img src="economie/img/markt.jpg" alt="" fetchpriority="high">
@@ -188,6 +195,11 @@ footer{text-align:center;color:var(--mu);font-size:12.5px;padding:0 20px max(16p
   var tk="";for(var k=0;k<=42;k++){var x=70+k*10,h=k%5?5:11;tk+="M"+x+" 322v-"+h}
   var t=document.getElementById("tk");if(t)t.setAttribute("d",tk);
 })();
+</script>
+<script>
+/* "Verder waar je was": de laatste lespagina op dit apparaat (gezet door economie/economie.js en terug.js, sleutel gv-laatst-v1). Ouder dan 60 dagen of kapot: niet tonen. */
+(function(){try{var L=JSON.parse(localStorage.getItem("gv-laatst-v1"));if(!L||!L.u||!/^[a-z0-9][a-z0-9\/.-]*\.html/i.test(L.u)||Date.now()-(L.d||0)>5184e6)return;
+  var a=document.getElementById("verder");a.href=L.u;document.getElementById("verder-t").textContent=L.t;document.getElementById("verder-s").textContent=L.s||"";a.hidden=false;}catch(e){}})();
 </script>
 </body>
 </html>

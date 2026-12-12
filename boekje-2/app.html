@@ -1546,10 +1546,13 @@ document.getElementById("codeJa").addEventListener("click",function(){
 });
 renderFlash();renderProgress();renderCheck();renderMaat();
 /* ---------- deep links: app.html#H2, #H3-lab, #toets, #films ---------- */
-function route(){var m=/^#(?:(H[1-4])-?)?(les|lab|toets|films|start|maat|oefen)?$/.exec(location.hash);if(!m||(!m[1]&&!m[2]))return;if(m[1])cur=m[1];show(m[2]||"les");}
+function route(){var m=/^#(?:(H[1-4])-?)?(les|lab|toets|films|start|maat|oefen)?$/.exec(location.hash);if(!m||(!m[1]&&!m[2]))return;if(m[1])cur=m[1];show(m[2]||"les");
+  /* #H3-lab: het Oefenlab meteen op dat hoofdstuk zetten */
+  if(m[1]&&m[2]==="lab"){cardFilter=tlPar=cgPar=quizPar=m[1];renderFlash();quizHome();newT();newC();}}
 window.addEventListener("hashchange",route);route();
 
 })();
 </script>
+<script src="../terug.js" data-laatst data-s="Geschiedenis · leeromgeving"></script>
 </body>
 </html>

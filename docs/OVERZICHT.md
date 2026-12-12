@@ -38,9 +38,13 @@ De docent is het meest tevreden over Economie jaar 2 mavo hoofdstuk 2. Elk nieuw
 2. **Leren: de leeromgeving per paragraaf** (`h.html?p=<pad>&par=2.1`). Hier staat de informatie: de PowerPoint als klikbare dia's met klikstappen, de filmpjes, de begrippenkaarten en "Check jezelf" (de leerdoelen als vragen, één tegelijk). Een stappenbalk (Dia's, Filmpjes, Begrippen, Check jezelf, Oefen) vinkt af wat gedaan is.
 3. **Oefenen: de oefenomgeving** (`economie/<map>/oefen.html`). Hier wordt de stof verwerkt: Overzicht met "Jouw volgende stap", Mijn route (persoonlijke oefenroute), Oefenlab (Begrippen, Leg uit, Welke formule?, Rekentrainer, Quiz, Games) en Oefentoetsen (digitaal met klok en nakijken, plus de Word-versies).
 
-**Jaar 3 mavo heeft een jaarpagina in twee delen** (sinds 11 dec 2026): Informatie (`jaar.html?j=jaar-3&n=mavo&deel=informatie`, de hoofdstukken) en Leerlab (`&deel=leerlab`, oefenen per hoofdstuk), met op de startpagina de toetsen uit het PTA 3M (SE 3.11, PO 3.12, SE 3.13, SE 3.21, SE 3.22). Code: `jaarPta` in `economie.js`; een niveau met `pta:1` krijgt deze opzet, een SE met `pta:{...}` komt in de lijst. Het oude oefen-SE H1 + H3 is vervallen; `se13/toets.html` verwijst door naar de toetsen van jaar 3.
+**Jaar 3 mavo heeft een jaarpagina in twee delen** (sinds 11 dec 2026, namen sinds 12 dec Leren en Oefenen): Leren (`jaar.html?j=jaar-3&n=mavo&deel=informatie`, de hoofdstukken) en Oefenen (`&deel=leerlab`, oefenen per hoofdstuk), met op de startpagina de toetsen uit het PTA 3M (SE 3.11, PO 3.12, SE 3.13, SE 3.21, SE 3.22). Code: `jaarPta` in `economie.js`; een niveau met `pta:1` krijgt deze opzet, een SE met `pta:{...}` komt in de lijst. Het oude oefen-SE H1 + H3 is vervallen; `se13/toets.html` verwijst door naar de toetsen van jaar 3.
 
 **Jaar 4 draait om de schoolexamens** (sinds 30 nov 2026): op de jaarpagina staan de SE's als brede rijen onder elkaar met hun hoofdstukken erin (`rSeRij` in `economie.js`; een SE met `nr` in `SE` zet dit aan). Een SE-pagina heeft drie delen onder elkaar: leren (de hoofdstukken), oefenen (per hoofdstuk een rij) en het oefen-SE.
+
+**SE-pagina in twee tabbladen** (sinds 12 dec 2026): op een SE-pagina met één tot drie hoofdstukken staat Leren of Oefenen open, nooit allebei (`seTabs` in `economie.js`, volgt het anker). De homepage toont "Verder waar je was" (sleutel `gv-laatst-v1`, gezet door `bewaarLaatst`). De Economie-startpagina heeft één kaart per jaar en niveau.
+
+**Eén onderdeel tegelijk** (sinds 12 dec 2026): een SE met `stappen` in `kies` (SE 2 jaar 4) toont de onderdelen als route. Elke knop opent de pagina met `?od=`; `economie/onderdeel.js` zet dan een vaste balk terug naar het Oefenlab, de stappen Uitleg, Oefenen, Toets en "Volgende onderdeel" neer en verbergt de rest van de oefenomgeving. Andere tegels uit het Oefenlab van een SE krijgen `?vse=1` (alleen de terugknop). De route staat in `sessionStorage` (`eco-onderdeel-v1`).
 
 De scheiding is de kernregel: informatie staat in de leeromgeving, verwerken en oefenen in de oefenomgeving. Lesstof en filmpjes staan niet in de oefenomgeving, en begrippen oefenen of quizzen staat niet tussen de lesstof. De twee delen gebruiken dezelfde opslag, dus afvinken in het ene telt mee in het andere.
 
@@ -54,7 +58,7 @@ index.html                      kaft: kies Economie of Geschiedenis
 │   ├── boekje-1.html           De industriële samenleving in Nederland
 │   │   └── app.html            leeromgeving boekje 1 (alles in één pagina met tabs)
 │   └── boekje-2/               Sociale zekerheid en verzorgingsstaat in Nederland
-│       ├── index.html, app.html (gebouwd), onderzoek.html, examentraining.html
+│       ├── index.html, app.html (gebouwd), onderzoek.html, examentraining.html (`?b=1` = bronvragen boekje 1, data `data/examen-b1.js`)
 │       └── doeboek.html?h=1|2
 ├── economie/
 │   ├── index.html              start Economie
@@ -181,6 +185,7 @@ De drie speurtochten hebben elk een eigen Cloudflare Worker (codes, pestkaarten,
 | `economie/bouw-oefen.py <map>` | `oefen.html` en `data.json` (de oefenomgeving) |
 | `economie/bouw-route.py <map>` | `route.json` voor Mijn route (indeling in `SPEC` in het script) |
 | `economie/<map>/bron/films.json` | extra filmpjes per paragraaf voor de leeromgeving: Drive-films (`film`) of een uitleg in klikstappen (`stappen`); `bouw-oefen.py` zet ze in `data.json` |
+| `economie/<map>/bron/check.json` | antwoorden bij Check jezelf per paragraaf (`{"6.1": [...]}`, zelfde volgorde als de vragen); `bouw-oefen.py` en `bouw-pagina.py` zetten ze als `a` in `data.json`. Een lege string: de site toont dan de passende begrippen |
 | `economie/bouw-toets.py <map>` | `toets.html` uit `bron/toetsen.json`. Instelling `bank` in `CONFIG`: toets op maat uit `<map>/vragenbank.json` (zie 6.4); `img`: eigen beeld in de hero |
 | `economie/vragenbank.py` + `economie/<map>/bron/vragen.py` | `economie/<map>/vragenbank.json`: vragen per onderwerp en per niveau (1, 2 en 3 sterren) voor de toets op maat. Rekenvragen komen uit generatoren met vaste seeds; het script controleert de regels uit CLAUDE.md. H3 jaar 3: `python3 -I economie/j3h3/bron/vragen.py` |
 | `economie/bouw-racer.py <map>` | `economie/<map>/racer.html` uit `economie/racer/sjabloon.html` en `<map>/bron/racer.json`. `bouw-oefen.py` zet dan vanzelf een tegel Edu-Racer bij de games (`#lab/racer`). H3 jaar 3: 149 vragen |

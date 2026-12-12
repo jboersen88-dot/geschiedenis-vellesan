@@ -12,6 +12,66 @@ Vraag van Joost: "zijn dit bij jaar 3 de enige onderwerpen? volgens mij mis ik e
 - Niet getest: het AI-nakijken van de rekenvakken (Worker niet bereikbaar vanuit de testomgeving).
 - Controleren: de nieuwe vragen staan ook op het beoordelingsplatform.
 
+## 2026-12-12 · Check jezelf: eerst zelf antwoorden, dan nakijken
+
+Joost vond Check jezelf ("Weet ik / Nog niet") een goed idee, maar het voegde zo weinig toe. Nieuw, voor alle hoofdstukken van economie:
+- Per vraag typt de leerling eerst een antwoord (of zegt het hardop). Dan "Bekijk het antwoord": het eigen antwoord staat naast het modelantwoord. Daarna "Had je het goed?" Goed of Nog niet.
+- Nog niet: "Geen probleem", knoppen naar de dia's en het filmpje, en de vraag komt aan het eind van de ronde nog een keer terug. Na de ronde: "Oefen de lastige vragen" (alleen wat nog niet goed ging) of alles opnieuw.
+- Voortgang zit in dezelfde opslag als eerst (`qs` in de sleutel van het hoofdstuk); "Toon alle vragen" werkt zoals voorheen.
+- Antwoorden: 845 modelantwoorden in `economie/<map>/bron/check.json` (24 hoofdstukken), geschreven uit het materiaal op de site (begrippen, quizuitleg, vragenbanken) en voor H5 en H6 jaar 4 ook uit de PowerPoints en werkbladen van 2026. Door drie agents (Sonnet) geschreven; H6 zelf nagelopen. 11 vragen hebben geen antwoord in het materiaal en zijn leeg gelaten; daar toont de site de begrippen uit de vraag of een verwijzing naar de dia's.
+- Controleren door de docent (twijfelgevallen): j2h3 3.2 v4, j3h1 1.1 v3/4/6/14, j3h2 2.2 v2 en 2.4 v5, j3h7 7.1 v8, j3vh2 2.2 v9 (vijf eisen aan geld: het materiaal noemt er vier), j4h1 1.3 v9, j4h3 3.2 v10 zijn leeg; j2h1gl gebruikt begrippen uit andere hoofdstukken van jaar 2 en 3; j4h4 4.4 v6 noemt maar twee manieren; j4h2 2.2 v10 formule rendement aandelen is samengesteld uit twee kaarten.
+- Getest (Playwright, 375 en 820 px, licht en donker): antwoord typen, antwoord bekijken, Nog niet, terugkomende vraag, Goed; steekproef jaar 2 H2, jaar 3 H3, jaar 4 H5. Geen consolefouten, geen horizontaal scrollen. vragencheck, linkcheck, a11ycheck op 0.
+
+## 2026-12-12 · Terug naar de les vanuit de games, "Verder waar je was" ook voor geschiedenis
+
+Derde stap van het voorstel "Een overzichtelijke lessite".
+- Nieuw: `terug.js` in de root. Het onthoudt een lespagina voor "Verder waar je was" op de homepage (`data-laatst`, sleutel `gv-laatst-v1`) en zet terugknoppen op de pagina waar de leerling vandaan kwam (alleen pagina's van deze site, anders blijft de gewone link).
+- Geschiedenis: `boekje-1.html`, `app.html`, `boekje-2/index.html` en (via `boekje-2/bouw.py`) `boekje-2/app.html` worden onthouden. De homepage toont nu ook die.
+- Geschiedenis-Racer: had geen enkele knop terug. Nu staat in het keuze- en startscherm "← Terug naar de les" (naar het boekje waar je vandaan kwam, anders boekje 1; in boekje 2 naar boekje 2). `boekje-2/bouw-racer.py` zet het pad goed.
+- Poederrit: "← Terug naar de lessite" ging altijd naar de homepage. Kom je uit een boekje, dan heet hij nu "← Terug naar de les" en gaat hij daar weer heen.
+- Getest (Playwright, 375 en 820 px, licht en donker): boekje 1 → racer → knop wijst naar boekje 1; boekje 2 → Poederrit → terug naar boekje 2; boekje 2-racer direct geopend → terug naar boekje 2; homepage na app.html en boekje-2/app.html. Geen consolefouten. vragencheck, linkcheck, a11ycheck op 0.
+- Niet gedaan: de Edu-Racer van economie (`j3h3/racer.html` los) en de oefenomgevingen van geschiedenis hebben hun eigen terugknop al; daar is niets veranderd. Op een telefoon schuift de knop in de racer de knop "Klaar!" iets omlaag.
+
+## 2026-12-12 · Site overzichtelijker: SE-pagina in twee tabbladen, één kaart per jaar, "Verder waar je was"
+
+Tweede stap van het voorstel "Een overzichtelijke lessite" (Joost: "bouw maar").
+- SE-pagina's (één tot drie hoofdstukken): Leren en Oefenen zijn nu tabbladen. Je ziet één deel tegelijk; de balk "1 Leren · 2 Oefenen" wisselt. Onderaan Leren staat "Klaar met leren? Ga naar Oefenen". Welk deel open staat volgt het anker, dus alle oude links (…#oefenen, #oefense, #powerpoints, #filmpjes) werken nog. SE 2 jaar 4 op de telefoon: van ongeveer 10 naar 6 schermen per deel. Code: `seTabs` in `economie.js`.
+- Economie-startpagina: de lange lijst "Leren en oefenen op één plek" (25 hoofdstukken door elkaar) is weg; die stonden ook al op de jaarpagina's. Jaar 3 mavo en jaar 3 havo/vwo hebben elk een eigen kaart, dus geen aparte niveaukeuze meer. Op de telefoon van 14 naar 4 schermen.
+- Jaar 3 mavo: de delen heten nu Leren en Oefenen (waren Informatie en Leerlab, sinds 11 dec), zoals overal op de site. De links (`&deel=informatie`, `&deel=leerlab`) zijn gelijk gebleven.
+- Homepage: bovenaan "Verder waar je was" met de laatste economiepagina (nieuwe sleutel `gv-laatst-v1`, alleen op het apparaat, verloopt na 60 dagen). Geschiedenis doet nog niet mee.
+- Versie `economie.js`/`economie.css` naar `?v=20261212g`.
+- Getest (Playwright, 375 en 820 px, licht en donker): startpagina Economie, jaar 3 mavo en Oefenen, SE 2 en SE 3.13 wisselen tussen Leren en Oefenen, de route van de onderdelen bij SE 2 (terug scrolt naar het onderdeel), homepage met "Verder waar je was". Geen horizontaal scrollen, geen consolefouten. vragencheck, linkcheck, a11ycheck op 0.
+- Niet getest: echte iPad. Controleren: of Joost de nieuwe namen Leren en Oefenen bij jaar 3 goed vindt (terugzetten is één regel per naam).
+- Volgt nog: één vaste balk op de geschiedenis-leeromgevingen en de games, en "Verder waar je was" voor geschiedenis.
+
+## 2026-12-12 · Eén onderdeel tegelijk, met een vaste weg terug naar het Oefenlab
+
+Joost verdwaalde op de site. Bij SE 2 (4 mavo) opende "Oefenen" bij Box 1 de hele oefenomgeving van H6 (zeven knoppen bovenaan, zeven eronder) en terug kon alleen met het pijltje van de browser. Zijn idee: per onderdeel een eigen pagina, alleen te bereiken vanuit het Oefenlab, met een weg terug. Eerste stap van het voorstel "Een overzichtelijke lessite".
+- Nieuw: `economie/onderdeel.js`. Op `h.html`, alle `oefen.html` en alle `toets.html`.
+- Een knop van een onderdeel (Uitleg, Oefenen, Toets) krijgt `?od=<onderdeel>.<knop>`. Dan staat bovenaan een vaste groene balk: "‹ Oefenlab SE 2", "Onderdeel 2 van 5 · Box 1" en de stappen 1 Uitleg, 2 Oefenen, 3 Toets. De eigen kop, tabbladen en de keuzeknoppen van de rekentrainer zijn weg, dus je ziet alleen dit onderdeel. Onderaan: "Volgende: Box 3 →" en "Terug naar het Oefenlab".
+- Terug op de SE-pagina scrolt de pagina naar het onderdeel waar je was. Wie Oefenen of de Toets van een onderdeel opent, krijgt een vinkje en "gedaan" bij dat onderdeel (nieuwe sleutel `eco-onderdeel-gedaan-v1`, per SE).
+- Elke andere tegel uit het Oefenlab van een SE-pagina (ook SE 3.13 en de andere SE's) krijgt `?vse=1`: bovenaan de balk "‹ Terug naar het Oefenlab van SE …".
+- De route staat in `sessionStorage` (`eco-onderdeel-v1`), gezet bij de klik op de SE-pagina (`odKlik` in `economie.js`). Wie een link zonder die route opent (gedeeld, nieuw tabblad), ziet de pagina zoals altijd. Geen bestaande sleutel of deep link veranderd.
+- Bouwscripts: `bouw-oefen.py` en `bouw-toets.py` zetten de scripttag erin; alle oefen- en toetspagina's zijn opnieuw gebouwd. Daardoor kwamen ook eerdere, nog niet gebouwde verbeteringen mee (o.a. de punten van de toetsen H3 jaar 3 op de oefenpagina kloppen weer). `bouw-oefen.py j4h1` liep vast op een film zonder paragraaf; opgelost.
+- Versie `economie.js`/`economie.css` naar `?v=20261212f`.
+- Getest (Playwright, 375 en 820 px, licht en donker): SE 2 → H6 → Box 1 Oefenen, Toets, Uitleg, Volgende onderdeel, terug (scrolt naar het onderdeel, vinkje staat); tegel uit "Meer oefenen"; SE 3.13 → Rekentrainer → terug. Geen horizontaal scrollen, geen consolefouten (alleen Drive, dat in de testomgeving geblokkeerd is). vragencheck, linkcheck en a11ycheck op 0.
+- Niet getest: op een echte iPad in Safari. Controleren: of de balk op de telefoon niet te hoog is (twee regels).
+- Volgt (zie het voorstel): één vaste balk op alle pagina's, Leren | Oefenen als tabbladen op SE- en hoofdstukpagina's, startscherm "Verder waar je was", overal dezelfde namen.
+## 2026-12-12 · Boekje 1: examentraining met bronvragen
+
+- Nieuw: `boekje-2/examentraining.html?b=1`, dezelfde pagina als bij boekje 2 (één vraag tegelijk, nakijkpunten, score), met 14 vragen bij zeven oude bronnen uit de boektekst van de docent ("industriele samenleving Stukken tekst"): Herbergram 1832, Vissering 1847, Regout 1887, Wijnen 1874, dokter Penn 1859, Tilburg 1887, brief van Anton Philips. Bronnen ingekort en in makkelijke woorden ("naar ..."); moderne boekfragmenten (Van Tijn, Van Waarden, Van het Reve) bewust niet gebruikt. Data in `data/examen-b1.js`, opslag in nieuwe sleutels `b1-examen-*`. Boekje 2 blijft precies hetzelfde (`b2-examen-*`).
+- `boekje-1.html` Stap 3 heeft nu "Examentraining"; bij Spotprenten staat een andere uitleg zodat er niet twee keer "zoals op het examen" staat.
+- Gecontroleerd door een lichte agent (Sonnet) tegen de boektekst: feiten kloppen; 11 punten over duidelijkheid verwerkt (o.a. vraag noemt alles waarop nagekeken wordt, "na 1945" in plaats van "na de oorlog", bron Wijnen niet zachter maken).
+- Keuze: de twee "kies alle juiste"-vragen hebben 5 opties, net als bij boekje 2 (geen gewone meerkeuze).
+- Getest: Playwright 375 px donker en 820 px licht, boekje 1 en boekje 2, vragen maken, nakijken, score, opslag; geen overloop, geen JS-fouten.
+- Docent: kijk de vragen en nakijkpunten na, vooral vraag 4 en 6 (eigen afleiding over de fabrikant en Regout).
+
+## 2026-12-12 · Geschiedenis 3 mavo: link naar het Oefenlab per hoofdstuk werkt
+
+- `app.html#H3-lab` (en `boekje-2/app.html#H2-lab` enz.) opende wel het Oefenlab, maar flashcards, tijdlijn, oorzaak-gevolg en quiz stonden op "Alles". Nu staan ze meteen op dat hoofdstuk. Links zonder `-lab` blijven hetzelfde.
+- "Oefen begrippen" in de Lesstof blijft: het is een knop naar het Oefenlab, geen oefening tussen de lesstof.
+- Getest: Playwright op 375 px, boekje 1 `#H3-lab`, boekje 2 `#H2-lab` en `#H2`, geen JS-fouten. Drie controles op 0.
+
 ## 2026-12-12 · Toets op maat: na de uitslag meteen een nieuwe oefentoets, met keuze niveau en soort vragen
 
 Wens van Joost: na de starttoets ziet de leerling wat nog beter kan, en maakt dan met één knop een nieuwe oefentoets over die onderwerpen. Eerst kiest de leerling het niveau en het soort vragen.

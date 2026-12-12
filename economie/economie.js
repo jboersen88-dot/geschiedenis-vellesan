@@ -294,19 +294,17 @@ function voet(){return '<footer><div class="wrap">Economie mavo · Vellesan Coll
 
 /* ---------- overzicht: zelfde opzet als de hoofdstukpagina's (body.rijk) ---------- */
 function index(){
-  var KL=[["var(--coral)"],["#7fd4c9"],["#f2c46b"]],
-  jaar=function(j,i){var nv=j.niv.filter(function(n){return n.pre;});return '<a class="rchap io" style="--c:'+KL[i%3][0]+';--d:'+i+'" href="'+jaarUrl(j,nv.length===1&&j.niv.length===1?nv[0]:null)+'"><img src="img/'+j.img+'.jpg" alt="" loading="lazy"><span class="glare"></span><span class="num">'+j.id.slice(-1)+'</span><div class="body"><span class="tag">'+esc(j.niv.map(function(n){return n.titel;}).join(" · "))+'</span><h3>'+esc(j.titel)+'</h3><p>'+esc(j.intro)+'</p><div class="links">'+rSpans([jaarTotaal(j)+" onderdelen"].concat(j.niv.filter(function(n){return !n.pre;}).map(function(n){return n.titel+" volgt";})))+'</div></div></a>';},
-  /* uitgelicht: de hoofdstukken met een eigen leeromgeving en oefenomgeving */
-  nieuw=Object.keys(RIJK).filter(function(pad){return !RIJK[pad].van;}).map(function(pad){var c=RIJK[pad],jn=jaarVan(pad),p=P.filter(function(x){return x.pad===pad;})[0];return ["h.html?p="+encodeURIComponent(pad),naam(jn[0],jn[1])+(p?" · "+titel(p).toLowerCase():""),c.kop.join(""),c.intro];})
-    .concat(Object.keys(LEEROMG).map(function(pad){var jn=jaarVan(pad),p=P.filter(function(x){return x.pad===pad;})[0];return [LEEROMG[pad][0],naam(jn[0],jn[1]),p?titel(p):"Leeromgeving",LEEROMG[pad][2]];}));
+  var KL=[["var(--coral)"],["#7fd4c9"],["#f2c46b"]];
+
+  var kaarten;
+  /* één kaart per jaar en niveau (12 dec 2026): jaar 3 mavo en jaar 3 havo/vwo staan los, zodat niemand eerst een niveau hoeft te kiezen */
+  kaarten=[];JAREN.forEach(function(j){var nv=j.niv.filter(function(n){return n.pre;});if(nv.length>1)nv.forEach(function(n){kaarten.push([j,n,1]);});else kaarten.push([j,nv.length===1&&j.niv.length===1?nv[0]:null,0]);});
+  var jaar=function(g,i){var j=g[0],n=g[1],los=g[2],c=los?hoofdstukken(n).length:jaarTotaal(j);return '<a class="rchap io" style="--c:'+KL[i%3][0]+';--d:'+i+'" href="'+jaarUrl(j,n)+'"><img src="'+(los&&n.img?'img/'+n.img+'.jpg':'img/'+j.img+'.jpg')+'" alt="" loading="lazy"><span class="glare"></span><span class="num">'+j.id.slice(-1)+'</span><div class="body"><span class="tag">'+esc(los?n.titel:j.niv.map(function(x){return x.titel;}).join(" · "))+'</span><h3>'+esc(j.titel+(los?" "+n.titel.toLowerCase():""))+'</h3><p>'+esc(los&&n.intro?n.intro:j.intro)+'</p><div class="links">'+rSpans([c+" onderdelen"].concat(los?[]:j.niv.filter(function(x){return !x.pre;}).map(function(x){return x.titel+" volgt";})))+'</div></div></a>';};
   document.title="Economie · Meneer Boersen";
   document.body.className="rijk";
   document.body.innerHTML=rNav([["../geschiedenis.html","Geschiedenis"]],"#jaren","Kies je jaar")
-  +'<section class="rhero"><div class="rhero-img" id="rimg" style="background-image:url(img/wereldhandel.jpg)" role="img" aria-label="Een containerhaven met kranen en duizenden containers aan het water"></div><div class="wrap rhero-in"><div class="eyebrow rv" style="--i:0;color:var(--coral)">Economie · mavo · Vellesan College</div><h1 class="rv" style="--i:1">Snap hoe <em>geld</em> werkt.</h1><p class="rv" style="--i:2">Alle hoofdstukken van jaar 2, 3 en 4: PowerPoints, uitleg, oefenstof, filmpjes, lesapps en voorbereiding op je SE\'s.</p><div class="rbtns rv" style="--i:3"><a class="rbtn primary" href="#jaren">Kies je jaar <span class="arr">→</span></a><a class="rbtn ghost" href="../geschiedenis.html">Naar Geschiedenis</a></div></div><div class="rscroll" aria-hidden="true"></div></section>'
-  +'<section class="rblk" id="jaren"><div class="wrap"><div class="rhead io"><div><div class="eyebrow">Stap 1 · In welk jaar zit je?</div><h2>Kies je jaar.</h2></div><p>Daarna kies je je niveau en je hoofdstuk. Per hoofdstuk vind je de PowerPoints, de uitleg en alles om te oefenen.</p></div><div class="rchaps drie">'+JAREN.map(jaar).join("")+'</div></div></section>'
-  +rGolf(" top")+'<section class="rblk rapp" id="nieuw"><div class="wrap"><div class="rhead io"><div><div class="eyebrow">Nieuw</div><h2>Leren en oefenen op één plek.</h2></div><p>Deze hoofdstukken hebben een eigen leeromgeving met klikbare PowerPoints, de vragen die je moet kunnen beantwoorden en alles om te oefenen.</p></div><div class="roef'+(nieuw.length===3?" n3":"")+'">'
-  +nieuw.map(function(g,i){return '<a class="io" style="--d:'+i+'" href="'+g[0]+'"><b>'+(i+1)+'</b><small>'+esc(g[1])+'</small><h3>'+esc(g[2])+'</h3><p>'+esc(g[3])+'</p><span class="arr">→</span></a>';}).join("")
-  +'</div></div></section>'+rGolf("")
+  +'<section class="rhero"><div class="rhero-img" id="rimg" style="background-image:url(img/wereldhandel.jpg)" role="img" aria-label="Een containerhaven met kranen en duizenden containers aan het water"></div><div class="wrap rhero-in"><div class="eyebrow rv" style="--i:0;color:var(--coral)">Economie · mavo · Vellesan College</div><h1 class="rv" style="--i:1">Snap hoe <em>geld</em> werkt.</h1><p class="rv" style="--i:2">Jaar 2, 3 en 4: leren en oefenen per hoofdstuk, en alles voor je schoolexamens.</p><div class="rbtns rv" style="--i:3"><a class="rbtn primary" href="#jaren">Kies je jaar <span class="arr">→</span></a><a class="rbtn ghost" href="../geschiedenis.html">Naar Geschiedenis</a></div></div><div class="rscroll" aria-hidden="true"></div></section>'
+  +'<section class="rblk" id="jaren"><div class="wrap"><div class="rhead io"><div><div class="eyebrow">Stap 1 · In welk jaar zit je?</div><h2>Kies je jaar.</h2></div><p>Daarna kies je je schoolexamen of je hoofdstuk. Daar vind je alles om te leren en te oefenen.</p></div><div class="rchaps '+(kaarten.length===4?'vier':'drie')+'">'+kaarten.map(jaar).join("")+'</div></div></section>'
   +'<section class="rblk rend"><div class="wrap"><div class="eyebrow" style="color:var(--coral)">Ook Geschiedenis?</div><h2>Alles van meneer Boersen.</h2><p>De leeromgevingen van Geschiedenis staan op dezelfde site, met dezelfde opzet.</p><div class="rbtns"><a class="rbtn primary" href="../geschiedenis.html">Naar Geschiedenis <span class="arr">→</span></a><a class="rbtn ghost" href="../index.html">Naar de homepage</a></div></div></section>'
   +rVoet("mavo","Foto's: Unsplash (gratis licentie)");
   rijkGedrag({},false);}
@@ -369,15 +367,15 @@ function jaarPta(j,n){
   u=function(pad){return "h.html?p="+encodeURIComponent(pad);},wie=naam(j,n),
   /* de drie delen als vaste balk onder de hero, zodat je altijd kunt wisselen */
   balk=function(aan){return '<nav class="rsteps rdelen" id="rsteps" aria-label="De delen van '+esc(wie)+'"><div class="wrap"><ol>'
-    +[["informatie",basis+"&deel=informatie","Informatie",""],["leerlab",basis+"&deel=leerlab","Leerlab",""],["",basis+"#toetsen","Schoolexamens",""]].map(function(x,i){return '<li><a href="'+x[1]+'"'+(aan===x[0]?' aria-current="page"':'')+'><b>'+(i+1)+'</b>'+x[2]+'</a></li>';}).join("")+'</ol></div></nav>';},
+    +[["informatie",basis+"&deel=informatie","Leren",""],["leerlab",basis+"&deel=leerlab","Oefenen",""],["",basis+"#toetsen","Schoolexamens",""]].map(function(x,i){return '<li><a href="'+x[1]+'"'+(aan===x[0]?' aria-current="page"':'')+'><b>'+(i+1)+'</b>'+x[2]+'</a></li>';}).join("")+'</ol></div></nav>';},
   eind='<section class="rblk rend"><div class="wrap"><div class="eyebrow" style="color:var(--coral)">Verkeerde plek?</div><h2>Ander jaar of niveau.</h2><p>Kies een ander jaar of ga terug naar het overzicht van Economie.</p><div class="rbtns">'+(j.niv.length>1?'<a class="rbtn primary" href="'+jaarUrl(j)+'">Ander niveau <span class="arr">→</span></a>':'')+'<a class="rbtn '+(j.niv.length>1?"ghost":"primary")+'" href="index.html">Ander jaar</a></div></div></section>'+rVoet(j.titel.toLowerCase()+" "+n.titel.toLowerCase(),n.beeld||"Foto's: Unsplash (gratis licentie) · beelden gemaakt voor deze site");
   document.body.className="rijk";
   if(deel==="informatie"){
-    document.title="Informatie · "+wie+" · Economie";
+    document.title="Leren · "+wie+" · Economie";
     var kaart=function(h,i){return '<a class="rchap io" style="--c:'+KLEUREN[i%4]+';--d:'+(i%4)+'" href="'+u(h.pad)+'"><img src="'+rSrc(h.c,h.c.hero,1)+'" alt="" loading="lazy"><span class="glare"></span><span class="num">'+h.nr+'</span><div class="body"><span class="tag">Hoofdstuk '+h.nr+(h.bij?" · "+esc(h.bij):"")+'</span><h3>'+esc(h.c.kop.join(""))+'</h3></div></a>';},
     eigen=H.filter(function(h){return !h.boek;}),ander=H.filter(function(h){return h.boek;}),zonder=eigen.filter(function(h){return !h.bij;});
-    document.body.innerHTML=rNav([["index.html","Economie"],[basis,wie]],basis+"&deel=leerlab","Naar het Leerlab")
-    +rHero("img/"+(n.img||j.img)+".jpg","","Economie · "+wie+" · deel 1","Infor","matie","Hier leer je de stof. Kies een hoofdstuk. Per paragraaf vind je de leerdoelen, de dia's uit de les, de filmpjes en de begrippen.",'<a class="rbtn primary" href="#hoofdstukken">Kies een hoofdstuk <span class="arr">→</span></a><a class="rbtn ghost" href="'+basis+'">Terug naar '+esc(j.titel.toLowerCase())+'</a>')
+    document.body.innerHTML=rNav([["index.html","Economie"],[basis,wie]],basis+"&deel=leerlab","Naar Oefenen")
+    +rHero("img/"+(n.img||j.img)+".jpg","","Economie · "+wie+" · deel 1","Le","ren","Hier leer je de stof. Kies een hoofdstuk. Per paragraaf vind je de leerdoelen, de dia's uit de les, de filmpjes en de begrippen.",'<a class="rbtn primary" href="#hoofdstukken">Kies een hoofdstuk <span class="arr">→</span></a><a class="rbtn ghost" href="'+basis+'">Terug naar '+esc(j.titel.toLowerCase())+'</a>')
     +balk("informatie")
     +'<section class="rblk" id="hoofdstukken"><div class="wrap"><div class="rhead io"><div><div class="eyebrow">Het boek van '+esc(j.titel.slice(-1)+" "+n.titel.toLowerCase())+'</div><h2>De '+eigen.length+' hoofdstukken.</h2></div><p>Bij elk hoofdstuk staat bij welke toets het hoort.'+(zonder.length?' Hoofdstuk '+zonder.map(function(h){return h.nr;}).join(" en ")+' komt in jaar 4 terug in een schoolexamen.':'')+'</p></div><div class="rchaps vier">'+eigen.map(kaart).join("")+'</div></div></section>'
     +(ander.length?'<section class="rblk ralt" id="anderboek"><div class="wrap"><div class="rhead io"><div><div class="eyebrow">Uit het '+esc(ander[0].boek)+'</div><h2>Ook voor '+esc(ander[0].bij||"dit jaar")+'.</h2></div><p>Deze hoofdstukken staan in het boek van jaar 4. Je leert ze dit jaar al, voor '+esc(ander[0].bij||"een schoolexamen")+'.'+(n.extraNaam?" "+esc(n.extraNaam):"")+'</p></div><div class="rchaps vier">'+ander.map(kaart).join("")+'</div></div></section>':'')
@@ -385,19 +383,19 @@ function jaarPta(j,n){
     +eind;
     rijkGedrag({},false);return;}
   if(deel==="leerlab"){
-    document.title="Leerlab · "+wie+" · Economie";
+    document.title="Oefenen · "+wie+" · Economie";
     var start=Math.max(0,H.map(function(h){return nu&&SE[nu.pad].delen.indexOf(h.pad)>-1;}).indexOf(true)),hk=Q.get("h");
     H.forEach(function(h,i){if(hk&&h.c.map===hk)start=i;});
     /* opdrachten op papier per hoofdstuk: de bestanden die bij de toetsen staan (extra met een Drive-link), bij het hoofdstuk uit de naam */
     var papier=function(h){var uit=[];T.forEach(function(p){var z=SE[p.pad];if(z.delen.indexOf(h.pad)<0)return;(z.extra||[]).forEach(function(g){if(/^https?:/.test(g[0])&&new RegExp("hoofdstuk "+h.nr+"\\b","i").test(g[1]))uit.push(g);});});return uit;},
     toets=function(h){var eigenT=T.filter(function(p){var z=SE[p.pad];return z.toets&&z.toets[0]===h.c.map+"/toets.html";})[0];
       return eigenT?seTeg(SE[eigenT.pad].toets[0],"",'Test jezelf',esc(SE[eigenT.pad].toets[1]),esc(SE[eigenT.pad].toets[2]),'se'):"";};
-    document.body.innerHTML=rNav([["index.html","Economie"],[basis,wie]],basis+"&deel=informatie","Naar de informatie")
-    +rHero("img/"+(n.img||j.img)+".jpg","","Economie · "+wie+" · deel 2","Leer","lab","Hier oefen je met de stof. Kies een hoofdstuk en daarna wat je wilt doen: begrippen, rekenen, een quiz, een game of een oefentoets.",'<a class="rbtn primary" href="#lab">Kies een hoofdstuk <span class="arr">→</span></a><a class="rbtn ghost" href="'+basis+'">Terug naar '+esc(j.titel.toLowerCase())+'</a>')
+    document.body.innerHTML=rNav([["index.html","Economie"],[basis,wie]],basis+"&deel=informatie","Naar Leren")
+    +rHero("img/"+(n.img||j.img)+".jpg","","Economie · "+wie+" · deel 2","Oefe","nen","Hier oefen je met de stof. Kies een hoofdstuk en daarna wat je wilt doen: begrippen, rekenen, een quiz, een game of een oefentoets.",'<a class="rbtn primary" href="#lab">Kies een hoofdstuk <span class="arr">→</span></a><a class="rbtn ghost" href="'+basis+'">Terug naar '+esc(j.titel.toLowerCase())+'</a>')
     +balk("leerlab")
-    +'<section class="rblk rapp rlabvol" id="lab"><div class="wrap"><div class="rhead io"><div><div class="eyebrow">Kies je hoofdstuk</div><h2>Waar wil je mee oefenen?</h2></div><p>Heb je de stof nog niet geleerd? Ga dan eerst naar <a href="'+basis+'&deel=informatie">Informatie</a>.</p></div>'
+    +'<section class="rblk rapp rlabvol" id="lab"><div class="wrap"><div class="rhead io"><div><div class="eyebrow">Kies je hoofdstuk</div><h2>Waar wil je mee oefenen?</h2></div><p>Heb je de stof nog niet geleerd? Ga dan eerst naar <a href="'+basis+'&deel=informatie">Leren</a>.</p></div>'
     +'<div class="rlabk veel" role="group" aria-label="Kies een hoofdstuk">'+H.map(function(h,i){return '<button type="button" data-labh="'+i+'" aria-pressed="'+(i===start)+'" aria-label="Hoofdstuk '+h.nr+': '+esc(h.c.kop.join(""))+(h.boek?" ("+esc(h.boek)+")":"")+'"><b>H'+h.nr+'</b>'+(h.boek?'<span>'+esc(h.boek)+'</span>':'')+'</button>';}).join("")+'</div>'
-    +H.map(function(h,i){var pp=papier(h),tt=toets(h);return '<div class="rlabp" data-labp="'+i+'"'+(i===start?'':' hidden')+'><div class="rlabkop"><img src="'+rSrc(h.c,h.c.hero,1)+'" alt="" loading="lazy"><div><small>Hoofdstuk '+h.nr+(h.boek?" · "+esc(h.boek):"")+(h.bij?" · "+esc(h.bij):"")+'</small><h3>'+esc(h.c.kop.join(""))+'</h3></div><a class="rbtn ghost" href="'+u(h.pad)+'" aria-label="Informatie van hoofdstuk '+h.nr+'">Eerst leren <span class="arr">→</span></a></div>'
+    +H.map(function(h,i){var pp=papier(h),tt=toets(h);return '<div class="rlabp" data-labp="'+i+'"'+(i===start?'':' hidden')+'><div class="rlabkop"><img src="'+rSrc(h.c,h.c.hero,1)+'" alt="" loading="lazy"><div><small>Hoofdstuk '+h.nr+(h.boek?" · "+esc(h.boek):"")+(h.bij?" · "+esc(h.bij):"")+'</small><h3>'+esc(h.c.kop.join(""))+'</h3></div><a class="rbtn ghost" href="'+u(h.pad)+'" aria-label="Leren bij hoofdstuk '+h.nr+'">Eerst leren <span class="arr">→</span></a></div>'
       +'<div class="roef lab">'+labTegels(h,!!tt)+tt+pp.map(function(g){return seTeg(g[0],"","Opdracht op papier",esc(g[1]),esc(g[2]));}).join("")+'</div></div>';}).join("")
     +'</div></section>'+rGolf("")+eind;
     rijkGedrag({},false);
@@ -417,10 +415,10 @@ function jaarPta(j,n){
     +'<ul class="rpta" aria-label="Uit het PTA">'+ptaFeiten(t).map(function(x){return '<li>'+esc(x)+'</li>';}).join("")+'</ul>'
     +'<div class="rse-acties"><a class="rbtn primary" href="'+u(p.pad)+'">Open '+soort+' '+z.nr+' <span class="arr">→</span></a>'+(z.toets?'<a class="rbtn line" href="'+z.toets[0]+'">'+esc(z.toets[1])+(z.toets[1]==="Oefen-SE"?" maken":"")+'</a>':'')+'</div></div></article>';};
   document.body.innerHTML=rNav([["index.html","Economie"],[jaarUrl(j),j.titel]],"#toetsen","Schoolexamens")
-  +rHero("img/"+(n.img||j.img)+".jpg",n.alt||"",'Economie · '+j.titel+' · '+n.titel.toLowerCase(),j.titel+" ",n.titel.toLowerCase(),"Eerst leer je de stof bij Informatie. Daarna oefen je in het Leerlab. Onderaan staan je schoolexamens.",'<a class="rbtn primary" href="'+basis+'&deel=informatie">Informatie <span class="arr">→</span></a><a class="rbtn ghost" href="'+basis+'&deel=leerlab">Leerlab</a>'+(nu?'<a class="rbtn ghost" href="'+u(nu.pad)+'">SE '+SE[nu.pad].nr+'</a>':''))
-  +'<section class="rblk" id="delen"><div class="wrap"><div class="rhead io"><div><div class="eyebrow">'+esc(wie)+' · twee delen</div><h2>Wat ga je doen?</h2></div><p>Leren en oefenen staan apart. Begin bij Informatie en ga daarna naar het Leerlab.</p></div><div class="rchaps rdeuren">'
-  +deur(basis+"&deel=informatie",1,"Deel 1 · Leren","Informatie","Alle hoofdstukken met de leerdoelen, de dia's uit de les, de filmpjes en de begrippen.","img/"+j.img+".jpg","var(--coral)",["Hoofdstukken","Dia's","Filmpjes","Begrippen"])
-  +deur(basis+"&deel=leerlab",2,"Deel 2 · Oefenen","Leerlab","Oefenen per hoofdstuk: begrippen, rekenen, quiz, games, opdrachten en oefentoetsen.",hNu?rSrc(hNu.c,hNu.c.hero,1):"img/toets.jpg","#7fd4c9",["Begrippen","Rekentrainer","Quiz","Games","Oefentoetsen"])
+  +rHero("img/"+(n.img||j.img)+".jpg",n.alt||"",'Economie · '+j.titel+' · '+n.titel.toLowerCase(),j.titel+" ",n.titel.toLowerCase(),"Eerst leer je de stof bij Leren. Daarna oefen je bij Oefenen. Onderaan staan je schoolexamens.",'<a class="rbtn primary" href="'+basis+'&deel=informatie">Leren <span class="arr">→</span></a><a class="rbtn ghost" href="'+basis+'&deel=leerlab">Oefenen</a>'+(nu?'<a class="rbtn ghost" href="'+u(nu.pad)+'">SE '+SE[nu.pad].nr+'</a>':''))
+  +'<section class="rblk" id="delen"><div class="wrap"><div class="rhead io"><div><div class="eyebrow">'+esc(wie)+' · twee delen</div><h2>Wat ga je doen?</h2></div><p>Leren en oefenen staan apart. Begin bij Leren en ga daarna naar Oefenen.</p></div><div class="rchaps rdeuren">'
+  +deur(basis+"&deel=informatie",1,"Deel 1","Leren","Alle hoofdstukken met de leerdoelen, de dia's uit de les, de filmpjes en de begrippen.","img/"+j.img+".jpg","var(--coral)",["Hoofdstukken","Dia's","Filmpjes","Begrippen"])
+  +deur(basis+"&deel=leerlab",2,"Deel 2","Oefenen","Oefenen per hoofdstuk: begrippen, rekenen, quiz, games, opdrachten en oefentoetsen.",hNu?rSrc(hNu.c,hNu.c.hero,1):"img/toets.jpg","#7fd4c9",["Begrippen","Rekentrainer","Quiz","Games","Oefentoetsen"])
   +'</div></div></section>'
   +'<section class="rblk ralt" id="toetsen"><div class="wrap"><div class="rhead io"><div><div class="eyebrow">Volgens het PTA van '+esc(j.titel.slice(-1)+" "+n.titel.toLowerCase())+'</div><h2>Je schoolexamens.</h2></div><p>'+esc(ptaTel(T))+' Kies de toets waar je voor leert. Je vindt er de stof en het oefenen.</p></div><div class="rses">'+T.map(rij).join("")+'</div></div></section>'
   +eind;
@@ -601,7 +599,7 @@ function paragraaf(p,j,n,c,D,x){
   +(x.imgs.length>3?rBeelden(c,x):'')
   +(cards.length?'<section class="rblk'+(films.length||x.imgs.length>3?'':' ralt')+'" id="begrippen"><div class="wrap"><div class="rhead io"><div><div class="eyebrow">Begrippen</div><h2>De woorden van '+x.id+'.</h2></div><p>Tik op een kaart en bedenk eerst zelf wat het betekent. Dan zie je de uitleg.</p></div>'
   +'<div class="rflips io" id="rflips">'+cards.map(function(o,m){return rFlip(o.i,o.c,known[o.i],m);}).join("")+'</div><p class="rbar-tx" id="rknown">'+rKnownTx(nk,cards.length)+'</p></div></section>':'')
-  +'<section class="rblk" id="vragen"><div class="wrap"><div class="rhead io"><div><div class="eyebrow">Check jezelf</div><h2>Wat weet je na '+x.id+'?</h2></div><p>Je krijgt de vragen één voor één. Weet je het antwoord? Tik op <b>Weet ik</b>. Je voortgang telt ook mee in de oefenomgeving.</p></div>'
+  +'<section class="rblk" id="vragen"><div class="wrap"><div class="rhead io"><div><div class="eyebrow">Check jezelf</div><h2>Wat weet je na '+x.id+'?</h2></div><p>Eén vraag tegelijk. Bedenk eerst zelf het antwoord, kijk dan of je het goed had. Wat je nog niet weet, komt terug.</p></div>'
   +'<div class="rcard io" id="rcheck" data-par="'+x.id+'" data-n="'+x.q.length+'"><div class="rbar"><i id="rbar" style="width:'+(d/x.q.length*100)+'%;background:'+k+'"></i></div><p class="rbar-tx" id="rbartx">'+d+' van '+x.q.length+' vragen kun je beantwoorden</p>'
   +'<div class="rone" id="rone"></div><div class="rvragen" id="rvragen" hidden>'+x.q.map(function(q,m){var key=x.id+"-"+m;return '<button class="rvraag'+(qs[key]?" on":"")+'" data-vraag="'+key+'" aria-pressed="'+!!qs[key]+'"><i aria-hidden="true"></i>'+esc(q)+'</button>';}).join("")+'</div>'
   +'<p class="rbar-tx" style="margin:14px 0 0"><button class="rlink-btn" id="rtoon">Toon alle vragen</button></p></div></div></section>'
@@ -626,14 +624,32 @@ function rijkGedrag(D,vast){
   function zet(veld,key,aan){var S=rStaat(D);S.goals=S.goals||{};S[veld]=S[veld]||{};if(aan)S[veld][key]=1;else delete S[veld][key];try{localStorage.setItem(D.key,JSON.stringify(S));}catch(e){}}
   function stand(){var l=document.querySelectorAll("[data-vraag]").length,a=document.querySelectorAll("[data-vraag].on").length;$("rbar").style.width=(a/l*100)+"%";$("rbartx").textContent=a+" van "+l+" vragen kun je beantwoorden";
     var st=document.querySelector('#rsteps a[href="#vragen"]');if(st)st.parentNode.classList.toggle("af",a===l);}
-  /* check jezelf: één vraag tegelijk; begint bij de eerste die nog niet is afgevinkt */
-  var one=$("rone"),alle=document.querySelectorAll("[data-vraag]"),oi=0;
-  function toon(){if(!one)return;var n=alle.length,b=alle[oi];if(!b){one.innerHTML='<div class="rone-klaar"><b>Dat was de laatste.</b><p>'+document.querySelectorAll("[data-vraag].on").length+' van '+n+' vragen weet je. Oefen nu verder in de oefenomgeving.</p><button class="rbtn line" data-one="0">Nog een keer</button></div>';return;}
-    one.innerHTML='<div class="rone-k">Vraag '+(oi+1)+' van '+n+'</div><p class="rone-q">'+b.textContent+'</p><div class="rbtns"><button class="rbtn primary" data-weet="1">Weet ik <span class="arr">✓</span></button><button class="rbtn line" data-weet="0">Nog niet</button></div>'+(b.classList.contains("on")?'<p class="rone-tip">Je had deze al afgevinkt.</p>':'<p class="rone-tip">Twijfel je? Kijk nog eens naar de <a href="#lesstof">dia\'s</a>'+($("films")?' of het <a href="#films">filmpje</a>':'')+'.</p>');}
-  if(one){for(oi=0;oi<alle.length&&alle[oi].classList.contains("on");oi++);if(oi>=alle.length)oi=0;toon();}
+  /* check jezelf (Joost, 12 dec 2026: "voegt in deze vorm weinig toe"): eerst zelf antwoorden, dan het antwoord zien en jezelf nakijken.
+     "Nog niet" wijst naar de uitleg en zet de vraag achteraan in de ronde. Antwoorden uit <map>/bron/check.json; zonder antwoord tonen we de passende begrippen. */
+  var one=$("rone"),alle=document.querySelectorAll("[data-vraag]"),oi=0,rij=[],keer={},fase="vraag",jij="",PX=null;
+  if(one){var pid=$("rcheck").dataset.par;D.pars.forEach(function(y){if(y.id===pid)PX=y;});}
+  function ant(i){var a=PX&&PX.a&&PX.a[i];if(a)return '<p>'+esc(a)+'</p>';
+    var q=(PX?PX.q[i]:"").toLowerCase(),m=(D.cards||[]).filter(function(c){return c[0]===PX.id&&q.indexOf(c[1].toLowerCase())>=0;});
+    if(m.length)return '<ul class="rone-bg">'+m.map(function(c){return '<li><b>'+esc(c[1])+'</b>: '+esc(c[2])+'</li>';}).join("")+'</ul>';
+    return '<p>Zoek het antwoord op in de <a href="#lesstof">dia\'s</a>'+($("films")?' of het <a href="#films">filmpje</a>':'')+'.</p>';}
+  function waar(){return '<a class="rbtn line" href="#lesstof">Kijk in de dia\'s</a>'+($("films")?'<a class="rbtn line" href="#films">Bekijk het filmpje</a>':'');}
+  function ronde(lijst){rij=lijst;oi=0;keer={};fase="vraag";toon();}
+  function toon(){if(!one)return;var n=alle.length,i=rij[oi],b=alle[i];
+    if(b==null){var nog=[].filter.call(alle,function(x){return !x.classList.contains("on");}).map(function(x){return [].indexOf.call(alle,x);});
+      one.innerHTML='<div class="rone-klaar"><b>'+(nog.length?'Klaar met deze ronde.':'Alles goed. Top!')+'</b><p>'+(n-nog.length)+' van '+n+' vragen weet je.'+(nog.length?' Oefen de vragen die nog niet goed gingen nog een keer.':' Ga nu oefenen in de oefenomgeving.')+'</p><div class="rbtns">'+(nog.length?'<button class="rbtn primary" data-ronde="nog">Oefen de '+nog.length+' lastige vragen <span class="arr">→</span></button>':'')+'<button class="rbtn line" data-ronde="alle">Alle vragen opnieuw</button></div></div>';return;}
+    var kop='<div class="rone-k">Vraag '+(oi+1)+' van '+rij.length+(rij.indexOf(i)<oi?' · nog een keer':'')+'</div><p class="rone-q">'+esc(b.textContent)+'</p>';
+    if(fase==="vraag")one.innerHTML=kop+'<label class="rone-l" for="rone-in">Jouw antwoord</label><textarea id="rone-in" class="rone-in" rows="3" placeholder="Typ je antwoord. Of zeg het hardop."></textarea><div class="rbtns"><button class="rbtn primary" data-kijk="1">Bekijk het antwoord <span class="arr">→</span></button></div><p class="rone-tip">Eerst zelf nadenken, dan pas kijken.</p>';
+    else if(fase==="antwoord")one.innerHTML=kop+(jij?'<div class="rone-jij"><span>Jij</span><p>'+esc(jij)+'</p></div>':'')+'<div class="rone-a"><span>Het antwoord</span>'+ant(i)+'</div><p class="rone-vr" id="rone-vr">Had je het goed?</p><div class="rbtns" role="group" aria-labelledby="rone-vr"><button class="rbtn primary" data-weet="1">Goed <span class="arr">✓</span></button><button class="rbtn line" data-weet="0">Nog niet</button></div>';
+    else one.innerHTML=kop+'<div class="rone-nog"><b>Geen probleem.</b><p>Lees de uitleg nog eens. Deze vraag komt '+(keer[i]>1?'terug in de volgende ronde':'straks nog een keer')+'.</p></div><div class="rbtns"><button class="rbtn primary" data-verder="1">Volgende vraag <span class="arr">→</span></button>'+waar()+'</div>';
+    }
+  function focus1(){var t=one&&one.querySelector("textarea,button");if(t)t.focus({preventScroll:true});}
+  if(one){var los=[],wel=[];[].forEach.call(alle,function(x,i){(x.classList.contains("on")?wel:los).push(i);});ronde(los.concat(wel));}
   document.addEventListener("click",function(e){
-    var w=e.target.closest("[data-weet]");if(w){var b=alle[oi],aan=w.dataset.weet==="1";if(b){zet("qs",b.dataset.vraag,aan);b.classList.toggle("on",aan);b.setAttribute("aria-pressed",aan);}oi++;stand();toon();return;}
-    var o=e.target.closest("[data-one]");if(o){oi=+o.dataset.one;toon();return;}
+    if(e.target.closest("[data-kijk]")){var ti=$("rone-in");jij=ti?ti.value.trim():"";fase="antwoord";toon();var kb=one.querySelector("[data-weet]");if(kb)kb.focus({preventScroll:true});return;}
+    var w=e.target.closest("[data-weet]");if(w){var qi=rij[oi],b=alle[qi],aan=w.dataset.weet==="1";if(b){zet("qs",b.dataset.vraag,aan);b.classList.toggle("on",aan);b.setAttribute("aria-pressed",aan);}stand();
+      if(aan){oi++;fase="vraag";}else{keer[qi]=(keer[qi]||0)+1;if(keer[qi]<2)rij.push(qi);fase="nog";}toon();focus1();return;}
+    if(e.target.closest("[data-verder]")){oi++;fase="vraag";toon();focus1();return;}
+    var o=e.target.closest("[data-ronde]");if(o){var L=[];[].forEach.call(alle,function(x,i){if(o.dataset.ronde==="alle"||!x.classList.contains("on"))L.push(i);});ronde(L);focus1();return;}
     if(e.target.closest("#rtoon")){var l=$("rvragen");l.hidden=!l.hidden;one.hidden=!l.hidden;$("rtoon").textContent=l.hidden?"Toon alle vragen":"Eén voor één";return;}
     var kn=e.target.closest("[data-know]");if(kn){var i=kn.dataset.know,S2=rStaat(D),aan2=!(S2.known||{})[i];zet("known",i,aan2);var f=kn.closest(".rflip");f.classList.toggle("known",aan2);kn.classList.toggle("on",aan2);kn.textContent=aan2?"Toch nog oefenen":"✓ Ik wist het";
       var ch=f.querySelector(".rchk");if(aan2&&!ch){f.querySelector(".rflip-f").insertAdjacentHTML("afterbegin",'<span class="rchk">✓ gekend</span>');}else if(!aan2&&ch)ch.remove();
@@ -682,8 +698,10 @@ function hoofdstuk(){
   if(lk){lk.hidden=true;fetch(lo[0],{method:"HEAD"}).then(function(r){if(r.ok)lk.hidden=false;}).catch(function(){});}}
 /* SE-pagina: deel 1 de hoofdstukken (leren), deel 2 oefenen per hoofdstuk en het oefen-SE */
 function sePagina(p,j,n,s){
+  SECTX.pad=p.pad;SECTX.r={};document.addEventListener("click",odKlik,true);
   var bn=jaarUrl(j,n),D=s.delen.map(function(pad){var c=RIJK[pad],q=P.filter(function(x){return x.pad===pad;})[0],jn=jaarVan(pad);return {pad:pad,c:c,nr:hNum(q)[0],uit:jn[0]!==j?(n.pta?" · boek "+jn[0].titel.slice(-1)+" "+jn[1].titel.toLowerCase():" · "+naam(jn[0],jn[1])):""};});
   var N=D.length,SP=s.po?"PO":"SE",lab=s.nr?SP+" "+s.nr:(s.lab?s.naam:s.soort||"SE"),dit=s.po?"deze PO":s.soort?(s.lab?"het "+s.naam.toLowerCase():"deze herhaling"):"dit SE",HST=N===1?"hoofdstuk":"hoofdstukken",TN=function(g){return esc(g[1])+(s.nr&&g[1]==="Oefen-SE"?" "+s.nr:"");},TEL=["","Eén","Twee","Drie","Vier","Vijf","Zes","Zeven","Acht"];
+  SECTX.naam=lab;
   document.title=s.naam+" · Economie "+naam(j,n);document.body.className="rijk";
   var kaart=function(d,i){return '<a class="rchap io" style="--c:'+KLEUREN[i%4]+';--d:'+(i%4)+'" href="h.html?p='+encodeURIComponent(d.pad)+'"><img src="'+rSrc(d.c,d.c.hero,1)+'" alt="" loading="lazy"><span class="glare"></span><span class="num">'+d.nr+'</span><div class="body"><span class="tag">Hoofdstuk '+d.nr+esc(d.uit)+'</span><h3>'+esc(d.c.kop.join(""))+'</h3>'+(N>3?'':'<p>'+esc(d.c.intro)+'</p>')+'</div></a>';};
   /* oefenen: per hoofdstuk één rij met de oefenomgeving en de oefentoets van dat hoofdstuk; extra (papier, verwant hoofdstuk) als gewone rij eronder */
@@ -720,7 +738,7 @@ function sePagina(p,j,n,s){
   +rGolf(" top")+'<section class="rblk rapp" id="oefenen"><div class="wrap"><div class="rhead io"><div><div class="eyebrow">Deel 2 · Oefenen</div><h2>Het Oefenlab.</h2></div><p>'+(s.kies?"Kies eerst wat je wilt oefenen.":'Heb je de stof geleerd? Hier oefen je ermee. '+(N===1?"Kies wat je wilt oefenen.":"Kies een hoofdstuk en daarna wat je wilt oefenen."))+'</p></div>'+(s.kies?seKies(s,D):olab())+heel()+'</div></section>'+rGolf(""))
   +(N>3&&s.toets?'<section class="rblk" id="oefense"><div class="wrap"><div class="rfin io"><span class="rfin-nr" aria-hidden="true">'+esc(s.nr?"SE"+s.nr:"SE")+'</span><div class="rfin-tx"><div class="eyebrow">Deel 3 · Test jezelf</div><h2>'+esc(s.toets[1])+(s.nr?" "+s.nr:"")+'</h2><p>'+esc(s.toets[2])+'</p><ul class="rfin-l"><li>Zonder boek</li><li>Met klok</li><li>Direct nagekeken</li></ul></div><a class="rbtn primary" href="'+s.toets[0]+'">Naar het '+esc(s.toets[1].toLowerCase().replace(/\bse\b/,"SE").replace(/\bh(\d)/,"H$1"))+' <span class="arr">→</span></a></div></div></section>':'')
   +'<section class="rblk rend"><div class="wrap"><div class="eyebrow" style="color:var(--coral)">Klaar hiermee?</div><h2>Verder met Economie.</h2><p>Kies een ander schoolexamen van '+esc(naam(j,n))+' of ga terug naar het overzicht.</p><div class="rbtns"><a class="rbtn primary" href="'+bn+(n.pta?"#toetsen":"")+'">Terug naar '+esc(j.titel.toLowerCase())+' <span class="arr">→</span></a><a class="rbtn ghost" href="index.html">Ander jaar</a></div></div></section>'+rVoet(j.titel.toLowerCase()+" "+n.titel.toLowerCase(),s.beeld);
-  rijkGedrag({},false);
+  rijkGedrag({},false);if(N<=3)seTabs();
   document.addEventListener("click",function(e){var k=e.target.closest("[data-sehk]"),pp=e.target.closest("[data-sepap]"),fl=e.target.closest("[data-sefilm]");
     if(pp){var op=pp.getAttribute("aria-expanded")!=="true";pp.setAttribute("aria-expanded",op);pp.querySelector(".arr").textContent=op?"−":"+";$("sepap").hidden=!op;return;}
     if(fl){var q=fl.dataset.sefilm.split(",");seSpeel(+q[0],+q[1]);return;}
@@ -738,6 +756,39 @@ function sePagina(p,j,n,s){
    Een hoofdstuk met stappen krijgt de onderdelen als genummerde route (Uitleg, Oefenen, Toets) en de rest van het Oefenlab ingeklapt.
    Samen: eerst rekenen of theorie kiezen, daarna drie stappen (starttoets, toets op maat, oefen-SE).
    De laatste keuze staat op het apparaat onder kies.sleutel: {h:<map van het hoofdstuk> of "samen", soort:"rek" of "theorie"}. */
+/* SE-pagina in twee tabbladen (12 dec 2026): Leren of Oefenen, nooit allebei onder elkaar.
+   Welk deel open staat, volgt het anker: #oefenen, #oefense of iets anders binnen Oefenen opent Oefenen; zonder anker of met #leren, #powerpoints of #filmpjes staat Leren open.
+   Zo blijven alle oude links (ook ...#oefenen uit de toetsen en de onderdelen) werken. */
+function seTabs(){var L=$("leren"),O=$("oefenen");if(!L||!O||L.contains(O)||O.contains(L))return;
+  L.insertAdjacentHTML("beforeend",'<div class="wrap"><a class="rnaar-oef" href="#oefenen"><span><small>Klaar met leren?</small>Ga naar Oefenen</span><span class="arr" aria-hidden="true">→</span></a></div>');
+  var zet=function(oef){L.hidden=oef;O.hidden=!oef;document.body.classList.toggle("se-leren",!oef);
+    document.querySelectorAll("#rsteps a").forEach(function(a){var h=a.getAttribute("href");if(h==="#oefenen"||h==="#leren")a.toggleAttribute("aria-current",h===(oef?"#oefenen":"#leren"));});},
+    welk=function(){var h=location.hash,el=null;try{el=h&&h.length>1?document.querySelector(h):null;}catch(e){}return !!(el&&(el===O||O.contains(el)));};
+  zet(welk());
+  window.addEventListener("hashchange",function(){var oef=welk(),h=location.hash;zet(oef);bewaarLaatst();
+    /* naar het begin van het deel, net onder de balk; een anker diep in een deel laat de browser zelf zien */
+    if(h==="#oefenen"||h==="#leren"){var y=(oef?O:L).getBoundingClientRect().top+scrollY-($("rsteps")?$("rsteps").offsetHeight:0)-70;scrollTo(0,Math.max(0,y));}});}
+/* het SE dat open staat, voor onderdeel.js: pad, naam en per hoofdstuk de route van onderdelen (r[i]) */
+var SECTX={pad:"",naam:"",r:{}};
+function odLink(u,par){var i=u.indexOf("#"),h=i<0?"":u.slice(i),b=i<0?u:u.slice(0,i);return b+(b.indexOf("?")<0?"?":"&")+par+h;}
+function odGedaan(){try{return (JSON.parse(localStorage.getItem("eco-onderdeel-gedaan-v1"))||{})["h.html?p="+encodeURIComponent(SECTX.pad)]||{};}catch(e){return {};}}
+/* klik in het Oefenlab van een SE-pagina: bewaar de weg terug (sessionStorage), en een tegel naar de oefenomgeving of een toets krijgt ?vse=1 */
+function odKlik(e){var a=e.target.closest("#oefenen a[href]");if(!a||!SECTX.pad||/^https?:/.test(a.getAttribute("href")))return;
+  var href=a.getAttribute("href"),rt=a.closest("[data-odr]"),C={se:["h.html?p="+encodeURIComponent(SECTX.pad)+"#oefenen",SECTX.naam]};
+  if(rt){C.r=SECTX.r[rt.dataset.odr];C.h=rt.dataset.odr;}
+  try{sessionStorage.setItem("eco-onderdeel-v1",JSON.stringify(C));}catch(x){return;}
+  if(!/[?&](od|vse|van)=/.test(href)&&/\/(oefen|toets)\.html/.test(href))a.setAttribute("href",odLink(href,"vse=1"));}
+/* terug uit onderdeel.js: scroll naar het onderdeel waar de leerling was (sessionStorage "eco-onderdeel-terug" = "<hoofdstuk>.<onderdeel>"), anders naar het anker */
+/* "Verder waar je was" op de homepage: de laatste economiepagina die de leerling opende (localStorage "gv-laatst-v1", alleen op dit apparaat).
+   Het anker gaat niet mee: wie terugkomt, begint bovenaan de pagina, bij Leren of Oefenen zoals hij die verliet. */
+function bewaarLaatst(){try{var d=document.title.split(" · "),t=SECTX.pad?SECTX.naam+" · "+d[0]:d[0],sub=d.slice(1).join(" · ").replace(/Economie\s*/,"Economie ").trim(),
+    u="economie/"+location.pathname.split("/economie/")[1]+location.search+(SECTX.pad&&$("oefenen")&&!$("oefenen").hidden?"#oefenen":"");
+  if(location.pathname.indexOf("/economie/")<0)return;
+  localStorage.setItem("gv-laatst-v1",JSON.stringify({u:u,t:t,s:sub||"Economie",d:Date.now()}));}catch(e){}}
+function odTerugScroll(){var h=location.hash,t=null,el=null;if(!h)return;try{t=sessionStorage.getItem("eco-onderdeel-terug");sessionStorage.removeItem("eco-onderdeel-terug");}catch(e){}
+  if(t){var q=t.split("."),r=document.querySelector('[data-odr="'+q[0]+'"]');if(r&&!r.closest("[hidden]"))el=r.querySelectorAll("ol>li")[+q[1]]||null;}
+  if(!el)try{el=document.querySelector(h);}catch(e){}
+  if(el)setTimeout(function(){el.scrollIntoView({block:el.tagName==="LI"?"center":"start"});if(el.tagName==="LI"){el.classList.add("terug");}},80);}
 function seKiesStand(k,D){var st={h:D[0].c.map,soort:"rek"};
   try{var o=JSON.parse(localStorage.getItem(k.sleutel))||{};if(o.h==="samen"||D.some(function(d){return d.c.map===o.h;}))st.h=o.h;if(o.soort==="theorie")st.soort="theorie";}catch(e){}
   return st;}
@@ -751,15 +802,17 @@ function seKies(s,D){var k=s.kies,N=D.length,st=seKiesStand(k,D),aan=st.h==="sam
     knop=function(i,b,t,klein){return '<button type="button" data-sehk="'+i+'" aria-pressed="'+(i===aan)+'"><b>'+b+'</b><span>'+esc(t)+(klein?'<small>'+esc(klein)+'</small>':'')+'</span></button>';},
     paneel=function(i,h){return '<div class="rlabp rkp" data-olabp="'+i+'"'+(i===aan?'':' hidden')+'>'+h+'</div>';},
     /* één onderdeel van de route: nummer, naam, één zin en drie knoppen */
-    stap=function(d,x,i){var lab=d.c.map+'/oefen.html#lab/',ms=Array.isArray(x.mode)?x.mode:[[x.mode,"",""]],
+    stap=function(d,x,i,R){var lab=d.c.map+'/oefen.html#lab/',ms=Array.isArray(x.mode)?x.mode:[[x.mode,"",""]],
         /* [link, tekst op de knop, naam voor de schermlezer, oefenknop?]; twee soorten sommen: "Oefen a" en "Oefen b" */
         kn=x.theorie?[[lab+'begrippen','Begrippen'],[lab+'quiz','Quiz',0,1],[k.bank+'#maat&h='+d.c.map+'&soort=theorie&n=1','Toets']]
           :[['h.html?p='+encodeURIComponent(d.pad)+'&par='+x.par,'Uitleg']].concat(ms.map(function(m){return [lab+'reken/'+m[0],ms.length>1?'Oefen '+m[1]:'Oefenen',m[2]?'Oefenen: '+m[2]:0,1];})).concat([[k.bank+'#maat&ond='+x.ond,'Toets']]);
-      return '<li><b aria-hidden="true">'+(i+1)+'</b><div class="rk-o"><h4>'+esc(x.t)+'</h4><p>'+esc(x.tx)+'</p></div><div class="rk-k'+(kn.length>3?' vier':'')+'">'
-        +kn.map(function(g){return '<a'+(g[3]?' class="doe"':'')+' href="'+esc(g[0])+'" aria-label="'+esc((g[2]||g[1])+": "+x.t)+'">'+g[1]+'</a>';}).join("")+'</div></li>';},
+      /* R: de route voor onderdeel.js (één onderdeel per pagina, met terugknop); de knoppen krijgen ?od=<onderdeel>.<knop> */
+      if(R)R.push({t:x.t,k:kn.map(function(g){return [g[1],g[0]];})});var af=odGedaan()[x.t];
+      return '<li'+(af?' class="af"':'')+'><b aria-hidden="true">'+(af?'✓':i+1)+'</b><div class="rk-o"><h4>'+esc(x.t)+(af?'<span class="rk-af">gedaan</span>':'')+'</h4><p>'+esc(x.tx)+'</p></div><div class="rk-k'+(kn.length>3?' vier':'')+'">'
+        +kn.map(function(g,j){return '<a'+(g[3]?' class="doe"':'')+' href="'+esc(odLink(g[0],"od="+i+"."+j))+'" aria-label="'+esc((g[2]||g[1])+": "+x.t)+'">'+g[1]+'</a>';}).join("")+'</div></li>';},
     hoofdstuk=function(d,i){var c=k.h[i]||{},tx=c.tx?'<p class="rk-tx">'+esc(c.tx)+'</p>':'';
-      if(c.stappen)return tx+'<div class="rk-route"><h3>De '+(TEL[c.stappen.length]||c.stappen.length)+' onderdelen</h3><ol role="list">'+c.stappen.map(function(x,m){return stap(d,x,m);}).join("")+'</ol></div>'
-        +'<details class="rk-meer"><summary><span>Meer oefenen bij hoofdstuk '+d.nr+'<small>'+(c.weg?'Je volgende stap, alle sommen, leg uit, games en de oefentoets.':'Begrippen, leg uit, quiz, games en de oefentoets.')+'</small></span><i aria-hidden="true"></i></summary><div class="roef lab">'+labTegels(d,false,c)+'</div></details>';
+      if(c.stappen){var R=SECTX.r[i]=[];return tx+'<div class="rk-route" data-odr="'+i+'"><h3>De '+(TEL[c.stappen.length]||c.stappen.length)+' onderdelen</h3><p class="rk-uit">Tik op een knop. Je oefent dan alleen dat onderdeel, en met <b>‹ Oefenlab</b> kom je hier terug.</p><ol role="list">'+c.stappen.map(function(x,m){return stap(d,x,m,R);}).join("")+'</ol></div>'
+        +'<details class="rk-meer"><summary><span>Meer oefenen bij hoofdstuk '+d.nr+'<small>'+(c.weg?'Je volgende stap, alle sommen, leg uit, games en de oefentoets.':'Begrippen, leg uit, quiz, games en de oefentoets.')+'</small></span><i aria-hidden="true"></i></summary><div class="roef lab">'+labTegels(d,false,c)+'</div></details>';}
       return tx+'<div class="roef lab rk3">'+seTeg(d.c.map+'/toets.html?van=se','','Test jezelf','Oefentoetsen hoofdstuk '+d.nr,esc(c.toets||'Kant-en-klare toetsen. Je ziet daarna wat je nog moet oefenen.'),'start')
         +seTeg(d.c.map+'/toets.html?van=se#maat','','Op maat','Toets op maat',esc(c.maat||'Kies zelf je onderwerpen en het niveau: 1, 2 of 3 sterren.'),'start')+labTegels(d,true,c)+'</div>';};
   seKiesGedrag(s,D,st);
@@ -848,6 +901,6 @@ document.addEventListener("click",function(e){
 document.addEventListener("close",function(e){if(e.target.id==="viewer")$("vframe").src="about:blank";},true);
 document.addEventListener("change",function(e){var c=e.target.closest("[data-k]");if(!c)return;if(c.checked)K[c.dataset.k]=1;else delete K[c.dataset.k];c.closest("li").classList.toggle("af",c.checked);try{localStorage.setItem("gv-eco-kunnen",JSON.stringify(K));}catch(x){}});
 
-fetch("data/paginas.json").then(function(r){return r.json();}).then(function(d){P=d;["jaar-3/mavo/po-h2-h4","jaar-3/mavo/se-3-13-h3"].forEach(function(pad){if(!P.some(function(x){return x.pad===pad;}))P.push({pad:pad,titel:NAAM[pad],url:"",secties:[]});});({index:index,jaar:jaar,hoofdstuk:hoofdstuk})[PAGE]();})
+fetch("data/paginas.json").then(function(r){return r.json();}).then(function(d){P=d;["jaar-3/mavo/po-h2-h4","jaar-3/mavo/se-3-13-h3"].forEach(function(pad){if(!P.some(function(x){return x.pad===pad;}))P.push({pad:pad,titel:NAAM[pad],url:"",secties:[]});});({index:index,jaar:jaar,hoofdstuk:hoofdstuk})[PAGE]();odTerugScroll();if(PAGE!=="index")bewaarLaatst();})
   .catch(function(){document.body.innerHTML='<main class="wrap"><p>De pagina kon niet laden. Probeer het opnieuw.</p></main>';});
 })();

@@ -668,6 +668,12 @@ html:has(body.rijk){scroll-behavior:smooth}
 .rk-route{padding:22px 22px 6px;border-radius:22px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14)}
 .rk-route>h3{font-size:24px;color:var(--green-fg);margin:0 0 6px}
 .rk-route ol{list-style:none;margin:0;padding:0}
+.rk-uit{margin:0 0 6px;color:var(--green-fg);opacity:.85;font-size:15px}
+.rk-route li.terug{animation:rkTerug 1.6s var(--ease-out,ease) 1}
+@keyframes rkTerug{0%,40%{opacity:.55}100%{opacity:1}}
+@media (prefers-reduced-motion:reduce){.rk-route li.terug{animation:none}}
+.rk-route li.af>b{background:var(--coral,#ff8d90);border-color:var(--coral,#ff8d90);color:#17302a}
+.rk-af{display:inline-block;margin-left:10px;padding:2px 9px;border-radius:99px;background:rgba(255,141,144,.18);color:var(--coral,#ff8d90);font:700 12px/1.5 Inter,system-ui,sans-serif;vertical-align:middle}
 .rk-route li{--pt:14px;--nt:6px;position:relative;display:grid;grid-template-columns:36px minmax(0,1fr) auto;gap:0 16px;align-items:center;padding:var(--pt) 0}
 .rk-route li+li:before{content:"";position:absolute;left:52px;right:0;top:0;height:1px;background:rgba(255,255,255,.12)}
 .rk-route li:not(:last-child):after{content:"";position:absolute;left:17px;top:calc(var(--pt) + var(--nt) + 40px);width:2px;height:calc(100% - 44px);border-radius:2px;background:rgba(255,255,255,.24)}
@@ -726,3 +732,29 @@ html:has(body.rijk){scroll-behavior:smooth}
 .rhero-col.foto .rhero-se{right:0;top:0}
 @media (max-width:900px){.rhero-col.foto img{height:auto;aspect-ratio:16/9;flex:1 1 auto}}
 @media (max-width:520px){.rhero-col.foto img{height:auto}}
+
+/* SE-pagina als twee tabbladen (seTabs): de golven rond Oefenen alleen als Oefenen open staat; onderaan Leren de knop naar Oefenen */
+body.se-leren .rwave,body.se-leren .rwave.top{display:none}
+.rnaar-oef{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:34px 0 8px;padding:20px 24px;border-radius:22px;background:#1f5f4e;color:#f6f0e6;text-decoration:none;font:700 clamp(20px,2.6vw,26px)/1.2 Fraunces,Georgia,serif;transition:transform .2s var(--ease-out)}
+.rnaar-oef small{display:block;font:600 14px/1.4 Inter,system-ui,sans-serif;color:var(--coral)}
+.rnaar-oef .arr{display:grid;place-items:center;flex:none;width:48px;height:48px;border-radius:50%;background:var(--coral);color:#17302a;font-family:Inter,system-ui,sans-serif}
+.rnaar-oef:hover{transform:translateY(-2px)}.rnaar-oef:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){.rnaar-oef{transition:none}.rnaar-oef:hover{transform:none}}
+
+/* check jezelf: eerst zelf antwoorden, dan nakijken (12 dec 2026) */
+.rone-l{display:block;font-size:13px;font-weight:700;color:var(--muted);margin:0 0 6px}
+.rone-in{display:block;width:100%;box-sizing:border-box;min-height:84px;padding:12px 14px;margin:0 0 14px;border:1.5px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink);font:400 16px/1.45 Inter,system-ui,sans-serif;resize:vertical}
+.rone-in:focus-visible{outline:3px solid var(--teal);outline-offset:2px;border-color:var(--teal)}
+.rone-jij,.rone-a{margin:0 0 12px;padding:12px 16px;border-radius:14px;animation:rv .35s var(--ease-out)}
+.rone-jij{background:color-mix(in srgb,var(--line) 35%,transparent)}
+.rone-a{background:var(--ok-soft);border-left:4px solid var(--teal)}
+.rone-jij span,.rone-a span{display:block;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--teal);margin:0 0 4px}
+.rone-jij span{color:var(--muted)}
+.rone-jij p,.rone-a p{margin:0;font-size:16px;line-height:1.5;white-space:pre-line}
+.rone-bg{margin:0;padding-left:18px;font-size:15.5px;line-height:1.5}.rone-bg li+li{margin-top:4px}
+.rone-a a{color:var(--ink)}
+.rone-vr{font-weight:700;margin:16px 0 10px}
+.rone-nog{margin:0 0 14px;padding:12px 16px;border-radius:14px;background:color-mix(in srgb,var(--coral) 14%,transparent)}
+.rone-nog b{font:700 19px Fraunces,Georgia,serif}.rone-nog p{margin:4px 0 0;color:var(--ink)}
+.rone .rbtns{flex-wrap:wrap}
+@media (prefers-reduced-motion:reduce){.rone-jij,.rone-a{animation:none}}
