@@ -18,7 +18,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 :focus-visible{outline:3px solid var(--koraal);outline-offset:3px}
 [hidden]{display:none!important}
 
-#spel{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+#lucht,#spel{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
 
 /* Schermen */
 .scherm{position:fixed;inset:0;overflow-y:auto;-webkit-overflow-scrolling:touch;display:flex;justify-content:center;align-items:flex-start;

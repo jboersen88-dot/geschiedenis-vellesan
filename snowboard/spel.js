@@ -15,7 +15,7 @@ var INST = {
   puntenPerGoed: 300
 };
 var SLEUTEL = 'gv-snowboard-v1';
-var G = 2200, HALF = 430, STAP = 70, METER = 30;
+var G = 2200, HALF = 640, STAP = 70, METER = 30;
 var TAU = Math.PI * 2;
 
 function $(id) { return document.getElementById(id); }
@@ -79,20 +79,20 @@ function wereldNieuw() {
   W.bulten = []; W.schansen = []; W.munten = []; W.rotsen = []; W.bomen = []; W.rails = []; W.hutten = [];
   W.genZ = 900; W.hutZ = INST.eersteHut; W.eerste = true;
 }
-function cx(z) { var r = klem((z - 1500) / 3000, 0, 1); return r * (230 * Math.sin(z / 2400) + 115 * Math.sin(z / 1000 + 1.3)); }
+function cx(z) { var r = klem((z - 1500) / 3000, 0, 1); return r * (420 * Math.sin(z / 2900) + 160 * Math.sin(z / 1150 + 1.3)); }
 function hoogte(z) {
-  var h = 0, b = W.bulten;
+  var h = 10 * Math.sin(z / 640) + 5 * Math.sin(z / 233), b = W.bulten;
   for (var i = 0; i < b.length; i++) { var t = (z - b[i].z) / b[i].len; if (t > 0 && t < 1) { var s = Math.sin(Math.PI * t); h += b[i].amp * s * s; } }
   return h;
 }
 function grond(x, z) {
-  var h = hoogte(z), s = W.schansen;
+  var h = hoogte(z) + oever(x - cx(z)), s = W.schansen;
   for (var i = 0; i < s.length; i++) { var t = (z - s[i].z) / s[i].len; if (t > 0 && t <= 1 && Math.abs(x - s[i].x) < s[i].half) h += s[i].h * t * t; }
   return h;
 }
 function munt(x, z, y) { W.munten.push({ x: x, z: z, y: y, weg: false }); }
 function maakSchans(z, off, groot) {
-  var s = { x: cx(z) + off, z: z, len: groot ? 200 : 150, h: groot ? 70 : 44, half: groot ? 150 : 115 };
+  var s = { x: cx(z) + off, z: z, len: groot ? 200 : 150, h: groot ? 70 : 44, half: groot ? 190 : 150 };
   W.schansen.push(s);
   var lip = z + s.len;
   for (var i = 1; i <= (groot ? 7 : 5); i++) munt(s.x, lip + i * 105, s.h + 25 + (groot ? 78 : 62) * i - 11 * i * i + (groot ? 0 : 0));
@@ -106,28 +106,28 @@ function genereer(tot) {
       W.genZ = W.hutZ + 1100; W.hutZ += INST.hutAfstand; continue;
     }
     if (W.eerste) {                                 // rustig begin: munten, dan een schans
-      for (i = 0; i < 10; i++) munt(cx(z + i * 95) + 130 * Math.sin(i * 0.55), z + i * 95, 20);
+      for (i = 0; i < 10; i++) munt(cx(z + i * 95) + 200 * Math.sin(i * 0.55), z + i * 95, 20);
       W.genZ = z + 1500; W.genZ += maakSchans(W.genZ, 0, false); W.eerste = false; continue;
     }
     var k = rnd(), ver = klem(z / 90000, 0, 1);
     if (k < 0.16) {                                 // slinger van munten
-      var a = 150 + rnd() * 140, f = rnd() * 6;
+      var a = 240 + rnd() * 240, f = rnd() * 6;
       for (i = 0; i < 12; i++) munt(cx(z + i * 90) + a * Math.sin(i * 0.5 + f), z + i * 90, 20);
       W.genZ = z + 1300;
     } else if (k < 0.36) {
-      W.genZ = z + maakSchans(z, (rnd() - 0.5) * 420, false) + 250;
+      W.genZ = z + maakSchans(z, (rnd() - 0.5) * 760, false) + 250;
     } else if (k < 0.5) {
-      W.genZ = z + maakSchans(z, (rnd() - 0.5) * 300, true) + 250;
+      W.genZ = z + maakSchans(z, (rnd() - 0.5) * 600, true) + 250;
     } else if (k < 0.64) {                          // schans met rail
-      off = (rnd() - 0.5) * 380;
+      off = (rnd() - 0.5) * 700;
       var s = { x: cx(z) + off, z: z, len: 140, h: 18, half: 90 }; W.schansen.push(s);
       var r0 = z + 230, r1 = r0 + 1000 + rnd() * 300;
       W.rails.push({ x: s.x, z0: r0, z1: r1, y: 30 });
       for (i = r0 + 60; i < r1; i += 120) munt(s.x, i, 58);
       W.genZ = r1 + 500;
     } else if (k < 0.78) {                          // rotsen: spring eroverheen of stuur eromheen
-      n = 2 + (rnd() < ver ? 1 : 0);
-      var plekken = [-260, 0, 260]; if (rnd() < 0.5) plekken.reverse();
+      n = 3;
+      var plekken = [-400, 0, 400]; if (rnd() < 0.5) plekken.reverse();
       for (i = 0; i < n; i++) { var rz = z + 400 + i * 30; W.rotsen.push({ x: cx(rz) + plekken[i] + (rnd() - 0.5) * 60, z: rz, klaar: false }); }
       for (i = -1; i <= 1; i++) munt(cx(z + 400) + plekken[0], z + 400 + i * 80, 78 - Math.abs(i) * 22);
       W.genZ = z + 1100;
@@ -135,8 +135,8 @@ function genereer(tot) {
       n = 3 + Math.round(ver * 2);
       for (i = 0; i < n; i++) {
         var bz = z + 300 + i * 420, kant = i % 2 ? 1 : -1;
-        W.bomen.push({ x: cx(bz) + kant * 150, z: bz });
-        munt(cx(bz) - kant * 130, bz, 20); munt(cx(bz + 210), bz + 210, 20);
+        W.bomen.push({ x: cx(bz) + kant * 240, z: bz }); if (rnd() < 0.6) W.bomen.push({ x: cx(bz) - kant * 470, z: bz + 120 });
+        munt(cx(bz) - kant * 200, bz, 20); munt(cx(bz + 210), bz + 210, 20);
       }
       W.genZ = z + 500 + n * 420;
     } else {                                        // bulten
@@ -159,7 +159,7 @@ var SET = null, HOOFDSTUK = '';
 var R = {}, P = {}, ST = {}, spel = {};
 var toets = { l: false, r: false, spring: false, flip: false, indy: false, method: false };
 var springBuffer = 0;
-var cam = { x: 0, y: 235, z: -430 };
+var cam = { x: 0, y: 310, z: -540 };
 var deeltjes = [], schud = 0;
 var minderBeweging = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 var donker = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
@@ -172,7 +172,7 @@ function ritNieuw() {
   ST = { spin: 0, munten: 0, goed: 0, grab: 0, flip: 0, combo: 1, rail: 0, rots: 0, flipGrab: false, raket: 0, sprong: 0, foutloos: 0, meter: 0 };
   spel = { score: 0, combo: 1, comboKlok: 0, energie: 100, vragen: 0, goed: 0, fouten: [], gehad: {}, wachtHut: null, tips: {}, tijd: 0, nieuwKlaar: [], foutloosRij: 0, etappe: 1 };
   sprongLeeg(); deeltjes = []; springBuffer = 0;
-  cam.x = 0; cam.z = -430; cam.y = 235;
+  cam.x = 0; cam.z = -540; cam.y = 310;
   genereer(6000);
 }
 
@@ -247,19 +247,19 @@ function stap(dt) {
     if (springBuffer > 0) { springBuffer = 0; R.yaw = 0; opstijgen(600); piep(300, 0.1, 'square', 0.04, 520); }
     else if (R.z > rl.z1) { R.yaw = 0; opstijgen(0); }
   } else if (R.grond) {
-    R.vx += (stuur * 560 - R.vx) * Math.min(1, dt * 7);
-    R.lean += (R.vx / 560 * 0.55 - R.lean) * Math.min(1, dt * 10);
+    R.vx += (stuur * 780 - R.vx) * Math.min(1, dt * 6);
+    R.lean += (R.vx / 780 * 0.6 - R.lean) * Math.min(1, dt * 10);
     R.v += 300 * dt * (1 - 0.3 * Math.abs(stuur));
     var vm = vmax(); if (R.v > vm) R.v -= (R.v - vm) * 2 * dt;
     var buiten = Math.abs(R.x - cx(R.z)) - HALF;
     if (buiten > 0) {                                // diepe sneeuw naast de piste
       R.v = Math.max(480, R.v - R.v * 1.3 * dt);
       var kant = R.x > cx(R.z) ? 1 : -1;
-      if (buiten > 150) { R.x = cx(R.z) + kant * (HALF + 150); if (R.vx * kant > 0) R.vx = 0; }
+      if (buiten > 190) { R.x = cx(R.z) + kant * (HALF + 190); if (R.vx * kant > 0) R.vx = 0; }
       if (!spel.tips.piste) tip('piste', 'Blijf op de piste. In de diepe sneeuw ga je traag.');
       if (Math.random() < 0.4) stuif(1, 160, 0);
     }
-    if (Math.abs(R.vx) > 220 && Math.random() < 0.7) stuif(1, 140, R.vx > 0 ? -1 : 1);
+    if (Math.abs(R.vx) > 300 && Math.random() < 0.7) stuif(1, 140, R.vx > 0 ? -1 : 1);
     R.hurk += ((toets.spring ? 0.6 : 0) - R.hurk) * Math.min(1, dt * 8);
     var nz = R.z + R.v * dt, nx = R.x + R.vx * dt, g1 = grond(nx, nz);
     var yb = R.y + (R.vyG - G * dt) * dt;
@@ -361,11 +361,313 @@ function controleerOpdrachten() {
 }
 
 // ---------------------------------------------------------------- tekenen
-var cv = $('spel'), c = cv.getContext('2d'), BR = 0, HG = 0, DPR = 1, F = 400, HY = 200;
+var cv = $('spel'), lucht = $('lucht'), BR = 0, HG = 0, DPR = 1, F = 400, HY = 200;
+
+// ---------------------------------------------------------------- echte 3D (WebGL, zonder bibliotheek)
+// Alles wordt elk beeld als driehoeken met een eigen normaal opgebouwd: zo krijgt de berg harde vlakken met licht en schaduw.
+var gl = null, prog = null, glBuf = null, uni = {};
+var VA = new Float32Array(10 * 150000), vn = 0, TA = new Float32Array(10 * 9000), tn = 0;
+var OM = 0, mx = 0, my = 0, mz = 0, DOOR = false;      // OM 0: normaal wijst omhoog, 1: weg van het midden (mx,my,mz), 2: geen licht
+var VP = new Float32Array(16);
+function glStart() {
+  try { gl = cv.getContext('webgl', { alpha: true, antialias: true, premultipliedAlpha: false }); } catch (e) { gl = null; }
+  if (!gl) return false;
+  function sh(soort, bron) { var s = gl.createShader(soort); gl.shaderSource(s, bron); gl.compileShader(s); return s; }
+  prog = gl.createProgram();
+  gl.attachShader(prog, sh(gl.VERTEX_SHADER,
+    'attribute vec3 aP;attribute vec3 aN;attribute vec4 aC;uniform mat4 uVP;uniform vec3 uCam;uniform vec3 uL;uniform vec3 uAmb;uniform vec3 uZon;uniform float uK;uniform vec2 uMist;varying vec4 vC;varying float vF;' +
+    'void main(){vec3 p=aP;float dz=max(0.0,p.z-uCam.z);p.y-=uK*dz*dz;float n2=dot(aN,aN);vec3 l=n2<0.01?vec3(1.0):uAmb+uZon*max(dot(aN,uL),0.0);vC=vec4(aC.rgb*l,aC.a);vF=clamp((dz-uMist.x)/(uMist.y-uMist.x),0.0,1.0);gl_Position=uVP*vec4(p,1.0);}'));
+  gl.attachShader(prog, sh(gl.FRAGMENT_SHADER,
+    'precision mediump float;uniform vec3 uMistK;varying vec4 vC;varying float vF;void main(){gl_FragColor=vec4(mix(vC.rgb,uMistK,vF),vC.a*(1.0-vF*vF*vF));}'));
+  gl.linkProgram(prog);
+  if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) { gl = null; return false; }
+  gl.useProgram(prog);
+  ['uVP', 'uCam', 'uL', 'uAmb', 'uZon', 'uK', 'uMist', 'uMistK'].forEach(function (n) { uni[n] = gl.getUniformLocation(prog, n); });
+  glBuf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, glBuf);
+  var aP = gl.getAttribLocation(prog, 'aP'), aN = gl.getAttribLocation(prog, 'aN'), aC = gl.getAttribLocation(prog, 'aC');
+  gl.enableVertexAttribArray(aP); gl.enableVertexAttribArray(aN); gl.enableVertexAttribArray(aC);
+  gl.vertexAttribPointer(aP, 3, gl.FLOAT, false, 40, 0); gl.vertexAttribPointer(aN, 3, gl.FLOAT, false, 40, 12); gl.vertexAttribPointer(aC, 4, gl.FLOAT, false, 40, 24);
+  gl.enable(gl.DEPTH_TEST); gl.clearColor(0, 0, 0, 0);
+  return true;
+}
+function tri(ax, ay, az, bx, by, bz, qx, qy, qz, k, alfa) {
+  var A = DOOR ? TA : VA, n = DOOR ? tn : vn;
+  if ((n + 3) * 10 > A.length) return;
+  var nx = 0, ny = 0, nz = 0;
+  if (OM !== 2) {
+    var ux = bx - ax, uy = by - ay, uz = bz - az, wx = qx - ax, wy = qy - ay, wz = qz - az;
+    nx = uy * wz - uz * wy; ny = uz * wx - ux * wz; nz = ux * wy - uy * wx;
+    var l = Math.sqrt(nx * nx + ny * ny + nz * nz) || 1; nx /= l; ny /= l; nz /= l;
+    var om = OM === 0 ? ny < 0 : (nx * ((ax + bx + qx) / 3 - mx) + ny * ((ay + by + qy) / 3 - my) + nz * ((az + bz + qz) / 3 - mz)) < 0;
+    if (om) { nx = -nx; ny = -ny; nz = -nz; }
+  }
+  var o = n * 10, a = alfa === undefined ? 1 : alfa, r = k[0], g = k[1], b = k[2];
+  A[o] = ax; A[o + 1] = ay; A[o + 2] = az; A[o + 3] = nx; A[o + 4] = ny; A[o + 5] = nz; A[o + 6] = r; A[o + 7] = g; A[o + 8] = b; A[o + 9] = a;
+  A[o + 10] = bx; A[o + 11] = by; A[o + 12] = bz; A[o + 13] = nx; A[o + 14] = ny; A[o + 15] = nz; A[o + 16] = r; A[o + 17] = g; A[o + 18] = b; A[o + 19] = a;
+  A[o + 20] = qx; A[o + 21] = qy; A[o + 22] = qz; A[o + 23] = nx; A[o + 24] = ny; A[o + 25] = nz; A[o + 26] = r; A[o + 27] = g; A[o + 28] = b; A[o + 29] = a;
+  if (DOOR) tn += 3; else vn += 3;
+}
+function vlak(ax, ay, az, bx, by, bz, qx, qy, qz, dx, dy, dz, k, alfa) { tri(ax, ay, az, bx, by, bz, qx, qy, qz, k, alfa); tri(ax, ay, az, qx, qy, qz, dx, dy, dz, k, alfa); }
+// afgeknotte kegel tussen twee punten (r1 = 0 geeft een kegel); dop: 1 = begin, 2 = eind, 3 = beide
+function staaf(x0, y0, z0, x1, y1, z1, r0, r1, n, k, dop, kDop) {
+  var dx = x1 - x0, dy = y1 - y0, dz = z1 - z0, l = Math.sqrt(dx * dx + dy * dy + dz * dz) || 1; dx /= l; dy /= l; dz /= l;
+  var ux, uy, uz;
+  if (Math.abs(dy) > 0.9) { ux = 1; uy = 0; uz = 0; } else { ux = 0; uy = 1; uz = 0; }
+  var wx = dy * uz - dz * uy, wy = dz * ux - dx * uz, wz = dx * uy - dy * ux; l = Math.sqrt(wx * wx + wy * wy + wz * wz) || 1; wx /= l; wy /= l; wz /= l;
+  ux = wy * dz - wz * dy; uy = wz * dx - wx * dz; uz = wx * dy - wy * dx;
+  var cxm = (x0 + x1) / 2, cym = (y0 + y1) / 2, czm = (z0 + z1) / 2;
+  OM = 1; mx = cxm; my = cym; mz = czm;
+  var pc = 1, psn = 0;
+  for (var i = 1; i <= n; i++) {
+    var a = i / n * TAU, c1 = Math.cos(a), s1 = Math.sin(a);
+    var ax = x0 + r0 * (pc * ux + psn * wx), ay = y0 + r0 * (pc * uy + psn * wy), az = z0 + r0 * (pc * uz + psn * wz);
+    var bx = x0 + r0 * (c1 * ux + s1 * wx), by = y0 + r0 * (c1 * uy + s1 * wy), bz = z0 + r0 * (c1 * uz + s1 * wz);
+    var ex = x1 + r1 * (pc * ux + psn * wx), ey = y1 + r1 * (pc * uy + psn * wy), ez = z1 + r1 * (pc * uz + psn * wz);
+    var fx = x1 + r1 * (c1 * ux + s1 * wx), fy = y1 + r1 * (c1 * uy + s1 * wy), fz = z1 + r1 * (c1 * uz + s1 * wz);
+    if (r0 > 0) tri(ax, ay, az, bx, by, bz, fx, fy, fz, k);
+    if (r1 > 0) tri(ax, ay, az, fx, fy, fz, ex, ey, ez, k);
+    if ((dop & 1) && r0 > 0) { mx = x0 + dx * 5; my = y0 + dy * 5; mz = z0 + dz * 5; tri(x0, y0, z0, ax, ay, az, bx, by, bz, kDop || k); mx = cxm; my = cym; mz = czm; }
+    if ((dop & 2) && r1 > 0) { mx = x1 - dx * 5; my = y1 - dy * 5; mz = z1 - dz * 5; tri(x1, y1, z1, ex, ey, ez, fx, fy, fz, kDop || k); mx = cxm; my = cym; mz = czm; }
+    pc = c1; psn = s1;
+  }
+}
+function doos(x, y, z, hx, hy, hz, k) {     // doos om het midden, recht op de assen
+  OM = 1; mx = x; my = y; mz = z;
+  var x0 = x - hx, x1 = x + hx, y0 = y - hy, y1 = y + hy, z0 = z - hz, z1 = z + hz;
+  vlak(x0, y0, z0, x1, y0, z0, x1, y1, z0, x0, y1, z0, k); vlak(x0, y0, z1, x1, y0, z1, x1, y1, z1, x0, y1, z1, k);
+  vlak(x0, y0, z0, x0, y0, z1, x0, y1, z1, x0, y1, z0, k); vlak(x1, y0, z0, x1, y0, z1, x1, y1, z1, x1, y1, z0, k);
+  vlak(x0, y1, z0, x1, y1, z0, x1, y1, z1, x0, y1, z1, k); vlak(x0, y0, z0, x1, y0, z0, x1, y0, z1, x0, y0, z1, k);
+}
+function bol(x, y, z, r, k) { staaf(x, y - r, z, x, y - r * 0.45, z, 0, r * 0.89, 7, k); staaf(x, y - r * 0.45, z, x, y + r * 0.45, z, r * 0.89, r * 0.89, 7, k); staaf(x, y + r * 0.45, z, x, y + r, z, r * 0.89, 0, 7, k); }
+function schaduw(x, y, z, rx, rz, alfa) {
+  DOOR = true; OM = 2; var k = [0.05, 0.16, 0.14], pc = 1, psn = 0;
+  for (var i = 1; i <= 10; i++) { var a = i / 10 * TAU, c1 = Math.cos(a), s1 = Math.sin(a); tri(x, y, z, x + pc * rx, y, z + psn * rz, x + c1 * rx, y, z + s1 * rz, k, alfa); pc = c1; psn = s1; }
+  DOOR = false;
+}
+
+// het landschap: brede piste in een dal, met oevers en berghellingen ernaast
+function oever(d) { var a = Math.abs(d) - HALF; if (a <= 0) return 0; return 70 * (1 - Math.cos(Math.min(a, 420) / 420 * Math.PI)) / 2; }
+function landschap(x, z) {
+  var d = x - cx(z), a = Math.abs(d) - HALF, h = hoogte(z);
+  if (a > 0) {
+    h += oever(d);
+    var ruw = klem((a - 60) / 260, 0, 1);
+    h += ruw * (26 * Math.sin(x * 0.011 + z * 0.0043) + 20 * Math.sin(z * 0.0093 - x * 0.0061));
+    if (a > 380) { var b = a - 380; h += b * 0.42 + b * b * 0.00016; }
+  }
+  return h;
+}
+var KOLOM = [-3800, -2900, -2200, -1700, -1350, -1050, -HALF - 120, -HALF, -HALF * 0.5, 0, HALF * 0.5, HALF, HALF + 120, 1050, 1350, 1700, 2200, 2900, 3800];
+var rijA = new Float32Array(KOLOM.length * 2), rijB = new Float32Array(KOLOM.length * 2);
+var K3 = null, K3donker = null;
+function kleuren3() {
+  if (K3 && K3donker === donker) return K3; K3donker = donker;
+  K3 = donker ? { pisteA: [0.80, 0.87, 0.87], pisteB: [0.75, 0.83, 0.84], oever: [0.70, 0.79, 0.80], berg: [0.56, 0.67, 0.68], boom: [0.07, 0.24, 0.20], boom2: [0.05, 0.18, 0.15], sneeuw: [0.86, 0.92, 0.92], stam: [0.24, 0.18, 0.14], rots: [0.26, 0.33, 0.33],
+      amb: [0.30, 0.42, 0.46], zon: [0.50, 0.58, 0.60], mist: [0.11, 0.30, 0.27] }
+    : { pisteA: [0.98, 0.99, 1.0], pisteB: [0.94, 0.965, 0.98], oever: [0.93, 0.96, 0.98], berg: [0.88, 0.93, 0.96], boom: [0.12, 0.37, 0.31], boom2: [0.09, 0.29, 0.24], sneeuw: [1, 1, 1], stam: [0.36, 0.27, 0.21], rots: [0.44, 0.50, 0.50],
+      amb: [0.54, 0.62, 0.72], zon: [0.50, 0.46, 0.37], mist: [0.80, 0.89, 0.90] };
+  return K3;
+}
+function boom3(x, y, z, h, ver, K) {
+  var r = h * 0.2, zijden = ver ? 4 : 6;
+  if (!ver) staaf(x, y - 4, z, x, y + h * 0.2, z, h * 0.035, h * 0.03, 5, K.stam);
+  for (var i = 0; i < 3; i++) {
+    var yb = y + h * (0.13 + i * 0.25), rr = r * (1 - i * 0.24), ht = h * 0.42;
+    staaf(x, yb, z, x, yb + ht, z, rr, 0, zijden, i % 2 ? K.boom2 : K.boom);
+    if (!ver) staaf(x, yb + ht * 0.5, z, x, yb + ht + 1, z, rr * 0.56, 0, zijden, K.sneeuw);
+    else if (i === 2) staaf(x, yb + ht * 0.4, z, x, yb + ht + 1, z, rr * 0.66, 0, zijden, K.sneeuw);
+  }
+}
+function rots3(x, y, z, s, n, K) {
+  var a = hash(n) - 0.5;
+  staaf(x, y - 6, z, x + 4 * s, y + 24 * s, z, 44 * s, 30 * s, 6, K.rots);
+  staaf(x + 4 * s, y + 24 * s, z, x + 18 * s * a, y + 46 * s, z + 3, 30 * s, 9 * s, 6, [K.rots[0] * 1.15, K.rots[1] * 1.15, K.rots[2] * 1.15]);
+  staaf(x + 18 * s * a, y + 46 * s, z + 3, x + 18 * s * a, y + 53 * s, z + 3, 15 * s, 0, 6, K.sneeuw);
+}
+
+// de snowboarder in 3D: dezelfde gewrichten als in de 2D-versie, nu als ronde staven
+var RS = 1.3;
+function rijder3() {
+  var hurk = klem(R.hurk, 0, 1), g = R.grabNu, been = 0, lp = R.pitch, a;
+  if (g === 'indy') hurk = 0.85; else if (g === 'method') { hurk = 0.6; been = -0.75; } else if (g === 'raket') { hurk = 0.1; been = 0.8; }
+  var heup = 46 - hurk * 16, romp = 30 - hurk * 4;
+  function o(naam, x, y, z) { a = onder(x, y * (heup / 46), z, been); gewricht(naam, a[0], a[1], a[2], lp); }
+  o('neus', 0, 3, 47); o('staart', 0, 3, -47); o('b1', -10, 3, 36); o('b2', 10, 3, 36); o('b3', 10, 3, -36); o('b4', -10, 3, -36);
+  o('voetV', 0, 7, 17); o('voetA', 0, 7, -17); o('knieV', 9, 27, 15); o('knieA', 9, 27, -15);
+  gewricht('heup', 2, heup, 0, lp); gewricht('nek', 3 + hurk * 6, heup + romp, 1, lp);
+  gewricht('schV', 3 + hurk * 6, heup + romp - 4, 12, lp); gewricht('schA', 3 + hurk * 6, heup + romp - 4, -12, lp);
+  gewricht('hoofd', 4 + hurk * 8, heup + romp + 13, 2, lp);
+  var zwaai = R.grond ? Math.sin(spel.tijd * 3) * 2 : 8;
+  var hv = [12, heup + 12 + zwaai, 32], ha = [12, heup + 12 - zwaai, -32];
+  if (g === 'indy') { a = onder(11, 5, 0, been); ha = [a[0], a[1] * (heup / 46) + 3, a[2]]; }
+  if (g === 'method') { a = onder(-11, 5, 10, been); hv = [a[0], a[1], a[2]]; ha = [10, heup + 34, -26]; }
+  if (g === 'raket') { a = onder(4, 5, 36, been); hv = [a[0], a[1], a[2]]; ha = [a[0] - 6, a[1], a[2] - 6]; }
+  if (R.val > 0) { hv = [20, heup + 40, 30]; ha = [-16, heup + 38, -30]; }
+  gewricht('handV', hv[0], hv[1], hv[2], lp); gewricht('handA', ha[0], ha[1], ha[2], lp);
+  function lid(p, q, r0, r1, k) { staaf(J[p].X, J[p].Y, J[p].Z, J[q].X, J[q].Y, J[q].Z, r0 * RS, r1 * RS, 6, k, 3); }
+  // board: zeshoek, bovenkant teal, onderkant donker
+  var bk = [0.18, 0.56, 0.53], bo = [0.09, 0.2, 0.17], vol = ['neus', 'b2', 'b3', 'staart', 'b4', 'b1'], i, p, q, hp = J.heup;
+  var midx = (J.neus.X + J.staart.X) / 2, midy = (J.neus.Y + J.staart.Y) / 2, midz = (J.neus.Z + J.staart.Z) / 2;
+  var nx = hp.X - midx, ny = hp.Y - midy, nz = hp.Z - midz, nl = Math.sqrt(nx * nx + ny * ny + nz * nz) || 1; nx = nx / nl * 3.2; ny = ny / nl * 3.2; nz = nz / nl * 3.2;
+  OM = 1;
+  for (i = 0; i < 6; i++) {
+    p = J[vol[i]]; q = J[vol[(i + 1) % 6]];
+    mx = midx - nx * 40; my = midy - ny * 40; mz = midz - nz * 40; tri(midx + nx, midy + ny, midz + nz, p.X + nx, p.Y + ny, p.Z + nz, q.X + nx, q.Y + ny, q.Z + nz, bk);
+    mx = midx + nx * 40; my = midy + ny * 40; mz = midz + nz * 40; tri(midx - nx, midy - ny, midz - nz, p.X - nx, p.Y - ny, p.Z - nz, q.X - nx, q.Y - ny, q.Z - nz, bo);
+    mx = midx; my = midy; mz = midz; vlak(p.X + nx, p.Y + ny, p.Z + nz, q.X + nx, q.Y + ny, q.Z + nz, q.X - nx, q.Y - ny, q.Z - nz, p.X - nx, p.Y - ny, p.Z - nz, [0.96, 0.94, 0.9]);
+  }
+  var broek = [0.10, 0.22, 0.19], jas = [0.92, 0.36, 0.38], jas2 = [0.78, 0.29, 0.31], huid = [0.96, 0.94, 0.9];
+  lid('voetA', 'knieA', 5.6, 6.4, broek); lid('knieA', 'heup', 6.4, 7.4, broek); lid('voetV', 'knieV', 5.6, 6.4, broek); lid('knieV', 'heup', 6.4, 7.4, broek);
+  lid('heup', 'nek', 10.5, 11.5, jas); lid('schA', 'schV', 6, 6, jas);
+  ['A', 'V'].forEach(function (z) {
+    var s = J['sch' + z], h = J['hand' + z], ex = mix(s.X, h.X, 0.82), ey = mix(s.Y, h.Y, 0.82), ez = mix(s.Z, h.Z, 0.82);
+    staaf(s.X, s.Y, s.Z, ex, ey, ez, 5 * RS, 4.2 * RS, 6, jas2, 1); staaf(ex, ey, ez, h.X, h.Y, h.Z, 4.6 * RS, 4 * RS, 6, huid, 3);
+  });
+  var hf = J.hoofd; bol(hf.X, hf.Y, hf.Z, 10.5 * RS, [0.09, 0.2, 0.17]);
+  staaf(hf.X, hf.Y - 2.2 * RS, hf.Z, hf.X, hf.Y + 2.4 * RS, hf.Z, 10.9 * RS, 10.9 * RS, 7, [1, 0.55, 0.56]);
+}
+
+function mat4mul(o, a, b) { for (var i = 0; i < 4; i++) for (var j = 0; j < 4; j++) o[j * 4 + i] = a[i] * b[j * 4] + a[4 + i] * b[j * 4 + 1] + a[8 + i] * b[j * 4 + 2] + a[12 + i] * b[j * 4 + 3]; return o; }
+var mP = new Float32Array(16), mV = new Float32Array(16), mR = new Float32Array(16), mT = new Float32Array(16);
+var camRol = 0, camFov = 60, oog = { x: 0, y: 0, z: 0 };
+function camera3(dt) {
+  var rijdt = staat === 'spel' || staat === 'vraag' || staat === 'pauze';
+  var vaart = rijdt ? klem((R.v - 700) / 900, 0, 1) : 0.2;
+  var aspect = BR / HG, basis = Math.max(54, 2 * Math.atan(Math.tan(29 * Math.PI / 180) / aspect) * 180 / Math.PI);
+  camFov += (basis + (minderBeweging ? 0 : vaart * 9) - camFov) * Math.min(1, dt * 3);
+  camRol += ((rijdt && !minderBeweging ? -R.lean * 0.16 : 0) - camRol) * Math.min(1, dt * 5);
+  var f = 1 / Math.tan(camFov * Math.PI / 360), nb = 20, vr = 12000;
+  mP.fill(0); mP[0] = f / aspect; mP[5] = f; mP[10] = (vr + nb) / (nb - vr); mP[11] = -1; mP[14] = 2 * vr * nb / (nb - vr);
+  oog.x = cam.x; oog.y = cam.y; oog.z = cam.z;
+  var tx = cam.x + (rijdt ? (R.x - cam.x) * 0.5 : 0), ty = cam.y - CAMH + 70, tz = cam.z + CAMD + 330;
+  var fx = tx - oog.x, fy = ty - oog.y, fz = tz - oog.z, l = Math.sqrt(fx * fx + fy * fy + fz * fz); fx /= l; fy /= l; fz /= l;
+  var sx = fz, sy = 0, sz = -fx; l = Math.sqrt(sx * sx + sz * sz); sx /= l; sz /= l;             // rechts = omhoog × vooruit
+  var ux = fy * sz - fz * sy, uy = fz * sx - fx * sz, uz = fx * sy - fy * sx;
+  mV[0] = sx; mV[1] = ux; mV[2] = -fx; mV[3] = 0; mV[4] = sy; mV[5] = uy; mV[6] = -fy; mV[7] = 0; mV[8] = sz; mV[9] = uz; mV[10] = -fz; mV[11] = 0;
+  mV[12] = -(sx * oog.x + sy * oog.y + sz * oog.z); mV[13] = -(ux * oog.x + uy * oog.y + uz * oog.z); mV[14] = fx * oog.x + fy * oog.y + fz * oog.z; mV[15] = 1;
+  var c0 = Math.cos(camRol), s0 = Math.sin(camRol); mR.fill(0); mR[0] = c0; mR[1] = s0; mR[4] = -s0; mR[5] = c0; mR[10] = 1; mR[15] = 1;
+  mat4mul(mT, mR, mV); mat4mul(VP, mP, mT);
+}
+function schermY(x, y, z) {
+  var dz = Math.max(0, z - oog.z); y -= KROM * dz * dz;
+  var cy = VP[1] * x + VP[5] * y + VP[9] * z + VP[13], cw = VP[3] * x + VP[7] * y + VP[11] * z + VP[15];
+  return (1 - cy / cw) / 2 * HG;
+}
+var laatsteT = 0;
+function teken3(t) {
+  var K = kleuren3(), K2 = donker ? KLEUR.nacht : KLEUR.dag, dt = laatsteT ? Math.min(0.05, t - laatsteT) : 0.016, i, j, n; laatsteT = t;
+  camera3(dt);
+  // lucht en verre bergen op het 2D-doek erachter; de rand is waar de piste uit beeld rolt
+  var rand = HG;
+  for (i = 900; i <= 6000; i += 250) rand = Math.min(rand, schermY(cx(cam.z + i), hoogte(cam.z + i), cam.z + i));
+  c.setTransform(DPR, 0, 0, DPR, 0, 0); tekenAchtergrond(K2, klem(rand + 6, HG * 0.12, HG * 0.7));
+
+  vn = 0; tn = 0; DOOR = false;
+  var i0 = Math.floor(cam.z / STAP), RIJEN = 88, nk = KOLOM.length, A = rijA, B = rijB, tmp;
+  function vulRij(rij, z) { var m = cx(z); for (var q = 0; q < nk; q++) { rij[q * 2] = m + KOLOM[q]; rij[q * 2 + 1] = landschap(m + KOLOM[q], z); } }
+  vulRij(A, (i0 - 2) * STAP);
+  for (i = i0 - 2; i < i0 + RIJEN; i++) {
+    var za = i * STAP, zb = za + STAP; vulRij(B, zb); OM = 0;
+    for (j = 0; j < nk - 1; j++) {
+      var opPiste = j >= 7 && j <= 10, kol = opPiste ? ((i & 1) ? K.pisteA : K.pisteB) : (j < 4 || j > 13) ? K.berg : K.oever;
+      var x1 = A[j * 2], y1 = A[j * 2 + 1], x2 = A[j * 2 + 2], y2 = A[j * 2 + 3], x3 = B[j * 2 + 2], y3 = B[j * 2 + 3], x4 = B[j * 2], y4 = B[j * 2 + 1];
+      if ((i + j) & 1) { tri(x1, y1, za, x2, y2, za, x3, y3, zb, kol); tri(x1, y1, za, x3, y3, zb, x4, y4, zb, kol); }
+      else { tri(x1, y1, za, x2, y2, za, x4, y4, zb, kol); tri(x2, y2, za, x3, y3, zb, x4, y4, zb, kol); }
+    }
+    // pistepaaltjes en bos
+    var m = cx(za), ver = za - cam.z > 2600;
+    if (i % 5 === 0) { var pk = (i % 10 === 0) ? [1, 0.55, 0.56] : [0.18, 0.56, 0.53]; for (n = -1; n <= 1; n += 2) { var pxx = m + n * (HALF + 14), pyy = landschap(pxx, za); staaf(pxx, pyy - 4, za, pxx, pyy + 62, za, 4, 4, 4, pk); } }
+    for (n = 0; n < 6; n++) {
+      var hsh = hash(i * 6 + n); if (hash(i * 13 + n * 7) > (n < 2 ? 0.75 : 0.62)) continue;
+      var kant = n % 2 ? 1 : -1, bx = m + kant * (HALF + 130 + (n < 2 ? hsh * 260 : 300 + hsh * 1700)), bz = za + hash(i * 3 + n) * STAP;
+      boom3(bx, landschap(bx, bz) - 6, bz, 150 + hash(i + n * 31) * 110, ver, K);
+    }
+    tmp = A; A = B; B = tmp;
+  }
+  var zMax = cam.z + RIJEN * STAP;
+  // schansen
+  W.schansen.forEach(function (s) {
+    if (s.z > zMax || s.z + s.len < cam.z) return;
+    var kT = donker ? [0.66, 0.80, 0.80] : [0.86, 0.94, 0.96], kZ = donker ? [0.42, 0.58, 0.58] : [0.62, 0.79, 0.82];
+    for (var q = 0; q < 5; q++) {
+      var t0 = q / 5, t1 = (q + 1) / 5, z0 = s.z + s.len * t0, z1 = s.z + s.len * t1, g0 = hoogte(z0), g1 = hoogte(z1), h0 = g0 + s.h * t0 * t0 + 1, h1 = g1 + s.h * t1 * t1 + 1;
+      OM = 0; vlak(s.x - s.half, h0, z0, s.x + s.half, h0, z0, s.x + s.half, h1, z1, s.x - s.half, h1, z1, kT);
+      OM = 1; mx = s.x; my = g0; mz = z0;
+      vlak(s.x - s.half, g0 - 8, z0, s.x - s.half, h0, z0, s.x - s.half, h1, z1, s.x - s.half, g1 - 8, z1, kZ);
+      vlak(s.x + s.half, g0 - 8, z0, s.x + s.half, h0, z0, s.x + s.half, h1, z1, s.x + s.half, g1 - 8, z1, kZ);
+      if (q === 4) { vlak(s.x - s.half, g1 - 8, z1, s.x + s.half, g1 - 8, z1, s.x + s.half, h1, z1, s.x - s.half, h1, z1, kZ); doos(s.x, h1 + 1, z1 - 4, s.half, 4, 5, [1, 0.55, 0.56]); }
+    }
+  });
+  // rails
+  W.rails.forEach(function (r) {
+    if (r.z0 > zMax || r.z1 < cam.z) return;
+    for (var z = r.z0; z < r.z1; z += 130) {
+      var z2 = Math.min(r.z1, z + 130), ya = hoogte(z) + r.y, yb = hoogte(z2) + r.y;
+      staaf(r.x, ya, z, r.x, yb, z2, 5.5, 5.5, 5, [1, 0.55, 0.56]);
+      staaf(r.x, hoogte(z) - 4, z, r.x, ya - 3, z, 3.5, 3.5, 4, [0.09, 0.2, 0.17]);
+    }
+  });
+  // munten, rotsen, bomen op de piste
+  var kMunt = [0.85, 0.6, 0.15], kMunt2 = [0.97, 0.79, 0.36];
+  W.munten.forEach(function (mt) {
+    if (mt.weg || mt.z > zMax || mt.z < cam.z) return;
+    var hk = t * 3.2 + mt.z * 0.01, ax = Math.cos(hk) * 3.5, az = Math.sin(hk) * 3.5, y = hoogte(mt.z) + mt.y + 6 + Math.sin(t * 3 + mt.z * 0.02) * 3;
+    staaf(mt.x - ax, y, mt.z - az, mt.x + ax, y, mt.z + az, 17, 17, 10, kMunt, 3, kMunt2);
+    if (mt.z - cam.z < 2200) schaduw(mt.x, landschap(mt.x, mt.z) + 2, mt.z, 13, 9, 0.14);
+  });
+  W.rotsen.forEach(function (ro) { if (ro.z > zMax || ro.z < cam.z) return; var gy = landschap(ro.x, ro.z); rots3(ro.x, gy, ro.z, 1, ro.z, K); schaduw(ro.x + 14, gy + 2, ro.z, 58, 36, 0.2); });
+  W.bomen.forEach(function (bm) { if (bm.z > zMax || bm.z < cam.z) return; var gy = landschap(bm.x, bm.z); boom3(bm.x, gy - 4, bm.z, 210, false, K); schaduw(bm.x + 18, gy + 2, bm.z, 60, 38, 0.2); });
+  // berghut: poort over de piste en een hut ernaast
+  W.hutten.forEach(function (h) {
+    if (h.z > zMax || h.z < cam.z) return;
+    var m = cx(h.z), g = hoogte(h.z), hout = [0.42, 0.31, 0.24], hout2 = [0.5, 0.38, 0.29];
+    staaf(m - HALF - 30, g - 6, h.z, m - HALF - 30, g + 300, h.z, 12, 12, 6, hout); staaf(m + HALF + 30, g - 6, h.z, m + HALF + 30, g + 300, h.z, 12, 12, 6, hout);
+    doos(m, g + 262, h.z, HALF + 30, 34, 5, [0.12, 0.37, 0.31]); doos(m, g + 222, h.z, HALF + 30, 6, 6, [1, 0.55, 0.56]);
+    for (var q = -5; q <= 5; q++) { OM = 2; tri(m + q * 110 - 26, g + 216, h.z, m + q * 110 + 26, g + 216, h.z, m + q * 110, g + 170, h.z, q & 1 ? [0.96, 0.94, 0.9] : [0.97, 0.79, 0.36]); }
+    var hx = m + HALF + 330, hy = landschap(hx, h.z + 60);
+    doos(hx, hy + 60, h.z + 60, 130, 70, 100, hout2);
+    OM = 0; vlak(hx - 150, hy + 125, h.z - 60, hx, hy + 215, h.z - 60, hx, hy + 215, h.z + 180, hx - 150, hy + 125, h.z + 180, K.sneeuw); vlak(hx + 150, hy + 125, h.z - 60, hx, hy + 215, h.z - 60, hx, hy + 215, h.z + 180, hx + 150, hy + 125, h.z + 180, K.sneeuw);
+    OM = 1; mx = hx; my = hy; mz = h.z + 60; tri(hx - 150, hy + 125, h.z - 60, hx + 150, hy + 125, h.z - 60, hx, hy + 215, h.z - 60, hout);
+    doos(hx - 50, hy + 70, h.z - 42, 26, 24, 3, [0.97, 0.79, 0.36]); doos(hx + 55, hy + 48, h.z - 42, 26, 46, 3, [0.24, 0.17, 0.13]);
+  });
+  // de rijder met schaduw
+  if (staat !== 'stof' && staat !== 'start') {
+    var gy = grond(R.x, R.z), alt = Math.max(0, R.y - gy);
+    schaduw(R.x + 10 + alt * 0.15, gy + 2.5, R.z, 60 * (1 - klem(alt / 700, 0, 0.5)), 30 * (1 - klem(alt / 700, 0, 0.5)), 0.3 * (1 - klem(alt / 500, 0, 0.6)));
+    if (!(R.veilig > 0 && R.val <= 0 && (t * 10 | 0) % 2)) rijder3();
+  }
+  // sneeuwstof, vonken en vallende sneeuw: vlakjes naar de camera toe
+  DOOR = true; OM = 2;
+  for (i = 0; i < deeltjes.length; i++) {
+    var d = deeltjes[i], a = (1 - d.t / d.leef) * (d.vonk ? 1 : 0.75), r = d.r * (d.vonk ? 0.8 : 1.1), kd = d.vonk ? [0.97, 0.79, 0.36] : [1, 1, 1];
+    tri(d.x - r, d.y - r, d.z, d.x + r, d.y - r, d.z, d.x + r, d.y + r, d.z, kd, a); tri(d.x - r, d.y - r, d.z, d.x + r, d.y + r, d.z, d.x - r, d.y + r, d.z, kd, a);
+  }
+  if (!minderBeweging) {
+    for (i = 0; i < 90; i++) {
+      var fz = hash(i) * 2600, zz = fz + Math.ceil((cam.z + 40 - fz) / 2600) * 2600, val = t * (40 + hash(i + 5) * 50);
+      var fx = cam.x + (hash(i + 11) - 0.5) * 2400, fy = cam.y - 330 + ((hash(i + 23) * 700 - val) % 700 + 700) % 700, fr = 2.2 + hash(i + 3) * 2.4;
+      tri(fx - fr, fy - fr, zz, fx + fr, fy - fr, zz, fx, fy + fr, zz, [1, 1, 1], 0.85);
+    }
+  }
+  DOOR = false;
+
+  gl.viewport(0, 0, cv.width, cv.height); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+  gl.uniformMatrix4fv(uni.uVP, false, VP); gl.uniform3f(uni.uCam, oog.x, oog.y, oog.z);
+  gl.uniform3f(uni.uL, 0.46, 0.76, -0.46); gl.uniform3fv(uni.uAmb, K.amb); gl.uniform3fv(uni.uZon, K.zon);
+  gl.uniform1f(uni.uK, KROM); gl.uniform2f(uni.uMist, 2600, 6000); gl.uniform3fv(uni.uMistK, K.mist);
+  gl.disable(gl.BLEND); gl.depthMask(true);
+  gl.bufferData(gl.ARRAY_BUFFER, VA.subarray(0, vn * 10), gl.DYNAMIC_DRAW); gl.drawArrays(gl.TRIANGLES, 0, vn);
+  gl.enable(gl.BLEND); gl.blendFuncSeparate(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA, gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.depthMask(false);
+  gl.bufferData(gl.ARRAY_BUFFER, TA.subarray(0, tn * 10), gl.DYNAMIC_DRAW); gl.drawArrays(gl.TRIANGLES, 0, tn);
+  gl.depthMask(true);
+}
+
+var c = glStart() ? lucht.getContext('2d') : cv.getContext('2d');      // zonder WebGL tekent het spel in 2D
 function maat() {
   DPR = Math.min(2, window.devicePixelRatio || 1);
   BR = window.innerWidth; HG = window.innerHeight;
   cv.width = Math.round(BR * DPR); cv.height = Math.round(HG * DPR);
+  if (gl) { lucht.width = cv.width; lucht.height = cv.height; }
   F = Math.min(1.0 * BR, 0.8 * HG); HY = HG * 0.23;
 }
 window.addEventListener('resize', maat); maat();
@@ -379,13 +681,13 @@ function meng(a, b, t) { return [mix(a[0], b[0], t), mix(a[1], b[1], t), mix(a[2
 function licht(a, f) { return [klem(a[0] * f, 0, 255), klem(a[1] * f, 0, 255), klem(a[2] * f, 0, 255)]; }
 
 var px = 0, py = 0, ps = 0;
-var KROM = 0.000042, CAMD = 430, CAMH = 235;
+var KROM = 0.000022, CAMD = 540, CAMH = 310;
 function pr(x, y, z) { var dz = z - cam.z; if (dz < 12) dz = 12; ps = F / dz; px = BR / 2 + (x - cam.x) * ps; py = HY - (y - KROM * dz * dz - cam.y) * ps; }
 
 function vierhoek(x1, y1, x2, y2, x3, y3, x4, y4, kleur) { c.fillStyle = kleur; c.beginPath(); c.moveTo(x1, y1); c.lineTo(x2, y2); c.lineTo(x3, y3); c.lineTo(x4, y4); c.closePath(); c.fill(); }
 
-function tekenAchtergrond(K) {
-  var rand = HY + F * 2 * Math.sqrt(CAMH * KROM);           // waar de piste over de rand verdwijnt
+function tekenAchtergrond(K, randVast) {
+  var rand = randVast || HY + F * 2 * Math.sqrt(CAMH * KROM);           // waar de piste over de rand verdwijnt
   var g = c.createLinearGradient(0, 0, 0, rand);
   g.addColorStop(0, rgb(K.lucht1)); g.addColorStop(1, rgb(K.lucht2));
   c.fillStyle = g; c.fillRect(0, 0, BR, HG);
@@ -469,13 +771,15 @@ function tekenHut(o, K) {
 // De snowboarder: een skelet in 3D dat meedraait met yaw (draaien), pitch (flip) en lean (sturen).
 var J = {};
 function gewricht(naam, x, y, z, lijfPitch) {
+  if (gl) { x *= RS; z *= RS; y *= RS; }
   // lean om de lengte-as van het board, dan pitch om heuphoogte, dan yaw
   var cl = Math.cos(R.lean), sl = Math.sin(R.lean);
   var x1 = x * cl + y * sl, y1 = -x * sl + y * cl;
-  var cp = Math.cos(lijfPitch), sp = Math.sin(lijfPitch), yy = y1 - 34;
-  var z2 = z * cp - yy * sp, y2 = 34 + yy * cp + z * sp;
+  var draai = gl ? 34 * RS : 34, cp = Math.cos(lijfPitch), sp = Math.sin(lijfPitch), yy = y1 - draai;
+  var z2 = z * cp - yy * sp, y2 = draai + yy * cp + z * sp;
   var yw = R.yaw + (R.rail ? 0 : 0.5 - R.lean * 0.5), cy = Math.cos(yw), sy = Math.sin(yw);
   var x3 = x1 * cy + z2 * sy, z3 = -x1 * sy + z2 * cy;
+  if (gl) { J[naam] = { X: R.x + x3, Y: R.y + y2 + 2, Z: R.z + z3 }; return; }
   pr(R.x + x3, R.y + y2 + 2, R.z + z3);
   J[naam] = { x: px, y: py, s: ps, d: R.z + z3 };
 }
@@ -527,6 +831,7 @@ function tekenRijder() {
 }
 
 function teken(t) {
+  if (gl) { teken3(t); return; }
   var K = donker ? KLEUR.nacht : KLEUR.dag, i, o, n;
   c.setTransform(DPR, 0, 0, DPR, 0, 0);
   if (schud > 0) c.translate((Math.random() - 0.5) * 14 * schud, (Math.random() - 0.5) * 14 * schud);
@@ -718,7 +1023,7 @@ function stofScherm() {
 }
 function laadSet(id, zetAdres) {
   if (!/^[a-z0-9]+$/.test(id)) { stofScherm(); return; }
-  var s = document.createElement('script'); s.src = 'vragen/' + id + '.js?v=20261212';
+  var s = document.createElement('script'); s.src = 'vragen/' + id + '.js?v=20261212b';
   s.onload = function () {
     if (!window.SNOW_SET || window.SNOW_SET.id !== id || !window.SNOW_SET.vragen.length) { s.onerror(); return; }
     SET = window.SNOW_SET; HOOFDSTUK = '';
