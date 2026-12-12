@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Examentraining · Boekje 1</title>
+<meta name="description" content="Geschiedenis jaar 3 mavo, boekje 1: echte examenvragen uit het centraal examen, één vraag tegelijk.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"></noscript>
+<link rel="stylesheet" href="boekje-2/stijl.css">
+<style>
+.q{scroll-margin-top:20px}
+.q .num{font-family:"Fraunces",serif;font-weight:900;font-size:15px;color:var(--coral-d)}
+.q h3{font-size:20px;margin:4px 0 10px;line-height:1.25}
+.bronref img{display:block;width:100%;max-width:560px;height:auto;border-radius:10px;margin:0 0 8px}.bronref{font-size:14px;background:var(--bg);border:1px dashed var(--line);border-radius:12px;padding:10px 12px;margin-bottom:12px}
+.opts{display:flex;flex-direction:column;gap:.9rem;margin:6px 0 4px}
+.opt{display:flex;gap:12px;align-items:flex-start;border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;cursor:pointer;background:var(--card);transition:border-color .18s var(--ease-out),background .18s var(--ease-out)}
+.opt input{margin-top:3px;width:18px;height:18px;flex:none;accent-color:var(--green)}
+.opt.ok{border-color:var(--ok);background:var(--ok-soft)}
+.opt.bad{border-color:var(--bad);background:var(--bad-soft)}
+.choice{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.choice button{border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 16px;font:inherit;font-weight:700;cursor:pointer;transition:background .18s var(--ease-out),border-color .18s var(--ease-out)}
+.choice button[aria-pressed=true]{background:var(--green);border-color:var(--green);color:#fff}
+.choice button.ok{background:var(--ok);border-color:var(--ok);color:#fff}
+.choice button.bad{background:var(--bad);border-color:var(--bad);color:#fff}
+.nk{margin-top:12px;border-radius:14px;background:color-mix(in srgb,var(--teal) 9%,var(--card));border:1px solid color-mix(in srgb,var(--teal) 30%,var(--line));padding:12px 14px}
+.nk[hidden]{display:none}
+.nk label{display:flex;gap:10px;align-items:flex-start;margin:8px 0;cursor:pointer}
+.nk input{margin-top:3px;width:18px;height:18px;flex:none;accent-color:var(--teal)}
+.fb{margin-top:10px;font-weight:700}
+.fb.ok{color:var(--ok)}.fb.bad{color:var(--bad)}
+@media (prefers-color-scheme:dark){.fb.ok{color:#4fc08d}.fb.bad{color:#ff8a7a}}
+.score{position:sticky;bottom:max(12px,env(safe-area-inset-bottom,0px));z-index:5;background:var(--green-d);color:var(--green-fg);border-radius:16px;padding:12px 16px;display:flex;align-items:center;gap:14px;box-shadow:0 14px 30px -18px rgba(0,0,0,.5)}
+.score .bar{flex:1;height:6px;border-radius:6px;background:rgba(255,255,255,.16);overflow:hidden}
+.score .bar i{display:block;height:100%;width:0;background:var(--coral);transition:width .4s var(--ease-out)}
+.score b{font-variant-numeric:tabular-nums}
+.vnav{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:4px}
+.vnav button{min-width:44px;height:44px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-weight:700;cursor:pointer;transition:background .18s var(--ease-out),border-color .18s var(--ease-out)}
+.vnav button.af{border-color:var(--teal);background:color-mix(in srgb,var(--teal) 14%,var(--card))}
+.vnav button[aria-current=true]{background:var(--green);border-color:var(--green);color:#fff}
+.vnav .alles{margin-left:auto;padding:0 14px;font-weight:600;font-size:14px}
+.een .q{display:none}.een .q.aan{display:block;animation:vin .25s var(--ease-out)}
+@keyframes vin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.een .q.aan{animation:none}}
+.stap{display:flex;justify-content:space-between;gap:10px;margin:16px 0 18px}
+body:not(.eenb) .stap{display:none}
+.bronref figure{margin:0}.bronref .ctx{margin:8px 0 0;font-size:14.5px}
+.exnaam{font-size:13px;color:var(--muted);margin:2px 0 0}
+.mk{display:flex;flex-direction:column;gap:.9rem;margin:6px 0 4px}
+.mk button{display:flex;gap:12px;align-items:flex-start;text-align:left;border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;cursor:pointer;background:var(--card);color:var(--ink);font:inherit;transition:border-color .18s var(--ease-out),background .18s var(--ease-out)}
+.mk button b{flex:none;width:1.4em}
+.mk button.ok{border-color:var(--ok);background:var(--ok-soft)}
+.mk button.bad{border-color:var(--bad);background:var(--bad-soft)}
+.mk button:focus-visible,.vnav button:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.diep{font-size:14px;margin:12px 0 0}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="index.html">Meneer <span>Boersen</span></a>
+  <nav><a class="hide-s" href="boekje-1.html">Boekje 1</a><a href="app.html">Leeromgeving</a><a class="hide-s" href="spotprent.html">Spotprenten</a></nav>
+</div></header>
+<section class="hero"><div class="wrap">
+  <div class="eyebrow">Boekje 1 · examentraining</div>
+  <h1>Oefen met echte examenvragen</h1>
+  <p>Deze vragen stonden echt in het centraal examen. Ze gaan over H3: de sociale kwestie, werken in de fabriek en het kiesrecht. Eén vraag tegelijk. Maak eerst je antwoord, kijk jezelf dan na. Je antwoorden worden bewaard.</p>
+</div></section>
+<svg class="wave" viewBox="0 0 1200 46" preserveAspectRatio="none" aria-hidden="true" style="background:var(--green)"><path d="M0,24 C200,46 400,2 600,20 C800,38 1000,8 1200,26 L1200,46 L0,46 Z"/></svg>
+<div class="wrap" style="padding-top:22px"><div class="vnav" id="vnav" role="group" aria-label="Kies een vraag"></div></div>
+<main class="wrap stack een" id="qs" style="padding-top:12px"><noscript><p>Zet JavaScript aan om de examenvragen te maken.</p></noscript></main>
+<div class="wrap"><div class="stap"><button class="btn ghost" id="vorige">← Vorige</button><button class="btn" id="volgende">Volgende →</button></div></div>
+<div class="wrap"><p class="muted" id="klaar" hidden style="margin:0 0 18px">Dit was de laatste vraag. Je score staat hieronder. Verder oefenen? Onderzoek een prent stap voor stap bij <a href="spotprent.html">Spotprenten</a> of maak een <a href="app.html#toets">oefentoets</a>.</p></div>
+<div class="wrap" style="padding-bottom:24px">
+  <div class="score" role="status"><span>Score</span><div class="bar"><i id="sBar"></i></div><b id="sTxt">0 / 0</b><button class="btn ghost" id="reset" style="color:var(--green-fg);border-color:rgba(255,255,255,.25)">Opnieuw</button></div>
+</div>
+<footer><div class="wrap">Examenvragen: College voor Toetsen en Examens, ongewijzigd overgenomen (vmbo-gl/tl, 2018 tot 2025). Alle prenten zijn publiek domein.</div></footer>
+
+<script src="data/spotprenten.js"></script>
+<script>
+(function(){
+/* De vragen komen uit data/spotprenten.js (veld "examen"): niets dubbel. Nieuwe examenvraag? Zet hem daar bij de prent. */
+var LS="b1-examen-";
+function get(k){try{return localStorage.getItem(LS+k);}catch(e){return null;}}
+function put(k,v){try{localStorage.setItem(LS+k,v);}catch(e){}}
+function esc(t){return String(t).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+var L="ABCD";
+var Q=[];
+(window.SPOTPRENTEN||[]).filter(function(p){return p.examen;}).sort(function(a,b){return a.jaar-b.jaar;}).forEach(function(p){
+  p.examen.forEach(function(e){Q.push({p:p,e:e,id:e.code+"-"+e.nr});});
+});
+function exNaam(e){var c=e.code.split("-");return "Centraal examen "+c[0]+", tijdvak "+c[1]+", vraag "+e.nr+" ("+e.p+(e.p>1?" punten":" punt")+")";}
+var main=document.getElementById("qs");
+main.innerHTML=Q.map(function(x,i){
+  var p=x.p,e=x.e,body;
+  var bron='<div class="bronref"><figure><img src="'+esc(p.img)+'" alt="Spotprent: '+esc(p.titel)+'" width="'+p.formaat[0]+'" height="'+p.formaat[1]+'" loading="lazy" style="max-width:min(100%,'+(p.formaat[1]>p.formaat[0]*1.3?"380px":"560px")+')"><figcaption class="muted" style="font-size:13px">'+esc(p.bronvermelding)+'</figcaption></figure><p class="ctx">'+esc(p.intro)+'</p></div>';
+  if(e.type==="mk"){
+    body='<div class="mk" role="group" aria-label="Kies een antwoord">'+e.opties.map(function(o,j){return '<button data-mk="'+i+'" data-j="'+j+'"><b>'+L[j]+'</b><span>'+esc(o)+'</span></button>';}).join("")+'</div><div class="fb" id="fb'+i+'" aria-live="polite"></div>';
+  }else{
+    body='<textarea data-t="'+i+'" aria-label="Antwoord vraag '+(i+1)+'" placeholder="Schrijf je antwoord zoals op het examen."></textarea><div class="row" style="margin-top:10px"><button class="btn ghost" data-show="'+i+'">Toon nakijkpunten</button></div><div class="nk" id="nk'+i+'" hidden><b>Nakijkpunten</b> <span class="muted" style="font-size:13px">Uit het correctievoorschrift. Vink aan wat je goed had.</span>'+e.cv.map(function(c,j){return '<label><input type="checkbox" data-p="'+i+'-'+j+'"><span>'+esc(c.t)+' ('+c.p+(c.p>1?" punten":" punt")+')</span></label>';}).join("")+'</div>';
+  }
+  return '<section class="card q" id="v'+(i+1)+'"><div class="num">Vraag '+(i+1)+'</div><p class="exnaam">'+esc(exNaam(e))+'</p><h3>'+esc(e.vraag)+'</h3>'+bron+body+'<p class="diep muted">Lastig? <a href="spotprent.html?p='+esc(p.id)+'">Onderzoek deze prent stap voor stap</a> met de Kijkwijzer.</p></section>';
+}).join("");
+
+function pts(i){var e=Q[i].e;return e.type==="mk"?e.p:e.cv.reduce(function(s,c){return s+c.p;},0);}
+function maxPts(){var s=0;Q.forEach(function(_,i){s+=pts(i);});return s;}
+function score(){
+  var s=0;
+  Q.forEach(function(x,i){
+    if(x.e.type==="mk"){if(get("mk-"+x.id)===x.e.antwoord)s+=x.e.p;}
+    else x.e.cv.forEach(function(c,j){if(get("p-"+x.id+"-"+j)==="1")s+=c.p;});
+  });
+  var m=maxPts();document.getElementById("sTxt").textContent=s+" / "+m;document.getElementById("sBar").style.width=(m?s/m*100:0)+"%";
+}
+function toonMk(i){
+  var x=Q[i],v=get("mk-"+x.id);if(!v)return;
+  main.querySelectorAll('[data-mk="'+i+'"]').forEach(function(b){var l=L[+b.dataset.j];b.className=l===x.e.antwoord?"ok":(l===v?"bad":"");b.setAttribute("aria-pressed",String(l===v));});
+  var fb=document.getElementById("fb"+i),ok=v===x.e.antwoord;fb.className="fb "+(ok?"ok":"bad");fb.textContent=ok?"Goed! Antwoord "+x.e.antwoord+" is juist.":"Niet goed. Juiste antwoord: "+x.e.antwoord+".";
+}
+function restore(){
+  main.querySelectorAll("textarea[data-t]").forEach(function(t){var id=Q[+t.dataset.t].id;t.value=get("t-"+id)||"";t.addEventListener("input",function(){put("t-"+id,t.value);});});
+  main.querySelectorAll("[data-p]").forEach(function(c){var a=c.dataset.p.split("-"),i=+a[0],k="p-"+Q[i].id+"-"+a[1];c.checked=get(k)==="1";c.addEventListener("change",function(){put(k,c.checked?"1":"0");score();});});
+  Q.forEach(function(x,i){if(x.e.type==="mk")toonMk(i);else if(get("show-"+x.id))document.getElementById("nk"+i).hidden=false;});
+}
+main.addEventListener("click",function(e){
+  var m=e.target.closest("[data-mk]");if(m){var i=+m.dataset.mk;if(get("mk-"+Q[i].id))return;put("mk-"+Q[i].id,L[+m.dataset.j]);toonMk(i);score();return;}
+  var s=e.target.closest("[data-show]");if(s){var i2=+s.dataset.show;document.getElementById("nk"+i2).hidden=false;put("show-"+Q[i2].id,"1");score();}
+});
+/* één vraag tegelijk; "Alle vragen" zet alles onder elkaar (digibord). #v3 opent vraag 3. */
+var cur=0,alles=false,vnav=document.getElementById("vnav");
+function af(i){var x=Q[i];return x.e.type==="mk"?!!get("mk-"+x.id):!!(get("show-"+x.id)||(get("t-"+x.id)||"").trim());}
+function teken(){
+  vnav.innerHTML=Q.map(function(q,i){return '<button data-v="'+i+'"'+(af(i)?' class="af"':'')+(!alles&&i===cur?' aria-current="true"':'')+' aria-label="Vraag '+(i+1)+(af(i)?', gemaakt':'')+'">'+(i+1)+'</button>';}).join("")+'<button class="alles" data-alles="1" aria-pressed="'+alles+'">'+(alles?"Eén vraag tegelijk":"Alle vragen")+'</button>';
+  main.classList.toggle("een",!alles);document.body.classList.toggle("eenb",!alles);
+  main.querySelectorAll(".q").forEach(function(s,i){s.classList.toggle("aan",i===cur);});
+  document.getElementById("klaar").hidden=alles||cur!==Q.length-1;document.getElementById("vorige").disabled=cur===0;document.getElementById("volgende").disabled=cur===Q.length-1;
+}
+function naar(i,scroll){cur=Math.max(0,Math.min(Q.length-1,i));put("cur",String(cur));teken();
+  if(scroll){var el=alles?document.getElementById("v"+(cur+1)):vnav;el.scrollIntoView({block:"start",behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"});}}
+vnav.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;if(b.dataset.alles){alles=!alles;teken();return;}naar(+b.dataset.v,alles);});
+document.getElementById("vorige").onclick=function(){naar(cur-1,true);};
+document.getElementById("volgende").onclick=function(){naar(cur+1,true);};
+main.addEventListener("click",function(){setTimeout(teken,0);});main.addEventListener("input",function(){setTimeout(teken,0);});
+(function(){var m=/^#v(\d+)$/.exec(location.hash);cur=m?+m[1]-1:+(get("cur")||0);cur=Math.max(0,Math.min(Q.length-1,cur||0));})();
+var rb=document.getElementById("reset"),rz=false;
+rb.onclick=function(){if(!rz){rz=true;rb.textContent="Alles wissen?";setTimeout(function(){rz=false;rb.textContent="Opnieuw";},4000);return;}try{Object.keys(localStorage).forEach(function(k){if(k.indexOf(LS)===0)localStorage.removeItem(k);});}catch(e){}location.reload();};
+restore();score();teken();
+})();
+</script>
+</body>
+</html>

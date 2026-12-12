@@ -1,3 +1,13 @@
+## 2026-12-12 · Boekje 1 (geschiedenis 3 mavo): examentraining met echte examenvragen
+
+- Wat: nieuwe pagina `examentraining.html`, zoals de examentraining van boekje 2. Negen echte vragen uit het centraal examen (vmbo-gl/tl 2018 tot 2025) over H3: sociale kwestie, werken in de fabriek, kiesrecht. Eén vraag tegelijk, met de prent als bron, de context en een link "Onderzoek deze prent stap voor stap" naar de Kijkwijzer.
+- Hoe: de vragen en nakijkpunten komen rechtstreeks uit `data/spotprenten.js` (veld `examen`), dus niets dubbel en niets nieuw verzonnen. Meerkeuze wordt meteen nagekeken; open vragen kijkt de leerling zelf na met de punten uit het correctievoorschrift. Score in punten zoals op het examen (10 punten). Opslag onder de nieuwe sleutel `b1-examen-*`.
+- Keuze: de meerkeuzeopties staan in de volgorde van het examen (A tot D) en worden niet geschud, omdat het de echte examenvraag is.
+- Links: startpagina boekje 1 (stap 3 "Examenvragen" en een link onder het spotprentenblok) en het Oefenmateriaal in de leeromgeving.
+- Getest: Playwright op 375, 820 en 1280 px, licht en donker: meerkeuze nakijken, open vraag met nakijkpunten, score, geen horizontaal scrollen, geen consolefouten. vragencheck, linkcheck en a11ycheck op 0.
+- Nog niet: examenbronnen bij H1, H2 en H4 (Engeland, Nederland, welvaart). Die staan niet op Google Drive; gezocht wordt nog in de OneDrive van de docent.
+- Docent controleren: of deze negen vragen passen bij wat je voor boekje 1 wilt.
+
 ## 2026-12-12 · Toets op maat: na de uitslag meteen een nieuwe oefentoets, met keuze niveau en soort vragen
 
 Wens van Joost: na de starttoets ziet de leerling wat nog beter kan, en maakt dan met één knop een nieuwe oefentoets over die onderwerpen. Eerst kiest de leerling het niveau en het soort vragen.

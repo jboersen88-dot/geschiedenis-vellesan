@@ -144,6 +144,7 @@ Alle andere hoofdstukken (jaar 2 H3 tot en met H6, jaar 3 mavo H3 tot en met H8,
 | **Scroll-verhaal** | `verhaal.html` | Vijf scènes van de crisis naar de welvaart, met cijfers die meelopen. |
 | **Schat het eerst** | `boekje-1.html#cijfers` | Zes schatvragen met een schuif, daarna de echte waarde en uitleg. |
 | **Spotprent analyseren** | `spotprent.html` | 11 prenten met de Kijkwijzer in 4 stappen, hints en AI-feedback per stap. |
+| **Examentraining boekje 1** | `examentraining.html` | De 9 echte examenvragen (CSE 2018–2025) uit `data/spotprenten.js` (veld `examen`), één vraag tegelijk, zelf nakijken met het correctievoorschrift. Opslag `b1-examen-*`. Nieuwe examenvraag: zet hem bij de prent in `data/spotprenten.js`. |
 | **Rondleiding** | `rondleiding/` | Missie Vellesan: QR-speurtocht met mini-games door het gebouw (open dag). |
 
 ### De racemotor (EDU-Racer)
