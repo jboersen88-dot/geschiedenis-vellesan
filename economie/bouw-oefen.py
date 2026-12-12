@@ -135,6 +135,14 @@ def rex(t, pat, new, groepen=False):
 js = open(os.path.join(ECO, "economie.js"), encoding="utf-8").read()
 m = re.search(r"^var RIJK=(.*?);\n(?=var |/\*)", js, re.M | re.S)
 R = jsobj(re.sub(r"/\*.*?\*/", "", m.group(1), flags=re.S))[C["pad"]]
+
+
+def beeld(f, klein=False):
+    """Pad naar een beeld van dit hoofdstuk, vanuit economie/<map>/. Zelfde regel als rSrc in economie.js:
+    met foto:1 in RIJK de AI-illustraties in img/foto/<map>/ (-h en -k wijzen naar dezelfde foto, -k of klein = de -s-versie)."""
+    if not R.get("foto"):
+        return "../img/%s/%s.jpg" % (name, f)
+    return "../img/foto/%s/%s%s.webp" % (name, re.sub(r"-[hk]$", "", f), "-s" if klein or f.endswith("-k") else "")
 assert R["map"] == name, R["map"]
 
 # ---------- data voor de leeromgeving ----------
@@ -211,8 +219,8 @@ s = rex(s, r'<div class="top">.*?</nav>\s*</div>',
         '<div class="ogal">%s</div></div></div></section>\n'
         '<div class="otabs"><div class="owrap"><nav class="tabs" role="tablist">%s</nav></div></div>'
         % (TERUG, TERUG, C["hoofdstuk"], LES, C["eyebrow"], C["nr"], C["kop"][0], C["kop"][1], LES,
-           "".join('<img src="../img/%s/%s.jpg" alt="" loading="lazy">' % (name, b) for b in C["beelden"]), tabs))
-s = rep(s, "</main>", '</main>\n<footer class="ofoot"><div class="owrap"><span>Meneer Boersen · Vellesan College · %s</span><span>Je voortgang wordt op dit apparaat bewaard, in deze browser.</span></div></footer>' % C["eyebrow"])
+           "".join('<img src="%s" alt="" loading="lazy">' % beeld(b, True) for b in C["beelden"]), tabs))
+s = rep(s, "</main>", '</main>\n<footer class="ofoot"><div class="owrap"><span>Meneer Boersen · Vellesan College · %s%s</span><span>Je voortgang wordt op dit apparaat bewaard, in deze browser.</span></div></footer>' % (C["eyebrow"], " · Beelden: AI-illustraties" if R.get("foto") else ""))
 # de uitleg onder de tabbladen staat alleen op het overzicht; in het oefenlab en bij de toetsen is de balk compact en blijft hij staan
 s = rep(s, "<body>", '<body class="ostart">')
 # voortgang uit de leeromgeving (alleen qs/known, nog geen goals) werd niet ingelezen en daarna overschreven: elk object telt
@@ -254,7 +262,7 @@ s = rep(s, "<span>'+d+' van '+n+' leerdoelen</span>", "<span>'+d+' van '+n+' vra
 s = s.replace('textContent=t[0]+" van "+t[1]+" leerdoelen";', 'textContent=t[0]+" van "+t[1]+" vragen";')  # alleen in apps met een hoofdstukkop
 
 # paragraafkaarten op het overzicht: dezelfde foto en kleur als de kaarten op de hoofdstukpagina
-OK = {p["id"]: [R["kleur"][p["id"]][0], "../img/%s/%s.jpg" % (name, R.get("kaart", {}).get(p["id"]) or p["imgs"][0][0]), R["kleur"][p["id"]][1]] for p in pars}
+OK = {p["id"]: [R["kleur"][p["id"]][0], beeld(R.get("kaart", {}).get(p["id"]) or p["imgs"][0][0], True), R["kleur"][p["id"]][1]] for p in pars}
 s = rep(s, "function renderCards(){", "var OK=%s;\nfunction renderCards(){" % json.dumps(OK, ensure_ascii=False))
 s = rep(s, """<div class="band" style="background:linear-gradient(135deg,'+p.c+',color-mix(in srgb,'+p.c+' 70%,#000))"><b>'+p.id+'</b></div>""",
         """<div class="band" style="--c:'+OK[p.id][0]+'"><img src="'+OK[p.id][1]+'" alt="" loading="lazy"><b>'+p.id+'</b></div>""")

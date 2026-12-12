@@ -136,6 +136,8 @@ html:has(body.rijk){scroll-behavior:smooth}
 .rhero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(18,58,48,.55) 0%,rgba(18,58,48,.2) 30%,rgba(18,58,48,.72) 55%,rgba(18,58,48,.9) 80%,var(--green-d) 100%)}
 .rhero-in{position:relative;z-index:2;padding-block:140px 110px;width:100%}
 .rhero h1{font-size:clamp(46px,9vw,112px);font-weight:900;line-height:.92;max-width:11ch;color:var(--green-fg);margin-top:16px}
+/* leesbaar op een lichte foto (vooral de koraalkleurige regel boven de kop op een telefoon) */
+.rhero-in>.eyebrow,.rhero h1,.rhero-in>p{text-shadow:0 1px 16px rgba(6,22,18,.55)}
 .rhero h1 em{font-style:italic;color:var(--coral);font-weight:600}
 .rhero p{font-size:clamp(16px,2vw,19px);max-width:46ch;color:var(--green-mu);margin:22px 0 30px}
 .rscroll{position:absolute;z-index:2;left:50%;bottom:26px;transform:translateX(-50%);width:26px;height:42px;border:2px solid rgba(255,255,255,.4);border-radius:14px}

@@ -1,3 +1,15 @@
+## 2026-12-12 · Hoofdstuk 3 (jaar 3 mavo) met de nieuwe foto's uit Gemini
+
+- **Wat**: hoofdstuk 3 "De bank en jouw geld" had platte icoonplaatjes. Nu staan overal de nieuwe AI-foto's uit Gemini: de hero (een leerling aan de balie van een bank), de vier paragraafkaarten, de beelden per paragraaf, de oefenomgeving, de SE 3.13-pagina, de rij van SE 3.13 en de Leerlab-deur op de jaarpagina. De onderschriften pasten al bij de nieuwe foto's.
+- **Hoe**: een vlag `foto:1` op de `RIJK`-regel van `j3h3`. Dan maakt `rSrc` van `bank-h` de foto `img/foto/j3h3/bank.webp` en van `betalen-k` de kleine versie `betalen-s.webp`. Kaarten en duimnagels laden overal de kleine versie (800 px), de hero en de viewer de grote (1600 px). `bouw-oefen.py` volgt dezelfde regel (functie `beeld`). Andere hoofdstukken kunnen hetzelfde doen zodra hun foto's in `img/foto/<map>/` staan.
+- **Label**: "Beelden: AI-illustraties, gemaakt voor deze site" onderaan het hoofdstuk, de paragrafen en de SE-pagina; "AI-illustraties" in de bronregel van de jaarpagina en de oefenomgeving; de alt-tekst van de hero begint met "AI-illustratie:".
+- **Leesbaarheid**: de tekst in de hero (kleine regel, kop en inleiding) heeft een zachte schaduw, zodat hij ook op een lichte foto goed leesbaar is. Geldt voor alle hoofdstukken.
+- Versie van `economie.js` en `economie.css`: `?v=20261212b`.
+
+Getest: de drie checks op 0; `bouw-oefen.py j3h3` opnieuw gebouwd; browsertest op 375, 820 (donker) en 1280 px van het hoofdstuk, 3.1, 3.3, de SE-pagina, de jaarpagina (start, Informatie, Leerlab), de oefenomgeving, jaar 4 en jaar 2 H2: alle beelden laden, geen horizontaal scrollen, geen consolefouten (alleen Google Drive is vanuit de testomgeving niet bereikbaar). Niet getest op een echte iPad.
+
+Controleren door de docent: of de foto's passen bij hoe je het hoofdstuk uitlegt.
+
 ## 2026-12-12 · Boekje 2: sleutels naast het antwoordenblad gelegd
 
 - Een controle-agent heeft de sleutels van doe-boek H1 (29 vragen met sleutel) en H2 (41) naast het antwoordenblad van de docent gelegd, en oefentoets A (25 vragen, 55 punten) naast de bespreking. Geen enkel verschil. Open vragen zonder vaste sleutel zijn niet woord voor woord vergeleken.
