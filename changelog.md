@@ -1,3 +1,11 @@
+## 2026-12-12 · Boekje 2: examentraining met één vraag tegelijk
+
+- **Examentraining** (`boekje-2/examentraining.html`): je ziet nu één vraag tegelijk, met genummerde knoppen (gemaakte vragen krijgen een kleur) en Vorige/Volgende. "Alle vragen" zet alles onder elkaar, handig op het digibord. De pagina onthoudt bij welke vraag je was (nieuwe sleutel `b2-examen-cur`; bestaande antwoorden blijven staan). Een link als `#v3` opent vraag 3. "Opnieuw" vraagt nu eerst "Alles wissen?".
+- **Bovenbalk op de telefoon** (alle pagina's van boekje 2): "Meneer Boersen" en het menu braken af over twee regels. Nu past het op één regel; de derde menulink staat alleen op iPad en groter.
+- Oefentoets-overzicht: de link "Terug naar de leeromgeving" is makkelijker te tikken.
+
+Getest: examentraining op 375 (donker) en 820 px: vraag maken, volgende, knop 10, alle vragen, herladen, `#v3`, opnieuw; bovenbalk op 375 px op vijf pagina's; de drie checks op 0.
+
 ## 2026-12-12 · Boekje 2: feitencontrole door een vierde controle-agent
 
 Een agent heeft alles wat Claude zelf schreef (doe-boek H4, oefentoets B, nieuwe vragen, bolletjes, cijfers, tijdlijn, korte begrippen) naast het materiaal van de docent gelegd. Geen verzonnen jaartallen of cijfers en geen foute sleutels gevonden. Wel zes kleine punten, nu aangepast:
