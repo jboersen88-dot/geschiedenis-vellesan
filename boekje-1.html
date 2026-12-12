@@ -75,6 +75,17 @@ h1,h2,h3{font-family:"Fraunces",Georgia,serif;letter-spacing:-.015em;text-wrap:b
 
 /* ---------- section scaffolding ---------- */
 section.blk{padding-block:84px}
+.stappen{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:34px}
+@media (max-width:760px){.stappen{grid-template-columns:1fr}}
+.stap{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px 20px 14px}
+.stap h3{font-family:"Fraunces",Georgia,serif;font-size:24px;font-weight:700;line-height:1.1;margin:8px 0 10px}
+.stap a{display:block;padding:12px 0;border-top:1px solid var(--line);text-decoration:none;color:var(--ink);transition:transform .18s var(--ease-out)}
+.stap a:hover{transform:translateX(4px)}
+.stap a b{display:block;font-weight:700;color:var(--green)}
+.stap a span{display:block;font-size:14px;color:var(--muted)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .stap a b{color:#8fd3bf}}
+:root[data-theme="dark"] .stap a b{color:#8fd3bf}
+@media (prefers-reduced-motion:reduce){.stap a{transition:none}}
 .head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:34px}
 .head h2{font-size:clamp(30px,4.6vw,50px);font-weight:700;line-height:1.02;margin-top:10px;max-width:16ch}
 .head p{color:var(--muted);max-width:42ch;margin:0}
@@ -202,6 +213,21 @@ footer .wrap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
         <div class="body"><span class="tag">1874 – 1935</span><h3>De sociale verhoudingen in Nederland</h3><p>De sociale kwestie, het Kinderwetje, vakbonden, kiesrecht, de Eerste Wereldoorlog en de crisis.</p><div class="links"><span>27 dia's</span><span>Quiz</span></div></div></a>
       <a class="chap io" style="--c:#b9d6cb;--d:3" href="app.html#H4"><img src="img/hfst-H4.jpg" alt="Welvaart voor iedereen" loading="lazy"><span class="glare"></span><span class="num">04</span>
         <div class="body"><span class="tag">1940 – nu</span><h3>Welvaart voor iedereen</h3><p>Hongerwinter, Marshallhulp, wederopbouw, de jaren zestig, de oliecrisis en Nederland nu.</p><div class="links"><span>44 dia's</span><span>Doe-boek</span><span>Quiz</span></div></div></a>
+    </div>
+    <div class="stappen io" id="stappen">
+      <div class="stap"><div class="eyebrow">Stap 1 · leren</div><h3>Eerst de stof.</h3>
+        <a href="app.html#les"><b>Dia's en lesstof</b><span>Klik door de les van elk hoofdstuk.</span></a>
+        <a href="app.html#films"><b>Filmpjes</b><span>Kijk de films bij H1 en H2.</span></a>
+        <a href="verhaal.html"><b>Scroll-verhaal</b><span>Van crisis naar welvaart.</span></a></div>
+      <div class="stap"><div class="eyebrow">Stap 2 · oefenen</div><h3>Dan zelf aan de slag.</h3>
+        <a href="app.html#lab"><b>Oefenlab</b><span>Flash cards, quiz, tijdlijn en games.</span></a>
+        <a href="doeboek.html"><b>Doe-boek H4</b><span>48 vragen bij de dia's.</span></a>
+        <a href="filmvragen.html"><b>Filmvragen</b><span>Vragen bij de films van H1 en H2.</span></a>
+        <a href="racer.html"><b>Geschiedenis-Racer</b><span>Race en tank bij met vragen.</span></a></div>
+      <div class="stap"><div class="eyebrow">Stap 3 · test jezelf</div><h3>Klaar voor de toets?</h3>
+        <a href="app.html#toets"><b>Oefentoetsen</b><span>Met klok en nakijken.</span></a>
+        <a href="spotprent.html"><b>Spotprenten</b><span>Zoals op het examen.</span></a>
+        <a href="beeldquiz.html"><b>Beeldquiz</b><span>Welk moment zie je?</span></a></div>
     </div>
   </div>
 </section>
