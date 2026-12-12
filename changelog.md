@@ -1,3 +1,31 @@
+## 2026-12-12 · Geschiedenis 3 mavo, boekje 2 aangevuld: dia's H3 en H4, doe-boek H3, twee oefentoetsen
+
+Joost: van het tweede boekje (Sociale zekerheid en verzorgingsstaat) stond nog weinig op de site. Het materiaal komt van zijn OneDrive.
+
+**Wat er bij is**
+- **Dia's hoofdstuk 3** (65 dia's) en **hoofdstuk 4** (13 dia's), met klikstappen, in de leeromgeving en in de presenteermodus (`presenteer.html?b=2&h=H3` en `H4`). Mappen `slides/SZ3` en `slides/SZ4`.
+- **Doe-boek hoofdstuk 3** online (`boekje-2/doeboek.html?h=3`): 43 vragen in 7 blokken, uit het doe-boek en het antwoordenblad van de docent, met controle en AI-feedback.
+- **Oefentoets A** (`boekje-2/toets.html?t=a`): de oefentoets H1 t/m H4 van de docent, 25 vragen, 55 punten, 60 minuten, met de antwoorden uit zijn bespreking.
+- **Oefentoets B** (`?t=b`): 18 andere vragen bij dezelfde stof, 38 punten, 45 minuten. Door Claude geschreven uit de lesstof van de docent. Er staat bij dat de docent deze nog niet heeft gecontroleerd.
+- De toets: één vraag tegelijk, klok die doorloopt na herladen, overzicht, inleveren, cijfer, punten per deel (keuze, invul, open), per vraag "Juiste antwoord:" en uitleg. Open vragen: AI-nakijker (lesstof SZ) vinkt de nakijkpunten aan, de leerling kan dat aanpassen. Zonder AI: zelf nakijken.
+- Startpagina van boekje 2 en het tabblad Oefentoetsen wijzen nu naar de toetsen. De melding "nog in opbouw" is weg.
+
+**Keuzes**
+- Dia 14 van H4 ("Aan de slag, Feniks-opdrachten") is weggelaten. Alle 65 dia's van H3 staan erop, ook de dia's "Bespreken" met antwoorden, net als bij H1 en H2.
+- Foto's in de dia's zijn gebleven (besluit 1). Ter controle: H4 dia 1 en 3 (WAO-protest), dia 6 (portret Lubbers), dia 10 (demonstratie), dia 11 (bestelbus); H3 foto's uit het boek, affiche 1947, NIX18-poster, schermafbeeldingen SVB en Rijksoverheid (dia 38).
+- De dia's zijn omgezet met LibreOffice, niet met PowerPoint. Lettertypen kunnen iets afwijken.
+- Korte bronfragmenten uit het doe-boek van de docent staan in doe-boek H3. Beelden uit het boek staan er niet in: daar staat "kijk op dia N".
+- Doe-boek H3 gebruikt "Goed of fout". H1 en H2 hebben nog J/O; niet aangepast om bewaarde antwoorden niet te breken.
+- Doe-boek H3 vraag 23: het juiste antwoord B is iets ingekort ("niet via de vakbond" weg) voor de lengteregel.
+- Puntentelling oefentoets (keuze van Claude): meerkeuze 1 punt; meerdere antwoorden 2 punten, bij één fout 1; koppelen, Goed of fout, wie ben ik en invullen een half punt per stuk. Cijfer = punten : maximum × 9 + 1.
+- Nieuwe opslagsleutels: `gv-doeboek-sz-h3` en `gv-toets-sz-v1`. Bestaande sleutels zijn niet veranderd.
+
+**Getest**: de drie checks op 0. Browser op 375 px (licht) en 820 px (donker): startpagina, leeromgeving H3, H4 en Oefentoetsen, presenteermodus H3 en H4, doe-boek H3, beide toetsen van begin tot inleveren en het nakijkscherm. Geen horizontaal scrollen, geen scriptfouten.
+
+**Niet getest**: de AI-nakijker (de Worker is vanuit de bouwomgeving niet bereikbaar; alleen de terugval "zelf nakijken" is gezien). Een echte iPad met Safari. Niet elke klikstap van alle 78 dia's is bekeken.
+
+**Wat de docent moet controleren**: oefentoets B (vragen en antwoorden), de puntentelling, de foto's in de dia's, of de dia's "Bespreken" openbaar mogen, en of de AI-nakijker bij de toets goed nakijkt.
+
 ## 2026-12-11 · Oude films bij hoofdstuk 3 (jaar 3 mavo) weggehaald
 
 Joost: "de oude films mag je eraf halen". De oude instructiefilms Enkelvoudige rente (3.2) en Kredietkosten uitrekenen (3.3) zijn uit de lijst gehaald; daarvoor staan de nieuwe uitlegfilms er. Keuze: Nieuw saldo uitrekenen (3.1) en Samengestelde rente (3.2) blijven staan, omdat daar nog geen nieuwe film voor is. De films zelf staan nog op Drive. Getest: filmlijst SE 3.13 op 375 en 820 px, drie checks op 0.

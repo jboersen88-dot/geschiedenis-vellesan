@@ -76,7 +76,7 @@ index.html                      kaft: kies Economie of Geschiedenis
 
 - **Boekje 1** (`app.html`, ongeveer 205 KB, alles in één bestand): tabs Start, Lesstof, Oefenlab, Oefentoetsen, Oefenmateriaal en Filmpjes. 77 vragen "Kun jij dit beantwoorden?" met voortgangsring, dia-viewer met klikstappen (4 PowerPoints: 21, 9, 27 en 44 dia's), interactieve kijkplaten met bolletjes (`data/galerij.js`), quiz met 130 vragen in twee niveaus (Basis en Uitdaging), toets op maat met AI (32 onderwerpen) en de voortgangscode.
 - **Startpagina boekje 1** (`boekje-1.html`): hero met parallax, hoofdstukkaarten, tijdlijn met een beeld per jaartal en "Schat het eerst" (zes schatvragen met een schuif).
-- **Boekje 2** (`boekje-2/`): `app.html` wordt gebouwd uit de `app.html` van boekje 1 plus `boekje-2/data-bron.py`. Daarnaast de Kijkwijzer en onderzoeksopdrachten, examentraining (11 vragen met bronnen) en de doe-boeken H1 en H2 (51 en 53 vragen, datagestuurd). Dia's in `slides/SZ1` (44) en `slides/SZ2` (35). Hoofdstuk 3 en 4 hebben nog geen PowerPoint.
+- **Boekje 2** (`boekje-2/`): `app.html` wordt gebouwd uit de `app.html` van boekje 1 plus `boekje-2/data-bron.py`. Daarnaast de Kijkwijzer en onderzoeksopdrachten, examentraining (11 vragen met bronnen), de doe-boeken H1, H2 en H3 (51, 53 en 43 vragen, datagestuurd) en twee oefentoetsen met klok (`boekje-2/toets.html?t=a|b`, vragen in `boekje-2/data/oefentoets.js`, opslag `gv-toets-sz-v1`): A is de oefentoets van de docent, B heeft andere vragen. Dia's in `slides/SZ1` (44), `SZ2` (35), `SZ3` (65) en `SZ4` (13). Hoofdstuk 4 heeft nog geen doe-boek.
 - **Boekje 3 en 4**: nog niet gebouwd, wachten op lesstof.
 
 ### 4.2 Economie
@@ -347,7 +347,7 @@ Niet van de website: `app cijfercontrole/`, de drie `n8n …`-mappen, `generals/
 - Economie jaar 3 mavo H3 "De bank en jouw geld" (fase 3) en jaar 4 H5 "Kan de overheid dat regelen?" (fase 4) in de nieuwe opzet.
 - Fase 5: alle overige Economie-hoofdstukken uit de oude Google-opzet halen (jaar 2 H3 tot H6, jaar 3 mavo H4 tot H8, jaar 4 H1 tot H8).
 - Mijn route voor 3 havo/vwo H2 staat er sinds 18 nov (13 leerdoelen, zes rekensoorten in `route.js`); de docent moet de indeling in niveaus en de nieuwe rekenvragen nog nakijken. Geen AI-verdiepingsvraag: de Worker heeft geen lesstof van dit hoofdstuk.
-- Boekje 2: PowerPoints van hoofdstuk 3 en 4, bolletjes voor het plaatje van H3, oefentoetsen.
+- Boekje 2: bolletjes voor het plaatje van H3, een doe-boek voor hoofdstuk 4 (de docent heeft er nog geen), oefentoets B laten controleren door de docent.
 - Boekje 3 en 4 van Geschiedenis.
 - De drie speurtochten een plek geven op de lessite.
 - Recherchebord als onderdeel op de pagina.

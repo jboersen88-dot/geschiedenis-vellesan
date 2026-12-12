@@ -66,17 +66,17 @@ s = s.replace("Van spinnewiel tot supermarkt.", "Van liefdadigheid tot verzorgin
 s = s.replace("Engeland · Nederland · sociale kwestie · welvaart", "Armenzorg · crisis · verzorgingsstaat · toekomst")
 s = s.replace("Boekje 1 · SE 1", "Boekje 2")
 s = re.sub(r"Alles voor het boekje De industriële samenleving op één plek:[^<]*",
-           "Alles voor het boekje Sociale zekerheid en verzorgingsstaat op één plek: leerdoelen om af te vinken, begrippen, een tijdlijn, oorzaak en gevolg, een vraagbank, games, de Kijkwijzer spotprenten, onderzoeksopdrachten en de examentraining. De dia's van hoofdstuk 3 en 4 volgen.", s)
+           "Alles voor het boekje Sociale zekerheid en verzorgingsstaat op één plek: leerdoelen om af te vinken, begrippen, een tijdlijn, oorzaak en gevolg, een vraagbank, games, de Kijkwijzer spotprenten, onderzoeksopdrachten, twee oefentoetsen en de examentraining.", s)
 s = s.replace("De industriële samenleving", "Sociale zekerheid en verzorgingsstaat")
 s = re.sub(r"background-image:url\(https://drive\.google\.com/thumbnail\?id=[^)]*\)", "background-image:url(../img/flow/arbeidsbeurs.jpg)", s, count=1)
 s = s.replace('href="boekje-1.html"', 'href="index.html"')
 
 # oefentoetsen van boekje 1 vervangen door de examentraining van boekje 2
 s = re.sub(r'<div class="row"><a class="btn" href="toets\.html\?t=t1">H1 \+ H2</a><a class="btn" href="toets\.html\?t=t2">H3 \+ H4</a><a class="btn" href="toets\.html\?t=t3">H1 t/m H4</a></div>',
-           '<div class="row"><a class="btn" href="examentraining.html">Start de examentraining</a><a class="btn ghost" href="onderzoek.html">Kijkwijzer en onderzoek</a></div>', s)
-s = s.replace("Maak de toets hier, met klok en automatisch nakijken", "Examentraining: 11 vragen met bronnen")
+           '<div class="row"><a class="btn" href="toets.html?t=a">Oefentoets A · H1 t/m H4</a><a class="btn" href="toets.html?t=b">Oefentoets B · andere vragen</a><a class="btn ghost" href="examentraining.html">Examentraining</a><a class="btn ghost" href="onderzoek.html">Kijkwijzer en onderzoek</a></div>', s)
+s = s.replace("Maak de toets hier, met klok en automatisch nakijken", "Twee oefentoetsen met klok, plus de examentraining")
 s = s.replace("Maak de toets zonder boek en zonder hulp. Meerkeuze wordt direct nagekeken, bij de open vragen krijg je feedback van de AI-nakijker. Werkt ook op de iPad.",
-              "Oefen met examenvragen over alle vier de hoofdstukken. Je antwoorden worden bewaard en je kunt ze vergelijken met de nakijkpunten.")
+              "Maak de toets zonder boek. Keuzevragen worden direct nagekeken. Bij open vragen krijg je feedback van de AI-nakijker, of je kijkt zelf na met de nakijkpunten. Daarna: de examentraining met 11 vragen met bronnen.")
 
 # games die alleen boekje 1-vragen hebben weglaten; kaart en beeldquiz passen bij H2
 s = re.sub(r'<a class="gtile" href="nakijken\.html".*?</a>', "", s, flags=re.S)
@@ -93,7 +93,8 @@ s = re.sub(r'<a class="gtile" href="doeboek\.html".*?</a>', lambda m: "\n       
 s = re.sub(r'<a class="gtile" href="verhaal\.html".*?</a>', "", s, flags=re.S)
 assert s.count("doeboek.html?h=") == 3
 s = s.replace('href="kaart.html"', 'href="../kaart.html"').replace('href="beeldquiz.html"', 'href="../beeldquiz.html"')
-for gone in ["racer.html", "nakijken.html", "toets.html?t="]:
+assert s.count("toets.html?t=") == 2
+for gone in ["racer.html", "nakijken.html", "toets.html?t=t"]:
     assert gone not in s, gone
 
 # lokale paden van de root (scripts, pagina's, data) laten wijzen naar ../ als boekje 2 ze zelf niet heeft
