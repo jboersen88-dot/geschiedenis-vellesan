@@ -1,3 +1,10 @@
+## 2026-12-12 · Leeromgeving en toets: meer ruimte op de telefoon
+
+- **Leeromgeving** (boekje 1 en 2, `app.html`): de groene kop is op de telefoon lager (was 243 px, nu ongeveer 160 px). Er blijft meer scherm over voor de vraag. De regel "Geschiedenis · jaar 3 · mavo" staat alleen nog op iPad en groter.
+- **Oefentoets boekje 2, koppelvraag**: in het keuzemenu staat nu de letter met het begin van de uitleg ("a · Kinderen van zes tot twaalf…"), zodat je op de telefoon niet terug hoeft te scrollen.
+
+Getest: kop op 375 px in boekje 1 en 2; koppelvraag in toets B op 375 en 820 px; de drie checks op 0.
+
 ## 2026-12-12 · Boekje 2: vijf nieuwe beelden met bolletjes en 20 punten van een leerling-controle
 
 - **Vijf nieuwe AI-illustraties** (uit de Gemini-omgeving van de docent, gemaakt door de beelden-draad) in de Lesstof: H3 Marshallhulp en loongolf, H4 vergrijzing, herkeuring en hulp van de buren. Elk met drie bolletjes; teksten en nakijkpunten komen van de dia's (H3 dia 23, 24, 50, 51; H4 dia 4, 5, 8, 9, 10, 13). De oude losse foto's uit boekje 1 bij H3 en H4 zijn daardoor vervangen.
