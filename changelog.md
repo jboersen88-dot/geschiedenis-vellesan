@@ -1,3 +1,13 @@
+## 2026-12-12 · Poederrit: veeg-tricks lukken altijd, trick-knoppen weg op de iPad
+
+- **Nooit meer scheef landen door vegen**: een geveegde trick komt er alleen bij als hij nog voor de landing af kan. Veeg je te laat, dan hoor je een zacht tikje en krijg je één keer de tip "Veeg vroeg in je sprong". Zo kun je wild vegen zonder te vallen.
+- **Hobbeltjes**: op een bobbel ben je heel even los van de grond. Een veeg omhoog gaf daar eerst een mislukte flip. Nu telt een laag hobbeltje als grond: veeg omhoog is dan gewoon springen.
+- **iPad en telefoon**: de knoppen Indy, Method en Flip rechtsonder zijn weg. Daar staat nu een klein geheugensteuntje ("Veeg: ↑ spring · flip, ←→ 360, ↓ grab") boven de knop Spring. Op de laptop blijven alle knoppen en toetsen.
+- Een zacht geluidje bij elke geveegde trick.
+- Versie `?v=20261212i`.
+
+Getest (Chromium, iPad- en iPhone-emulatie, licht en donker): echte veegbewegingen op het scherm, acht combinaties (backflip, 360, 720, grab, cork, dubbele backflip, dubbele cork, vijf vegen achter elkaar): nul keer scheef geland. Vinger links vasthouden in de lucht stuurt bij (ongeveer 200 tot 250 eenheden opzij in een halve seconde). Geen horizontaal scrollen, geen consolefouten, de drie checks op 0. Niet getest op een echte iPad: dat doet de docent.
+
 ## 2026-12-12 · Proef: een hero met diepte (twee lagen uit Gemini)
 
 Nano Banana 3 kan een los voorwerp met doorzichtige achtergrond maken. Daarmee is een proef gebouwd: `economie/proef-diepte.html`. De kamer en het koffertje van Prinsjesdag zijn twee losse lagen (`economie/img/foto/diepte/`). Bij scrollen en bij bewegen van de muis schuift het koffertje iets anders dan de kamer, zodat het beeld diepte krijgt. Bij het openen zoomt de kamer rustig in en komt het koffertje erbij. Alleen `transform` en `opacity`; met "minder beweging" aan staat alles stil.
@@ -26,6 +36,7 @@ Getest: `vragen.py` (240 vragen, alleen bank-2-05 veranderd), de drie checks op 
 - Versie `?v=20261212h`.
 
 Getest (Chromium): veeg-tricks geven nette landingen (cork, backflip, dubbele backflip); vinger rechts in de lucht stuurt bij zonder te draaien; pijltje links in de lucht draait en stuurt; echte veegbewegingen met iPad-emulatie komen aan; geen consolefouten; de drie checks op 0. Niet getest op een echte iPad: dat doet de docent.
+
 ## 2026-12-12 · Edu-Racer H3: gespeeld door een leerling-agent
 
 - **Wat**: een leerling-agent (Sonnet) speelde de Edu-Racer van H3 blind: de 57 korte vragen die je tijdens het racen krijgt, alle 59 rekenvragen en de 10 sorteersets (94 kaartjes). Alles klopte met de sleutel (210 van 210).
