@@ -439,6 +439,7 @@ BANKCSS = r"""/* ---------- toets op maat uit de vragenbank (12 dec 2026) ------
 .tbpar legend{padding:0 6px;font-weight:700;font-size:15px;color:var(--green)}
 .tbpn{display:inline-block;margin-right:6px;padding:1px 8px;border-radius:99px;background:var(--green-2);color:#f6f0e6;font-size:12.5px;font-variant-numeric:tabular-nums}
 .tbcnt{position:absolute;top:-10px;right:14px;padding:0 6px;background:var(--card);font-size:12.5px;font-weight:700;color:var(--teal)}.tbcnt:empty{display:none}
+@media(max-width:900px){.tbcnt{display:none}}
 .tbo{display:flex;align-items:center;gap:12px;min-height:46px;padding:6px 8px;border-radius:12px;cursor:pointer;font-size:15.5px;line-height:1.3}
 .tbo input{flex:none;width:22px;height:22px;margin:0;accent-color:var(--green)}
 .tbo em{margin-left:auto;padding:2px 8px;border-radius:99px;font-style:normal;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--teal);background:color-mix(in srgb,var(--teal) 12%,transparent);white-space:nowrap}
