@@ -1,3 +1,10 @@
+## 2026-12-12 · Boekje 2: startpagina in drie stappen, "Goed of fout" ook in doe-boek H1 en H2
+
+- **Startpagina boekje 2** (`boekje-2/index.html`): na de vier hoofdstukken nu drie stappen, zoals de rest van de site: Stap 1 leren (leeromgeving, Kijkwijzer), Stap 2 oefenen (doe-boeken, Oefenlab, racer, onderzoek), Stap 3 test jezelf (oefentoetsen, examentraining). Daaronder "Waarom werd het te duur?" met drie cijfers van de dia's van H4 (bron erbij) en een tijdlijn van 1854 tot 2012 (jaartallen uit de tijdlijn van de leeromgeving). Op de iPad staan de kaarten nu naast elkaar.
+- **Doe-boek H1 en H2**: stellingen heten nu "Goed of fout" en je kiest Goed of Fout (was J en O). Bij het steunprogramma kies je "Wel steun" of "Geen steun", bij de controleur "Mag" of "Mag niet". De opslag is niet veranderd: bewaarde antwoorden blijven staan (in de opslag staat nog J of O, alleen wat je ziet is anders).
+
+Getest: startpagina op 375, 820 (donker) en 1280 px zonder horizontaal scrollen; doe-boek H2: kiezen, herladen, antwoord blijft staan; de drie checks op 0.
+
 ## 2026-12-12 · Boekje 2: oorzaak en gevolg aangevuld, grotere knoppen, afsluiting doe-boek
 
 - Oefenlab, Oorzaak en gevolg: 4 nieuwe paren voor H3 en 4 voor H4 (uit de boektekst). Nu 27 paren.
