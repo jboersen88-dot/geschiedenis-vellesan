@@ -1,3 +1,12 @@
+## 2026-12-12 · Toets op maat: na de uitslag meteen een nieuwe oefentoets, met keuze niveau en soort vragen
+
+Wens van Joost: na de starttoets ziet de leerling wat nog beter kan, en maakt dan met één knop een nieuwe oefentoets over die onderwerpen. Eerst kiest de leerling het niveau en het soort vragen.
+- Uitslagscherm (onder "Dit moet je nog doen"): een groen paneel "Maak een nieuwe oefentoets over wat je nog moet oefenen". Keuze niveau (1, 2 of 3 sterren, standaard het niveau van de toets) en soort (Gemengd, Meerkeuze, Open vragen, Rekenen). De knop "Maak mijn nieuwe oefentoets" zet meteen een nieuwe toets klaar uit de vragenbank, met vragen die de leerling nog niet had. Die wordt weer nagekeken (meerkeuze en rekenen vast, open vragen met de AI) en daarna staat het paneel er weer. Ging alles goed, dan stelt het paneel alle onderwerpen één niveau hoger voor. "Zelf onderwerpen kiezen" opent de toets op maat.
+- Toets op maat: nieuwe stap 3 "Welke soort vragen?". Meerkeuze telt ook goed/fout en indelen mee; open vragen zijn de uitlegvragen (die bestaan alleen op 3 sterren, dus bij open vragen kan het niveau hoger uitvallen). Heeft een onderwerp geen vragen van die soort, dan krijgt de leerling daar een andere soort vraag; dat staat er dan bij.
+- In de gedeelde motor (`BANKJS` in `bouw-toets.py`), dus voor SE 2 (se56, j4h5, j4h6) en H3 jaar 3 (j3h3). De sleutel `eco-maat-*-v1` is gelijk gebleven (alleen een veld `soort` erbij). De starttoets-links zetten de soort terug op Gemengd.
+- Getest (Playwright, 375 en 820 px, licht en donker): starttoets maken, inleveren, paneel, nieuwe toets met elke soort (rekenen: alleen rekenvragen; meerkeuze: alleen meerkeuze, goed/fout en indelen), daarna weer het paneel; jaar 3 vanaf kant-en-klare toets 1. Geen consolefouten, geen horizontaal scrollen. vragencheck, linkcheck en a11ycheck op 0.
+- Niet getest: het AI-nakijken van open vragen (Worker niet bereikbaar vanuit de testomgeving).
+
 ## 2026-12-12 · Nieuwe uitlegfilms H6 (4 mavo)
 
 - Wat: de vijf nieuwe uitlegfilms die Joost met Claude maakte (project "uitleg films maken") staan bij H6: Van bruto naar netto en Belastbaar inkomen (6.1), Schijventarief box 1, Box 3 en Te betalen belasting (6.2). Elke film heeft een knop naar de passende oefening in de rekentrainer.
