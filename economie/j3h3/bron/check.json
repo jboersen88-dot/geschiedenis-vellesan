@@ -1,0 +1,50 @@
+{
+ "3.1": [
+  "Bij directe ruil ruil je een product tegen een product, zonder geld. Bij indirecte ruil zit er geld tussen: je ruilt een product of dienst voor geld.",
+  "Je fiets ruilen tegen een gitaar.",
+  "Ruilmiddel: je betaalt ermee, bijvoorbeeld je boodschappen. Rekenmiddel: je drukt de waarde van iets uit in geld, bijvoorbeeld prijzen vergelijken. Spaarmiddel: je bewaart geld voor later, bijvoorbeeld voor een scooter.",
+  "Chartaal geld is contant geld: munten en bankbiljetten.",
+  "Giraal geld is geld dat op een betaalrekening staat. Je betaalt ermee met je pinpas of telefoon.",
+  "Lopende rekening en rekening-courant.",
+  "Nee. Geld op een spaarrekening is geen giraal geld, want je kunt er niet direct mee betalen.",
+  "Nieuw saldo = oud saldo + ontvangsten − uitgaven.",
+  "Oud saldo = nieuw saldo − ontvangsten + uitgaven.",
+  "Een creditsaldo is een positief saldo: je staat in de plus. Een debetsaldo is een negatief saldo: je staat rood."
+ ],
+ "3.2": [
+  "Sparen is een deel van je inkomen niet uitgeven.",
+  "Sparen voor een doel, sparen uit voorzorg en sparen voor de rente.",
+  "Het percentage, het bedrag en de tijd.",
+  "Bij een variabele rente kan de bank het percentage op elk moment veranderen, bijvoorbeeld op een gewone spaarrekening. Bij een vaste rente blijft het percentage de afgesproken periode hetzelfde, bijvoorbeeld bij een spaardeposito.",
+  "Een spaardeposito is een spaarrekening waarop je geld een afgesproken tijd vaststaat tegen een vaste rente. Bijvoorbeeld €5.000 voor 5 jaar vastzetten.",
+  "Bij enkelvoudige rente krijg je elk jaar rente over hetzelfde bedrag. De rente telt niet mee voor het jaar erna. Rente = (percentage : 100) × spaarbedrag × aantal jaren.",
+  "Samengestelde rente is rente op rente. De rente komt elk jaar bij je spaargeld en levert daarna zelf ook rente op.",
+  "Groeifactor = (percentage : 100) + 1. Bij 1,8% rente is dat 1,018.",
+  "Eindbedrag = beginbedrag × (groeifactor ^ aantal jaren).",
+  "Dan stijgen de prijzen harder dan je spaargeld groeit. De koopkracht van je spaargeld daalt."
+ ],
+ "3.3": [
+  "Een krediet is een ander woord voor een lening.",
+  "Aflossen is het geleende bedrag terugbetalen. Daarnaast betaal je rente.",
+  "Kredietkosten zijn alles wat je meer terugbetaalt dan je geleend hebt.",
+  "Het geleende bedrag, de rente en de looptijd. Doe je langer over het terugbetalen, dan betaal je langer rente en worden de kredietkosten hoger.",
+  "Kredietkosten = (termijnbedrag × aantal termijnen) − krediet.",
+  "Kredietkosten in procenten = (kredietkosten : krediet) × 100.",
+  "Een tijdelijk geldtekort, een dure aankoop, een onverwachte tegenvaller of een huis.",
+  "Een consumptief krediet is een lening om een consumptiegoed te kopen, zoals een auto of een keuken. Vormen zijn de persoonlijke lening, het doorlopend krediet en het salariskrediet. Ook koop op afbetaling hoort erbij.",
+  "Bij een persoonlijke lening krijg je het bedrag in één keer en betaal je het in een vast aantal maanden terug. Bij een doorlopend krediet spreek je een maximumbedrag af. Wat je hebt afgelost, mag je opnieuw lenen.",
+  "Een hypothecaire lening is een lening om een huis te kopen. Het huis is het onderpand. De rente is lager omdat de bank minder risico loopt: als je niet terugbetaalt, mag de bank het huis verkopen."
+ ],
+ "3.4": [
+  "Het aanbod van geld is het geld dat spaarders op de bank zetten. De vraag naar geld is het geld dat mensen en bedrijven bij de bank willen lenen.",
+  "De bank staat tussen spaarders en leners. Spaarders zetten geld op de bank en de bank mag dat uitlenen. Leners betalen meer rente dan spaarders krijgen. Het verschil is voor de bank.",
+  "Beleggen is geld steken in iets waarvan je verwacht dat het meer waard wordt, bijvoorbeeld aandelen of vastgoed.",
+  "Een aandeel is een stukje van een bedrijf. Je bent voor een klein deel mede-eigenaar. Dividend is het deel van de winst dat het bedrijf uitkeert aan de aandeelhouders.",
+  "Een voordeel is dat een aandeel meer waard kan worden en dat je dividend kunt krijgen. Een nadeel is dat je inleg minder waard kan worden. Je loopt dus risico.",
+  "Winst = (verkoopprijs − aankoopprijs) × aantal aandelen. De winst in procenten is (winst : inleg) × 100.",
+  "Vreemde valuta is geld van een land buiten de eurozone, bijvoorbeeld de Deense kroon of de Poolse zloty.",
+  "Een wisselkoers laat zien hoeveel één euro waard is in vreemd geld. Bijvoorbeeld €1 = 7,39 Deense kronen.",
+  "Euro's naar vreemd geld: euro's × wisselkoers. Vreemd geld terug naar euro's: vreemd geld : wisselkoers.",
+  "Aan het verschil tussen de rente die leners betalen en de rente die spaarders krijgen. Ook aan provisie, de kosten voor een dienst zoals geld wisselen, en aan diensten."
+ ]
+}

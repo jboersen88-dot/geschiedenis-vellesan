@@ -1,0 +1,45 @@
+{
+ "6.1": [
+  "Loonbelasting en premie volksverzekeringen.",
+  "De werkgever houdt de loonheffing in op je brutoloon. Hij draagt die af aan de fiscus (de Belastingdienst).",
+  "Van je brutoloon wordt loonheffing ingehouden. Daardoor houd je minder over.",
+  "Een aanslag is de brief van de Belastingdienst waarin staat hoeveel inkomstenbelasting je moet betalen. Een naheffing krijg je als er te weinig loonheffing is ingehouden: dan moet je bijbetalen.",
+  "Het belastbaar inkomen uit werk en eigen woning. Bijvoorbeeld je loon of de nettowinst van je bedrijf.",
+  "Een bedrag dat je bij je inkomen optelt als je een eigen huis hebt. Het hangt af van de waarde van je huis.",
+  "0,35% van de WOZ-waarde. Je rekent: (0,35 : 100) × WOZ-waarde.",
+  "Kosten die je van je inkomen mag aftrekken. Je belastbaar inkomen wordt lager, dus je betaalt minder belasting. Bijvoorbeeld hypotheekrente, giften aan goede doelen en reiskosten met het openbaar vervoer naar je werk.",
+  "Belastbaar inkomen = inkomen + plusposten − aftrekposten. Plusposten zijn het eigenwoningforfait en de bijtelling."
+ ],
+ "6.2": [
+  "Je belastbaar inkomen wordt over drie schijven verdeeld en elke schijf heeft een eigen percentage. Schijf 1 (t/m €38.400) is 35,8%, schijf 2 (t/m €76.800) is 37,5% en schijf 3 is 49,5%. Je betaalt elk percentage alleen over het deel dat in die schijf zit.",
+  "Stap 1: verdeel het inkomen over de schijven. Stap 2: bereken per schijf (percentage : 100) × het bedrag in die schijf. Stap 3: tel de belasting van de schijven bij elkaar op.",
+  "Het percentage wordt hoger als het inkomen hoger wordt. Wie meer verdient, betaalt in verhouding meer belasting.",
+  "Bij een degressief tarief betaal je in procenten minder belasting als je inkomen hoger wordt. Bij een proportioneel tarief is er één percentage voor alle inkomens (vlaktaks).",
+  "Een korting op het bedrag dat je aan inkomstenbelasting moet betalen. Bijvoorbeeld de algemene heffingskorting (voor iedereen) en de arbeidskorting (voor werkenden).",
+  "Verschuldigde inkomstenbelasting = belasting box 1 + belasting box 3 − heffingskortingen.",
+  "Uit je spaargeld en je beleggingen, min je schulden.",
+  "Het eerste deel van je vermogen, waarover je geen belasting betaalt. Het is €57.000.",
+  "Het percentage dat je volgens de overheid per jaar verdient aan je spaargeld of beleggingen. Het is 1,4% van je belastbaar vermogen.",
+  "Stap 1: vermogen − heffingsvrij vermogen = belastbaar vermogen. Stap 2: (1,4 : 100) × belastbaar vermogen = fictief rendement. Stap 3: (36 : 100) × fictief rendement = belasting box 3.",
+  "Je krijgt geld terug als er te veel loonheffing is ingehouden. Je moet bijbetalen (naheffing) als er te weinig is ingehouden."
+ ],
+ "6.3": [
+  "Actieven hebben betaald werk. Inactieven hebben geen betaald werk en krijgen een uitkering, bijvoorbeeld omdat ze arbeidsongeschikt of werkloos zijn of boven de pensioenleeftijd.",
+  "Actieven staan een deel van hun inkomen af in premies en belasting. Een deel daarvan gaat als uitkering naar de inactieven.",
+  "De verhouding tussen het aantal inactieven en het aantal actieven. Je ziet of er genoeg actieven zijn om de sociale premies te betalen.",
+  "Het aandeel ouderen in de bevolking neemt toe en de gemiddelde leeftijd stijgt.",
+  "Door de vergrijzing krijgen steeds meer mensen AOW. Om de AOW betaalbaar te houden, is de AOW-leeftijd verhoogd.",
+  "De verschillen tussen de inkomens worden in verhouding (in procenten) kleiner.",
+  "De verschillen tussen de inkomens worden in verhouding (in procenten) groter.",
+  "Een maatregel is nivellerend als de lage inkomens er in procenten meer op vooruitgaan (of minder op achteruitgaan) dan de hoge inkomens."
+ ],
+ "6.4": [
+  "Wie veel kan betalen, moet in verhouding ook meer betalen.",
+  "Aan het progressieve tarief: met een hoog inkomen betaal je in procenten meer belasting dan met een laag inkomen.",
+  "Je betaalt omdat je gebruikmaakt van iets wat de overheid levert. Voorbeeld: de motorrijtuigenbelasting, want je gebruikt de wegen.",
+  "Een belasting die je betaalt voor het bezit van iets, of je het nu veel of weinig gebruikt. Voorbeeld: de motorrijtuigenbelasting voor je auto.",
+  "Belasting op personenauto's en motorrijwielen. Je betaalt die in de aanschafprijs van een nieuwe auto.",
+  "Je informeert de overheid opzettelijk verkeerd om minder belasting te betalen, bijvoorbeeld door je aangifte verkeerd in te vullen. Dat heet ook belastingfraude en is strafbaar.",
+  "Het kost de overheid naar schatting €22 miljard per jaar. Anderen kunnen er ook minder zin door krijgen om wel belasting te betalen."
+ ]
+}

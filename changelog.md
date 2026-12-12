@@ -1,3 +1,13 @@
+## 2026-12-12 · Check jezelf: eerst zelf antwoorden, dan nakijken
+
+Joost vond Check jezelf ("Weet ik / Nog niet") een goed idee, maar het voegde zo weinig toe. Nieuw, voor alle hoofdstukken van economie:
+- Per vraag typt de leerling eerst een antwoord (of zegt het hardop). Dan "Bekijk het antwoord": het eigen antwoord staat naast het modelantwoord. Daarna "Had je het goed?" Goed of Nog niet.
+- Nog niet: "Geen probleem", knoppen naar de dia's en het filmpje, en de vraag komt aan het eind van de ronde nog een keer terug. Na de ronde: "Oefen de lastige vragen" (alleen wat nog niet goed ging) of alles opnieuw.
+- Voortgang zit in dezelfde opslag als eerst (`qs` in de sleutel van het hoofdstuk); "Toon alle vragen" werkt zoals voorheen.
+- Antwoorden: 845 modelantwoorden in `economie/<map>/bron/check.json` (24 hoofdstukken), geschreven uit het materiaal op de site (begrippen, quizuitleg, vragenbanken) en voor H5 en H6 jaar 4 ook uit de PowerPoints en werkbladen van 2026. Door drie agents (Sonnet) geschreven; H6 zelf nagelopen. 11 vragen hebben geen antwoord in het materiaal en zijn leeg gelaten; daar toont de site de begrippen uit de vraag of een verwijzing naar de dia's.
+- Controleren door de docent (twijfelgevallen): j2h3 3.2 v4, j3h1 1.1 v3/4/6/14, j3h2 2.2 v2 en 2.4 v5, j3h7 7.1 v8, j3vh2 2.2 v9 (vijf eisen aan geld: het materiaal noemt er vier), j4h1 1.3 v9, j4h3 3.2 v10 zijn leeg; j2h1gl gebruikt begrippen uit andere hoofdstukken van jaar 2 en 3; j4h4 4.4 v6 noemt maar twee manieren; j4h2 2.2 v10 formule rendement aandelen is samengesteld uit twee kaarten.
+- Getest (Playwright, 375 en 820 px, licht en donker): antwoord typen, antwoord bekijken, Nog niet, terugkomende vraag, Goed; steekproef jaar 2 H2, jaar 3 H3, jaar 4 H5. Geen consolefouten, geen horizontaal scrollen. vragencheck, linkcheck, a11ycheck op 0.
+
 ## 2026-12-12 · Terug naar de les vanuit de games, "Verder waar je was" ook voor geschiedenis
 
 Derde stap van het voorstel "Een overzichtelijke lessite".

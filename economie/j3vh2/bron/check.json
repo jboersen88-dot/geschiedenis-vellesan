@@ -1,0 +1,36 @@
+{
+ "2.1": [
+  "Directe ruil is een product of dienst ruilen tegen een ander product of dienst, zonder geld. Bijvoorbeeld je oude fiets ruilen tegen een gitaar.",
+  "De waardebepaling: het is lastig om te bepalen hoeveel het ene product waard is in het andere. Bijvoorbeeld: hoeveel kippen is één kalf waard?",
+  "Indirecte ruil is ruilen met geld als tussenstap: je verkoopt iets voor geld en koopt met dat geld iets anders. Eerste vormen van geld waren zout en schelpen.",
+  "Goud en zilver waren schaars en waardevol, en ze vergaan niet. Ze gaan dus lang mee.",
+  "Een wisselbrief is een bewijs dat je geld of goud hebt ingeleverd. Op een andere plek kreeg je er het geld voor terug. Een koopman hoefde onderweg geen goud mee te nemen, dus hij kon niet worden beroofd van zijn goud.",
+  "Bij de gouden standaard was geld gekoppeld aan de goudvoorraad: tegenover het geld stond goud. In 1971 is dit losgelaten.",
+  "Fiduciair geld is geld dat zijn waarde alleen heeft door vertrouwen. Het materiaal is veel minder waard dan wat erop staat. Een biljet van €50 is papier van een paar cent.",
+  "Ruilmiddel: je betaalt ermee, bijvoorbeeld een broodje. Rekenmiddel: je drukt de waarde uit, bijvoorbeeld prijzen van twee spijkerbroeken vergelijken. Spaarmiddel: je bewaart geld voor later, bijvoorbeeld de helft van je loon op een spaarrekening zetten.",
+  "Je betaalt direct met het geld op je rekening. Je hoeft niet eerst contant geld te halen bij een automaat."
+ ],
+ "2.2": [
+  "Chartaal geld zijn munten en biljetten: tastbaar geld. Giraal geld is het tegoed op een betaalrekening. Dat is niet tastbaar, je betaalt ermee door te pinnen of online.",
+  "De maatschappelijke geldhoeveelheid is al het chartale geld bij gezinnen, bedrijven en overheid plus het girale geld op betaalrekeningen. Spaargeld, deposito's en geld in de kluis van de bank horen er niet bij.",
+  "Spaargeld kun je niet direct gebruiken om mee te betalen. Je moet het eerst overboeken naar je betaalrekening.",
+  "Verandering in procenten = (nieuw − oud) : oud × 100.",
+  "De extrinsieke waarde is de waarde die op het geld staat (de nominale waarde). De intrinsieke waarde is de waarde van het materiaal waarvan het geld gemaakt is. Het papier van een biljet van €500 is ongeveer €0,01 waard.",
+  "Ons geld heeft zijn waarde alleen doordat we erop vertrouwen. Het materiaal is veel minder waard dan wat erop staat.",
+  "Mensen bewaren de goede, zware munten en betalen met de geknipte munten. Daardoor blijft alleen het slechte geld in omloop.",
+  "Ons geld is fiduciair geld: de waarde bestaat doordat iedereen erop vertrouwt. Verdwijnt het vertrouwen, dan verdwijnt de waarde en schieten de prijzen omhoog. Dat is hyperinflatie. In Venezuela kostte een fles water miljoenen bolivar.",
+  "",
+  "Voelen: voelbare inkt en stevig papier. Kijken: houd het biljet tegen het licht, dan zie je het watermerk. Kantelen: het hologram en de zilverstreep bewegen mee."
+ ],
+ "2.3": [
+  "Inflatie is een stijging van het gemiddelde prijspeil, vergeleken met een jaar eerder. Het CBS volgt de prijzen van heel veel producten en berekent het inflatiecijfer.",
+  "Kosteninflatie: bedrijven krijgen hogere kosten en rekenen die door in hun prijs. Bijvoorbeeld energie wordt duurder, dus de bakker verhoogt de broodprijs. Bestedingsinflatie: consumenten willen meer kopen dan bedrijven kunnen maken. Bijvoorbeeld iedereen wil een spelcomputer, dus de prijs gaat omhoog.",
+  "Koopkracht is hoeveel goederen en diensten je kunt kopen met je inkomen.",
+  "Je koopkracht stijgt als je inkomen harder stijgt dan de prijzen. Hij daalt als je inkomen minder stijgt dan de prijzen (of daalt). Hij blijft gelijk als inkomen en prijzen evenveel veranderen.",
+  "Het hangt af van hoe hard je eigen inkomen stijgt vergeleken met de prijzen. Iemand die thuis woont heeft weinig vaste lasten en merkt dus minder van inflatie.",
+  "Indexcijfer = (getal gevraagd jaar : getal basisjaar) × 100. Het basisjaar is 100. Boven de 100 is een stijging, onder de 100 een daling. Bij 94 zijn de prijzen 6% lager.",
+  "Nominaal inkomen is wat je verdient in euro's, zonder rekening te houden met de prijzen. Reëel inkomen is het nominale inkomen gecorrigeerd voor inflatie: wat je er echt mee kunt kopen.",
+  "RIC = (NIC : PIC) × 100. Dat is het indexcijfer van het nominale inkomen gedeeld door dat van de prijzen. Met RIC − 100 zie je hoeveel procent de koopkracht is veranderd.",
+  "Reële rente = rente − inflatie. Je spaargeld verliest koopkracht als de inflatie hoger is dan de spaarrente. Dan stijgen de prijzen harder dan je spaargeld groeit."
+ ]
+}

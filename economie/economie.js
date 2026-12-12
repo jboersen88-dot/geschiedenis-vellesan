@@ -599,7 +599,7 @@ function paragraaf(p,j,n,c,D,x){
   +(x.imgs.length>3?rBeelden(c,x):'')
   +(cards.length?'<section class="rblk'+(films.length||x.imgs.length>3?'':' ralt')+'" id="begrippen"><div class="wrap"><div class="rhead io"><div><div class="eyebrow">Begrippen</div><h2>De woorden van '+x.id+'.</h2></div><p>Tik op een kaart en bedenk eerst zelf wat het betekent. Dan zie je de uitleg.</p></div>'
   +'<div class="rflips io" id="rflips">'+cards.map(function(o,m){return rFlip(o.i,o.c,known[o.i],m);}).join("")+'</div><p class="rbar-tx" id="rknown">'+rKnownTx(nk,cards.length)+'</p></div></section>':'')
-  +'<section class="rblk" id="vragen"><div class="wrap"><div class="rhead io"><div><div class="eyebrow">Check jezelf</div><h2>Wat weet je na '+x.id+'?</h2></div><p>Je krijgt de vragen één voor één. Weet je het antwoord? Tik op <b>Weet ik</b>. Je voortgang telt ook mee in de oefenomgeving.</p></div>'
+  +'<section class="rblk" id="vragen"><div class="wrap"><div class="rhead io"><div><div class="eyebrow">Check jezelf</div><h2>Wat weet je na '+x.id+'?</h2></div><p>Eén vraag tegelijk. Bedenk eerst zelf het antwoord, kijk dan of je het goed had. Wat je nog niet weet, komt terug.</p></div>'
   +'<div class="rcard io" id="rcheck" data-par="'+x.id+'" data-n="'+x.q.length+'"><div class="rbar"><i id="rbar" style="width:'+(d/x.q.length*100)+'%;background:'+k+'"></i></div><p class="rbar-tx" id="rbartx">'+d+' van '+x.q.length+' vragen kun je beantwoorden</p>'
   +'<div class="rone" id="rone"></div><div class="rvragen" id="rvragen" hidden>'+x.q.map(function(q,m){var key=x.id+"-"+m;return '<button class="rvraag'+(qs[key]?" on":"")+'" data-vraag="'+key+'" aria-pressed="'+!!qs[key]+'"><i aria-hidden="true"></i>'+esc(q)+'</button>';}).join("")+'</div>'
   +'<p class="rbar-tx" style="margin:14px 0 0"><button class="rlink-btn" id="rtoon">Toon alle vragen</button></p></div></div></section>'
@@ -624,14 +624,32 @@ function rijkGedrag(D,vast){
   function zet(veld,key,aan){var S=rStaat(D);S.goals=S.goals||{};S[veld]=S[veld]||{};if(aan)S[veld][key]=1;else delete S[veld][key];try{localStorage.setItem(D.key,JSON.stringify(S));}catch(e){}}
   function stand(){var l=document.querySelectorAll("[data-vraag]").length,a=document.querySelectorAll("[data-vraag].on").length;$("rbar").style.width=(a/l*100)+"%";$("rbartx").textContent=a+" van "+l+" vragen kun je beantwoorden";
     var st=document.querySelector('#rsteps a[href="#vragen"]');if(st)st.parentNode.classList.toggle("af",a===l);}
-  /* check jezelf: één vraag tegelijk; begint bij de eerste die nog niet is afgevinkt */
-  var one=$("rone"),alle=document.querySelectorAll("[data-vraag]"),oi=0;
-  function toon(){if(!one)return;var n=alle.length,b=alle[oi];if(!b){one.innerHTML='<div class="rone-klaar"><b>Dat was de laatste.</b><p>'+document.querySelectorAll("[data-vraag].on").length+' van '+n+' vragen weet je. Oefen nu verder in de oefenomgeving.</p><button class="rbtn line" data-one="0">Nog een keer</button></div>';return;}
-    one.innerHTML='<div class="rone-k">Vraag '+(oi+1)+' van '+n+'</div><p class="rone-q">'+b.textContent+'</p><div class="rbtns"><button class="rbtn primary" data-weet="1">Weet ik <span class="arr">✓</span></button><button class="rbtn line" data-weet="0">Nog niet</button></div>'+(b.classList.contains("on")?'<p class="rone-tip">Je had deze al afgevinkt.</p>':'<p class="rone-tip">Twijfel je? Kijk nog eens naar de <a href="#lesstof">dia\'s</a>'+($("films")?' of het <a href="#films">filmpje</a>':'')+'.</p>');}
-  if(one){for(oi=0;oi<alle.length&&alle[oi].classList.contains("on");oi++);if(oi>=alle.length)oi=0;toon();}
+  /* check jezelf (Joost, 12 dec 2026: "voegt in deze vorm weinig toe"): eerst zelf antwoorden, dan het antwoord zien en jezelf nakijken.
+     "Nog niet" wijst naar de uitleg en zet de vraag achteraan in de ronde. Antwoorden uit <map>/bron/check.json; zonder antwoord tonen we de passende begrippen. */
+  var one=$("rone"),alle=document.querySelectorAll("[data-vraag]"),oi=0,rij=[],keer={},fase="vraag",jij="",PX=null;
+  if(one){var pid=$("rcheck").dataset.par;D.pars.forEach(function(y){if(y.id===pid)PX=y;});}
+  function ant(i){var a=PX&&PX.a&&PX.a[i];if(a)return '<p>'+esc(a)+'</p>';
+    var q=(PX?PX.q[i]:"").toLowerCase(),m=(D.cards||[]).filter(function(c){return c[0]===PX.id&&q.indexOf(c[1].toLowerCase())>=0;});
+    if(m.length)return '<ul class="rone-bg">'+m.map(function(c){return '<li><b>'+esc(c[1])+'</b>: '+esc(c[2])+'</li>';}).join("")+'</ul>';
+    return '<p>Zoek het antwoord op in de <a href="#lesstof">dia\'s</a>'+($("films")?' of het <a href="#films">filmpje</a>':'')+'.</p>';}
+  function waar(){return '<a class="rbtn line" href="#lesstof">Kijk in de dia\'s</a>'+($("films")?'<a class="rbtn line" href="#films">Bekijk het filmpje</a>':'');}
+  function ronde(lijst){rij=lijst;oi=0;keer={};fase="vraag";toon();}
+  function toon(){if(!one)return;var n=alle.length,i=rij[oi],b=alle[i];
+    if(b==null){var nog=[].filter.call(alle,function(x){return !x.classList.contains("on");}).map(function(x){return [].indexOf.call(alle,x);});
+      one.innerHTML='<div class="rone-klaar"><b>'+(nog.length?'Klaar met deze ronde.':'Alles goed. Top!')+'</b><p>'+(n-nog.length)+' van '+n+' vragen weet je.'+(nog.length?' Oefen de vragen die nog niet goed gingen nog een keer.':' Ga nu oefenen in de oefenomgeving.')+'</p><div class="rbtns">'+(nog.length?'<button class="rbtn primary" data-ronde="nog">Oefen de '+nog.length+' lastige vragen <span class="arr">→</span></button>':'')+'<button class="rbtn line" data-ronde="alle">Alle vragen opnieuw</button></div></div>';return;}
+    var kop='<div class="rone-k">Vraag '+(oi+1)+' van '+rij.length+(rij.indexOf(i)<oi?' · nog een keer':'')+'</div><p class="rone-q">'+esc(b.textContent)+'</p>';
+    if(fase==="vraag")one.innerHTML=kop+'<label class="rone-l" for="rone-in">Jouw antwoord</label><textarea id="rone-in" class="rone-in" rows="3" placeholder="Typ je antwoord. Of zeg het hardop."></textarea><div class="rbtns"><button class="rbtn primary" data-kijk="1">Bekijk het antwoord <span class="arr">→</span></button></div><p class="rone-tip">Eerst zelf nadenken, dan pas kijken.</p>';
+    else if(fase==="antwoord")one.innerHTML=kop+(jij?'<div class="rone-jij"><span>Jij</span><p>'+esc(jij)+'</p></div>':'')+'<div class="rone-a"><span>Het antwoord</span>'+ant(i)+'</div><p class="rone-vr" id="rone-vr">Had je het goed?</p><div class="rbtns" role="group" aria-labelledby="rone-vr"><button class="rbtn primary" data-weet="1">Goed <span class="arr">✓</span></button><button class="rbtn line" data-weet="0">Nog niet</button></div>';
+    else one.innerHTML=kop+'<div class="rone-nog"><b>Geen probleem.</b><p>Lees de uitleg nog eens. Deze vraag komt '+(keer[i]>1?'terug in de volgende ronde':'straks nog een keer')+'.</p></div><div class="rbtns"><button class="rbtn primary" data-verder="1">Volgende vraag <span class="arr">→</span></button>'+waar()+'</div>';
+    }
+  function focus1(){var t=one&&one.querySelector("textarea,button");if(t)t.focus({preventScroll:true});}
+  if(one){var los=[],wel=[];[].forEach.call(alle,function(x,i){(x.classList.contains("on")?wel:los).push(i);});ronde(los.concat(wel));}
   document.addEventListener("click",function(e){
-    var w=e.target.closest("[data-weet]");if(w){var b=alle[oi],aan=w.dataset.weet==="1";if(b){zet("qs",b.dataset.vraag,aan);b.classList.toggle("on",aan);b.setAttribute("aria-pressed",aan);}oi++;stand();toon();return;}
-    var o=e.target.closest("[data-one]");if(o){oi=+o.dataset.one;toon();return;}
+    if(e.target.closest("[data-kijk]")){var ti=$("rone-in");jij=ti?ti.value.trim():"";fase="antwoord";toon();var kb=one.querySelector("[data-weet]");if(kb)kb.focus({preventScroll:true});return;}
+    var w=e.target.closest("[data-weet]");if(w){var qi=rij[oi],b=alle[qi],aan=w.dataset.weet==="1";if(b){zet("qs",b.dataset.vraag,aan);b.classList.toggle("on",aan);b.setAttribute("aria-pressed",aan);}stand();
+      if(aan){oi++;fase="vraag";}else{keer[qi]=(keer[qi]||0)+1;if(keer[qi]<2)rij.push(qi);fase="nog";}toon();focus1();return;}
+    if(e.target.closest("[data-verder]")){oi++;fase="vraag";toon();focus1();return;}
+    var o=e.target.closest("[data-ronde]");if(o){var L=[];[].forEach.call(alle,function(x,i){if(o.dataset.ronde==="alle"||!x.classList.contains("on"))L.push(i);});ronde(L);focus1();return;}
     if(e.target.closest("#rtoon")){var l=$("rvragen");l.hidden=!l.hidden;one.hidden=!l.hidden;$("rtoon").textContent=l.hidden?"Toon alle vragen":"Eén voor één";return;}
     var kn=e.target.closest("[data-know]");if(kn){var i=kn.dataset.know,S2=rStaat(D),aan2=!(S2.known||{})[i];zet("known",i,aan2);var f=kn.closest(".rflip");f.classList.toggle("known",aan2);kn.classList.toggle("on",aan2);kn.textContent=aan2?"Toch nog oefenen":"✓ Ik wist het";
       var ch=f.querySelector(".rchk");if(aan2&&!ch){f.querySelector(".rflip-f").insertAdjacentHTML("afterbegin",'<span class="rchk">✓ gekend</span>');}else if(!aan2&&ch)ch.remove();

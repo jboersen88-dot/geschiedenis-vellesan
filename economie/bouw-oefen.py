@@ -149,12 +149,19 @@ assert R["map"] == name, R["map"]
 PARS = grab("PARS")
 GOALS, SEL = grab("GOALS", {}), grab("SEL", {}) or {}  # H3: SEL=null
 key = re.search(r'var KEY="([^"]+)"', s).group(1)
+_cj = os.path.join(OUT, "bron", "check.json")
+CHECK = json.load(open(_cj, encoding="utf-8")) if os.path.exists(_cj) else {}
 pars = []
 for p in PARS:
     goals = GOALS.get(p["id"]) or p["g"]
     gi = SEL.get(p["id"]) or list(range(len(goals)))  # zelfde selectie als de app, anders telt de voortgang anders
     imgs = [[os.path.basename(i[0])[:-4], i[1]] for i in p["imgs"]] if p.get("imgs") else C["imgs"][p["id"]]
-    pars.append(dict(id=p["id"], t=p["t"], sum=p["sum"], file=p["file"], x=p.get("x", []), q=p["q"], imgs=imgs, g=[goals[i] for i in gi], gi=gi))
+    px = dict(id=p["id"], t=p["t"], sum=p["sum"], file=p["file"], x=p.get("x", []), q=p["q"], imgs=imgs, g=[goals[i] for i in gi], gi=gi)
+    # antwoorden bij Check jezelf (12 dec 2026): <map>/bron/check.json {"6.1": ["antwoord vraag 1", ...]}, zelfde volgorde als de vragen
+    if CHECK.get(p["id"]):
+        assert len(CHECK[p["id"]]) == len(p["q"]), (p["id"], len(CHECK[p["id"]]), len(p["q"]))
+        px["a"] = CHECK[p["id"]]
+    pars.append(px)
 films = grab("FILMS", [])
 if not films and "filmpar" in C:  # oudere app: de filmpjes staan alleen als kaarten in het tabblad Filmpjes
     for f in re.finditer(r'data-film="([^"]+)".*?<div class="eyebrow">([^<]*)</div><h3>([^<]*)</h3><p[^>]*>([^<]*)</p>.*?data-golab="(\w+)"(?: data-mode="(\w+)")?>([^<]*)</button>', s):
