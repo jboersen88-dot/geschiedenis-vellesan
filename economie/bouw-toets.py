@@ -676,6 +676,7 @@ app.addEventListener("submit",function(e){if(e.target.id!=="tpf")return;e.preven
 HOME += PERS.replace("__PKEY__", _P["key"] if _P else "").replace("__PURL__", _P["map"] if _P else "").replace("__PPRE__", _P["pre"] if _P else "")
 PAGER = r"""/* ---------- één vraag tegelijk: Vorige, Volgende en een overzicht van alle vragen met Inleveren ---------- */
 function pqs(){return [].slice.call(app.querySelectorAll(".card.q"));}
+function pOpen(){return pqs().filter(function(c){return pAf(c)!=="af";}).length;}
 function pAf(c){var v=[].slice.call(c.querySelectorAll("input.num,textarea[data-o]")),g=[].slice.call(c.querySelectorAll(".opts,.stepper")),n=v.length+g.length,
   k=v.filter(function(x){return x.value.trim();}).length+g.filter(function(x){return x.querySelector('[aria-checked=true],[aria-pressed=true]');}).length;
   return !n||k===n?"af":k?"half":"";}
@@ -694,7 +695,7 @@ function pOvz(){var qs=pqs(),o=document.getElementById("tovz"),m=missing(),cur0=
   qs.forEach(function(c){c.classList.remove("toon");});var u=document.querySelector(".tuitleg");if(u)u.hidden=true;
   var d=document.getElementById("tdeel");if(d)d.textContent="Overzicht";document.body.classList.add("ovz-open");
   o.querySelector(".tovz-grid").innerHTML=qs.map(function(c,j){var s=pAf(c);return '<button type="button" class="tq '+s+(j===cur0?" hier":"")+'" data-pq="'+j+'" aria-label="Vraag '+(j+1)+(s==="af"?", beantwoord":s==="half"?", half beantwoord":", nog niet beantwoord")+'">'+(j+1)+'</button>';}).join("");
-  o.querySelector(".tovz-st").textContent=m?"Je hebt nog "+m+" antwoord"+(m>1?"en":"")+" open. Tik op een vraag om hem te maken.":"Je hebt alles beantwoord. Kijk het nog eens na, of lever in.";
+  var vn=pOpen();o.querySelector(".tovz-st").textContent=m?(vn?"Nog niet af: "+vn+" van de "+qs.length+" vragen. Tik op een vraag om hem te maken.":"Er staat nog een antwoord open. Tik op een vraag om hem na te kijken."):"Je hebt alles beantwoord. Kijk het nog eens na, of lever in.";
   o.hidden=false;window.scrollTo(0,0);o.focus({preventScroll:true});}
 app.addEventListener("click",function(e){if(!cur||!st[cur]||st[cur].done)return;
   var t=e.target.closest("#pv,#pvo,#pnr,[data-pq],#pterug");if(!t)return;var p=+st[cur].pos||0;
@@ -823,7 +824,19 @@ s = rep(s, "app.innerHTML=h;prog();clearInterval(timer);tick();timer=setInterval
         "app.innerHTML=h;document.body.classList.add(\"examen\");pager();prog();clearInterval(timer);tick();timer=setInterval(tick,1000);")
 s = rep(s, "function finish(){clearInterval(timer);", "function finish(){document.body.classList.remove(\"examen\",\"ovz-open\");clearInterval(timer);if(st[cur]&&!st[cur].done)st[cur].af=Date.now();")
 # melding bij inleveren (taalfout 'vraagen' uit het sjabloon)
-s = rep(s, '"Je hebt "+miss+" vraag"+(miss>1?"en":"")+" nog niet beantwoord. Toch inleveren?"', '"Je hebt nog "+miss+" antwoord"+(miss>1?"en":"")+" open. Toch inleveren?"')
+s = rep(s, '"Je hebt "+miss+" vraag"+(miss>1?"en":"")+" nog niet beantwoord. Toch inleveren?"', '(pqs().length&&pOpen()?"Nog niet af: "+pOpen()+" van de "+pqs().length+" vragen. Toch inleveren?":"Er staat nog een antwoord open. Toch inleveren?")')
+
+# donkere modus: kleine gekleurde tekst (labels, cijfer, meldingen) kreeg contrast van ongeveer 3:1. Lichtere tinten, alleen voor tekst.
+_i = s.index("</style>")
+s = s[:_i] + """/* tekstkleuren met genoeg contrast in licht en donker (12 dec 2026) */
+:root{--berry-t:#c2484d;--bad-t:#c0392b;--ok-t:#1d8a5a;--teal-t:#2f8f86}
+:root[data-theme=dark]{--berry-t:#ff8d90;--bad-t:#ff8a80;--ok-t:#6fd39b;--teal-t:#5cc4b9}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--berry-t:#ff8d90;--bad-t:#ff8a80;--ok-t:#6fd39b;--teal-t:#5cc4b9}}
+.eyebrow,.pk .go,.q .n,.tnu,.tster,.tbezig,#tpm{color:var(--berry-t)}
+.bar .t.low,.grade.bad,.leeg,.tbfout{color:var(--bad-t)}
+.pk.af .tnr,.tcijfer{color:var(--ok-t)}
+.tbcnt,.tbo em{color:var(--teal-t)}
+""" + s[_i:]
 
 # ---------- controle ----------
 for gone in ["Geschiedenis", "gv-toets", "HF[", "data/toetsen.js"]:
