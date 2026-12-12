@@ -157,6 +157,17 @@ h2.klein{font-family:var(--letter);font-size:13px;font-weight:800;letter-spacing
   .smal-weg{display:none}
   .paneel{padding:22px 18px 20px;border-radius:22px}
 }
+/* trick-kompas: in de lucht zie je welke veeg welke trick geeft */
+#kompas,#railTik{position:absolute;left:50%;pointer-events:none;opacity:0;transition:opacity .2s ease}
+#kompas{top:58%;width:min(340px,86vw);height:min(300px,46vh);transform:translate(-50%,-50%)}
+#kompas.zie,#railTik.zie{opacity:1}
+#kompas span{position:absolute;display:flex;align-items:center;gap:5px;padding:6px 11px;border-radius:999px;background:var(--knop);color:var(--knop-tekst);font-weight:800;font-size:14px;box-shadow:0 4px 14px rgba(23,51,44,.14);white-space:nowrap}
+#kompas i{font-style:normal;color:var(--teal);font-size:17px}
+.k-op{left:50%;top:0;transform:translateX(-50%)}
+.k-lo{left:4%;top:16%}.k-ro{right:4%;top:16%}
+.k-l{left:0;top:50%;transform:translateY(-50%)}.k-r{right:0;top:50%;transform:translateY(-50%)}
+.k-neer{left:50%;bottom:0;transform:translateX(-50%)}
+#railTik{top:30%;transform:translateX(-50%);padding:9px 16px;border-radius:14px;background:var(--koraal);color:#3d1214;font-weight:800;font-size:16px}
 /* iPad en telefoon: tricks doe je met vegen, dus geen trick-knoppen maar een kort geheugensteuntje */
 .veeg-hint{display:none}
 @media (pointer:coarse){

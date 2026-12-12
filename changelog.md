@@ -1,3 +1,14 @@
+## 2026-12-12 · Poederrit: meteen grinden op de skilift, één tik eraf, trick-pijlen in de lucht
+
+- **Skilift**: kom je na een sprong bij de liftkabel, dan grind je meteen. De kabel vangt je ruim op (ook net ernaast of net eronder). Op de kabel of een rail is één tik op het scherm genoeg om eraf te springen; van de kabel spring je extra hoog. De kabel waar je net vanaf sprong, vangt je niet opnieuw. Onder en na de kabel staan minder bomen, zodat je vrij landt.
+- **Trick-pijlen**: op de iPad verschijnen in een sprong pijlen rond je snowboarder: ↑ Backflip, ↖ ↗ Cork, ← → 360, ↓ Grab. Zo zie je welke veeg welke trick geeft. Op een rail of de kabel staat "Tik om eraf te springen".
+- **Nieuwe veeg**: schuin omhoog is een cork (flip en 360 tegelijk). Op het geheugensteuntje rechtsonder staat de cork erbij.
+- **Landen**: een geveegde trick die bij de landing nog niet af is, maakt het spel af (bijna klaar) of zet je recht neer (de trick telt dan niet). Het spel kijkt ook naar een bult vlak voor je. Zo val je nooit door vegen.
+- Dubbele tip op de rail weggehaald (de tekst "Tik om eraf te springen" staat er al).
+- Versie `?v=20261212j`.
+
+Getest (Chromium, iPad- en iPhone-emulatie, licht en donker): vier keer naar de skilift gereden (recht, 70 en 100 naast de kabel, met en zonder extra sprong): elke keer meteen grinden, en met één tik eraf. Zes rondes van acht veegcombinaties op iPad en telefoon: nul keer gevallen. Trick-pijlen verschijnen in de sprong. Geen consolefouten, geen horizontaal scrollen, de drie checks op 0. Niet getest op een echte iPad.
+
 ## 2026-12-12 · H3: de verbeteringen van vandaag nagelopen door een nieuwe leerling-agent
 
 - **Wat**: een nieuwe leerling-agent (Sonnet) maakte blind alleen de vragen die vandaag zijn aangepast: 27 opgaven uit de vier oefentoetsen, 3 vragen uit de vragenbank, 7 onderdelen van het Oefenlab en 13 uit de Edu-Racer (197 antwoordvakken). Alle 152 gesloten antwoorden klopten en de 45 open antwoorden kwamen overeen met het nakijkmodel. De verbeteringen werken dus. Wat de agent nog onduidelijk vond, is aangepast:
