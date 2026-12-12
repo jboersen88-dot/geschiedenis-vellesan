@@ -1,3 +1,13 @@
+## 2026-12-12 · H6 (4 mavo): studiekosten eruit, bijtelling blijft
+
+Keuze van de docent (12 dec): studiekosten zijn sinds 2022 geen aftrekpost meer, dus ze gaan uit het oefenmateriaal. De bijtelling blijft, zoals in zijn dia's en werkbladen van 2026.
+- Vragenbank H6 (`vb6a.py`): belastbaar-1-06 rekent nu met reiskosten voor het openbaar vervoer in plaats van studiekosten; de opgaven "Alle bedragen van ..." (3 sterren) hebben geen studiekosten meer (wel giften en reiskosten); de stelling over studiekosten is vervangen door een over reiskosten. Tip bij het onderwerp aangepast.
+- Rekentrainer (`reken.js`): de sommen met 3 sterren hebben geen studiekosten meer.
+- Uitleg in klikstappen "Belastbaar inkomen" (Sophie): zonder studiekosten. Aftrekposten €8.040, belastbaar inkomen €46.444.
+- Alle nieuwe bedragen twee keer nagerekend (door het script en met de hand: belastbaar-1-06, 3-02, 3-03 en de uitleg van Sophie).
+
+Getest: de drie checks op 0; browsertest 375 en 820 px, licht en donker, geen consolefouten; in de rekentrainer en de oefenomgeving komt het woord studiekosten niet meer voor. Let op: de werkbladen van de docent zelf (Drive) noemen nog studiekosten.
+
 ## 2026-12-12 · Poederrit: meteen grinden op de skilift, één tik eraf, trick-pijlen in de lucht
 
 - **Skilift**: kom je na een sprong bij de liftkabel, dan grind je meteen. De kabel vangt je ruim op (ook net ernaast of net eronder). Op de kabel of een rail is één tik op het scherm genoeg om eraf te springen; van de kabel spring je extra hoog. De kabel waar je net vanaf sprong, vangt je niet opnieuw. Onder en na de kabel staan minder bomen, zodat je vrij landt.

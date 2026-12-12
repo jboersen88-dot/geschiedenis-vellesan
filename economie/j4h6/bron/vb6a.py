@@ -279,19 +279,19 @@ def belastbaar1(b):
     p = ps[5]
     I = kies(lambda: trek(r, 30000, 48000, 100), BEKEND)
     BT = kies(lambda: trek(r, 2800, 6800, 100), BEKEND)
-    ST = kies(lambda: trek(r, 600, 1800, 50), BEKEND)
+    OV = kies(lambda: trek(r, 600, 1800, 50), BEKEND)
     G = trek(r, 100, 600, 50)
-    A = ST + G
+    A = OV + G
     B = heel(I + BT - A)
     b.reken("belastbaar", 1, "%s heeft een auto van de zaak" % p.n, [
         deel("a", "Bereken de aftrekposten van %s samen." % p.n, [bedrag(A, "Aftrekposten samen")],
-             ["De aftrekposten zijn de studiekosten en de giften.", "%s + %s = %s" % (g(ST), g(G), ek(A))]),
+             ["De aftrekposten zijn de reiskosten met het openbaar vervoer en de giften.", "%s + %s = %s" % (g(OV), g(G), ek(A))]),
         deel("b", "Bereken het belastbaar inkomen van %s." % p.n, [bedrag(B, "Belastbaar inkomen")],
              ["Inkomen: %s" % ek(I), "Pluspost: bijtelling %s" % ek(BT), "Aftrekposten: %s" % ek(A), SCHEMA,
               "%s + %s − %s = %s" % (g(I), g(BT), g(A), ek(B))])],
         tekst="%s woont in een huurhuis. %s rijdt in een auto van de zaak. Die gebruikt %s ook privé. In de tabel staan de bedragen voor %s aangifte van dit jaar."
               % (p.n, p.Hij, p.hij, p.zijn),
-        tabel=[["Post", "Bedrag"], ["Loon en vakantiegeld", ek(I)], ["Bijtelling auto van de zaak", ek(BT)], ["Studiekosten", ek(ST)], ["Giften aan goede doelen", ek(G)]])
+        tabel=[["Post", "Bedrag"], ["Loon en vakantiegeld", ek(I)], ["Bijtelling auto van de zaak", ek(BT)], ["Reiskosten openbaar vervoer naar het werk", ek(OV)], ["Giften aan goede doelen", ek(G)]])
 
 
 # ------------------------------------------------------------------ belastbaar inkomen, 2 sterren: het hele schema
@@ -360,7 +360,8 @@ def belastbaar2(b):
             tekst=tekst.strip(), tabel=tabel)
 
 
-# ------------------------------------------------------------------ belastbaar inkomen, 3 sterren: 13e maand, bijtelling, studiekosten, en wat er verandert
+# ------------------------------------------------------------------ belastbaar inkomen, 3 sterren: 13e maand, bijtelling, en wat er verandert
+# Studiekosten zijn sinds 2022 geen aftrekpost meer; de docent koos op 12 dec 2026: studiekosten eruit, bijtelling blijft.
 BIJTELLING = [12, 13, 14, 16, 22]   # percentages uit de werkbladen; het percentage staat altijd in de vraag
 
 
@@ -369,9 +370,9 @@ def belastbaar3(b):
     ps = mensen(6131, 6)
     lonen, woz, schuld, autos, rentes, bijt, studies = set(), set(), set(), set(), set(), set(), set()
 
-    # soort 1: het hele schema met een 13e maand, een auto van de zaak en studiekosten per maand
+    # soort 1: het hele schema met een 13e maand, een auto van de zaak, giften en reiskosten
     for i, p in enumerate(ps[:3]):
-        auto, studie, giften, ov = i != 1, i != 0, i != 1, i == 1
+        auto, studie, giften, ov = i != 1, False, i != 1, i != 0
         m = kies(lambda: trek(r, 2850, 4650, 25), BEKEND, lonen)
         J = 12 * m
         V = procent(VAK, J)
@@ -591,11 +592,11 @@ def belastbaar_begrip(b):
     st = kies(lambda: trek(r, 80, 220, 10), {x for x in range(80, 230, 10) if 12 * x in BEKEND})
     b.gf("belastbaar", 3, [("Een 13e maand maakt het belastbaar inkomen hoger.", True),
                            ("Als de WOZ-waarde van je huis stijgt, wordt je belastbaar inkomen lager.", False),
-                           ("Studiekosten van %s per maand zijn een aftrekpost van %s per jaar." % (ek(st), ek(12 * st)), True),
+                           ("Reiskosten met het openbaar vervoer naar je werk maken je belastbaar inkomen lager.", True),
                            ("Wie minder hypotheekrente betaalt, krijgt een lager belastbaar inkomen.", False)],
          ["Een 13e maand is extra loon. Het inkomen wordt hoger.",
           "Een hogere WOZ-waarde geeft een hoger eigenwoningforfait. Dat tel je op. Het belastbaar inkomen wordt hoger.",
-          "Studiekosten: 12 × %s = %s per jaar." % (g(st), ek(12 * st)),
+          "Reiskosten met het openbaar vervoer naar je werk zijn een aftrekpost. Die trek je af.",
           "Minder hypotheekrente betekent minder aftrek. Het belastbaar inkomen wordt hoger."],
          tekst="Bij elke stelling blijft de rest gelijk.")
     p = q[2]
