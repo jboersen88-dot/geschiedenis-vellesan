@@ -86,8 +86,8 @@ for _n in (3, 4, 5, 6):
 # SE 3.13 (H3 jaar 3 mavo, 12 dec 2026): onder de kant-en-klare oefentoetsen een toets op maat uit de vragenbank j3h3/vragenbank.json
 CONFIG["j3h3"]["img"] = "../img/foto/j3h3/toets"
 CONFIG["j3h3"]["bank"] = dict(maps=["j3h3"], terug2=("../h.html?p=jaar-3%2Fmavo%2Fse-3-13-h3#oefenen", "Terug naar SE 3.13"), koppel={
-    "geld": ["ruil", "functies", "soorten"], "saldo": ["saldo"], "sparen": ["motief", "spaarvorm"], "rente": ["enkel", "samen", "inflatie"],
-    "lenen": ["lenen", "kosten", "vormen"], "bank": ["bank", "beleggen", "aandeel", "valuta"]})
+    "geld": ["ruil", "functies", "soorten"], "saldo": ["saldo", "terug"], "sparen": ["motief", "spaarvorm", "rentehoogte"], "rente": ["enkel", "samen", "inflatie"],
+    "lenen": ["lenen", "kosten", "kredpct", "vormen", "hypo"], "bank": ["bank", "verdient", "beleggen", "afweging", "aandeel", "aandpct", "valuta", "provisie"]})
 # oefen-SE's van 4 mavo: één toets over alle hoofdstukken van het SE (se56 = H5 + H6 + H7 van 3 mavo)
 CONFIG["se56"] = dict(titel="Oefen-SE · Economie jaar 4 mavo · SE 2 · H5 en H6", key="eco-se56-toets-v1", bron="se56/bron", data="se56/bron/toetsen.json",
                       lab="../h.html?p=jaar-4%2Fse-h5-en-h6#oefenen", opg="Opgave", rek="Opgaven", terug=("../h.html?p=jaar-4%2Fse-h5-en-h6", "Terug naar het SE"))
