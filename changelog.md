@@ -1,3 +1,15 @@
+## 2026-12-12 · Oefenlab H3 (jaar 3 mavo): nagelopen door een leerling-agent
+
+- **Wat**: een leerling-agent (Sonnet) maakte blind de 49 quizvragen, de 6 sorteeropdrachten en 18 sommen uit de Rekentrainer van H3, en las de 41 begrippen na. Alles klopte met de sleutel: 88 van 88 en 18 van 18.
+- **Verbeterd** (`j3h3/bron/lesapp.py` en `reken.js`):
+  - Quiz: foute antwoorden die op het goede antwoord leken, zijn vervangen ("Wisselmiddel" en "Betaalmiddel" lijken op ruilmiddel; "Kredietsaldo" lijkt op creditsaldo; "Een voorschot op je salaris" bij salariskrediet). "Je rekent een broodje af" werd "Je betaalt een broodje": het woord "rekent" zette leerlingen op het verkeerde been.
+  - Sorteren: "Spaardeposito" bij enkelvoudige of samengestelde rente was niet eenduidig; nu "Rente over alleen het beginbedrag". "Een broodje afrekenen" werd "Een broodje betalen".
+  - Begrippen: enkelvoudige rente, samengestelde rente (met uitleg van het teken ^) en kredietkosten hebben nu een voorbeeld met getallen in plaats van alleen de formule; vraag en aanbod van geld hebben een echt voorbeeld; "Een bank kopen" werd "Een zitbank kopen".
+  - Rekentrainer: bij wisselen staat "De bank rekent geen kosten"; "Betaalverzoek van een vriend" (bij) werd "Geld terug van een vriend"; bij aandelen "winst of verlies".
+- De Edu-Racer H3 gebruikt dezelfde quiz en is opnieuw gebouwd.
+
+Getest: `lesapp.py`, `maak-lesapp.py j3h3`, `bouw-oefen.py j3h3` en `bouw-racer.py j3h3` gebouwd; de drie checks op 0; oefenomgeving, hoofdstukpagina en racer op 375 px (licht) en 820 px (donker): de nieuwe teksten staan erin, geen horizontaal scrollen, geen consolefouten (alleen Google Drive is vanuit de testomgeving niet bereikbaar). Niet getest op een echte iPad.
+
 ## 2026-12-12 · Boekje 1: vijf nieuwe platen met bolletjes bij H2 en H3
 
 - Vijf AI-illustraties uit de Gemini-omgeving van de docent (gemaakt door de beelden-draad, `img/flow/b1-*.jpg`) in de Lesstof van boekje 1: bij H2 de pottenbakkerij (nijverheid) en de lampenfabriek, bij H3 kinderen in de fabriek, de staking voor het hek en de rij met bonnen. Elk met drie bolletjes; teksten en nakijkpunten komen van de dia's (H2 dia 4, 5, 8; H3 dia 4, 7 t/m 10, 14 t/m 16). H2 heeft nu 5 platen (was 3), H3 ook 5 (was 2). Label "AI-illustratie" staat erbij.

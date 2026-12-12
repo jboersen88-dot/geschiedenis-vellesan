@@ -183,7 +183,7 @@
     {"hoofdstuk": "3.2", "links": "Enkelvoudige rente", "rechts": "Samengestelde rente",
      "uitleg": {"links": "Enkelvoudige rente: elk jaar rente over hetzelfde bedrag.", "rechts": "Samengestelde rente: rente op rente. De rente komt elk jaar bij je spaargeld."},
      "uit": [{"lesapp": 2}],
-     "zonder": ["Spaardeposito", "Rente per jaar × aantal jaren"],
+     "zonder": ["Rente per jaar × aantal jaren"],
      "extra": [{"tekst": "De rente telt niet mee voor het jaar erna", "bak": "links"},
                {"tekst": "(percentage : 100) × spaarbedrag × aantal jaren", "bak": "links"},
                {"tekst": "Beginbedrag × (groeifactor ^ aantal jaren)", "bak": "rechts"},
