@@ -269,14 +269,20 @@
       "v": "Bereken het begrotingssaldo in miljard euro. Typ een min-teken bij een tekort.",
       "velden": [
        {
-        "type": "num",
-        "ans": [
-         -16
-        ],
+        "type": "open",
         "p": 1,
-        "eenh": "",
-        "tol": 0.5,
-        "label": "Saldo (miljard euro)"
+        "label": "Berekening en antwoord: saldo (miljard euro)",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Het Rijk verwacht €408 miljard aan inkomsten en €424 miljard aan uitgaven. Bereken het begrotingssaldo in miljard euro. Typ een min-teken bij een tekort. Schrijf de berekening en het antwoord op.",
+        "model": "Inkomsten − uitgaven = 408 − 424 = −16: een tekort van €16 miljard.",
+        "g": [
+         {
+          "t": "het juiste antwoord: -16, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1
        }
       ],
       "uitw": [
@@ -288,14 +294,20 @@
       "v": "Hoeveel miljoen euro is dat tekort?",
       "velden": [
        {
-        "type": "num",
-        "ans": [
-         16000
-        ],
+        "type": "open",
         "p": 1,
-        "eenh": "",
-        "tol": 0.5,
-        "label": "Tekort (miljoen euro)"
+        "label": "Berekening en antwoord: tekort (miljoen euro)",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Het Rijk verwacht €408 miljard aan inkomsten en €424 miljard aan uitgaven. Hoeveel miljoen euro is dat tekort? Schrijf de berekening en het antwoord op.",
+        "model": "16 × 1.000 = 16.000 miljoen.",
+        "g": [
+         {
+          "t": "het juiste antwoord: 16.000, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1
        }
       ],
       "uitw": [
@@ -307,14 +319,20 @@
       "v": "Van de uitgaven gaat €106 miljard naar de zorg. Bereken hoeveel procent dat is. Rond af op 1 decimaal.",
       "velden": [
        {
-        "type": "num",
-        "ans": [
-         25
-        ],
+        "type": "open",
         "p": 1,
-        "eenh": "%",
-        "tol": 0.05,
-        "label": "Zorg"
+        "label": "Berekening en antwoord: zorg",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Het Rijk verwacht €408 miljard aan inkomsten en €424 miljard aan uitgaven. Van de uitgaven gaat €106 miljard naar de zorg. Bereken hoeveel procent dat is. Rond af op 1 decimaal. Schrijf de berekening en het antwoord op.",
+        "model": "(deel : geheel) × 100 = (106 : 424) × 100 = 25,0%",
+        "g": [
+         {
+          "t": "het juiste antwoord: 25,0%, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1
        }
       ],
       "uitw": [
@@ -475,14 +493,20 @@
       "v": "Jamal verdiende €3.000 bruto per maand en wordt werkloos. Zijn WW-uitkering is 75% van zijn laatste loon. Bereken zijn uitkering per maand.",
       "velden": [
        {
-        "type": "num",
-        "ans": [
-         2250
-        ],
+        "type": "open",
         "p": 1,
-        "eenh": "€",
-        "tol": 0.5,
-        "label": "WW per maand"
+        "label": "Berekening en antwoord: wW per maand",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Jamal verdiende €3.000 bruto per maand en wordt werkloos. Zijn WW-uitkering is 75% van zijn laatste loon. Bereken zijn uitkering per maand. Schrijf de berekening en het antwoord op.",
+        "model": "(75 : 100) × 3.000 = €2.250",
+        "g": [
+         {
+          "t": "het juiste antwoord: €2.250,00 (een paar cent verschil door afronden is ook goed), met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1
        }
       ],
       "uitw": [
@@ -530,14 +554,20 @@
       "v": "Schrijf eerst de formule op. Bereken daarna het belastbaar inkomen.",
       "velden": [
        {
-        "type": "num",
-        "ans": [
-         74000
-        ],
+        "type": "open",
         "p": 1,
-        "eenh": "€",
-        "tol": 0.5,
-        "label": "Belastbaar inkomen"
+        "label": "Berekening en antwoord: belastbaar inkomen",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Sven verdient €76.200 loon. Eigenwoningforfait: €1.500. Hypotheekrente: €3.700. Schijf 1 loopt t/m €38.400 (35,8%). Schijf 2 loopt van €38.400 t/m €76.800 (37,5%). Schrijf eerst de formule op. Bereken daarna het belastbaar inkomen. Schrijf de berekening en het antwoord op.",
+        "model": "Belastbaar inkomen = inkomsten + eigenwoningforfait − aftrekposten 76.200 + 1.500 − 3.700 = €74.000",
+        "g": [
+         {
+          "t": "het juiste antwoord: €74.000,00 (een paar cent verschil door afronden is ook goed), met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1
        }
       ],
       "uitw": [
@@ -550,24 +580,24 @@
       "v": "Bereken de belasting in schijf 1 en in schijf 2. Rond elke schijf naar beneden af op hele euro's.",
       "velden": [
        {
-        "type": "num",
-        "ans": [
-         13747
+        "type": "open",
+        "p": 2,
+        "label": "Berekening en antwoord: schijf 1 en schijf 2",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Sven verdient €76.200 loon. Eigenwoningforfait: €1.500. Hypotheekrente: €3.700. Schijf 1 loopt t/m €38.400 (35,8%). Schijf 2 loopt van €38.400 t/m €76.800 (37,5%). Bereken de belasting in schijf 1 en in schijf 2. Rond elke schijf naar beneden af op hele euro's. Schrijf de berekening en het antwoord op.",
+        "model": "Schijf 1: (35,8 : 100) × 38.400 = 13.747,20 → €13.747 In schijf 2: 74.000 − 38.400 = €35.600 Schijf 2: (37,5 : 100) × 35.600 = €13.350",
+        "g": [
+         {
+          "t": "het juiste antwoord voor schijf 1: €13.747,00 (een paar cent verschil door afronden is ook goed), met een berekening",
+          "p": 1
+         },
+         {
+          "t": "het juiste antwoord voor schijf 2: €13.350,00 (een paar cent verschil door afronden is ook goed), met een berekening",
+          "p": 1
+         }
         ],
-        "p": 1,
-        "eenh": "€",
-        "tol": 0.5,
-        "label": "Schijf 1"
-       },
-       {
-        "type": "num",
-        "ans": [
-         13350
-        ],
-        "p": 1,
-        "eenh": "€",
-        "tol": 0.5,
-        "label": "Schijf 2"
+        "h": [],
+        "een": 1
        }
       ],
       "uitw": [
@@ -581,14 +611,20 @@
       "v": "Sven heeft €2.500 aan heffingskortingen. In box 3 betaalt hij niets. Bereken de verschuldigde inkomstenbelasting.",
       "velden": [
        {
-        "type": "num",
-        "ans": [
-         24597
-        ],
+        "type": "open",
         "p": 1,
-        "eenh": "€",
-        "tol": 0.5,
-        "label": "Te betalen"
+        "label": "Berekening en antwoord: te betalen",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Sven verdient €76.200 loon. Eigenwoningforfait: €1.500. Hypotheekrente: €3.700. Schijf 1 loopt t/m €38.400 (35,8%). Schijf 2 loopt van €38.400 t/m €76.800 (37,5%). Sven heeft €2.500 aan heffingskortingen. In box 3 betaalt hij niets. Bereken de verschuldigde inkomstenbelasting. Schrijf de berekening en het antwoord op.",
+        "model": "Box 1: 13.747 + 13.350 = 27.097. Totaal: 27.097 + 0 − 2.500 = €24.597",
+        "g": [
+         {
+          "t": "het juiste antwoord: €24.597,00 (een paar cent verschil door afronden is ook goed), met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1
        }
       ],
       "uitw": [
@@ -608,24 +644,24 @@
       "v": "Bereken met hoeveel procent elk inkomen daalt. Rond af op 1 decimaal. Typ een min-teken.",
       "velden": [
        {
-        "type": "num",
-        "ans": [
-         -1
+        "type": "open",
+        "p": 2,
+        "label": "Berekening en antwoord: laag inkomen en hoog inkomen",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Door een nieuwe belastingregel gaat een laag inkomen van €2.000 naar €1.980. Een hoog inkomen gaat van €5.000 naar €4.850. Bereken met hoeveel procent elk inkomen daalt. Rond af op 1 decimaal. Typ een min-teken. Schrijf de berekening en het antwoord op.",
+        "model": "(nieuw − oud) : oud × 100 (1.980 − 2.000) : 2.000 × 100 = −1,0% (4.850 − 5.000) : 5.000 × 100 = −3,0%",
+        "g": [
+         {
+          "t": "het juiste antwoord voor laag inkomen: -1,0%, met een berekening",
+          "p": 1
+         },
+         {
+          "t": "het juiste antwoord voor hoog inkomen: -3,0%, met een berekening",
+          "p": 1
+         }
         ],
-        "p": 1,
-        "eenh": "%",
-        "tol": 0.05,
-        "label": "Laag inkomen"
-       },
-       {
-        "type": "num",
-        "ans": [
-         -3
-        ],
-        "p": 1,
-        "eenh": "%",
-        "tol": 0.05,
-        "label": "Hoog inkomen"
+        "h": [],
+        "een": 1
        }
       ],
       "uitw": [

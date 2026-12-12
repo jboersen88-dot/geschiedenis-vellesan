@@ -215,14 +215,20 @@
       "v": "Bereken het begrotingssaldo in miljard euro. Typ een min-teken bij een tekort.",
       "velden": [
        {
-        "type": "num",
-        "ans": [
-         -19
-        ],
+        "type": "open",
         "p": 1,
-        "eenh": "",
-        "tol": 0.5,
-        "label": "Begrotingssaldo (miljard euro)"
+        "label": "Berekening en antwoord: begrotingssaldo (miljard euro)",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Het Rijk verwacht volgend jaar €372 miljard aan inkomsten en €391 miljard aan uitgaven. Bereken het begrotingssaldo in miljard euro. Typ een min-teken bij een tekort. Schrijf de berekening en het antwoord op.",
+        "model": "Saldo = inkomsten − uitgaven = 372 − 391 = −19. Een tekort van €19 miljard.",
+        "g": [
+         {
+          "t": "het juiste antwoord: -19, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1
        }
       ],
       "uitw": [
@@ -234,14 +240,20 @@
       "v": "Hoeveel miljoen euro is €19 miljard?",
       "velden": [
        {
-        "type": "num",
-        "ans": [
-         19000
-        ],
+        "type": "open",
         "p": 1,
-        "eenh": "",
-        "tol": 0.5,
-        "label": "Bedrag (miljoen euro)"
+        "label": "Berekening en antwoord: bedrag (miljoen euro)",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Het Rijk verwacht volgend jaar €372 miljard aan inkomsten en €391 miljard aan uitgaven. Hoeveel miljoen euro is €19 miljard? Schrijf de berekening en het antwoord op.",
+        "model": "1 miljard = 1.000 miljoen. 19 × 1.000 = 19.000 miljoen.",
+        "g": [
+         {
+          "t": "het juiste antwoord: 19.000, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1
        }
       ],
       "uitw": [
@@ -253,14 +265,20 @@
       "v": "De staatsschuld is €480 miljard. De overheid betaalt €7,2 miljard rente. Bereken het rentepercentage. Rond af op 1 decimaal.",
       "velden": [
        {
-        "type": "num",
-        "ans": [
-         1.5
-        ],
+        "type": "open",
         "p": 1,
-        "eenh": "%",
-        "tol": 0.05,
-        "label": "Rentepercentage"
+        "label": "Berekening en antwoord: rentepercentage",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Het Rijk verwacht volgend jaar €372 miljard aan inkomsten en €391 miljard aan uitgaven. De staatsschuld is €480 miljard. De overheid betaalt €7,2 miljard rente. Bereken het rentepercentage. Rond af op 1 decimaal. Schrijf de berekening en het antwoord op.",
+        "model": "(deel : geheel) × 100 = (7,2 : 480) × 100 = 1,5%.",
+        "g": [
+         {
+          "t": "het juiste antwoord: 1,5%, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1
        }
       ],
       "uitw": [
@@ -419,14 +437,20 @@
       "v": "Bereken met hoeveel procent de accijns is gestegen. Rond af op 1 decimaal.",
       "velden": [
        {
-        "type": "num",
-        "ans": [
-         12.5
-        ],
+        "type": "open",
         "p": 1,
-        "eenh": "%",
-        "tol": 0.05,
-        "label": "Stijging"
+        "label": "Berekening en antwoord: stijging",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "De accijns op een pakje sigaretten gaat van €8,00 naar €9,00. Bereken met hoeveel procent de accijns is gestegen. Rond af op 1 decimaal. Schrijf de berekening en het antwoord op.",
+        "model": "(nieuw − oud) : oud × 100 = (9,00 − 8,00) : 8,00 × 100 = 12,5%.",
+        "g": [
+         {
+          "t": "het juiste antwoord: 12,5%, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1
        }
       ],
       "uitw": [
@@ -493,14 +517,20 @@
       "v": "Bereken het bbp van dit jaar in miljard euro.",
       "velden": [
        {
-        "type": "num",
-        "ans": [
-         820
-        ],
+        "type": "open",
         "p": 1,
-        "eenh": "",
-        "tol": 0.5,
-        "label": "Bbp dit jaar (miljard euro)"
+        "label": "Berekening en antwoord: bbp dit jaar (miljard euro)",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Vorig jaar was het bbp €800 miljard. Dit jaar groeit de economie met 2,5%. Bereken het bbp van dit jaar in miljard euro. Schrijf de berekening en het antwoord op.",
+        "model": "(2,5 : 100) × 800 = 20. Nieuw bbp = 800 + 20 = €820 miljard.",
+        "g": [
+         {
+          "t": "het juiste antwoord: 820, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1
        }
       ],
       "uitw": [
