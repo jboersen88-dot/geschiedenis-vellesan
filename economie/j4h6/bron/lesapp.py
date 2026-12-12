@@ -74,11 +74,7 @@ CHK = [
 ]
 MAT = {}
 VERS = []
-FILMS = [
- dict(par="6.2", yt="sJvmzA3Tqw0", k="Instructiefilm", t="Loonbelasting uitrekenen", d="Stap voor stap de belasting in box 1 berekenen.", lab="reken", mode="box1", btn="Oefen: box 1"),
- dict(par="6.2", yt="w1b6BJ-UwUM", k="Introfilm", t="Hoe zwaar word je belast?", d="De inkomstenbelasting uitgelegd.", lab="quiz", qpar="6.2", btn="Oefen: quiz 6.2"),
- dict(par="6.4", yt="TXLwNcphxJE", k="Introfilm", t="Beginselen van belasting heffen", d="Draagkracht en profijt: wie betaalt wat?", lab="quiz", qpar="6.4", btn="Oefen: quiz 6.4"),
-]
+FILMS = []  # oude YouTube-films weggehaald (Joost, 12 dec 2026); nieuwe uitlegfilms staan in bron/films.json
 CARDS = [
  ["6.1", "Loonheffing", "Wat je werkgever elke maand inhoudt op je brutoloon: loonbelasting en premie volksverzekeringen.", "Brutoloon €1.895,59, loonheffing €457,93."],
  ["6.1", "Fiscus", "Een ander woord voor de Belastingdienst.", "Je werkgever draagt de loonheffing af aan de fiscus."],

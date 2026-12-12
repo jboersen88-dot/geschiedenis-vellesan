@@ -1,3 +1,12 @@
+## 2026-12-12 · Nieuwe uitlegfilms H6 (4 mavo)
+
+- Wat: de vijf nieuwe uitlegfilms die Joost met Claude maakte (project "uitleg films maken") staan bij H6: Van bruto naar netto en Belastbaar inkomen (6.1), Schijventarief box 1, Box 3 en Te betalen belasting (6.2). Elke film heeft een knop naar de passende oefening in de rekentrainer.
+- De drie oude YouTube-films van H6 zijn weg (Joost: "die oude filmpjes van mij mag je weghalen"). De uitleg in klikstappen blijft.
+- Uitzondering op "geen mp4 in de repo", net als bij H3 (PR 45): de films (2,7 tot 6,2 MB, 1280 px) staan in `economie/j4h6/films/` en via `j4h6/bron/films.json`.
+- H5: er zijn geen nieuwe H5-films gevonden in Downloads. De oude H5-films blijven daarom staan, anders heeft H5 geen films.
+- Getest: alle 9 films van H6 in "Alle filmpjes" op de SE-pagina openen, de mp4 speelt (Van bruto naar netto, 2:12), 375 px zonder horizontaal scrollen, geen consolefouten. vragencheck, linkcheck en a11ycheck op 0.
+- Controleren: "Te betalen belasting" is nog een proefversie.
+
 ## 2026-12-12 · H5 en H6 (4 mavo): ontbrekende onderwerpen erbij, rekenvragen in één vak
 
 De docent vroeg of de onderwerpen in de toets op maat alle stof van de paragrafen dekken. De lijst is naast zijn PowerPoints van 2026 gelegd. Wat ontbrak, is aangevuld (91 nieuwe vragen, 1 tot 3 sterren, alleen stof uit de dia's):
