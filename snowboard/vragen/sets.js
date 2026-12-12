@@ -11,7 +11,7 @@ window.SNOW_SETS = [
   "id": "g2",
   "vak": "Geschiedenis 3",
   "titel": "Sociale zekerheid en verzorgingsstaat",
-  "aantal": 90,
+  "aantal": 106,
   "gecontroleerd": true
  },
  {

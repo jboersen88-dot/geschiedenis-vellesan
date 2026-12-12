@@ -274,7 +274,7 @@ function copyText(){var s="Doe-boek "+D.titel+"\n\n";
   Q.forEach(function(q){var lines=[];q.P.forEach(function(P,pi){var a=A[sk(q,pi)],v="";if(a==null||a==="")return;
     if(P.t==="mc")v=L(a);else if(P.t==="mm")v=(a.s||[]).map(L).join(", ");
     else if(typeof a==="object")v=Object.keys(a).filter(function(x){return x[0]!=="_"&&a[x]!=="";}).map(function(x){var it=(P.items&&P.items[x])||(P.f&&P.f[x])||(P.rows&&P.rows[x.split("_")[0]]);
-      var lab=it?(Array.isArray(it)?it[0]:(it.l||"")).slice(0,34):"";return (lab?lab+" = ":"")+a[x];}).join("\n   ");else v=a;
+      var lab=it?(Array.isArray(it)?it[0]:(it.l||"")).slice(0,34):"";var w=a[x];if(P.t==="jo"&&!P.ch&&(w==="J"||w==="O"))w=P.lab?P.lab[w]:(w==="J"?"Goed":"Fout");return (lab?lab+" = ":"")+w;}).join("\n   ");else v=a;
     if(v)lines.push(v);});
     if(lines.length)s+=q.n+". "+lines.join("\n   ")+"\n";});return s;}
 $("prev").onclick=function(){go(Math.max(0,cur-1));};

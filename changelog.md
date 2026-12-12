@@ -11,6 +11,43 @@ De docent vroeg om een snowboardgame met tricks en munten, met tussendoor vragen
 Keuzes: besturing met knoppen (Links, Rechts, Spring, Flip, Indy, Method) en toetsenbord; sturen in de lucht is draaien. De game staat nog niet in de oefenomgeving van economie: dat vraagt een aanpassing in `bouw-oefen.py` en kan in een volgende ronde.
 
 Getest (Chromium, 375 en 820 px, licht en donker, geen consolefouten): stof kiezen, starten, een hele rit met een testbot (schansen, draaien, flips, grabs, rail, munten, drie berghutten met goede en foute antwoorden, energie op, eindscherm, opslag), pauze. De drie checks op 0. Niet getest: een echte iPad in Safari (tempo, knoppen met twee duimen), en of het spel leuk genoeg en niet te moeilijk is voor leerlingen. Wat de docent moet controleren: het tempo, de moeilijkheid van landen, en of 3 vragen per hut genoeg is (instellingen bovenaan `spel.js`).
+## 2026-12-12 · Boekje 2: 16 nieuwe situatievragen voor H1 en H2
+
+- Vragenbank van het Oefenlab en de racer: 8 nieuwe vragen voor H1 en 8 voor H2, allemaal een korte situatie (een zieke arbeider, een kind van tien op het land, een werkloze van 19, steunfraude, loon bij de Afsluitdijk). Uit de boektekst geschreven. De bank heeft nu 81 vragen (H1 22, H2 20, H3 19, H4 20); de racer 106.
+- Het document "alle extra bronnen" van de docent is nagekeken: alles daaruit zit al in de onderzoekspagina en de examentraining.
+
+Getest: de drie checks op 0 (5313 meerkeuzevragen); Oefenlab toont 81 vragen. Controleren door de docent: de 16 nieuwe vragen (onderaan `BANK` in `boekje-2/data-bron.py`).
+
+## 2026-12-12 · Boekje 2: examentraining met één vraag tegelijk
+
+- **Examentraining** (`boekje-2/examentraining.html`): je ziet nu één vraag tegelijk, met genummerde knoppen (gemaakte vragen krijgen een kleur) en Vorige/Volgende. "Alle vragen" zet alles onder elkaar, handig op het digibord. De pagina onthoudt bij welke vraag je was (nieuwe sleutel `b2-examen-cur`; bestaande antwoorden blijven staan). Een link als `#v3` opent vraag 3. "Opnieuw" vraagt nu eerst "Alles wissen?".
+- **Bovenbalk op de telefoon** (alle pagina's van boekje 2): "Meneer Boersen" en het menu braken af over twee regels. Nu past het op één regel; de derde menulink staat alleen op iPad en groter.
+- Oefentoets-overzicht: de link "Terug naar de leeromgeving" is makkelijker te tikken.
+
+Getest: examentraining op 375 (donker) en 820 px: vraag maken, volgende, knop 10, alle vragen, herladen, `#v3`, opnieuw; bovenbalk op 375 px op vijf pagina's; de drie checks op 0.
+
+## 2026-12-12 · Boekje 2: feitencontrole door een vierde controle-agent
+
+Een agent heeft alles wat Claude zelf schreef (doe-boek H4, oefentoets B, nieuwe vragen, bolletjes, cijfers, tijdlijn, korte begrippen) naast het materiaal van de docent gelegd. Geen verzonnen jaartallen of cijfers en geen foute sleutels gevonden. Wel zes kleine punten, nu aangepast:
+
+- Racer: "Armenwet" is nu "Gemeente alleen bij nood" (botste met Liefdadigheid), "Sociale kwestie" is "Hoe arbeiders helpen?".
+- Oefentoets B: de lasser heet niet meer Jos (in het boek hoort Jos bij het protest tegen Kok, niet bij Balkenende); Kinderwetje staat er nu zoals in de bron; "rond 1905" is "aan het begin van de twintigste eeuw".
+- Tijdlijn: "De spoorwegstaking" (zonder "grote"). Vraag over Balkenende en een nakijkpunt bij de bolletjes in kortere zinnen.
+
+Blijft staan, ter controle voor de docent: in situatievragen staan zelf gekozen jaren (zoals "in 1933" of "in 1952"). Ze botsen niet met het boek, maar staan er niet letterlijk in.
+
+## 2026-12-12 · Boekje 2: punten van de derde controle (donkere modus, racer, startpagina)
+
+- **Donkere modus leeromgeving** (boekje 1 en 2, `app.html`): rode tekst is in het donker nu lichtrood en goed leesbaar; cijfers en letters op gekleurde bolletjes zijn donker; "Open les" is leesbaar; de roze vlek op de startkaart is bijna weg.
+- **Nakijken in de quiz**: er staat nu "Juiste antwoord:" (was "Goed antwoord:"), in boekje 1 en 2.
+- **Dia's**: de pijlen links en rechts zijn zichtbaar met het toetsenbord en op elk aanraakscherm. Memory: lange woorden breken netjes af.
+- **Boekje 2**: het lege tabblad Filmpjes is weg (er zijn nog geen filmpjes). "Kopieer mijn antwoorden" in het doe-boek zet Goed of Fout neer in plaats van J of O.
+- **Geschiedenis-Racer boekje 2** (`bouw-racer.py`): de 25 begripsvragen hebben nu korte antwoorden van een paar woorden, zodat vier antwoorden op een telefoon passen. De hele omschrijving staat in de uitleg. Korte versies aangescherpt; begrippen die op elkaar lijken (uitkeringen, lonen, armenzorg) komen niet samen in één koppelrondje.
+- **Startpagina boekje 2**: tijdlijn leest nu van boven naar beneden per kolom; "AI-illustratie" op de kaarten van H3 en H4; bij "3 werkenden per uitkering" staat "(WAO, WW en bijstand samen)", zoals op de dia; menuknoppen zijn hoger.
+
+Getest: de drie checks op 0; startpagina, leeromgeving (boekje 1 en 2), Oefenlab en racer op 375 en 820 px, licht en donker, zonder horizontaal scrollen; racer: quiz, swipen, vallen en poorten gespeeld. Niet getest: echte iPad, AI-nakijker.
+
+Controleren door de docent: de korte antwoorden bij de begrippen in de racer (`KORT` in `boekje-2/bouw-racer.py`).
 
 ## 2026-12-12 · Boekje 2: startpagina in drie stappen, "Goed of fout" ook in doe-boek H1 en H2
 

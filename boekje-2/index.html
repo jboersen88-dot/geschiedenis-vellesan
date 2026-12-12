@@ -14,6 +14,7 @@
 @media (max-width:720px){.chaps{grid-template-columns:1fr}}
 .chap{position:relative;display:block;border-radius:22px;overflow:hidden;aspect-ratio:16/10;color:#fff;text-decoration:none;isolation:isolate;box-shadow:0 14px 34px -24px rgba(18,58,48,.7);transition:transform .35s var(--ease-out)}
 .chap:hover{transform:translateY(-4px)}
+.chap .ail{position:absolute;top:10px;right:12px;font-size:11px;font-weight:700;letter-spacing:.04em;color:#fff;background:rgba(12,30,25,.55);border-radius:999px;padding:3px 9px}
 .chap img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform .8s var(--ease-out)}
 .chap:hover img{transform:scale(1.06)}
 .chap:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,rgba(12,30,25,.92),rgba(12,30,25,.25) 60%,rgba(12,30,25,.05))}
@@ -35,8 +36,8 @@
 .cijfer .groot small{font:700 16px Inter,system-ui,sans-serif;color:var(--muted);margin-left:6px}
 .cijfer p{margin:0;font-size:14.5px}
 .bronr{font-size:12.5px;color:var(--muted);margin:10px 2px 0}
-.lijn{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px}
-@media (max-width:720px){.lijn{grid-template-columns:1fr}}
+.lijn{list-style:none;margin:0;padding:0;columns:2;column-gap:28px}.lijn li{break-inside:avoid}
+@media (max-width:720px){.lijn{columns:1}}
 .lijn li{display:grid;grid-template-columns:74px 1fr;gap:12px;align-items:baseline;padding:11px 0;border-bottom:1px solid var(--line)}
 .lijn b{font:700 20px Fraunces,serif;color:var(--green);font-variant-numeric:tabular-nums}
 .lijn span{font-size:15px}
@@ -62,8 +63,8 @@
   <div class="chaps">
     <a class="chap" style="--c:#ff8d90" href="app.html#H1"><img src="../img/flow/voedseluitdeling.jpg" alt="Voedsel uitdelen aan armen" loading="lazy"><div class="body"><span class="tag">Hoofdstuk 1 · 19e eeuw</span><h3>Armenzorg en de sociale kwestie</h3><p>Liefdadigheid, fabriekswerk, krotwoningen en de eerste sociale wetten.</p></div></a>
     <a class="chap" style="--c:#7fd4c9" href="app.html#H2"><img src="../img/flow/wallstreet-1.jpg" alt="Paniek bij de beurs van New York" loading="lazy"><div class="body"><span class="tag">Hoofdstuk 2 · 1929–1940</span><h3>Crisis, ellende en schaamte</h3><p>Zwarte Donderdag, stempelen, werkverschaffing en de aanpassingspolitiek.</p></div></a>
-    <a class="chap" style="--c:#f2c46b" href="app.html#H3"><img src="../img/flow/sz-aow-1957.jpg" alt="Een ouder echtpaar aan de keukentafel met een envelop, jaren vijftig" loading="lazy"><div class="body"><span class="tag">Hoofdstuk 3 · 1945–1983</span><h3>Nooit meer armoede!</h3><p>Drees, het harmoniemodel en de wetten van de verzorgingsstaat.</p></div></a>
-    <a class="chap" style="--c:#b9d6cb" href="app.html#H4"><img src="../img/flow/sz-flexwerk.jpg" alt="Een fietsbezorger in de regen, achter hem een oudere vrouw met een rollator" loading="lazy"><div class="body"><span class="tag">Hoofdstuk 4 · 1970–nu</span><h3>De toekomst van de verzorgingsstaat</h3><p>Te duur geworden, bezuinigingen, flexwerk en de participatiesamenleving.</p></div></a>
+    <a class="chap" style="--c:#f2c46b" href="app.html#H3"><img src="../img/flow/sz-aow-1957.jpg" alt="Een ouder echtpaar aan de keukentafel met een envelop, jaren vijftig" loading="lazy"><span class="ail">AI-illustratie</span><div class="body"><span class="tag">Hoofdstuk 3 · 1945–1983</span><h3>Nooit meer armoede!</h3><p>Drees, het harmoniemodel en de wetten van de verzorgingsstaat.</p></div></a>
+    <a class="chap" style="--c:#b9d6cb" href="app.html#H4"><img src="../img/flow/sz-flexwerk.jpg" alt="Een fietsbezorger in de regen, achter hem een oudere vrouw met een rollator" loading="lazy"><span class="ail">AI-illustratie</span><div class="body"><span class="tag">Hoofdstuk 4 · 1970–nu</span><h3>De toekomst van de verzorgingsstaat</h3><p>Te duur geworden, bezuinigingen, flexwerk en de participatiesamenleving.</p></div></a>
   </div>
 
   <div class="blokkop"><div class="eyebrow">Stap 1 · leren</div><h2>Eerst de stof.</h2><p>De dia's van de les, plaatjes met bolletjes en de vragen per hoofdstuk.</p></div>
@@ -75,7 +76,7 @@
   <div class="blokkop"><div class="eyebrow">Stap 2 · oefenen</div><h2>Dan zelf aan de slag.</h2><p>Kies wat bij je past. Alles wordt op je eigen apparaat bewaard.</p></div>
   <div class="extra" style="margin-top:0">
     <a href="doeboek.html"><div class="card"><div class="eyebrow">Doe-boeken</div><h3>Alle vier de hoofdstukken</h3><p class="muted" style="margin:0">Maak het doe-boek bij de PowerPoint op je iPad of telefoon, met controle en AI-feedback.</p></div></a>
-    <a href="app.html#lab"><div class="card"><div class="eyebrow">Oefenlab</div><h3>Flash cards, quiz en tijdlijn</h3><p class="muted" style="margin:0">Oefen begrippen, oorzaak en gevolg en 65 vragen. Zo vaak als je wilt.</p></div></a>
+    <a href="app.html#lab"><div class="card"><div class="eyebrow">Oefenlab</div><h3>Flash cards, quiz en tijdlijn</h3><p class="muted" style="margin:0">Oefen begrippen, oorzaak en gevolg en 81 vragen. Zo vaak als je wilt.</p></div></a>
     <a href="racer.html"><div class="card"><div class="eyebrow">Game</div><h3>Geschiedenis-Racer</h3><p class="muted" style="margin:0">Race en tank bij met vragen over het hele boekje.</p></div></a>
     <a href="../snowboard/index.html?set=g2"><div class="card"><div class="eyebrow">Game</div><h3>Poederrit</h3><p class="muted" style="margin:0">Snowboard de berg af, doe tricks en beantwoord vragen bij elke berghut.</p></div></a>
     <a href="onderzoek.html#onderzoek"><div class="card"><div class="eyebrow">Onderzoek</div><h3>Toen en nu vergelijken</h3><p class="muted" style="margin:0">Drie onderzoeksopdrachten: demonstreren, epidemieën en werkverschaffing.</p></div></a>
@@ -90,7 +91,7 @@
   <div class="blokkop"><div class="eyebrow">In cijfers</div><h2>Waarom werd het te duur?</h2><p>Drie cijfers uit de les van hoofdstuk 4.</p></div>
   <div class="cijfers">
     <div class="card cijfer"><div class="van">Mensen in de WAO · 1970 en 1990</div><div class="groot">879.000</div><p>In 1970 waren het er 295.000. Twintig jaar later bijna drie keer zo veel.</p></div>
-    <div class="card cijfer"><div class="van">Werkenden per uitkering · 1970 en 1985</div><div class="groot">3<small>was 9</small></div><p>Steeds minder werkenden betalen voor steeds meer uitkeringen.</p></div>
+    <div class="card cijfer"><div class="van">Werkenden per uitkering · 1970 en 1985</div><div class="groot">3<small>was 9</small></div><p>Steeds minder werkenden betalen voor steeds meer uitkeringen (WAO, WW en bijstand samen).</p></div>
     <div class="card cijfer"><div class="van">Kosten van de uitkeringen · 1965 en 1985</div><div class="groot">78<small>miljard euro</small></div><p>In 1965 was dat 22 miljard euro. Dat is 3,5 keer zo duur.</p></div>
   </div>
   <p class="bronr">Bron: de dia's van hoofdstuk 4 (cijfers van het CBS, kosten omgerekend naar prijzen van nu).</p>
