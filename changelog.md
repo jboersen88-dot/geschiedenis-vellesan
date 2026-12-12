@@ -1,3 +1,13 @@
+## 2026-12-12 · Terug naar de les vanuit de games, "Verder waar je was" ook voor geschiedenis
+
+Derde stap van het voorstel "Een overzichtelijke lessite".
+- Nieuw: `terug.js` in de root. Het onthoudt een lespagina voor "Verder waar je was" op de homepage (`data-laatst`, sleutel `gv-laatst-v1`) en zet terugknoppen op de pagina waar de leerling vandaan kwam (alleen pagina's van deze site, anders blijft de gewone link).
+- Geschiedenis: `boekje-1.html`, `app.html`, `boekje-2/index.html` en (via `boekje-2/bouw.py`) `boekje-2/app.html` worden onthouden. De homepage toont nu ook die.
+- Geschiedenis-Racer: had geen enkele knop terug. Nu staat in het keuze- en startscherm "← Terug naar de les" (naar het boekje waar je vandaan kwam, anders boekje 1; in boekje 2 naar boekje 2). `boekje-2/bouw-racer.py` zet het pad goed.
+- Poederrit: "← Terug naar de lessite" ging altijd naar de homepage. Kom je uit een boekje, dan heet hij nu "← Terug naar de les" en gaat hij daar weer heen.
+- Getest (Playwright, 375 en 820 px, licht en donker): boekje 1 → racer → knop wijst naar boekje 1; boekje 2 → Poederrit → terug naar boekje 2; boekje 2-racer direct geopend → terug naar boekje 2; homepage na app.html en boekje-2/app.html. Geen consolefouten. vragencheck, linkcheck, a11ycheck op 0.
+- Niet gedaan: de Edu-Racer van economie (`j3h3/racer.html` los) en de oefenomgevingen van geschiedenis hebben hun eigen terugknop al; daar is niets veranderd. Op een telefoon schuift de knop in de racer de knop "Klaar!" iets omlaag.
+
 ## 2026-12-12 · Site overzichtelijker: SE-pagina in twee tabbladen, één kaart per jaar, "Verder waar je was"
 
 Tweede stap van het voorstel "Een overzichtelijke lessite" (Joost: "bouw maar").

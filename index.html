@@ -197,8 +197,8 @@ footer{text-align:center;color:var(--mu);font-size:12.5px;padding:0 20px max(16p
 })();
 </script>
 <script>
-/* "Verder waar je was": de laatste economiepagina op dit apparaat (gezet door economie/economie.js, sleutel gv-laatst-v1). Ouder dan 60 dagen of kapot: niet tonen. */
-(function(){try{var L=JSON.parse(localStorage.getItem("gv-laatst-v1"));if(!L||!L.u||!/^economie\//.test(L.u)||Date.now()-(L.d||0)>5184e6)return;
+/* "Verder waar je was": de laatste lespagina op dit apparaat (gezet door economie/economie.js en terug.js, sleutel gv-laatst-v1). Ouder dan 60 dagen of kapot: niet tonen. */
+(function(){try{var L=JSON.parse(localStorage.getItem("gv-laatst-v1"));if(!L||!L.u||!/^[a-z0-9][a-z0-9\/.-]*\.html/i.test(L.u)||Date.now()-(L.d||0)>5184e6)return;
   var a=document.getElementById("verder");a.href=L.u;document.getElementById("verder-t").textContent=L.t;document.getElementById("verder-s").textContent=L.s||"";a.hidden=false;}catch(e){}})();
 </script>
 </body>
