@@ -1,3 +1,15 @@
+## 2026-12-12 · H3: taalcontrole van de leeromgeving en het Oefenlab
+
+- **Wat**: een taal-agent (Sonnet) las alle teksten van H3 die leerlingen zien in de leeromgeving en het Oefenlab: paragrafen, leerdoelen, Check jezelf, begrippen, quiz, sorteren, filmpjes en de tips bij de toets op maat. De rekensommen en voorbeelden klopten. Verbeterd:
+  - Check jezelf 3.2: in "Waar hangt het af hoeveel rente je krijgt?" ontbrak "van". Nu: "Wat bepaalt hoeveel rente je krijgt?" Bij 3.3 net zo: "Wat bepaalt hoe hoog de kredietkosten zijn?"
+  - Leerdoel: "Ik weet wat een creditsaldo en een debetsaldo zijn."
+  - Quiz: bij "Welke naam is geen andere naam voor een betaalrekening?" was "Bankrekening" een fout antwoord, maar een spaarrekening is ook een bankrekening. Nu: "Welke rekening is géén betaalrekening?" met "Rekening waarmee je pint" als fout antwoord.
+  - Quiz: "Wie zorgt voor het aanbod van geld?" Bij de vraag over het spaardeposito zegt de uitleg nu waarom er geen rente op rente komt.
+  - Tip bij Enkelvoudige rente (toets op maat): "Reken daarna keer het aantal jaren."
+- **Ook nagelopen**: de leeromgeving per paragraaf (dia's, filmpjes, begrippen, Check jezelf) op 375 en 820 px. Alles werkt. De voortgang van Check jezelf blijft staan, want die is per vraagnummer bewaard.
+
+Getest: `vragen.py` (alleen de tip veranderd), `lesapp.py`, `maak-lesapp.py j3h3`, `bouw-oefen.py j3h3`, `bouw-racer.py j3h3`; de drie checks op 0; Oefenlab en racer op 375 px (licht) en 820 px (donker): geen horizontaal scrollen, geen consolefouten.
+
 ## 2026-12-12 · H3: de verbeteringen van vandaag nagelopen door een nieuwe leerling-agent
 
 - **Wat**: een nieuwe leerling-agent (Sonnet) maakte blind alleen de vragen die vandaag zijn aangepast: 27 opgaven uit de vier oefentoetsen, 3 vragen uit de vragenbank, 7 onderdelen van het Oefenlab en 13 uit de Edu-Racer (197 antwoordvakken). Alle 152 gesloten antwoorden klopten en de 45 open antwoorden kwamen overeen met het nakijkmodel. De verbeteringen werken dus. Wat de agent nog onduidelijk vond, is aangepast:

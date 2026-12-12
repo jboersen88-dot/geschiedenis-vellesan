@@ -51,7 +51,7 @@
    "q": [
     "Wat is sparen?",
     "Welke drie spaarmotieven zijn er?",
-    "Waar hangt het af hoeveel rente je krijgt? Noem drie dingen.",
+    "Wat bepaalt hoeveel rente je krijgt? Noem drie dingen.",
     "Wat is het verschil tussen een vaste en een variabele rente?",
     "Wat is een spaardeposito?",
     "Wat is enkelvoudige rente? Hoe bereken je die?",
@@ -82,7 +82,7 @@
     "Wat is een krediet?",
     "Wat is aflossen?",
     "Wat zijn kredietkosten?",
-    "Waar hangt de hoogte van de kredietkosten van af? Noem drie dingen.",
+    "Wat bepaalt hoe hoog de kredietkosten zijn? Noem drie dingen.",
     "Hoe bereken je de kredietkosten?",
     "Hoe bereken je de kredietkosten in procenten van de lening?",
     "Welke leenmotieven zijn er?",
@@ -128,7 +128,7 @@
    "Ik kan de drie geldfuncties noemen, met bij elke functie een voorbeeld.",
    "Ik kan het verschil uitleggen tussen chartaal en giraal geld.",
    "Ik kan een nieuw saldo uitrekenen en terugrekenen naar het oude saldo.",
-   "Ik weet wat een creditsaldo en een debetsaldo is."
+   "Ik weet wat een creditsaldo en een debetsaldo zijn."
   ],
   "3.2": [
    "Ik kan de drie spaarmotieven noemen.",
@@ -588,14 +588,14 @@
   ],
   [
    "3.1",
-   "Welke naam is geen andere naam voor een betaalrekening?",
+   "Welke rekening is géén betaalrekening?",
    [
     "Spaarrekening",
     "Lopende rekening",
     "Rekening-courant",
-    "Bankrekening"
+    "Rekening waarmee je pint"
    ],
-   "Geld op een spaarrekening is geen giraal geld."
+   "Met een spaarrekening kun je niet direct betalen. Lopende rekening en rekening-courant zijn andere namen voor de betaalrekening."
   ],
   [
    "3.1",
@@ -771,7 +771,7 @@
     "Elke dag een klein beetje",
     "Alleen als de rente stijgt"
    ],
-   "Je vermenigvuldigt de rente per jaar met het aantal jaren."
+   "Je krijgt de rente pas aan het einde. Daarom komt er geen rente op rente. Je rekent: rente per jaar × aantal jaren."
   ],
   [
    "3.3",
@@ -907,7 +907,7 @@
   ],
   [
    "3.4",
-   "Wie zorgen voor het aanbod van geld?",
+   "Wie zorgt voor het aanbod van geld?",
    [
     "Spaarders",
     "Leners",
