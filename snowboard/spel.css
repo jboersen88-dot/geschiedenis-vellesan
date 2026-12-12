@@ -79,7 +79,7 @@ h2.klein{font-family:var(--letter);font-size:13px;font-weight:800;letter-spacing
 .uitleg li:last-child{border-bottom:0}
 .uitleg .toetsen{font-size:13px;color:var(--zacht)}
 @media (hover:none){.uitleg .toetsen{display:none}}
-.tricks li{display:grid;grid-template-columns:92px 1fr auto;gap:10px;align-items:baseline;padding:9px 0;border-bottom:1px solid var(--lijn);font-size:14.5px}
+.tricks li{display:grid;grid-template-columns:108px 1fr auto;gap:10px;align-items:baseline;padding:9px 0;border-bottom:1px solid var(--lijn);font-size:14.5px}
 .tricks li:last-child{border-bottom:0}
 .tricks span{color:var(--zacht)}
 .tricks i{font-style:normal;font-weight:800;color:var(--teal);font-size:13px;white-space:nowrap}
@@ -147,7 +147,8 @@ h2.klein{font-family:var(--letter);font-size:13px;font-weight:800;letter-spacing
   .knop.spring{height:66px}
   .hud-afstand{display:none}
   .hud-midden{width:34vw}
-  .hud-midden small{font-size:9px;letter-spacing:.02em}
+  .hud-midden small{font-size:9px;letter-spacing:.02em;overflow:hidden;text-overflow:ellipsis}
+  .smal-weg{display:none}
   .paneel{padding:22px 18px 20px;border-radius:22px}
 }
 @media (prefers-reduced-motion:reduce){
