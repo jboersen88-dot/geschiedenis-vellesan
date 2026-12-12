@@ -11,6 +11,20 @@ Joost verdwaalde op de site. Bij SE 2 (4 mavo) opende "Oefenen" bij Box 1 de hel
 - Getest (Playwright, 375 en 820 px, licht en donker): SE 2 → H6 → Box 1 Oefenen, Toets, Uitleg, Volgende onderdeel, terug (scrolt naar het onderdeel, vinkje staat); tegel uit "Meer oefenen"; SE 3.13 → Rekentrainer → terug. Geen horizontaal scrollen, geen consolefouten (alleen Drive, dat in de testomgeving geblokkeerd is). vragencheck, linkcheck en a11ycheck op 0.
 - Niet getest: op een echte iPad in Safari. Controleren: of de balk op de telefoon niet te hoog is (twee regels).
 - Volgt (zie het voorstel): één vaste balk op alle pagina's, Leren | Oefenen als tabbladen op SE- en hoofdstukpagina's, startscherm "Verder waar je was", overal dezelfde namen.
+## 2026-12-12 · Boekje 1: examentraining met bronvragen
+
+- Nieuw: `boekje-2/examentraining.html?b=1`, dezelfde pagina als bij boekje 2 (één vraag tegelijk, nakijkpunten, score), met 14 vragen bij zeven oude bronnen uit de boektekst van de docent ("industriele samenleving Stukken tekst"): Herbergram 1832, Vissering 1847, Regout 1887, Wijnen 1874, dokter Penn 1859, Tilburg 1887, brief van Anton Philips. Bronnen ingekort en in makkelijke woorden ("naar ..."); moderne boekfragmenten (Van Tijn, Van Waarden, Van het Reve) bewust niet gebruikt. Data in `data/examen-b1.js`, opslag in nieuwe sleutels `b1-examen-*`. Boekje 2 blijft precies hetzelfde (`b2-examen-*`).
+- `boekje-1.html` Stap 3 heeft nu "Examentraining"; bij Spotprenten staat een andere uitleg zodat er niet twee keer "zoals op het examen" staat.
+- Gecontroleerd door een lichte agent (Sonnet) tegen de boektekst: feiten kloppen; 11 punten over duidelijkheid verwerkt (o.a. vraag noemt alles waarop nagekeken wordt, "na 1945" in plaats van "na de oorlog", bron Wijnen niet zachter maken).
+- Keuze: de twee "kies alle juiste"-vragen hebben 5 opties, net als bij boekje 2 (geen gewone meerkeuze).
+- Getest: Playwright 375 px donker en 820 px licht, boekje 1 en boekje 2, vragen maken, nakijken, score, opslag; geen overloop, geen JS-fouten.
+- Docent: kijk de vragen en nakijkpunten na, vooral vraag 4 en 6 (eigen afleiding over de fabrikant en Regout).
+
+## 2026-12-12 · Geschiedenis 3 mavo: link naar het Oefenlab per hoofdstuk werkt
+
+- `app.html#H3-lab` (en `boekje-2/app.html#H2-lab` enz.) opende wel het Oefenlab, maar flashcards, tijdlijn, oorzaak-gevolg en quiz stonden op "Alles". Nu staan ze meteen op dat hoofdstuk. Links zonder `-lab` blijven hetzelfde.
+- "Oefen begrippen" in de Lesstof blijft: het is een knop naar het Oefenlab, geen oefening tussen de lesstof.
+- Getest: Playwright op 375 px, boekje 1 `#H3-lab`, boekje 2 `#H2-lab` en `#H2`, geen JS-fouten. Drie controles op 0.
 
 ## 2026-12-12 · Toets op maat: na de uitslag meteen een nieuwe oefentoets, met keuze niveau en soort vragen
 
