@@ -1,3 +1,27 @@
+## 2026-12-12 · SE 2 van 4 mavo (H5 en H6): oefenen met keuze, vragenbanken, toets op maat
+
+Het schoolexamen van januari gaat over hoofdstuk 5 en 6. De SE-pagina (`h.html?p=jaar-4/se-h5-en-h6`) is daarvoor opnieuw ingericht. Gebouwd in twee draden; dit is het geheel.
+
+- **Kiezen in het Oefenlab**: H5 (vooral leren), H6 (vooral rekenen) of allebei samen. Bij "allebei" kiest de leerling rekenen of theorie en krijgt drie stappen: starttoets, toets op maat, oefen-SE. De keuze blijft bewaard op het apparaat (`eco-se56-keuze-v1`).
+- **H6 per onderdeel**: belastbaar inkomen, box 1, box 3, te betalen belasting met geld terug of bijbetalen, en theorie. Per onderdeel: Uitleg, Oefenen (rekentrainer, nu ook box 3 en geld terug of bijbetalen) en Toets (toets op maat met alleen dat onderwerp).
+- **Vragenbanken**: H5 334 vragen in 16 onderwerpen, H6 233 vragen in 11 onderwerpen, elk 1 tot 3 sterren (`j4h5/bron/vragen.py`, `j4h6/bron/vragen.py`). Alle getallen rekent het script uit. Zeven leerling-agents hebben alle vragen gemaakt: 0 fouten in de antwoorden; ruim 50 vragen zijn daarna duidelijker gemaakt (weggevers, dubbele stellingen, moeilijke woorden). Namen uit de voorbeelden van de docent zijn vervangen, stellingen en situaties staan geschud.
+- **Toets op maat**: op `se56/toets.html` (beide hoofdstukken) en op `j4h5/toets.html` en `j4h6/toets.html` (één hoofdstuk). Opslag `eco-maat-se56-v1`, `eco-maat-j4h5-v1`, `eco-maat-j4h6-v1`.
+- **Starttoetsen**: een toets op maat die al klaarstaat: alle rekenonderwerpen met 1 ster, of alle theorieonderwerpen met 2 sterren, 1 vraag per onderwerp (allebei ongeveer 35 minuten). Daarna zet de toets de zwakste onderwerpen klaar. Eigen keuze: zo hoeven er geen losse starttoetsen bij die apart onderhouden moeten worden.
+- **Dia's**: alle acht PowerPoints van 2026 opnieuw met klikstappen (152 dia's). Op de voorbeeld-jaaropgave (6.1 dia 9 en 6.2 dia 18) zijn naam, adres en BSN weggehaald.
+- **Beelden**: de AI-illustraties uit Gemini staan nu op de hoofdstukpagina's van H5 en H6; de SE-pagina en de jaarpagina tonen het beeld uit Flow (bureau met uitzicht op het Binnenhof). In de hero van de toetsen staat ook een eigen beeld.
+- **Games**: Edu-Racer bij H5 en H6 (ook als tegel in het Oefenlab).
+- **H7 uit het boek van 3 mavo** staat niet meer op deze pagina; de docent zei op 12 dec dat het SE over H5 en H6 gaat. De oefen-SE (`se56`, t1) is niet veranderd, alleen de titel; daar staan nog een paar vragen over de overheid die bij H7 horen.
+- `economie.js` en `.css`: versie `?v=20261212d`.
+
+Getest: de drie checks op 0; browsertest op 375 en 820 px, licht en donker, van de SE-pagina, beide hoofdstukpagina's, oefenomgevingen, toetspagina's, de racer en de jaarpagina: geen horizontaal scrollen, geen consolefouten (alleen Drive en YouTube zijn hier niet bereikbaar). Starttoetsen en toets op maat met een 3-sterren aangifte-opgave geopend. Niet getest: op een echte iPad, en het nakijken met de AI (de Worker is hier niet bereikbaar).
+
+Wat de docent moet controleren:
+- Hoort H7 (boek 3 mavo) nog bij dit SE?
+- Studiekosten en bijtelling in het belastbaar inkomen: in de werkbladen van 2026 wel, in het besluit van 19 nov niet. Nu staan ze in een paar vragen (belastbaar-1-06, 1-07, 3-01 t/m 3-03, 3-06) en in de rekentrainer.
+- Box 3 rekenen we in centen. Eén oude dia rondt naar beneden af.
+- Kinderbijslag: sociale voorziening (dia 2026) of volksverzekering (invulschema)?
+- De Lorenzcurve staat niet in de dia's van 2026 en dus ook niet in de vragen.
+
 ## 2026-12-12 · Proef: een hero met diepte (twee lagen uit Gemini)
 
 Nano Banana 3 kan een los voorwerp met doorzichtige achtergrond maken. Daarmee is een proef gebouwd: `economie/proef-diepte.html`. De kamer en het koffertje van Prinsjesdag zijn twee losse lagen (`economie/img/foto/diepte/`). Bij scrollen en bij bewegen van de muis schuift het koffertje iets anders dan de kamer, zodat het beeld diepte krijgt. Bij het openen zoomt de kamer rustig in en komt het koffertje erbij. Alleen `transform` en `opacity`; met "minder beweging" aan staat alles stil.

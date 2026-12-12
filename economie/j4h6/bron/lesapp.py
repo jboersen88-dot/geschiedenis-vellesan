@@ -16,7 +16,7 @@ PARS = [
          "Schrijf de formule op voor het belastbaar inkomen."]),
  dict(id="6.2", t="Hoeveel belasting betaal je?", c="var(--p2)", file="", x=[],
       sum="Het schijventarief in box 1, progressief, degressief en proportioneel, belasting over je vermogen in box 3, de heffingskortingen en geld terug of bijbetalen.",
-      imgs=[["schijven", "Drie schijven, drie tarieven"], ["vermogen", "Heffingskorting: een korting op je belasting"]],
+      imgs=[["schijven", "Drie schijven, drie tarieven"], ["heffingskorting", "Heffingskorting: een korting op je belasting"]],
       q=["Hoe werkt het schijventarief?",
          "Schrijf de drie stappen op om de belasting in box 1 te berekenen.",
          "Wat is een progressief belastingtarief?",

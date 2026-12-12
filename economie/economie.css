@@ -719,3 +719,10 @@ html:has(body.rijk){scroll-behavior:smooth}
 @media (max-width:520px){.roef.lab.rk3{grid-template-columns:1fr}.roef.rk-drie a{padding:16px 18px 40px}.rk-chip{top:18px;right:16px}}
 @media (max-width:374px){.rlabk.rkk button{font-size:15px}}
 @media (prefers-reduced-motion:reduce){.rk-meer[open] .roef,.roef.rk-drie.wissel a{animation:none}}
+/* SE-pagina: een onderdeel met twee soorten sommen (Oefen a, Oefen b) heeft vier knoppen; een SE met een eigen beeld (SE[..].foto) toont één groot beeld in de hero */
+.rk-k.vier a{min-width:76px}
+@media (max-width:520px){.rk-k.vier{display:grid;grid-template-columns:1fr 1fr}}
+.rhero-col.foto img{width:92%;left:4%;top:10%;aspect-ratio:16/9;transform:rotate(-2deg)}
+.rhero-col.foto .rhero-se{right:0;top:0}
+@media (max-width:900px){.rhero-col.foto img{height:auto;aspect-ratio:16/9;flex:1 1 auto}}
+@media (max-width:520px){.rhero-col.foto img{height:auto}}

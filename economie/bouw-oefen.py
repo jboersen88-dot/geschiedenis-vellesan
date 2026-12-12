@@ -54,7 +54,7 @@ for _m, _pad, _jr, _nr, _kop, _beelden in [
         ("j4h3", "jaar-4/hoofdstuk-3", "jaar 4 mavo", 3, ["We gaan voor ", "winst"], ["winst", "productie", "markt"]),
         ("j4h4", "jaar-4/hoofdstuk-4-aan-het-werk", "jaar 4 mavo", 4, ["Aan het ", "werk"], ["werk", "vormen", "zoeken"]),
         ("j4h5", "jaar-4/hoofdstuk-5-kan-de-overheid-dat-regelen", "jaar 4 mavo", 5, ["Kan de overheid dat ", "regelen?"], ["overheid", "zekerheid", "begroting"]),
-        ("j4h6", "jaar-4/hoofdstuk-6-de-overheid-en-ons-inkomen", "jaar 4 mavo", 6, ["De overheid en ons ", "inkomen"], ["belasting", "vermogen", "draagkracht"]),
+        ("j4h6", "jaar-4/hoofdstuk-6-de-overheid-en-ons-inkomen", "jaar 4 mavo", 6, ["De overheid en ons ", "inkomen"], ["belasting", "heffingskorting", "draagkracht"]),
         ("j4h7", "jaar-4/hoofdstuk-7", "jaar 4 mavo", 7, ["Nederland ", "handelsland"], ["handel", "euro", "wereld"]),
         ("j4h8", "jaar-4/hoofdstuk-8", "jaar 4 mavo", 8, ["Welvaart ", "wereldwijd"], ["welvaart", "ruilvoet", "fairtrade"]),
         ("j3h7", "jaar-3/mavo/hoofdstuk-7-de-overheid-voor-ons-allemaal", "jaar 3 mavo", 7, ["De overheid voor ons ", "allemaal"], ["bestuur", "zekerheid", "begroting"]),
