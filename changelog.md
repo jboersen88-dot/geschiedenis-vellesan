@@ -1,3 +1,13 @@
+## 2026-12-12 · Poederrit: bijsturen in de lucht en tricks met vegen op de iPad
+
+- **Bijsturen in de lucht**: houd je vinger links of rechts van je snowboarder, dan stuur je in de lucht die kant op (zonder te draaien). Met de knoppen of pijltjes op de laptop draai je in de lucht én stuur je een beetje bij.
+- **Tricks met vegen** (iPad): veeg omhoog op de grond = springen (ook van een rail of de liftkabel). In de lucht: omhoog = backflip, opzij = 360 die kant op, omlaag = grab (nog een keer omlaag: Method, daarna Raket). Veeg vaker voor een dubbele trick, of combineer: omhoog + opzij is een cork. Een geveegde trick draait vanzelf af, net op tijd voor de landing, dus je landt hem strak als je op tijd veegt. Langzaam schuiven telt niet als veeg. De knoppen rechtsonder werken nog zoals eerst.
+- **Camera** gaat iets meer mee omhoog bij hoge sprongen, zodat je snowboarder in beeld blijft.
+- Uitleg ("Zo speel je") en de tips op een aanraakscherm aangepast.
+- Versie `?v=20261212h`.
+
+Getest (Chromium): veeg-tricks geven nette landingen (cork, backflip, dubbele backflip); vinger rechts in de lucht stuurt bij zonder te draaien; pijltje links in de lucht draait en stuurt; echte veegbewegingen met iPad-emulatie komen aan; geen consolefouten; de drie checks op 0. Niet getest op een echte iPad: dat doet de docent.
+
 ## 2026-12-12 · Knoppen "Leren" en "Oefenen": de kop valt niet meer onder de balk
 
 - **Wat**: op hoofdstuk- en SE-pagina's met de balk "1 Leren · 2 Oefenen" sprong een tik op "Oefenen" (of "Naar het Oefenlab") net te ver. De kleine kop "Deel 2 · Oefenen" en de bovenkant van "Het Oefenlab." vielen weg onder de vaste balk bovenin. Gevonden bij het nalopen van de SE 3.13-pagina op 375 px; jaar 2 H2 had hetzelfde.
