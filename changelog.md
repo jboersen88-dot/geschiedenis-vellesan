@@ -1,3 +1,15 @@
+## 2026-12-12 · Proef: een hero met diepte (twee lagen uit Gemini)
+
+Nano Banana 3 kan een los voorwerp met doorzichtige achtergrond maken. Daarmee is een proef gebouwd: `economie/proef-diepte.html`. De kamer en het koffertje van Prinsjesdag zijn twee losse lagen (`economie/img/foto/diepte/`). Bij scrollen en bij bewegen van de muis schuift het koffertje iets anders dan de kamer, zodat het beeld diepte krijgt. Bij het openen zoomt de kamer rustig in en komt het koffertje erbij. Alleen `transform` en `opacity`; met "minder beweging" aan staat alles stil.
+
+Erbij: één beeld uit Flow, `economie/img/foto/j4h5/se-overheid-belasting` (bureau met blauwe envelop, uitzicht op het Binnenhof), bedoeld als hero voor de SE over H5 en H6. In Flow is daarna alleen het schrift aangepast: het gekrabbel werd de kop "Te betalen belasting". Wat Flow kan staat in `docs/beelden-gemini.md`.
+
+Ook erbij: vijf beelden voor geschiedenis boekje 1 (`img/flow/b1-kinderwetje`, `b1-staking`, `b1-distributie`, `b1-nijverheid`, `b1-gloeilampen`), zonder tekst, mensen van achteren of op afstand. Ze zijn nog niet geplaatst. Het zijn verbeeldingen, geen historische foto's; de docent kijkt of kleding, machines en werkplaats kloppen met wat hij vertelt.
+
+De pagina is een proef en is nergens gelinkt. Ze is nog geen onderdeel van `economie.js`; dat komt pas als de docent het wil.
+
+Getest: 375, 820 en 1280 px, licht en donker, geen horizontaal scrollen, geen consolefouten, de drie checks op 0. Niet getest: op een echte iPad in Safari. Wat de docent moet controleren: of hij dit effect op de hoofdstukpagina's wil.
+
 ## 2026-12-12 · Vragenbank H3: geen twee bijna gelijke vragen bij "De bank"
 
 - **Wat**: bij De bank op 2 sterren waren twee vragen bijna hetzelfde (bank-2-03 en bank-2-05: allebei €20.000 spaargeld en 2% rente, alleen een andere lener). Een leerling die beide krijgt, rekent twee keer hetzelfde uit.
