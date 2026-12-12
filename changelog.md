@@ -1,3 +1,7 @@
+## 2026-12-12 · SE 2 (4 mavo): alle links nagelopen, één kapot beeld hersteld
+
+De docent meldde dat op de SE 2-pagina niet alles meer werkte. Alle 51 links van de pagina (Leren, Oefenlab H5, H6, allebei met rekenen en theorie, toetsen op maat, rekentrainer, quiz, racer) zijn automatisch geopend en nagelopen op 820 px. Kapot: in paragraaf 6.2 een plaatje (`img/foto/j4h6/vermogen.webp` bestaat niet meer). Hersteld: de lesapp-beelden van H6 heten nu `heffingskorting` (het oude beeld staat ook als `img/j4h6/heffingskorting.jpg`), zodat zowel de lesapp als de leeromgeving een bestaand beeld vinden. De filmpjes van YouTube en Google Drive konden hier niet getest worden (die zijn vanuit deze omgeving niet bereikbaar).
+
 ## 2026-12-12 · H6 (4 mavo): studiekosten eruit, bijtelling blijft
 
 Keuze van de docent (12 dec): studiekosten zijn sinds 2022 geen aftrekpost meer, dus ze gaan uit het oefenmateriaal. De bijtelling blijft, zoals in zijn dia's en werkbladen van 2026.
