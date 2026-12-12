@@ -88,10 +88,10 @@ def zekerheid(b):
     b.indeel("zekerheid", 2, "Welke werknemersverzekering past erbij?", "Kies bij elke situatie de juiste werknemersverzekering.", ["WW", "ZW", "WIA"], [
         ("Een fabriek sluit. Een lasser die daar in loondienst werkte, verliest zijn baan.", 0),
         ("Een uitzendkracht heeft griep. Zij krijgt die week geen loon.", 1),
-        ("Een stratenmaker in loondienst kan door een ongeluk voor lange tijd niet meer werken.", 2),
+        ("Een stratenmaker in loondienst kan door een ongeluk nooit meer volledig werken.", 2),
         ("Een winkel heeft te weinig klanten. Een verkoper in loondienst wordt ontslagen.", 0),
         ("Een uitzendkracht breekt zijn been. Hij kan drie weken niet werken en krijgt geen loon.", 1),
-        ("Een kok in loondienst is langdurig arbeidsongeschikt. Zij kan nog maar een paar uur per dag werken.", 2)],
+        ("Een kok in loondienst is arbeidsongeschikt. Zij kan nog maar een paar uur per dag werken.", 2)],
         ["WW: je verliest je baan en je werkte in loondienst.", "ZW (Ziektewet): je bent ziek en je krijgt geen loon van een werkgever, bijvoorbeeld als uitzendkracht.",
          "WIA: je bent langdurig arbeidsongeschikt. Je kunt lange tijd niet of minder werken."])
     b.indeel("zekerheid", 2, "Premies of belastinggeld?", "Waarmee wordt deze uitkering betaald? Kies bij elke uitkering.", ["Uit premies", "Uit belastinggeld"], [
@@ -673,7 +673,7 @@ def uitk_begrip(b):
     U4, p4 = D(1500), D(75)
     U5, p5 = D(2450), D(70)
     fout5 = U5 * (100 + (100 - p5)) / 100  # veelgemaakte fout: 30% bij de uitkering optellen
-    b.gf("uitkering", 3, [(f"Stel: een uitkering is {pc(p3)} van het loon. Bij een loon van {ek(L3)} per maand krijg je dan {ek(U3)} per maand minder.", False),
+    b.gf("uitkering", 3, [(f"Stel: een uitkering is {pc(p3)} van het loon. Bij een loon van {ek(L3)} per maand is de uitkering dan {ek(L3 - U3)} per maand.", False),
                           (f"Een uitkering van {ek(U4)} is {pc(p4)} van het loon. Het loon was dan {ek(U4 / p4 * 100)}.", True),
                           (f"Een uitkering van {ek(U5)} is {pc(p5)} van het loon. Het loon was dan {ek(fout5)}.", False),
                           ("Stel: de uitkering is 70% van het loon. Wie twee keer zoveel verdiende, krijgt dan ook een twee keer zo hoge uitkering.", True)],

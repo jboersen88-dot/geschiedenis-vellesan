@@ -58,7 +58,7 @@ def systemen(b):
         ("Veel marktwerking, maar de overheid stuurt bij.", 2),
         ("De overheid maakt een vijfjarenplan.", 0),
         ("Er is een minimumloon en een sociaal vangnet.", 2),
-        ("Vraag en aanbod bepalen de prijs. De overheid heeft bijna geen regels.", 1)],
+        ("Vraag en aanbod bepalen de prijs. De overheid stuurt weinig.", 1)],
         ["Planeconomie: de overheid bepaalt alles, bijvoorbeeld met een vijfjarenplan.",
          "Vrijemarkteconomie: volledige marktwerking, de overheid stuurt weinig tot niets.",
          "Sociale markteconomie: veel marktwerking, maar de overheid stuurt bij met regels en een sociaal vangnet."])
@@ -95,14 +95,14 @@ def systemen(b):
           "Planeconomie: de overheid bepaalt wie wat maakt. Er is geen concurrentie. Iedereen heeft hetzelfde inkomen.",
           "Vrijemarkteconomie: vraag en aanbod bepalen de prijs."])
     b.indeel("systemen", 2, "Welke economie is dit?", "Kies bij elke situatie de soort economie die erbij past.", SYS, [
-        ("Een winkel kiest zelf de prijs. De overheid heeft bijna geen regels voor bedrijven.", 1),
+        ("Een winkel kiest zelf de prijs. De overheid stuurt bedrijven weinig.", 1),
         ("De regering beslist hoeveel tractoren een fabriek dit jaar moet maken.", 0),
         ("Bedrijven concurreren met elkaar. Wie zijn baan verliest, krijgt een uitkering.", 2),
         ("Bedrijven kiezen zelf wat ze maken. Wel is er een minimumloon.", 2),
         ("De overheid bepaalt wat een fiets kost en wie hem maakt.", 0),
         ("Er is volledige marktwerking. De overheid helpt niemand met een uitkering.", 1)],
         ["De overheid bepaalt wat er gemaakt wordt, door wie en tegen welke prijs: planeconomie.",
-         "Volledige marktwerking en bijna geen regels of hulp van de overheid: vrijemarkteconomie.",
+         "Volledige marktwerking en weinig sturing of hulp van de overheid: vrijemarkteconomie.",
          "Marktwerking, maar ook regels en een sociaal vangnet van de overheid: sociale markteconomie."])
 
     p = personen(5213, 1)[0]
@@ -120,7 +120,7 @@ def systemen(b):
              "Fabriek A: de overheid bepaalt hoeveel schoenen de fabriek maakt en wat ze kosten. "
              "Fabriek B: de fabriek kiest zelf hoeveel schoenen zij maakt. De prijs wordt bepaald door vraag en aanbod.",
              ["fabriek A (planeconomie): de overheid bepaalt de hoeveelheid en de prijs",
-              "fabriek B (vrijemarkteconomie): niet de overheid, maar de fabriek kiest zelf hoeveel zij maakt; de prijs komt door vraag en aanbod"],
+              "fabriek B (vrijemarkteconomie): niet de overheid, maar de fabriek kiest zelf hoeveel zij maakt; de prijs komt door vraag en aanbod (ook goed: vraag en aanbod bepalen hoeveel er gemaakt wordt en wat het kost)"],
              tekst="Fabriek A staat in een land met een planeconomie. Fabriek B staat in een land met een vrijemarkteconomie. Beide fabrieken maken schoenen.")
     b.mc("systemen", 3, "Een land schaft het minimumloon en alle uitkeringen af. Bedrijven mogen nog steeds zelf kiezen wat ze maken. Op welke soort economie gaat dit land meer lijken?",
          "Op een vrijemarkteconomie, want de overheid stuurt bijna niet meer",
@@ -129,13 +129,13 @@ def systemen(b):
          "Het minimumloon en uitkeringen horen bij de sturing en het sociale vangnet van de overheid. Zonder die regels stuurt de overheid bijna niets meer. Dat past bij een vrijemarkteconomie.")
     b.mc("systemen", 3, "Stel: heel veel mensen zoeken werk als bezorger. Het aanbod van werknemers is dus groot. Toch kan het loon in Nederland niet steeds verder dalen. Hoe komt dat?",
          "De overheid heeft een minimumloon vastgesteld",
-         ["De overheid bepaalt in Nederland alle lonen zelf", "Vraag en aanbod hebben nooit invloed op het loon",
-          "De overheid betaalt het loon van alle bezorgers"],
+         ["De overheid bepaalt in Nederland het loon van bezorgers zelf", "Vraag en aanbod hebben geen invloed op het loon van bezorgers",
+          "De overheid betaalt een deel van het loon van bezorgers"],
          "Is het aanbod groot, dan daalt de prijs. Bij werk is dat het loon. Maar in een sociale markteconomie stuurt de overheid bij: het loon mag niet lager zijn dan het minimumloon.")
     b.mc("systemen", 3, "Amerika wordt vaak een vrijemarkteconomie genoemd. Toch heft de overheid daar belasting en geeft zij subsidies. Wat laat dat zien?",
          "Ook in Amerika stuurt de overheid de economie bij",
-         ["Amerika heeft in het echt een volledige planeconomie", "In Amerika bepaalt de overheid de prijs van alles",
-          "In Amerika is er helemaal geen marktwerking meer"],
+         ["Amerika heeft in het echt een planeconomie", "In Amerika bepaalt de overheid veel prijzen zelf",
+          "In Amerika is er weinig marktwerking"],
          "Met belastingen en subsidies stuurt een overheid de economie bij. Een volledig vrije markteconomie bestaat nergens, ook niet in Amerika.")
     b.gf("systemen", 3, [("Veel marktwerking en ook een minimumloon: dat past bij een sociale markteconomie.", True),
                          ("In een vrijemarkteconomie zorgt de overheid voor een groot sociaal vangnet.", False),
@@ -202,7 +202,7 @@ def advies(b):
     b.mc("advies", 2, "In het nieuws hoor je met hoeveel procent de economie vorig jaar is gegroeid. Welke instelling heeft dat gemeten?",
          "Het CBS", ["Het CPB", "De SER", "De gemeente"],
          "Het CBS meet de groei van de economie. Dat is de groei van het bbp.")
-    b.gf("advies", 2, [("Het CBS kijkt vooral naar wat er al is gebeurd.", True),
+    b.gf("advies", 2, [("Het CBS verzamelt cijfers over de bevolking en de economie.", True),
                        ("Het CPB onderzoekt wat een plan in de toekomst kan betekenen.", True),
                        ("De SER rekent de verkiezingsbeloftes van politieke partijen door.", False),
                        ("Het CPB bestaat uit werkgevers en werknemers.", False),
@@ -213,7 +213,7 @@ def advies(b):
         ("Werkgevers en werknemers zijn het eens geworden over een advies over pensioenen.", 2),
         ("Een krant zoekt cijfers over de werkloosheid van vorig jaar.", 0),
         ("De Tweede Kamer wil weten wat een plan voor meer agenten gaat kosten.", 1),
-        ("Een leerling zoekt voor een werkstuk hoeveel de economie vorig jaar groeide.", 0),
+        ("Een onderzoeker zoekt hoeveel mensen er in Nederland wonen.", 0),
         ("Een partij wil vóór de verkiezingen laten zien wat de gevolgen van haar plannen zijn.", 1),
         ("De regering vraagt advies over een redelijke verdeling van de inkomens.", 2)],
         ["Cijfers over wat er is gebeurd: het CBS.", "Een plan of verkiezingsbelofte doorrekenen: het CPB.",
@@ -272,7 +272,6 @@ def groei(b):
          ["Meer mensen hebben een baan", "Er zijn minder uitkeringen nodig", "Mensen betalen meer accijns"],
          "Vennootschapsbelasting is belasting over de winst van bedrijven. Bij groei maken bedrijven meer winst.")
     b.gf("groei", 1, [("Het bbp is de totale productie in een land.", True),
-                      ("Bij economische groei hebben meer mensen werk.", True),
                       ("Bij economische groei wordt het bbp kleiner.", False),
                       ("Bij economische groei betaalt de overheid meer uitkeringen.", False)],
          ["Economische groei is groei van het bbp: de totale productie in een land.",
@@ -303,7 +302,7 @@ def groei(b):
          "Bij groei werken meer mensen, maken bedrijven meer winst en kopen mensen meer. De overheid krijgt meer belasting binnen en hoeft minder uitkeringen te betalen.")
     b.mc("groei", 2, "Door de groei houden mensen meer geld over. Zij kopen meer producten. Waarom is dat goed voor de overheid?",
          "De overheid krijgt meer btw en accijns binnen",
-         ["De overheid hoeft minder btw terug te betalen", "De overheid mag de prijzen dan zelf bepalen", "De overheid betaalt dan minder loonbelasting"],
+         ["De overheid hoeft minder btw terug te betalen", "De overheid mag de prijzen dan zelf bepalen", "De overheid krijgt dan minder loonbelasting binnen"],
          "Btw en accijns zitten in de prijs van producten. Kopen mensen meer, dan krijgt de overheid meer btw en accijns binnen.")
     b.mc("groei", 2, "Het is recessie. Winkels verkopen weinig. De overheid wil dat mensen meer geld overhouden om uit te geven. Welke maatregel past daarbij?",
          "De inkomstenbelasting verlagen",
@@ -316,18 +315,17 @@ def groei(b):
     b.gf("groei", 2, [("Maken bedrijven meer winst, dan krijgt de overheid meer vennootschapsbelasting binnen.", True),
                       ("Hebben meer mensen werk, dan krijgt de overheid minder loonbelasting binnen.", False),
                       ("Kopen mensen meer, dan krijgt de overheid meer btw binnen.", True),
-                      ("Een economische crisis kan leiden tot conjuncturele werkloosheid.", True),
+                      ("Bij groei hoeft de overheid minder uitkeringen te betalen.", True),
                       ("Bij een recessie gaat het twee kwartalen achter elkaar beter met de economie.", False)],
          ["Meer winst: meer vennootschapsbelasting. Meer mensen met werk: meer loonbelasting. Meer kopen: meer btw en accijns.",
-          "Een recessie is een daling van twee kwartalen achter elkaar. Een crisis kan leiden tot conjuncturele werkloosheid."])
+          "Een recessie is een daling van twee kwartalen achter elkaar. Bij groei werken meer mensen, dus de overheid hoeft minder uitkeringen te betalen."])
     b.indeel("groei", 2, "Welke belasting levert meer op?",
              "Bij economische groei krijgt de overheid meer belasting binnen. Kies bij elke oorzaak de belasting die daardoor meer oplevert.", BEL, [
                  ("Bedrijven maken meer winst.", 1),
                  ("Meer mensen hebben een baan en verdienen loon.", 0),
                  ("Mensen kopen meer producten in de winkel.", 2),
                  ("Er wordt meer benzine getankt.", 2),
-                 ("Een fabriek neemt 200 nieuwe werknemers aan. Zij krijgen loon.", 0),
-                 ("De winst van een bouwbedrijf is hoger dan vorig jaar.", 1)],
+                 ("Een fabriek neemt 200 nieuwe werknemers aan. Zij krijgen loon.", 0)],
              ["Meer mensen werken: meer loonbelasting.", "Meer winst voor bedrijven: meer vennootschapsbelasting.",
               "Meer kopen: meer btw en accijns. Op benzine zit accijns."])
     b.indeel("groei", 2, "Welke maatregel is dit?",
@@ -653,7 +651,7 @@ def bbp3(b):
              ["100 + %s = %s" % (g(p), pc(100 + p))]),
         deel("b", "Bereken het bbp vóór de groei.",
              [ber("Na een groei van %s is het bbp van een land %s. Bereken het bbp vóór de groei." % (pc(p), mld(N)),
-                  "%s : %s × 100 = %s (ook goed: %s : %s = %s)" % (g(N), g(100 + p), g(B), g(N), g(factor(p, False)), g(B))),
+                  "(%s : %s) × 100 = %s (ook goed: %s : %s = %s)" % (g(N), g(100 + p), g(B), g(N), g(factor(p, False)), g(B))),
               nm(B, "Bbp vóór de groei")],
              ["%s = %s" % (pc(100 + p), mld(N)), "1%% = %s : %s = %s" % (g(N), g(100 + p), mld(N / (100 + p))),
               "100%% = %s × 100 = %s" % (g(N / (100 + p)), mld(B))]),
@@ -689,7 +687,7 @@ def bbp_begrip(b):
     b.gf("bbp", 2, [("Het bbp is met %s gegroeid." % mld(N - B), True),
                     ("De groei is %s." % pc(P), True),
                     ("De groei is %s." % pc(N - B), False),
-                    ("Om het percentage te berekenen, deel je door het oude bbp.", True)],
+                    ("Om het percentage te berekenen, deel je door het nieuwe bbp.", False)],
          ["%s − %s = %s groei." % (g(N), g(B), mld(N - B)),
           "(%s − %s) : %s × 100 = %s. Je deelt altijd door het oude bbp." % (g(N), g(B), g(B), pc(P))],
          tekst="Het bbp van een land gaat in een jaar van %s naar %s." % (mld(B), mld(N)))

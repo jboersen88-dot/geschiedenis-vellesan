@@ -93,7 +93,7 @@ def herverdelen(b):
                  ("Veel werkenden gaan met pensioen en krijgen AOW.", 0),
                  ("Veel werklozen vinden een baan.", 1),
                  ("Een grote fabriek sluit. De werknemers krijgen een WW-uitkering.", 0),
-                 ("De AOW-leeftijd gaat omhoog. Mensen werken langer door.", 1),
+                 ("De overheid verhoogt de AOW-leeftijd.", 1),
                  ("Meer werkenden raken arbeidsongeschikt en krijgen een uitkering.", 0),
                  ("Mensen met een uitkering gaan weer aan het werk.", 1)],
              ["Komen er inactieven bij of gaan er actieven af? Dan stijgt de i/a-ratio.",
@@ -170,7 +170,7 @@ def herverdelen(b):
     assert rB > rA and iA > iB
     aC, rC = D(10), D("0.3")
     iC = aC * rC
-    b.reken(o, 3, "Drie landen vergelijken", [
+    b.reken(o, 3, "Landen vergelijken", [
         deel("a", "Bereken de i/a-ratio van land A.",
              [ber("Land A heeft %s miljoen actieven en %s miljoen inactieven. Bereken de i/a-ratio." % (g(aA), g(iA)), "%s : %s = %s" % (g(iA), g(aA), g(rA))),
               num(rA, "I/a-ratio land A", eenh="")],
@@ -227,7 +227,6 @@ def nivel_begrip(b):
         ("Het tarief van de hoogste belastingschijf gaat omhoog.", 0),
         ("De overheid verlaagt de bijstandsuitkering.", 1),
         ("Mensen met een laag inkomen krijgen meer zorgtoeslag.", 0),
-        ("Het tarief van de hoogste belastingschijf gaat omlaag.", 1),
         ("De overheid voert een degressief belastingtarief in.", 1),
         ("De overheid betaalt een opleiding voor mensen met een laag inkomen.", 0)],
         ["Hoge inkomens betalen meer of lage inkomens krijgen meer hulp: nivellerend.",
@@ -668,7 +667,7 @@ def beginselen(b):
          % (A.n, g(bA), g(iA), pc(pA), B.n, g(bB), g(iB), pc(pB), B.n))
     A, B = p[16], p[17]
     b.gf(o, 3, [("Volgens het draagkrachtbeginsel betaalt %s in verhouding meer inkomstenbelasting dan %s." % (A.n, B.n), True),
-                ("%s betaalt motorrijtuigenbelasting, omdat %s veel verdient." % (A.n, A.hij), False),
+                ("%s betaalt minder motorrijtuigenbelasting dan %s, omdat %s minder verdient." % (B.n, A.n, B.hij), False),
                 ("%s betaalt motorrijtuigenbelasting, ook als %s weinig rijdt." % (B.n, B.hij), True),
                 ("Dat %s motorrijtuigenbelasting betaalt, past bij het draagkrachtbeginsel." % B.n, False)],
          ["Inkomstenbelasting: draagkrachtbeginsel. Wie meer verdient, betaalt in verhouding meer.",

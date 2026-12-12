@@ -110,7 +110,6 @@ def loonheffing(b):
          "Een aanslag is een brief van de Belastingdienst. Je leest daarin welk bedrag aan inkomstenbelasting je over het jaar moet betalen.")
     b.gf(o, 1, [("Je nettoloon is hoger dan je brutoloon.", False),
                 ("De loonheffing bestaat uit loonbelasting en premie volksverzekeringen.", True),
-                ("Je werkgever houdt de loonheffing in op je brutoloon.", True),
                 ("De loonheffing betaal je één keer per jaar, na je aangifte.", False)],
          ["Van je brutoloon gaat de loonheffing af. Wat overblijft, is je nettoloon. Dat is dus lager.",
           "Loonheffing = loonbelasting + premie volksverzekeringen.",
@@ -165,12 +164,12 @@ def loonheffing(b):
           "Loonheffing en aangifte moet je allebei zelf regelen"],
          "De loonheffing gaat vanzelf: je werkgever houdt die in op je loon. De aangifte voor de inkomstenbelasting doe je na het jaar zelf.")
     b.gf(o, 2, [("Een naheffing betekent dat je geld terugkrijgt.", False),
-                ("De premie werknemersverzekeringen hoort bij de loonheffing.", False),
+                ("Met de loonheffing betaal je alleen premies en geen belasting.", False),
                 ("Uit de premie volksverzekeringen wordt onder andere de AOW betaald.", True),
                 ("Je aangifte is voor een groot deel al ingevuld. Je controleert die zelf.", True),
                 ("Met de loonheffing betaal je de inkomstenbelasting alvast vooruit.", True)],
          ["Een naheffing betekent dat je moet bijbetalen. Er is dan te weinig loonheffing ingehouden.",
-          "In de loonheffing zitten alleen loonbelasting en premie volksverzekeringen. De premie werknemersverzekeringen zit er niet in. Die betaalt je werkgever.",
+          "De loonheffing is loonbelasting en premie volksverzekeringen. Je betaalt dus belasting én premie. De premie werknemersverzekeringen zit er niet in. Die betaalt je werkgever.",
           "De premie volksverzekeringen is onder andere voor de AOW.",
           "De loonheffing is een vooruitbetaling van de inkomstenbelasting. Na het jaar controleer je de aangifte, die al grotendeels is ingevuld."])
     qi = q[7:13]
@@ -270,7 +269,7 @@ def loonheffing(b):
           "De loonheffing is een vooruitbetaling. Hoeveel inkomstenbelasting je over het jaar betaalt, hangt af van je aangifte. "
           "Is er minder ingehouden, dan betaal je later meer bij."],
          tekst="%s werkt het hele jaar bij één werkgever. Het brutoloon is %s per maand. Het nettoloon is %s per maand. "
-               "De loonheffing is de enige inhouding." % (p.n, ek(B), ek(N)))
+               "De loonheffing is de enige inhouding. Er is geen vakantiegeld en geen 13e maand." % (p.n, ek(B), ek(N)))
     p = q[6]
     while True:
         N = cent(r, 1650, 2450)
@@ -322,7 +321,6 @@ def aftrek(b):
          "Hypotheekrente is een aftrekpost. %s trekt de rente af van het inkomen. Het belastbaar inkomen wordt lager." % p.n)
     b.gf(o, 1, [("Door een aftrekpost betaal je minder belasting.", True),
                 ("Box 1 gaat over inkomen uit werk en eigen woning.", True),
-                ("Je loon hoort in box 3.", False),
                 ("De huur van een huurhuis is een aftrekpost.", False),
                 ("De bijtelling trek je van je inkomen af.", False)],
          ["Een aftrekpost maakt je belastbaar inkomen lager. Daardoor betaal je minder belasting.",
@@ -335,9 +333,9 @@ def aftrek(b):
         ("Geld dat iemand heeft belegd", 1),
         ("De nettowinst van een bakker met een eigen zaak", 0),
         ("Het eigenwoningforfait van een koophuis", 0),
-        ("Cryptomunten, zoals bitcoin", 1)],
+        ("Aandelen", 1)],
         ["Box 1: wat je met werken verdient (loon, of nettowinst als je een eigen zaak hebt) en de eigen woning.",
-         "Box 3: vermogen, zoals spaargeld, beleggingen en cryptomunten."])
+         "Box 3: vermogen, zoals spaargeld, beleggingen en aandelen."])
 
     # ---------- 2 sterren
     a, c, d, e, f, h = q[10:16]
@@ -345,14 +343,14 @@ def aftrek(b):
         ("%s gaat de auto van de zaak ook privé gebruiken." % a.n, 0),
         ("%s gaat met de trein naar het werk en betaalt de kaartjes zelf." % c.n, 1),
         ("%s geeft dit jaar geld aan een goed doel." % d.n, 1),
-        ("%s verdient extra geld met bijles geven." % e.n, 0),
+        ("%s krijgt in mei vakantiegeld uitbetaald." % e.n, 0),
         ("%s betaalt dit jaar meer hypotheekrente dan vorig jaar." % f.n, 1),
         ("%s gaat meer uren werken en krijgt meer loon." % h.n, 0)],
         ["Hoger: alles wat je bij je inkomen optelt, zoals extra loon, een bijverdienste en de bijtelling.",
          "Lager: aftrekposten, zoals reiskosten met het openbaar vervoer naar je werk, giften aan goede doelen en hypotheekrente. "
          "Meer hypotheekrente betekent meer aftrek."],
         tekst="Bij elke situatie blijft de rest gelijk.")
-    b.mc(o, 2, "Waarom moet je het eigenwoningforfait bij je inkomen optellen?", "Omdat een eigen huis telt als een soort inkomen",
+    b.mc(o, 2, "Waarom moet je het eigenwoningforfait bij je inkomen optellen?", "Omdat je belasting betaalt over het bezit van een eigen huis",
          ["Omdat de overheid minder kopers van huizen wil", "Omdat de overheid het onderhoud van je huis betaalt",
           "Omdat je dan sneller je hypotheek gaat aflossen"],
          "Wie in een eigen huis woont, betaalt geen huur. Dat voordeel telt voor de belasting als een soort inkomen. "
@@ -385,10 +383,6 @@ def aftrek(b):
           "Hun eigenwoningforfait vervalt en zij betalen minder belasting"],
          "Zonder de aftrek mogen zij de rente niet meer van hun inkomen aftrekken. Het belastbaar inkomen wordt hoger. "
          "Over een hoger belastbaar inkomen betaal je meer belasting.")
-    b.mc(o, 2, "Waarom mag je de hypotheekrente van je inkomen aftrekken?", "De overheid wil het kopen van een huis aantrekkelijker maken",
-         ["De overheid wil dat mensen langer in een huurhuis blijven", "De overheid wil dat banken een lagere rente gaan vragen",
-          "De overheid wil dat huizen een lagere WOZ-waarde krijgen"],
-         "Door de aftrek betaal je minder belasting als je een hypotheek hebt. Zo maakt de overheid het kopen van een huis aantrekkelijker.")
 
     # ---------- 3 sterren
     a, c = q[6], q[7]
@@ -520,8 +514,7 @@ def stelsel(b):
          "Hoe hoger je inkomen, hoe meer ervan in een schijf met een hoger percentage valt. Dat heet progressief.")
     b.gf(o, 1, [("Bij een progressief stelsel stijgt het percentage belasting als je inkomen stijgt.", True),
                 ("Een degressief stelsel komt in bijna alle landen voor.", False),
-                ("Bij een vlaktaks betaalt iemand met een hoog inkomen een hoger percentage.", False),
-                ("In box 1 heeft elke schijf een eigen percentage.", True)],
+                ("Bij een vlaktaks betaalt iemand met een hoog inkomen een hoger percentage.", False)],
          ["Progressief: hoe hoger het inkomen, hoe hoger het percentage.",
           "Degressief betekent: hoe hoger het inkomen, hoe lager het percentage. Dat komt bijna nergens voor.",
           "Vlaktaks: één percentage voor iedereen."])
@@ -591,12 +584,10 @@ def stelsel(b):
          "Voor %s en %s verandert er niets." % (d.n, ek(G2), a.n, c.n))
     b.gf(o, 2, [("Bij een proportioneel stelsel betaalt iemand met %s inkomen meer euro's belasting dan iemand met %s inkomen." % (ek(60000), ek(20000)), True),
                 ("Door een degressief stelsel worden de verschillen tussen arm en rijk groter.", True),
-                ("In Nederland betaal je over je hele inkomen het percentage van je hoogste schijf.", False),
                 ("Een vlaktaks is een progressief stelsel.", False),
                 ("Bij een degressief stelsel is het percentage voor hoge inkomens lager dan voor lage inkomens.", True)],
          ["Proportioneel: iedereen betaalt hetzelfde percentage, niet hetzelfde bedrag. Wie meer verdient, betaalt dus meer euro's.",
           "Degressief: hoge inkomens betalen een lager percentage. Zij houden meer over. De verschillen worden groter.",
-          "In Nederland betaal je het percentage van een schijf alleen over het deel van je inkomen in die schijf.",
           "Een vlaktaks is een proportioneel stelsel: één percentage voor iedereen."])
     q2 = q[10:14]
     al = set()  # elk inkomen en elk percentage komt maar in één van de twee opgaven voor
@@ -898,9 +889,7 @@ def korting(b):
     b.gf(o, 3, [("%s heeft %s belasting in box 1 en box 3 samen. %s heffingskortingen zijn samen %s. %s krijgt het verschil van %s uitbetaald."
                  % (p.n, ek(Bk), p.Zijn, ek(Kk), p.n, ek(Kk - Bk)), False),
                 ("Krijg je een heffingskorting? Dan verandert je belastbaar inkomen niet.", True),
-                ("Door de algemene heffingskorting betaal je over de eerste euro's die je verdient eigenlijk geen belasting.", True),
                 ("Wie niet werkt, krijgt geen enkele heffingskorting.", False)],
          ["Zijn de heffingskortingen hoger dan de belasting? Dan betaal je %s. Het verschil krijg je niet uitbetaald." % ek(0),
           "Een heffingskorting gaat van de belasting af, niet van het inkomen.",
-          "De algemene heffingskorting haalt de belasting over het eerste stuk van je inkomen weg. Over dat stuk betaal je dus eigenlijk niets.",
           "De arbeidskorting is alleen voor werkenden. De algemene heffingskorting krijgt bijna iedereen, ook wie niet werkt."])

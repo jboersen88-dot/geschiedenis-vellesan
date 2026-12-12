@@ -155,9 +155,9 @@ def begroting(b):
                           ("Een ander woord voor staatsschuld is overheidsschuld.", True),
                           ("Een begrotingsoverschot komt vaker voor dan een begrotingstekort.", False),
                           ("De minister van Financiën biedt de miljoenennota aan de Tweede Kamer aan.", True),
-                          ("De koning leest op Prinsjesdag de miljoenennota voor.", False)],
+                          ("De rijksbegroting gaat over het afgelopen jaar.", False)],
          ["De overheid leent ook in het buitenland.", "Een begrotingstekort komt vaker voor dan een begrotingsoverschot.",
-          "De koning leest de troonrede voor. De miljoenennota is de toelichting bij de rijksbegroting. De minister van Financiën biedt die aan de Tweede Kamer aan."])
+          "De rijksbegroting gaat over het komende jaar. De miljoenennota is de toelichting bij de rijksbegroting. De minister van Financiën biedt die aan de Tweede Kamer aan."])
     b.indeel("begroting", 2, "Wat doet de overheid aan het tekort?", "Kies bij elke zin wat de overheid doet.",
              ["Bezuinigen", "Inkomsten verhogen", "Lenen"], [
                  ("Er gaat minder geld naar onderwijs.", 0),
@@ -200,7 +200,6 @@ def begroting(b):
     b.gf("begroting", 3, [("Bij economische groei krijgt de overheid meer belasting binnen. Het begrotingstekort wordt daardoor groter.", False),
                           ("Een land kan een begrotingsoverschot hebben en toch een staatsschuld.", True),
                           ("Geld dat de overheid aan rente betaalt, kan zij niet aan de zorg uitgeven.", True),
-                          ("Wordt de staatsschuld groter en blijft het rentepercentage gelijk, dan betaalt de overheid minder rente.", False),
                           ("Bij een begrotingstekort kan de overheid maar één ding doen: lenen.", False)],
          ["Bij economische groei krijgt de overheid meer belasting binnen en betaalt zij minder uitkeringen. Het tekort wordt dan kleiner.",
           "Een overschot gaat over één jaar. De staatsschuld is alles wat de overheid eerder heeft geleend en nog niet heeft terugbetaald.",
@@ -239,7 +238,7 @@ def saldo1(b):
         elif vorm == 1:
             titel = "De begroting voor volgend jaar"
             tekst = "De regering van een land maakt de begroting voor volgend jaar. Zij verwacht %s aan uitgaven en %s aan inkomsten. Aan het begin van volgend jaar is de staatsschuld %s. %s" % (mrd(U), mrd(I), mrd(S), LENEN)
-            vraag_b = "De begroting komt precies uit. Hoe groot is de staatsschuld aan het eind van volgend jaar?"
+            vraag_b = "De verwachting komt precies uit. Hoe groot is de staatsschuld aan het eind van volgend jaar?"
         else:
             titel = "Een begroting in een tabel"
             tekst = LENEN
@@ -448,7 +447,7 @@ def saldo3(b):
               num(Pi, "Indirecte belastingen", eenh="%", tol=0.05)],
              ["Indirecte belastingen zitten in de prijs: btw en accijns.", "%s + %s = %s" % (g(x[2]), g(x[3]), mrd(ind)),
               "(%s : %s) × 100 = %s" % (g(ind), g(I), pc(Pi, 1))]),
-        deel("c", "Bereken hoeveel procent van de inkomsten uit directe belastingen komt. Rond af op 1 decimaal.",
+        deel("c", "Bereken hoeveel procent van de inkomsten uit directe belastingen komt. Sociale premies tellen hier niet mee als belasting. Rond af op 1 decimaal.",
              [ber("De inkomsten van een land in miljard euro: %s. Samen is dat %s. Bereken hoeveel procent van de inkomsten uit directe belastingen komt. Rond af op 1 decimaal." % (lijst, g(I)),
                   "%s + %s = %s, (%s : %s) × 100 = %s" % (g(x[0]), g(x[1]), g(dir_), g(dir_), g(I), g(Pd, 1))),
               num(Pd, "Directe belastingen", eenh="%", tol=0.05)],
@@ -564,16 +563,16 @@ def saldo3(b):
 
 def saldo_begrip(b):
     # 1 ster
-    b.mc("saldo", 1, "Het saldo van de begroting is negatief. Wat betekent dat?", "Er is een begrotingstekort",
-         ["Er is een begrotingsoverschot", "De staatsschuld is afgelost", "Er zijn meer inkomsten dan uitgaven"],
-         "Saldo = inkomsten − uitgaven. Is het saldo negatief, dan zijn de uitgaven hoger: een begrotingstekort.")
+    b.mc("saldo", 1, "De begroting van een land heeft meer uitgaven dan inkomsten. Wat betekent dat?", "Er is een begrotingstekort",
+         ["Er is een begrotingsoverschot", "De staatsschuld is afgelost", "De staatsschuld wordt kleiner"],
+         "Zijn de uitgaven hoger dan de inkomsten, dan is er een begrotingstekort. Zijn de inkomsten hoger, dan is er een begrotingsoverschot.")
     i1, u1, i2, u2 = D(300), D(310), D(280), D(270)
     assert u1 - i1 == i2 - u2 == D(10)
-    b.gf("saldo", 1, [("Bij een positief saldo is er een begrotingstekort.", False),
-                      ("Een tekort leent het land erbij. De staatsschuld wordt dan groter.", True),
+    b.gf("saldo", 1, [("Zijn de inkomsten hoger dan de uitgaven? Dan is er een begrotingstekort.", False),
+                      ("Bij een tekort leent het land geld. Daardoor wordt de staatsschuld groter.", True),
                       ("Inkomsten %s en uitgaven %s: dat is een tekort van %s." % (mrd(i1), mrd(u1), mrd(u1 - i1)), True),
                       ("Inkomsten %s en uitgaven %s: dat is een tekort van %s." % (mrd(i2), mrd(u2), mrd(i2 - u2)), False)],
-         ["Saldo = inkomsten − uitgaven. Een negatief saldo is een tekort, een positief saldo een overschot.",
+         ["Meer uitgaven dan inkomsten: een tekort. Meer inkomsten dan uitgaven: een overschot.",
           "%s − %s = %s: een tekort van %s." % (g(i1), g(u1), g(i1 - u1), mrd(u1 - i1)),
           "%s − %s = %s: een overschot van %s." % (g(i2), g(u2), g(i2 - u2), mrd(i2 - u2))])
 
@@ -940,7 +939,7 @@ def belastingen(b):
          "Ozb, rioolheffing en hondenbelasting zijn van de gemeente. Btw, accijns en loonbelasting gaan naar het Rijk.")
     b.gf("belastingen", 2, [("Wie een huis huurt, betaalt geen ozb.", True),
                             ("Rioolheffing en afvalstoffenheffing zijn inkomsten van de gemeente.", True),
-                            ("Toeristenbelasting betaal je aan de gemeente waar je woont.", False),
+                            ("Wie in een hotel logeert, betaalt geen toeristenbelasting.", False),
                             ("Vennootschapsbelasting is een indirecte belasting.", False),
                             ("Met de sociale premies betaalt de overheid uitkeringen van de sociale verzekeringen.", True)],
          ["Ozb is een belasting voor eigenaren van een woning.",

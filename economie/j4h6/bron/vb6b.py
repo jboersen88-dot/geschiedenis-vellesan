@@ -194,8 +194,8 @@ def tb_uitw(p, v, lh):
 def tb_deel(id_, p, v, lh, tol=0.005):
     """De laatste stap: de werkgever heeft loonheffing ingehouden. Geld terug of bijbetalen?"""
     j, bedrag = terug(v, lh)
-    return deel(id_, "%s werkgever heeft dit jaar %s loonheffing ingehouden. Krijgt %s geld terug of moet %s bijbetalen? Bereken ook het bedrag."
-                % (p.Zijn, ek(lh), p.n, p.hij), [keuze(p.n, TERUG_BIJ, j), num(bedrag, "Bedrag", tol=tol)], tb_uitw(p, v, lh))
+    return deel(id_, "%s werkgever heeft dit jaar %s loonheffing ingehouden. Krijgt %s geld terug of moet %s bijbetalen? Bereken ook het bedrag.%s"
+                % (p.Zijn, ek(lh), p.n, p.hij, " " + DEC2 if tol == 0.5 else ""), [keuze(p.n, TERUG_BIJ, j), num(bedrag, "Bedrag", tol=tol)], tb_uitw(p, v, lh))
 
 
 def vul(b):
@@ -227,7 +227,7 @@ def box3_1(b, ps, gebruikt):
                  [keuze("Betaalt %s belasting in box 3?" % p.n, ["Ja", "Nee"], 0 if wel else 1)],
                  ["Het vermogen (%s) is %s dan het heffingsvrij vermogen (%s). Dus %s betaalt %s belasting in box 3."
                   % (ek(V), "hoger" if wel else "lager", ek(VRIJ), p.n, "wel" if wel else "geen")]),
-            deel("b", "Hoe groot is het belastbaar vermogen van %s?" % p.n, [num(B, "Belastbaar vermogen")],
+            deel("b", "Hoe groot is het belastbaar vermogen van %s?%s" % (p.n, "" if wel else " Is er niets belastbaar? Vul dan 0 in."), [num(B, "Belastbaar vermogen")],
                  ["Belastbaar vermogen = vermogen − heffingsvrij vermogen", "%s − %s = %s" % (g(V), g(VRIJ), ek(B))] if wel else
                  ["Alleen het deel van het vermogen boven %s is belastbaar vermogen." % ek(VRIJ),
                   "%s heeft niets boven %s. Het belastbaar vermogen is %s." % (p.n, ek(VRIJ), ek(B))])],
@@ -406,7 +406,7 @@ def box3_begrip(b, q):
     b.gf("box3", 2, [("Met een vermogen van %s betaal je geen belasting in box 3." % ek(VRIJ), True),
                      ("Om je vermogen te berekenen, tel je je schulden op bij je spaargeld.", False),
                      ("Het fictief rendement bereken je over het belastbaar vermogen.", True),
-                     ("De belasting in box 3 is %s van je hele vermogen." % pc(TAR3), False)],
+                     ("De belasting in box 3 is %s van het vermogen boven het heffingsvrij vermogen." % pc(TAR3), False)],
          ["Vermogen = spaargeld + beleggingen − schulden.", "Tot en met %s betaal je niets in box 3." % ek(VRIJ),
           "Het fictief rendement is %s van het belastbaar vermogen. Over dat rendement betaal je %s belasting." % (pc(REND), pc(TAR3))],
          tekst=REGEL3)
@@ -427,8 +427,7 @@ def box3_begrip(b, q):
              "Leg uit waarom %s geen belasting betaalt in box 3. Gebruik de bedragen." % p.n, "Uitleg met de bedragen",
              "Het vermogen van %s is %s. Dat is lager dan het heffingsvrij vermogen van %s. Over het heffingsvrij vermogen betaal je geen belasting. %s heeft dus geen belastbaar vermogen."
              % (p.n, ek(S), ek(VRIJ), p.n),
-             ["het vermogen (%s) is lager dan het heffingsvrij vermogen (%s)" % (ek(S), ek(VRIJ)),
-              "over het heffingsvrij vermogen betaal je geen belasting (er is geen belastbaar vermogen)"],
+             ["het vermogen (%s) is lager dan het heffingsvrij vermogen (%s)" % (ek(S), ek(VRIJ))],
              tekst="%s heeft %s spaargeld. %s heeft geen beleggingen en geen schulden. %s" % (p.n, ek(S), p.Hij, REGEL3))
     p, rente = q[2], D("0.8")
     b.uitleg("box3", 3, "Fictief of werkelijk rendement?",
@@ -570,7 +569,7 @@ def tebetalen_3(b, ps, gebruikt_v):
                 break
         al.update((d, lh))
         assert terug(v, lh)[0] == soort
-        delen.append(deel("bc"[len(delen) - 1], "%s heeft recht op %s. Tel de heffingskortingen op. Bereken daarna de verschuldigde inkomstenbelasting." % (p.n, recht(ks)),
+        delen.append(deel("bc"[len(delen) - 1], "%s heeft recht op %s. Tel de heffingskortingen op. Bereken daarna de verschuldigde inkomstenbelasting. %s" % (p.n, recht(ks), DEC2),
                           [num(K, "Heffingskortingen samen"), num(v, "Verschuldigde inkomstenbelasting", tol=0.5)],
                           ["Heffingskortingen: " + ktekst, "Totale belasting: %s + %s = %s" % (gb(b1), gb(b3_), ek(tot)), "%s − %s = %s" % (gb(tot), g(K), ek(v))],
                           tabel=HK_TABEL))
@@ -586,7 +585,6 @@ def tebetalen_begrip(b, q):
          "De verschuldigde inkomstenbelasting is wat je over het hele jaar moet betalen: belasting box 1 + belasting box 3 − heffingskortingen.")
     b.gf("tebetalen", 1, [("Heffingskortingen trek je af van de belasting van box 1 en box 3 samen.", True),
                           ("Is er te veel loonheffing ingehouden, dan krijg je geld terug.", True),
-                          ("Is er te weinig loonheffing ingehouden, dan krijg je geld terug.", False),
                           ("De belasting van box 3 trek je af van de belasting van box 1.", False)],
          ["Belasting box 1 + belasting box 3 − heffingskortingen = verschuldigde inkomstenbelasting.",
           "Te veel loonheffing ingehouden: geld terug. Te weinig ingehouden: bijbetalen."])
@@ -612,13 +610,6 @@ def tebetalen_begrip(b, q):
     a, c, v, lha, lhc = q[2], q[3], D(8000), D(8400), D(7300)
     (ja, ba), (jc, bc) = terug(v, lha), terug(v, lhc)
     assert (ja, jc) == (0, 1)
-    b.mc("tebetalen", 3, "%s en %s zijn allebei %s inkomstenbelasting verschuldigd. Bij %s is %s loonheffing ingehouden. Bij %s is %s loonheffing ingehouden. Wat klopt?"
-         % (a.n, c.n, ek(v), a.n, ek(lha), c.n, ek(lhc)),
-         "%s krijgt %s terug, %s betaalt %s bij" % (a.n, ek(ba), c.n, ek(bc)),
-         ["%s betaalt %s bij, %s krijgt %s terug" % (a.n, ek(ba), c.n, ek(bc)), "%s en %s krijgen allebei geld terug" % (a.n, c.n),
-          "%s en %s moeten allebei bijbetalen" % (a.n, c.n)],
-         "%s: %s − %s = %s te veel ingehouden, dus geld terug. %s: %s − %s = %s te weinig ingehouden, dus bijbetalen."
-         % (a.n, g(lha), g(v), ek(ba), c.n, g(v), g(lhc), ek(bc)))
     p, v, lh = q[4], D(9300), D(9850)
     j, bedrag = terug(v, lh)
     assert j == 0

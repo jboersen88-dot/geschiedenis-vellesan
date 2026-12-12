@@ -229,7 +229,7 @@ const VRAGEN = [
     hoofdstuk: "6.1",
     niveau: 2,
     vraag: "Waarom moet je het eigenwoningforfait bij je inkomen optellen?",
-    goed: "Omdat een eigen huis telt als een soort inkomen",
+    goed: "Omdat je belasting betaalt over het bezit van een eigen huis",
     fout: ["Omdat de overheid minder kopers van huizen wil", "Omdat de overheid het onderhoud van je huis betaalt", "Omdat je dan sneller je hypotheek gaat aflossen"],
     uitleg: "Dat voordeel telt voor de belasting als een soort inkomen. Daarom komt er een bedrag bij je inkomen."
   },
@@ -256,14 +256,6 @@ const VRAGEN = [
     goed: "Hun belastbaar inkomen stijgt en zij betalen meer belasting",
     fout: ["Hun belastbaar inkomen daalt en zij betalen minder belasting", "Hun belastbaar inkomen stijgt en zij betalen minder belasting", "Hun eigenwoningforfait vervalt en zij betalen minder belasting"],
     uitleg: "Het belastbaar inkomen wordt hoger. Over een hoger belastbaar inkomen betaal je meer belasting."
-  },
-  {
-    hoofdstuk: "6.1",
-    niveau: 2,
-    vraag: "Waarom mag je de hypotheekrente van je inkomen aftrekken?",
-    goed: "De overheid wil het kopen van een huis aantrekkelijker maken",
-    fout: ["De overheid wil dat mensen langer in een huurhuis blijven", "De overheid wil dat banken een lagere rente gaan vragen", "De overheid wil dat huizen een lagere WOZ-waarde krijgen"],
-    uitleg: "Door de aftrek betaal je minder belasting als je een hypotheek hebt. Zo maakt de overheid het kopen van een huis aantrekkelijker."
   },
   {
     hoofdstuk: "6.1",
@@ -403,7 +395,7 @@ const VRAGEN = [
   {
     hoofdstuk: "6.2",
     niveau: 2,
-    vraag: "Wendy heeft €14.050 in schijf 2. Op de rekenmachine staat voor de belasting in schijf 2: 5.268,75. Welk bedrag schrijft Wendy op?",
+    vraag: "Wendy heeft €14.050 in schijf 2. Op de rekenmachine staat voor de belasting in schijf 2: 5.268,75. Je rondt per schijf naar beneden af, in je eigen voordeel. Welk bedrag schrijft Wendy op?",
     goed: "€5.268",
     fout: ["€5.269", "€5.270", "€5.268,75"],
     uitleg: "Je rondt de belasting per schijf naar beneden af op hele euro's. Dat is in je eigen voordeel: 5.268,75 wordt €5.268.",
@@ -450,14 +442,6 @@ const VRAGEN = [
     goed: "€0",
     fout: ["€800", "€9.100", "€19.000"],
     uitleg: "De heffingskortingen (€9.900) zijn hoger dan de belasting (€9.100). Dan is de verschuldigde inkomstenbelasting €0."
-  },
-  {
-    hoofdstuk: "6.2",
-    niveau: 3,
-    vraag: "Wendy en Hamza zijn allebei €8.000 inkomstenbelasting verschuldigd. Bij Wendy is €8.400 loonheffing ingehouden. Bij Hamza is €7.300 loonheffing ingehouden. Wat klopt?",
-    goed: "Wendy krijgt €400 terug, Hamza betaalt €700 bij",
-    fout: ["Wendy betaalt €400 bij, Hamza krijgt €700 terug", "Wendy en Hamza krijgen allebei geld terug", "Wendy en Hamza moeten allebei bijbetalen"],
-    uitleg: "Wendy: 8.400 − 8.000 = €400 te veel ingehouden, dus geld terug. Hamza: 8.000 − 7.300 = €700 te weinig ingehouden, dus bijbetalen."
   },
   {
     hoofdstuk: "6.2",
@@ -1401,7 +1385,7 @@ const SORTEERSETS = [
       { tekst: "Fedor geeft dit jaar geld aan een goed doel.", bak: "rechts", uitleg: "Een aftrekpost maakt je belastbaar inkomen lager." },
       { tekst: "Zeynep gaat de auto van de zaak ook privé gebruiken.", bak: "links", uitleg: "Wat erbij komt, maakt je belastbaar inkomen hoger." },
       { tekst: "Tess gaat meer uren werken en krijgt meer loon.", bak: "links", uitleg: "Wat erbij komt, maakt je belastbaar inkomen hoger." },
-      { tekst: "Priya verdient extra geld met bijles geven.", bak: "links", uitleg: "Wat erbij komt, maakt je belastbaar inkomen hoger." },
+      { tekst: "Priya krijgt in mei vakantiegeld uitbetaald.", bak: "links", uitleg: "Wat erbij komt, maakt je belastbaar inkomen hoger." },
       { tekst: "Romy betaalt dit jaar meer hypotheekrente dan vorig jaar.", bak: "rechts", uitleg: "Een aftrekpost maakt je belastbaar inkomen lager." },
       { tekst: "Het eigenwoningforfait komt erbij.", bak: "links", uitleg: "Wat erbij komt, maakt je belastbaar inkomen hoger." },
       { tekst: "Reiskosten met het openbaar vervoer worden afgetrokken.", bak: "rechts", uitleg: "Een aftrekpost maakt je belastbaar inkomen lager." },
@@ -1417,7 +1401,7 @@ const SORTEERSETS = [
       { tekst: "De nettowinst van een bakker met een eigen zaak", bak: "links", uitleg: "Box 1 gaat over werk en eigen woning." },
       { tekst: "Het eigenwoningforfait van een koophuis", bak: "links", uitleg: "Box 1 gaat over werk en eigen woning." },
       { tekst: "Geld dat iemand heeft belegd", bak: "rechts", uitleg: "Box 3 gaat over vermogen: sparen en beleggen." },
-      { tekst: "Cryptomunten, zoals bitcoin", bak: "rechts", uitleg: "Box 3 gaat over vermogen: sparen en beleggen." },
+      { tekst: "Aandelen", bak: "rechts", uitleg: "Box 3 gaat over vermogen: sparen en beleggen." },
       { tekst: "Het loon van een verpleegkundige", bak: "links", uitleg: "Box 1 gaat over werk en eigen woning." },
       { tekst: "Spaargeld op de bank", bak: "rechts", uitleg: "Box 3 gaat over vermogen: sparen en beleggen." },
     ]

@@ -842,10 +842,10 @@ def box1_begrip(b):
     # 1 ster
     I = inkomen_schijf(r, 1, set(), lo=24000, hi=36000)
     b.gf("box1", 1, [("Je inkomen vult eerst schijf 1. Daarna komt schijf 2.", True),
-                     ("In schijf 1 past hooguit %s." % ek(G1), True),
+                     ("Van een belastbaar inkomen van %s valt een deel in schijf 1 en een deel in schijf 2." % ek(G1 + 10000), True),
                      ("In schijf 3 betaal je het laagste percentage.", False),
                      ("Bij een belastbaar inkomen van %s betaal je ook belasting in schijf 2." % ek(I), False)],
-         ["De schijven lopen van onder naar boven vol: eerst schijf 1, dan schijf 2, dan schijf 3.",
+         ["De schijven lopen van onder naar boven vol: eerst schijf 1, dan schijf 2, dan schijf 3. In schijf 1 past hooguit %s. Wat daarboven komt, valt in schijf 2." % ek(G1),
           "Schijf 3 heeft het hoogste percentage: %s." % pc(T3),
           "%s is minder dan %s. Dat inkomen valt helemaal in schijf 1." % (ek(I), ek(G1))],
          tekst=SCHIJFTEKST)
@@ -864,7 +864,7 @@ def box1_begrip(b):
         ruw = s2 * T2 / 100
         if ruw % 1 == D("0.75") and s2 not in BEKEND and G1 + s2 not in BEKEND:
             break
-    b.mc("box1", 2, "%s heeft %s in schijf 2. Op de rekenmachine staat voor de belasting in schijf 2: %s. Welk bedrag schrijft %s op?" % (p.n, ek(s2), g(ruw, 2), p.n),
+    b.mc("box1", 2, "%s heeft %s in schijf 2. Op de rekenmachine staat voor de belasting in schijf 2: %s. Je rondt per schijf naar beneden af, in je eigen voordeel. Welk bedrag schrijft %s op?" % (p.n, ek(s2), g(ruw, 2), p.n),
          ek(omlaag(ruw)), [ek(omlaag(ruw) + 1), ek(rnd(ruw, -1)), ek(ruw)],
          "Je rondt de belasting per schijf naar beneden af op hele euro's. Dat is in je eigen voordeel: %s wordt %s." % (g(ruw, 2), ek(omlaag(ruw))))
     I = G1 + 21000
@@ -897,11 +897,9 @@ def box1_begrip(b):
             break
     vol = box1(G2)[1]
     b.gf("box1", 3, [("Iemand met een belastbaar inkomen van %s betaalt over %s het tarief van schijf 3." % (ek(I), ek(verdeel(I)[2])), True),
-                     ("Wie door een loonsverhoging in schijf 3 komt, betaalt daarna over het hele inkomen %s." % pc(T3), False),
                      ("Bij een belastbaar inkomen van precies %s betaal je %s belasting in box 1." % (ek(G2), ek(vol)), True),
                      ("Iemand in schijf 3 betaalt gemiddeld meer dan %s belasting over het belastbaar inkomen." % pc(T3), False)],
          ["In schijf 3 zit alleen het deel boven %s: %s − %s = %s." % (ek(G2), g(I), g(G2), ek(verdeel(I)[2])),
-          "Over het inkomen in schijf 1 en schijf 2 blijf je %s en %s betalen." % (pc(T1), pc(T2)),
           "Bij %s zijn schijf 1 en schijf 2 precies vol: %s = %s." % (ek(G2), som(box1(G2)[0][:2]), ek(vol)),
           "Het gemiddelde ligt altijd onder %s, want over een groot deel van het inkomen betaal je minder." % pc(T3)],
          tekst=SCHIJFTEKST + " " + AFRONDEN)

@@ -119,12 +119,12 @@ def sectoren(b):
          "Het moet voortaan winst maken om te bestaan",
          ["Het krijgt voortaan al het geld uit de belastingen", "Het hoort voortaan bij de collectieve sector", "Het heeft voortaan geen concurrenten meer"],
          "Het ziekenhuis gaat van de collectieve naar de particuliere sector. Een bedrijf kan alleen blijven bestaan als het winst maakt.")
-    b.gf("sectoren", 3, [("Wordt een ziekenhuis van de overheid verkocht aan een bedrijf? Dan gaat het naar de particuliere sector.", True),
+    b.gf("sectoren", 3, [("De gemeente hoort bij de collectieve sector.", True),
                          ("De overheid heeft weinig concurrenten. Daarom is er in de collectieve sector weinig marktwerking.", True),
                          ("De AOW wordt betaald uit de winst van bedrijven.", False),
                          ("In de particuliere sector kun je makkelijker ontslagen worden dan bij de overheid.", True),
                          ("De collectieve sector bestaat alleen uit het Rijk.", False)],
-         ["Van de overheid naar een bedrijf is van de collectieve naar de particuliere sector.",
+         ["Het Rijk, de provincies en de gemeenten zijn de overheid. De overheid hoort bij de collectieve sector.",
           "Marktwerking betekent dat aanbieders concurreren. In de collectieve sector is weinig concurrentie.",
           "De AOW wordt betaald uit sociale premies.",
           "De collectieve sector is het Rijk, de provincies, de gemeenten en de instellingen van de sociale zekerheid."])
@@ -132,7 +132,7 @@ def sectoren(b):
              ["Overheid", "Sociale zekerheid", "Particuliere sector"], [
                  ("Een rechter doet uitspraak in de rechtbank.", 0),
                  ("Ouderen krijgen elke maand AOW.", 1),
-                 ("Agenten houden toezicht in de stad.", 0),
+                 ("Agenten zorgen voor de veiligheid in de stad.", 0),
                  ("Iemand die werkloos is, krijgt een WW-uitkering.", 1),
                  ("Een bakker verkoopt brood om winst te maken.", 2),
                  ("Twee telefoonwinkels strijden om dezelfde klanten.", 2)],
@@ -173,7 +173,7 @@ def goederen(b):
               "Een telefoon en een broodje koop je zelf bij een bedrijf."])
 
     b.mc("goederen", 2, "Een dijk beschermt een heel dorp tegen het water. Eén bewoner wil niet meebetalen aan de dijk. Wat klopt?",
-         "Hij is toch beschermd: je kunt niemand buitensluiten",
+         "Hij is toch beschermd: de dijk beschermt iedereen",
          ["Hij is niet beschermd: de dijk werkt alleen voor betalers", "Hij is toch beschermd: de dijk is van een bedrijf",
           "Hij is niet beschermd: de overheid sluit hem buiten"],
          "Een dijk beschermt iedereen die erachter woont. Je kunt niemand buitensluiten. Daarom betaalt de overheid de dijk, met belastinggeld.")
@@ -198,7 +198,7 @@ def goederen(b):
     b.indeel("goederen", 2, "Welke reden past erbij?", "Kies bij elke zin de reden die het best past.",
              ["Veiligheid", "Wat iedereen gebruikt", "Betaalbaarheid"], [
                  ("De lantaarnpalen in de straat geven iedereen licht.", 1),
-                 ("De politie houdt toezicht op straat.", 0),
+                 ("De politie zorgt dat het op straat veilig is.", 0),
                  ("Het leger beschermt het land.", 0),
                  ("Elk kind kan naar school, ook als de ouders weinig geld hebben.", 2),
                  ("Over de brug in de stad mag iedereen rijden.", 1),
@@ -237,22 +237,22 @@ def goederen(b):
          ["%s, de reden is betaalbaarheid" % ek(half), "%s, de reden is veiligheid" % ek(gezin), "%s, de reden is veiligheid" % ek(half)],
          "2 × %s + %s = %s. Dat is voor veel gezinnen te duur. De overheid betaalt onderwijs, zodat het voor iedereen betaalbaar blijft." % (g(PO_2023), g(VO_2023), ek(gezin)))
     b.gf("goederen", 3, [("Wie geen belasting betaalt, mag de straatverlichting niet gebruiken.", False),
-                         ("Een bedrijf kan moeilijk geld verdienen met een dijk, omdat je niemand kunt buitensluiten.", True),
+                         ("Een bedrijf kan moeilijk geld verdienen met een dijk, omdat iedereen beschermd is, ook wie niet betaalt.", True),
                          ("De overheid betaalt onderwijs, zodat ook kinderen van ouders met weinig geld naar school kunnen.", True),
                          ("Bij een collectief goed betaalt alleen de gebruiker.", False),
-                         ("De overheid regelt de rechtspraak, zodat niet alleen rijke mensen hun gelijk krijgen.", True)],
-         ["Collectieve goederen zijn er voor iedereen. Je kunt niemand buitensluiten, ook niet wie niet betaalt.",
+],
+         ["Collectieve goederen zijn er voor iedereen, ook voor wie niet betaalt. Een bedrijf verdient er dus weinig aan.",
           "Iedereen betaalt mee via de belasting, niet alleen de gebruiker.",
-          "Onderwijs: betaalbaarheid. Rechtspraak: kwaliteit behouden. Iedereen wordt eerlijk behandeld."])
+          "Onderwijs: betaalbaarheid. Iedereen kan naar school."])
     b.indeel("goederen", 3, "Collectief goed of product van een bedrijf?", "Kies bij elk kenmerk waar het bij past.",
              ["Collectief goed", "Product van een bedrijf"], [
                  ("Iedereen betaalt mee via de belasting.", 0),
-                 ("Je kunt niemand buitensluiten.", 0),
+                 ("Wie niet meebetaalt, kan het toch gebruiken.", 0),
                  ("Je betaalt alleen als je het koopt.", 1),
                  ("Het is er voor iedereen, ook als je weinig geld hebt.", 0),
                  ("Wie niet betaalt, krijgt het niet.", 1),
                  ("De aanbieder wil er winst mee maken.", 1)],
-             ["Collectief goed: betaald met belastinggeld en voor iedereen. Je kunt niemand buitensluiten.",
+             ["Collectief goed: betaald met belastinggeld en voor iedereen. Ook wie niet betaalt, kan het gebruiken.",
               "Product van een bedrijf: je betaalt zelf als je het koopt. Het bedrijf wil winst maken."])
 
 
@@ -319,7 +319,7 @@ def privatiseren(b):
                  ("De kwaliteit van de dienst kan dalen.", 1),
                  ("Het kost de overheid minder belastinggeld.", 0),
                  ("Bedrijven gaan efficiënter werken.", 0),
-                 ("De overheid heeft minder controle op de kwaliteit.", 1),
+                 ("De overheid kijkt minder mee of de kwaliteit goed blijft.", 1),
                  ("De overheid hoeft minder te regelen.", 0),
                  ("De prijs kan juist stijgen.", 1)],
              ["Voordelen: minder belastinggeld, de overheid hoeft minder te regelen, door marktwerking gaan bedrijven efficiënter werken.",
@@ -416,7 +416,7 @@ def sturen(b):
     b.gf("sturen", 2, [("De overheid geeft subsidie op sigaretten.", False),
                        ("Accijns is geld dat je van de overheid krijgt.", False),
                        ("Subsidie maakt gewenst gedrag goedkoper.", True),
-                       ("Door accijns wordt benzine duurder.", True),
+                       ("Met accijns wil de overheid gedrag ontmoedigen.", True),
                        ("Ook bedrijven kunnen subsidie krijgen, bijvoorbeeld voor innovaties.", True)],
          ["Subsidie is geld van de overheid, ook voor bedrijven: voor innovaties of om duurzamer te werken.",
           "Accijns is extra belasting die je betaalt. Op sigaretten zit accijns, geen subsidie."])
@@ -459,12 +459,12 @@ def sturen(b):
          "Het doel is dat mensen minder roken. Dat zie je als er minder sigaretten worden verkocht. De hogere prijs is alleen het middel.")
     b.gf("sturen", 3, [("Subsidie en accijns zijn allebei belastingen.", False),
                        ("Accijns op benzine moedigt autorijden aan.", False),
-                       ("Door een hogere accijns op benzine gaan sommige mensen in het buitenland tanken.", True),
+                       ("Een hogere accijns op sigaretten kan ervoor zorgen dat mensen minder roken.", True),
                        ("Met subsidie wil de overheid gedrag ontmoedigen.", False),
                        ("Als de overheid een subsidie stopt, betaalt de koper daarna meer.", True)],
          ["Subsidie is geld dat de overheid geeft. Het maakt iets goedkoper: aanmoedigen.",
           "Accijns is extra belasting. Het maakt iets duurder: ontmoedigen.",
-          "Wordt benzine in Nederland duurder, dan tanken sommige mensen over de grens.",
+          "Accijns maakt sigaretten duurder. Daardoor kunnen mensen minder gaan roken.",
           "Zonder subsidie betaalt de koper de hele prijs zelf."])
     b.indeel("sturen", 3, "Meer of minder?", "De overheid verandert iets. Kies bij elke regel: doen mensen dit daarna meer of minder?", ["Meer", "Minder"], [
         ("Roken, na een hogere accijns op sigaretten", 1),

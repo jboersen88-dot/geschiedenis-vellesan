@@ -229,7 +229,7 @@ const VRAGEN = [
     hoofdstuk: "5.1",
     niveau: 2,
     vraag: "Een dijk beschermt een heel dorp tegen het water. Eén bewoner wil niet meebetalen aan de dijk. Wat klopt?",
-    goed: "Hij is toch beschermd: je kunt niemand buitensluiten",
+    goed: "Hij is toch beschermd: de dijk beschermt iedereen",
     fout: ["Hij is niet beschermd: de dijk werkt alleen voor betalers", "Hij is toch beschermd: de dijk is van een bedrijf", "Hij is niet beschermd: de overheid sluit hem buiten"],
     uitleg: "Je kunt niemand buitensluiten. Daarom betaalt de overheid de dijk, met belastinggeld."
   },
@@ -704,7 +704,7 @@ const VRAGEN = [
     niveau: 3,
     vraag: "Stel: heel veel mensen zoeken werk als bezorger. Het aanbod van werknemers is dus groot. Toch kan het loon in Nederland niet steeds verder dalen. Hoe komt dat?",
     goed: "De overheid heeft een minimumloon vastgesteld",
-    fout: ["De overheid bepaalt in Nederland alle lonen zelf", "Vraag en aanbod hebben nooit invloed op het loon", "De overheid betaalt het loon van alle bezorgers"],
+    fout: ["De overheid bepaalt in Nederland het loon van bezorgers zelf", "Vraag en aanbod hebben geen invloed op het loon van bezorgers", "De overheid betaalt een deel van het loon van bezorgers"],
     uitleg: "Is het aanbod groot, dan daalt de prijs. Maar in een sociale markteconomie stuurt de overheid bij: het loon mag niet lager zijn dan het minimumloon."
   },
   {
@@ -712,7 +712,7 @@ const VRAGEN = [
     niveau: 3,
     vraag: "Amerika wordt vaak een vrijemarkteconomie genoemd. Toch heft de overheid daar belasting en geeft zij subsidies. Wat laat dat zien?",
     goed: "Ook in Amerika stuurt de overheid de economie bij",
-    fout: ["Amerika heeft in het echt een volledige planeconomie", "In Amerika bepaalt de overheid de prijs van alles", "In Amerika is er helemaal geen marktwerking meer"],
+    fout: ["Amerika heeft in het echt een planeconomie", "In Amerika bepaalt de overheid veel prijzen zelf", "In Amerika is er weinig marktwerking"],
     uitleg: "Met belastingen en subsidies stuurt een overheid de economie bij. Een volledig vrije markteconomie bestaat nergens, ook niet in Amerika."
   },
   {
@@ -839,7 +839,7 @@ const VRAGEN = [
     niveau: 2,
     vraag: "Door de groei houden mensen meer geld over. Zij kopen meer producten. Waarom is dat goed voor de overheid?",
     goed: "De overheid krijgt meer btw en accijns binnen",
-    fout: ["De overheid hoeft minder btw terug te betalen", "De overheid mag de prijzen dan zelf bepalen", "De overheid betaalt dan minder loonbelasting"],
+    fout: ["De overheid hoeft minder btw terug te betalen", "De overheid mag de prijzen dan zelf bepalen", "De overheid krijgt dan minder loonbelasting binnen"],
     uitleg: "Btw en accijns zitten in de prijs van producten. Kopen mensen meer, dan krijgt de overheid meer btw en accijns binnen."
   },
   {
@@ -1446,10 +1446,10 @@ const VRAGEN = [
   {
     hoofdstuk: "5.4",
     niveau: 1,
-    vraag: "Het saldo van de begroting is negatief. Wat betekent dat?",
+    vraag: "De begroting van een land heeft meer uitgaven dan inkomsten. Wat betekent dat?",
     goed: "Er is een begrotingstekort",
-    fout: ["Er is een begrotingsoverschot", "De staatsschuld is afgelost", "Er zijn meer inkomsten dan uitgaven"],
-    uitleg: "Saldo = inkomsten − uitgaven. Is het saldo negatief, dan zijn de uitgaven hoger: een begrotingstekort.",
+    fout: ["Er is een begrotingsoverschot", "De staatsschuld is afgelost", "De staatsschuld wordt kleiner"],
+    uitleg: "Zijn de uitgaven hoger dan de inkomsten, dan is er een begrotingstekort. Zijn de inkomsten hoger, dan is er een begrotingsoverschot.",
     kort: { begrip: "Negatief saldo begroting", goed: "Begrotingstekort", fout: ["Begrotingsoverschot", "Afgeloste staatsschuld", "Meer inkomsten dan uitgaven"], groep: "tekort" }
   },
   {
@@ -1944,7 +1944,7 @@ const SORTEERSETS = [
       { tekst: "De kwaliteit van de dienst kan dalen.", bak: "rechts", uitleg: "Soms mislukt het: slechtere dienst voor meer geld." },
       { tekst: "De prijs kan juist stijgen.", bak: "rechts", uitleg: "Soms mislukt het: slechtere dienst voor meer geld." },
       { tekst: "De overheid hoeft minder te regelen.", bak: "links", uitleg: "Door concurrentie kan de dienst beter en goedkoper worden." },
-      { tekst: "De overheid heeft minder controle op de kwaliteit.", bak: "rechts", uitleg: "Soms mislukt het: slechtere dienst voor meer geld." },
+      { tekst: "De overheid kijkt minder mee of de kwaliteit goed blijft.", bak: "rechts", uitleg: "Soms mislukt het: slechtere dienst voor meer geld." },
       { tekst: "De dienst wordt beter.", bak: "links", uitleg: "Door concurrentie kan de dienst beter en goedkoper worden." },
       { tekst: "Een dienst kan duurder worden.", bak: "rechts", uitleg: "Soms mislukt het: slechtere dienst voor meer geld." },
     ]
@@ -1956,7 +1956,7 @@ const SORTEERSETS = [
     kaartjes: [
       { tekst: "De overheid bepaalt alles.", bak: "links", uitleg: "In een planeconomie bepaalt de overheid wat er gemaakt wordt, door wie en tegen welke prijs." },
       { tekst: "De overheid maakt een vijfjarenplan.", bak: "links", uitleg: "In een planeconomie bepaalt de overheid wat er gemaakt wordt, door wie en tegen welke prijs." },
-      { tekst: "Vraag en aanbod bepalen de prijs. De overheid heeft bijna geen regels.", bak: "rechts", uitleg: "In een vrijemarkteconomie bepalen vraag en aanbod de prijs. De overheid stuurt weinig tot niets." },
+      { tekst: "Vraag en aanbod bepalen de prijs. De overheid stuurt weinig.", bak: "rechts", uitleg: "In een vrijemarkteconomie bepalen vraag en aanbod de prijs. De overheid stuurt weinig tot niets." },
       { tekst: "Volledige marktwerking. De overheid stuurt weinig tot niets.", bak: "rechts", uitleg: "In een vrijemarkteconomie bepalen vraag en aanbod de prijs. De overheid stuurt weinig tot niets." },
       { tekst: "De Sovjet-Unie", bak: "links", uitleg: "In een planeconomie bepaalt de overheid wat er gemaakt wordt, door wie en tegen welke prijs." },
       { tekst: "Amerika", bak: "rechts", uitleg: "In een vrijemarkteconomie bepalen vraag en aanbod de prijs. De overheid stuurt weinig tot niets." },
@@ -1974,7 +1974,7 @@ const SORTEERSETS = [
       { tekst: "Rekent verkiezingsbeloftes door.", bak: "rechts", uitleg: "Het CPB rekent door wat de gevolgen van een plan zijn." },
       { tekst: "Verzamelt cijfers over de economie.", bak: "links", uitleg: "Het CBS verzamelt cijfers over wat er is gebeurd." },
       { tekst: "Een partij wil vóór de verkiezingen laten zien wat de gevolgen van haar plannen zijn.", bak: "rechts", uitleg: "Het CPB rekent door wat de gevolgen van een plan zijn." },
-      { tekst: "Een leerling zoekt voor een werkstuk hoeveel de economie vorig jaar groeide.", bak: "links", uitleg: "Het CBS verzamelt cijfers over wat er is gebeurd." },
+      { tekst: "Een onderzoeker zoekt hoeveel mensen er in Nederland wonen.", bak: "links", uitleg: "Het CBS verzamelt cijfers over wat er is gebeurd." },
       { tekst: "Een krant zoekt cijfers over de werkloosheid van vorig jaar.", bak: "links", uitleg: "Het CBS verzamelt cijfers over wat er is gebeurd." },
       { tekst: "De Tweede Kamer wil weten wat een plan voor meer agenten gaat kosten.", bak: "rechts", uitleg: "Het CPB rekent door wat de gevolgen van een plan zijn." },
     ]
