@@ -68,7 +68,7 @@ def ruil(b):
         ("De kaasboer betaalt de marktmeester €30 voor zijn plek.", 1)],
         ["Product tegen product, zonder geld: directe ruil.", "Zit er geld tussen, dan is het indirecte ruil."],
         tekst="Op de markt wordt veel geruild. Lees elke situatie goed: gaat er geld heen en weer, of niet?",
-        waarom=("Leg uit waarom de ruil tussen Hira en de groenteboer directe ruil is, en de verkoop van de koekjes aan de klant indirecte ruil.", "Twee ruilen, met uitleg",
+        waarom=("Leg uit waarom de ruil tussen Hira en de groenteboer directe ruil is. Leg ook uit waarom de verkoop van de koekjes aan de klant indirecte ruil is.", "Twee ruilen, met uitleg",
                 "Hira en de groenteboer ruilen koekjes tegen appels, zonder geld: directe ruil. De groenteboer verkoopt de koekjes voor €4: daar zit geld tussen, dus indirecte ruil.",
                 ["Hira en de groenteboer: product tegen product, zonder geld, dus directe ruil",
                  "de verkoop aan de klant: de koekjes worden geruild voor geld, dus indirecte ruil"]))
@@ -218,7 +218,7 @@ def saldo1(b):
         tabel = [["Omschrijving", "Bij", "Af"], [bn, eu(bij), ""]] + [[n, "", eu(x)] for n, x in zip(afn, af)]
         b.reken("saldo", 1, "Het saldo van %s" % p.n, [
             deel("a", "Bereken het totaal van alles wat eraf gaat (Af).", [num(sum(af), "Totaal af")], ["%s = %s" % (som(af), eu(sum(af)))]),
-            deel("b", "Bereken het nieuwe saldo van %s. Is het saldo negatief? Vul het bedrag dan in zonder minteken." % p.n,
+            deel("b", "Bereken het nieuwe saldo van %s. Vul het bedrag in zonder minteken." % p.n,
                  [num(abs(nieuw), "Nieuw saldo", abs_=True)],
                  ["Nieuw saldo = oud saldo + bij − af = %s + %s − %s = %s" % (g(oud, 2), g(bij, 2), g(sum(af), 2), eu(nieuw))]),
             deel("c", "Is het nieuwe saldo een creditsaldo of een debetsaldo?", [keuze("Het saldo is een", SALDO, 1 if neg else 0)],

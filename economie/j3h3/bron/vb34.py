@@ -29,7 +29,7 @@ def bank(b):
     b.mc("bank", 1, "Wat is het aanbod van geld?", "Geld dat spaarders op de bank zetten",
          ["Geld dat mensen bij de bank willen lenen", "Geld dat de bank aan winkels geeft", "Geld dat je in je portemonnee hebt"],
          "Spaarders bieden hun geld aan bij de bank. De bank mag het uitlenen.")
-    b.mc("bank", 1, "Wie vraagt geld bij de bank?", "Een bedrijf dat geld leent voor een machine",
+    b.mc("bank", 1, "Wie zorgt voor de vraag naar geld bij de bank?", "Een bedrijf dat geld leent voor een machine",
          ["Een spaarder die geld op de bank zet", "Een oma die geld vastzet op een deposito", "Een kind dat zakgeld in een spaarpot doet"],
          "Vraag naar geld: mensen en bedrijven die geld willen lenen.")
     b.indeel("bank", 1, "Vraag of aanbod?", "Kies bij elke situatie: aanbod van geld of vraag naar geld.", AANBOD, [
@@ -73,7 +73,7 @@ def bank(b):
                  ["(%s : 100) × %s = %s" % (g(pl), g(S), eu(v))]),
             deel("c", "Hoeveel verdient de bank per jaar aan dit geld?", [num(v - a, "De bank verdient")],
                  ["%s − %s = %s" % (g(v, 2), g(a, 2), eu(v - a))])],
-            tekst="Spaarders zetten samen %s op de bank. Zij krijgen %s rente per jaar. De bank leent dit geld uit aan %s tegen %s rente per jaar."
+            tekst="Spaarders zetten samen %s op de bank. De spaarders krijgen %s rente per jaar. De bank leent dit geld uit aan %s tegen %s rente per jaar."
                   % (ek(S), pc(ps), r.choice(["een bakkerij", "een garage", "een bouwbedrijf"]), pc(pl)))
 
     b.uitleg("bank", 3, "Hoe verdient de bank?",
@@ -104,7 +104,7 @@ def bank(b):
                       "(%s : 100) × %s = %s, %s − %s = %s" % (g(pl), g(S), g(v, 2), g(v, 2), g(a, 2), g(v - a, 2))),
                   num(v - a, "De bank verdient")],
                  ["De lener betaalt (%s : 100) × %s = %s" % (g(pl), g(S), eu(v)), "%s − %s = %s" % (g(v, 2), g(a, 2), eu(v - a))]),
-            deel("c", "Hoeveel procent van het spaargeld verdient de bank zo per jaar?",
+            deel("c", "Hoeveel procent van het spaargeld verdient de bank per jaar?",
                  [num(pl - ps, "De bank verdient", eenh="%", tol=0.05)],
                  ["%s − %s = %s (ook goed: (%s : %s) × 100 = %s)" % (pc(pl), pc(ps), pc(pl - ps), g(v - a, 2), g(S), pc(pl - ps))])],
             tekst="%s zet %s op een spaarrekening. %s krijgt %s rente per jaar. De bank leent het geld van %s uit tegen %s rente per jaar."
@@ -147,7 +147,7 @@ def beleggen(b):
              "Geef opa advies: sparen of beleggen? Leg uit waarom. Noem het risico van aandelen en wanneer opa het geld nodig heeft.", "Advies, met uitleg",
              "Sparen. Opa heeft het geld al over een jaar nodig. Aandelen kunnen in die tijd dalen. Dan heeft hij minder geld voor de auto. Spaargeld is veilig.",
              ["advies: sparen", "uitleg: aandelen kunnen dalen, en opa heeft het geld al over een jaar nodig (spaargeld is veilig)"],
-             tekst="Opa heeft €8.000. Over een jaar wil hij met dit geld een nieuwe auto kopen. De buurman zegt: “Koop aandelen, dan wordt het meer.”")
+             tekst="Opa heeft €8.000. Over een jaar wil hij met dit geld een nieuwe auto kopen. De buurman zegt: “Koop aandelen, dan wordt je geld meer.”")
     r = random.Random(371)
     for p in personen(3711, 3):
         n_aand = r.choice([10000, 12000, 15000, 20000, 25000])
@@ -176,7 +176,7 @@ def aandeel1(b):
         a = heel(r, 8, 40)
         v = a + heel(r, 2, 9)
         b.reken("aandeel", 1, "Aandelen van %s" % p.n, [
-            deel("a", "Hoeveel betaalt %s voor de aandelen?" % p.n,
+            deel("a", "Hoeveel betaalt %s voor de aandelen? Dat bedrag heet de inleg." % p.n,
                  [ber("%s koopt %d aandelen voor %s per aandeel. Bereken hoeveel %s betaalt." % (p.n, n, ek(a), p.hij), "%d × %s = %s" % (n, g(a), g(n * a))),
                   num(n * a, "Inleg")],
                  ["%d × %s = %s" % (n, g(a, 2), eu(n * a))]),
@@ -231,18 +231,18 @@ def aandeel3(b):
                 break
         beter = 0 if opbr > rente else 1
         b.reken("aandeel", 3, "Aandelen of sparen?", [
-            deel("a", "Bereken wat de aandelen in totaal opleveren voor %s: de winst of het verlies bij de verkoop, plus het dividend. Vul het bedrag in zonder minteken en kies daarna: winst of verlies." % p.n,
+            deel("a", "Bereken wat de aandelen in totaal opleveren voor %s. Neem de winst of het verlies bij de verkoop, plus het dividend. Vul het bedrag in zonder minteken. Kies daarna: winst of verlies." % p.n,
                  [ber("%s koopt %d aandelen voor %s per aandeel en verkoopt ze na een jaar voor %s per aandeel. %s krijgt %s dividend per aandeel. Bereken wat de aandelen in totaal opleveren."
                       % (p.n, n, eu(a), eu(v), p.Hij, eu(dv)),
                       "(%s − %s) × %d = %s, %d × %s = %s, samen %s" % (g(v, 2), g(a, 2), n, g((v - a) * n, 2), n, g(dv, 2), g(dv * n, 2), g(opbr, 2))),
                   num(abs(opbr), "Bedrag", abs_=True), keuze("Samen is het", ["winst", "verlies"], 0 if opbr > 0 else 1)],
-                 ["Koers: (%s − %s) × %d = %s" % (g(v, 2), g(a, 2), n, eu((v - a) * n)), "Dividend: %d × %s = %s" % (n, g(dv, 2), eu(dv * n)), "Samen: %s. Dat is %s." % (eu(opbr), "winst" if opbr > 0 else "verlies")]),
+                 ["Bij de verkoop: (%s − %s) × %d = %s" % (g(v, 2), g(a, 2), n, eu((v - a) * n)), "Dividend: %d × %s = %s" % (n, g(dv, 2), eu(dv * n)), "Samen: %s. Dat is %s." % (eu(opbr), "winst" if opbr > 0 else "verlies")]),
             deel("b", "Bereken hoeveel rente %s had gekregen als %s de inleg een jaar op de spaarrekening had gezet. De inleg is het bedrag dat %s voor de aandelen betaalde." % (p.n, p.hij, p.hij),
                  [ber("%s legt %s in. Op een spaarrekening krijgt %s %s rente per jaar. Bereken de rente na een jaar." % (p.n, eu(inleg), p.hij, pc(sp)),
                       "%d × %s = %s, (%s : 100) × %s = %s" % (n, g(a, 2), g(inleg, 2), g(sp), g(inleg, 2), g(rente, 2))),
                   num(rente, "Rente bij sparen")],
                  ["Inleg: %d × %s = %s" % (n, g(a, 2), eu(inleg)), "(%s : 100) × %s = %s" % (g(sp), g(inleg, 2), eu(rente))]),
-            deel("c", "Wat leverde het meeste op: de aandelen of sparen? Hoeveel euro scheelt het?",
+            deel("c", "Wat leverde het meeste op: de aandelen of sparen? Hoeveel euro is het verschil?",
                  [keuze("Het meeste leverde op", ["de aandelen", "sparen"], beter), num(abs(opbr - rente), "Verschil")],
                  [("%s + %s = %s" % (g(rente, 2), g(-opbr, 2), eu(abs(opbr - rente)))) if opbr < 0 else ("%s − %s = %s" % (g(max(opbr, rente), 2), g(min(opbr, rente), 2), eu(abs(opbr - rente))))])],
             tekst="%s koopt %d aandelen van %s voor %s per aandeel. In dat jaar krijgt %s %s dividend per aandeel. Na een jaar verkoopt %s de aandelen voor %s per aandeel. %s had het geld ook op een spaarrekening kunnen zetten, tegen %s rente per jaar."
@@ -275,10 +275,10 @@ def valuta1(b):
             deel("a", "Bereken hoeveel %s %s krijgt voor %s." % (kort, p.n, ek(X)),
                  [ber("%s wisselt %s. Voor €1 krijgt %s %s %s. Bereken hoeveel %s %s krijgt." % (p.n, ek(X), p.hij, g(k), kort, kort, p.hij),
                       "%s × %s = %s" % (g(X), g(k), gv(X * k))), num(X * k, kort.capitalize(), eenh="")],
-                 ["Euro's naar vreemd geld: keer de koers.", "%s × %s = %s %s" % (g(X), g(k), gv(X * k), kort)]),
+                 ["Euro's naar vreemd geld: keer de wisselkoers.", "%s × %s = %s %s" % (g(X), g(k), gv(X * k), kort)]),
             deel("b", "Later wisselt %s nog %s. Hoeveel %s krijgt %s daarvoor?" % (p.n, ek(Y), kort, p.hij), [num(Y * k, kort.capitalize(), eenh="")],
                  ["%s × %s = %s %s" % (g(Y), g(k), gv(Y * k), kort)])],
-            tekst="%s gaat naar %s. Daar betaal je met %s %s. De bank gebruikt deze koers: €1 = %s %s." % (p.n, land, lw(naam), naam, g(k), kort))
+            tekst="%s gaat naar %s. Daar betaal je met %s %s. De bank gebruikt deze wisselkoers: €1 = %s %s." % (p.n, land, lw(naam), naam, g(k), kort))
 
 
 def valuta2(b):
@@ -294,10 +294,10 @@ def valuta2(b):
                       "%s × %s = %s" % (g(X), g(k), gv(X * k))), num(X * k, kort.capitalize(), eenh="")],
                  ["%s × %s = %s %s" % (g(X), g(k), gv(X * k), kort)]),
             deel("b", "Na de reis heeft %s nog %s %s over. Bereken hoeveel euro %s terugkrijgt. Rond af op 2 decimalen." % (p.n, g(rest), kort, p.hij),
-                 [ber("%s heeft nog %s %s. De koers is €1 = %s %s. Bereken hoeveel euro %s terugkrijgt." % (p.n, g(rest), kort, g(k), kort, p.hij),
+                 [ber("%s heeft nog %s %s. De wisselkoers is €1 = %s %s. Bereken hoeveel euro %s terugkrijgt." % (p.n, g(rest), kort, g(k), kort, p.hij),
                       "%s : %s = %s" % (g(rest), g(k), g(terug, 2))), num(terug, "Terug in euro")],
-                 ["Vreemd geld naar euro's: gedeeld door de koers.", "%s : %s = %s" % (g(rest), g(k), eu(terug))])],
-            tekst="%s gaat naar %s. Daar betaal je met %s %s. De bank gebruikt deze koers: €1 = %s %s. Bij het terugwisselen is de koers hetzelfde." % (p.n, land, lw(naam), naam, g(k), kort))
+                 ["Vreemd geld naar euro's: gedeeld door de wisselkoers.", "%s : %s = %s" % (g(rest), g(k), eu(terug))])],
+            tekst="%s gaat naar %s. Daar betaal je met %s %s. De bank gebruikt deze wisselkoers: €1 = %s %s. Bij het terugwisselen is de wisselkoers hetzelfde." % (p.n, land, lw(naam), naam, g(k), kort))
 
 
 def valuta3(b):
@@ -319,12 +319,12 @@ def valuta3(b):
                       "%s − %s = %s, %s × %s = %s" % (g(X), g(prov, 2), g(X - prov, 2), g(X - prov, 2), g(k), gv(kr))),
                   num(rnd(kr, 2), kort.capitalize(), eenh="", tol=0.01)],
                  ["Eerst de provisie eraf: %s − %s = %s" % (g(X, 2), g(prov, 2), eu(X - prov)), "%s × %s = %s %s" % (g(X - prov, 2), g(k), gv(kr), kort)]),
-            deel("b", "%s geeft %s %s uit. De rest wisselt %s terug, zonder provisie en tegen dezelfde koers. Bereken hoeveel euro %s terugkrijgt. Reken verder met je antwoord van vraag a. Rond af op 2 decimalen." % (p.n, g(uit), kort, p.hij, p.hij),
-                 [ber("%s heeft %s %s en geeft er %s uit. De koers is €1 = %s %s. Bereken hoeveel euro %s terugkrijgt voor de rest." % (p.n, gv(kr), kort, g(uit), g(k), kort, p.hij),
+            deel("b", "%s geeft %s %s uit. De rest wisselt %s terug, zonder provisie en tegen dezelfde wisselkoers. Bereken hoeveel euro %s terugkrijgt. Reken verder met je antwoord van vraag a. Rond af op 2 decimalen." % (p.n, g(uit), kort, p.hij, p.hij),
+                 [ber("%s heeft %s %s en geeft er %s uit. De wisselkoers is €1 = %s %s. Bereken hoeveel euro %s terugkrijgt voor de rest." % (p.n, gv(kr), kort, g(uit), g(k), kort, p.hij),
                       "%s − %s = %s, %s : %s = %s" % (gv(kr), g(uit), gv(rest), gv(rest), g(k), g(terug, 2))),
                   num(terug, "Terug in euro", tol=0.01)],
                  ["Over: %s − %s = %s %s" % (gv(kr), g(uit), gv(rest), kort), "%s : %s = %s" % (gv(rest), g(k), eu(terug))])],
-            tekst="%s gaat naar %s. Daar betaal je met %s %s. %s wisselt %s. De bank houdt eerst %s provisie in en wisselt de rest. De koers is €1 = %s %s."
+            tekst="%s gaat naar %s. Daar betaal je met %s %s. %s wisselt %s. De bank houdt eerst %s provisie in en wisselt de rest. De wisselkoers is €1 = %s %s."
                   % (p.n, land, lw(naam), naam, p.Hij, ek(X), eu(prov), g(k), kort))
     # soort 2: waar is het goedkoper?
     dingen = [("een spijkerjas", "de spijkerjas", "is", "kost", 70, 130), ("een koptelefoon", "de koptelefoon", "is", "kost", 60, 160),
@@ -341,10 +341,10 @@ def valuta3(b):
         goedk = 0 if inE < nl else 1
         b.reken("valuta", 3, "Waar is het goedkoper?", [
             deel("a", "Reken de prijs in %s om naar euro's. Rond af op 2 decimalen." % land,
-                 [ber("%s %s in %s %s %s. De koers is €1 = %s %s. Reken de prijs om naar euro's." % (het.capitalize(), kst, land, g(buiten), kort, g(k), kort),
+                 [ber("%s %s in %s %s %s. De wisselkoers is €1 = %s %s. Reken de prijs om naar euro's." % (het.capitalize(), kst, land, g(buiten), kort, g(k), kort),
                       "%s : %s = %s" % (g(buiten), g(k), g(inE, 2))), num(inE, "Prijs in euro")],
                  ["%s : %s = %s" % (g(buiten), g(k), eu(inE))]),
-            deel("b", "Waar %s %s goedkoper? Hoeveel euro scheelt het? Reken met je antwoord van vraag a." % (ww, het),
+            deel("b", "Waar %s %s goedkoper? Hoeveel euro is het verschil? Reken met je antwoord van vraag a." % (ww, het),
                  [keuze("Goedkoper in", [land, "Nederland"], goedk), num(abs(inE - nl), "Verschil")],
                  ["%s − %s = %s" % (g(max(inE, nl), 2), g(min(inE, nl), 2), eu(abs(inE - nl))), "Goedkoper in %s." % (land if goedk == 0 else "Nederland")])],
-            tekst="%s ziet in %s %s voor %s %s. In Nederland kost hetzelfde product %s. De koers is €1 = %s %s." % (p.n, land, ding, g(buiten), kort, eu(nl), g(k), kort))
+            tekst="%s ziet in %s %s voor %s %s. In Nederland kost hetzelfde product %s. De wisselkoers is €1 = %s %s." % (p.n, land, ding, g(buiten), kort, eu(nl), g(k), kort))

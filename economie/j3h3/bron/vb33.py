@@ -30,17 +30,17 @@ def lenen(b):
          ["Aflossen is terugbetalen.", "Kredietkosten betaal je als je leent. Als je spaart, krijg je rente."])
 
     b.indeel("lenen", 2, "Waarom lenen zij?", "Kies bij elke situatie het leenmotief.", ["Tijdelijk geldtekort", "Dure aankoop", "Onverwachte tegenvaller", "Een huis kopen"], [
-        ("Familie De Vries leent €280.000 voor een woning.", 3),
+        ("Familie De Vries leent €280.000 voor een huis.", 3),
         ("Jens leent €1.800 voor een nieuwe zitbank.", 1),
         ("Puck staat aan het eind van de maand even rood. Haar loon komt over een week.", 0),
         ("Wout leent €6.000 voor een auto.", 1),
         ("De verwarmingsketel van gezin Aydin gaat plotseling kapot. Zij lenen €2.500 voor een nieuwe.", 2),
         ("Floor leent €100 van haar zus tot haar zakgeld binnenkomt.", 0)],
         ["Kort tekort tot er weer geld binnenkomt: tijdelijk geldtekort.", "Iets duurs wat lang meegaat, zoals een auto of zitbank: dure aankoop.",
-         "Iets gaat plotseling kapot en moet meteen betaald worden: onverwachte tegenvaller.", "Een woning: een huis kopen."])
+         "Iets gaat plotseling kapot en moet meteen betaald worden: onverwachte tegenvaller.", "Geld lenen voor een huis: een huis kopen."])
     b.mc("lenen", 2, "Mees wil €2.000 lenen voor 24 maanden. Bank A vraagt 9% rente per jaar, een webwinkel 14%. Waar zijn de kredietkosten voor Mees het laagst?",
          "Bij bank A, want die vraagt minder rente",
-         ["Bij de webwinkel, want die vraagt minder rente", "Het maakt niet uit, want het bedrag is hetzelfde", "Bij de webwinkel, want daar koopt hij het product"],
+         ["Bij de webwinkel, want die vraagt minder rente", "Het maakt niet uit, want het bedrag is hetzelfde", "Bij de webwinkel, want daar is het sneller geregeld"],
          "Mees leent hetzelfde bedrag even lang. Dan betaal je bij de laagste rente de minste kredietkosten: bij bank A.")
     b.mc("lenen", 2, "Mats leent €3.000. Hij betaalt in totaal €3.420 terug. Wat klopt?", "Hij betaalt €420 aan kredietkosten",
          ["Hij betaalt €3.420 aan kredietkosten", "Hij heeft €420 te weinig afgelost", "Hij krijgt €420 rente van de bank"],
@@ -174,7 +174,7 @@ def kosten3(b):
             deel("a", "Welke looptijd kiest %s? Het bedrag per maand mag niet hoger zijn dan %s. Kies de looptijd met de laagste kredietkosten." % (p.n, ek(M)),
                  [keuze("%s kiest" % p.n, ["%d maanden" % x for x in L], idx)],
                  ["%d maanden: %s per maand. %s" % (x, eu(y), "Te hoog." if y > M else "Dat past.") for x, y in zip(L, ts)]
-                 + ["Er passen er meer. Hoe korter de looptijd, hoe lager de kredietkosten. Dus %d maanden." % n]),
+                 + ["Er passen %d looptijden. Hoe korter de looptijd, hoe lager de kredietkosten. Dus %d maanden." % (sum(1 for y in ts if y <= M), n)]),
             deel("b", "Bereken de kredietkosten bij die looptijd.",
                  [ber("%s leent %s en betaalt %d maanden lang %s per maand. Bereken de kredietkosten." % (p.n, ek(k), n, eu(t)),
                       "%d × %s = %s, %s − %s = %s" % (n, g(t, 2), g(t * n, 2), g(t * n, 2), g(k), g(kk, 2))),
@@ -185,14 +185,14 @@ def kosten3(b):
                       "(%s : %s) × 100 = %s" % (g(kk, 2), g(k), g(P, 1))),
                   num(P, "Kredietkosten in procenten", eenh="%", tol=0.05)],
                  ["(%s : %s) × 100 = %s" % (g(kk, 2), g(k), pc(P, 1))]),
-            deel("d", "Leg uit waarom %s niet een kortere looptijd kiest. Leg ook uit waarom %s niet een langere looptijd kiest." % (p.n, p.hij),
-                 [open_("%s kan elke maand niet meer dan %s betalen en kiest een lening van %d maanden. Leg uit waarom %s niet een kortere looptijd kiest. Leg ook uit waarom %s niet een langere looptijd kiest." % (p.n, ek(M), n, p.hij, p.hij),
+            deel("d", "Leg uit waarom %s geen kortere looptijd kiest. Leg ook uit waarom %s geen langere looptijd kiest." % (p.n, p.hij),
+                 [open_("%s kan per maand hooguit %s betalen en kiest een lening van %d maanden. Leg uit waarom %s geen kortere looptijd kiest. Leg ook uit waarom %s geen langere looptijd kiest." % (p.n, ek(M), n, p.hij, p.hij),
                         "Kortere en langere looptijd",
                         "Bij een kortere looptijd is het bedrag per maand hoger dan %s. Dat kan %s niet betalen. Bij een langere looptijd betaalt %s langer rente. Dan zijn de kredietkosten hoger." % (ek(M), p.n, p.hij),
                         ["kortere looptijd: het bedrag per maand is te hoog (hoger dan %s)" % ek(M),
                          "langere looptijd: je betaalt langer rente, dus hogere kredietkosten"])],
                  ["Korter: het bedrag per maand is hoger dan %s." % ek(M), "Langer: je betaalt langer rente, dus de kredietkosten zijn hoger."])],
-            tekst="%s wil %s lenen voor %s. %s kan elke maand niet meer dan %s betalen. De bank gebruikt deze tabel met het termijnbedrag per maand."
+            tekst="%s wil %s lenen voor %s. %s kan per maand hooguit %s betalen. De bank gebruikt deze tabel met het termijnbedrag per maand."
                   % (p.n, ek(k), waarvoor(r, k), p.Hij, ek(M)),
             tabel=maaktabel(T))
 
@@ -216,7 +216,7 @@ def vormen(b):
 
     b.indeel("vormen", 2, "Vier vormen van krediet", "Kies bij elke situatie de vorm van krediet.",
              ["Persoonlijke lening", "Doorlopend krediet", "Koop op afbetaling", "Salariskrediet"], [
-                 ("Gijs koopt een bank in de meubelwinkel en betaalt de winkel in 12 maanden.", 2),
+                 ("Gijs koopt een zitbank in de meubelwinkel en betaalt de winkel in 12 maanden.", 2),
                  ("Tara mag tot €2.000 lenen. Wat zij heeft afgelost, mag zij opnieuw lenen.", 1),
                  ("Owen krijgt €4.000 in één keer en betaalt het in 48 maanden terug.", 0),
                  ("Esmee staat €80 rood op haar betaalrekening.", 3),
@@ -233,7 +233,7 @@ def vormen(b):
 
     b.uitleg("vormen", 3, "Doorlopend krediet of persoonlijke lening?",
              "Noem een voordeel en een nadeel van een doorlopend krediet voor Nina. Denk bij het voordeel aan het opnemen van geld en bij het nadeel aan de rente.", "Een voordeel en een nadeel",
-             "Voordeel: Nina kan geld opnemen als er een rekening komt, tot het maximum. Wat zij heeft afgelost, mag zij opnieuw lenen. "
+             "Voordeel: Nina kan geld opnemen als zij iets moet betalen, tot het maximum. Wat zij heeft afgelost, mag zij opnieuw lenen. "
              "Nadeel: de rente is vaak variabel. Die kan stijgen.",
              ["voordeel: opnemen wanneer zij wil, tot het maximum (wat zij heeft afgelost, mag zij opnieuw lenen)", "nadeel: de rente is vaak variabel, dus die kan stijgen"],
              tekst="Nina wil haar huis in stukjes verbouwen. De bank biedt haar een doorlopend krediet of een persoonlijke lening aan.")
@@ -247,7 +247,7 @@ def vormen(b):
                  ("Je weet nog niet hoeveel je nodig hebt. Je wilt geld opnemen, aflossen en later opnieuw lenen.", 1),
                  ("Je wilt een auto van €9.000 kopen en vooraf weten wat je elke maand betaalt.", 0),
                  ("Je loon komt drie dagen later binnen en je moet nu boodschappen doen.", 3),
-                 ("Je wilt een verbouwing in stukjes betalen, steeds als er een rekening komt.", 1),
+                 ("Je wilt een verbouwing in stukjes betalen, steeds als je iets moet betalen.", 1),
                  ("Je wilt voor een keuken een vaste looptijd en een vast bedrag per maand.", 0)],
              ["Huis: hypothecaire lening.", "Bedragen opnemen wanneer je wilt: doorlopend krediet.", "Vast bedrag en vaste looptijd: persoonlijke lening.",
               "Kort rood staan tot je loon komt: salariskrediet."])

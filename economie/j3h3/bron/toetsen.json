@@ -42,7 +42,7 @@
     "o": [
      "Geld op een lopende rekening",
      "Geld op je spaarrekening",
-     "Geld op je betaalrekening",
+     "Geld waarmee je pint",
      "Geld dat je online overmaakt"
     ],
     "j": 1,
@@ -240,7 +240,7 @@
         ],
         "j": 0,
         "p": 1,
-        "label": "Je rekent een ijsje af"
+        "label": "Je betaalt een ijsje"
        },
        {
         "type": "keuze",
@@ -273,7 +273,7 @@
         ],
         "j": 1,
         "p": 1,
-        "label": "Je rekent uit hoeveel korting je krijgt"
+        "label": "Je ziet dat een jas €60 kost"
        }
       ],
       "uitw": [
@@ -576,7 +576,7 @@
         "p": 1,
         "eenh": "%",
         "tol": 0.05,
-        "label": "Kredietkosten"
+        "label": "Kredietkosten in procenten"
        }
       ],
       "uitw": [
@@ -671,7 +671,7 @@
         "p": 1,
         "eenh": "%",
         "tol": 0.05,
-        "label": "Winst"
+        "label": "Winst in procenten"
        }
       ],
       "uitw": [
@@ -790,7 +790,7 @@
      },
      {
       "id": "b",
-      "v": "Leg uit hoe een bank geld verdient aan sparen en lenen. Welke rente is hoger: die voor spaarders of die voor leners? En voor wie is het verschil?",
+      "v": "Leg uit hoe een bank geld verdient aan sparen en lenen. Zeg welke rente hoger is: die voor spaarders of die voor leners. Zeg ook wie het verschil in rente krijgt.",
       "velden": [
        {
         "type": "open",
@@ -808,7 +808,7 @@
           "p": 1
          }
         ],
-        "v": "Leg uit hoe een bank geld verdient aan sparen en lenen. Welke rente is hoger: die voor spaarders of die voor leners? En voor wie is het verschil?",
+        "v": "Leg uit hoe een bank geld verdient aan sparen en lenen. Zeg welke rente hoger is: die voor spaarders of die voor leners. Zeg ook wie het verschil in rente krijgt.",
         "h": []
        }
       ],
@@ -1184,7 +1184,7 @@
         ],
         "j": 1,
         "p": 1,
-        "label": "Lotte houdt geld achter de hand voor als haar fiets kapotgaat"
+        "label": "Lotte zet geld opzij voor als haar fiets kapotgaat"
        },
        {
         "type": "keuze",
@@ -1387,7 +1387,7 @@
        }
       ],
       "uitw": [
-       "begingetal × (groeifactor ^ aantal jaren) = 1.500 × (1,03 ^ 2) = €1.591,35"
+       "beginbedrag × (groeifactor ^ aantal jaren) = 1.500 × (1,03 ^ 2) = €1.591,35"
       ]
      }
     ],
@@ -1475,7 +1475,7 @@
      },
      {
       "id": "d",
-      "v": "Iris betaalt elke maand een deel van de lening terug. Hoe heet dat terugbetalen?",
+      "v": "Iris betaalt elke maand een deel van de lening terug. Hoe heet het terugbetalen van een lening?",
       "velden": [
        {
         "type": "keuze",
@@ -1833,7 +1833,7 @@
      },
      {
       "id": "b",
-      "v": "Mila ruilt haar boek tegen de oortjes van Sophie. Is dit directe of indirecte ruil? Leg uit waarom.",
+      "v": "Is de ruil tussen Mila en Sophie directe of indirecte ruil? Leg uit waarom.",
       "velden": [
        {
         "type": "open",
@@ -1991,7 +1991,7 @@
         ],
         "j": 1,
         "p": 1,
-        "label": "Ravi wil een buffer voor als de wasmachine stukgaat"
+        "label": "Ravi zet geld opzij voor als de wasmachine stukgaat"
        },
        {
         "type": "keuze",
@@ -2223,7 +2223,7 @@
        }
       ],
       "uitw": [
-       "begingetal × (groeifactor ^ aantal jaren) = 4.250 × (1,026 ^ 8) = €5.218,77"
+       "beginbedrag × (groeifactor ^ aantal jaren) = 4.250 × (1,026 ^ 8) = €5.218,77"
       ]
      },
      {
@@ -2316,7 +2316,7 @@
         "nr": "2-7",
         "p": 2,
         "label": "Uitleg",
-        "model": "De prijzen stijgen harder dan je spaargeld groeit. Je kunt met je spaargeld minder kopen. De koopkracht van je spaargeld daalt.",
+        "model": "Kleiner. De prijzen stijgen met 3%, maar je spaargeld groeit maar met 1,5%. Je kunt met je spaargeld minder kopen: de koopkracht daalt.",
         "g": [
          {
           "t": "de prijzen stijgen harder dan het spaargeld groeit (inflatie hoger dan de rente)",
@@ -2558,7 +2558,7 @@
         ],
         "j": 0,
         "p": 1,
-        "label": "Tessa leent €4.000 bij de bank. Zij krijgt het in één keer en betaalt 36 vaste termijnen"
+        "label": "Tessa leent €4.000 bij de bank. Zij krijgt het in één keer en betaalt het terug in 36 vaste termijnen"
        },
        {
         "type": "keuze",
@@ -2797,7 +2797,7 @@
         ],
         "j": 1,
         "p": 1,
-        "label": "Een debetsaldo betekent dat je geld tegoed hebt van de bank.",
+        "label": "Een debetsaldo betekent dat je geld op je rekening hebt.",
         "ond": "saldo"
        },
        {
@@ -2846,7 +2846,7 @@
    {
     "nr": 2,
     "titel": "Alleen nog pinnen",
-    "tekst": "Kapsalon Knip neemt alleen nog pinbetalingen aan. De kapper zegt: \"Ik hoef 's avonds geen geld meer te tellen en naar de bank te brengen. En er ligt geen geld meer in de zaak dat gestolen kan worden.\" Opa Henk betaalt liever contant. Vorige maand was er een storing. Een uur lang kon niemand betalen.",
+    "tekst": "Kapsalon Knip neemt alleen nog pinbetalingen aan. De kapper zegt: \"Ik hoef 's avonds geen geld meer te tellen en naar de bank te brengen. En er ligt geen geld meer in de zaak dat gestolen kan worden.\" Opa Henk betaalt liever contant. Vorige maand was er een storing bij het pinnen. Een uur lang kon niemand betalen.",
     "p": 8,
     "delen": [
      {
@@ -2884,7 +2884,7 @@
         ],
         "j": 2,
         "p": 1,
-        "label": "De €1.200 op de spaarrekening van de kapper"
+        "label": "De €1.200 op de spaarrekening van de kapsalon"
        },
        {
         "type": "keuze",
@@ -2967,7 +2967,7 @@
     "delen": [
      {
       "id": "a",
-      "v": "Bereken het totaal van de bijschrijvingen en het totaal van de afschrijvingen.",
+      "v": "Bereken het totaal van de bijschrijvingen. Bereken ook het totaal van de afschrijvingen.",
       "velden": [
        {
         "type": "num",
@@ -3193,7 +3193,7 @@
      },
      {
       "id": "d",
-      "v": "Omar krijgt elk jaar meer rente dan het jaar ervoor. Lisa krijgt elk jaar hetzelfde bedrag. Leg uit hoe dat komt. Vertel wat er bij Omar gebeurt en wat bij Lisa.",
+      "v": "Omar krijgt elk jaar meer rente dan het jaar ervoor. Lisa krijgt elk jaar hetzelfde bedrag aan rente. Leg uit hoe dat komt. Vertel wat er bij Omar gebeurt en wat bij Lisa.",
       "velden": [
        {
         "type": "open",
@@ -3211,7 +3211,7 @@
           "p": 1
          }
         ],
-        "v": "Lisa krijgt enkelvoudige rente, Omar samengestelde rente. Omar krijgt elk jaar meer rente dan het jaar ervoor. Lisa krijgt elk jaar hetzelfde bedrag. Leg uit hoe dat komt. Vertel wat er bij Omar gebeurt en wat bij Lisa.",
+        "v": "Lisa krijgt enkelvoudige rente, Omar samengestelde rente. Omar krijgt elk jaar meer rente dan het jaar ervoor. Lisa krijgt elk jaar hetzelfde bedrag aan rente. Leg uit hoe dat komt. Vertel wat er bij Omar gebeurt en wat bij Lisa.",
         "h": []
        }
       ],
@@ -3567,7 +3567,7 @@
         ],
         "j": 2,
         "p": 1,
-        "label": "Familie de Wit koopt een huis. Betaalt de familie de lening niet terug, dan mag de bank het huis verkopen"
+        "label": "Familie De Wit leent geld voor een huis. Betaalt de familie niet terug, dan mag de bank het huis verkopen"
        }
       ],
       "uitw": [
@@ -3617,7 +3617,7 @@
     "delen": [
      {
       "id": "",
-      "v": "Spaarders krijgen bij een bank 1,5% rente. Leners betalen bij die bank 6% rente. Leg uit hoe de bank geld verdient aan sparen en lenen. Gebruik de twee percentages.",
+      "v": "Spaarders krijgen bij een bank 1,5% rente. Leners betalen bij die bank 6% rente. Leg uit hoe de bank geld verdient aan sparen en lenen. Gebruik de twee percentages. Zeg ook wie het verschil in rente krijgt.",
       "velden": [
        {
         "type": "open",
@@ -3635,7 +3635,7 @@
           "p": 1
          }
         ],
-        "v": "Spaarders krijgen bij een bank 1,5% rente. Leners betalen bij die bank 6% rente. Leg uit hoe de bank geld verdient aan sparen en lenen. Gebruik de twee percentages.",
+        "v": "Spaarders krijgen bij een bank 1,5% rente. Leners betalen bij die bank 6% rente. Leg uit hoe de bank geld verdient aan sparen en lenen. Gebruik de twee percentages. Zeg ook wie het verschil in rente krijgt.",
         "h": []
        }
       ],
@@ -3931,7 +3931,7 @@
   "rente": {
    "t": "Rente berekenen",
    "par": "3.2",
-   "tip": "Enkelvoudige rente: elk jaar hetzelfde bedrag. Samengestelde rente: begingetal × (groeifactor ^ aantal jaren). Oefen beide in de Rekentrainer."
+   "tip": "Enkelvoudige rente: elk jaar hetzelfde bedrag. Samengestelde rente: beginbedrag × (groeifactor ^ aantal jaren). Oefen beide in de Rekentrainer."
   },
   "lenen": {
    "t": "Lenen en kredietkosten",

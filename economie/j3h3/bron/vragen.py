@@ -19,7 +19,7 @@ ONDERWERPEN = [
  dict(id="motief", par="3.2", t="Sparen en spaarmotieven", tip="Je spaart voor een doel, uit voorzorg of voor de rente."),
  dict(id="spaarvorm", par="3.2", t="Vaste en variabele rente, spaardeposito", tip="Spaarrekening: je kunt je geld opnemen, de rente is variabel. Spaardeposito: je geld staat vast, de rente is vast."),
  dict(id="enkel", par="3.2", t="Enkelvoudige rente berekenen", tip="Rente per jaar = (percentage : 100) × spaarbedrag. Reken daarna keer het aantal jaren."),
- dict(id="samen", par="3.2", t="Samengestelde rente berekenen", tip="Groeifactor = (percentage : 100) + 1. Eindbedrag = begingetal × (groeifactor ^ aantal jaren)."),
+ dict(id="samen", par="3.2", t="Samengestelde rente berekenen", tip="Groeifactor = (percentage : 100) + 1. Eindbedrag = beginbedrag × (groeifactor ^ aantal jaren)."),
  dict(id="inflatie", par="3.2", t="Inflatie en je spaargeld", tip="Is de inflatie hoger dan de rente, dan daalt de koopkracht van je spaargeld."),
  dict(id="lenen", par="3.3", t="Lenen, aflossen en leenmotieven", tip="Aflossen is het geleende bedrag terugbetalen. Daarbovenop betaal je rente: de kredietkosten."),
  dict(id="kosten", par="3.3", t="Kredietkosten berekenen", tip="Kredietkosten = (termijnbedrag × aantal termijnen) − krediet. In procenten: (kredietkosten : krediet) × 100."),
@@ -27,7 +27,7 @@ ONDERWERPEN = [
  dict(id="bank", par="3.4", t="De bank: vraag en aanbod van geld", tip="Spaarders bieden geld aan, leners vragen geld. De bank verdient aan het verschil in rente, aan provisie en aan diensten."),
  dict(id="beleggen", par="3.4", t="Beleggen, aandelen en dividend", tip="Een aandeel is een stukje van een bedrijf. Dividend is een deel van de winst. Bij beleggen loop je risico."),
  dict(id="aandeel", par="3.4", t="Winst op aandelen berekenen", tip="Winst = (verkoopprijs − aankoopprijs) × aantal aandelen. In procenten: (winst : inleg) × 100."),
- dict(id="valuta", par="3.4", t="Vreemde valuta en wisselkoersen", tip="Euro's naar vreemd geld: keer de koers. Vreemd geld naar euro's: gedeeld door de koers."),
+ dict(id="valuta", par="3.4", t="Vreemde valuta en wisselkoersen", tip="Euro's naar vreemd geld: keer de wisselkoers. Vreemd geld naar euro's: gedeeld door de wisselkoers."),
 ]
 
 b = Bank("j3h3", "3", "De bank en jouw geld", PARS, ONDERWERPEN)
