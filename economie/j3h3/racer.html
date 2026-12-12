@@ -353,7 +353,7 @@ const VRAGEN = [
     goed: "Noor heeft een hoger spaarbedrag",
     fout: ["Noor krijgt een hoger rentepercentage", "Noor spaart een paar maanden langer", "Noor spaart voor de rente, Lars voor een doel"],
     uitleg: "De rente hangt af van het percentage, het bedrag en hoe lang je spaart. Percentage en spaartijd zijn gelijk, dus het bedrag maakt het verschil.",
-    kort: { begrip: "Zelfde bank en percentage, meer rente", goed: "Hoger spaarbedrag", fout: ["Hoger rentepercentage", "Lager spaarbedrag", "Ander spaarmotief"] }
+    kort: { begrip: "Meer rente, zelfde percentage?", goed: "Hoger spaarbedrag", fout: ["Hoger rentepercentage", "Lager spaarbedrag", "Ander spaarmotief"] }
   },
   {
     hoofdstuk: "3.2",
@@ -456,7 +456,7 @@ const VRAGEN = [
     goed: "Ze kan de fiets niet kopen: haar koopkracht is gedaald",
     fout: ["Ze kan de fiets nog kopen: haar spaargeld is gegroeid", "Ze kan de fiets niet kopen: ze heeft minder euro's dan eerst", "Ze kan de fiets nog kopen: haar koopkracht is gestegen"],
     uitleg: "Het spaargeld groeit met 1% (€2.020), de fiets wordt 3% duurder (€2.060). De prijzen stijgen harder dan het spaargeld, dus de koopkracht daalt.",
-    kort: { begrip: "Spaargeld +1%, fiets +3%", goed: "Koopkracht gedaald", fout: ["Koopkracht gestegen", "Koopkracht gelijk", "Minder euro's gespaard"] }
+    kort: { begrip: "Spaargeld +1%, fiets +3%: koopkracht?", goed: "Koopkracht gedaald", fout: ["Koopkracht gestegen", "Koopkracht gelijk", "Minder euro's gespaard"] }
   },
   {
     hoofdstuk: "3.2",
@@ -783,7 +783,7 @@ const VRAGEN = [
     goed: "Een aandeel kan minder waard worden, spaargeld niet",
     fout: ["Een spaarrekening levert meer op dan aandelen", "Bij sparen krijg je elk jaar ook dividend van de bank", "Aandelen kun je pas na een paar jaar verkopen"],
     uitleg: "De koers van een aandeel kan dalen: dan is je inleg minder waard. Je spaargeld blijft staan.",
-    kort: { begrip: "Sparen is veiliger, want…", goed: "Aandeel kan dalen", fout: ["Sparen levert meer op", "Dividend is altijd zeker", "Rente kan niet dalen"] }
+    kort: { begrip: "Sparen is veiliger, want…", goed: "Aandeel kan dalen", fout: ["Sparen levert meer op", "Dividend is altijd zeker", "Spaarders krijgen dividend"] }
   },
   {
     hoofdstuk: "3.4",
@@ -1445,32 +1445,32 @@ const VRAGEN = [
   {
     hoofdstuk: "Rekenen",
     niveau: 3,
-    vraag: "Noor koopt 150 aandelen voor €42,55 per aandeel. Zij krijgt €0,85 dividend per aandeel. Daarna verkoopt zij ze voor €46,00 per aandeel. Hoeveel verdient zij in totaal aan koerswinst en dividend?",
+    vraag: "Noor koopt 150 aandelen voor €42,55 per aandeel. Zij krijgt €0,85 dividend per aandeel. Daarna verkoopt zij ze voor €46,00 per aandeel. Hoeveel verdient zij in totaal: de winst op de aandelen plus het dividend?",
     goed: "€645,00",
     fout: ["€517,50", "€4,30", "€518,35"],
-    uitleg: "Koerswinst: (46 − 42,55) × 150 = €517,50. Dividend: 150 × 0,85 = €127,50, samen €645,00.",
+    uitleg: "Winst op de aandelen: (46 − 42,55) × 150 = €517,50. Dividend: 150 × 0,85 = €127,50, samen €645,00.",
     denkfout: ["Je vergat het dividend.", "Je vergat keer 150 aandelen.", "Het dividend krijgt zij per aandeel. Doe dividend × 150."],
-    kort: { begrip: "Koerswinst en dividend", goed: "€645,00", fout: ["€517,50", "€4,30", "€518,35"] }
+    kort: { begrip: "Winst en dividend", goed: "€645,00", fout: ["€517,50", "€4,30", "€518,35"] }
   },
   {
     hoofdstuk: "Rekenen",
     niveau: 3,
-    vraag: "Cas koopt 60 aandelen voor €20,77 per aandeel. Hij krijgt €1,35 dividend per aandeel. Daarna verkoopt hij ze voor €21,07 per aandeel. Hoeveel verdient hij in totaal aan koerswinst en dividend?",
+    vraag: "Cas koopt 60 aandelen voor €20,77 per aandeel. Hij krijgt €1,35 dividend per aandeel. Daarna verkoopt hij ze voor €21,07 per aandeel. Hoeveel verdient hij in totaal: de winst op de aandelen plus het dividend?",
     goed: "€99,00",
     fout: ["€18,00", "€1,65", "€19,35"],
-    uitleg: "Koerswinst: (21,07 − 20,77) × 60 = €18,00. Dividend: 60 × 1,35 = €81,00, samen €99,00.",
+    uitleg: "Winst op de aandelen: (21,07 − 20,77) × 60 = €18,00. Dividend: 60 × 1,35 = €81,00, samen €99,00.",
     denkfout: ["Je vergat het dividend.", "Je vergat keer 60 aandelen.", "Het dividend krijgt hij per aandeel. Doe dividend × 60."],
-    kort: { begrip: "Koerswinst en dividend", goed: "€99,00", fout: ["€18,00", "€1,65", "€19,35"] }
+    kort: { begrip: "Winst en dividend", goed: "€99,00", fout: ["€18,00", "€1,65", "€19,35"] }
   },
   {
     hoofdstuk: "Rekenen",
     niveau: 3,
-    vraag: "Zara koopt 50 aandelen voor €25,23 per aandeel. Zij krijgt €0,85 dividend per aandeel. Daarna verkoopt zij ze voor €28,08 per aandeel. Hoeveel verdient zij in totaal aan koerswinst en dividend?",
+    vraag: "Zara koopt 50 aandelen voor €25,23 per aandeel. Zij krijgt €0,85 dividend per aandeel. Daarna verkoopt zij ze voor €28,08 per aandeel. Hoeveel verdient zij in totaal: de winst op de aandelen plus het dividend?",
     goed: "€185,00",
     fout: ["€142,50", "€3,70", "€143,35"],
-    uitleg: "Koerswinst: (28,08 − 25,23) × 50 = €142,50. Dividend: 50 × 0,85 = €42,50, samen €185,00.",
+    uitleg: "Winst op de aandelen: (28,08 − 25,23) × 50 = €142,50. Dividend: 50 × 0,85 = €42,50, samen €185,00.",
     denkfout: ["Je vergat het dividend.", "Je vergat keer 50 aandelen.", "Het dividend krijgt zij per aandeel. Doe dividend × 50."],
-    kort: { begrip: "Koerswinst en dividend", goed: "€185,00", fout: ["€142,50", "€3,70", "€143,35"] }
+    kort: { begrip: "Winst en dividend", goed: "€185,00", fout: ["€142,50", "€3,70", "€143,35"] }
   },
 ];
 
@@ -1561,10 +1561,9 @@ const SORTEERSETS = [
       { tekst: "Rente op rente", bak: "rechts", uitleg: "Samengestelde rente: rente op rente. De rente komt elk jaar bij je spaargeld." },
       { tekst: "Rekenen met een groeifactor", bak: "rechts", uitleg: "Samengestelde rente: rente op rente. De rente komt elk jaar bij je spaargeld." },
       { tekst: "Elk jaar meer rente", bak: "rechts", uitleg: "Samengestelde rente: rente op rente. De rente komt elk jaar bij je spaargeld." },
-      { tekst: "De rente telt niet mee voor het jaar erna", bak: "links", uitleg: "Enkelvoudige rente: elk jaar rente over hetzelfde bedrag." },
+      { tekst: "€1.000 met 2%: elk jaar €20 rente", bak: "links", uitleg: "Enkelvoudige rente: elk jaar rente over hetzelfde bedrag." },
       { tekst: "(percentage : 100) × spaarbedrag × aantal jaren", bak: "links", uitleg: "Enkelvoudige rente: elk jaar rente over hetzelfde bedrag." },
       { tekst: "Beginbedrag × (groeifactor ^ aantal jaren)", bak: "rechts", uitleg: "Samengestelde rente: rente op rente. De rente komt elk jaar bij je spaargeld." },
-      { tekst: "Elk jaar rente over een hoger bedrag", bak: "rechts", uitleg: "Samengestelde rente: rente op rente. De rente komt elk jaar bij je spaargeld." },
     ]
   },
   {
@@ -1636,13 +1635,13 @@ const SORTEERSETS = [
     kaartjes: [
       { tekst: "Rosa koopt 20 aandelen van een sportmerk.", bak: "rechts", uitleg: "Beleggen: je koopt iets wat meer waard kan worden, zoals aandelen, een huis of een sportauto." },
       { tekst: "Emre zet €2.000 op een spaarrekening.", bak: "links", uitleg: "Sparen: je geld staat veilig op de bank en je krijgt rente." },
-      { tekst: "Een verzamelaar koopt een oude sportauto, omdat die later meer waard wordt.", bak: "rechts", uitleg: "Beleggen: je koopt iets wat meer waard kan worden, zoals aandelen, een huis of een sportauto." },
+      { tekst: "Daan koopt een oude sportauto, omdat die later meer waard wordt.", bak: "rechts", uitleg: "Beleggen: je koopt iets wat meer waard kan worden, zoals aandelen, een huis of een sportauto." },
       { tekst: "Zara zet haar geld 3 jaar vast op een spaardeposito.", bak: "links", uitleg: "Sparen: je geld staat veilig op de bank en je krijgt rente." },
       { tekst: "Iemand koopt een appartement om het later duurder te verkopen.", bak: "rechts", uitleg: "Beleggen: je koopt iets wat meer waard kan worden, zoals aandelen, een huis of een sportauto." },
       { tekst: "Wout laat zijn geld op de bank staan voor een vaste rente.", bak: "links", uitleg: "Sparen: je geld staat veilig op de bank en je krijgt rente." },
       { tekst: "Je geld is veilig", bak: "links", uitleg: "Sparen: je geld staat veilig op de bank en je krijgt rente." },
       { tekst: "Je krijgt rente", bak: "links", uitleg: "Sparen: je geld staat veilig op de bank en je krijgt rente." },
-      { tekst: "De waarde kan dalen", bak: "rechts", uitleg: "Beleggen: je koopt iets wat meer waard kan worden, zoals aandelen, een huis of een sportauto." },
+      { tekst: "De koers kan dalen", bak: "rechts", uitleg: "Beleggen: je koopt iets wat meer waard kan worden, zoals aandelen, een huis of een sportauto." },
       { tekst: "Dividend", bak: "rechts", uitleg: "Beleggen: je koopt iets wat meer waard kan worden, zoals aandelen, een huis of een sportauto." },
     ]
   },
