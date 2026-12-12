@@ -369,6 +369,8 @@ for s in CFG.get("sorteersets", []):
             lab = {u.get("links", s["links"]): "links", u.get("rechts", s["rechts"]): "rechts"}
             for d in q["delen"]:
                 for f in d["velden"]:
+                    if f["type"] != "keuze":  # een uitlegdeel (waarom) hoort niet in een sorteerset
+                        continue
                     bak = lab.get(f["opties"][f["j"]])
                     if bak:
                         kaartjes.append((f["label"], bak))

@@ -431,6 +431,39 @@ rek_3 = [
   tabel=[["U koopt dollars", "U verkoopt dollars"], ["€1 = 1,06 dollar", "€1 = 1,10 dollar"]]),
 ]
 
+# ---------------------------------------------------------------- onderwerpen per vraag (12 dec 2026)
+# Oefentoets A krijgt ook onderwerpen, zodat "Waar sta je?" en het advies voor de toets op maat ook na deze toets werken.
+# Goed-of-fout-opgaven gaan over meer onderwerpen: daar telt elke stelling bij haar eigen onderwerp.
+for _q, _k in zip(mc_a, ["geld", "geld", "saldo", "geld", "sparen", "sparen", "rente", "rente", "lenen", "lenen", "bank", "bank"]):
+    _q["ond"] = _k
+assert len(mc_a) == 12
+for _o, _k in zip(rek_a, [None, "geld", "saldo", "rente", "lenen", "bank", "bank"]):
+    if _k:
+        _o["ond"] = _k
+GF_OND = {
+ "Bij indirecte ruil gebruik je geld.": "geld", "Bankbiljetten zijn giraal geld.": "geld",
+ "Bij een variabele rente kan de bank het percentage veranderen.": "sparen", "Bij enkelvoudige rente krijg je rente op rente.": "rente",
+ "Beleggen is zonder risico.": "bank",
+ "Bij directe ruil gebruik je geen geld.": "geld", "Munten en bankbiljetten zijn chartaal geld.": "geld", "Een negatief saldo heet een creditsaldo.": "saldo",
+ "Bij een spaardeposito staat je geld een afgesproken tijd vast.": "sparen", "Dividend is de rente die je betaalt over een lening.": "bank",
+ "Bij indirecte ruil gebruik je geld als ruilmiddel.": "geld", "Geld op je spaarrekening hoort bij het girale geld.": "geld",
+ "Bij een vaste rente kan de bank het percentage elk moment veranderen.": "sparen",
+ "Bij samengestelde rente krijg je ook rente over de rente van eerdere jaren.": "rente", "Bij een hypothecaire lening is het huis het onderpand.": "lenen",
+ "Als je contant geld op je betaalrekening stort, wordt je chartale geld minder en je girale geld meer.": "geld",
+ "Een debetsaldo betekent dat je geld tegoed hebt van de bank.": "saldo",
+ "Is de inflatie hoger dan de spaarrente, dan daalt de koopkracht van je spaargeld.": "rente",
+ "Bij een doorlopend krediet krijg je het hele bedrag in één keer en mag je niets opnieuw opnemen.": "lenen",
+ "Wissel je vreemd geld terug naar euro's, dan verkoop jij vreemd geld aan de bank.": "bank"}
+_gezien = set()
+for _blok in (rek_a, rek_1, rek_2, rek_3):
+    for _o in _blok:
+        for _d in _o["delen"]:
+            for _f in _d["velden"]:
+                if _f["type"] == "keuze" and _f["opties"] == ["Goed", "Fout"]:
+                    _f["ond"] = GF_OND[_f["label"]]
+                    _gezien.add(_f["label"])
+assert _gezien == set(GF_OND), set(GF_OND) - _gezien
+
 # volgorde op het keuzescherm: eerst de drie oefentoetsen voor SE 3.13, daarna de eerdere oefentoets A (t1 houdt zijn sleutel)
 BLOK = dict(mc_a=mc_a, rek_a=rek_a, mc_geen=[], rek_1=rek_1, rek_2=rek_2, rek_3=rek_3)
 TOETSEN = dict(

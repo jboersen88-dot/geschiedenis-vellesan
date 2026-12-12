@@ -11,7 +11,7 @@
    Stellingen heten op de site "Goed of fout" (op papier: juist of onjuist).
    LET OP: alle antwoorden staan in de broncode van de pagina, net als bij de andere oefentoetsen. */
 window.OEFENTOETSEN={
-a:{t:"Oefentoets H1 t/m H4",min:60,kop:"Sociale zekerheid en verzorgingsstaat · H1 Arm in de negentiende eeuw, H2 Crisis, ellende en schaamte, H3 Nooit meer armoede! en H4 De toekomst van de verzorgingsstaat",
+a:{t:"Oefentoets A · H1 t/m H4",min:60,kop:"Sociale zekerheid en verzorgingsstaat · H1 Arm in de negentiende eeuw, H2 Crisis, ellende en schaamte, H3 Nooit meer armoede! en H4 De toekomst van de verzorgingsstaat",
 vragen:[
 {t:"mc",h:"H1",v:"Arbeider Hendrik raakt in 1860 zijn baan kwijt en zijn gezin heeft honger. Wie moest volgens de Armenwet van 1854 als eerste helpen?",o:["De gemeente waar het gezin van Hendrik woonde","De fabriek waar Hendrik tot dan toe werkte","Een liefdadigheidsinstelling van de kerk","De vakbond waar Hendrik al jaren lid van was"],j:2,u:"Volgens de Armenwet (1854) zorgden liefdadigheidsinstellingen, meestal van de kerk, voor de armen. De gemeente hielp alleen in uiterste nood."},
 {t:"mm",h:"H1",v:"Welke problemen hadden fabrieksarbeiders rond 1880?",keuzes:["Ze werkten soms wel veertien uur per dag","Ze kregen een uitkering als ze ziek waren","Ze werkten vaak met onveilige machines","Ze moesten van de wet minstens 18 jaar zijn","Ze woonden met hun gezin vaak in één kamer"],goed:[0,2,4],u:"Er waren nog geen regels voor werktijden, veiligheid en lonen. Een uitkering bij ziekte bestond niet: wie ziek was, kreeg geen loon."},

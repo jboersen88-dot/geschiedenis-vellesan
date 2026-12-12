@@ -6,6 +6,33 @@
 - **Laptop**: alles werkt met het toetsenbord. ← en → sturen en draaien, spatie of ↑ springen, ↓ of F flip, Z Indy, X Method, P of Esc pauze. Bij een vraag kies je met 1 tot 4 en ga je verder met Enter. Enter start ook een rit vanaf het start- en eindscherm. Op een apparaat met muis staan de toetsen klein op de knoppen en de nummers bij de antwoorden; op de iPad zie je die niet.
 
 Getest met alleen het toetsenbord op 1280 px: starten, sturen, springen, draaien, grab, pauze en verder, drie vragen beantwoorden, eindscherm en opnieuw starten. Getest (Chromium): muziek speelt na "Start de rit", schakelaar in het pauzescherm zet hem uit en dat blijft bewaard; een rit op 375, 820 en 1280 px zonder consolefouten; de drie checks op 0. Een fragment van 20 seconden staat in de projectmap. Niet getest: hoe het klinkt op een iPad-speaker, en of Safari op de iPad de muziek pas start na de eerste tik (dat hoort zo).
+## 2026-12-12 · Leeromgeving en toets: meer ruimte op de telefoon
+
+- **Leeromgeving** (boekje 1 en 2, `app.html`): de groene kop is op de telefoon lager (was 243 px, nu ongeveer 160 px). Er blijft meer scherm over voor de vraag. De regel "Geschiedenis · jaar 3 · mavo" staat alleen nog op iPad en groter.
+- **Oefentoets boekje 2, koppelvraag**: in het keuzemenu staat nu de letter met het begin van de uitleg ("a · Kinderen van zes tot twaalf…"), zodat je op de telefoon niet terug hoeft te scrollen.
+
+Getest: kop op 375 px in boekje 1 en 2; koppelvraag in toets B op 375 en 820 px; de drie checks op 0.
+
+## 2026-12-12 · Boekje 2: vijf nieuwe beelden met bolletjes en 20 punten van een leerling-controle
+
+- **Vijf nieuwe AI-illustraties** (uit de Gemini-omgeving van de docent, gemaakt door de beelden-draad) in de Lesstof: H3 Marshallhulp en loongolf, H4 vergrijzing, herkeuring en hulp van de buren. Elk met drie bolletjes; teksten en nakijkpunten komen van de dia's (H3 dia 23, 24, 50, 51; H4 dia 4, 5, 8, 9, 10, 13). De oude losse foto's uit boekje 1 bij H3 en H4 zijn daardoor vervangen.
+- **Doe-boek H3, vraag 38**: de zevende keuze heette "undefined" en werd fout gerekend. Hersteld (letters lopen nu door tot J).
+- **Leeromgeving op de telefoon** (boekje 1 en 2): Swipe & Scoor past weer in beeld; lange woorden in de tijdlijn breken af; memorykaartjes zijn hoger; de tabs hebben een naam voor de schermlezer; knoppen in het Oefenlab en "Ik wist het" zijn 40 px hoog. Donker: het label "Nog niet goed" is leesbaar.
+- **Examentraining**: de uitleg klopt nu (eerst antwoorden, dan "Toon nakijkpunten"); na het nakijken kun je de keuze niet meer wisselen; vraag 5 vraagt "groter of kleiner", net als de knoppen; rode en groene melding leesbaar in donker.
+- **Overig**: racer-eindscherm "Juiste antwoord:" (boekje 1 en 2); onderzoekspagina: afgeronde stappen leesbaar in donker; doe-boek: smalle invulvelden vallen op de telefoon onder het label; "Kies hoofdstuk" na de quiz; de eerste oefentoets heet nu "Oefentoets A".
+
+Getest: alle acht platen met bolletjes op 375 (donker) en 820 px; doe-boek H3 zonder "undefined"; de drie checks op 0. Niet gedaan (bewust, groter werk): de kop van de leeromgeving blijft op de telefoon staan en neemt veel ruimte; de benzinemeter in de racer is smal op 375 px; de koppelvraag in de toets toont op de telefoon alleen letters in het keuzemenu; "0 van 52 vragen" telt de afgevinkte leerdoelen, niet de quizvragen.
+
+## 2026-12-12 · SE 3.13: tweede controleronde (niveau van de vragen, oefentoets A per onderwerp)
+
+- **Niveau**: 11 vragen in de vragenbank pasten niet bij hun sterren. Bij 2 sterren pas je nu toe in een situatie (de rente van Lars en Noor, lenen bij een bank of een webwinkel, provisie bij geld wisselen, wie een lening met onderpand heeft). Bij 3 sterren combineer je twee stappen (koopkracht met een fiets die duurder wordt, welke lening Lotte heeft, een spaardeposito voor een reis) of leg je na het indelen één keuze uit (markt, scooter van Ilias, spaarmotief van Teun).
+- **Controle**: een controle-agent op een lichter model las de herschreven vragen na. Verwerkt: een onaf antwoord, een vraag waarin niet stond wat werd nagekeken, een stelling die niet in de lesstof staat, een moeilijk woord.
+- **Oefentoets A** heeft nu onderwerpen per vraag. Daarna zie je ook "Waar sta je?" en het advies voor de toets op maat. Bij Goed of fout telt elke stelling bij haar eigen onderwerp (eerst telde de hele opgave bij "geld").
+- **Edu-Racer**: korte versies van de veranderde vragen aangepast.
+
+Getest: de drie checks op 0; vragenbank en racer gebouwd zonder fouten; oefentoets A leeg inleveren geeft het overzicht per onderwerp en het advies; toets op maat 3 sterren theorie toont de indeelvragen met een uitlegdeel (375 px, donker, geen consolefouten). Alle economietoetsen opnieuw gebouwd.
+
+Controleren door de docent: de 11 herschreven vragen in het beoordelingsplatform (ids: motief-2-03, lenen-2-02, bank-2-02, vormen-2-02, inflatie-3-06, vormen-3-02, lenen-3-03, motief-3-02, ruil-3-03, functies-3-03, motief-3-03).
 
 ## 2026-12-12 · Poederrit: nu in echte 3D, met een bredere piste en meer diepte
 

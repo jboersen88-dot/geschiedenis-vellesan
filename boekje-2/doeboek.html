@@ -78,7 +78,8 @@ select.ok,input.ok{border-color:var(--ok-b)}select.no,input.no{border-color:var(
 .fl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;align-items:center;padding:8px 0;border-top:1px dashed var(--line)}
 .fl:first-of-type{border-top:0}
 .fl label{font-weight:500}
-.fl input{width:150px}.fl textarea{grid-column:1/-1;min-height:70px}
+.fl input{width:150px;max-width:100%}
+@media (max-width:480px){.fl{grid-template-columns:minmax(0,1fr)}}.fl textarea{grid-column:1/-1;min-height:70px}
 .fl.w{grid-template-columns:1fr}.fl.w input{width:100%}
 .fl .mk{font-weight:800;margin-left:6px}
 .tr{border-top:1px dashed var(--line);padding:10px 0}.tr:first-of-type{border-top:0}
@@ -135,7 +136,7 @@ var $=function(i){return document.getElementById(i);},esc=GV_AI.esc;
 var sp=location.search.match(/[?&]h=(\d)/),HN=sp?sp[1]:"";
 var D,A={},cur=0,Q=[];
 function save(){try{localStorage.setItem(D.key,JSON.stringify(A));}catch(e){}}
-function L(i){return "ABCDEF"[i];}
+function L(i){return "ABCDEFGHIJ"[i];}
 function sk(q,pi){return q.n+"_"+pi;}
 function norm(s){return String(s==null?"":s).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^a-z0-9]/g,"");}
 function num(s){s=String(s).trim().replace(/\s/g,"").replace(/[−–]/g,"-").replace(/^[€ƒ$]/,"").replace(/(procent|km|uur|gulden|cent|jaar|keer|dollar|meter|miljard|miljoen|euro|werkenden|mensen|m|x|×|\$|€|ƒ|%)+$/i,"");
