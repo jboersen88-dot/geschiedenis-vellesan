@@ -1,3 +1,16 @@
+## 2026-12-12 · Boekje 1: drie stappen op de startpagina, minder Drive, telefoon
+
+Een controle-agent heeft boekje 1 en de geschiedenispagina's nagelopen (375 en 820 px, licht en donker): geen fouten in de pagina's, wel deze punten.
+
+- **Startpagina boekje 1** (`boekje-1.html`): onder de vier hoofdstukken staat nu hetzelfde blok als bij boekje 2: Stap 1 leren, Stap 2 oefenen, Stap 3 test jezelf. Daarmee zijn het doe-boek H4, de filmvragen, de racer, het scroll-verhaal en de beeldquiz ook vanaf de startpagina te vinden.
+- **Leeromgeving boekje 1**: bij "Filmvragen H1/H2" en "Doe-boek H4" staat nu eerst "Maak online" (de pagina op de site) en daarna "Op papier" (het document in Drive). Eerst was er alleen het Drive-document.
+- **Telefoon** (boekje 1 en 2): in de tijdlijn breekt het hoofdstuklabel niet meer af en lange woorden krijgen een afbreekstreepje; tabs en hoofdstukknoppen zijn 44 px hoog.
+- `geschiedenis.html`: de tekst beloofde bij elk boekje "een onderzoek en examentraining"; dat klopt alleen voor boekje 2. Aangepast.
+
+Getest: startpagina boekje 1 op 375 (donker), 820 en 1280 px; tijdlijn op 375 px; de drie checks op 0.
+
+Nog open voor boekje 1 (groter werk, materiaal van de docent nodig): doe-boeken voor H1 t/m H3 (er is alleen H4), een examentraining met bronvragen zoals in boekje 2, films bij H3 en H4. De knop "Oefen begrippen" in de Lesstof is blijven staan.
+
 ## 2026-12-12 · Geschiedenis-Racer: benzinemeter op de telefoon
 
 - `racer.html` (boekje 1 en 2): op een telefoon rechtop staat de benzinemeter nu op een eigen regel bovenaan (balk was 32 px breed, nu ongeveer 230 px). Punten, verdiend, op rij en geluid staan eronder. Op iPad en liggend is niets veranderd.
