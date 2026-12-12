@@ -1,4 +1,4 @@
-# Oefen-SE voor het SE H5 + H6 + H7 (3 mavo) van 4 mavo. Draai: python3 -I economie/se56/bron/toetsen.py
+# Oefen-SE voor het SE 2 (H5 + H6) van 4 mavo. Draai: python3 -I economie/se56/bron/toetsen.py
 # Zelfde soort vragen als in de hoofdstukken, andere situaties. Geen vragen uit een echt SE.
 import os, sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
@@ -56,4 +56,4 @@ rek_a = [
    deel("c", "Leg uit wat het draagkrachtbeginsel is en noem een belasting die erbij past.", [open_("5c", "Leg uit wat het draagkrachtbeginsel is en noem een belasting die erbij past.", "Draagkrachtbeginsel", "Wie veel kan betalen, moet in verhouding ook meer betalen. Voorbeeld: de inkomstenbelasting met het progressieve tarief.", ["wie meer kan betalen, betaalt in verhouding meer", "voorbeeld: inkomstenbelasting / loonbelasting (progressief tarief)"])], "Hoger inkomen, hoger percentage."),
   ], tekst="Door een nieuwe belastingregel gaat een laag inkomen van €2.000 naar €1.980. Een hoog inkomen gaat van €5.000 naar €4.850."),
 ]
-schrijf(__file__, dict(mc_a=mc_a, rek_a=rek_a), dict(t1=dict(n=1, t="oefen-SE", sub="H5, H6 en H7 (3 mavo)", min=60, mc="mc_a", open=None, rek="rek_a")))
+schrijf(__file__, dict(mc_a=mc_a, rek_a=rek_a), dict(t1=dict(n=1, t="oefen-SE", sub="H5 en H6", min=60, mc="mc_a", open=None, rek="rek_a")))

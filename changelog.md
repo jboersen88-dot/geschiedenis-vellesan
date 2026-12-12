@@ -9,6 +9,42 @@
 
 Getest (Chromium, iPad- en iPhone-emulatie, licht en donker): vier keer naar de skilift gereden (recht, 70 en 100 naast de kabel, met en zonder extra sprong): elke keer meteen grinden, en met één tik eraf. Zes rondes van acht veegcombinaties op iPad en telefoon: nul keer gevallen. Trick-pijlen verschijnen in de sprong. Geen consolefouten, geen horizontaal scrollen, de drie checks op 0. Niet getest op een echte iPad.
 
+## 2026-12-12 · SE 2 (4 mavo): verbeterd na een test door een leerling-agent
+
+Een leerling-agent (Sonnet) deed de hele SE-pagina na: alle knoppen, de rekentrainer van H6 (10 sommen per soort, zelf nagerekend), beide starttoetsen en een toets op maat. Rekenfouten: geen. Wat daarna is aangepast:
+- De oefen-SE heette op de toetspagina nog "H5, H6 en H7 (3 mavo)"; nu "H5 en H6".
+- Starttoets theorie op 1 ster (was 2): minder zware uitlegvragen. Op de tegel staat nu hoe lang een starttoets duurt.
+- De tegel "Toets op maat" bij H5 vinkte alle 16 onderwerpen aan (32 vragen). Nu opent hij de toets op maat van H5 zonder iets aan te vinken; de leerling kiest zelf. De knop Toets bij Theorie (H6) geeft 1 vraag per onderwerp.
+- Zin op de tegels: "Kies zelf je onderwerpen en het niveau: 1, 2 of 3 sterren."
+- Toets op maat: het getal "2 gekozen" viel op de iPad over de naam van de paragraaf; tot 900 px is het nu weg (geldt voor alle toetsen op maat).
+- Nagekeken: de bedragen uit de Miljoenennota 2027 in de vragen (€516,8 en €481,2 miljard) staan zo in de dia's van de docent.
+- Versie `?v=20261212e`.
+
+Niet aangepast (keuze of later): bijtelling en studiekosten (vraag aan de docent: zijn werkbladen van 2026 rekenen ermee, zijn besluit van 19 nov niet, en studiekosten zijn sinds 2022 niet meer aftrekbaar); het lange blok "Dit moet je nog doen" na een toets en de knoppen "Probeer AI-nakijken opnieuw" als de AI niet bereikbaar is (dat is de motor van alle toetsen, apart oppakken).
+
+Getest: de drie checks op 0; browsertest 375 en 820 px, licht en donker, geen consolefouten.
+
+## 2026-12-12 · Toets op maat: de link vanaf de SE-pagina landt altijd bij de toets op maat
+
+- **Wat**: de knop "Toets op maat" op een SE-pagina opent `toets.html?van=se#maat` en schuift naar het blok Toets op maat. Bij de eerste keer laden (lettertypes nog niet binnen) kwam je op een iPad soms bij de kant-en-klare oefentoetsen uit, omdat de pagina tijdens het schuiven nog van hoogte veranderde (gevonden door de UX-agent). Nu schuift de pagina nog een keer als de lettertypes geladen zijn.
+- Geldt voor alle toetsen met een toets op maat uit een vragenbank (H3 jaar 3, SE 2 van 4 mavo en H5/H6 jaar 4).
+
+Getest: `bouw-toets.py` opnieuw voor alle toetsen (alleen de vier toetsen met een vragenbank veranderen); de drie checks op 0; de link drie keer geopend op 820 en 375 px: het blok Toets op maat staat bovenaan; toets op maat van H3 ingevuld met de sleutel: nergens "fout".
+
+## 2026-12-12 · Alle oefentoetsen economie: keuzerijen netjes onder elkaar
+
+- **Wat**: bij opgaven met situaties of stellingen ("Kies bij elke situatie de juiste geldfunctie", "Goed of fout?") stonden de knoppen achter de zin. Op 820 px viel daardoor soms één knop alleen op de volgende regel; het zag er rafelig uit (gevonden door de UX-agent). Nu staat eerst de zin op een eigen regel, in gewone tekstkleur, en daaronder de knoppen. Tussen de rijen staat een dunne lijn. Zo lees je eerst de situatie en kies je dan.
+- Geldt voor alle oefentoetsen van economie en voor de toets op maat (`bouw-toets.py`, klasse `kz`).
+
+Getest: alle 28 toetsen opnieuw gebouwd; de drie checks op 0; op 820 px (licht) en 375 px (donker) bekeken; alle 28 toetsen geopend zonder JS-fouten; oefentoetsen en toets op maat van H3 ingevuld met de sleutel: nergens "fout".
+
+## 2026-12-12 · Alle oefentoetsen economie: stoppen en later verder, kortere kop bij het cijfer
+
+- **Wat**: tijdens een toets kon je alleen weg via Inleveren (de UX-agent vond geen uitgang). In het overzicht staat nu de knop "Stoppen, later verder". Je antwoorden blijven bewaard; open je de toets opnieuw, dan ga je verder bij dezelfde vraag.
+- De kop boven het cijfer was lang: "Je cijfer (voorlopig, tot je de open vragen hebt nagekeken)". Nu: "Je cijfer (voorlopig)". De uitleg eronder zegt al dat je de uitlegvragen nog nakijkt.
+
+Getest: `bouw-toets.py` voor alle 28 toetsen; de drie checks op 0; op 375 px (donker) en 820 px (licht): toets openen, naar vraag 3, overzicht, stoppen: keuzescherm met "Bezig", weer openen gaat verder bij vraag 3; alle 28 toetsen geopend zonder JS-fouten; oefentoetsen H3 ingevuld met de sleutel: nergens "fout".
+
 ## 2026-12-12 · Alle oefentoetsen economie: beter leesbaar in donker, duidelijke melding bij inleveren
 
 - **Wat**: een UX-agent (Sonnet) liep als leerling door SE 3.13 (SE-pagina, oefentoets, toets op maat, Oefenlab) op 820 px (licht) en 375 px (donker). Twee fouten zaten in alle oefentoetsen van economie (`bouw-toets.py`), dus die zijn overal verbeterd:

@@ -208,6 +208,9 @@ body.ovz-open .tnav{display:none}
 .bar .t.low,.grade.bad,.leeg,.tbfout{color:var(--bad-t)}
 .pk.af .tnr,.tcijfer{color:var(--ok-t)}
 .tbcnt,.tbo em{color:var(--teal-t)}
+/* keuzerijen (situaties, stellingen): eerst de zin op een eigen regel, daaronder de knoppen; geen rafelige regels meer (12 dec 2026) */
+.stepper.kz>span.muted{flex-basis:100%;color:var(--ink);line-height:1.45}
+.stepper.kz+.stepper.kz{margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
 </style>
 </head>
 <body>
@@ -242,7 +245,7 @@ function cijferVan(k){var c=cur,g=null;try{cur=k;g=gradeOf(mcScore()+openScore()
 function tNaam(k){var d=D[k];if(!d)return "";var nm=d.t.replace(/^\d-ster\s+/,"");return false&&/^Oefentoets \d+$/.test(nm)?nm.replace("Oefentoets","Oefen-SE"):cap(nm);}
 function tNiv(x){return '<em class="'+(x==="Verdieping"?"v":"b")+'">'+esc(x.toLowerCase())+'</em>';}
 function home(){
-  clearInterval(timer);cur=null;document.body.classList.remove("examen");
+  clearInterval(timer);cur=null;document.body.classList.remove("examen","ovz-open");
   var ks=Object.keys(D).filter(function(k){return k!=="maat"&&k!=="op";}),eerste=ks.filter(function(k){return !st[k];})[0],bezig=ks.filter(function(k){return st[k]&&!st[k].done;})[0],nu=bezig||eerste,mijn=persMijn();
   var h='<header class="thero"><div class="thero-img" aria-hidden="true"></div><div class="ttop"><a class="tbrand" href="../../index.html" aria-label="Meneer Boersen, naar de homepage">Meneer <span>Boersen</span></a><a class="tterug" href="oefen.html#toets">← Terug naar de oefenomgeving</a></div>'
     +'<div class="thero-in"><div class="eyebrow">Economie jaar 3 mavo · hoofdstuk 5</div><h1>Oefentoetsen</h1><p>Maak de toets zonder boek. Je rekenmachine mag. De site kijkt meteen na.</p><ul class="tregels"><li>Zonder boek</li><li>Met klok</li><li>Direct nagekeken</li></ul>'
@@ -364,7 +367,7 @@ function rtbl(r){return '<table>'+r.map(function(c,i){return '<tr>'+c.map(functi
 function rekBron(r){return r.tekst||r.tabel?'<div class="bron">'+(r.tekst?'<div class="t">'+esc(r.tekst)+'</div>':"")+(r.tabel?rtbl(r.tabel):"")+'</div>':"";}
 function fieldEx(r,dl,f,i){var key=r.nr+dl.id,v=((st[cur].rek||{})[key]||[])[i],lab=OPG+" "+r.nr+" "+dl.id;
   if(f.type==="open")return '<label class="muted" style="font-size:13.5px" for="to-'+f.nr+'">'+esc(f.label)+'</label><textarea class="s" id="to-'+f.nr+'" data-o="'+f.nr+'" placeholder="'+escA(f.ph||"Typ hier je antwoord")+'">'+esc(st[cur].open[f.nr]||"")+'</textarea>';
-  if(f.type==="keuze")return '<div class="stepper" role="group" aria-label="'+escA(f.label||lab)+'">'+(f.label?'<span class="muted">'+esc(f.label)+(/[.?!]$/.test(f.label)?'':':')+'</span>':"")+f.opties.map(function(o,j){return '<button class="w" data-rk="'+key+'" data-f="'+i+'" data-v="'+j+'" aria-pressed="'+(v===j)+'">'+esc(o)+'</button>';}).join("")+'</div>';
+  if(f.type==="keuze")return '<div class="stepper'+(f.label?' kz':'')+'" role="group" aria-label="'+escA(f.label||lab)+'">'+(f.label?'<span class="muted">'+esc(f.label)+(/[.?!]$/.test(f.label)?'':':')+'</span>':"")+f.opties.map(function(o,j){return '<button class="w" data-rk="'+key+'" data-f="'+i+'" data-v="'+j+'" aria-pressed="'+(v===j)+'">'+esc(o)+'</button>';}).join("")+'</div>';
   var pre=f.eenh==="€"?"€":"",post=f.eenh&&!pre?f.eenh:"";
   return '<div class="ans">'+(f.label?'<label class="muted" for="rk-'+key+i+'">'+esc(f.label)+(/[.?!]$/.test(f.label)?'':':')+'</label>':"")+(pre?'<span>€</span>':"")+'<input class="num" type="text" inputmode="decimal" autocomplete="off" id="rk-'+key+i+'" data-r="'+key+'" data-f="'+i+'" value="'+escA(v==null?"":v)+'" aria-label="Antwoord '+lab+'">'+(post?'<span class="muted">'+esc(post)+'</span>':"")+'</div>';}
 function rlHtml(r,dl){return dl.v===r.titel&&r.delen.length===1?'':'<div class="rl">'+(dl.id?dl.id+') ':'')+esc(dl.v)+' <span class="muted">('+dp(dl)+'&nbsp;p)</span></div>';}
@@ -383,7 +386,7 @@ function exam(){
     d.open.forEach(function(o){h+='<div class="card q"><div class="n">Vraag '+o.nr+' · '+o.p+' punt'+(o.p>1?"en":"")+'</div>'+(o.b?bronHtml(o.b):"")+'<p>'+qtext(o.v)+'</p><textarea data-o="'+o.nr+'" aria-label="Antwoord vraag '+o.nr+'" placeholder="Typ hier je antwoord">'+esc(a.open[o.nr]||"")+'</textarea></div>';});}
   if(d.mc.length&&d.rek.length)h+='<h2>Deel '+(d.open.length?"C":"B")+' · '+REK+'</h2>';
   d.rek.forEach(function(r){h+=rekEx(r);});
-  h+='<section class="card tovz" id="tovz" tabindex="-1" hidden aria-labelledby="tdeel"><p class="tovz-st"></p><div class="tovz-grid"></div><p class="tovz-leg muted"><span class="tq af"></span>beantwoord <span class="tq half"></span>half <span class="tq"></span>nog open</p><div class="tovz-knop"><button class="btn ghost" type="button" id="pterug">← Terug naar de vraag</button><button class="btn" type="button" id="hand">Inleveren en nakijken</button></div></section>'
+  h+='<section class="card tovz" id="tovz" tabindex="-1" hidden aria-labelledby="tdeel"><p class="tovz-st"></p><div class="tovz-grid"></div><p class="tovz-leg muted"><span class="tq af"></span>beantwoord <span class="tq half"></span>half <span class="tq"></span>nog open</p><div class="tovz-knop"><button class="btn ghost" type="button" id="pterug">← Terug naar de vraag</button><button class="btn" type="button" id="hand">Inleveren en nakijken</button><button class="btn ghost" type="button" id="home">Stoppen, later verder</button></div></section>'
     +'<nav class="stick tnav" aria-label="Vragen"><button class="btn ghost" type="button" id="pv"><i aria-hidden="true">←</i> Vorige</button><button class="tnr-k" type="button" id="pnr" aria-haspopup="true" title="Alle vragen"></button><button class="btn" type="button" id="pvo"></button></nav>';
   app.innerHTML=h;document.body.classList.add("examen");pager();prog();clearInterval(timer);tick();timer=setInterval(tick,1000);
 }
@@ -515,7 +518,7 @@ function bestand(){var naam=document.getElementById("lnaam").value.trim(),klas=d
 app.addEventListener("click",function(e){if(e.target.closest("#mkfile"))bestand();});
 function result(){
   var d=D[cur],a=st[cur],m=maxPts(cur);
-  var h='<a class="muted" href="#" id="home">← Andere toets kiezen</a><div class="card res fade" style="margin-top:16px"><div class="eyebrow">Je cijfer'+(d.ao.length?' (voorlopig, tot je de open vragen hebt nagekeken)':'')+'</div><div class="grade" id="gr">-</div><p><b id="pp">0</b> van <b>'+m+'</b> punten'+(d.mc.length?' · meerkeuze '+mcScore()+'/'+d.mc.length:'')+'</p><p class="muted" id="gm" style="margin:0"></p><p class="muted" style="font-size:14px;margin:10px 0 0">Cijfer = punten : '+m+' × 9 + 1.'+(d.maat?' De meerkeuze is nagekeken; bij de open vragen kijkt de AI mee en kun jij de vinkjes nog aanpassen.':d.mc.length?' Meerkeuze en rekenen zijn nagekeken met het nakijkblad'+(d.ao.length?'; bij de open vragen kijkt de AI mee en kun jij de vinkjes nog aanpassen':'')+'.':' Bedragen, procenten en keuzes zijn nagekeken met het nakijkblad van je docent; bij de uitlegvragen kijkt de AI mee en kun jij de vinkjes nog aanpassen.')+(d.rek.some(function(r){return r.delen.some(function(dl){return deelPts(r,dl).max>0;});})?' Foute rekenantwoorden: geef jezelf de punten die je berekening waard is.':'')+(d.maat?' De AI heeft deze vragen gemaakt. Klopt een vraag niet? Zeg het tegen je docent.':'')+'</p></div>'+ovzHtml()+(d.mc.length?'<h2>Meerkeuze nagekeken</h2>':'');
+  var h='<a class="muted" href="#" id="home">← Andere toets kiezen</a><div class="card res fade" style="margin-top:16px"><div class="eyebrow">Je cijfer'+(d.ao.length?' (voorlopig)':'')+'</div><div class="grade" id="gr">-</div><p><b id="pp">0</b> van <b>'+m+'</b> punten'+(d.mc.length?' · meerkeuze '+mcScore()+'/'+d.mc.length:'')+'</p><p class="muted" id="gm" style="margin:0"></p><p class="muted" style="font-size:14px;margin:10px 0 0">Cijfer = punten : '+m+' × 9 + 1.'+(d.maat?' De meerkeuze is nagekeken; bij de open vragen kijkt de AI mee en kun jij de vinkjes nog aanpassen.':d.mc.length?' Meerkeuze en rekenen zijn nagekeken met het nakijkblad'+(d.ao.length?'; bij de open vragen kijkt de AI mee en kun jij de vinkjes nog aanpassen':'')+'.':' Bedragen, procenten en keuzes zijn nagekeken met het nakijkblad van je docent; bij de uitlegvragen kijkt de AI mee en kun jij de vinkjes nog aanpassen.')+(d.rek.some(function(r){return r.delen.some(function(dl){return deelPts(r,dl).max>0;});})?' Foute rekenantwoorden: geef jezelf de punten die je berekening waard is.':'')+(d.maat?' De AI heeft deze vragen gemaakt. Klopt een vraag niet? Zeg het tegen je docent.':'')+'</p></div>'+ovzHtml()+(d.mc.length?'<h2>Meerkeuze nagekeken</h2>':'');
   d.mc.forEach(function(q,i){var ok=a.mc[i]===q.j;h+='<div class="card q"><div class="n">Vraag '+(i+1)+(ok?" · goed":(a.mc[i]==null?" · niet beantwoord":" · fout"))+'</div><p>'+esc(q.v)+'</p><div class="opts">';
     a.perm[i].forEach(function(oi,pos){var c=oi===q.j?" right":(a.mc[i]===oi?" wrong":"");h+='<div class="opt'+c+'" style="cursor:default"><span class="l">'+"ABCD"[pos]+'</span><span>'+esc(q.o[oi])+'</span></div>';});
     h+='</div>'+(q.u?'<div class="fb">'+esc(q.u)+'</div>':"")+'</div>';});

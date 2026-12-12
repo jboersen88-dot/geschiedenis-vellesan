@@ -260,7 +260,7 @@ function rtbl(r){return '<table>'+r.map(function(c,i){return '<tr>'+c.map(functi
 function rekBron(r){return r.tekst||r.tabel?'<div class="bron">'+(r.tekst?'<div class="t">'+esc(r.tekst)+'</div>':"")+(r.tabel?rtbl(r.tabel):"")+'</div>':"";}
 function fieldEx(r,dl,f,i){var key=r.nr+dl.id,v=((st[cur].rek||{})[key]||[])[i],lab=OPG+" "+r.nr+" "+dl.id;
   if(f.type==="open")return '<label class="muted" style="font-size:13.5px" for="to-'+f.nr+'">'+esc(f.label)+'</label><textarea class="s" id="to-'+f.nr+'" data-o="'+f.nr+'" placeholder="'+escA(f.ph||"Typ hier je antwoord")+'">'+esc(st[cur].open[f.nr]||"")+'</textarea>';
-  if(f.type==="keuze")return '<div class="stepper" role="group" aria-label="'+escA(f.label||lab)+'">'+(f.label?'<span class="muted">'+esc(f.label)+(/[.?!]$/.test(f.label)?'':':')+'</span>':"")+f.opties.map(function(o,j){return '<button class="w" data-rk="'+key+'" data-f="'+i+'" data-v="'+j+'" aria-pressed="'+(v===j)+'">'+esc(o)+'</button>';}).join("")+'</div>';
+  if(f.type==="keuze")return '<div class="stepper'+(f.label?' kz':'')+'" role="group" aria-label="'+escA(f.label||lab)+'">'+(f.label?'<span class="muted">'+esc(f.label)+(/[.?!]$/.test(f.label)?'':':')+'</span>':"")+f.opties.map(function(o,j){return '<button class="w" data-rk="'+key+'" data-f="'+i+'" data-v="'+j+'" aria-pressed="'+(v===j)+'">'+esc(o)+'</button>';}).join("")+'</div>';
   var pre=f.eenh==="€"?"€":"",post=f.eenh&&!pre?f.eenh:"";
   return '<div class="ans">'+(f.label?'<label class="muted" for="rk-'+key+i+'">'+esc(f.label)+(/[.?!]$/.test(f.label)?'':':')+'</label>':"")+(pre?'<span>€</span>':"")+'<input class="num" type="text" inputmode="decimal" autocomplete="off" id="rk-'+key+i+'" data-r="'+key+'" data-f="'+i+'" value="'+escA(v==null?"":v)+'" aria-label="Antwoord '+lab+'">'+(post?'<span class="muted">'+esc(post)+'</span>':"")+'</div>';}
 function rlHtml(r,dl){return dl.v===r.titel&&r.delen.length===1?'':'<div class="rl">'+(dl.id?dl.id+') ':'')+esc(dl.v)+' <span class="muted">('+dp(dl)+'&nbsp;p)</span></div>';}
@@ -373,7 +373,7 @@ function bestand(){var naam=document.getElementById("lnaam").value.trim(),klas=d
 app.addEventListener("click",function(e){if(e.target.closest("#mkfile"))bestand();});
 function result(){
   var d=D[cur],a=st[cur],m=maxPts(cur);
-  var h='<a class="muted" href="#" id="home">← Andere toets kiezen</a><div class="card res fade" style="margin-top:16px"><div class="eyebrow">Je cijfer'+(d.ao.length?' (voorlopig, tot je de open vragen hebt nagekeken)':'')+'</div><div class="grade" id="gr">-</div><p><b id="pp">0</b> van <b>'+m+'</b> punten'+(d.mc.length?' · meerkeuze '+mcScore()+'/'+d.mc.length:'')+'</p><p class="muted" id="gm" style="margin:0"></p><p class="muted" style="font-size:14px;margin:10px 0 0">Cijfer = punten : '+m+' × 9 + 1.'+(d.maat?' De meerkeuze is nagekeken; bij de open vragen kijkt de AI mee en kun jij de vinkjes nog aanpassen.':d.mc.length?' Meerkeuze en rekenen zijn nagekeken met het nakijkblad'+(d.ao.length?'; bij de open vragen kijkt de AI mee en kun jij de vinkjes nog aanpassen':'')+'.':' Bedragen, procenten en keuzes zijn nagekeken met het nakijkblad van je docent; bij de uitlegvragen kijkt de AI mee en kun jij de vinkjes nog aanpassen.')+(d.rek.some(function(r){return r.delen.some(function(dl){return deelPts(r,dl).max>0;});})?' Foute rekenantwoorden: geef jezelf de punten die je berekening waard is.':'')+(d.maat?' De AI heeft deze vragen gemaakt. Klopt een vraag niet? Zeg het tegen je docent.':'')+'</p></div>'+ovzHtml()+(d.mc.length?'<h2>Meerkeuze nagekeken</h2>':'');
+  var h='<a class="muted" href="#" id="home">← Andere toets kiezen</a><div class="card res fade" style="margin-top:16px"><div class="eyebrow">Je cijfer'+(d.ao.length?' (voorlopig)':'')+'</div><div class="grade" id="gr">-</div><p><b id="pp">0</b> van <b>'+m+'</b> punten'+(d.mc.length?' · meerkeuze '+mcScore()+'/'+d.mc.length:'')+'</p><p class="muted" id="gm" style="margin:0"></p><p class="muted" style="font-size:14px;margin:10px 0 0">Cijfer = punten : '+m+' × 9 + 1.'+(d.maat?' De meerkeuze is nagekeken; bij de open vragen kijkt de AI mee en kun jij de vinkjes nog aanpassen.':d.mc.length?' Meerkeuze en rekenen zijn nagekeken met het nakijkblad'+(d.ao.length?'; bij de open vragen kijkt de AI mee en kun jij de vinkjes nog aanpassen':'')+'.':' Bedragen, procenten en keuzes zijn nagekeken met het nakijkblad van je docent; bij de uitlegvragen kijkt de AI mee en kun jij de vinkjes nog aanpassen.')+(d.rek.some(function(r){return r.delen.some(function(dl){return deelPts(r,dl).max>0;});})?' Foute rekenantwoorden: geef jezelf de punten die je berekening waard is.':'')+(d.maat?' De AI heeft deze vragen gemaakt. Klopt een vraag niet? Zeg het tegen je docent.':'')+'</p></div>'+ovzHtml()+(d.mc.length?'<h2>Meerkeuze nagekeken</h2>':'');
   d.mc.forEach(function(q,i){var ok=a.mc[i]===q.j;h+='<div class="card q"><div class="n">Vraag '+(i+1)+(ok?" · goed":(a.mc[i]==null?" · niet beantwoord":" · fout"))+'</div><p>'+esc(q.v)+'</p><div class="opts">';
     a.perm[i].forEach(function(oi,pos){var c=oi===q.j?" right":(a.mc[i]===oi?" wrong":"");h+='<div class="opt'+c+'" style="cursor:default"><span class="l">'+"ABCD"[pos]+'</span><span>'+esc(q.o[oi])+'</span></div>';});
     h+='</div>'+(q.u?'<div class="fb">'+esc(q.u)+'</div>':"")+'</div>';});
@@ -398,7 +398,7 @@ function cijferVan(k){var c=cur,g=null;try{cur=k;g=gradeOf(mcScore()+openScore()
 function tNaam(k){var d=D[k];if(!d)return "";var nm=d.t.replace(/^\d-ster\s+/,"");return __SE__&&/^Oefentoets \d+$/.test(nm)?nm.replace("Oefentoets","Oefen-SE"):cap(nm);}
 function tNiv(x){return '<em class="'+(x==="Verdieping"?"v":"b")+'">'+esc(x.toLowerCase())+'</em>';}
 function home(){
-  clearInterval(timer);cur=null;document.body.classList.remove("examen");
+  clearInterval(timer);cur=null;document.body.classList.remove("examen","ovz-open");
   var ks=Object.keys(D).filter(function(k){return k!=="maat"&&k!=="op";}),eerste=ks.filter(function(k){return !st[k];})[0],bezig=ks.filter(function(k){return st[k]&&!st[k].done;})[0],nu=bezig||eerste,mijn=persMijn();
   var h='<header class="thero"><div class="thero-img" aria-hidden="true"></div><div class="ttop"><a class="tbrand" href="../../index.html" aria-label="Meneer Boersen, naar de homepage">Meneer <span>Boersen</span></a><a class="tterug" href="__TERUG__">← __TERUGTX__</a></div>'
     +'<div class="thero-in"><div class="eyebrow">__CTX__</div><h1>__KOP__</h1><p>Maak de toets zonder boek. Je rekenmachine mag. De site kijkt meteen na.</p><ul class="tregels"><li>Zonder boek</li><li>Met klok</li><li>Direct nagekeken</li></ul>'
@@ -439,6 +439,7 @@ BANKCSS = r"""/* ---------- toets op maat uit de vragenbank (12 dec 2026) ------
 .tbpar legend{padding:0 6px;font-weight:700;font-size:15px;color:var(--green)}
 .tbpn{display:inline-block;margin-right:6px;padding:1px 8px;border-radius:99px;background:var(--green-2);color:#f6f0e6;font-size:12.5px;font-variant-numeric:tabular-nums}
 .tbcnt{position:absolute;top:-10px;right:14px;padding:0 6px;background:var(--card);font-size:12.5px;font-weight:700;color:var(--teal)}.tbcnt:empty{display:none}
+@media(max-width:900px){.tbcnt{display:none}}
 .tbo{display:flex;align-items:center;gap:12px;min-height:46px;padding:6px 8px;border-radius:12px;cursor:pointer;font-size:15.5px;line-height:1.3}
 .tbo input{flex:none;width:22px;height:22px;margin:0;accent-color:var(--green)}
 .tbo em{margin-left:auto;padding:2px 8px;border-radius:99px;font-style:normal;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--teal);background:color-mix(in srgb,var(--teal) 12%,transparent);white-space:nowrap}
@@ -811,14 +812,14 @@ if C.get("img"):
 if C.get("bank"):
     _i = s.index("</style>")
     s = s[:_i] + BANKCSS + s[_i:]
-    s = rep(s, "if(m&&D[m[1]])open(m[1]);else home();", "var bl=bankLink();if(m&&D[m[1]])open(m[1]);else{home();if(bl)setTimeout(bankNaar,60);}")
+    s = rep(s, "if(m&&D[m[1]])open(m[1]);else home();", "var bl=bankLink();if(m&&D[m[1]])open(m[1]);else{home();if(bl){setTimeout(bankNaar,60);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){setTimeout(bankNaar,150);});}}")
 
 # ---------- toets maken: één vraag tegelijk (1 dec 2026) ----------
 s = rep(s, """<div class="eyebrow" style="margin-top:18px">Oefentoets</div><h1>'+esc(d.t.replace("Oefentoets ","Toets "))+'</h1><p class="muted">'""",
         """<header class="tkop"><div class="eyebrow">'+esc(tNaam(cur))+'</div><h1 id="tdeel"></h1><p class="muted tuitleg">'""")
 s = rep(s, """'</p>'+(d.mc.length?'<h2>Deel A · Meerkeuze</h2>':'')""", """'</p></header>'+(d.mc.length?'<h2>Deel A · Meerkeuze</h2>':'')""")
 s = rep(s, """h+='<div class="stick"><button class="btn" id="hand">Inleveren en nakijken</button></div>';""",
-        """h+='<section class="card tovz" id="tovz" tabindex="-1" hidden aria-labelledby="tdeel"><p class="tovz-st"></p><div class="tovz-grid"></div><p class="tovz-leg muted"><span class="tq af"></span>beantwoord <span class="tq half"></span>half <span class="tq"></span>nog open</p><div class="tovz-knop"><button class="btn ghost" type="button" id="pterug">← Terug naar de vraag</button><button class="btn" type="button" id="hand">Inleveren en nakijken</button></div></section>'
+        """h+='<section class="card tovz" id="tovz" tabindex="-1" hidden aria-labelledby="tdeel"><p class="tovz-st"></p><div class="tovz-grid"></div><p class="tovz-leg muted"><span class="tq af"></span>beantwoord <span class="tq half"></span>half <span class="tq"></span>nog open</p><div class="tovz-knop"><button class="btn ghost" type="button" id="pterug">← Terug naar de vraag</button><button class="btn" type="button" id="hand">Inleveren en nakijken</button><button class="btn ghost" type="button" id="home">Stoppen, later verder</button></div></section>'
     +'<nav class="stick tnav" aria-label="Vragen"><button class="btn ghost" type="button" id="pv"><i aria-hidden="true">←</i> Vorige</button><button class="tnr-k" type="button" id="pnr" aria-haspopup="true" title="Alle vragen"></button><button class="btn" type="button" id="pvo"></button></nav>';""")
 s = rep(s, "app.innerHTML=h;prog();clearInterval(timer);tick();timer=setInterval(tick,1000);",
         "app.innerHTML=h;document.body.classList.add(\"examen\");pager();prog();clearInterval(timer);tick();timer=setInterval(tick,1000);")
@@ -836,6 +837,9 @@ s = s[:_i] + """/* tekstkleuren met genoeg contrast in licht en donker (12 dec 2
 .bar .t.low,.grade.bad,.leeg,.tbfout{color:var(--bad-t)}
 .pk.af .tnr,.tcijfer{color:var(--ok-t)}
 .tbcnt,.tbo em{color:var(--teal-t)}
+/* keuzerijen (situaties, stellingen): eerst de zin op een eigen regel, daaronder de knoppen; geen rafelige regels meer (12 dec 2026) */
+.stepper.kz>span.muted{flex-basis:100%;color:var(--ink);line-height:1.45}
+.stepper.kz+.stepper.kz{margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
 """ + s[_i:]
 
 # ---------- controle ----------
