@@ -1,3 +1,9 @@
+## 2026-12-12 · Geschiedenis-Racer: benzinemeter op de telefoon
+
+- `racer.html` (boekje 1 en 2): op een telefoon rechtop staat de benzinemeter nu op een eigen regel bovenaan (balk was 32 px breed, nu ongeveer 230 px). Punten, verdiend, op rij en geluid staan eronder. Op iPad en liggend is niets veranderd.
+
+Getest: racer van boekje 1 en 2 op 375x740 (race en quiz), 820x1100 en liggend 740x375; de drie checks op 0.
+
 ## 2026-12-12 · Hoofdstuk 3 (jaar 3 mavo) met de nieuwe foto's uit Gemini
 
 - **Wat**: hoofdstuk 3 "De bank en jouw geld" had platte icoonplaatjes. Nu staan overal de nieuwe AI-foto's uit Gemini: de hero (een leerling aan de balie van een bank), de vier paragraafkaarten, de beelden per paragraaf, de oefenomgeving, de SE 3.13-pagina, de rij van SE 3.13 en de Leerlab-deur op de jaarpagina. De onderschriften pasten al bij de nieuwe foto's.
