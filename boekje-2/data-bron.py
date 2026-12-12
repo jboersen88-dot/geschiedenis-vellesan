@@ -210,10 +210,27 @@ BANK = [
  ["H4","Waarom werd werken soms minder aantrekkelijk?",["Sommige uitkeringen waren hoger dan een salaris","Alle lonen werden door de regering verlaagd","Werkgevers namen alleen nog flexwerkers aan","Wie werkte, kreeg later geen AOW meer"],"Dan loont het niet om een baan te zoeken."],
  ["H4","In de jaren zestig stegen de lonen flink. Wat gebeurde er met de uitkeringen?",["De uitkeringen stegen mee","De uitkeringen daalden","De uitkeringen bleven gelijk","De uitkeringen verdwenen"],"De uitkeringen waren gekoppeld aan de lonen. Daardoor werd de verzorgingsstaat duurder."],
  ["H4","Wat werd in de jaren negentig gedaan om werken aantrekkelijker te maken?",["In deeltijd werken werd makkelijker","De lonen stegen met tien procent","De AOW-leeftijd ging naar 60 jaar","Alle uitkeringen werden afgeschaft"],"Ook thuiswerk werd makkelijker. En onder Kok gingen de uitkeringen verder omlaag."],
- ["H4","Wat moesten de meeste mensen met een WAO-uitkering onder de regering-Balkenende?",["Opnieuw gekeurd worden door een arts","Verhuizen naar een kleinere woning","Lid worden van een vakbond","Hun uitkering terugbetalen"],"Wie weer kon werken, raakte de WAO-uitkering (voor een deel) kwijt."],
+ ["H4","Wat moesten de meeste mensen in de WAO doen toen Balkenende premier was?",["Opnieuw gekeurd worden door een arts","Verhuizen naar een kleinere woning","Lid worden van een vakbond","Hun uitkering terugbetalen"],"Wie weer kon werken, raakte de WAO-uitkering (voor een deel) kwijt."],
  ["H4","Een pakketbezorger werkt als zelfstandige. Wat is daarvan een nadeel?",["Hij bouwt niet automatisch pensioen op","Hij mag nooit meer dan acht uur werken","Hij krijgt geen geld per pakketje","Hij moet lid zijn van een vakbond"],"Ook een verzekering tegen arbeidsongeschiktheid is vaak te duur."],
  ["H4","Wat vindt de VVD over uitkeringen?",["Lage uitkeringen, dan zoeken mensen eerder werk","Hoge uitkeringen, dan kopen mensen meer spullen","Geen uitkeringen, de kerk moet weer helpen","Gelijke uitkeringen en lonen voor iedereen"],"De rechts-liberalen vinden dat de overheid zich zo min mogelijk met mensen moet bemoeien."],
  ["H4","Wat vindt het CDA over hulp aan mensen?",["Familie en vrienden kunnen ook helpen","Alleen de overheid mag mensen helpen","Alle uitkeringen moeten omhoog","Bedrijven betalen alle uitkeringen"],"De confessionelen vinden ook dat er bezuinigd kan worden op de verzorgingsstaat."],
+ # situatievragen H1 en H2 (uit de boektekst), toegevoegd 12 dec 2026
+ ["H1","Een arbeider in de negentiende eeuw wordt ziek. Wat betekent dat voor zijn gezin?",["Hij krijgt geen loon","De fabriek betaalt door","De gemeente betaalt","Hij krijgt een uitkering"],"Wie ziek was, kreeg geen loon. Er was dan minder eten en geen geld voor een dokter."],
+ ["H1","Een rijke burger gaat op huisbezoek bij een arm gezin. Wat controleert hij?",["Of het gezin echt arm is","Of de kinderen naar school gaan","Of de vader lid is van een vakbond","Of de huur op tijd betaald is"],"Bij een huisbezoek werd gekeken of het gezin echt arm was en zich netjes gedroeg."],
+ ["H1","Een gezin verhuist na 1870 van het platteland naar de stad. Waarom?",["Om in een fabriek te werken","Om naar school te kunnen gaan","Om een uitkering te krijgen","Om dichter bij de kerk te wonen"],"Na 1870 kwamen er fabrieken in de steden. Mensen hoopten daar op een beter leven."],
+ ["H1","Een fabriekseigenaar zegt: 'De overheid moet zich niet met de economie bemoeien.' Bij welke groep past dat?",["De conservatief-liberalen","De sociaaldemocraten","De confessionelen","De jong-liberalen"],"De conservatief-liberalen wilden een nachtwakersstaat: de overheid zorgt alleen voor orde en veiligheid."],
+ ["H1","Een politicus neemt zijn geloof als uitgangspunt voor zijn ideeën. Bij welke groep hoort hij?",["De confessionelen","De sociaaldemocraten","De jong-liberalen","De conservatief-liberalen"],"Confessionelen zijn mensen die het geloof als uitgangspunt nemen, zoals protestanten en katholieken."],
+ ["H1","Arbeiders leggen samen het werk neer om een hoger loon te krijgen. Hoe heet dat?",["Een staking","Een huisbezoek","Een beurskrach","Een steunuitkering"],"Vakbonden organiseerden stakingen en demonstraties voor hogere lonen en beter werk."],
+ ["H1","Een kind van tien jaar werkt na 1874 in een fabriek. Mag dat volgens het Kinderwetje?",["Nee, het is jonger dan twaalf","Ja, als de ouders het goed vinden","Ja, maar alleen overdag","Nee, het is jonger dan zestien"],"Het Kinderwetje van Van Houten (1874) verbood kinderen onder de twaalf jaar in dienst te nemen."],
+ ["H1","Een kind van tien jaar werkt na 1874 bij een boer op het land. Mag dat volgens het Kinderwetje?",["Ja, veldarbeid mocht nog wel","Nee, alle kinderarbeid was verboden","Nee, werken mocht pas vanaf zestien","Ja, maar alleen in de zomer"],"Het verbod gold niet voor veldarbeid en voor werk in de huishouding."],
+ ["H2","Joe leent geld bij de bank en koopt daar aandelen van. Dan komt de beurskrach. Wat is zijn probleem?",["Zijn aandelen zijn bijna niets meer waard","Zijn aandelen worden te duur om te houden","De bank wil hem geen aandelen meer geven","Hij moet belasting betalen over de winst"],"Met waardeloze aandelen kon hij zijn schulden niet meer terugbetalen."],
+ ["H2","Een werkloze van 19 jaar vraagt in de jaren dertig steun aan. Krijgt hij die?",["Nee, hij is jonger dan 21 jaar","Ja, elke werkloze kreeg steun","Ja, maar pas na zestig dagen","Nee, hij is ouder dan 18 jaar"],"Alleen werklozen van 21 tot 60 jaar die buiten hun schuld werkloos waren, kregen steun."],
+ ["H2","Een arbeider met een werkloosheidsverzekering raakt zijn baan kwijt. Hoe lang krijgt hij die uitkering?",["Ongeveer zestig dagen","Ongeveer een half jaar","Ongeveer twee jaar","Tot hij weer werk heeft"],"Na ongeveer zestig dagen moest hij naar de overheid voor de veel lagere steunuitkering."],
+ ["H2","Een controleur ziet luxe spullen bij een werkloze thuis. Wat denkt hij?",["Dat hij stiekem bijverdient","Dat hij goed kan sparen","Dat hij hulp krijgt van de kerk","Dat hij een nieuwe baan heeft"],"Een arme werkloze kon geen luxe spullen betalen. De gemeente controleerde daarop."],
+ ["H2","Iemand wordt betrapt op steunfraude. Wat gebeurt er?",["Hij verliest zijn uitkering","Hij krijgt een hogere uitkering","Hij hoeft niet meer te stempelen","Hij mag aan de Afsluitdijk werken"],"Wie betrapt werd, verloor zijn uitkering en moest werken in een werkkamp."],
+ ["H2","Een werkloze werkt mee aan de Afsluitdijk. Wat verdient hij?",["Iets meer dan de steunuitkering","Evenveel als een fabrieksarbeider","Niets, hij houdt alleen zijn steun","Twee keer zo veel als de steun"],"Het loon bij werkverschaffing was net iets hoger dan de steunuitkering. Het werk was erg zwaar."],
+ ["H2","Welke twee provincies verbindt de Afsluitdijk?",["Noord-Holland en Friesland","Friesland en Groningen","Noord-Holland en Flevoland","Zeeland en Zuid-Holland"],"De Afsluitdijk (1932) is het bekendste werkverschaffingsproject."],
+ ["H2","Een gezin kan in de crisis de huur niet meer betalen. Wat gebeurt er?",["Het gezin wordt op straat gezet","De gemeente betaalt de huur","De kerk koopt het huis","De huur wordt verlaagd"],"Veel gezinnen konden de huur niet betalen. Van de ene op de andere dag stonden ze op straat."]
 ]
 
 # [hoofdstuk, sorteerjaar, label, gebeurtenis]
@@ -223,7 +240,7 @@ TL = [
  ["H1",1870,"na 1870","In veel steden komen fabrieken"],
  ["H1",1874,"1874","Het Kinderwetje van Van Houten"],
  ["H1",1887,"1887","Parlementaire enquête naar de omstandigheden in fabrieken"],
- ["H1",1903,"1903","De grote spoorwegstaking"],
+ ["H1",1903,"1903","De spoorwegstaking"],
  ["H1",1917,"1917","Algemeen kiesrecht voor mannen"],
  ["H1",1919,"1919","Algemeen kiesrecht voor vrouwen"],
  ["H2",1929,"24 oktober 1929","Zwarte Donderdag: de beurskrach in New York"],
@@ -268,6 +285,14 @@ CG = [
  ["H4","Werkgevers laten overtollig personeel afkeuren","Steeds meer mensen komen in de WAO"],
  ["H4","De verzorgingsstaat wordt te duur","De regeringen-Lubbers en -Kok verlagen de uitkeringen"],
  ["H4","De loonkosten in Nederland stijgen snel","Bedrijven verplaatsen fabrieken naar lagelonenlanden"],
+ ["H3","Regering, werkgevers en werknemers werken samen","Nederland wordt snel weer opgebouwd"],
+ ["H3","Kleine fabrieken gaan samenwerken","Ze kunnen betere machines kopen en goedkoper produceren"],
+ ["H3","In 1959 wordt aardgas ontdekt","De overheid verdient veel geld met de verkoop"],
+ ["H3","De sociaaldemocraten zitten na 1945 in de regering","Ze kunnen veel van hun plannen uitvoeren"],
+ ["H4","Meer echtparen gaan scheiden","Veel alleenstaande moeders vragen bijstand aan"],
+ ["H4","Sommige uitkeringen zijn hoger dan een salaris","Werken wordt minder aantrekkelijk"],
+ ["H4","Bedrijven nemen vaker mensen tijdelijk in dienst","Er komen steeds meer flexwerkers"],
+ ["H4","Deeltijdwerk wordt makkelijker gemaakt","Het wordt aantrekkelijker om een baan te hebben"],
 ]
 
 SORT = [

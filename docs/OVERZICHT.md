@@ -134,6 +134,7 @@ Alle andere hoofdstukken (jaar 2 H3 tot en met H6, jaar 3 mavo H3 tot en met H8,
 | Game | Waar | Hoe het werkt |
 |---|---|---|
 | **Geschiedenis-Racer** | `racer.html` | Race over 5 rijstroken, auto ontwijkt obstakels en raapt munten. Bij elke tankstop een minigame van 5 vragen: quiz, swipen (sorteren), vallende blokken, poorten, koppelen. Goede antwoorden geven benzine. 186 vragen en 10 sorteersets bovenaan het bestand. Geen klok bij meerkeuze, 100 punten per goed antwoord. |
+| **Poederrit** | `snowboard/` | Snowboardgame in 3D: sturen, schansen, draaien, flips, grabs, rails, munten en combo's. Bij elke berghut 3 meerkeuzevragen; goede antwoorden geven energie. 18 opdrachten. Vragen komen uit de racers via `snowboard/bouw.py` (sets g1, g2, e2h1, e2h2; link met `?set=`). Opslag `gv-snowboard-v1`. |
 | **Edu-Racer Economie** | in `economie/j2h1/oefen.html`, `j2h2/oefen.html` en `economie/apps/jaar-4_se-h1-h2-h8_1.html` | Dezelfde racemotor met economievragen (jaar 2 H2: 117 vragen en 16 sorteersets). Op de tegel staat "Vragen nog niet door de docent gecontroleerd" tot de docent ze heeft nagekeken (besluit 4). |
 | **Swipe & Scoor** | Oefenlab, Games | Kaarten naar links of rechts vegen in de goede groep (sorteersets). |
 | **Memory** | Oefenlab, Games | Begrip en omschrijving bij elkaar zoeken. |
@@ -173,6 +174,8 @@ De drie speurtochten hebben elk een eigen Cloudflare Worker (codes, pestkaarten,
 | Script | Maakt |
 |---|---|
 | `boekje-2/bouw.py` | `boekje-2/app.html` uit `app.html` en `boekje-2/data-bron.py`. Draai dit na elke wijziging aan `app.html`. |
+| `boekje-2/bouw-racer.py` | `boekje-2/racer.html` uit `racer.html` (het spel) en `boekje-2/data-bron.py` (vragen, begrippen, sorteersets). Draai dit vóór `bouw.py`. |
+| `snowboard/bouw.py` | `snowboard/vragen/*.js`: de vragensets van Poederrit uit `racer.html`, `boekje-2/racer.html` en de Edu-Racer in `economie/j2h1` en `j2h2`. Draai dit na elke wijziging aan die vragenbanken (na `bouw-racer.py` en `bouw-oefen.py`). |
 | `economie/bouw-pagina.py <map>` | `data.json` voor hoofdstukpagina en leeromgeving van een hoofdstuk zonder lesapp |
 | `economie/maak-lesapp.py` | een lesapp uit `bron/lesapp.json` als er geen oude lesapp is |
 | `economie/bouw-oefen.py <map>` | `oefen.html` en `data.json` (de oefenomgeving) |

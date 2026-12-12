@@ -460,7 +460,7 @@ window.GALERIJ = {
       { x: 30, y: 30, naam: "Het schip", dia: 0,
         tekst: "De regering vond: de industrie is de toekomst van Nederland.",
         vraag: "Hoe hielp de regering de industrie? Noem twee dingen.",
-        punten: [{ t: "Lage lonen (geleide loonpolitiek)", p: 1 }, { t: "Bedrijven stimuleren om meer te maken, kleine fabrieken laten samenwerken (schaalvergroting) of geld van de Marshallhulp voor machines", p: 1 }] },
+        punten: [{ t: "Lage lonen (geleide loonpolitiek)", p: 1 }, { t: "Eén van deze drie: bedrijven stimuleren om meer te maken. Kleine fabrieken laten samenwerken. Geld van de Marshallhulp voor machines.", p: 1 }] },
       { x: 89, y: 28, naam: "De kranen", dia: 0,
         tekst: "Amerika gaf Europa geld: de Marshallhulp.",
         vraag: "Welk voordeel had Amerika zelf bij de Marshallhulp?",

@@ -122,6 +122,7 @@ select.ok,input.ok{border-color:var(--ok-b)}select.no,input.no{border-color:var(
   <div class="tabs" id="tabs" role="group" aria-label="Blokken" hidden></div>
   <div id="blok" aria-live="off"></div>
   <div class="nav" id="nav" hidden><button class="btn ghost" id="prev">← Vorig blok</button><button class="btn ghost" id="copy">Kopieer mijn antwoorden</button><button class="btn" id="next">Volgend blok →</button></div>
+  <p id="klaar" hidden style="margin:14px 0 0;padding:14px 16px;border-radius:16px;background:var(--card);border:1px solid var(--line)"><b>Klaar met het doe-boek.</b> Wil je docent je antwoorden zien? Tik op “Kopieer mijn antwoorden” en plak ze in Teams. <a href="app.html#lab">Verder oefenen in het Oefenlab</a></p>
   <p class="klein" id="klein" hidden>Alles wordt automatisch bewaard op dit apparaat en gaat nergens naartoe, behalve de antwoorden die je zelf laat nakijken door de AI (zonder naam of klas). <button id="wis">Wis mijn antwoorden</button></p>
 </main>
 <script src="../ai.js"></script>
@@ -181,7 +182,7 @@ function part(q,pi){
     if(P.t==="co")h+='<div class="leg">'+P.u.map(function(t,i){return '<div><b>'+L(i)+'</b> '+esc(t)+'</div>';}).join("")+'</div>';
     else if(P.leg)h+='<p class="hint">'+esc(P.leg)+'</p>';
     h+=P.items.map(function(it,i){var v=a[i],ok=it[1]!=null&&v!=null&&v!==""&&String(v)===String(it[1]),st=it[1]!=null&&v!=null&&v!==""?mark(a,ok):"";
-      return '<div class="row2'+st+'"><label for="'+id+'_'+i+'">'+(P.t==="co"?(i+1)+". ":"")+esc(it[0])+(st?(ok?"  ✓":"  ✗"):"")+'</label><select id="'+id+'_'+i+'" data-sel="'+k+'" data-i="'+i+'"><option value="">–</option>'+opts.map(function(o){return '<option'+(String(v)===String(o)?" selected":"")+'>'+o+'</option>';}).join("")+'</select></div>';}).join("");
+      return '<div class="row2'+st+'"><label for="'+id+'_'+i+'">'+(P.t==="co"?(i+1)+". ":"")+esc(it[0])+(st?(ok?"  ✓":"  ✗"):"")+'</label><select id="'+id+'_'+i+'" data-sel="'+k+'" data-i="'+i+'"><option value="">–</option>'+opts.map(function(o){var jo=P.t==="jo"&&!P.ch;return '<option'+(jo?' value="'+o+'"':"")+(String(v)===String(o)?" selected":"")+'>'+(jo?(P.lab?P.lab[o]:(o==="J"?"Goed":"Fout")):o)+'</option>';}).join("")+'</select></div>';}).join("");
     if(P.items.some(function(it){return it[1]!=null;}))h+=chkBtn(q,pi)+(a._c?score(q,pi):"");}
   else if(P.t==="ke"){
     a=a||{};
@@ -233,7 +234,7 @@ function draw(foc){
   A._b=cur;save();tabs();var b=D.blokken[cur];
   $("blok").innerHTML='<div class="bhead" id="bh" tabindex="-1"><h2>'+esc(b.t)+(b.p?' <span class="muted" style="font:500 16px Inter,sans-serif">'+esc(b.p)+'</span>':'')+'</h2>'+(b.s?'<p class="muted" style="margin:2px 0 0">'+esc(b.s)+'</p>':'')+'</div>'+
     Q.filter(function(q){return q.b===cur;}).map(function(q,i){return '<div class="card vc" id="q'+q.n+'" style="animation-delay:'+Math.min(i,6)*45+'ms">'+card(q)+'</div>';}).join("");
-  $("prev").style.visibility=cur?"visible":"hidden";$("next").style.visibility=cur<D.blokken.length-1?"visible":"hidden";
+  $("prev").style.visibility=cur?"visible":"hidden";$("next").style.visibility=cur<D.blokken.length-1?"visible":"hidden";$("klaar").hidden=cur<D.blokken.length-1;
   if(foc)$("bh").focus({preventScroll:true});}
 function qof(n){return Q.filter(function(x){return x.n===n;})[0];}
 function redraw(n){var q=qof(n),c=$("q"+n),ae=document.activeElement,fid=ae&&ae.id,st=ae&&ae.selectionStart,en=ae&&ae.selectionEnd;
@@ -273,7 +274,7 @@ function copyText(){var s="Doe-boek "+D.titel+"\n\n";
   Q.forEach(function(q){var lines=[];q.P.forEach(function(P,pi){var a=A[sk(q,pi)],v="";if(a==null||a==="")return;
     if(P.t==="mc")v=L(a);else if(P.t==="mm")v=(a.s||[]).map(L).join(", ");
     else if(typeof a==="object")v=Object.keys(a).filter(function(x){return x[0]!=="_"&&a[x]!=="";}).map(function(x){var it=(P.items&&P.items[x])||(P.f&&P.f[x])||(P.rows&&P.rows[x.split("_")[0]]);
-      var lab=it?(Array.isArray(it)?it[0]:(it.l||"")).slice(0,34):"";return (lab?lab+" = ":"")+a[x];}).join("\n   ");else v=a;
+      var lab=it?(Array.isArray(it)?it[0]:(it.l||"")).slice(0,34):"";var w=a[x];if(P.t==="jo"&&!P.ch&&(w==="J"||w==="O"))w=P.lab?P.lab[w]:(w==="J"?"Goed":"Fout");return (lab?lab+" = ":"")+w;}).join("\n   ");else v=a;
     if(v)lines.push(v);});
     if(lines.length)s+=q.n+". "+lines.join("\n   ")+"\n";});return s;}
 $("prev").onclick=function(){go(Math.max(0,cur-1));};
