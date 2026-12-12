@@ -1,3 +1,24 @@
+## 2026-12-12 · Tweede controle-ronde: pijlen in de dia-viewer werken weer, en 14 kleinere verbeteringen
+
+Een tweede controle-agent liep boekje 2 door als leerling (375 px licht, 820 px donker) en legde het nieuwe werk naast de dia's en de boektekst. Gevonden en opgelost:
+
+- **Dia-viewer in de leeromgeving (boekje 1 én 2)**: de pijlen Vorige en Volgende lagen onder de dia en deden niets bij tikken. Opgelost in `app.html` (`.deck-nav` ligt nu boven de dia). Een dia die je via de kleine plaatjes opent, toont nu meteen de hele dia in plaats van de eerste klikstap.
+- **Oefentoets**: "Inleveren en nakijken" vraagt nu eerst "Inleveren? Daarna kun je niets meer veranderen." Bij koppelvragen staat "Elke letter gebruik je één keer." Het etiket "Wie ben ik?" is "Kies het goede woord".
+- **Doe-boeken**: getallen als "200 euro", "78 miljard" en "3 werkenden" tellen nu goed. Bovenaan elk doe-boek staat een link "Open de dia's".
+- **Doe-boek H4**: de keten bij vraag 7 is nu een echte volgorde (minder kinderen, later minder werkenden, minder mensen die betalen); bij "Wie of wat ben ik?" staat dat je alleen de achternaam typt.
+- **Oefentoets B, pakketbezorger**: vraag a vergelijkt niet meer met de flexwerker (dat stond niet in het boek); de bron begint nu zoals in het boek.
+- **Vraagbank**: "in de jaren zeventig" weggehaald bij de vraag over werken dat niet loont (het boek noemt daar geen jaartal); twee vragen korter en duidelijker.
+- Startpagina boekje 2: de kopbalk breekt niet meer op een telefoon.
+
+**Niet opgelost, wel bekend**
+- De leeromgeving (`app.html`, boekje 1 en 2) heeft geen donkere modus. Een proef met alleen andere kleurvariabelen gaf witte vlakken met lichte tekst; dit vraagt een eigen ronde.
+- De dia's van H3 en H4 zijn 1600 px breed in plaats van 1280 px (zo levert `tools/dias/lo.py` ze).
+- Enkele knoppen in de leeromgeving zijn lager dan 40 px ("Overzicht", "Schermvullend", "Presenteer").
+- De melding "Gebruik het nakijkblad" als de AI niet bereikbaar is, komt uit `nakijker.js` en past niet precies bij de toets.
+- Foto van het WAO-protest (H4 dia 1 en 3): rechten door de docent te bevestigen.
+
+Getest: pijlen in de viewer (boekje 1 H1 en boekje 2 H4), beide toetsen tot en met inleveren, doe-boek H4, de drie checks op 0.
+
 ## 2026-12-12 · Boekje 2: doe-boek hoofdstuk 4 (nieuw, 25 vragen)
 
 De docent had voor hoofdstuk 4 nog geen doe-boek. Er is er nu een, gemaakt bij zijn 13 dia's: `boekje-2/doeboek.html?h=4`, 25 vragen in 5 blokken (Start, Problemen, Oplossingen, Zelf doen en flexwerk, Afsluiting). Zelfde opzet als H3: combineren, goed of fout, cijfers van de dia lezen, ketens van oorzaak en gevolg, volgorde, open vragen met AI-feedback, exit-ticket en zelfcheck met de vier doelen van dia 2. Alle feiten en cijfers komen van de dia's. Nieuwe opslagsleutel `gv-doeboek-sz-h4`. Het keuzescherm, de leeromgeving en de startpagina tonen nu vier doe-boeken.
