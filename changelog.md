@@ -7,6 +7,17 @@
 - Versie `?v=20261212h`.
 
 Getest (Chromium): veeg-tricks geven nette landingen (cork, backflip, dubbele backflip); vinger rechts in de lucht stuurt bij zonder te draaien; pijltje links in de lucht draait en stuurt; echte veegbewegingen met iPad-emulatie komen aan; geen consolefouten; de drie checks op 0. Niet getest op een echte iPad: dat doet de docent.
+## 2026-12-12 · Edu-Racer H3: gespeeld door een leerling-agent
+
+- **Wat**: een leerling-agent (Sonnet) speelde de Edu-Racer van H3 blind: de 57 korte vragen die je tijdens het racen krijgt, alle 59 rekenvragen en de 10 sorteersets (94 kaartjes). Alles klopte met de sleutel (210 van 210).
+- **Verbeterd** (`j3h3/bron/racer.json`, `lesapp.py`, `bouw-racer.py`):
+  - Korte vragen met twee goede antwoorden: bij "Zelfde bank en percentage, meer rente" was "Langer sparen" ook goed (nu "Lager spaarbedrag").
+  - De koopkrachtvraag (rente 1%, inflatie 3%) stond twee keer met dezelfde korte vraag; de tweede gaat nu over Sanne en haar fiets ("Spaargeld +1%, fiets +3%").
+  - Duidelijker: "Rood staan op betaalrekening" (salariskrediet), "Vraag naar geld komt van…", "Kosten voor geld wisselen" (provisie), "Sparen is veiliger, want…" met foute antwoorden die ergens op slaan, "Lening voor een auto" (consumptief krediet) in plaats van een antwoord met hetzelfde woord als het begrip, en "Dollar wordt meer waard" in plaats van "Geen dollars meer".
+  - Sorteren (ook in het Oefenlab): "De rente komt bij je spaargeld" paste bij beide soorten rente, nu "Elk jaar meer rente"; "Lage rente" bij sparen werd "Je krijgt rente".
+  - Rekenvraag aandelen met dividend: "Hoeveel verdient … in totaal aan koerswinst en dividend?"
+
+Getest: `lesapp.py`, `maak-lesapp.py j3h3`, `bouw-oefen.py j3h3` en `bouw-racer.py j3h3` gebouwd (de racer controleert zelf de regels: 0 van 265 juiste antwoorden het langst); de drie checks op 0; racer en oefenomgeving op 375 px (licht) en 820 px (donker): geen foutmelding van het spel, geen horizontaal scrollen, geen consolefouten. Niet getest: een heel potje racen op een iPad.
 
 ## 2026-12-12 · Knoppen "Leren" en "Oefenen": de kop valt niet meer onder de balk
 

@@ -183,10 +183,10 @@ BANK = [
 SORT = [
  dict(a="Chartaal geld", b="Giraal geld", A=[["🪙", "Munten"], ["💶", "Bankbiljetten"], ["👛", "Geld in je portemonnee"]], B=[["💳", "Betalen met je pinpas"], ["📱", "Betalen met je telefoon"], ["🏦", "Geld op je betaalrekening"]]),
  dict(a="Ruilmiddel", b="Rekenmiddel", A=[["🥖", "Een broodje betalen"], ["🎟️", "Een kaartje kopen"], ["⛽", "Betalen bij de pomp"]], B=[["🏷️", "Prijzen vergelijken"], ["➗", "Een korting uitrekenen"], ["📊", "Zeggen hoeveel euro een auto waard is"]]),
- dict(a="Enkelvoudige rente", b="Samengestelde rente", A=[["🔁", "Elk jaar hetzelfde bedrag aan rente"], ["✖️", "Rente per jaar × aantal jaren"], ["💶", "Rente over alleen het beginbedrag"]], B=[["📈", "Rente op rente"], ["🔢", "Rekenen met een groeifactor"], ["➕", "De rente komt bij je spaargeld"]]),
+ dict(a="Enkelvoudige rente", b="Samengestelde rente", A=[["🔁", "Elk jaar hetzelfde bedrag aan rente"], ["✖️", "Rente per jaar × aantal jaren"], ["💶", "Rente over alleen het beginbedrag"]], B=[["📈", "Rente op rente"], ["🔢", "Rekenen met een groeifactor"], ["➕", "Elk jaar meer rente"]]),
  dict(a="Sparen", b="Lenen", A=[["💰", "Je krijgt rente"], ["🏦", "Aanbod van geld"], ["🐷", "Geld niet uitgeven"]], B=[["💸", "Je betaalt rente"], ["🙋", "Vraag naar geld"], ["↩️", "Aflossen"], ["🧾", "Kredietkosten"]]),
  dict(a="Consumptief krediet", b="Hypothecaire lening", A=[["🚗", "Lenen voor een auto"], ["🛋️", "Koop op afbetaling"], ["🔴", "Rood staan"]], B=[["🏠", "Lenen voor een huis"], ["🔑", "Het huis is het onderpand"], ["⏳", "Heel lange looptijd"], ["📉", "Lagere rente"]]),
- dict(a="Sparen", b="Beleggen", A=[["🛡️", "Je geld is veilig"], ["🐌", "Lage rente"], ["🏦", "Spaarrekening"]], B=[["🎢", "De waarde kan dalen"], ["📜", "Aandelen"], ["💵", "Dividend"], ["🏘️", "Vastgoed"]]),
+ dict(a="Sparen", b="Beleggen", A=[["🛡️", "Je geld is veilig"], ["🐌", "Je krijgt rente"], ["🏦", "Spaarrekening"]], B=[["🎢", "De waarde kan dalen"], ["📜", "Aandelen"], ["💵", "Dividend"], ["🏘️", "Vastgoed"]]),
 ]
 d = dict(KEY=KEY, PARS=PARS, GOALS=GOALS, CHK=CHK, MAT=MAT, VERS=VERS, FILMS=FILMS, CARDS=CARDS, BANK=BANK, SORT=SORT)
 json.dump(d, open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "lesapp.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
