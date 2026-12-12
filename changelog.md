@@ -1,3 +1,11 @@
+## 2026-12-12 · Boekje 2: oorzaak en gevolg aangevuld, grotere knoppen, afsluiting doe-boek
+
+- Oefenlab, Oorzaak en gevolg: 4 nieuwe paren voor H3 en 4 voor H4 (uit de boektekst). Nu 27 paren.
+- Leeromgeving (boekje 1 en 2): de knoppen "Overzicht", "Schermvullend" en "Presenteer" zijn nu 40 px hoog, makkelijker te tikken.
+- Doe-boeken boekje 2: op het laatste blok staat nu "Klaar met het doe-boek", met uitleg over "Kopieer mijn antwoorden" en een link naar het Oefenlab.
+
+Getest: Oefenlab en doe-boek H4 op 375 en 820 px, vragencheck op 0.
+
 ## 2026-12-12 · Boekje 2 heeft nu ook de Geschiedenis-Racer
 
 De racer bestond alleen voor boekje 1. Nu is er `boekje-2/racer.html`, met de stof van boekje 2: de 65 vragen uit de vraagbank, 25 begripsvragen met een korte versie voor de minigames (vallende blokken, poorten, koppelen) en de 4 sorteersets. Hij staat bij Oefenlab, Games.
