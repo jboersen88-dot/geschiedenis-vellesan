@@ -354,7 +354,7 @@ Niet van de website: `app cijfercontrole/`, de drie `n8n …`-mappen, `generals/
 - Fase 5: alle overige Economie-hoofdstukken uit de oude Google-opzet halen (jaar 2 H3 tot H6, jaar 3 mavo H4 tot H8, jaar 4 H1 tot H8).
 - Mijn route voor 3 havo/vwo H2 staat er sinds 18 nov (13 leerdoelen, zes rekensoorten in `route.js`); de docent moet de indeling in niveaus en de nieuwe rekenvragen nog nakijken. Geen AI-verdiepingsvraag: de Worker heeft geen lesstof van dit hoofdstuk.
 - Boekje 2: oefentoets B, doe-boek H4, de 32 situatievragen onderaan `BANK` en de korte begrippen in de racer (`KORT` in `bouw-racer.py`) laten controleren door de docent. De sleutels van doe-boek H1 en H2 en van oefentoets A zijn op 12 december naast het antwoordenblad gelegd: geen verschillen.
-- Boekje 1: doe-boek H3 (`data/doeboek-b1-h3.js`, pagina `boekje-2/doeboek.html?b=1&h=3`, door Claude gemaakt bij de dia's) laten controleren door de docent. Doe-boeken voor H1 en H2 van boekje 1 ontbreken nog.
+- Boekje 1: doe-boeken H1, H2 en H3 (`data/doeboek-b1-h1.js` t/m `-h3.js`, pagina `boekje-2/doeboek.html?b=1&h=1|2|3`, door Claude gemaakt bij de dia's) laten controleren door de docent. Doe-boek H4 is van de docent zelf (`doeboek.html`).
 - Boekje 2, nog niet gedaan: benzinemeter van de racer is smal op de telefoon; een link als `#H3-lab` zet het filter van het Oefenlab niet op H3.
 - Boekje 3 en 4 van Geschiedenis.
 - De drie speurtochten een plek geven op de lessite.

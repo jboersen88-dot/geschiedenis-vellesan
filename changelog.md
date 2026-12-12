@@ -1,3 +1,13 @@
+## 2026-12-12 · Boekje 1: doe-boeken H1 en H2, nu voor alle vier de hoofdstukken een doe-boek
+
+- **Doe-boek H1 "De industriële revolutie in Engeland"** (`data/doeboek-b1-h1.js`, 23 vragen in 4 blokken) en **doe-boek H2 "De industriële revolutie in Nederland"** (`data/doeboek-b1-h2.js`, 10 vragen in 2 blokken; kort, want de PowerPoint heeft maar een paar dia's met tekst). Door Claude geschreven bij de dia's van de docent; alle feiten komen van de dia's. Een controle-agent heeft beide naast de dia's gelegd: de sleutels klopten. De stoommachine (dia 12 van H1 is alleen een plaatje) is op de dia zelf nagekeken.
+- Pagina: `boekje-2/doeboek.html?b=1&h=1` en `?b=1&h=2`, eigen opslag (`gv-doeboek-b1-h1`, `-h2`).
+- Startpagina boekje 1, Stap 2: één regel "Doe-boeken" met de knoppen H1, H2, H3 en H4. In het Oefenmateriaal van boekje 1 staan vier tegels.
+
+Getest: H1 en H2, alle blokken, op 375 (donker) en 820 px zonder horizontaal scrollen of fouten; startpagina boekje 1 op 375 px; de drie checks op 0. Niet getest: AI-feedback.
+
+Controleren door de docent: doe-boek H1, H2 en H3 van boekje 1 (nog niet door jou gezien).
+
 ## 2026-12-12 · Poederrit: een echt skigebied om te ontdekken
 
 Wensen van de docent: scherpere bochten die er echt uitzien als snowboarden, hoge rails en meer tricks, langere hangtime, een skilift om op te grinden, hoogteverschil, een open berg om te ontdekken, liftstoeltjes die bewegen, en energie kwijt als je in de lucht een boom raakt.
