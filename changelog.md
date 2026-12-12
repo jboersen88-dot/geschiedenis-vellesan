@@ -1,3 +1,13 @@
+## 2026-12-12 · Boekje 2: feitencontrole door een vierde controle-agent
+
+Een agent heeft alles wat Claude zelf schreef (doe-boek H4, oefentoets B, nieuwe vragen, bolletjes, cijfers, tijdlijn, korte begrippen) naast het materiaal van de docent gelegd. Geen verzonnen jaartallen of cijfers en geen foute sleutels gevonden. Wel zes kleine punten, nu aangepast:
+
+- Racer: "Armenwet" is nu "Gemeente alleen bij nood" (botste met Liefdadigheid), "Sociale kwestie" is "Hoe arbeiders helpen?".
+- Oefentoets B: de lasser heet niet meer Jos (in het boek hoort Jos bij het protest tegen Kok, niet bij Balkenende); Kinderwetje staat er nu zoals in de bron; "rond 1905" is "aan het begin van de twintigste eeuw".
+- Tijdlijn: "De spoorwegstaking" (zonder "grote"). Vraag over Balkenende en een nakijkpunt bij de bolletjes in kortere zinnen.
+
+Blijft staan, ter controle voor de docent: in situatievragen staan zelf gekozen jaren (zoals "in 1933" of "in 1952"). Ze botsen niet met het boek, maar staan er niet letterlijk in.
+
 ## 2026-12-12 · Boekje 2: punten van de derde controle (donkere modus, racer, startpagina)
 
 - **Donkere modus leeromgeving** (boekje 1 en 2, `app.html`): rode tekst is in het donker nu lichtrood en goed leesbaar; cijfers en letters op gekleurde bolletjes zijn donker; "Open les" is leesbaar; de roze vlek op de startkaart is bijna weg.
