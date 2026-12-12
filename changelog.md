@@ -1,3 +1,10 @@
+## 2026-12-12 · Leeromgeving (boekje 1 en 2) heeft nu een donkere modus; dia's H3 en H4 verkleind
+
+- **Donkere modus** in `app.html` (en dus ook `boekje-2/app.html`): volgt de instelling van het apparaat, zoals de rest van de site. Hoe: 39 vaste witte en lichte achtergronden en de groene tekstkleur zijn kleurvariabelen geworden; in het donker krijgen die een donkere waarde. In licht is er niets veranderd (de variabelen hebben daar de oude kleuren). De kleuren van de hoofdstukken en het koraal zijn in het donker iets lichter voor de leesbaarheid.
+- **Dia's H3 en H4**: de 78 hele dia's waren 1600 px breed; nu 1280 px zoals de regel zegt (8,2 MB werd 5,9 MB).
+
+Getest op 820 px donker: Start, Lesstof (viewer, vragen, bolletjes), Oefenlab (flash cards, leg uit, tijdlijn, oorzaak en gevolg, quiz, games), Oefentoetsen met toets op maat, Filmpjes; en licht ter vergelijking. De drie checks op 0. Niet getest: elk scherm binnen de games en de toets op maat in het donker, en een echte iPad. Ziet de docent ergens in het donker een wit vlak of onleesbare tekst, dan graag melden.
+
 ## 2026-12-12 · Tweede controle-ronde: pijlen in de dia-viewer werken weer, en 14 kleinere verbeteringen
 
 Een tweede controle-agent liep boekje 2 door als leerling (375 px licht, 820 px donker) en legde het nieuwe werk naast de dia's en de boektekst. Gevonden en opgelost:
@@ -11,8 +18,8 @@ Een tweede controle-agent liep boekje 2 door als leerling (375 px licht, 820 px 
 - Startpagina boekje 2: de kopbalk breekt niet meer op een telefoon.
 
 **Niet opgelost, wel bekend**
-- De leeromgeving (`app.html`, boekje 1 en 2) heeft geen donkere modus. Een proef met alleen andere kleurvariabelen gaf witte vlakken met lichte tekst; dit vraagt een eigen ronde.
-- De dia's van H3 en H4 zijn 1600 px breed in plaats van 1280 px (zo levert `tools/dias/lo.py` ze).
+- (Later op de dag opgelost: de leeromgeving heeft nu een donkere modus, zie hierboven.)
+- (Later op de dag opgelost: de dia's van H3 en H4 zijn nu 1280 px.)
 - Enkele knoppen in de leeromgeving zijn lager dan 40 px ("Overzicht", "Schermvullend", "Presenteer").
 - De melding "Gebruik het nakijkblad" als de AI niet bereikbaar is, komt uit `nakijker.js` en past niet precies bij de toets.
 - Foto van het WAO-protest (H4 dia 1 en 3): rechten door de docent te bevestigen.
