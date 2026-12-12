@@ -1112,9 +1112,9 @@ const VRAGEN = [
   {
     hoofdstuk: "6.4",
     niveau: 3,
-    vraag: "Sem verdient €30.000 per jaar en betaalt €6.000 belasting. Lars verdient €90.000 per jaar en betaalt €27.000 belasting. Past dit bij het draagkrachtbeginsel?",
+    vraag: "Pim verdient €30.000 per jaar en betaalt €6.000 belasting. Lars verdient €90.000 per jaar en betaalt €27.000 belasting. Past dit bij het draagkrachtbeginsel?",
     goed: "Ja, want Lars betaalt een hoger percentage van zijn inkomen",
-    fout: ["Nee, want Lars betaalt een lager percentage van zijn inkomen", "Ja, want Sem en Lars betalen hetzelfde percentage", "Nee, want Sem betaalt een hoger percentage van zijn inkomen"],
+    fout: ["Nee, want Lars betaalt een lager percentage van zijn inkomen", "Ja, want Pim en Lars betalen hetzelfde percentage", "Nee, want Pim betaalt een hoger percentage van zijn inkomen"],
     uitleg: "Lars kan meer betalen en betaalt in verhouding ook meer. Dat past bij het draagkrachtbeginsel."
   },
   {
@@ -1397,12 +1397,12 @@ const SORTEERSETS = [
     links: "Belastbaar inkomen hoger",
     rechts: "Belastbaar inkomen lager",
     kaartjes: [
-      { tekst: "Zeynep gaat de auto van de zaak ook privé gebruiken.", bak: "links", uitleg: "Wat erbij komt, maakt je belastbaar inkomen hoger." },
       { tekst: "Iris gaat met de trein naar het werk en betaalt de kaartjes zelf.", bak: "rechts", uitleg: "Een aftrekpost maakt je belastbaar inkomen lager." },
       { tekst: "Fedor geeft dit jaar geld aan een goed doel.", bak: "rechts", uitleg: "Een aftrekpost maakt je belastbaar inkomen lager." },
+      { tekst: "Zeynep gaat de auto van de zaak ook privé gebruiken.", bak: "links", uitleg: "Wat erbij komt, maakt je belastbaar inkomen hoger." },
+      { tekst: "Tess gaat meer uren werken en krijgt meer loon.", bak: "links", uitleg: "Wat erbij komt, maakt je belastbaar inkomen hoger." },
       { tekst: "Priya verdient extra geld met bijles geven.", bak: "links", uitleg: "Wat erbij komt, maakt je belastbaar inkomen hoger." },
       { tekst: "Romy betaalt dit jaar meer hypotheekrente dan vorig jaar.", bak: "rechts", uitleg: "Een aftrekpost maakt je belastbaar inkomen lager." },
-      { tekst: "Tess gaat meer uren werken en krijgt meer loon.", bak: "links", uitleg: "Wat erbij komt, maakt je belastbaar inkomen hoger." },
       { tekst: "Het eigenwoningforfait komt erbij.", bak: "links", uitleg: "Wat erbij komt, maakt je belastbaar inkomen hoger." },
       { tekst: "Reiskosten met het openbaar vervoer worden afgetrokken.", bak: "rechts", uitleg: "Een aftrekpost maakt je belastbaar inkomen lager." },
     ]
@@ -1414,12 +1414,12 @@ const SORTEERSETS = [
     kaartjes: [
       { tekst: "Heffingsvrij vermogen", bak: "rechts", uitleg: "Box 3 gaat over vermogen: sparen en beleggen." },
       { tekst: "Fictief rendement", bak: "rechts", uitleg: "Box 3 gaat over vermogen: sparen en beleggen." },
-      { tekst: "Het loon van een verpleegkundige", bak: "links", uitleg: "Box 1 gaat over werk en eigen woning." },
-      { tekst: "Spaargeld op de bank", bak: "rechts", uitleg: "Box 3 gaat over vermogen: sparen en beleggen." },
-      { tekst: "Geld dat iemand heeft belegd", bak: "rechts", uitleg: "Box 3 gaat over vermogen: sparen en beleggen." },
       { tekst: "De nettowinst van een bakker met een eigen zaak", bak: "links", uitleg: "Box 1 gaat over werk en eigen woning." },
       { tekst: "Het eigenwoningforfait van een koophuis", bak: "links", uitleg: "Box 1 gaat over werk en eigen woning." },
+      { tekst: "Geld dat iemand heeft belegd", bak: "rechts", uitleg: "Box 3 gaat over vermogen: sparen en beleggen." },
       { tekst: "Cryptomunten, zoals bitcoin", bak: "rechts", uitleg: "Box 3 gaat over vermogen: sparen en beleggen." },
+      { tekst: "Het loon van een verpleegkundige", bak: "links", uitleg: "Box 1 gaat over werk en eigen woning." },
+      { tekst: "Spaargeld op de bank", bak: "rechts", uitleg: "Box 3 gaat over vermogen: sparen en beleggen." },
     ]
   },
   {
@@ -1427,10 +1427,10 @@ const SORTEERSETS = [
     links: "Progressief",
     rechts: "Proportioneel",
     kaartjes: [
-      { tekst: "Wie meer verdient, betaalt een hoger percentage belasting.", bak: "links", uitleg: "Progressief: hoger inkomen, hoger percentage." },
+      { tekst: "Dit stelsel heet ook wel vlaktaks.", bak: "rechts", uitleg: "Proportioneel: één percentage voor alle inkomens. Ook wel vlaktaks." },
       { tekst: "Iedereen betaalt hetzelfde percentage belasting.", bak: "rechts", uitleg: "Proportioneel: één percentage voor alle inkomens. Ook wel vlaktaks." },
       { tekst: "Dit stelsel heeft Nederland in box 1.", bak: "links", uitleg: "Progressief: hoger inkomen, hoger percentage." },
-      { tekst: "Dit stelsel heet ook wel vlaktaks.", bak: "rechts", uitleg: "Proportioneel: één percentage voor alle inkomens. Ook wel vlaktaks." },
+      { tekst: "Wie meer verdient, betaalt een hoger percentage belasting.", bak: "links", uitleg: "Progressief: hoger inkomen, hoger percentage." },
       { tekst: "Box 1: schijven van 35,8%, 37,5% en 49,5%", bak: "links", uitleg: "Progressief: hoger inkomen, hoger percentage." },
       { tekst: "Hoger inkomen, hoger percentage", bak: "links", uitleg: "Progressief: hoger inkomen, hoger percentage." },
       { tekst: "Overal 20% belasting, voor elk inkomen", bak: "rechts", uitleg: "Proportioneel: één percentage voor alle inkomens. Ook wel vlaktaks." },
@@ -1443,11 +1443,11 @@ const SORTEERSETS = [
     rechts: "Heffingskorting",
     kaartjes: [
       { tekst: "Hypotheekrente", bak: "links", uitleg: "Een aftrekpost gaat van je inkomen af." },
-      { tekst: "Arbeidskorting", bak: "rechts", uitleg: "Een heffingskorting gaat van de belasting af." },
-      { tekst: "Giften aan goede doelen", bak: "links", uitleg: "Een aftrekpost gaat van je inkomen af." },
-      { tekst: "Algemene heffingskorting", bak: "rechts", uitleg: "Een heffingskorting gaat van de belasting af." },
       { tekst: "Ouderenkorting", bak: "rechts", uitleg: "Een heffingskorting gaat van de belasting af." },
+      { tekst: "Algemene heffingskorting", bak: "rechts", uitleg: "Een heffingskorting gaat van de belasting af." },
       { tekst: "Reiskosten met het openbaar vervoer naar je werk", bak: "links", uitleg: "Een aftrekpost gaat van je inkomen af." },
+      { tekst: "Giften aan goede doelen", bak: "links", uitleg: "Een aftrekpost gaat van je inkomen af." },
+      { tekst: "Arbeidskorting", bak: "rechts", uitleg: "Een heffingskorting gaat van de belasting af." },
       { tekst: "Studiekosten", bak: "links", uitleg: "Een aftrekpost gaat van je inkomen af." },
       { tekst: "Jonggehandicaptenkorting", bak: "rechts", uitleg: "Een heffingskorting gaat van de belasting af." },
     ]
@@ -1457,10 +1457,10 @@ const SORTEERSETS = [
     links: "Geld terug",
     rechts: "Bijbetalen",
     kaartjes: [
+      { tekst: "Romy: €5.000 loonheffing ingehouden, aanslag €4.710.", bak: "links", uitleg: "Er is meer loonheffing ingehouden dan de belasting: je krijgt het verschil terug." },
+      { tekst: "Finn: €5.000 loonheffing ingehouden, aanslag €4.500.", bak: "links", uitleg: "Er is meer loonheffing ingehouden dan de belasting: je krijgt het verschil terug." },
       { tekst: "Fedor: €4.150 loonheffing ingehouden, aanslag €4.780.", bak: "rechts", uitleg: "Er is minder loonheffing ingehouden dan de belasting: je betaalt het verschil bij." },
       { tekst: "Vera: €3.300 loonheffing ingehouden, aanslag €3.500.", bak: "rechts", uitleg: "Er is minder loonheffing ingehouden dan de belasting: je betaalt het verschil bij." },
-      { tekst: "Finn: €5.000 loonheffing ingehouden, aanslag €4.500.", bak: "links", uitleg: "Er is meer loonheffing ingehouden dan de belasting: je krijgt het verschil terug." },
-      { tekst: "Romy: €5.000 loonheffing ingehouden, aanslag €4.710.", bak: "links", uitleg: "Er is meer loonheffing ingehouden dan de belasting: je krijgt het verschil terug." },
       { tekst: "Dex: €3.900 loonheffing ingehouden, aanslag €3.600.", bak: "links", uitleg: "Er is meer loonheffing ingehouden dan de belasting: je krijgt het verschil terug." },
       { tekst: "Zoë: €7.200 loonheffing ingehouden, aanslag €6.950.", bak: "links", uitleg: "Er is meer loonheffing ingehouden dan de belasting: je krijgt het verschil terug." },
       { tekst: "Sem: €2.800 loonheffing ingehouden, aanslag €3.150.", bak: "rechts", uitleg: "Er is minder loonheffing ingehouden dan de belasting: je betaalt het verschil bij." },
@@ -1479,12 +1479,12 @@ const SORTEERSETS = [
       { tekst: "AOW'er", bak: "rechts", uitleg: "Inactieven hebben geen betaald werk en krijgen een uitkering." },
       { tekst: "Werkloze met WW", bak: "rechts", uitleg: "Inactieven hebben geen betaald werk en krijgen een uitkering." },
       { tekst: "Arbeidsongeschikte", bak: "rechts", uitleg: "Inactieven hebben geen betaald werk en krijgen een uitkering." },
-      { tekst: "Olaf werkt als kapper in een kapsalon.", bak: "links", uitleg: "Actieven hebben betaald werk. Zij betalen belasting en premies." },
-      { tekst: "Lotte is ontslagen en krijgt een WW-uitkering.", bak: "rechts", uitleg: "Inactieven hebben geen betaald werk en krijgen een uitkering." },
       { tekst: "Otis is vrachtwagenchauffeur bij een transportbedrijf.", bak: "links", uitleg: "Actieven hebben betaald werk. Zij betalen belasting en premies." },
       { tekst: "Jesse werkt niet meer en krijgt AOW.", bak: "rechts", uitleg: "Inactieven hebben geen betaald werk en krijgen een uitkering." },
-      { tekst: "Willem kan door een ongeluk niet meer werken en krijgt een uitkering.", bak: "rechts", uitleg: "Inactieven hebben geen betaald werk en krijgen een uitkering." },
       { tekst: "Lars heeft een eigen bakkerij en werkt daar elke dag.", bak: "links", uitleg: "Actieven hebben betaald werk. Zij betalen belasting en premies." },
+      { tekst: "Femke is ontslagen en krijgt een WW-uitkering.", bak: "rechts", uitleg: "Inactieven hebben geen betaald werk en krijgen een uitkering." },
+      { tekst: "Jasper kan door een ongeluk niet meer werken en krijgt een uitkering.", bak: "rechts", uitleg: "Inactieven hebben geen betaald werk en krijgen een uitkering." },
+      { tekst: "Olaf werkt als kapper in een kapsalon.", bak: "links", uitleg: "Actieven hebben betaald werk. Zij betalen belasting en premies." },
     ]
   },
   {
@@ -1497,12 +1497,12 @@ const SORTEERSETS = [
       { tekst: "Lage inkomens −1%, hoge −4%", bak: "links", uitleg: "Nivellering: de verschillen tussen de inkomens worden in verhouding kleiner." },
       { tekst: "Lage inkomens +1%, hoge +3%", bak: "rechts", uitleg: "Denivellering: de verschillen tussen de inkomens worden in verhouding groter." },
       { tekst: "Lage inkomens −4%, hoge −1%", bak: "rechts", uitleg: "Denivellering: de verschillen tussen de inkomens worden in verhouding groter." },
-      { tekst: "De overheid verhoogt het minimumloon.", bak: "links", uitleg: "Nivellering: de verschillen tussen de inkomens worden in verhouding kleiner." },
-      { tekst: "De overheid verlaagt de belasting voor hoge inkomens.", bak: "rechts", uitleg: "Denivellering: de verschillen tussen de inkomens worden in verhouding groter." },
-      { tekst: "Hoge inkomens gaan een hoger percentage belasting betalen.", bak: "links", uitleg: "Nivellering: de verschillen tussen de inkomens worden in verhouding kleiner." },
-      { tekst: "De overheid schaft de zorgtoeslag af.", bak: "rechts", uitleg: "Denivellering: de verschillen tussen de inkomens worden in verhouding groter." },
       { tekst: "De overheid verhoogt de huurtoeslag.", bak: "links", uitleg: "Nivellering: de verschillen tussen de inkomens worden in verhouding kleiner." },
+      { tekst: "De overheid schaft de zorgtoeslag af.", bak: "rechts", uitleg: "Denivellering: de verschillen tussen de inkomens worden in verhouding groter." },
+      { tekst: "De overheid verlaagt de belasting voor hoge inkomens.", bak: "rechts", uitleg: "Denivellering: de verschillen tussen de inkomens worden in verhouding groter." },
       { tekst: "De overheid verlaagt de uitkeringen.", bak: "rechts", uitleg: "Denivellering: de verschillen tussen de inkomens worden in verhouding groter." },
+      { tekst: "Hoge inkomens gaan een hoger percentage belasting betalen.", bak: "links", uitleg: "Nivellering: de verschillen tussen de inkomens worden in verhouding kleiner." },
+      { tekst: "De overheid verhoogt het minimumloon.", bak: "links", uitleg: "Nivellering: de verschillen tussen de inkomens worden in verhouding kleiner." },
     ]
   },
   {
@@ -1515,12 +1515,12 @@ const SORTEERSETS = [
       { tekst: "Hoog inkomen, hoger percentage", bak: "links", uitleg: "Wie meer kan betalen, betaalt in verhouding meer." },
       { tekst: "Motorrijtuigenbelasting", bak: "rechts", uitleg: "Je betaalt omdat je gebruikmaakt van iets wat de overheid levert." },
       { tekst: "Betalen omdat je de wegen gebruikt", bak: "rechts", uitleg: "Je betaalt omdat je gebruikmaakt van iets wat de overheid levert." },
-      { tekst: "Je betaalt bpm als je een nieuwe auto koopt.", bak: "rechts", uitleg: "Je betaalt omdat je gebruikmaakt van iets wat de overheid levert." },
-      { tekst: "Bij een hoger inkomen betaal je een hoger percentage belasting.", bak: "links", uitleg: "Wie meer kan betalen, betaalt in verhouding meer." },
-      { tekst: "Je betaalt accijns als je benzine tankt.", bak: "rechts", uitleg: "Je betaalt omdat je gebruikmaakt van iets wat de overheid levert." },
       { tekst: "Wie weinig verdient, krijgt hulp van de overheid, zoals zorgtoeslag.", bak: "links", uitleg: "Wie meer kan betalen, betaalt in verhouding meer." },
       { tekst: "Wie een auto heeft, betaalt motorrijtuigenbelasting.", bak: "rechts", uitleg: "Je betaalt omdat je gebruikmaakt van iets wat de overheid levert." },
+      { tekst: "Bij een hoger inkomen betaal je een hoger percentage belasting.", bak: "links", uitleg: "Wie meer kan betalen, betaalt in verhouding meer." },
       { tekst: "Wie veel verdient, draagt meer belasting af dan wie weinig verdient.", bak: "links", uitleg: "Wie meer kan betalen, betaalt in verhouding meer." },
+      { tekst: "Je betaalt accijns als je benzine tankt.", bak: "rechts", uitleg: "Je betaalt omdat je gebruikmaakt van iets wat de overheid levert." },
+      { tekst: "Je betaalt bpm als je een nieuwe auto koopt.", bak: "rechts", uitleg: "Je betaalt omdat je gebruikmaakt van iets wat de overheid levert." },
     ]
   },
   {
@@ -1529,11 +1529,11 @@ const SORTEERSETS = [
     rechts: "Geen belastingontduiking",
     kaartjes: [
       { tekst: "Priya verdient elke week €200 met klussen en geeft dat met opzet niet op.", bak: "links", uitleg: "Met opzet de overheid verkeerd informeren om minder te betalen: belastingontduiking." },
-      { tekst: "Daan trekt zijn hypotheekrente af, zoals de wet toestaat.", bak: "rechts", uitleg: "Binnen de wet blijven of per ongeluk een fout melden is geen belastingontduiking." },
+      { tekst: "Levi trekt zijn hypotheekrente af, zoals de wet toestaat.", bak: "rechts", uitleg: "Binnen de wet blijven of per ongeluk een fout melden is geen belastingontduiking." },
       { tekst: "Vera vult met opzet een te laag inkomen in bij de aangifte.", bak: "links", uitleg: "Met opzet de overheid verkeerd informeren om minder te betalen: belastingontduiking." },
+      { tekst: "Ruben maakt per ongeluk een fout in de aangifte en geeft die meteen door.", bak: "rechts", uitleg: "Binnen de wet blijven of per ongeluk een fout melden is geen belastingontduiking." },
       { tekst: "Olaf krijgt arbeidskorting omdat hij werkt.", bak: "rechts", uitleg: "Binnen de wet blijven of per ongeluk een fout melden is geen belastingontduiking." },
       { tekst: "Ivo verzint een gift aan een goed doel om minder belasting te betalen.", bak: "links", uitleg: "Met opzet de overheid verkeerd informeren om minder te betalen: belastingontduiking." },
-      { tekst: "Ruben maakt per ongeluk een fout in de aangifte en geeft die meteen door.", bak: "rechts", uitleg: "Binnen de wet blijven of per ongeluk een fout melden is geen belastingontduiking." },
       { tekst: "Inkomsten verzwijgen bij je aangifte.", bak: "links", uitleg: "Met opzet de overheid verkeerd informeren om minder te betalen: belastingontduiking." },
       { tekst: "Een gift aan een goed doel aftrekken.", bak: "rechts", uitleg: "Binnen de wet blijven of per ongeluk een fout melden is geen belastingontduiking." },
     ]
