@@ -643,3 +643,86 @@ html:has(body.rijk){scroll-behavior:smooth}
 .rchap.rdeur .body,.rchap.rdeur .num{z-index:1}
 .rchap.rdeur img{filter:brightness(.62)}
 @media (max-width:430px){.rhero.se h1.kort{font-size:32px}.rhero-se.lang{width:76px}.rhero-se.lang b{font-size:24px}}
+
+/* ---------- SE-pagina met een keuze (SE[..].kies en seKies in economie.js, 12 dec 2026) ----------
+   .rlabk.rkk = de keuze in drie met de soort in klein. .rkp = het paneel van één keuze. .rk3 = negen tegels in drie kolommen.
+   .rk-route = de onderdelen als genummerde route. .rk-meer = de rest van het Oefenlab, ingeklapt.
+   .rk-vraag, .rk-soort en .rk-drie = rekenen of theorie en de drie stappen. .rook = de rustige regel onder de hoofdstukkaarten bij Leren.
+   Alles in de groene band gebruikt de kleuren van de band (gelijk in licht en donker). --rk-zacht is kleine tekst die leesbaar blijft op de band en op de tegels. */
+.rlabk.rkk,.rkp{--rk-zacht:#cde2d8}
+.rlabk.rkk{display:grid;grid-template-columns:repeat(var(--n,3),minmax(0,1fr));gap:10px;margin-bottom:26px}
+.rlabk.rkk button{gap:12px;min-height:68px;padding:10px 16px 10px 10px;border-radius:22px;text-align:left;line-height:1.25;transition:background .2s var(--ease-out),border-color .2s var(--ease-out),transform .16s var(--ease-out)}
+.rlabk.rkk button:not([aria-pressed=true]):hover{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.6)}
+.rlabk.rkk button:active{transform:scale(.985)}
+.rlabk.rkk button b{flex:none;min-width:44px;height:44px;padding:0 11px;white-space:nowrap;background:none;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.4)}
+.rlabk.rkk button[aria-pressed=true] b{background:var(--coral);box-shadow:none}
+.rlabk.rkk button span{display:flex;flex-direction:column;gap:3px;min-width:0}
+.rlabk.rkk button small{font-size:13px;font-weight:600;color:var(--rk-zacht)}
+.rlabk.rkk button[aria-pressed=true]{box-shadow:0 16px 30px -20px rgba(0,0,0,.55)}
+.rlabk.rkk button[aria-pressed=true] small{color:#3f5f55}
+.rkp>.rk-tx{margin:0 0 18px;max-width:62ch;font-size:17px;line-height:1.5;color:var(--green-fg)}
+.roef.lab.rk3{grid-template-columns:repeat(3,minmax(0,1fr))}
+/* de kleine tekst op de tegels iets lichter dan --green-mu: beter leesbaar, vooral op de lichte starttegels */
+.rkp .roef p{color:var(--rk-zacht)}.rkp .roef.lab a.start{background:rgba(255,255,255,.14)}.rkp .roef a.start p{color:var(--green-fg)}
+/* de onderdelen van een rekenhoofdstuk: één kaart, de nummers met een dunne lijn aan elkaar */
+.rk-route{padding:22px 22px 6px;border-radius:22px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14)}
+.rk-route>h3{font-size:24px;color:var(--green-fg);margin:0 0 6px}
+.rk-route ol{list-style:none;margin:0;padding:0}
+.rk-route li{--pt:14px;--nt:6px;position:relative;display:grid;grid-template-columns:36px minmax(0,1fr) auto;gap:0 16px;align-items:center;padding:var(--pt) 0}
+.rk-route li+li:before{content:"";position:absolute;left:52px;right:0;top:0;height:1px;background:rgba(255,255,255,.12)}
+.rk-route li:not(:last-child):after{content:"";position:absolute;left:17px;top:calc(var(--pt) + var(--nt) + 40px);width:2px;height:calc(100% - 44px);border-radius:2px;background:rgba(255,255,255,.24)}
+.rk-route li>b{align-self:start;margin-top:var(--nt);display:grid;place-items:center;width:36px;height:36px;border-radius:50%;border:1.5px solid rgba(255,255,255,.4);color:var(--green-fg);font:800 15px/1 Inter,system-ui,sans-serif}
+.rk-o{min-width:0}
+.rk-o h4{margin:0;font:700 20px/1.2 Fraunces,Georgia,serif;letter-spacing:-.015em;color:var(--green-fg)}
+.rk-o p{margin:2px 0 0;font-size:14.5px;line-height:1.5;color:var(--rk-zacht)}
+.rk-k{display:flex;gap:8px}
+.rk-k a{display:inline-flex;align-items:center;justify-content:center;min-width:94px;min-height:44px;padding:0 10px;border-radius:999px;border:1.5px solid rgba(255,255,255,.28);background:rgba(255,255,255,.08);color:var(--green-fg);font-size:14px;font-weight:700;text-decoration:none;white-space:nowrap;transition:background .2s var(--ease-out),border-color .2s var(--ease-out),transform .16s var(--ease-out)}
+.rk-k a:hover{border-color:rgba(255,255,255,.75)}.rk-k a:active{transform:scale(.97)}
+.rk-k a.doe{background:var(--coral);border-color:var(--coral);color:#3a1412}.rk-k a.doe:hover{background:#ffa3a5;border-color:#ffa3a5}
+.rk-k a:focus-visible{outline:3px solid var(--coral);outline-offset:2px}.rk-k a.doe:focus-visible{outline-color:var(--green-fg)}
+.rk-meer{margin-top:12px}
+.rk-meer summary{display:flex;align-items:center;gap:14px;min-height:64px;padding:10px 14px 10px 22px;border-radius:22px;border:1px solid rgba(255,255,255,.22);color:var(--green-fg);font-size:16.5px;font-weight:700;line-height:1.3;cursor:pointer;list-style:none;transition:background .2s var(--ease-out)}
+.rk-meer summary::-webkit-details-marker{display:none}
+.rk-meer summary:hover{background:rgba(255,255,255,.07)}
+.rk-meer summary span{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.rk-meer summary small{font-size:14px;font-weight:500;color:var(--rk-zacht)}
+.rk-meer summary i{flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;border:1.5px solid rgba(255,255,255,.34);font:600 20px/1 Inter,system-ui,sans-serif;color:var(--coral)}
+.rk-meer summary i:before{content:"+"}.rk-meer[open] summary i:before{content:"\2212"}
+.rk-meer summary:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
+.rk-meer .roef{margin-top:14px}
+.rk-meer[open] .roef{animation:rlabin .35s var(--ease-out)}
+/* allebei samen: eerst rekenen of theorie, daarna drie genummerde stappen */
+.rk-vraag{display:flex;align-items:center;gap:12px 22px;flex-wrap:wrap;margin:0 0 18px}
+.rk-vraag h3{font-size:clamp(22px,3vw,26px);line-height:1.15;color:var(--green-fg)}
+.rk-soort{display:inline-flex;gap:4px;padding:4px;border-radius:999px;border:1.5px solid rgba(255,255,255,.28);background:rgba(255,255,255,.06)}
+.rk-soort button{min-height:44px;padding:0 24px;border:0;border-radius:999px;background:transparent;color:var(--green-fg);font:700 15.5px Inter,system-ui,sans-serif;cursor:pointer;transition:background .2s var(--ease-out),color .2s var(--ease-out)}
+.rk-soort button:not([aria-pressed=true]):hover{background:rgba(255,255,255,.08)}
+.rk-soort button[aria-pressed=true]{background:var(--green-fg);color:#13221d}
+.rk-soort button:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.roef.rk-drie{grid-template-columns:repeat(3,minmax(0,1fr))}
+.roef.rk-drie h3{font-size:24px}.roef.rk-drie b{color:#ffa3a5}
+.rk-chip{position:absolute;top:24px;right:18px;padding:5px 11px;border-radius:999px;background:var(--green-fg);color:#13221d;font-size:12.5px;font-weight:700;line-height:1.2}
+.rk-chip.alle{background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1px rgba(255,255,255,.3);color:var(--green-fg)}
+.roef.rk-drie.wissel a{animation:rlabin .3s var(--ease-out)}
+.rook{display:flex;align-items:baseline;gap:4px 14px;flex-wrap:wrap;margin:20px 0 0;font-size:15px;line-height:1.5;color:var(--muted)}
+.rook+.rook{margin-top:6px}
+.rook a{font-weight:700;color:var(--ink);text-decoration:underline;text-decoration-color:color-mix(in srgb,var(--ink) 28%,transparent);text-decoration-thickness:1.5px;text-underline-offset:4px}
+.rook a:hover{text-decoration-color:var(--teal)}
+.rook .arr{display:inline-block;color:var(--berry);transition:transform .2s var(--ease-out)}.rook a:hover .arr{transform:translateX(3px)}
+@media (min-width:1040px){.rk-route li{--nt:4px}.rk-o{display:grid;grid-template-columns:minmax(0,236px) minmax(0,1fr);gap:0 20px;align-items:center}.rk-o p{margin:0}}
+@media (max-width:760px){.rlabk.rkk{grid-template-columns:1fr;gap:8px}.rlabk.rkk button{min-height:64px;padding-right:12px}.rlabk.rkk button b{min-width:72px;padding:0 8px}.roef.rk-drie{grid-template-columns:1fr}}
+@media (max-width:700px){.roef.lab.rk3{grid-template-columns:1fr 1fr}.roef.lab.rk3 a:first-child{grid-column:1/-1}
+  .rk-route{padding:18px 16px 4px}.rk-route li{--pt:16px;--nt:0px;grid-template-columns:36px minmax(0,1fr);gap:0 12px;align-items:start}.rk-route li+li:before{left:48px}
+  .rk-o{padding-top:6px}.rk-k{grid-column:2;margin-top:12px}.rk-k a{flex:1 1 auto;min-width:0}
+  .rk-meer summary{padding-left:18px}}
+@media (max-width:640px){.rk-soort{display:flex;flex:1 1 100%}.rk-soort button{flex:1}}
+@media (max-width:520px){.roef.lab.rk3{grid-template-columns:1fr}.roef.rk-drie a{padding:16px 18px 40px}.rk-chip{top:18px;right:16px}}
+@media (max-width:374px){.rlabk.rkk button{font-size:15px}}
+@media (prefers-reduced-motion:reduce){.rk-meer[open] .roef,.roef.rk-drie.wissel a{animation:none}}
+/* SE-pagina: een onderdeel met twee soorten sommen (Oefen a, Oefen b) heeft vier knoppen; een SE met een eigen beeld (SE[..].foto) toont één groot beeld in de hero */
+.rk-k.vier a{min-width:76px}
+@media (max-width:520px){.rk-k.vier{display:grid;grid-template-columns:1fr 1fr}}
+.rhero-col.foto img{width:92%;left:4%;top:10%;aspect-ratio:16/9;transform:rotate(-2deg)}
+.rhero-col.foto .rhero-se{right:0;top:0}
+@media (max-width:900px){.rhero-col.foto img{height:auto;aspect-ratio:16/9;flex:1 1 auto}}
+@media (max-width:520px){.rhero-col.foto img{height:auto}}

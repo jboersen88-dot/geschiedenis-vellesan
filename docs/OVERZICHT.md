@@ -110,10 +110,10 @@ Alles wordt gestuurd vanuit `economie/economie.js` en `economie/data/paginas.jso
 | Jaar 4 mavo H2 "Geld moet rollen" | `j4h2` | ja | ja | nee | 1 |
 | Jaar 4 mavo H3 "We gaan voor winst" | `j4h3` | ja | ja | nee | 1 |
 | Jaar 4 mavo H4 "Aan het werk" | `j4h4` | ja | ja | nee | 1 |
-| Jaar 4 mavo H5 "Kan de overheid dat regelen?" | `j4h5` | ja | ja | nee | 1 |
-| Jaar 4 mavo H6 "De overheid en ons inkomen" | `j4h6` | ja | ja | nee | 1 |
+| Jaar 4 mavo H5 "Kan de overheid dat regelen?" | `j4h5` | ja | ja | nee | 1 + toets op maat (vragenbank `j4h5/bron/vragen.py`, Edu-Racer) |
+| Jaar 4 mavo H6 "De overheid en ons inkomen" | `j4h6` | ja | ja | nee | 1 + toets op maat (vragenbank `j4h6/bron/vragen.py`, Edu-Racer) |
 | Jaar 3 mavo H7 "De overheid voor ons allemaal" | `j3h7` | ja | ja | nee | 1 |
-| Jaar 4 mavo SE H5 + H6 + H7 (SE-pagina, `SE` in `economie.js`) | `se56` | n.v.t. | n.v.t. | nee | 1 (oefen-SE) |
+| Jaar 4 mavo SE 2, H5 + H6 (SE-pagina `jaar-4/se-h5-en-h6`, keuze H5 / H6 / allebei in `SE[..].kies`) | `se56` | n.v.t. | n.v.t. | nee | 1 (oefen-SE) + toets op maat uit de vragenbanken `j4h5` en `j4h6` (starttoetsen rekenen en theorie zijn diepe links naar de toets op maat) |
 | Jaar 4 mavo H7 "Nederland handelsland" | `j4h7` | ja | ja | nee | 1 |
 | Jaar 4 mavo H8 "Welvaart wereldwijd" | `j4h8` | ja | ja | nee | 1 |
 | Jaar 4 mavo SE H3 + H4 (SE-pagina `jaar-4/se4`) | `se34` | n.v.t. | n.v.t. | nee | 1 (oefen-SE) |

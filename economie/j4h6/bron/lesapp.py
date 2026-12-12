@@ -3,7 +3,7 @@ import json, os
 KEY = "h6v4-app-v1"
 PARS = [
  dict(id="6.1", t="Je inkomen wordt belast", c="var(--p1)", file="", x=[],
-      sum="Loonheffing op je loonstrook, aangifte doen, de drie boxen, eigenwoningforfait, aftrekposten en het belastbaar inkomen berekenen.",
+      sum="Loonheffing op je loonstrook, aangifte doen, de drie boxen, eigenwoningforfait, bijtelling, aftrekposten en het belastbaar inkomen berekenen.",
       imgs=[["loonstrook", "Van brutoloon naar nettoloon: de loonheffing gaat eraf"], ["aangifte", "Na het jaar doe je aangifte"]],
       q=["Uit welke twee delen bestaat de loonheffing?",
          "Wie houdt de loonheffing in en aan wie wordt die afgedragen?",
@@ -15,14 +15,19 @@ PARS = [
          "Wat zijn aftrekposten? Noem er drie.",
          "Schrijf de formule op voor het belastbaar inkomen."]),
  dict(id="6.2", t="Hoeveel belasting betaal je?", c="var(--p2)", file="", x=[],
-      sum="Het schijventarief in box 1, progressief, degressief en proportioneel, en de heffingskortingen.",
-      imgs=[["schijven", "Drie schijven, drie tarieven"], ["vermogen", "Heffingskorting: een korting op je belasting"]],
+      sum="Het schijventarief in box 1, progressief, degressief en proportioneel, belasting over je vermogen in box 3, de heffingskortingen en geld terug of bijbetalen.",
+      imgs=[["schijven", "Drie schijven, drie tarieven"], ["heffingskorting", "Heffingskorting: een korting op je belasting"]],
       q=["Hoe werkt het schijventarief?",
          "Schrijf de drie stappen op om de belasting in box 1 te berekenen.",
          "Wat is een progressief belastingtarief?",
          "Wat is het verschil tussen een degressief en een proportioneel tarief?",
          "Wat is een heffingskorting? Noem er twee.",
-         "Schrijf de formule op voor de verschuldigde inkomstenbelasting."]),
+         "Schrijf de formule op voor de verschuldigde inkomstenbelasting.",
+         "Waaruit bestaat je vermogen?",
+         "Wat is het heffingsvrij vermogen?",
+         "Wat is het fictief rendement?",
+         "Schrijf de drie stappen op om de belasting in box 3 te berekenen.",
+         "Wanneer krijg je geld terug van de Belastingdienst? En wanneer moet je bijbetalen?"]),
  dict(id="6.3", t="Eerlijk zullen we alles delen?", c="var(--p3)", file="", x=[],
       sum="Actieven en inactieven, herverdeling van inkomens, vergrijzing en de AOW, nivellering en denivellering.",
       imgs=[["verdelen", "Herverdelen: van actieven naar inactieven"], ["vergrijzing", "Vergrijzing: steeds meer ouderen"]],
@@ -47,7 +52,7 @@ PARS = [
 ]
 GOALS = {
  "6.1": ["Ik kan uitleggen waarom loonheffing wordt ingehouden.", "Ik weet wat inkomstenbelasting is.", "Ik kan uitleggen wat belastbaar inkomen en eigenwoningforfait zijn.", "Ik weet wat aftrekposten zijn.", "Ik kan het belastbaar inkomen berekenen."],
- "6.2": ["Ik kan in box 1 de belasting berekenen met het schijventarief.", "Ik kan uitleggen dat Nederland een progressief belastingtarief heeft.", "Ik weet wat de heffingskorting is."],
+ "6.2": ["Ik kan in box 1 de belasting berekenen met het schijventarief.", "Ik kan uitleggen dat Nederland een progressief belastingtarief heeft.", "Ik weet wat de heffingskorting is.", "Ik kan de belasting in box 3 berekenen.", "Ik kan berekenen of iemand belasting terugkrijgt of moet bijbetalen."],
  "6.3": ["Ik kan uitleggen hoe de overheid zorgt voor herverdeling van de inkomens.", "Ik kan uitleggen welke gevolgen vergrijzing heeft voor de AOW.", "Ik weet wanneer er sprake is van nivellering of denivellering."],
  "6.4": ["Ik kan uitleggen wat het draagkrachtbeginsel inhoudt.", "Ik weet welke belasting uitgaat van het profijtbeginsel.", "Ik kan uitleggen dat belastingontduiking problemen veroorzaakt."],
 }
@@ -64,6 +69,8 @@ CHK = [
  ["Met procenten laten zien of een maatregel nivellerend is", "6.3", "reken", "nivel"],
  ["Het draagkrachtbeginsel en het profijtbeginsel herkennen", "6.4", "quiz"],
  ["Uitleggen waarom belastingontduiking een probleem is", "6.4", "quiz"],
+ ["De belasting in box 3 berekenen", "6.2", "reken", "box3"],
+ ["Uitrekenen of je geld terugkrijgt of moet bijbetalen", "6.2", "reken", "terug"],
 ]
 MAT = {}
 VERS = []
@@ -80,14 +87,14 @@ CARDS = [
  ["6.1", "Aanslag", "De brief van de Belastingdienst waarin staat hoeveel inkomstenbelasting je moet betalen.", "Vaak is dat gelijk aan de loonheffing."],
  ["6.1", "Naheffing", "Je moet bijbetalen, omdat er te weinig loonheffing is ingehouden.", "Twee bijbanen, te weinig ingehouden."],
  ["6.1", "Box 1", "Het belastbaar inkomen uit werk en eigen woning.", "Je loon of de nettowinst van je bedrijf."],
- ["6.1", "Belastbaar inkomen", "Het inkomen waarover de belasting wordt berekend.", "Inkomsten + eigenwoningforfait − aftrekposten."],
+ ["6.1", "Belastbaar inkomen", "Het inkomen waarover de belasting wordt berekend.", "Inkomen + plusposten (eigenwoningforfait, bijtelling) − aftrekposten."],
  ["6.1", "Eigenwoningforfait", "Een bedrag dat je bij je inkomen moet optellen als je een eigen huis bezit. Het is 0,35% van de WOZ-waarde.", "WOZ-waarde €300.000: (0,35 : 100) × 300.000 = €1.050."],
  ["6.1", "Aftrekposten", "Kosten die je van je inkomen mag aftrekken. Je belastbaar inkomen wordt lager, dus je betaalt minder belasting.", "Hypotheekrente, giften aan goede doelen, reiskosten met het openbaar vervoer naar je werk."],
  ["6.2", "Schijventarief", "Je belastbaar inkomen is verdeeld over drie schijven. Elke schijf heeft een eigen percentage.", "Schijf 1 (t/m €38.400): 35,8%. Schijf 2 (t/m €76.800): 37,5%. Schijf 3: 49,5%."],
  ["6.2", "Progressief tarief", "Het belastingpercentage wordt hoger als het inkomen hoger wordt.", "De inkomstenbelasting in Nederland."],
  ["6.2", "Degressief tarief", "Je betaalt in procenten minder belasting als je inkomen hoger wordt.", "Sommige delen van Zwitserland."],
  ["6.2", "Proportioneel tarief", "Eén belastingpercentage voor alle inkomens. Ook wel vlaktaks.", "Verschillende Oost-Europese landen."],
- ["6.2", "Box 3", "De box voor belasting over vermogen, zoals spaargeld en beleggingen. Dit hoef je niet te kunnen berekenen.", "Het bedrag van box 3 staat er altijd bij."],
+ ["6.2", "Box 3", "De box voor je vermogen. Je betaalt belasting over het fictief rendement.", "Fictief rendement €280: (36 : 100) × 280 = €100,80."],
  ["6.2", "Heffingskorting", "Een korting op het bedrag dat je aan inkomstenbelasting moet betalen.", "Algemene heffingskorting en arbeidskorting."],
  ["6.3", "Actieven", "Mensen met betaald werk.", "Een verpleegkundige, een timmerman."],
  ["6.3", "Inactieven", "Mensen zonder betaald werk die een uitkering krijgen.", "Arbeidsongeschikt, werkloos of met pensioen."],
@@ -103,6 +110,11 @@ CARDS = [
  ["6.4", "Houderschapsbelasting", "Je betaalt voor het bezit, of je het nu veel of weinig gebruikt.", "De motorrijtuigenbelasting."],
  ["6.4", "Bpm", "Belasting op personenauto's en motorrijwielen. Zit in de aanschafprijs van een nieuwe auto.", "Je betaalt het bij de koop."],
  ["6.4", "Belastingontduiking", "De overheid met opzet verkeerd informeren om minder belasting te betalen. Ook wel belastingfraude.", "Inkomsten verzwijgen bij je aangifte."],
+ ["6.1", "Bijtelling", "Een bedrag dat je bij je inkomen optelt als je een auto van de zaak ook privé gebruikt.", "Auto van €38.000, bijtelling 13%: €4.940."],
+ ["6.2", "Vermogen", "Al je spaargeld en beleggingen samen, min je schulden.", "€62.000 spaargeld + €8.000 beleggingen − €0 schulden = €70.000."],
+ ["6.2", "Heffingsvrij vermogen", "Het eerste deel van je vermogen. Daarover betaal je geen belasting.", "De eerste €57.000 per persoon."],
+ ["6.2", "Belastbaar vermogen", "Je vermogen min het heffingsvrij vermogen. Hiermee reken je verder.", "€77.000 − €57.000 = €20.000."],
+ ["6.2", "Fictief rendement", "De winst die je volgens de overheid maakt met je belastbaar vermogen.", "(1,4 : 100) × 20.000 = €280."],
 ]
 BANK = [
  ["6.1", "Uit welke twee delen bestaat de loonheffing?", ["Loonbelasting en premie volksverzekeringen", "Loonbelasting en premie werknemersverzekeringen", "Inkomstenbelasting en pensioenpremie", "Btw en premie volksverzekeringen"], "De premie werknemersverzekeringen betaalt de werkgever zelf."],
@@ -148,12 +160,21 @@ BANK = [
  ["6.4", "Wat is belastingontduiking?", ["Met opzet te weinig belasting betalen", "Per ongeluk een fout in je aangifte", "Aftrekposten opgeven bij de aangifte", "Een heffingskorting krijgen van de fiscus"], "Je informeert de overheid met opzet verkeerd. Dat is strafbaar."],
  ["6.4", "Waarom is belastingontduiking een probleem voor iedereen?", ["Er is minder geld voor voorzieningen", "Er komt te veel geld bij de overheid", "De lonen van iedereen gaan omhoog", "De winkels krijgen minder klanten"], "Van belasting betalen we samen de collectieve voorzieningen."],
  ["6.4", "Wat kan het gevolg zijn als veel mensen belasting ontduiken?", ["Anderen willen ook niet meer betalen", "Anderen gaan vanzelf meer betalen", "De belasting wordt dan afgeschaft", "De overheid houdt dan geld over"], "Het haalt de motivatie weg om eerlijk te betalen."],
+ ["6.2", "Waaruit bestaat je vermogen?", ["Spaargeld en beleggingen min schulden", "Loon en uitkering plus vakantiegeld", "Alles wat je in een jaar uitgeeft", "De belasting die je in een jaar betaalt"], "Je schulden gaan eraf."],
+ ["6.2", "Wat is het heffingsvrij vermogen?", ["Het deel waarover je geen belasting betaalt", "Het deel waarover je dubbel belasting betaalt", "Het vermogen van mensen zonder inkomen", "Het spaargeld van kinderen tot 18 jaar"], "Het eerste deel van je vermogen is vrij: €57.000 per persoon."],
+ ["6.2", "Wat is het fictief rendement?", ["Het rendement dat de overheid aanneemt", "Het rendement dat de bank je belooft", "De rente die je echt van de bank hebt gekregen", "De winst op je aandelen dit jaar"], "De overheid rekent met een aangenomen percentage van je belastbaar vermogen."],
+ ["6.2", "Je vermogen is lager dan het heffingsvrij vermogen. Hoeveel belasting betaal je in box 3?", ["Niets", "36% van je vermogen", "1,4% van je vermogen", "De helft"], "Er is dan geen belastbaar vermogen."],
+ ["6.2", "Wat vergelijk je om te weten of je geld terugkrijgt of moet bijbetalen?", ["De verschuldigde belasting en de loonheffing", "Het brutoloon en het nettoloon van een jaar", "De belasting in box 1 en de belasting in box 3", "Het belastbaar inkomen en de aftrekposten"], "De loonheffing is al ingehouden. De verschuldigde belasting is wat je echt moet betalen."],
+ ["6.2", "Je moet €4.200 inkomstenbelasting betalen. Er is €4.650 loonheffing ingehouden. Wat gebeurt er?", ["Je krijgt €450 terug", "Je betaalt €450 bij", "Je krijgt €4.650 terug", "Je betaalt €4.200 bij"], "4.650 − 4.200 = €450. Er is te veel ingehouden, dus je krijgt geld terug."],
+ ["6.2", "Je moet €6.100 inkomstenbelasting betalen. Er is €5.750 loonheffing ingehouden. Wat gebeurt er?", ["Je betaalt €350 bij", "Je krijgt €350 terug", "Je betaalt €5.750 bij", "Je krijgt €6.100 terug"], "6.100 − 5.750 = €350. Er is te weinig ingehouden, dus je betaalt bij."],
+ ["6.2", "Je heffingskortingen zijn hoger dan je belasting. Hoeveel inkomstenbelasting betaal je?", ["€0", "Het verschil", "De helft", "Het dubbele"], "Je betaalt niets. Het verschil krijg je niet terug."],
 ]
 SORT = [
- dict(a="Optellen bij je inkomen", b="Aftrekken van je inkomen", A=[["🏠", "Eigenwoningforfait"], ["💶", "Loon"], ["🧾", "Bijverdiensten"]], B=[["🏦", "Hypotheekrente"], ["🎁", "Giften aan goede doelen"], ["🚆", "Reiskosten openbaar vervoer"]]),
+ dict(a="Optellen bij je inkomen", b="Aftrekken van je inkomen", A=[["🏠", "Eigenwoningforfait"], ["💶", "Loon"], ["🧾", "Bijverdiensten"], ["🚗", "Bijtelling auto van de zaak"]], B=[["🏦", "Hypotheekrente"], ["🎁", "Giften aan goede doelen"], ["🚆", "Reiskosten openbaar vervoer"]]),
  dict(a="Actieven", b="Inactieven", A=[["👩‍⚕️", "Verpleegkundige"], ["👷", "Bouwvakker"], ["🧑‍🍳", "Kok"], ["🧑‍🏫", "Docent"]], B=[["👵", "AOW'er"], ["📄", "Werkloze met WW"], ["🩹", "Arbeidsongeschikte"]]),
  dict(a="Nivellering", b="Denivellering", A=[["⬆️", "Lage inkomens +5%, hoge +2%"], ["➖", "Iedereen €100 erbij"], ["📉", "Lage inkomens −1%, hoge −4%"]], B=[["⬆️", "Lage inkomens +1%, hoge +3%"], ["📉", "Lage inkomens −4%, hoge −1%"]]),
  dict(a="Draagkrachtbeginsel", b="Profijtbeginsel", A=[["📊", "Progressief tarief"], ["👵", "Extra heffingskorting voor AOW'ers"], ["💶", "Hoog inkomen, hoger percentage"]], B=[["🚗", "Motorrijtuigenbelasting"], ["🛣️", "Betalen omdat je de wegen gebruikt"]]),
+ dict(a="Box 1", b="Box 3", A=[["💶", "Loon"], ["🏪", "Nettowinst van je bedrijf"], ["🏠", "Eigenwoningforfait"]], B=[["🐷", "Spaargeld"], ["📈", "Beleggingen"], ["🆓", "Heffingsvrij vermogen"], ["🔮", "Fictief rendement"]]),
 ]
 d = dict(KEY=KEY, PARS=PARS, GOALS=GOALS, CHK=CHK, MAT=MAT, VERS=VERS, FILMS=FILMS, CARDS=CARDS, BANK=BANK, SORT=SORT)
 json.dump(d, open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "lesapp.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
