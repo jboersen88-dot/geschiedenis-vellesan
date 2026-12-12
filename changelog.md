@@ -1,3 +1,21 @@
+## 2026-12-12 · Vragenbank H3 (jaar 3 mavo): twee toetsrondes met leerling-agents, 60 vragen duidelijker
+
+- **Wat**: vier leerling-agents (Sonnet) maakten alle 240 vragen van de toets op maat blind, zonder sleutel, zoals een leerling dat doet. Van de 492 antwoorden die de site zelf nakijkt, klopten er 491 met de sleutel (bij de ene fout zat de agent ernaast, de sleutel klopte). Tweede ronde: de 44 vragen met een tabel (saldo, kredietkosten) opnieuw, nu met de tabel erbij: 168 van 168 goed. De 38 aangepaste vragen nog een keer: 91 van 91 goed.
+- **Verbeterd** (ongeveer 60 vragen, alleen in de bronbestanden `j3h3/bron/vb31.py` t/m `vb34.py`):
+  - Waar de agents twijfelden wat er bedoeld werd, staat nu precies wat er nagekeken wordt: "Rond af op 2 decimalen", "Reken verder met je antwoord van vraag a", "Vul het bedrag in zonder minteken" bij een negatief saldo of een verlies, "procent van het geleende bedrag".
+  - Saldo: het nieuwe saldo mag zonder minteken; met minteken wordt het ook goed gerekend.
+  - Aandelen 3 sterren: eerst het bedrag, daarna kiezen: winst of verlies. Getallen waarbij de uitkomst bijna 0 is, of aandelen en sparen bijna gelijk, komen niet meer voor.
+  - Meerkeuze: foute antwoorden die ook goed konden zijn, zijn vervangen (onder andere bij spaarmotieven, spaarvormen, beleggen en de rente voor leners en spaarders).
+  - Indeelvraag "Waarom lenen mensen?" heeft nu vier groepen, met een eigen plek voor een onverwachte tegenvaller.
+  - Stellingen over ruil en giraal geld zijn korter en hebben maar één goed antwoord.
+  - Kredietkosten 1 ster: geen twee keer dezelfde vraag meer.
+- **Edu-Racer H3**: korte antwoorden en uitleg volgen de nieuwe vragen.
+- Opslagsleutels en deep links zijn niet veranderd. De vingerafdruk (`h`) van de aangepaste vragen is nieuw, dus het beoordelingsplatform laat die vragen opnieuw zien.
+
+Getest: `vragen.py` (240 vragen), `bouw-racer.py j3h3`, `bouw-toets.py j3h3`; de drie checks op 0. In de browser (375 px) vier toetsen op maat ingevuld met de sleutel (aandelen, saldo, kredietkosten op 1 en 3 sterren; soorten geld, inflatie, samengestelde rente op 3; enkelvoudige rente, valuta, bank op 2): nergens "fout", geen horizontaal scrollen, geen consolefouten. Niet getest: de AI-nakijker bij de open vragen (de Worker is vanuit de testomgeving niet bereikbaar) en een echte iPad.
+
+Controleren door de docent: of saldo, kredietkosten, bank en valuta op 3 sterren moeilijk genoeg zijn. De agents vonden die soms vooral meer rekenwerk.
+
 ## 2026-12-12 · Boekje 1: drie stappen op de startpagina, minder Drive, telefoon
 
 Een controle-agent heeft boekje 1 en de geschiedenispagina's nagelopen (375 en 820 px, licht en donker): geen fouten in de pagina's, wel deze punten.

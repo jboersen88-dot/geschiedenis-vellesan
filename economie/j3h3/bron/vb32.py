@@ -26,7 +26,7 @@ def motief(b):
          ["Geld lenen bij de bank voor iets duurs", "Geld uitgeven aan iets wat je nodig hebt", "Een deel van je inkomen aan een ander geven"],
          "Sparen is een deel van je inkomen niet uitgeven.")
     b.mc("motief", 1, "Luuk houdt €200 achter de hand voor als de reparatie van zijn scooter tegenvalt. Welk spaarmotief is dat?",
-         "Sparen uit voorzorg", ["Sparen voor een doel", "Sparen voor de rente", "Sparen voor dividend"],
+         "Sparen uit voorzorg", ["Sparen voor een doel", "Sparen voor de rente", "Sparen voor een spaardeposito"],
          "Geld voor iets onverwachts: sparen uit voorzorg.")
     b.indeel("motief", 1, "Waarom sparen zij?", "Kies bij elke persoon het juiste spaarmotief.", MOTIEVEN, [
         ("Nina spaart voor een nieuwe gitaar.", 0),
@@ -43,15 +43,15 @@ def motief(b):
                        ("Sparen uit voorzorg is sparen voor iets wat je zeker wilt kopen.", False)],
          ["De rente hangt af van het percentage, het spaarbedrag en hoe lang je spaart.", "Sparen uit voorzorg is sparen voor iets onverwachts."])
     b.mc("motief", 2, "Dex heeft al €3.000 gespaard. Hij heeft het geld voorlopig niet nodig. Hij zoekt een rekening met een hoge rente. Welk spaarmotief past het best?",
-         "Sparen voor de rente", ["Sparen voor een doel", "Sparen uit voorzorg", "Sparen voor een lening"],
+         "Sparen voor de rente", ["Sparen voor een doel", "Sparen uit voorzorg", "Sparen voor een spaardeposito"],
          "Dex wil dat zijn geld meer wordt. Dat is sparen voor de rente.")
     b.mc("motief", 2, "Lars en Noor sparen allebei een jaar bij dezelfde bank, tegen hetzelfde rentepercentage. Noor krijgt meer rente dan Lars. Hoe kan dat?",
          "Noor heeft een hoger spaarbedrag",
-         ["Noor is een paar jaar ouder dan Lars", "Noor spaart voor een duurder doel dan Lars", "Noor woont dichter bij een bankkantoor"],
+         ["Noor krijgt een hoger rentepercentage", "Noor spaart een paar maanden langer", "Noor spaart voor de rente, Lars voor een doel"],
          "De rente hangt af van het percentage, het bedrag en hoe lang je spaart. Percentage en spaartijd zijn gelijk, dus het bedrag maakt het verschil.")
 
     b.uitleg("motief", 3, "Welk motief past niet?",
-             "Bij welk spaarmotief past een spaardeposito het minst? Leg uit waarom.", "Spaarmotief, met uitleg",
+             "Voor welk spaarmotief is een spaardeposito niet handig? Leg uit waarom.", "Spaarmotief, met uitleg",
              "Sparen uit voorzorg. Je weet niet wanneer je het geld nodig hebt. Bij een spaardeposito staat het geld vast, dus je kunt er niet meteen bij.",
              ["sparen uit voorzorg", "uitleg: je weet niet wanneer je het geld nodig hebt, en bij een spaardeposito staat het geld vast"],
              tekst="Bij een spaardeposito staat je geld een afgesproken tijd vast. Je krijgt er een vaste rente voor.")
@@ -61,13 +61,13 @@ def motief(b):
          "Mila spaart voor een doel en weet wanneer ze het geld nodig heeft. Bij een spaardeposito van 4 jaar krijgt ze een vaste rente en komt het geld vrij als ze op reis gaat. Bij 10 jaar kan ze er dan nog niet bij.")
     b.indeel("motief", 3, "Lees goed: waarom sparen zij?", "Kies bij elke situatie het juiste spaarmotief.", MOTIEVEN, [
         ("Amira wil over twee jaar haar rijbewijs halen. Zij zet elke maand €40 opzij.", 0),
-        ("Teun heeft een erfenis gekregen. Hij heeft het geld niet nodig en zoekt de bank met de hoogste rente.", 2),
+        ("Teun heeft €5.000 van zijn opa gekregen. Hij heeft het geld niet nodig en zoekt de bank met de hoogste rente.", 2),
         ("Een kapper houdt geld apart voor als zij een maand ziek is.", 1),
         ("Opa en oma sparen voor een cruise als ze 50 jaar getrouwd zijn.", 0),
         ("Hugo zet zijn geld bij een andere bank, omdat hij daar meer rente krijgt.", 2),
         ("Een bakker legt elke maand iets opzij voor als zijn oven onverwacht kapotgaat.", 1)],
         ["Een doel: je weet waarvoor je spaart.", "Voorzorg: geld voor iets onverwachts, zoals ziekte of een kapotte oven.", "Rente: je wilt dat je geld meer wordt."],
-        waarom=("Teun heeft een erfenis gekregen. Hij heeft het geld niet nodig en zoekt de bank met de hoogste rente. Noem zijn spaarmotief en leg uit waarom de hoogste rente daarbij past.", "Spaarmotief, met uitleg",
+        waarom=("Teun heeft €5.000 van zijn opa gekregen. Hij heeft het geld niet nodig en zoekt de bank met de hoogste rente. Noem zijn spaarmotief en leg uit waarom de hoogste rente daarbij past.", "Spaarmotief, met uitleg",
                 "Teun spaart voor de rente. Hij heeft het geld niet nodig en wil dat het zoveel mogelijk groeit. Bij de bank met de hoogste rente krijgt hij de meeste rente.",
                 ["Teun spaart voor de rente", "hij heeft het geld niet nodig en wil dat het zoveel mogelijk groeit, dus kiest hij de hoogste rente"]))
 
@@ -92,8 +92,8 @@ def spaarvorm(b):
          "Bij een vaste rente weet Owen vooraf hoeveel rente hij krijgt. Hij kan het geld missen, dus het mag vaststaan.")
     b.mc("spaarvorm", 2, "De bank verlaagt de rente op spaarrekeningen van 2% naar 1,5%. Wie merkt dat?",
          "Maud, met geld op een gewone spaarrekening",
-         ["Wout, met een spaardeposito met vaste rente", "Dewi, die haar geld 10 jaar heeft vastgezet", "Kai, die zijn rente voor 5 jaar heeft vastgezet"],
-         "Een gewone spaarrekening heeft een variabele rente. Bij een spaardeposito staat de rente vast.")
+         ["Wout, met geld op een spaardeposito met vaste rente", "Dewi, met al haar geld op haar betaalrekening", "Kai, die geld heeft geleend van de bank"],
+         "Een gewone spaarrekening heeft een variabele rente: die kan de bank verlagen. Bij een spaardeposito staat de rente vast. Dewi heeft geen spaarrekening en Kai leent geld: zij krijgen geen spaarrente.")
     b.gf("spaarvorm", 2, [("Bij een spaardeposito weet je vooraf hoeveel rente je krijgt.", True),
                           ("Als de rente stijgt, krijg je bij een spaardeposito meteen meer rente.", False),
                           ("Bij een spaarrekening kan de bank de rente verlagen.", True),
@@ -107,7 +107,7 @@ def spaarvorm(b):
              tekst="Esmee spaart voor een vakantie over drie maanden. De bank biedt haar een spaardeposito van 5 jaar aan, met een hogere rente dan op haar spaarrekening.")
     b.mc("spaarvorm", 3, "Rosa heeft €5.000 en wil zoveel mogelijk rente. Iedereen verwacht dat de rente het komende jaar stijgt. Wat is voor haar slim?",
          "Een spaarrekening, dan stijgt haar rente mee",
-         ["Een spaardeposito, dan staat haar rente vast", "Een betaalrekening, daar is de rente het hoogst", "Een spaardeposito, dan stijgt haar rente mee"],
+         ["Een spaardeposito, dan staat haar rente vast", "Een spaarrekening, dan staat haar rente vast", "Een spaardeposito, dan stijgt haar rente mee"],
          "Bij een spaarrekening is de rente variabel. Stijgt de rente, dan krijgt Rosa ook meer. Bij een spaardeposito blijft de rente gelijk.")
     b.mc("spaarvorm", 3, "Iedereen verwacht dat de rente gaat dalen. Teun heeft zijn geld de komende 5 jaar niet nodig. Hij wil zoveel mogelijk rente. Wat is voor hem slim?",
          "Een spaardeposito, dan blijft zijn rente hoog",
@@ -117,7 +117,7 @@ def spaarvorm(b):
 
 # ------------------------------------------------------------------ enkelvoudige rente
 WAAR = ["op een spaardeposito", "op een spaardeposito bij de bank"]
-WIE = ["krijgt van opa %s", "erft %s", "spaart %s bij elkaar", "wint %s met een loterij", "krijgt %s van oma"]
+WIE = ["krijgt van opa %s", "verdient %s met een vakantiebaan", "spaart %s bij elkaar", "wint %s met een prijsvraag", "krijgt %s van oma"]
 
 
 def enkel1(b):
@@ -159,7 +159,7 @@ def enkel2(b):
                   num(R, "Rente per jaar")],
                  ["(percentage : 100) × totaal", "(%s : 100) × %s = %s" % (g(pct), g(B), eu(R))]),
             # ook goed: in één keer (percentage : 100) × bedrag × jaren, zonder de rente per jaar eerst af te ronden
-            deel("b", "Bereken hoeveel rente %s in %d jaar in totaal krijgt." % (p.n, N), [num(sorted({R * N, rnd(B * pct / 100 * N, 2)}), "Totale rente")],
+            deel("b", "Bereken hoeveel rente %s in %d jaar in totaal krijgt. Reken verder met je antwoord van vraag a." % (p.n, N), [num(sorted({R * N, rnd(B * pct / 100 * N, 2)}), "Totale rente")],
                  ["%s × %d = %s" % (g(R, 2), N, ek(R * N))]),
             deel("c", "Hoeveel geld staat er aan het eind van de looptijd op het spaardeposito?", [num(sorted({B + R * N, B + rnd(B * pct / 100 * N, 2)}), "Eindbedrag")],
                  ["%s + %s = %s" % (g(B, 2), g(R * N, 2), eu(B + R * N))])],
@@ -281,7 +281,7 @@ def samen2(b):
         delen = [
             deel("a", "Welke groeifactor hoort bij %s rente?" % pc(pct), [num(gf(pct), "Groeifactor", eenh="", tol=0.0001)],
                  ["(%s : 100) + 1 = %s" % (g(pct), g(gf(pct)))]),
-            deel("b", "Bereken hoeveel geld er na %d jaar op de rekening staat. Rond tussendoor niet af." % N,
+            deel("b", "Bereken hoeveel geld er na %d jaar op de rekening staat. Rond tussendoor niet af. Rond je antwoord af op 2 decimalen." % N,
                  [ber("%s zet %s op een spaarrekening met %s samengestelde rente per jaar en laat het %d jaar staan. Bereken het eindbedrag." % (p.n, ek(B), pc(pct), N),
                       "%s × (%s ^ %d) = %s" % (g(B), g(gf(pct)), N, g(E, 2))),
                   num(E, "Eindbedrag", tol=0.02)],
@@ -290,7 +290,7 @@ def samen2(b):
                  ["%s − %s = %s" % (g(E, 2), g(B, 2), eu(E - B))])]
         if i % 2 == 0:
             P = rnd((E - B) / B * 100, 1)
-            delen.append(deel("d", "Met hoeveel procent is het spaargeld van %s gegroeid? Rond af op 1 decimaal." % p.n,
+            delen.append(deel("d", "Met hoeveel procent is het spaargeld van %s in %d jaar in totaal gegroeid? Rond af op 1 decimaal." % (p.n, N),
                               [form("%s, of %s" % (F_NO, F_DEEL), "Je berekent met hoeveel procent een bedrag is gegroeid."),
                                ber("Het spaargeld van %s groeit van %s naar %s. Bereken met hoeveel procent het is gegroeid." % (p.n, ek(B), eu(E)),
                                    "(%s − %s) : %s × 100 = %s (ook goed: (%s : %s) × 100)" % (g(E, 2), g(B), g(B), g(P, 1), g(E - B, 2), g(B))),
@@ -315,12 +315,12 @@ def samen3(b):
                  [ber("Bij bank A krijgt %s %s enkelvoudige rente per jaar over %s, %d jaar lang. Bereken de totale rente." % (p.n, pc(pct), ek(B), N),
                       "(%s : 100) × %s × %d = %s" % (g(pct), g(B), N, g(enk, 2))), num(enk, "Rente bank A")],
                  ["(%s : 100) × %s = %s per jaar, × %d = %s" % (g(pct), g(B), g(B * pct / 100, 2), N, eu(enk))]),
-            deel("b", "Bereken hoeveel rente %s in totaal krijgt bij bank B. Rond tussendoor niet af." % p.n,
+            deel("b", "Bereken hoeveel rente %s in totaal krijgt bij bank B. Rond tussendoor niet af. Rond je antwoord af op 2 decimalen." % p.n,
                  [ber("Bij bank B krijgt %s %s samengestelde rente per jaar over %s, %d jaar lang. Bereken de totale rente." % (p.n, pc(pct), ek(B), N),
                       "%s × (%s ^ %d) = %s, %s − %s = %s" % (g(B), g(gf(pct)), N, g(E, 2), g(E, 2), g(B), g(E - B, 2))),
                   num(E - B, "Rente bank B", tol=0.02)],
                  ["%s × (%s ^ %d) = %s" % (g(B), g(gf(pct)), N, eu(E)), "Rente: %s − %s = %s" % (g(E, 2), g(B, 2), eu(E - B))]),
-            deel("c", "Hoeveel euro rente krijgt %s meer bij bank B? Leg ook uit waarom dat zo is." % p.n,
+            deel("c", "Hoeveel euro rente krijgt %s meer bij bank B? Reken met je antwoorden van vraag a en b. Leg daarna uit wat er bij bank B elk jaar met de rente gebeurt." % p.n,
                  [num(E - B - enk, "Meer rente bij bank B", tol=0.02),
                   dict(type="open", p=1, label="Waarom meer rente bij bank B?", ph="Typ hier je antwoord",
                        v="Bank A geeft %s enkelvoudige rente, bank B %s samengestelde rente over hetzelfde bedrag. Leg uit waarom je bij bank B meer rente krijgt." % (pc(pct), pc(pct)),
@@ -341,14 +341,14 @@ def samen3(b):
                  [ber("%s zet %s op een spaarrekening met %s samengestelde rente per jaar. Bereken het bedrag na %d jaar." % (p.n, ek(B), pc(p1), n1),
                       "%s × (%s ^ %d) = %s" % (g(B), g(gf(p1)), n1, g(M, 2))), num(rnd(M, 2), "Na %d jaar" % n1, tol=0.01)],
                  ["%s × (%s ^ %d) = %s" % (g(B), g(gf(p1)), n1, eu(M))]),
-            deel("b", "Bereken hoeveel geld er aan het eind op de rekening staat. Rond af op 2 decimalen.",
+            deel("b", "Bereken hoeveel geld er aan het eind op de rekening staat. Reken verder met je antwoord van vraag a. Rond af op 2 decimalen.",
                  [ber("Er staat %s op een spaarrekening. Dat bedrag groeit nog %d jaar met %s samengestelde rente per jaar. Bereken het eindbedrag." % (eu(M), n2, pc(p2)),
                       "%s × (%s ^ %d) = %s" % (g(rnd(M, 2)), g(gf(p2)), n2, g(E, 2))), num(E, "Eindbedrag", tol=0.03)],
                  ["%s × (%s ^ %d) = %s" % (g(M, 2), g(gf(p2)), n2, eu(E))]),
             deel("c", "Hoeveel rente heeft %s in totaal gekregen?" % p.n, [num(E - B, "Totale rente", tol=0.03)],
                  ["%s − %s = %s" % (g(E, 2), g(B, 2), eu(E - B))])],
-            tekst="%s zet %s op een spaarrekening met samengestelde rente. De eerste %d jaar is de rente %s per jaar. Daarna verhoogt de bank de rente naar %s per jaar. %s laat het geld daarna nog %d jaar staan."
-                  % (p.n, ek(B), n1, pc(p1), pc(p2), p.Hij, n2))
+            tekst="%s zet %s op een spaarrekening met samengestelde rente. De eerste %d jaar krijgt %s %s rente per jaar. Daarna krijgt %s nog %d jaar %s rente per jaar."
+                  % (p.n, ek(B), n1, p.hij, pc(p1), p.hij, n2, pc(p2)))
     # soort 3: halverwege geld opnemen
     for p in ps[6:8]:
         B = heel(r, 4000, 9000, 500)
@@ -358,11 +358,11 @@ def samen3(b):
         X = heel(r, 500, 1500, 250)
         E = rnd((M - X) * gf(pct) ** n2, 2)
         b.reken("samen", 3, "Geld opnemen voor een scooter", [
-            deel("a", "Bereken hoeveel geld er na %d jaar op de rekening staat. Rond af op 2 decimalen." % n1,
+            deel("a", "Bereken hoeveel geld er na %d jaar op de rekening staat, vóór %s het geld voor de scooter opneemt. Rond af op 2 decimalen." % (n1, p.n),
                  [ber("%s zet %s op een spaarrekening met %s samengestelde rente per jaar. Bereken het bedrag na %d jaar." % (p.n, ek(B), pc(pct), n1),
                       "%s × (%s ^ %d) = %s" % (g(B), g(gf(pct)), n1, g(M, 2))), num(M, "Na %d jaar" % n1, tol=0.01)],
                  ["%s × (%s ^ %d) = %s" % (g(B), g(gf(pct)), n1, eu(M))]),
-            deel("b", "Bereken hoeveel geld er aan het eind op de rekening staat. Rond af op 2 decimalen.",
+            deel("b", "Bereken hoeveel geld er aan het eind op de rekening staat. Reken verder met je antwoord van vraag a. Rond af op 2 decimalen.",
                  [ber("Er staat %s op een spaarrekening. %s haalt er %s af. De rest groeit nog %d jaar met %s samengestelde rente per jaar. Bereken het eindbedrag." % (eu(M), p.n, ek(X), n2, pc(pct)),
                       "%s − %s = %s, %s × (%s ^ %d) = %s" % (g(M, 2), g(X), g(M - X, 2), g(M - X, 2), g(gf(pct)), n2, g(E, 2))),
                   num(E, "Eindbedrag", tol=0.02)],
@@ -416,18 +416,18 @@ def inflatie(b):
                       "(%s : 100) × %s = %s, %s + %s = %s" % (g(infl), g(prijs), g(nieuw - prijs, 2), g(prijs), g(nieuw - prijs, 2), g(nieuw, 2))),
                   num(nieuw, "Prijs na een jaar")],
                  ["Prijsstijging: (%s : 100) × %s = %s" % (g(infl), g(prijs), eu(nieuw - prijs)), "%s + %s = %s" % (g(prijs, 2), g(nieuw - prijs, 2), eu(nieuw))]),
-            deel("c", "Kan %s na een jaar %s nog kopen van %s spaargeld? Hoeveel komt %s tekort?" % (p.n, ding, p.zijn, p.hij),
-                 [keuze("Kan %s het kopen?" % p.n, ["Ja", "Nee"], 1), num(nieuw - spaar, "Tekort")],
+            deel("c", "Kan %s na een jaar %s kopen van %s spaargeld? Bereken ook het verschil tussen de prijs en het spaargeld." % (p.n, ding, p.zijn),
+                 [keuze("Kan %s het kopen?" % p.n, ["Ja", "Nee"], 1), num(nieuw - spaar, "Verschil")],
                  ["%s − %s = %s tekort" % (g(nieuw, 2), g(spaar, 2), eu(nieuw - spaar)),
                   "De prijs stijgt harder (%s) dan het spaargeld (%s). De koopkracht van het spaargeld daalt." % (pc(infl), pc(rente))])],
             tekst="%s spaart voor %s van %s. %s heeft precies %s op een spaarrekening met %s rente per jaar. In een jaar stijgt de prijs van %s met %s."
                   % (p.n, ding, ek(prijs), p.Hij, ek(prijs), pc(rente), ding, pc(infl)))
     b.uitleg("inflatie", 3, "Wordt opa rijker?",
-             "Leg uit waarom opa geen gelijk heeft.", "Waarom heeft opa geen gelijk?",
+             "Leg uit waarom opa geen gelijk heeft. Noem de rente, de inflatie en wat er gebeurt met wat opa met zijn geld kan kopen.", "Waarom heeft opa geen gelijk?",
              "Opa heeft wel elk jaar meer euro's. Maar de prijzen stijgen harder (3%) dan zijn spaargeld (1%). Hij kan met zijn geld steeds minder kopen: de koopkracht van zijn spaargeld daalt.",
              ["de inflatie (3%) is hoger dan de rente (1%)", "opa kan met zijn geld minder kopen: de koopkracht daalt"],
              tekst="Opa zegt: “Mijn spaargeld wordt elk jaar meer, dus ik word steeds rijker.” Hij krijgt 1% rente. De inflatie is 3%.")
     b.mc("inflatie", 3, "Sanne heeft €2.000 op een spaarrekening met 1% rente. De inflatie is 3%. Een fiets kost nu €2.000. Na een jaar heeft Sanne €2.020 en kost de fiets €2.060. Wat klopt?",
          "Ze kan de fiets niet kopen: haar koopkracht is gedaald",
-         ["Ze kan de fiets nog kopen: haar spaargeld is gegroeid", "Ze kan de fiets niet kopen: haar spaargeld is minder", "Ze kan de fiets nog kopen: haar koopkracht is gestegen"],
+         ["Ze kan de fiets nog kopen: haar spaargeld is gegroeid", "Ze kan de fiets niet kopen: ze heeft minder euro's dan eerst", "Ze kan de fiets nog kopen: haar koopkracht is gestegen"],
          "Haar geld groeit met 1%: €2.020. De fiets wordt 3% duurder: €2.060. Ze komt €40 tekort. De prijzen stijgen harder dan haar spaargeld: de koopkracht daalt.")

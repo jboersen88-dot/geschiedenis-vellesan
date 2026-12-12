@@ -125,17 +125,17 @@ const VRAGEN = [
   {
     hoofdstuk: "3.1",
     niveau: 2,
-    vraag: "Anouk geeft Cas bijles wiskunde. Cas maakt in ruil haar fiets. Wat voor ruil is dit?",
+    vraag: "Anouk ruilt haar spelcomputer tegen de fiets van Cas. Allebei zijn ze ongeveer €50 waard. Ze betalen elkaar niets. Wat voor ruil is dit?",
     goed: "Directe ruil, want er gaat geen geld heen en weer",
-    fout: ["Indirecte ruil, want bijles geven is een dienst", "Indirecte ruil, want ze ruilen twee diensten", "Directe ruil, want Cas krijgt een product terug"],
-    uitleg: "Er komt geen geld aan te pas. Dan is het directe ruil, ook als je diensten ruilt."
+    fout: ["Indirecte ruil, want de spullen zijn allebei €50 waard", "Indirecte ruil, want ze ruilen twee producten", "Geen ruil, want ze betalen elkaar niets"],
+    uitleg: "Ze ruilen een product tegen een product, zonder geld: directe ruil. De waarde in euro's maakt niet uit, want er wordt niet betaald."
   },
   {
     hoofdstuk: "3.1",
     niveau: 3,
     vraag: "Youssef repareert de fiets van zijn buurvrouw. Zij betaalt hem €15. Met dat geld koopt Youssef een pizza. Hoe vaak is er hier sprake van indirecte ruil?",
     goed: "Twee keer: de fiets maken en de pizza kopen",
-    fout: ["Eén keer: alleen het kopen van de pizza", "Eén keer: alleen het maken van de fiets", "Geen keer: er gaat geen product heen en weer"],
+    fout: ["Eén keer: alleen het kopen van de pizza", "Eén keer: alleen het maken van de fiets", "Drie keer: fiets maken, betalen en pizza kopen"],
     uitleg: "Youssef ruilt een dienst (de fiets maken) voor geld. Daarna ruilt hij geld voor een pizza: twee keer zit er geld tussen."
   },
   {
@@ -333,27 +333,27 @@ const VRAGEN = [
     niveau: 1,
     vraag: "Luuk houdt €200 achter de hand voor als de reparatie van zijn scooter tegenvalt. Welk spaarmotief is dat?",
     goed: "Sparen uit voorzorg",
-    fout: ["Sparen voor een doel", "Sparen voor de rente", "Sparen voor dividend"],
+    fout: ["Sparen voor een doel", "Sparen voor de rente", "Sparen voor een spaardeposito"],
     uitleg: "Geld voor iets onverwachts: sparen uit voorzorg.",
-    kort: { begrip: "Geld voor als iets tegenvalt", goed: "Sparen uit voorzorg", fout: ["Sparen voor een doel", "Sparen voor de rente", "Sparen voor dividend"], groep: "spaarmotief" }
+    kort: { begrip: "Geld voor als iets tegenvalt", goed: "Sparen uit voorzorg", fout: ["Sparen voor een doel", "Sparen voor de rente", "Sparen voor een spaardeposito"], groep: "spaarmotief" }
   },
   {
     hoofdstuk: "3.2",
     niveau: 2,
     vraag: "Dex heeft al €3.000 gespaard. Hij heeft het geld voorlopig niet nodig. Hij zoekt een rekening met een hoge rente. Welk spaarmotief past het best?",
     goed: "Sparen voor de rente",
-    fout: ["Sparen voor een doel", "Sparen uit voorzorg", "Sparen voor een lening"],
+    fout: ["Sparen voor een doel", "Sparen uit voorzorg", "Sparen voor een spaardeposito"],
     uitleg: "Dex wil dat zijn geld meer wordt. Dat is sparen voor de rente.",
-    kort: { begrip: "Geld laten groeien", goed: "Sparen voor de rente", fout: ["Sparen voor een doel", "Sparen uit voorzorg", "Sparen voor een lening"], groep: "spaarmotief" }
+    kort: { begrip: "Geld laten groeien", goed: "Sparen voor de rente", fout: ["Sparen voor een doel", "Sparen uit voorzorg", "Sparen voor een spaardeposito"], groep: "spaarmotief" }
   },
   {
     hoofdstuk: "3.2",
     niveau: 2,
     vraag: "Lars en Noor sparen allebei een jaar bij dezelfde bank, tegen hetzelfde rentepercentage. Noor krijgt meer rente dan Lars. Hoe kan dat?",
     goed: "Noor heeft een hoger spaarbedrag",
-    fout: ["Noor is een paar jaar ouder dan Lars", "Noor spaart voor een duurder doel dan Lars", "Noor woont dichter bij een bankkantoor"],
+    fout: ["Noor krijgt een hoger rentepercentage", "Noor spaart een paar maanden langer", "Noor spaart voor de rente, Lars voor een doel"],
     uitleg: "De rente hangt af van het percentage, het bedrag en hoe lang je spaart. Percentage en spaartijd zijn gelijk, dus het bedrag maakt het verschil.",
-    kort: { begrip: "Zelfde bank en percentage, meer rente", goed: "Hoger spaarbedrag", fout: ["Ouder zijn", "Duurder spaardoel", "Dichter bij de bank"] }
+    kort: { begrip: "Zelfde bank en percentage, meer rente", goed: "Hoger spaarbedrag", fout: ["Hoger rentepercentage", "Langer sparen", "Ander spaarmotief"] }
   },
   {
     hoofdstuk: "3.2",
@@ -396,15 +396,15 @@ const VRAGEN = [
     niveau: 2,
     vraag: "De bank verlaagt de rente op spaarrekeningen van 2% naar 1,5%. Wie merkt dat?",
     goed: "Maud, met geld op een gewone spaarrekening",
-    fout: ["Wout, met een spaardeposito met vaste rente", "Dewi, die haar geld 10 jaar heeft vastgezet", "Kai, die zijn rente voor 5 jaar heeft vastgezet"],
-    uitleg: "Een gewone spaarrekening heeft een variabele rente. Bij een spaardeposito staat de rente vast."
+    fout: ["Wout, met geld op een spaardeposito met vaste rente", "Dewi, met al haar geld op haar betaalrekening", "Kai, die geld heeft geleend van de bank"],
+    uitleg: "Een spaarrekening heeft een variabele rente: die kan de bank verlagen. Bij een spaardeposito staat de rente vast, en Dewi en Kai hebben geen spaarrekening."
   },
   {
     hoofdstuk: "3.2",
     niveau: 3,
     vraag: "Rosa heeft €5.000 en wil zoveel mogelijk rente. Iedereen verwacht dat de rente het komende jaar stijgt. Wat is voor haar slim?",
     goed: "Een spaarrekening, dan stijgt haar rente mee",
-    fout: ["Een spaardeposito, dan staat haar rente vast", "Een betaalrekening, daar is de rente het hoogst", "Een spaardeposito, dan stijgt haar rente mee"],
+    fout: ["Een spaardeposito, dan staat haar rente vast", "Een spaarrekening, dan staat haar rente vast", "Een spaardeposito, dan stijgt haar rente mee"],
     uitleg: "Bij een spaarrekening is de rente variabel: stijgt de rente, dan krijgt Rosa ook meer. Bij een spaardeposito blijft de rente gelijk."
   },
   {
@@ -454,7 +454,7 @@ const VRAGEN = [
     niveau: 3,
     vraag: "Sanne heeft €2.000 op een spaarrekening met 1% rente. De inflatie is 3%. Een fiets kost nu €2.000. Na een jaar heeft Sanne €2.020 en kost de fiets €2.060. Wat klopt?",
     goed: "Ze kan de fiets niet kopen: haar koopkracht is gedaald",
-    fout: ["Ze kan de fiets nog kopen: haar spaargeld is gegroeid", "Ze kan de fiets niet kopen: haar spaargeld is minder", "Ze kan de fiets nog kopen: haar koopkracht is gestegen"],
+    fout: ["Ze kan de fiets nog kopen: haar spaargeld is gegroeid", "Ze kan de fiets niet kopen: ze heeft minder euro's dan eerst", "Ze kan de fiets nog kopen: haar koopkracht is gestegen"],
     uitleg: "Het spaargeld groeit met 1% (€2.020), de fiets wordt 3% duurder (€2.060). De prijzen stijgen harder dan het spaargeld, dus de koopkracht daalt.",
     kort: { begrip: "Koopkracht bij rente 1% en inflatie 3%", goed: "Koopkracht daalt", fout: ["Koopkracht stijgt", "Koopkracht blijft gelijk", "Spaargeld wordt minder"] }
   },
@@ -560,10 +560,10 @@ const VRAGEN = [
   {
     hoofdstuk: "3.3",
     niveau: 2,
-    vraag: "Mees wil €2.000 lenen voor 24 maanden. Bank A vraagt 9% rente per jaar, een webwinkel 14%. Hoe betaalt hij de laagste kredietkosten?",
-    goed: "Lenen bij bank A, die vraagt minder rente",
-    fout: ["Lenen bij de webwinkel, die is sneller klaar", "Het maakt niet uit, het bedrag is hetzelfde", "Lenen bij de webwinkel, daar koop je direct"],
-    uitleg: "De kredietkosten hangen af van de geldverstrekker, de looptijd en de economie. Bij hetzelfde bedrag en dezelfde looptijd betaal je bij de laagste rente de minste kredietkosten.",
+    vraag: "Mees wil €2.000 lenen voor 24 maanden. Bank A vraagt 9% rente per jaar, een webwinkel 14%. Waar zijn de kredietkosten voor Mees het laagst?",
+    goed: "Bij bank A, want die vraagt minder rente",
+    fout: ["Bij de webwinkel, want die vraagt minder rente", "Het maakt niet uit, want het bedrag is hetzelfde", "Bij de webwinkel, want daar koopt hij het product"],
+    uitleg: "Mees leent hetzelfde bedrag even lang. Dan betaal je bij de laagste rente de minste kredietkosten: bij bank A.",
     kort: { begrip: "Laagste kredietkosten: 9% of 14% rente?", goed: "Lenen tegen 9%", fout: ["Lenen tegen 14%", "Maakt niet uit", "Lenen voor langer"] }
   },
   {
@@ -612,10 +612,10 @@ const VRAGEN = [
   {
     hoofdstuk: "3.3",
     niveau: 2,
-    vraag: "Kai heeft een doorlopend krediet met een maximum van €5.000. Hij neemt €1.200 op. Over welk bedrag betaalt hij rente?",
-    goed: "€1.200",
-    fout: ["€5.000", "€3.800", "€6.200"],
-    uitleg: "Bij een doorlopend krediet betaal je rente over het bedrag dat je echt hebt opgenomen."
+    vraag: "Kai heeft een doorlopend krediet met een maximum van €5.000. Hij neemt €1.200 op. Later lost hij €400 af. Hoeveel mag Kai nu nog opnemen?",
+    goed: "€4.200",
+    fout: ["€3.800", "€4.600", "€800"],
+    uitleg: "Kai moet nog €1.200 − €400 = €800 terugbetalen. Wat hij heeft afgelost, mag hij opnieuw lenen: €5.000 − €800 = €4.200."
   },
   {
     hoofdstuk: "3.3",
@@ -780,17 +780,17 @@ const VRAGEN = [
     hoofdstuk: "3.4",
     niveau: 2,
     vraag: "Waarom is sparen veiliger dan beleggen?",
-    goed: "Spaargeld is beschermd, een aandeel kan dalen",
-    fout: ["Op een spaarrekening krijg je altijd de hoogste rente", "Aandelen kun je nooit meer verkopen als je ze hebt", "Een spaarrekening levert altijd meer op dan aandelen"],
-    uitleg: "Geld op een spaarrekening is tot €100.000 beschermd. De koers van een aandeel kan dalen, dan ben je een deel van je geld kwijt.",
-    kort: { begrip: "Waarom sparen veiliger is", goed: "Aandeel kan dalen", fout: ["Altijd de hoogste rente", "Aandelen nooit verkopen", "Sparen levert altijd meer"] }
+    goed: "Een aandeel kan minder waard worden, spaargeld niet",
+    fout: ["Een spaarrekening levert meer op dan aandelen", "Bij sparen krijg je elk jaar ook dividend van de bank", "Aandelen kun je pas na een paar jaar verkopen"],
+    uitleg: "De koers van een aandeel kan dalen: dan is je inleg minder waard. Je spaargeld blijft staan.",
+    kort: { begrip: "Waarom sparen veiliger is", goed: "Aandeel kan dalen", fout: ["Sparen levert meer op", "Dividend van de bank", "Pas na jaren verkopen"] }
   },
   {
     hoofdstuk: "3.4",
     niveau: 2,
     vraag: "Een bedrijf keert €9.000 van de winst uit als dividend. Er zijn 600 aandelen. Hoeveel dividend is dat per aandeel?",
     goed: "€15",
-    fout: ["€150", "€1,50", "€54"],
+    fout: ["€150", "€1,50", "€8.400"],
     uitleg: "Dividend per aandeel: 9.000 : 600 = €15."
   },
   {
@@ -1490,7 +1490,7 @@ const SORTEERSETS = [
       { tekst: "Stijn verkoopt zijn oude skateboard voor €25.", bak: "rechts", uitleg: "Een product of dienst voor geld: indirecte ruil." },
       { tekst: "Twee vriendinnen ruilen een spijkerbroek tegen een trui.", bak: "links", uitleg: "Product tegen product, zonder geld: directe ruil." },
       { tekst: "Je betaalt de kapper €18 voor het knippen.", bak: "rechts", uitleg: "Een product of dienst voor geld: indirecte ruil." },
-      { tekst: "Een boer geeft de dierenarts eieren. Daarvoor onderzoekt de dierenarts de koe van de boer.", bak: "links", uitleg: "Product tegen product, zonder geld: directe ruil." },
+      { tekst: "Een boer geeft de bakker een doos eieren. Daarvoor krijgt hij twee broden.", bak: "links", uitleg: "Product tegen product, zonder geld: directe ruil." },
       { tekst: "Jade past op de kinderen van de buren en krijgt €12.", bak: "rechts", uitleg: "Een product of dienst voor geld: indirecte ruil." },
       { tekst: "Twee klasgenoten ruilen voetbalplaatjes.", bak: "links", uitleg: "Product tegen product, zonder geld: directe ruil." },
       { tekst: "Hira geeft de groenteboer een tas zelfgebakken koekjes en krijgt een kilo appels.", bak: "links", uitleg: "Product tegen product, zonder geld: directe ruil." },
