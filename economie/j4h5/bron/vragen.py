@@ -64,6 +64,7 @@ def main(argv):
             print("LET OP: %s.py bestaat nog niet" % naam)
             continue
         importlib.import_module(naam).vul(b)
+    importlib.import_module("vbhulp").nabewerken(b)  # namen en de volgorde van stellingen en situaties
     b.schrijf(uit)
 
 
