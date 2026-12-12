@@ -1,3 +1,10 @@
+## 2026-12-12 · Boekje 2: 16 nieuwe situatievragen voor H1 en H2
+
+- Vragenbank van het Oefenlab en de racer: 8 nieuwe vragen voor H1 en 8 voor H2, allemaal een korte situatie (een zieke arbeider, een kind van tien op het land, een werkloze van 19, steunfraude, loon bij de Afsluitdijk). Uit de boektekst geschreven. De bank heeft nu 81 vragen (H1 22, H2 20, H3 19, H4 20); de racer 106.
+- Het document "alle extra bronnen" van de docent is nagekeken: alles daaruit zit al in de onderzoekspagina en de examentraining.
+
+Getest: de drie checks op 0 (5313 meerkeuzevragen); Oefenlab toont 81 vragen. Controleren door de docent: de 16 nieuwe vragen (onderaan `BANK` in `boekje-2/data-bron.py`).
+
 ## 2026-12-12 · Boekje 2: examentraining met één vraag tegelijk
 
 - **Examentraining** (`boekje-2/examentraining.html`): je ziet nu één vraag tegelijk, met genummerde knoppen (gemaakte vragen krijgen een kleur) en Vorige/Volgende. "Alle vragen" zet alles onder elkaar, handig op het digibord. De pagina onthoudt bij welke vraag je was (nieuwe sleutel `b2-examen-cur`; bestaande antwoorden blijven staan). Een link als `#v3` opent vraag 3. "Opnieuw" vraagt nu eerst "Alles wissen?".
