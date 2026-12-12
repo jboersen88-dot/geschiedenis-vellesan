@@ -82,6 +82,9 @@ s = s.replace("Maak de toets zonder boek en zonder hulp. Meerkeuze wordt direct 
 s = re.sub(r'<a class="gtile" href="nakijken\.html".*?</a>', "", s, flags=re.S)
 # de racer blijft: boekje-2/racer.html wordt gebouwd door boekje-2/bouw-racer.py met de vragen van boekje 2
 assert os.path.exists(os.path.join(ROOT, "boekje-2", "racer.html")), "draai eerst boekje-2/bouw-racer.py"
+# de snowboardgame staat een map hoger en krijgt de vragen van boekje 2 (snowboard/bouw.py)
+assert s.count('href="snowboard/index.html?set=g1"') == 1
+s = s.replace('href="snowboard/index.html?set=g1"', 'href="../snowboard/index.html?set=g2"')
 # Doe-boek H4 (boekje 1) wordt Doe-boek H1 t/m H4 van boekje 2 (boekje-2/doeboek.html?h=1|2|3|4, data in boekje-2/data/doeboek-hN.js)
 def doeboek_tegel(h):
     d = open(os.path.join(ROOT, "boekje-2", "data", f"doeboek-h{h}.js"), encoding="utf-8").read()
