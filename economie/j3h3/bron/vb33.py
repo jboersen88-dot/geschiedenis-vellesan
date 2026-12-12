@@ -70,7 +70,13 @@ def termijn(K, n, j):
 TABELLEN = [([1000, 2500, 5000], [12, 24, 36], D("0.089")), ([2000, 4000, 6000], [24, 36, 48], D("0.079")),
             ([3000, 6000, 9000], [12, 36, 60], D("0.095")), ([1500, 3000, 4500], [12, 24, 48], D("0.099")),
             ([5000, 10000, 15000], [24, 48, 72], D("0.075")), ([2500, 5000, 7500], [12, 36, 60], D("0.085"))]
-WAARVOOR = ["een scooter", "een laptop", "een nieuwe bank", "rijlessen", "een tweedehands auto", "een keuken", "een e-bike", "een verbouwing"]
+# waarvoor iemand leent, met een bedrag dat erbij past (van, tot en met)
+WAARVOOR = [("een scooter", 1000, 4000), ("een laptop", 500, 2500), ("een nieuwe zitbank", 1000, 3000), ("rijlessen", 1500, 3500),
+            ("een tweedehands auto", 2500, 10000), ("een keuken", 4000, 15000), ("een e-bike", 1500, 4000), ("een verbouwing", 5000, 15000)]
+
+
+def waarvoor(r, k):
+    return r.choice([w for w, lo, hi in WAARVOOR if lo <= k <= hi])
 
 
 def maaktabel(T):
@@ -89,7 +95,7 @@ def kosten1(b):
         k, n = r.choice(K), r.choice(L)
         t = termijn(D(k), n, j)
         tot = t * n
-        b.reken("kosten", 1, "Lenen voor %s" % r.choice(WAARVOOR), [
+        b.reken("kosten", 1, "Lenen voor %s" % waarvoor(r, k), [
             deel("a", "Zoek in de tabel het termijnbedrag per maand voor %s." % p.n, [num(t, "Termijnbedrag")],
                  ["Rij %s, kolom %d maanden: %s." % (ek(k), n, eu(t))]),
             deel("b", "Bereken hoeveel %s in totaal terugbetaalt." % p.n,
@@ -104,11 +110,16 @@ def kosten1(b):
 
 def kosten2(b):
     r = random.Random(352)
+    gehad = set()
     for p in personen(3521, 8):
-        T = r.choice(TABELLEN)
-        K, L, j = T
-        k = r.choice(K)
-        n1, n2 = sorted(r.sample(L, 2))
+        while True:
+            T = r.choice(TABELLEN)
+            K, L, j = T
+            k = r.choice(K)
+            n1, n2 = sorted(r.sample(L, 2))
+            if (k, n1, n2) not in gehad:
+                gehad.add((k, n1, n2))
+                break
         t1, t2 = termijn(D(k), n1, j), termijn(D(k), n2, j)
         kk1, kk2 = t1 * n1 - k, t2 * n2 - k
         P = rnd(kk1 / k * 100, 1)
@@ -126,13 +137,13 @@ def kosten2(b):
             deel("c", "Hoeveel euro bespaart %s als %s kiest voor %d maanden?" % (p.n, p.hij, n1), [num(kk2 - kk1, "Bespaard")],
                  ["%s − %s = %s" % (g(kk2, 2), g(kk1, 2), eu(kk2 - kk1))]),
             deel("d", "Hoeveel procent zijn de kredietkosten van het krediet bij %d maanden? Rond af op 1 decimaal." % n1,
-                 [form(F_DEEL, FORM_KK),
+                 [form(F_DEEL + ", of (kredietkosten : krediet) × 100", FORM_KK),
                   ber("%s leent %s en betaalt %s aan kredietkosten. Bereken hoeveel procent de kredietkosten zijn van het krediet." % (p.n, ek(k), eu(kk1)),
                       "(%s : %s) × 100 = %s" % (g(kk1, 2), g(k), g(P, 1))),
                   num(P, "Kredietkosten", eenh="%", tol=0.05)],
                  ["(deel : geheel) × 100", "(%s : %s) × 100 = %s" % (g(kk1, 2), g(k), pc(P, 1))])],
             tekst="%s wil %s lenen voor %s. %s twijfelt tussen %d en %d maanden. De bank gebruikt deze tabel met het termijnbedrag per maand."
-                  % (p.n, ek(k), r.choice(WAARVOOR), p.Hij, n1, n2),
+                  % (p.n, ek(k), waarvoor(r, k), p.Hij, n1, n2),
             tabel=maaktabel(T))
 
 
@@ -144,7 +155,7 @@ def kosten3(b):
             K, L, j = T
             k = r.choice(K)
             ts = [termijn(D(k), n, j) for n in L]
-            idx = r.randrange(1, len(L))  # de kortste looptijd die past is niet de eerste
+            idx = r.randrange(1, len(L) - 1)  # de kortste looptijd die past is niet de eerste en niet de laatste: er passen er altijd twee
             M = rnd((ts[idx] + ts[idx - 1]) / 2, 0)
             if ts[idx] <= M < ts[idx - 1]:
                 break
@@ -154,9 +165,8 @@ def kosten3(b):
         b.reken("kosten", 3, "Wat past bij %s?" % p.n, [
             deel("a", "Welke looptijd moet %s kiezen? %s wil zo weinig mogelijk kredietkosten betalen." % (p.n, p.Hij),
                  [keuze("%s kiest" % p.n, ["%d maanden" % x for x in L], idx)],
-                 ["Bij %d maanden is het termijnbedrag %s: te hoog." % (L[idx - 1], eu(ts[idx - 1])),
-                  "Bij %d maanden is het termijnbedrag %s: dat past." % (n, eu(t)),
-                  "Hoe korter de looptijd, hoe lager de kredietkosten. Dus %d maanden." % n]),
+                 ["%d maanden: %s per maand. %s" % (x, eu(y), "Te hoog." if y > M else "Dat past.") for x, y in zip(L, ts)]
+                 + ["Er passen er meer. Hoe korter de looptijd, hoe lager de kredietkosten. Dus %d maanden." % n]),
             deel("b", "Bereken de kredietkosten bij die looptijd.",
                  [ber("%s leent %s en betaalt %d maanden lang %s per maand. Bereken de kredietkosten." % (p.n, ek(k), n, eu(t)),
                       "%d × %s = %s, %s − %s = %s" % (n, g(t, 2), g(t * n, 2), g(t * n, 2), g(k), g(kk, 2))),
@@ -167,8 +177,8 @@ def kosten3(b):
                       "(%s : %s) × 100 = %s" % (g(kk, 2), g(k), g(P, 1))),
                   num(P, "Kredietkosten", eenh="%", tol=0.05)],
                  ["(%s : %s) × 100 = %s" % (g(kk, 2), g(k), pc(P, 1))])],
-            tekst="%s wil %s lenen voor %s. %s kan elke maand hooguit %s betalen. De bank gebruikt deze tabel met het termijnbedrag per maand."
-                  % (p.n, ek(k), r.choice(WAARVOOR), p.Hij, ek(M)),
+            tekst="%s wil %s lenen voor %s. %s kan elke maand niet meer dan %s betalen. De bank gebruikt deze tabel met het termijnbedrag per maand."
+                  % (p.n, ek(k), waarvoor(r, k), p.Hij, ek(M)),
             tabel=maaktabel(T))
 
 
@@ -195,7 +205,7 @@ def vormen(b):
                  ("Tara mag tot €2.000 lenen. Wat zij heeft afgelost, mag zij opnieuw lenen.", 1),
                  ("Owen krijgt €4.000 in één keer en betaalt het in 48 maanden terug.", 0),
                  ("Esmee staat €80 rood op haar betaalrekening.", 3),
-                 ("Rayan neemt €500 op van zijn krediet en later nog eens €300.", 1),
+                 ("Rayan mag tot €1.500 lenen. Hij neemt €500 op en later nog eens €300.", 1),
                  ("Dewi koopt een telefoon en betaalt de webshop in 24 termijnen.", 2)],
              ["Koop op afbetaling: je betaalt de winkel in termijnen.", "Doorlopend krediet: een maximum, opnemen wanneer je wilt, afgelost mag je opnieuw lenen.",
               "Persoonlijke lening: alles in één keer, vast aantal maanden.", "Salariskrediet: rood staan op je betaalrekening."])

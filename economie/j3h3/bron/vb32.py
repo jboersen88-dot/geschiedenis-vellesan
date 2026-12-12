@@ -127,13 +127,13 @@ def enkel1(b):
             continue
         b.reken("enkel", 1, "Het spaardeposito van %s" % p.n, [
             deel("a", "Bereken hoeveel rente %s per jaar krijgt." % p.n,
-                 [form(F_PCT, FORM_RENTE),
+                 [form(F_PCT + ", of (rentepercentage : 100) × spaarbedrag", FORM_RENTE),
                   ber("%s zet %s op een spaardeposito tegen %s enkelvoudige rente per jaar. Bereken hoeveel rente %s per jaar krijgt." % (p.n, ek(B), pc(pct), p.n),
                       "(%s : 100) × %s = %s" % (g(pct), g(B), g(R, 2))),
                   num(R, "Rente per jaar")],
                  ["(percentage : 100) × totaal", "(%s : 100) × %s = %s" % (g(pct), g(B), eu(R))]),
             deel("b", "Bereken hoeveel rente %s in %d jaar in totaal krijgt." % (p.n, N), [num(R * N, "Totale rente")],
-                 ["Elk jaar dezelfde rente: %s × %d = %s" % (g(R, 2), N, ek(R * N))]),
+                 ["Elk jaar dezelfde rente: %s × %d = %s" % (g(R, 2), N, eu(R * N))]),
             deel("c", "Hoeveel geld heeft %s na %d jaar?" % (p.n, N), [num(B + R * N, "Eindbedrag")],
                  ["%s + %s = %s" % (g(B, 2), g(R * N, 2), eu(B + R * N))])],
             tekst="%s %s. %s zet het geld %d jaar vast %s. %s krijgt %s enkelvoudige rente per jaar."
@@ -149,14 +149,15 @@ def enkel2(b):
         R = rnd(B * pct / 100, 2)
         b.reken("enkel", 2, "%s zet geld vast" % p.n, [
             deel("a", "Bereken hoeveel rente %s per jaar krijgt. Rond af op 2 decimalen." % p.n,
-                 [form(F_PCT, FORM_RENTE),
+                 [form(F_PCT + ", of (rentepercentage : 100) × spaarbedrag", FORM_RENTE),
                   ber("%s zet %s op een spaardeposito tegen %s enkelvoudige rente per jaar. Bereken de rente per jaar." % (p.n, ek(B), pc(pct)),
                       "(%s : 100) × %s = %s" % (g(pct), g(B), g(R, 2))),
                   num(R, "Rente per jaar")],
                  ["(percentage : 100) × totaal", "(%s : 100) × %s = %s" % (g(pct), g(B), eu(R))]),
-            deel("b", "Bereken hoeveel rente %s in %d jaar in totaal krijgt." % (p.n, N), [num(R * N, "Totale rente")],
+            # ook goed: in één keer (percentage : 100) × bedrag × jaren, zonder de rente per jaar eerst af te ronden
+            deel("b", "Bereken hoeveel rente %s in %d jaar in totaal krijgt." % (p.n, N), [num(sorted({R * N, rnd(B * pct / 100 * N, 2)}), "Totale rente")],
                  ["%s × %d = %s" % (g(R, 2), N, ek(R * N))]),
-            deel("c", "Hoeveel geld staat er aan het eind van de looptijd op het spaardeposito?", [num(B + R * N, "Eindbedrag")],
+            deel("c", "Hoeveel geld staat er aan het eind van de looptijd op het spaardeposito?", [num(sorted({B + R * N, B + rnd(B * pct / 100 * N, 2)}), "Eindbedrag")],
                  ["%s + %s = %s" % (g(B, 2), g(R * N, 2), eu(B + R * N))])],
             tekst="%s zet %s op een spaardeposito met een looptijd van %d jaar. %s krijgt %s enkelvoudige rente per jaar." % (p.n, ek(B), N, p.Hij, pc(pct)))
 
@@ -185,7 +186,7 @@ def enkel3(b):
                  [ber("%s zet %s %d jaar vast tegen %s enkelvoudige rente per jaar. Bereken de totale rente." % (p.n, eu(rest), N, pc(pct)),
                       "(%s : 100) × %s = %s per jaar, × %d = %s" % (g(pct), g(rest, 2), g(R, 2), N, g(R * N, 2))),
                   num(R * N, "Totale rente")],
-                 ["Rente per jaar: (%s : 100) × %s = %s" % (g(pct), g(rest, 2), eu(R)), "In %d jaar: %s × %d = %s" % (N, g(R, 2), N, ek(R * N))]),
+                 ["Rente per jaar: (%s : 100) × %s = %s" % (g(pct), g(rest, 2), eu(R)), "In %d jaar: %s × %d = %s" % (N, g(R, 2), N, eu(R * N))]),
             deel("c", "Hoeveel geld heeft %s aan het eind van de looptijd op het spaardeposito?" % p.n, [num(rest + R * N, "Eindbedrag")],
                  ["%s + %s = %s" % (g(rest, 2), g(R * N, 2), eu(rest + R * N))])],
             tekst="%s wint %s. %s geeft %d%% daarvan uit aan een nieuwe laptop. De rest zet %s %d jaar vast op een spaardeposito, tegen %s enkelvoudige rente per jaar."
@@ -243,10 +244,15 @@ def gf(pct):
 
 def samen1(b):
     r = random.Random(331)
+    gehad = set()
     for p in personen(3311, 8):
-        B = heel(r, 500, 4000, 100)
-        pct = D(r.choice(["1", "1.5", "2", "2.5", "3", "3.5", "4", "5"]))
-        N = r.choice([2, 3])
+        while True:  # geen twee keer dezelfde som met een andere naam
+            B = heel(r, 500, 4000, 100)
+            pct = D(r.choice(["1", "1.5", "2", "2.5", "3", "3.5", "4", "5"]))
+            N = r.choice([2, 3])
+            if (B, pct, N) not in gehad:
+                gehad.add((B, pct, N))
+                break
         E = rnd(B * gf(pct) ** N, 2)
         b.reken("samen", 1, "Rente op rente voor %s" % p.n, [
             deel("a", "Welke groeifactor hoort bij %s rente?" % pc(pct), [num(gf(pct), "Groeifactor", eenh="", tol=0.0001)],

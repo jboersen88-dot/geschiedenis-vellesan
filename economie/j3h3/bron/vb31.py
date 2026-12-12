@@ -44,7 +44,7 @@ def ruil(b):
         ("Stijn verkoopt zijn oude skateboard voor €25.", 1),
         ("Twee vriendinnen ruilen een spijkerbroek tegen een trui.", 0),
         ("Je betaalt de kapper €18 voor het knippen.", 1),
-        ("Een boer geeft de dierenarts eieren. De dierenarts onderzoekt daarvoor zijn koe.", 0),
+        ("Een boer geeft de dierenarts eieren. Daarvoor onderzoekt de dierenarts de koe van de boer.", 0),
         ("Jade past op de kinderen van de buren en krijgt €12.", 1),
         ("Twee klasgenoten ruilen voetbalplaatjes.", 0)],
         ["Zonder geld: directe ruil.", "Een product of dienst voor geld: indirecte ruil."])
@@ -63,7 +63,7 @@ def ruil(b):
     b.indeel("ruil", 3, "Ruilen op de markt", "Kies bij elke ruil: directe ruil of indirecte ruil.", RUIL, [
         ("Hira geeft de groenteboer een tas zelfgebakken koekjes en krijgt een kilo appels.", 0),
         ("De groenteboer verkoopt de koekjes aan een klant voor €4.", 1),
-        ("Hira koopt van de €4 die zij nog heeft een bos bloemen.", 1),
+        ("Hira koopt met haar eigen geld een bos bloemen voor €4.", 1),
         ("De bloemenman ruilt een bos tulpen tegen een zak kaas van de kaasboer.", 0),
         ("De kaasboer betaalt de marktmeester €30 voor zijn plek.", 1)],
         ["Product tegen product, zonder geld: directe ruil.", "Zit er geld tussen, dan is het indirecte ruil."],
@@ -171,7 +171,7 @@ def soorten(b):
             tekst="%s heeft %s contant in %s portemonnee en %s op %s betaalrekening. %s neemt %s op bij de pinautomaat. Daarna betaalt %s %s contant bij de snackbar."
                   % (p.n, eu(contant), p.zijn, ek(rek), p.zijn, p.Hij, ek(op), p.hij, eu(uit)))
     b.uitleg("soorten", 3, "Pinnen met spaargeld?",
-             "Waarom lukt het Vera niet om de fiets meteen te pinnen? Wat moet zij eerst doen?", "Waarom niet, en wat moet zij doen?",
+             "Waarom lukt het Vera niet om de fiets meteen te pinnen? Gebruik het begrip giraal geld. Wat moet zij eerst doen?", "Waarom niet, en wat moet zij doen?",
              "Geld op een spaarrekening is geen giraal geld. Daarmee kun je niet betalen. Vera moet eerst geld van haar spaarrekening naar haar betaalrekening overmaken.",
              ["met geld op een spaarrekening kun je niet betalen: het is geen giraal geld",
               "Vera moet het geld eerst overmaken naar haar betaalrekening"],
@@ -179,7 +179,7 @@ def soorten(b):
     b.gf("soorten", 3, [("Als je €50 opneemt bij de pinautomaat, wordt giraal geld chartaal geld.", True),
                         ("Als je contant geld op je betaalrekening stort, wordt chartaal geld giraal geld.", True),
                         ("Als iedereen alleen nog pint, is er meer chartaal geld nodig.", False),
-                        ("Het contante geld in de kluis van de bank telt niet mee als chartaal geld.", True),
+                        ("Wie €30 opneemt en die €30 meteen weer stort, heeft daarna evenveel giraal geld als ervoor.", True),
                         ("Als je geld van je betaalrekening naar je spaarrekening zet, wordt het chartaal geld.", False)],
          ["Opnemen: giraal wordt chartaal. Storten: chartaal wordt giraal.", "Wie pint, gebruikt giraal geld. Dan is er minder chartaal geld nodig.",
           "Geld op een spaarrekening is geen chartaal en geen giraal geld."])
@@ -215,7 +215,7 @@ def saldo1(b):
                  ["Nieuw saldo = oud saldo + bij − af = %s + %s − %s = %s" % (g(oud, 2), g(bij, 2), g(sum(af), 2), eu(nieuw))]),
             deel("c", "Is het nieuwe saldo een creditsaldo of een debetsaldo?", [keuze("Het saldo is een", SALDO, 1 if neg else 0)],
                  ["Het saldo is negatief: %s staat rood. Dat is een debetsaldo." % p.n if neg else "Het saldo is positief. Dat is een creditsaldo."])],
-            tekst="%s heeft %s op %s betaalrekening. In de tabel zie je wat er deze week bij komt en af gaat." % (p.n, eu(oud), p.zijn), tabel=tabel)
+            tekst="%s heeft %s op %s betaalrekening. In de tabel zie je wat er deze week bijkomt en afgaat." % (p.n, eu(oud), p.zijn), tabel=tabel)
 
 
 def saldo2(b):
@@ -240,7 +240,7 @@ def saldo2(b):
                  [keuze("Het saldo is", ["gestegen", "gedaald"], 0 if verschil > 0 else 1), num(abs(verschil), "Verschil", abs_=True)],
                  ["Bij − af = %s − %s = %s" % (g(sum(bij), 2), g(sum(af), 2), eu(verschil)),
                   "Het saldo is %s %s." % (eu(abs(verschil)), "gestegen" if verschil > 0 else "gedaald")])],
-            tekst="Op vrijdag staat er %s op de betaalrekening van %s. In de tabel zie je wat er die week bij kwam en af ging." % (eu(nieuw), p.n),
+            tekst="Op vrijdag staat er %s op de betaalrekening van %s. In de tabel zie je wat er die week bijkwam en afging." % (eu(nieuw), p.n),
             tabel=[["Omschrijving", "Bij", "Af"]] + rijen)
 
 

@@ -234,6 +234,12 @@ class Bank:
                     if f["type"] == "open":
                         n += 1
                         f["nr"] = "%s-%d" % (q["id"], n)
+        # rek: rekenonderwerp (voor "Alleen rekenen" / "Alleen theorie" in de toets op maat). Niet opgegeven: minstens de helft van de vragen heeft een rekenveld.
+        for o in self.ond:
+            if "rek" not in o:
+                qs = [q for q in self.vragen if q["ond"] == o["id"]]
+                num = [q for q in qs if any(f["type"] == "num" for d in q.get("delen", []) for f in d["velden"])]
+                o["rek"] = bool(qs) and 2 * len(num) >= len(qs)
         data = dict(map=self.map, hoofdstuk=self.hoofdstuk, titel=self.titel, pars=self.pars, onderwerpen=self.ond, vragen=self.vragen)
         json.dump(data, open(uit, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
         t = self.telling()
