@@ -200,6 +200,14 @@ body.ovz-open .tnav{display:none}
   .tkant{grid-column:1/-1;justify-content:space-between;flex-direction:row-reverse;margin-top:6px}.pk .go{flex:1;justify-content:center}.tcijfer{width:44px;height:44px;font-size:15px}
   .tpers.mijn{flex-direction:column;align-items:stretch}.tpers .go{justify-content:center}
   .tnav .btn{min-width:0;padding:10px 14px}.tovz-knop .btn{flex:1 1 100%}}
+/* tekstkleuren met genoeg contrast in licht en donker (12 dec 2026) */
+:root{--berry-t:#c2484d;--bad-t:#c0392b;--ok-t:#1d8a5a;--teal-t:#2f8f86}
+:root[data-theme=dark]{--berry-t:#ff8d90;--bad-t:#ff8a80;--ok-t:#6fd39b;--teal-t:#5cc4b9}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--berry-t:#ff8d90;--bad-t:#ff8a80;--ok-t:#6fd39b;--teal-t:#5cc4b9}}
+.eyebrow,.pk .go,.q .n,.tnu,.tster,.tbezig,#tpm{color:var(--berry-t)}
+.bar .t.low,.grade.bad,.leeg,.tbfout{color:var(--bad-t)}
+.pk.af .tnr,.tcijfer{color:var(--ok-t)}
+.tbcnt,.tbo em{color:var(--teal-t)}
 </style>
 </head>
 <body>
@@ -275,6 +283,7 @@ app.addEventListener("submit",function(e){if(e.target.id!=="tpf")return;e.preven
   fetch(PURL+"data.json").then(function(r){return r.json();}).then(function(d){if(d&&d.leerlingen&&d.leerlingen[c])ga();else m.textContent="Deze code ken ik niet. Kijk of je hem goed hebt overgenomen, of vraag meneer Boersen.";}).catch(ga);});
 /* ---------- één vraag tegelijk: Vorige, Volgende en een overzicht van alle vragen met Inleveren ---------- */
 function pqs(){return [].slice.call(app.querySelectorAll(".card.q"));}
+function pOpen(){return pqs().filter(function(c){return pAf(c)!=="af";}).length;}
 function pAf(c){var v=[].slice.call(c.querySelectorAll("input.num,textarea[data-o]")),g=[].slice.call(c.querySelectorAll(".opts,.stepper")),n=v.length+g.length,
   k=v.filter(function(x){return x.value.trim();}).length+g.filter(function(x){return x.querySelector('[aria-checked=true],[aria-pressed=true]');}).length;
   return !n||k===n?"af":k?"half":"";}
@@ -293,7 +302,7 @@ function pOvz(){var qs=pqs(),o=document.getElementById("tovz"),m=missing(),cur0=
   qs.forEach(function(c){c.classList.remove("toon");});var u=document.querySelector(".tuitleg");if(u)u.hidden=true;
   var d=document.getElementById("tdeel");if(d)d.textContent="Overzicht";document.body.classList.add("ovz-open");
   o.querySelector(".tovz-grid").innerHTML=qs.map(function(c,j){var s=pAf(c);return '<button type="button" class="tq '+s+(j===cur0?" hier":"")+'" data-pq="'+j+'" aria-label="Vraag '+(j+1)+(s==="af"?", beantwoord":s==="half"?", half beantwoord":", nog niet beantwoord")+'">'+(j+1)+'</button>';}).join("");
-  o.querySelector(".tovz-st").textContent=m?"Je hebt nog "+m+" antwoord"+(m>1?"en":"")+" open. Tik op een vraag om hem te maken.":"Je hebt alles beantwoord. Kijk het nog eens na, of lever in.";
+  var vn=pOpen();o.querySelector(".tovz-st").textContent=m?(vn?"Nog niet af: "+vn+" van de "+qs.length+" vragen. Tik op een vraag om hem te maken.":"Er staat nog een antwoord open. Tik op een vraag om hem na te kijken."):"Je hebt alles beantwoord. Kijk het nog eens na, of lever in.";
   o.hidden=false;window.scrollTo(0,0);o.focus({preventScroll:true});}
 app.addEventListener("click",function(e){if(!cur||!st[cur]||st[cur].done)return;
   var t=e.target.closest("#pv,#pvo,#pnr,[data-pq],#pterug");if(!t)return;var p=+st[cur].pos||0;
@@ -303,7 +312,7 @@ app.addEventListener("click",function(e){
   var o=e.target.closest(".opt");if(o&&!o.disabled){var q=+o.dataset.q;st[cur].mc[q]=+o.dataset.i;save();
     o.parentNode.querySelectorAll(".opt").forEach(function(x){x.setAttribute("aria-checked",x===o?"true":"false");});prog();return;}
   if(e.target.closest("#home")){home();return;}
-  if(e.target.closest("#hand")){var miss=missing();if(!miss||confirm("Je hebt nog "+miss+" antwoord"+(miss>1?"en":"")+" open. Toch inleveren?"))finish();return;}
+  if(e.target.closest("#hand")){var miss=missing();if(!miss||confirm((pqs().length&&pOpen()?"Nog niet af: "+pOpen()+" van de "+pqs().length+" vragen. Toch inleveren?":"Er staat nog een antwoord open. Toch inleveren?")))finish();return;}
   if(e.target.closest("#again")){if(confirm("Opnieuw beginnen? Je antwoorden en cijfer van deze toets worden gewist."))start(cur,true);return;}
   var rt=e.target.closest("[data-retry]");if(rt){delete st[cur].ai[rt.dataset.retry];save();result();return;}
   var bt=e.target.closest("[data-beter]");if(bt){var nr=bt.dataset.beter,b=(st[cur].beter||{})[nr],box=document.getElementById("be-"+nr);

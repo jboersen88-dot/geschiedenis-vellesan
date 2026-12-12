@@ -1,3 +1,12 @@
+## 2026-12-12 · Alle oefentoetsen economie: beter leesbaar in donker, duidelijke melding bij inleveren
+
+- **Wat**: een UX-agent (Sonnet) liep als leerling door SE 3.13 (SE-pagina, oefentoets, toets op maat, Oefenlab) op 820 px (licht) en 375 px (donker). Twee fouten zaten in alle oefentoetsen van economie (`bouw-toets.py`), dus die zijn overal verbeterd:
+  - **Donker**: kleine gekleurde tekst ("OPGAVE 1 · 5 PUNTEN", "OEFENTOETS", het cijfer, "Nog oefenen") had maar ongeveer 3:1 contrast op de donkere achtergrond. In donker zijn die nu lichter (koraal `#ff8d90`, lichtrood, lichtgroen, licht-teal). In licht verandert niets.
+  - **Overzicht en inleveren**: de melding telde antwoordvakken ("Je hebt nog 44 antwoorden open" bij een toets van 10 vragen). Nu: "Nog niet af: 3 van de 10 vragen."
+- **Bekeken en zo gelaten**: de uitleg boven de toets staat al alleen bij vraag 1; meerdere stellingen in één opgave horen bij die opgave; de knoppen naar de oefentoetsen op de SE-pagina zijn snelkoppelingen; eerst de oefentoetsen en daaronder de toets op maat is de wens van de docent.
+
+Getest: `bouw-toets.py` voor alle 28 toetsen (alleen deze twee dingen veranderd); de drie checks op 0; alle 28 toetsen geopend op 375 px (donker): overzicht en melding kloppen, geen horizontaal scrollen, geen JS-fouten; oefentoetsen en toets op maat van H3 ingevuld met de sleutel (375 licht, 820 donker): nergens "fout"; gemeten tekstkleur: donker `#ff8d90`, licht `#c2484d`.
+
 ## 2026-12-12 · H3: taalcontrole van de leeromgeving en het Oefenlab
 
 - **Wat**: een taal-agent (Sonnet) las alle teksten van H3 die leerlingen zien in de leeromgeving en het Oefenlab: paragrafen, leerdoelen, Check jezelf, begrippen, quiz, sorteren, filmpjes en de tips bij de toets op maat. De rekensommen en voorbeelden klopten. Verbeterd:
