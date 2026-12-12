@@ -10,7 +10,7 @@ mc_a = mc(33, [
  ("Een bakker geeft de kapper elke week brood. In ruil knipt de kapper zijn haar. Wat is dit?", ["Directe ruil", "Indirecte ruil", "Giraal betalen", "Koop op afbetaling"], "Er komt geen geld aan te pas."),
  ("Fleur betaalt in de kantine met haar telefoon. Met welk geld betaalt zij?", ["Giraal geld", "Chartaal geld", "Vreemd geld", "Geleend geld"], "Het geld gaat van haar betaalrekening af."),
  ("Op het rekeningoverzicht van Tim staat −€32,10. Wat klopt?", ["Tim heeft een debetsaldo", "Tim heeft een creditsaldo", "Tim heeft een spaardeposito", "Tim heeft een hypotheek"], "Een negatief saldo is een debetsaldo: Tim staat rood."),
- ("Welk geld hoort níét bij het girale geld?", ["Geld op je spaarrekening", "Geld op je betaalrekening", "Geld op een lopende rekening", "Geld dat je online overmaakt"], "Giraal geld is geld op een betaalrekening (lopende rekening). Met geld op een spaarrekening kun je niet direct betalen."),
+ ("Welk geld hoort níét bij het girale geld?", ["Geld op je spaarrekening", "Geld waarmee je pint", "Geld op een lopende rekening", "Geld dat je online overmaakt"], "Giraal geld is geld op een betaalrekening (lopende rekening). Met geld op een spaarrekening kun je niet direct betalen."),
  ("Oma zet €8.000 op de bank. Zij kan het geld drie jaar niet opnemen. Zij krijgt elk jaar hetzelfde percentage. Wat heeft oma?", ["Een spaardeposito", "Een spaarrekening", "Een doorlopend krediet", "Een pakket aandelen"], "Bij een spaardeposito staat het geld een afgesproken tijd vast, tegen een vaste rente. Van een spaarrekening kun je je geld altijd opnemen."),
  ("Kim spaart voor een reis naar Spanje. Welk spaarmotief is dat?", ["Sparen voor een doel", "Sparen uit voorzorg", "Sparen voor de rente", "Sparen voor dividend"], "Zij weet waarvoor zij spaart."),
  ("De rente is 2,4%. Met welke groeifactor reken je bij samengestelde rente?", ["1,024", "1,24", "0,024", "2,4"], "(2,4 : 100) + 1 = 1,024."),
@@ -29,7 +29,7 @@ rek_a = [
    gf("Beleggen is zonder risico.", False)],
    ["Bankbiljetten zijn chartaal geld.", "Rente op rente is samengestelde rente.", "Bij beleggen kan je inleg minder waard worden."])]),
  opgave(2, "Geld in het dagelijks leven", [
-   deel("a", "Kies bij elke situatie de juiste geldfunctie.", [keuze("Je rekent een ijsje af", FUNC, 0), keuze("Je kijkt welke fiets het goedkoopst is", FUNC, 1), keuze("Je bewaart geld voor je rijbewijs", FUNC, 2), keuze("Je rekent uit hoeveel korting je krijgt", FUNC, 1)], "Betalen is ruilen. Waarde uitdrukken in geld is rekenen. Bewaren voor later is sparen."),
+   deel("a", "Kies bij elke situatie de juiste geldfunctie.", [keuze("Je betaalt een ijsje", FUNC, 0), keuze("Je kijkt welke fiets het goedkoopst is", FUNC, 1), keuze("Je bewaart geld voor je rijbewijs", FUNC, 2), keuze("Je ziet dat een jas €60 kost", FUNC, 1)], "Betalen is ruilen. Waarde uitdrukken in geld is rekenen. Bewaren voor later is sparen."),
    deel("b", "Kies bij elk voorbeeld de juiste soort geld.", [keuze("Een briefje van €20", GELD, 0), keuze("Het saldo op je betaalrekening", GELD, 1), keuze("Muntgeld in een spaarpot", GELD, 0)], "Chartaal geld is contant geld. Giraal geld staat op een betaalrekening."),
   ]),
  opgave(3, "De rekening van Jip", [
@@ -48,20 +48,20 @@ rek_a = [
  opgave(5, "Lenen voor een scooter", [
    deel("a", "Bereken hoeveel Roos in totaal terugbetaalt.", [num(2604, "Totaal terugbetaald", "€", tol=0.005)], "24 × 108,50 = €2.604"),
    deel("b", "Bereken de kredietkosten.", [num(204, "Kredietkosten", "€", tol=0.005)], "Kredietkosten = (termijnbedrag × aantal termijnen) − krediet = 2.604 − 2.400 = €204"),
-   deel("c", "Bereken hoeveel procent de kredietkosten zijn van het geleende bedrag. Rond af op 1 decimaal.", [num(8.5, "Kredietkosten", "%")], "(kredietkosten : krediet) × 100 = (204 : 2.400) × 100 = 8,5%"),
+   deel("c", "Bereken hoeveel procent de kredietkosten zijn van het geleende bedrag. Rond af op 1 decimaal.", [num(8.5, "Kredietkosten in procenten", "%")], "(kredietkosten : krediet) × 100 = (204 : 2.400) × 100 = 8,5%"),
    deel("d", "Welke vorm van krediet heeft Roos?", [keuze("Roos heeft een", ["Persoonlijke lening", "Doorlopend krediet", "Hypothecaire lening"], 0)], "Zij krijgt het bedrag in één keer en betaalt het in een vast aantal maanden terug."),
    deel("e", "Roos kan de lening ook in 36 maanden terugbetalen. Wat gebeurt er dan met de kredietkosten? Leg uit waarom. Je hoeft niets uit te rekenen.", [open_("5e", "Roos kan de lening ook in 36 maanden terugbetalen. Wat gebeurt er dan met de kredietkosten? Leg uit waarom. Je hoeft niets uit te rekenen.", "Langere looptijd", "De kredietkosten worden hoger, want Roos betaalt dan langer rente.", ["de kredietkosten worden hoger", "zij betaalt langer rente"])], "Hoe langer de looptijd, hoe meer rente je betaalt."),
   ], tekst="Roos leent €2.400 voor een scooter. Zij krijgt het hele bedrag in één keer. Zij betaalt 24 maanden lang €108,50 per maand terug."),
  opgave(6, "Aandelen en vreemd geld", [
    deel("a", "Bereken de winst van Bas in euro's.", [num(67.5, "Winst", "€", tol=0.005)], "(verkoopprijs − aankoopprijs) × aantal aandelen = (21,10 − 18,40) × 25 = €67,50"),
-   deel("b", "Bereken hoeveel procent winst dat is van zijn inleg: het bedrag dat hij voor de aandelen betaalde. Rond af op 1 decimaal.", [num(14.7, "Winst", "%")], "Inleg: 25 × 18,40 = €460. (67,50 : 460) × 100 = 14,7%"),
+   deel("b", "Bereken hoeveel procent winst dat is van zijn inleg: het bedrag dat hij voor de aandelen betaalde. Rond af op 1 decimaal.", [num(14.7, "Winst in procenten", "%")], "Inleg: 25 × 18,40 = €460. (67,50 : 460) × 100 = 14,7%"),
    deel("c", "Bas had zijn geld ook op een spaarrekening kunnen zetten. Noem een nadeel van beleggen tegenover sparen.", [open_("6c", "Bas had zijn geld ook op een spaarrekening kunnen zetten. Noem een nadeel van beleggen tegenover sparen.", "Nadeel van beleggen", "Bij beleggen loop je risico: de aandelen kunnen minder waard worden, zodat je een deel van je inleg kwijt bent.", ["je loopt risico: de koers kan dalen, de inleg kan minder waard worden (ook goed: winst of dividend is niet zeker)"])], "Spaargeld is veilig, de koers van een aandeel kan dalen."),
    deel("d", "Bas gaat naar Zwitserland en wisselt €250. Voor €1 krijgt hij 0,95 Zwitserse frank. Bereken hoeveel frank hij krijgt.", [num(237.5, "Zwitserse frank", "", tol=0.005)], "250 × 0,95 = 237,50 frank"),
    deel("e", "Na de vakantie heeft Bas nog 38 frank over. Hij wisselt ze terug tegen dezelfde koers: €1 = 0,95 frank. De bank rekent geen kosten. Bereken hoeveel euro hij terugkrijgt.", [num(40, "Terug in euro", "€", tol=0.005)], "38 : 0,95 = €40,00"),
   ], tekst="Bas koopt 25 aandelen voor €18,40 per aandeel. Een jaar later verkoopt hij ze voor €21,10 per aandeel."),
  opgave(7, "De bank in het midden", [
    deel("a", "Kies bij elke situatie: is dit aanbod van geld of vraag naar geld bij de bank?", [keuze("Een gezin zet €5.000 op een spaarrekening", ["Aanbod van geld", "Vraag naar geld"], 0), keuze("Een bakker leent geld voor een nieuwe oven", ["Aanbod van geld", "Vraag naar geld"], 1), keuze("Een voetbalclub zet €2.000 op een spaarrekening", ["Aanbod van geld", "Vraag naar geld"], 0)], "Spaarders bieden geld aan. Leners vragen geld."),
-   deel("b", "Leg uit hoe een bank geld verdient aan sparen en lenen. Welke rente is hoger: die voor spaarders of die voor leners? En voor wie is het verschil?", [open_("7b", "Leg uit hoe een bank geld verdient aan sparen en lenen. Welke rente is hoger: die voor spaarders of die voor leners? En voor wie is het verschil?", "Verdienen aan rente", "De bank leent het spaargeld uit. Leners betalen een hogere rente dan spaarders krijgen. Het verschil is voor de bank.", ["leners betalen meer rente dan spaarders krijgen", "het verschil in rente is voor de bank"])], "Lage rente voor spaarders, hogere rente voor leners."),
+   deel("b", "Leg uit hoe een bank geld verdient aan sparen en lenen. Zeg welke rente hoger is: die voor spaarders of die voor leners. Zeg ook wie het verschil in rente krijgt.", [open_("7b", "Leg uit hoe een bank geld verdient aan sparen en lenen. Zeg welke rente hoger is: die voor spaarders of die voor leners. Zeg ook wie het verschil in rente krijgt.", "Verdienen aan rente", "De bank leent het spaargeld uit. Leners betalen een hogere rente dan spaarders krijgen. Het verschil is voor de bank.", ["leners betalen meer rente dan spaarders krijgen", "het verschil in rente is voor de bank"])], "Lage rente voor spaarders, hogere rente voor leners."),
   ]),
 ]
 
@@ -135,7 +135,7 @@ ONDERWERPEN = {
  "geld": dict(t="Ruilen, geldfuncties en soorten geld", par="3.1", tip="Leer directe en indirecte ruil, de drie geldfuncties en het verschil tussen chartaal en giraal geld. Oefen de begrippen van 3.1 in het Oefenlab."),
  "saldo": dict(t="Saldo berekenen", par="3.1", tip="Nieuw saldo = oud saldo + bij − af. Oefen ook het terugrekenen naar het oude saldo in de Rekentrainer. Een negatief saldo is een debetsaldo."),
  "sparen": dict(t="Sparen en spaarmotieven", par="3.2", tip="Leer de drie spaarmotieven en het verschil tussen een spaarrekening en een spaardeposito. Kijk de dia's van 3.2 nog eens."),
- "rente": dict(t="Rente berekenen", par="3.2", tip="Enkelvoudige rente: elk jaar hetzelfde bedrag. Samengestelde rente: begingetal × (groeifactor ^ aantal jaren). Oefen beide in de Rekentrainer."),
+ "rente": dict(t="Rente berekenen", par="3.2", tip="Enkelvoudige rente: elk jaar hetzelfde bedrag. Samengestelde rente: beginbedrag × (groeifactor ^ aantal jaren). Oefen beide in de Rekentrainer."),
  "lenen": dict(t="Lenen en kredietkosten", par="3.3", tip="Kredietkosten = (termijnbedrag × aantal termijnen) − krediet. Leer ook de vormen van krediet. Oefen 3.3 in de Rekentrainer."),
  "bank": dict(t="De bank, beleggen en vreemd geld", par="3.4", tip="Leer vraag en aanbod van geld, aandelen en dividend. Oefen het wisselen: euro's × koers, en terug: vreemd geld : koers."),
 }
@@ -182,7 +182,7 @@ rek_1 = [
  op(5, "Waarom sparen zij?", "sparen", [
    deel("", "Kies bij elke persoon het juiste spaarmotief.", [
      keuze("Ayoub spaart voor een scooter", MOTIEF, 0),
-     keuze("Lotte houdt geld achter de hand voor als haar fiets kapotgaat", MOTIEF, 1),
+     keuze("Lotte zet geld opzij voor als haar fiets kapotgaat", MOTIEF, 1),
      keuze("Bram zet geld op de bank, want dan wordt het vanzelf meer", MOTIEF, 2),
      keuze("Fenna spaart voor haar rijbewijs", MOTIEF, 0),
      keuze("Daan spaart voor als zijn telefoon onverwacht stukgaat", MOTIEF, 1)],
@@ -199,7 +199,7 @@ rek_1 = [
    deel("a", "Welke groeifactor hoort bij 3% rente?", [num(1.03, "Groeifactor", "", tol=0.0001)], "(3 : 100) + 1 = 1,03"),
    deel("b", "Bereken hoeveel geld er na 2 jaar op de rekening van Jesse staat. Rond af op 2 decimalen.", [
      ber("1-7b", "Jesse zet €1.500 op een spaarrekening met 3% samengestelde rente per jaar. Bereken hoeveel geld er na 2 jaar op de rekening staat.", "1.500 × (1,03 ^ 2) = 1.591,35 (ook goed: 1.500 × 1,03 × 1,03)"),
-     num(r1_s2, "Eindbedrag", "€", tol=0.005)], "begingetal × (groeifactor ^ aantal jaren) = 1.500 × (1,03 ^ 2) = " + eu(r1_s2)),
+     num(r1_s2, "Eindbedrag", "€", tol=0.005)], "beginbedrag × (groeifactor ^ aantal jaren) = 1.500 × (1,03 ^ 2) = " + eu(r1_s2)),
   ], tekst="Jesse zet €1.500 op een spaarrekening. Hij krijgt 3% samengestelde rente per jaar: de rente komt elk jaar bij zijn spaargeld."),
  op(8, "Lenen voor een laptop", "lenen", [
    deel("a", "Zoek in de tabel het termijnbedrag per maand voor Iris.", [num(r1_term, "Termijnbedrag", "€", tol=0.005)], "Rij €2.000, kolom 24 maanden: €90,45."),
@@ -207,7 +207,7 @@ rek_1 = [
      ber("1-8b", "Iris leent €2.000 en betaalt 24 maanden lang €90,45 per maand. Bereken hoeveel zij in totaal terugbetaalt.", "24 × 90,45 = 2.170,80"),
      num(r1_tot, "Totaal terugbetaald", "€", tol=0.005)], "termijnbedrag × aantal termijnen = 90,45 × 24 = " + eu(r1_tot)),
    deel("c", "Bereken de kredietkosten. Gebruik je antwoord van vraag b.", [num(r1_kk, "Kredietkosten", "€", tol=0.005)], "Kredietkosten = totaal terugbetaald − krediet = 2.170,80 − 2.000 = " + eu(r1_kk)),
-   deel("d", "Iris betaalt elke maand een deel van de lening terug. Hoe heet dat terugbetalen?", [keuze("Dat heet", ["Aflossen", "Beleggen", "Sparen", "Lenen"], 0)], "Aflossen is het terugbetalen van (een deel van) het geleende bedrag."),
+   deel("d", "Iris betaalt elke maand een deel van de lening terug. Hoe heet het terugbetalen van een lening?", [keuze("Dat heet", ["Aflossen", "Beleggen", "Sparen", "Lenen"], 0)], "Aflossen is het terugbetalen van (een deel van) het geleende bedrag."),
   ], tekst="Iris leent €2.000 voor een laptop. Zij betaalt de lening in 24 maanden terug. De bank gebruikt deze tabel met het termijnbedrag per maand.",
   tabel=[["Krediet", "12 maanden", "24 maanden", "36 maanden"], ["€1.000", "€86,99", "€45,23", "€31,34"], ["€2.000", "€173,98", "€90,45", "€62,67"], ["€3.000", "€260,97", "€135,68", "€94,01"]]),
  op(9, "Sparen en lenen bij de bank", "bank", [
@@ -256,7 +256,7 @@ rek_2 = [
      keuze("De fiets kost in de winkel €350", FUNC, 1),
      keuze("Zijn zus bewaart haar zakgeld in een spaarpot", FUNC, 2)],
      ["Prijzen vergelijken of zien wat iets in euro's kost: rekenmiddel.", "Betalen: ruilmiddel.", "Bewaren voor later: spaarmiddel."]),
-   deel("b", "Mila ruilt haar boek tegen de oortjes van Sophie. Is dit directe of indirecte ruil? Leg uit waarom.", [open_("2-2b", "Mila ruilt haar boek tegen de oortjes van een vriendin. Er komt geen geld aan te pas. Is dit directe of indirecte ruil? Leg uit waarom.", "Directe of indirecte ruil, met uitleg", "Directe ruil. Mila ruilt een product direct tegen een ander product. Er wordt geen geld gebruikt.", ["directe ruil", "uitleg: product tegen product, zonder geld"])], "Directe ruil: product tegen product, zonder geld ertussen."),
+   deel("b", "Is de ruil tussen Mila en Sophie directe of indirecte ruil? Leg uit waarom.", [open_("2-2b", "Mila ruilt haar boek tegen de oortjes van een vriendin. Er komt geen geld aan te pas. Is dit directe of indirecte ruil? Leg uit waarom.", "Directe of indirecte ruil, met uitleg", "Directe ruil. Mila ruilt een product direct tegen een ander product. Er wordt geen geld gebruikt.", ["directe ruil", "uitleg: product tegen product, zonder geld"])], "Directe ruil: product tegen product, zonder geld ertussen."),
   ], tekst="Jip loopt door de stad. Bij de ene pizzeria kost een pizza €9,50, bij de andere €11,00. Hij ziet meteen welke goedkoper is. Hij koopt de pizza van €9,50 en betaalt met zijn pinpas. Wat hij overhoudt van zijn loon, zet hij opzij voor een nieuwe fiets. In de winkel kost die fiets €350. Zijn zus bewaart haar zakgeld in een spaarpot. Zijn vriendin Mila ruilt haar boek tegen de oortjes van Sophie."),
  op(3, "Vul het ontbrekende bedrag in", "saldo", [
    deel("a", "Bereken het nieuwe saldo in rij a.", [num(r2_a, "Nieuw saldo", "€", tol=0.005)], "1.284,56 + 312,90 − 457,38 = " + eu(r2_a)),
@@ -267,7 +267,7 @@ rek_2 = [
  op(4, "Sparen bij de bank", "sparen", [
    deel("a", "Kies bij elke persoon het juiste spaarmotief.", [
      keuze("Kim legt geld opzij voor een reis naar Spanje", MOTIEF, 0),
-     keuze("Ravi wil een buffer voor als de wasmachine stukgaat", MOTIEF, 1),
+     keuze("Ravi zet geld opzij voor als de wasmachine stukgaat", MOTIEF, 1),
      keuze("Opa heeft het geld niet nodig en wil dat het groeit", MOTIEF, 2),
      keuze("Julia spaart elke maand €30 voor een laptop", MOTIEF, 0),
      keuze("Finn wil geld hebben voor een onverwachte rekening", MOTIEF, 1)],
@@ -286,7 +286,7 @@ rek_2 = [
    deel("a", "Bereken de groeifactor.", [num(1.026, "Groeifactor", "", tol=0.0001)], "(2,6 : 100) + 1 = 1,026"),
    deel("b", "Bereken hoeveel geld er na 8 jaar op de rekening staat. Rond af op 2 decimalen.", [
      ber("2-6b", "Mees zet €4.250 op een spaarrekening met 2,6% samengestelde rente per jaar. Bereken hoeveel geld er na 8 jaar op de rekening staat.", "4.250 × (1,026 ^ 8) = 5.218,77"),
-     num(r2_eind, "Eindbedrag", "€", tol=0.01)], "begingetal × (groeifactor ^ aantal jaren) = 4.250 × (1,026 ^ 8) = " + eu(r2_eind)),
+     num(r2_eind, "Eindbedrag", "€", tol=0.01)], "beginbedrag × (groeifactor ^ aantal jaren) = 4.250 × (1,026 ^ 8) = " + eu(r2_eind)),
    deel("c", "Bereken hoeveel euro rente Mees in 8 jaar heeft gekregen.", [num(r2_rente, "Rente in 8 jaar", "€", tol=0.01)], "5.218,77 − 4.250 = " + eu(r2_rente)),
    deel("d", "Bereken hoeveel procent die rente is van het bedrag dat Mees op de rekening zette. Rond af op 1 decimaal.", [
      form("2-6f", F_DEEL, "Je berekent hoeveel procent een deel is van een geheel."),
@@ -294,7 +294,7 @@ rek_2 = [
      num(r2_p, "Rente in procenten", "%")], [F_DEEL, "(968,77 : 4.250) × 100 = " + g(r2_p, 1) + "%"]),
   ], tekst="Mees zet €4.250 op een spaarrekening. Hij krijgt 2,6% samengestelde rente per jaar en laat het geld 8 jaar staan. Rond tussendoor niet af."),
  op(7, "Rente en inflatie", "sparen", [
-   deel("", "De spaarrente is 1,5%. De inflatie is 3%. Wordt de koopkracht van je spaargeld groter of kleiner? Leg uit met de twee percentages.", [open_("2-7", "De spaarrente is 1,5%. De inflatie is 3%. Wordt de koopkracht van je spaargeld groter of kleiner? Leg uit met de twee percentages.", "Uitleg", "De prijzen stijgen harder dan je spaargeld groeit. Je kunt met je spaargeld minder kopen. De koopkracht van je spaargeld daalt.", ["de prijzen stijgen harder dan het spaargeld groeit (inflatie hoger dan de rente)", "de koopkracht daalt: je kunt minder kopen met je spaargeld"])], "De prijzen stijgen met 3%, je spaargeld groeit maar 1,5%. De koopkracht van je spaargeld daalt.")]),
+   deel("", "De spaarrente is 1,5%. De inflatie is 3%. Wordt de koopkracht van je spaargeld groter of kleiner? Leg uit met de twee percentages.", [open_("2-7", "De spaarrente is 1,5%. De inflatie is 3%. Wordt de koopkracht van je spaargeld groter of kleiner? Leg uit met de twee percentages.", "Uitleg", "Kleiner. De prijzen stijgen met 3%, maar je spaargeld groeit maar met 1,5%. Je kunt met je spaargeld minder kopen: de koopkracht daalt.", ["de prijzen stijgen harder dan het spaargeld groeit (inflatie hoger dan de rente)", "de koopkracht daalt: je kunt minder kopen met je spaargeld"])], "De prijzen stijgen met 3%, je spaargeld groeit maar 1,5%. De koopkracht van je spaargeld daalt.")]),
  op(8, "Lenen voor een auto", "lenen", [
    deel("a", "Zoek in de tabel het termijnbedrag bij 36 maanden en bij 60 maanden.", [num(r2_t36, "Termijnbedrag 36 maanden", "€", tol=0.005), num(r2_t60, "Termijnbedrag 60 maanden", "€", tol=0.005)], "Rij €7.500: 36 maanden = €235,02 en 60 maanden = €152,07."),
    deel("b", "Bereken de kredietkosten bij 36 maanden.", [
@@ -310,7 +310,7 @@ rek_2 = [
   tabel=[["Krediet", "36 maanden", "48 maanden", "60 maanden"], ["€5.000", "€156,68", "€122,06", "€101,38"], ["€7.500", "€235,02", "€183,10", "€152,07"], ["€10.000", "€313,36", "€244,13", "€202,76"]]),
  op(9, "Welke vorm van krediet?", "lenen", [
    deel("", "Kies bij elke situatie de juiste vorm van krediet.", [
-     keuze("Tessa leent €4.000 bij de bank. Zij krijgt het in één keer en betaalt 36 vaste termijnen", KRED, 0),
+     keuze("Tessa leent €4.000 bij de bank. Zij krijgt het in één keer en betaalt het terug in 36 vaste termijnen", KRED, 0),
      keuze("Familie Visser leent geld om een huis te kopen", KRED, 2),
      keuze("Joris koopt een tv en betaalt de winkel in 12 termijnen", KRED, 3),
      keuze("Emma mag tot €5.000 opnemen en wat zij aflost opnieuw opnemen", KRED, 1),
@@ -346,7 +346,7 @@ assert (r3_d, r3_rest, r3_eur) == (636.0, 88.0, 80.0), (r3_d, r3_rest, r3_eur)
 rek_3 = [
  op(1, "Goed of fout?", "geld", [deel("", "Goed of fout?", [
    gf("Als je contant geld op je betaalrekening stort, wordt je chartale geld minder en je girale geld meer.", True),
-   gf("Een debetsaldo betekent dat je geld tegoed hebt van de bank.", False),
+   gf("Een debetsaldo betekent dat je geld op je rekening hebt.", False),
    gf("Is de inflatie hoger dan de spaarrente, dan daalt de koopkracht van je spaargeld.", True),
    gf("Bij een doorlopend krediet krijg je het hele bedrag in één keer en mag je niets opnieuw opnemen.", False),
    gf("Wissel je vreemd geld terug naar euro's, dan verkoop jij vreemd geld aan de bank.", True)],
@@ -355,15 +355,15 @@ rek_3 = [
    deel("a", "Kies bij elk voorbeeld de juiste soort geld.", [
      keuze("Het briefje van €20 dat opa op de toonbank legt", SOORT, 0),
      keuze("Het bedrag dat een klant bij de kapper pint", SOORT, 1),
-     keuze("De €1.200 op de spaarrekening van de kapper", SOORT, 2),
+     keuze("De €1.200 op de spaarrekening van de kapsalon", SOORT, 2),
      keuze("De munten die vorig jaar nog in de kassa lagen", SOORT, 0),
      keuze("Het bedrag dat de kapper via de bank-app overmaakt", SOORT, 1),
      keuze("Het saldo op de betaalrekening van de kapsalon", SOORT, 1)],
      ["Chartaal geld: munten en bankbiljetten.", "Giraal geld: geld op een betaalrekening, bijvoorbeeld bij pinnen en overmaken.", "Geld op een spaarrekening is geen giraal geld."]),
    deel("b", "Noem één voordeel en één nadeel van alleen pinnen voor de kapper. Gebruik de tekst.", [open_("3-2b", "Een kapper neemt alleen nog pinbetalingen aan. Hij hoeft geen geld meer te tellen en naar de bank te brengen, en er ligt geen geld in de zaak dat gestolen kan worden. Een oudere klant betaalt liever contant. Vorige maand was er een storing en kon niemand betalen. Noem een voordeel van alleen pinnen voor de kapper en noem een nadeel van alleen pinnen.", "Een voordeel en een nadeel", "Voordeel: de kapper hoeft geen geld te tellen en weg te brengen, of er is minder kans op diefstal. Nadeel: bij een storing kan niemand betalen, of niet iedereen kan of wil pinnen.", ["voordeel voor de kapper: geen geld tellen en wegbrengen, of minder kans op diefstal", "nadeel: bij een storing kan niemand betalen, of niet iedere klant kan of wil pinnen"])], ["Voordeel: geen geld tellen en wegbrengen, minder kans op diefstal.", "Nadeel: bij een storing kan niemand betalen. Niet iedereen wil pinnen."]),
-  ], tekst="Kapsalon Knip neemt alleen nog pinbetalingen aan. De kapper zegt: \"Ik hoef 's avonds geen geld meer te tellen en naar de bank te brengen. En er ligt geen geld meer in de zaak dat gestolen kan worden.\" Opa Henk betaalt liever contant. Vorige maand was er een storing. Een uur lang kon niemand betalen."),
+  ], tekst="Kapsalon Knip neemt alleen nog pinbetalingen aan. De kapper zegt: \"Ik hoef 's avonds geen geld meer te tellen en naar de bank te brengen. En er ligt geen geld meer in de zaak dat gestolen kan worden.\" Opa Henk betaalt liever contant. Vorige maand was er een storing bij het pinnen. Een uur lang kon niemand betalen."),
  op(3, "Het bankafschrift van Mila", "saldo", [
-   deel("a", "Bereken het totaal van de bijschrijvingen en het totaal van de afschrijvingen.", [num(r3_bij, "Totaal bij", "€", tol=0.005), num(r3_af, "Totaal af", "€", tol=0.005)], ["Bij: 540,25 + 24,95 = " + eu(r3_bij), "Af: 18,50 + 12,99 + 63,47 + 35,00 = " + eu(r3_af)]),
+   deel("a", "Bereken het totaal van de bijschrijvingen. Bereken ook het totaal van de afschrijvingen.", [num(r3_bij, "Totaal bij", "€", tol=0.005), num(r3_af, "Totaal af", "€", tol=0.005)], ["Bij: 540,25 + 24,95 = " + eu(r3_bij), "Af: 18,50 + 12,99 + 63,47 + 35,00 = " + eu(r3_af)]),
    deel("b", "Mila stond rood vlak voordat haar loon op 25 oktober binnenkwam. Bereken hoeveel euro zij toen rood stond. Vul het bedrag in zonder minteken.", [dict(num(-r3_oud, "Rood vóór het loon", "€", tol=0.005), abs=True)], ["Oud saldo = nieuw saldo − bij + af", "96,30 − 565,20 + 129,96 = " + eu(r3_oud), "Mila stond " + eu(-r3_oud) + " rood."]),
    deel("c", "Hoe heet het saldo dat Mila had vlak voordat haar loon binnenkwam?", [keuze("Het saldo was een", ["Creditsaldo", "Debetsaldo"], 1)], "Het saldo was negatief: Mila stond rood. Dat is een debetsaldo."),
   ], tekst="Mila is 19 jaar. Zij kijkt op 31 oktober in haar bank-app. Haar saldo is dan €96,30. Dit zijn de bij- en afschrijvingen vanaf 25 oktober. Rond af op 2 decimalen.",
@@ -376,7 +376,7 @@ rek_3 = [
      ber("3-4b", "Omar zet €5.000 op een spaarrekening met 2,7% samengestelde rente per jaar, voor 10 jaar. Bereken hoeveel geld hij na 10 jaar heeft.", "5.000 × (1,027 ^ 10) = 6.526,41"),
      num(r3_o, "Eindbedrag Omar", "€", tol=0.01)], "5.000 × (1,027 ^ 10) = " + eu(r3_o)),
    deel("c", "Wie heeft na 10 jaar het meeste geld? Bereken ook het verschil. Reken met je antwoorden van vraag a en b.", [keuze("Het meeste geld heeft", ["Lisa", "Omar"], 0), num(r3_v, "Verschil", "€", tol=0.02)], "Lisa: 6.600,00 − 6.526,41 = " + eu(r3_v) + " meer."),
-   deel("d", "Omar krijgt elk jaar meer rente dan het jaar ervoor. Lisa krijgt elk jaar hetzelfde bedrag. Leg uit hoe dat komt. Vertel wat er bij Omar gebeurt en wat bij Lisa.", [open_("3-4d", "Lisa krijgt enkelvoudige rente, Omar samengestelde rente. Omar krijgt elk jaar meer rente dan het jaar ervoor. Lisa krijgt elk jaar hetzelfde bedrag. Leg uit hoe dat komt. Vertel wat er bij Omar gebeurt en wat bij Lisa.", "Uitleg over Omar en over Lisa", "Bij Omar komt de rente elk jaar bij het spaargeld. Hij krijgt daarna ook rente over die rente, dus zijn rente wordt elk jaar hoger. Lisa krijgt elk jaar rente over alleen het beginbedrag.", ["Omar: de rente wordt bij het spaargeld opgeteld, hij krijgt rente op rente", "Lisa: zij krijgt elk jaar rente over alleen het beginbedrag"])], "Samengestelde rente is rente op rente. De rente van Omar groeit elk jaar, die van Lisa blijft gelijk."),
+   deel("d", "Omar krijgt elk jaar meer rente dan het jaar ervoor. Lisa krijgt elk jaar hetzelfde bedrag aan rente. Leg uit hoe dat komt. Vertel wat er bij Omar gebeurt en wat bij Lisa.", [open_("3-4d", "Lisa krijgt enkelvoudige rente, Omar samengestelde rente. Omar krijgt elk jaar meer rente dan het jaar ervoor. Lisa krijgt elk jaar hetzelfde bedrag aan rente. Leg uit hoe dat komt. Vertel wat er bij Omar gebeurt en wat bij Lisa.", "Uitleg over Omar en over Lisa", "Bij Omar komt de rente elk jaar bij het spaargeld. Hij krijgt daarna ook rente over die rente, dus zijn rente wordt elk jaar hoger. Lisa krijgt elk jaar rente over alleen het beginbedrag.", ["Omar: de rente wordt bij het spaargeld opgeteld, hij krijgt rente op rente", "Lisa: zij krijgt elk jaar rente over alleen het beginbedrag"])], "Samengestelde rente is rente op rente. De rente van Omar groeit elk jaar, die van Lisa blijft gelijk."),
   ], tekst="Lisa en Omar krijgen allebei €5.000. Lisa zet het geld 10 jaar op een spaardeposito tegen 3,2% enkelvoudige rente per jaar. Omar zet het 10 jaar op een spaarrekening met 2,7% samengestelde rente per jaar. Rond tussendoor niet af."),
  op(5, "Twaalf jaar sparen", "rente", [
    deel("a", "Bereken hoeveel geld er na 12 jaar op de rekening staat. Rond af op 2 decimalen.", [
@@ -406,12 +406,12 @@ rek_3 = [
      keuze("Daan mag tot €3.000 opnemen en afgelost geld opnieuw opnemen", KRED, 1),
      keuze("Eva leent €15.000 bij de bank. Zij krijgt het hele bedrag in één keer en lost het in 5 jaar af", KRED, 0),
      keuze("Sophie koopt een wasmachine en betaalt de winkel in 24 termijnen", KRED, 3),
-     keuze("Familie de Wit koopt een huis. Betaalt de familie de lening niet terug, dan mag de bank het huis verkopen", KRED, 2)],
+     keuze("Familie De Wit leent geld voor een huis. Betaalt de familie niet terug, dan mag de bank het huis verkopen", KRED, 2)],
      ["Persoonlijke lening: bedrag in één keer, vaste looptijd.", "Doorlopend krediet: opnemen tot een maximum.", "Hypothecaire lening: voor een huis, met het huis als onderpand.", "Koop op afbetaling: betalen aan de winkel in termijnen."]),
    deel("b", "De rente op een hypothecaire lening is lager dan op een persoonlijke lening. Leg uit waarom.", [open_("3-7b", "De rente op een hypothecaire lening is lager dan de rente op een persoonlijke lening. Leg uit waarom.", "Uitleg", "Bij een hypothecaire lening is het huis het onderpand. Betaalt de lener niet, dan kan de bank het huis verkopen. De bank loopt minder risico en vraagt daarom minder rente.", ["het huis is het onderpand (de bank kan het huis verkopen als er niet betaald wordt)", "de bank loopt minder risico en vraagt daarom een lagere rente"])], "Het huis is het onderpand. De bank loopt minder risico en vraagt minder rente."),
   ]),
  op(8, "De bank in het midden", "bank", [
-   deel("", "Spaarders krijgen bij een bank 1,5% rente. Leners betalen bij die bank 6% rente. Leg uit hoe de bank geld verdient aan sparen en lenen. Gebruik de twee percentages.", [open_("3-8", "Spaarders krijgen bij een bank 1,5% rente. Leners betalen bij die bank 6% rente. Leg uit hoe de bank geld verdient aan sparen en lenen. Gebruik de twee percentages.", "Uitleg met de twee percentages", "De bank leent het spaargeld van spaarders uit aan leners. Spaarders krijgen 1,5% rente, leners betalen 6% rente. Het verschil in rente is voor de bank.", ["de bank leent spaargeld uit: spaarders krijgen 1,5%, leners betalen 6% (leners betalen meer rente)", "het verschil in rente is voor de bank (daar verdient de bank aan)"])], "Spaarders krijgen 1,5%, leners betalen 6%. Het verschil in rente is voor de bank.")]),
+   deel("", "Spaarders krijgen bij een bank 1,5% rente. Leners betalen bij die bank 6% rente. Leg uit hoe de bank geld verdient aan sparen en lenen. Gebruik de twee percentages. Zeg ook wie het verschil in rente krijgt.", [open_("3-8", "Spaarders krijgen bij een bank 1,5% rente. Leners betalen bij die bank 6% rente. Leg uit hoe de bank geld verdient aan sparen en lenen. Gebruik de twee percentages. Zeg ook wie het verschil in rente krijgt.", "Uitleg met de twee percentages", "De bank leent het spaargeld van spaarders uit aan leners. Spaarders krijgen 1,5% rente, leners betalen 6% rente. Het verschil in rente is voor de bank.", ["de bank leent spaargeld uit: spaarders krijgen 1,5%, leners betalen 6% (leners betalen meer rente)", "het verschil in rente is voor de bank (daar verdient de bank aan)"])], "Spaarders krijgen 1,5%, leners betalen 6%. Het verschil in rente is voor de bank.")]),
  op(9, "Aandelen met dividend", "bank", [
    deel("a", "Ayoub verkoopt zijn aandelen duurder dan hij ze kocht. Die winst heet koerswinst. Bereken de koerswinst van Ayoub in euro's.", [
      ber("3-9a", "Ayoub koopt 60 aandelen voor €18,50 per aandeel en verkoopt ze een jaar later voor €23,10 per aandeel. Bereken zijn koerswinst in euro's.", "(23,10 − 18,50) × 60 = 276"),
@@ -450,7 +450,7 @@ GF_OND = {
  "Bij een vaste rente kan de bank het percentage elk moment veranderen.": "sparen",
  "Bij samengestelde rente krijg je ook rente over de rente van eerdere jaren.": "rente", "Bij een hypothecaire lening is het huis het onderpand.": "lenen",
  "Als je contant geld op je betaalrekening stort, wordt je chartale geld minder en je girale geld meer.": "geld",
- "Een debetsaldo betekent dat je geld tegoed hebt van de bank.": "saldo",
+ "Een debetsaldo betekent dat je geld op je rekening hebt.": "saldo",
  "Is de inflatie hoger dan de spaarrente, dan daalt de koopkracht van je spaargeld.": "rente",
  "Bij een doorlopend krediet krijg je het hele bedrag in één keer en mag je niets opnieuw opnemen.": "lenen",
  "Wissel je vreemd geld terug naar euro's, dan verkoop jij vreemd geld aan de bank.": "bank"}

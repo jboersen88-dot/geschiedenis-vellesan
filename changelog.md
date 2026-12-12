@@ -41,6 +41,17 @@ Getest: de drie checks op 0; browsertest 375 en 820 px, licht en donker, geen co
 
 Getest: `bouw-toets.py` opnieuw voor alle toetsen (alleen de vier toetsen met een vragenbank veranderen); de drie checks op 0; de link drie keer geopend op 820 en 375 px: het blok Toets op maat staat bovenaan; toets op maat van H3 ingevuld met de sleutel: nergens "fout".
 
+## 12 december 2026: H3 taalcontrole oefentoetsen en vragenbank
+
+**Wat**: twee taal-agents (Sonnet) lazen alle vragen van de oefentoetsen t1-t4 en de vragenbank van H3 als zwakke lezer. Ze vonden 53 punten; rekenwerk klopte overal. Doorgevoerd (alleen tekst, geen getallen, antwoorden of punten):
+- Lange zinnen en dubbele opdrachten gesplitst (saldo, aandelen, ruil, opa en inflatie, bijschrijvingen en afschrijvingen).
+- Vragen zeggen nu precies wat er nagekeken wordt: "Zeg ook wie het verschil in rente krijgt" (t1 7b, t4 8), "waarom je bij bank B meer rente krijgt" (samengestelde rente 3 sterren), modelantwoord t3 7 noemt de twee percentages.
+- Verwarrende woorden: "zitbank" in plaats van "bank" (meubel), "als je iets moet betalen" in plaats van "als er een rekening komt", "zet geld opzij" in plaats van "achter de hand" en "buffer", "wisselkoers" in plaats van "koers" bij vreemd geld, "beginbedrag" in plaats van "begingetal", "hooguit" in plaats van "niet meer dan".
+- Kleine fouten: "het product" zonder product (lenen 2 sterren), "huis" en "woning" door elkaar, t1 vraag 2a "Je rekent een ijsje af" (leek op rekenmiddel).
+- Bewust niet veranderd: woorden uit de les blijven, ook als ze moeilijk zijn (koopkracht, looptijd, termijnbedrag, inleg, transactiekosten, koers bij aandelen).
+
+**Getest**: antwoorden en punten van alle 240 vragen en t1-t4 gelijk aan de vorige versie (script). Drie controles 0. Playwright: t1-t4 met de sleutel op 375 en 820 px, toets op maat helemaal: geen fouten. 97 vragen hebben een nieuwe vingerafdruk; het beoordelingsplatform is bijgewerkt.
+
 ## 2026-12-12 · Alle oefentoetsen economie: keuzerijen netjes onder elkaar
 
 - **Wat**: bij opgaven met situaties of stellingen ("Kies bij elke situatie de juiste geldfunctie", "Goed of fout?") stonden de knoppen achter de zin. Op 820 px viel daardoor soms één knop alleen op de volgende regel; het zag er rafelig uit (gevonden door de UX-agent). Nu staat eerst de zin op een eigen regel, in gewone tekstkleur, en daaronder de knoppen. Tussen de rijen staat een dunne lijn. Zo lees je eerst de situatie en kies je dan.
