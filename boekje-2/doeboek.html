@@ -137,7 +137,7 @@ function save(){try{localStorage.setItem(D.key,JSON.stringify(A));}catch(e){}}
 function L(i){return "ABCDEF"[i];}
 function sk(q,pi){return q.n+"_"+pi;}
 function norm(s){return String(s==null?"":s).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^a-z0-9]/g,"");}
-function num(s){s=String(s).trim().replace(/\s/g,"").replace(/[−–]/g,"-").replace(/(procent|km|uur|gulden|cent|jaar|keer|dollar|meter|m|\$|€|ƒ|%)+$/i,"");
+function num(s){s=String(s).trim().replace(/\s/g,"").replace(/[−–]/g,"-").replace(/^[€ƒ$]/,"").replace(/(procent|km|uur|gulden|cent|jaar|keer|dollar|meter|m|\$|€|ƒ|%)+$/i,"");
   if(/^-?\d{1,3}(\.\d{3})+(,\d+)?$/.test(s))s=s.replace(/\./g,"");s=s.replace(",",".");return /^-?\d+(\.\d+)?$/.test(s)?parseFloat(s):NaN;}
 /* k: getal · {r:[min,max]} · "tekst|tekst" (komt voor in antwoord) · [alternatieven] */
 function keyok(v,k){if(Array.isArray(k))return k.some(function(x){return keyok(v,x);});

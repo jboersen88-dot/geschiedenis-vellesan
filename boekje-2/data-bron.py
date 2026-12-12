@@ -17,14 +17,14 @@ PARS = [
   "imgs":[[IMG+"wallstreet-1.jpg","Paniek bij de beurs van New York, 1929"],[IMG+"beurskrach-auto.jpg","Alles kwijt op de beurs"],[IMG+"arbeidsbeurs.jpg","Werklozen wachten op steun"],[IMG+"loket.jpg","Aan het loket van de gemeente"],[IMG+"polder-werk.jpg","Werkverschaffing in de polder"],[IMG+"dijk-1.jpg","De aanleg van de Afsluitdijk"],[IMG+"jordaan.jpg","De Jordaanrellen, 1934"],[IMG+"sdap-affiche-1.jpg","Affiche: het Plan van de Arbeid (AI-beeld)"]]},
  {"id":"H3","ch":1,"t":"Nooit meer armoede!","c":"var(--p3)","file":"","x":["kw"],
   "sum":"De Noodwet Ouderdomsvoorziening van Drees, de wederopbouw, het harmoniemodel, de verzorgingsstaat met WW, AOW, ABW en WAO, de loongolf en een overheid die steeds meer doet.",
-  "img":"../img/geschiedenis/wederopbouw.jpg",
+  "img":IMG+"sz-aow-1957.jpg",
   "q":["Wat was de Noodwet Ouderdomsvoorziening?","Waarom veranderde na de oorlog de mening over de taak van de overheid?","Welke drie dingen hielpen bij de snelle wederopbouw?","Wat is een verzorgingsstaat?","Voor wie waren de WW, de AOW, de ABW en de WAO?","Waarom heet Willem Drees de vader van de verzorgingsstaat?","Wat was de loongolf?"],
-  "imgs":[["../img/geschiedenis/wederopbouw.jpg","Meer welvaart: luxe in de woonkamer"]]},
+  "imgs":[[IMG+"sz-aow-1957.jpg","De eerste AOW: geld voor iedereen van 65 jaar en ouder (AI-illustratie)"],[IMG+"sz-wederopbouw-werf.jpg","Wederopbouw: werkgevers en werknemers werken samen (AI-illustratie)"],["../img/geschiedenis/wederopbouw.jpg","Meer welvaart: luxe in de woonkamer"]]},
  {"id":"H4","ch":1,"t":"De toekomst van de verzorgingsstaat","c":"var(--p4)","file":"","x":["kw"],
   "sum":"Waarom de verzorgingsstaat te duur werd, de bezuinigingen van Lubbers, Kok en Balkenende, de participatiesamenleving, flexwerk en de standpunten van de politieke partijen.",
-  "img":IMG+"demonstratie.jpg",
+  "img":IMG+"sz-flexwerk.jpg",
   "q":["Noem drie oorzaken waardoor de verzorgingsstaat in de problemen kwam.","Wat is vergrijzing?","Hoe probeerden Lubbers en Kok de verzorgingsstaat betaalbaar te houden?","Wat veranderde er met de WIA in 2006?","Wat is een participatiesamenleving?","Wat is een flexwerker?","Waarover zijn alle partijen het eens?"],
-  "imgs":[[IMG+"demonstratie.jpg","Protest tegen de plannen van de overheid"],[IMG+"loket.jpg","Controle bij het loket"]]},
+  "imgs":[[IMG+"sz-flexwerk.jpg","Flexwerk: een bezorger zonder vast contract (AI-illustratie)"],[IMG+"demonstratie.jpg","Protest tegen de plannen van de overheid"],[IMG+"loket.jpg","Controle bij het loket"]]},
 ]
 
 GOALS = {
