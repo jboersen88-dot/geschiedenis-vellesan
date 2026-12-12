@@ -234,9 +234,9 @@ const VRAGEN = [
   {
     hoofdstuk: "3.1",
     niveau: 1,
-    vraag: "Je rekent een broodje af bij de bakker. Welke geldfunctie is dat?",
+    vraag: "Je betaalt een broodje bij de bakker. Welke geldfunctie is dat?",
     goed: "Ruilmiddel",
-    fout: ["Rekenmiddel", "Spaarmiddel", "Wisselmiddel"],
+    fout: ["Rekenmiddel", "Spaarmiddel", "Leenmiddel"],
     uitleg: "Je ruilt geld voor een product."
   },
   {
@@ -244,7 +244,7 @@ const VRAGEN = [
     niveau: 1,
     vraag: "Je legt elke week €10 opzij voor een scooter. Welke geldfunctie is dat?",
     goed: "Spaarmiddel",
-    fout: ["Ruilmiddel", "Rekenmiddel", "Betaalmiddel"],
+    fout: ["Ruilmiddel", "Rekenmiddel", "Leenmiddel"],
     uitleg: "Je bewaart geld voor later."
   },
   {
@@ -278,7 +278,7 @@ const VRAGEN = [
     niveau: 1,
     vraag: "Je staat €45 in de plus. Hoe noemt de bank dat?",
     goed: "Creditsaldo",
-    fout: ["Debetsaldo", "Kredietsaldo", "Depositosaldo"],
+    fout: ["Debetsaldo", "Rentesaldo", "Depositosaldo"],
     uitleg: "Een creditsaldo is een positief saldo."
   },
   {
@@ -1522,12 +1522,12 @@ const SORTEERSETS = [
     links: "Ruilmiddel",
     rechts: "Rekenmiddel",
     kaartjes: [
-      { tekst: "Een broodje afrekenen", bak: "links", uitleg: "Betalen: geld is een ruilmiddel." },
+      { tekst: "Een broodje betalen", bak: "links", uitleg: "Betalen: geld is een ruilmiddel." },
       { tekst: "Een kaartje kopen", bak: "links", uitleg: "Betalen: geld is een ruilmiddel." },
       { tekst: "Betalen bij de pomp", bak: "links", uitleg: "Betalen: geld is een ruilmiddel." },
       { tekst: "Prijzen vergelijken", bak: "rechts", uitleg: "De waarde van iets in geld uitdrukken: geld is een rekenmiddel." },
       { tekst: "Een korting uitrekenen", bak: "rechts", uitleg: "De waarde van iets in geld uitdrukken: geld is een rekenmiddel." },
-      { tekst: "De waarde van een auto bepalen", bak: "rechts", uitleg: "De waarde van iets in geld uitdrukken: geld is een rekenmiddel." },
+      { tekst: "Zeggen hoeveel euro een auto waard is", bak: "rechts", uitleg: "De waarde van iets in geld uitdrukken: geld is een rekenmiddel." },
       { tekst: "Hugo betaalt €3,20 voor een tijdschrift.", bak: "links", uitleg: "Betalen: geld is een ruilmiddel." },
       { tekst: "Op de menukaart staat: friet €3,50.", bak: "rechts", uitleg: "De waarde van iets in geld uitdrukken: geld is een rekenmiddel." },
       { tekst: "Een tweedehands fiets is €180 waard.", bak: "rechts", uitleg: "De waarde van iets in geld uitdrukken: geld is een rekenmiddel." },
@@ -1557,6 +1557,7 @@ const SORTEERSETS = [
     rechts: "Samengestelde rente",
     kaartjes: [
       { tekst: "Elk jaar hetzelfde bedrag aan rente", bak: "links", uitleg: "Enkelvoudige rente: elk jaar rente over hetzelfde bedrag." },
+      { tekst: "Rente over alleen het beginbedrag", bak: "links", uitleg: "Enkelvoudige rente: elk jaar rente over hetzelfde bedrag." },
       { tekst: "Rente op rente", bak: "rechts", uitleg: "Samengestelde rente: rente op rente. De rente komt elk jaar bij je spaargeld." },
       { tekst: "Rekenen met een groeifactor", bak: "rechts", uitleg: "Samengestelde rente: rente op rente. De rente komt elk jaar bij je spaargeld." },
       { tekst: "De rente komt bij je spaargeld", bak: "rechts", uitleg: "Samengestelde rente: rente op rente. De rente komt elk jaar bij je spaargeld." },

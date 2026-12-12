@@ -1,3 +1,15 @@
+## 2026-12-12 · Oefenlab H3 (jaar 3 mavo): nagelopen door een leerling-agent
+
+- **Wat**: een leerling-agent (Sonnet) maakte blind de 49 quizvragen, de 6 sorteeropdrachten en 18 sommen uit de Rekentrainer van H3, en las de 41 begrippen na. Alles klopte met de sleutel: 88 van 88 en 18 van 18.
+- **Verbeterd** (`j3h3/bron/lesapp.py` en `reken.js`):
+  - Quiz: foute antwoorden die op het goede antwoord leken, zijn vervangen ("Wisselmiddel" en "Betaalmiddel" lijken op ruilmiddel; "Kredietsaldo" lijkt op creditsaldo; "Een voorschot op je salaris" bij salariskrediet). "Je rekent een broodje af" werd "Je betaalt een broodje": het woord "rekent" zette leerlingen op het verkeerde been.
+  - Sorteren: "Spaardeposito" bij enkelvoudige of samengestelde rente was niet eenduidig; nu "Rente over alleen het beginbedrag". "Een broodje afrekenen" werd "Een broodje betalen".
+  - Begrippen: enkelvoudige rente, samengestelde rente (met uitleg van het teken ^) en kredietkosten hebben nu een voorbeeld met getallen in plaats van alleen de formule; vraag en aanbod van geld hebben een echt voorbeeld; "Een bank kopen" werd "Een zitbank kopen".
+  - Rekentrainer: bij wisselen staat "De bank rekent geen kosten"; "Betaalverzoek van een vriend" (bij) werd "Geld terug van een vriend"; bij aandelen "winst of verlies".
+- De Edu-Racer H3 gebruikt dezelfde quiz en is opnieuw gebouwd.
+
+Getest: `lesapp.py`, `maak-lesapp.py j3h3`, `bouw-oefen.py j3h3` en `bouw-racer.py j3h3` gebouwd; de drie checks op 0; oefenomgeving, hoofdstukpagina en racer op 375 px (licht) en 820 px (donker): de nieuwe teksten staan erin, geen horizontaal scrollen, geen consolefouten (alleen Google Drive is vanuit de testomgeving niet bereikbaar). Niet getest op een echte iPad.
+
 ## 2026-12-12 · Oefentoetsen H3 (jaar 3 mavo): blind gemaakt door leerling-agents, 35 vragen duidelijker
 
 - **Wat**: vier leerling-agents (Sonnet) maakten de vier kant-en-klare oefentoetsen van SE 3.13 blind: oefentoets A en de toetsen van 1, 2 en 3 sterren. Van de 156 antwoorden die de site zelf nakijkt, klopten er 154 met de sleutel. De twee andere gingen over spaargeld: de agents rekenden dat tot giraal geld. De sleutel volgt de les ("geld op een spaarrekening is geen giraal geld"); de uitleg bij het nakijken zegt nu ook waarom (je kunt er niet direct mee betalen).
