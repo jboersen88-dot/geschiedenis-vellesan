@@ -5,6 +5,15 @@
 
 Getest: `vragen.py` (240 vragen, alleen bank-2-05 veranderd), de drie checks op 0. Het beoordelingsplatform heeft de nieuwe versie van de vragen.
 
+## 2026-12-12 · Poederrit: bijsturen in de lucht en tricks met vegen op de iPad
+
+- **Bijsturen in de lucht**: houd je vinger links of rechts van je snowboarder, dan stuur je in de lucht die kant op (zonder te draaien). Met de knoppen of pijltjes op de laptop draai je in de lucht én stuur je een beetje bij.
+- **Tricks met vegen** (iPad): veeg omhoog op de grond = springen (ook van een rail of de liftkabel). In de lucht: omhoog = backflip, opzij = 360 die kant op, omlaag = grab (nog een keer omlaag: Method, daarna Raket). Veeg vaker voor een dubbele trick, of combineer: omhoog + opzij is een cork. Een geveegde trick draait vanzelf af, net op tijd voor de landing, dus je landt hem strak als je op tijd veegt. Langzaam schuiven telt niet als veeg. De knoppen rechtsonder werken nog zoals eerst.
+- **Camera** gaat iets meer mee omhoog bij hoge sprongen, zodat je snowboarder in beeld blijft.
+- Uitleg ("Zo speel je") en de tips op een aanraakscherm aangepast.
+- Versie `?v=20261212h`.
+
+Getest (Chromium): veeg-tricks geven nette landingen (cork, backflip, dubbele backflip); vinger rechts in de lucht stuurt bij zonder te draaien; pijltje links in de lucht draait en stuurt; echte veegbewegingen met iPad-emulatie komen aan; geen consolefouten; de drie checks op 0. Niet getest op een echte iPad: dat doet de docent.
 ## 2026-12-12 · Edu-Racer H3: gespeeld door een leerling-agent
 
 - **Wat**: een leerling-agent (Sonnet) speelde de Edu-Racer van H3 blind: de 57 korte vragen die je tijdens het racen krijgt, alle 59 rekenvragen en de 10 sorteersets (94 kaartjes). Alles klopte met de sleutel (210 van 210).
