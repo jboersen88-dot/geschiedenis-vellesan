@@ -10,6 +10,22 @@
 
 Getest: `lesapp.py`, `maak-lesapp.py j3h3`, `bouw-oefen.py j3h3` en `bouw-racer.py j3h3` gebouwd; de drie checks op 0; oefenomgeving, hoofdstukpagina en racer op 375 px (licht) en 820 px (donker): de nieuwe teksten staan erin, geen horizontaal scrollen, geen consolefouten (alleen Google Drive is vanuit de testomgeving niet bereikbaar). Niet getest op een echte iPad.
 
+## 2026-12-12 · Boekje 1: vijf nieuwe platen met bolletjes bij H2 en H3
+
+- Vijf AI-illustraties uit de Gemini-omgeving van de docent (gemaakt door de beelden-draad, `img/flow/b1-*.jpg`) in de Lesstof van boekje 1: bij H2 de pottenbakkerij (nijverheid) en de lampenfabriek, bij H3 kinderen in de fabriek, de staking voor het hek en de rij met bonnen. Elk met drie bolletjes; teksten en nakijkpunten komen van de dia's (H2 dia 4, 5, 8; H3 dia 4, 7 t/m 10, 14 t/m 16). H2 heeft nu 5 platen (was 3), H3 ook 5 (was 2). Label "AI-illustratie" staat erbij.
+
+Getest: de vijf platen op 375 (donker) en 820 px, bolletjes openen, geen horizontaal scrollen; de drie checks op 0.
+
+Controleren door de docent: de vragen bij de bolletjes van deze vijf platen.
+
+## 2026-12-12 · Poederrit: sturen op de iPad door links of rechts te tikken
+
+- **Wat**: op de iPad (en telefoon) tik je nu ergens links van je snowboarder om naar links te sturen en rechts om naar rechts te sturen. Vasthouden is blijven sturen, loslaten is rechtdoor. Je kunt met je vinger van kant wisselen. De knoppen Links en Rechts lichten mee op. Met een tweede vinger kun je tegelijk op Spring, Boost of een grab tikken. De starttip op een aanraakscherm zegt nu "Tik links of rechts van je snowboarder om te sturen".
+- **Hoe**: pointer-events op het spelcanvas (`vingers` in `spel.js`); het midden van het scherm is de grens, want de snowboarder staat in het midden. Werkt ook met de muis op de laptop.
+- Versie `?v=20261212g`.
+
+Getest in Chromium met iPad-emulatie (aanraken, liggend): rechts tikken stuurt naar rechts, links naar links, loslaten zet het sturen uit, geen consolefouten; de drie checks op 0. Niet getest op een echte iPad; de docent test vanaf nu op de iPad.
+
 ## 2026-12-12 · Oefentoetsen H3 (jaar 3 mavo): blind gemaakt door leerling-agents, 35 vragen duidelijker
 
 - **Wat**: vier leerling-agents (Sonnet) maakten de vier kant-en-klare oefentoetsen van SE 3.13 blind: oefentoets A en de toetsen van 1, 2 en 3 sterren. Van de 156 antwoorden die de site zelf nakijkt, klopten er 154 met de sleutel. De twee andere gingen over spaargeld: de agents rekenden dat tot giraal geld. De sleutel volgt de les ("geld op een spaarrekening is geen giraal geld"); de uitleg bij het nakijken zegt nu ook waarom (je kunt er niet direct mee betalen).

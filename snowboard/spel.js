@@ -1394,7 +1394,7 @@ function startScherm() {
   $('sGeluid').checked = data.geluid; $('sMuziek').checked = data.muziek; $('sVragen').checked = data.vragen;
   toon('schermStart');
 }
-function start() { muziekStart(); ritNieuw(); staat = 'spel'; hudOud = {}; laatste = 0; toon(''); hud(); tip('begin', 'Stuur met Links en Rechts. Pak de munten!'); cv.focus(); }
+function start() { muziekStart(); ritNieuw(); staat = 'spel'; hudOud = {}; laatste = 0; toon(''); hud(); tip('begin', aanraak ? 'Tik links of rechts van je snowboarder om te sturen. Pak de munten!' : 'Stuur met Links en Rechts. Pak de munten!'); cv.focus(); }
 function einde(reden) {
   staat = 'eind'; losAlles(); muziekStop();
   var sd = setData(SET.id), score = Math.round(spel.score), record = score > sd.best && score > 0;
@@ -1457,9 +1457,10 @@ $('bStop').addEventListener('click', function () { einde('Rit gestopt'); });
 document.addEventListener('visibilitychange', function () { if (document.hidden) { pauze(); if (MZ.ctx) try { MZ.ctx.suspend(); } catch (e) {} } else if (MZ.ctx) { try { MZ.ctx.resume(); } catch (e) {} } });
 
 // ---------------------------------------------------------------- besturing
+var aanraak = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
 var KNOPPEN = { kBoost: 'boost', kLinks: 'l', kRechts: 'r', kSpring: 'spring', kFlip: 'flip', kIndy: 'indy', kMethod: 'method' };
 function druk(naam, aan) { if (aan && naam === 'spring' && !toets.spring) springBuffer = 0.14; toets[naam] = aan; }
-function losAlles() { Object.keys(toets).forEach(function (k) { toets[k] = false; }); Object.keys(KNOPPEN).forEach(function (id) { $(id).classList.remove('aan'); }); }
+function losAlles() { vingers = {}; Object.keys(toets).forEach(function (k) { toets[k] = false; }); Object.keys(KNOPPEN).forEach(function (id) { $(id).classList.remove('aan'); }); }
 Object.keys(KNOPPEN).forEach(function (id) {
   var el = $(id), naam = KNOPPEN[id];
   function aan(e) { e.preventDefault(); try { el.setPointerCapture(e.pointerId); } catch (x) {} el.classList.add('aan'); druk(naam, true); }
@@ -1482,6 +1483,19 @@ window.addEventListener('keydown', function (e) {
 });
 window.addEventListener('keyup', function (e) { if (KAART[e.key]) druk(KAART[e.key], false); });
 cv.tabIndex = -1;
+// iPad: tik (en houd vast) links of rechts van je snowboarder om die kant op te sturen
+var vingers = {};
+function vingerKant() { var l = false, r = false; Object.keys(vingers).forEach(function (k) { if (vingers[k] === 'l') l = true; else r = true; }); druk('l', l); druk('r', r); $('kLinks').classList.toggle('aan', l); $('kRechts').classList.toggle('aan', r); }
+function vingerNeer(e) {
+  if (staat !== 'spel') return;
+  e.preventDefault(); try { cv.setPointerCapture(e.pointerId); } catch (x) {}
+  vingers[e.pointerId] = e.clientX < window.innerWidth / 2 ? 'l' : 'r'; vingerKant();
+}
+function vingerBeweeg(e) { if (vingers[e.pointerId]) { var k = e.clientX < window.innerWidth / 2 ? 'l' : 'r'; if (k !== vingers[e.pointerId]) { vingers[e.pointerId] = k; vingerKant(); } } }
+function vingerOp(e) { if (vingers[e.pointerId]) { delete vingers[e.pointerId]; vingerKant(); } }
+cv.addEventListener('pointerdown', vingerNeer); cv.addEventListener('pointermove', vingerBeweeg);
+cv.addEventListener('pointerup', vingerOp); cv.addEventListener('pointercancel', vingerOp); cv.addEventListener('lostpointercapture', vingerOp);
+cv.addEventListener('contextmenu', function (e) { e.preventDefault(); });
 
 // ---------------------------------------------------------------- lus
 var laatste = 0;
