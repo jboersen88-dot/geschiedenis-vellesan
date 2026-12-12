@@ -1,3 +1,15 @@
+## 2026-12-12 · 37 fotobeelden uit Gemini voor economie en geschiedenis
+
+De docent vond bij veel onderdelen niet duidelijk wat het plaatje bedoelde. Er staan nu 37 nieuwe fotobeelden klaar, gemaakt in zijn Gemini-omgeving (Nano Banana 3) in zijn vaste stijl. Waar het helpt staat er een kort Nederlands opschrift in het beeld zelf, zoals "Schijf 1, 2, 3", "Brutoloon, Loonheffing, Nettoloon" of "Collectieve sector / Particuliere sector".
+
+- Economie 4 mavo H5 (10 beelden) en H6 (12 beelden), economie 3 mavo H3 (10 beelden): `economie/img/foto/<map>/`, elk in 1600 × 900, 800 × 450 en vierkant 900 × 900, als webp.
+- Geschiedenis boekje 2 (5 beelden): `img/flow/sz-*`, als jpg en webp.
+- Lijst, formaten en de promptvorm staan in `docs/beelden-gemini.md`.
+
+Deze wijziging zet alleen de bestanden klaar. De pagina's zelf worden omgezet in het werk aan de SE-omgeving H5 en H6, de toets op maat H3 en boekje 2. De oude icoonplaatjes blijven staan tot dat klaar is.
+
+Getest: elk beeld bekeken, alle opschriften op spelling nagekeken. Twee beelden opnieuw gemaakt (Binnenhof: de fietser is nu van achteren te zien; woonkamer jaren zestig). De vierkante uitsneden zijn per beeld nagekeken zodat het opschrift erop blijft staan. Niet getest: de beelden in een pagina, want ze zijn nog nergens geplaatst. Wat de docent moet controleren: of elk beeld past bij wat hij in de les bedoelt, vooral "sturen" (accijns en subsidie), "profijt" (afvalstoffenheffing) en "verdelen" (werkenden en uitkeringen).
+
 ## 2026-12-12 · Tweede controle-ronde: pijlen in de dia-viewer werken weer, en 14 kleinere verbeteringen
 
 Een tweede controle-agent liep boekje 2 door als leerling (375 px licht, 820 px donker) en legde het nieuwe werk naast de dia's en de boektekst. Gevonden en opgelost:
