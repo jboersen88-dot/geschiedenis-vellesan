@@ -16,17 +16,20 @@ BANK, CARDS, SORT = ns["BANK"], ns["CARDS"], ns["SORT"]
 
 # Korte versies (1 tot 4 woorden) voor de minigames vallen, poorten en koppelen. Eigen woorden bij de begrippen uit CARDS.
 KORT = {
- "Liefdadigheid": "Hulp uit giften", "Armenwet": "Kerk helpt de armen", "Sociale kwestie": "Ellende van arbeiders",
- "Nachtwakersstaat": "Alleen orde en veiligheid", "Vakbond": "Arbeiders staan samen sterk", "Algemeen kiesrecht": "Iedereen mag stemmen",
- "Beurskrach": "Aandelen niets meer waard", "Stempelen": "Dagelijkse controle van werklozen", "Werkverschaffing": "Werk voor werklozen",
- "Aanpassingspolitiek": "Lonen en uitgaven omlaag", "Plan van de Arbeid": "Overheid geeft geld uit",
- "Harmoniemodel": "Samen afspraken maken", "Geleide loonpolitiek": "Lonen bewust laag", "Marshallplan": "Amerikaans geld voor Europa",
+ "Liefdadigheid": "Hulp uit giften", "Armenwet": "Kerk helpt armen", "Sociale kwestie": "Ellende van arbeiders",
+ "Nachtwakersstaat": "Alleen orde en veiligheid", "Vakbond": "Arbeiders samen sterk", "Algemeen kiesrecht": "Iedereen mag stemmen",
+ "Beurskrach": "Koersen storten in", "Stempelen": "Elke dag melden", "Werkverschaffing": "Werk voor werklozen",
+ "Aanpassingspolitiek": "Overheid bezuinigt", "Plan van de Arbeid": "Overheid geeft geld uit",
+ "Harmoniemodel": "Samen afspraken maken", "Geleide loonpolitiek": "Lonen blijven laag", "Marshallplan": "Geld uit Amerika",
  "WW": "Uitkering voor werklozen", "AOW": "Uitkering voor ouderen", "WAO": "Uitkering bij lange ziekte", "ABW": "Bijstand als laatste hulp",
  "Loongolf": "Lonen stijgen sterk", "Consumptiemaatschappij": "Veel luxe kopen",
- "Vergrijzing": "Steeds meer ouderen", "UWV": "Controleert aanvragen", "WIA": "Wat kun je nog wél?",
+ "Vergrijzing": "Steeds meer ouderen", "UWV": "Controleert uitkeringen", "WIA": "Kijkt wat je nog kunt",
  "Participatiesamenleving": "Zelf en samen zorgen", "Flexwerker": "Geen vast contract",
 }
-GROEP = {"WW": "uitkering", "AOW": "uitkering", "WAO": "uitkering", "ABW": "uitkering", "WIA": "uitkering"}
+# zelfde groep: komen niet samen in één koppelrondje (lijken te veel op elkaar)
+GROEP = {"WW": "uitkering", "AOW": "uitkering", "WAO": "uitkering", "ABW": "uitkering", "WIA": "uitkering", "UWV": "uitkering",
+         "Geleide loonpolitiek": "lonen", "Loongolf": "lonen", "Liefdadigheid": "armen", "Armenwet": "armen",
+         "Aanpassingspolitiek": "overheid", "Plan van de Arbeid": "overheid"}
 namen = {c[1] for c in CARDS}
 assert not (set(KORT) - namen), set(KORT) - namen
 
@@ -40,28 +43,24 @@ for i, b in enumerate(BANK):
     situatie = bool(re.match(r"(Meneer|Mevrouw|Een |Vanaf|In de jaren)", v))
     vragen.append({"hoofdstuk": h, "niveau": 2 if situatie else 1, "vraag": q(v), "goed": q(o[0]), "fout": [q(x) for x in o[1:]], "uitleg": q(u)})
 
-# begripsvragen: de omschrijving uit CARDS, met drie andere omschrijvingen van ongeveer dezelfde lengte als fout antwoord
+# begripsvragen: korte antwoorden (KORT), zodat vier antwoorden ook op een telefoon passen. De hele omschrijving uit CARDS staat in de uitleg.
 kort_namen = list(KORT)
-for n_i, c in enumerate(CARDS):
+hfd = {c[1]: c[0] for c in CARDS}
+for c in CARDS:
     h, naam, oms = c[0], c[1], c[2]
     if naam not in KORT:
         continue
-    L = len(oms)
-    andere = [x for x in CARDS if x[1] != naam and max(len(x[2]), L) <= 1.45 * min(len(x[2]), L)]
-    andere.sort(key=lambda x: (x[0] != h, abs(len(x[2]) - L)))
-    # liefst één langere erbij, zodat het goede antwoord niet steeds het langste is
-    langer = [x for x in andere if len(x[2]) > L][:1]
-    fout = (langer + [x for x in andere if x not in langer])[:3]
-    assert len(fout) == 3, naam
     k_i = kort_namen.index(naam)
-    kfout = [KORT[kort_namen[(k_i + d) % len(kort_namen)]] for d in (5, 11, 17)]
+    rest = kort_namen[k_i + 1:] + kort_namen[:k_i]
+    rest.sort(key=lambda x: hfd[x] != h)   # eerst begrippen uit hetzelfde hoofdstuk (stabiel)
+    kfout = [KORT[x] for x in rest[:3]]
     kort = {"begrip": naam, "goed": KORT[naam], "fout": kfout}
     if naam in GROEP:
         kort["groep"] = GROEP[naam]
-    vragen.append({"hoofdstuk": h, "niveau": 1, "vraag": "Wat betekent '%s'?" % naam, "goed": q(oms), "fout": [q(x[2]) for x in fout],
+    vragen.append({"hoofdstuk": h, "niveau": 1, "vraag": "Wat betekent '%s'?" % naam, "goed": KORT[naam], "fout": kfout,
                    "uitleg": q("%s: %s" % (naam, oms)), "kort": kort})
 
-SORT_H = ["H3", "H2", "H4", "H3"]
+SORT_H = ["H1", "H2", "H4", "H3"]
 sets = []
 for s_i, s in enumerate(SORT):
     kaartjes = [{"tekst": q(t[1]), "bak": "links", "uitleg": "Hoort bij: %s." % s["a"]} for t in s["A"]] + \

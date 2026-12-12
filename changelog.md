@@ -1,3 +1,16 @@
+## 2026-12-12 · Boekje 2: punten van de derde controle (donkere modus, racer, startpagina)
+
+- **Donkere modus leeromgeving** (boekje 1 en 2, `app.html`): rode tekst is in het donker nu lichtrood en goed leesbaar; cijfers en letters op gekleurde bolletjes zijn donker; "Open les" is leesbaar; de roze vlek op de startkaart is bijna weg.
+- **Nakijken in de quiz**: er staat nu "Juiste antwoord:" (was "Goed antwoord:"), in boekje 1 en 2.
+- **Dia's**: de pijlen links en rechts zijn zichtbaar met het toetsenbord en op elk aanraakscherm. Memory: lange woorden breken netjes af.
+- **Boekje 2**: het lege tabblad Filmpjes is weg (er zijn nog geen filmpjes). "Kopieer mijn antwoorden" in het doe-boek zet Goed of Fout neer in plaats van J of O.
+- **Geschiedenis-Racer boekje 2** (`bouw-racer.py`): de 25 begripsvragen hebben nu korte antwoorden van een paar woorden, zodat vier antwoorden op een telefoon passen. De hele omschrijving staat in de uitleg. Korte versies aangescherpt; begrippen die op elkaar lijken (uitkeringen, lonen, armenzorg) komen niet samen in één koppelrondje.
+- **Startpagina boekje 2**: tijdlijn leest nu van boven naar beneden per kolom; "AI-illustratie" op de kaarten van H3 en H4; bij "3 werkenden per uitkering" staat "(WAO, WW en bijstand samen)", zoals op de dia; menuknoppen zijn hoger.
+
+Getest: de drie checks op 0; startpagina, leeromgeving (boekje 1 en 2), Oefenlab en racer op 375 en 820 px, licht en donker, zonder horizontaal scrollen; racer: quiz, swipen, vallen en poorten gespeeld. Niet getest: echte iPad, AI-nakijker.
+
+Controleren door de docent: de korte antwoorden bij de begrippen in de racer (`KORT` in `boekje-2/bouw-racer.py`).
+
 ## 2026-12-12 · Boekje 2: startpagina in drie stappen, "Goed of fout" ook in doe-boek H1 en H2
 
 - **Startpagina boekje 2** (`boekje-2/index.html`): na de vier hoofdstukken nu drie stappen, zoals de rest van de site: Stap 1 leren (leeromgeving, Kijkwijzer), Stap 2 oefenen (doe-boeken, Oefenlab, racer, onderzoek), Stap 3 test jezelf (oefentoetsen, examentraining). Daaronder "Waarom werd het te duur?" met drie cijfers van de dia's van H4 (bron erbij) en een tijdlijn van 1854 tot 2012 (jaartallen uit de tijdlijn van de leeromgeving). Op de iPad staan de kaarten nu naast elkaar.
