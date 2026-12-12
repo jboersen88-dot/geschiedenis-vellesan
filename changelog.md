@@ -1,3 +1,10 @@
+## 2026-12-12 · Vragenbank H3: geen twee bijna gelijke vragen bij "De bank"
+
+- **Wat**: bij De bank op 2 sterren waren twee vragen bijna hetzelfde (bank-2-03 en bank-2-05: allebei €20.000 spaargeld en 2% rente, alleen een andere lener). Een leerling die beide krijgt, rekent twee keer hetzelfde uit.
+- **Hoe**: `vb34.py` kiest per vraag een ander spaarbedrag. bank-2-05 gaat nu over €25.000 met 2% rente, uitgeleend aan een bouwbedrijf tegen 6%. De andere vragen houden hun getallen. Een toets op maat die al klaarstaat, is op het apparaat bewaard en verandert niet.
+
+Getest: `vragen.py` (240 vragen, alleen bank-2-05 veranderd), de drie checks op 0. Het beoordelingsplatform heeft de nieuwe versie van de vragen.
+
 ## 2026-12-12 · Poederrit: bijsturen in de lucht en tricks met vegen op de iPad
 
 - **Bijsturen in de lucht**: houd je vinger links of rechts van je snowboarder, dan stuur je in de lucht die kant op (zonder te draaien). Met de knoppen of pijltjes op de laptop draai je in de lucht én stuur je een beetje bij.
