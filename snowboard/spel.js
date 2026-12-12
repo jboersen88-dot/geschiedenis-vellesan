@@ -234,7 +234,7 @@ function genereer(tot) {
       W.rails.push({ x: sl.x, z0: l0, z1: l1, y: 255, dy: -20, soort: 'lift' });
       W.liften.push({ x: sl.x, z0: l0 - 500, z1: l1 + 300, y: 255 });
       for (i = l0 + 80; i < l1; i += 130) munt(sl.x, i, 255 - 20 * (i - l0) / (l1 - l0) + 32);
-      W.genZ = l1 + 700;
+      W.genZ = l1 + 1700;                             // ruime, vrije landing na de kabel
     } else if (k < 0.16) {                                 // slinger van munten
       var a = 240 + rnd() * 240, f = rnd() * 6;
       for (i = 0; i < 12; i++) munt(cx(z + i * 90) + a * Math.sin(i * 0.5 + f), z + i * 90, 20);
@@ -358,10 +358,16 @@ function railNamen(namen, plus) {
 }
 
 function landen() {
+  // een geveegde trick die bijna af is, maak je bij de landing af: zo land je hem altijd
+  // en is hij nog niet half, dan zet je je board gewoon recht neer (de trick telt dan niet mee)
+  var dYaw, dPitch;
+  if (R.autoYaw) { dYaw = Math.abs(R.autoYaw) < 2.4 ? R.autoYaw : Math.round(R.yaw / Math.PI) * Math.PI - R.yaw; R.yaw += dYaw; P.yaw += dYaw; }
+  if (R.autoPitch) { dPitch = R.autoPitch < 2.4 ? R.autoPitch : Math.round(R.pitch / TAU) * TAU - R.pitch; R.pitch += dPitch; P.pitch += dPitch; }
+  R.autoYaw = 0; R.autoPitch = 0;
   var yawFout = Math.abs(R.yaw - Math.round(R.yaw / Math.PI) * Math.PI);
   var pitchFout = Math.abs(R.pitch - Math.round(R.pitch / TAU) * TAU);
   var n180 = Math.round(Math.abs(P.yaw) / Math.PI), flips = Math.round(Math.abs(P.pitch) / TAU);
-  R.grond = true; R.vy = 0; R.vyG = 0; R.hurk = 1; R.grabNu = ''; R.autoYaw = 0; R.autoPitch = 0; R.autoGrab = 0;
+  R.railWeg = null; R.grond = true; R.vy = 0; R.vyG = 0; R.hurk = 1; R.grabNu = ''; R.autoYaw = 0; R.autoPitch = 0; R.autoGrab = 0;
   if (yawFout > 0.95 || pitchFout > 1.05) { R.yaw = 0; R.pitch = 0; vallen('Scheef geland!'); return; }
   var halve = Math.round(R.yaw / Math.PI);
   if (halve % 2) R.switch = !R.switch;               // een oneven aantal halve draaien: je rijdt nu andersom
@@ -434,13 +440,13 @@ function stap(dt) {
     R.railStuur = !!stuur;
     if (wasStijl && wasStijl !== R.railStijl && (R.railStijl === '5050' || R.railStijl === 'bs') && (wasStijl === '5050' || wasStijl === 'bs')) { P.wissel++; piep(820, 0.06, 'square', 0.04); }
     P[{ '5050': 'r5050', bs: 'rbs', nose: 'rnose', tail: 'rtail' }[R.railStijl]] += dt;
-    if (rl.soort === 'hoog') P.railHoog += dt; if (rl.soort === 'box') P.railBox += dt; if (rl.soort === 'lift') { P.lift += dt; if (!spel.tips.lift) tip('lift', 'Je grindt over de liftkabel! Spring eraf voor een megasprong.'); }
+    if (rl.soort === 'hoog') P.railHoog += dt; if (rl.soort === 'box') P.railBox += dt; if (rl.soort === 'lift') { P.lift += dt; if (!spel.tips.lift) tip('lift', aanraak ? 'Je grindt over de liftkabel!' : 'Je grindt over de liftkabel! Spring eraf voor een megasprong.'); }
     var doelYaw = R.railStijl === 'bs' ? Math.PI / 2 : 0, doelPitch = R.railStijl === 'nose' ? -0.32 : R.railStijl === 'tail' ? 0.32 : 0;
     R.yaw += (doelYaw - R.yaw) * Math.min(1, dt * 14); R.pitch += (doelPitch - R.pitch) * Math.min(1, dt * 12);
     R.lean = Math.sin(spel.tijd * 9) * 0.06; R.hurk += (0.45 - R.hurk) * Math.min(1, dt * 8);
     if (rl.soort !== 'box' && Math.random() < 0.6) deeltjes.push({ x: R.x, y: R.y, z: R.z, vx: (Math.random() - 0.5) * 260, vy: 120 + Math.random() * 180, vz: R.v * 0.6, t: 0, leef: 0.25, r: 3, vonk: true });
-    if (!spel.tips.rail) tip('rail', 'Op de rail: Links/Rechts wisselt, Z en X zijn nose en tail press.');
-    if (springBuffer > 0) { springBuffer = 0; var hold = R.yaw; R.yaw = Math.round(R.yaw / Math.PI) * Math.PI; P.yaw += R.yaw - hold; opstijgen(620); piep(300, 0.1, 'square', 0.04, 520); }
+    if (!spel.tips.rail && !aanraak) tip('rail', 'Op de rail: Links/Rechts wisselt, Z en X zijn nose en tail press.');
+    if (springBuffer > 0) { springBuffer = 0; R.railWeg = rl; var hold = R.yaw; R.yaw = Math.round(R.yaw / Math.PI) * Math.PI; P.yaw += R.yaw - hold; opstijgen(rl.soort === 'lift' ? 760 : 620); piep(300, 0.1, 'square', 0.04, 520); }
     else if (R.z > rl.z1) { var hold2 = R.yaw; R.yaw = Math.round(R.yaw / Math.PI) * Math.PI; P.yaw += R.yaw - hold2; opstijgen(120); }
   } else if (R.grond) {
     // carven: sturen draait je rijrichting. Hoe scherper de bocht, hoe meer je board op de kant staat.
@@ -515,17 +521,20 @@ function stap(dt) {
       else if (toets.indy || (R.autoGrab > 0 && R.autoGrabSoort === 'indy')) { P.indy += dt; R.grabNu = 'indy'; P.tweak += dt; }
       else if (toets.method || (R.autoGrab > 0 && R.autoGrabSoort === 'method')) { P.method += dt; R.grabNu = 'method'; P.tweak += dt; }
     }
-    if (P.lucht > 0.35 && !spel.tips.lucht) tip('lucht', aanraak ? 'Veeg in de lucht: omhoog = flip, opzij = 360, omlaag = grab!' : 'In de lucht: Links of Rechts is draaien. Laat op tijd los!');
+    if (P.lucht > 0.35 && !spel.tips.lucht) tip('lucht', aanraak ? 'Veeg in de lucht! Kijk naar de pijlen voor de tricks.' : 'In de lucht: Links of Rechts is draaien. Laat op tijd los!');
     if (P.cork > 0.15 && !spel.tips.cork) tip('cork', 'Cork: flip en draai tegelijk!');
-    if (R.vy < 0) {                                  // op een rail of box landen?
+    {                                                // op een rail, box of de liftkabel landen?
       for (i = 0; i < W.rails.length; i++) {
         o = W.rails[i];
-        var breed = o.soort === 'box' ? 62 : 40;
-        if (R.z > o.z0 && R.z < o.z1 - 40 && Math.abs(R.x - o.x) < breed) {
+        var lift = o.soort === 'lift', breed = lift ? 125 : o.soort === 'box' ? 70 : 55;
+        if (o !== R.railWeg && R.z > o.z0 && R.z < o.z1 - 40 && Math.abs(R.x - o.x) < breed) {   // waar je net vanaf sprong, vangt je niet weer
           var ry = railY(o, R.z);
-          if (yVoor >= ry - 2 && R.y <= ry) {
+          // de liftkabel trekt je aan: kom je er vlak onder of erop, dan grind je meteen
+          var raak = R.vy < 0 ? (yVoor >= ry - 2 && R.y <= ry + (lift ? 40 : 0)) || (lift && R.y > ry - 110 && R.y <= ry) : lift && R.y > ry - 70 && R.y <= ry + 10 && P.lucht > 0.25;
+          if (raak) {
             var pf = Math.abs(R.pitch - Math.round(R.pitch / TAU) * TAU);
-            if (pf > 1.05) break;
+            if (pf > 1.05 && !lift && !R.autoPitch) break;
+            R.autoYaw = 0; R.autoPitch = 0; P.pitch = Math.round(P.pitch / TAU) * TAU; R.pitch = Math.round(R.pitch / TAU) * TAU;
             var ym = ((R.yaw % Math.PI) + Math.PI) % Math.PI, dwars = Math.abs(ym - Math.PI / 2) < 0.7;
             if (Math.round(R.yaw / Math.PI) % 2 && !dwars) R.switch = !R.switch;
             P.yaw += (dwars ? Math.PI / 2 : Math.round(R.yaw / Math.PI) * Math.PI) - R.yaw; P.yaw = Math.round(P.yaw / (Math.PI / 2)) * Math.PI / 2;
@@ -760,7 +769,7 @@ function bosRij(i, cb) {
     var x = m + rel, vrij = true;
     for (var k = 0; k < W.schansen.length && vrij; k++) { var s = W.schansen[k]; if (Math.abs(s.x - x) < s.half + 90 && bz > s.z - 250 && bz < s.z + s.len + 700) vrij = false; }
     for (k = 0; k < W.huisjes.length && vrij; k++) { var hj = W.huisjes[k]; if (Math.abs(hj.x - x) < 300 && Math.abs(hj.z - bz) < 300) vrij = false; }
-    for (k = 0; k < W.rails.length && vrij; k++) { var rl = W.rails[k]; if (Math.abs(rl.x - x) < 120 && bz > rl.z0 - 300 && bz < rl.z1 + 100) vrij = false; }
+    for (k = 0; k < W.rails.length && vrij; k++) { var rl = W.rails[k]; if (Math.abs(rl.x - x) < (rl.soort === 'lift' ? 260 : 120) && bz > rl.z0 - 300 && bz < rl.z1 + (rl.soort === 'lift' ? 1600 : 100)) vrij = false; }
     if (vrij) cb(x, bz, 150 + hash(i + n * 31) * 110, a);
   }
 }
@@ -1467,7 +1476,7 @@ document.addEventListener('visibilitychange', function () { if (document.hidden)
 var aanraak = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
 var KNOPPEN = { kBoost: 'boost', kLinks: 'l', kRechts: 'r', kSpring: 'spring', kFlip: 'flip', kIndy: 'indy', kMethod: 'method' };
 function druk(naam, aan) { if (aan && naam === 'spring' && !toets.spring) springBuffer = 0.14; toets[naam] = aan; }
-function losAlles() { vingers = {}; veeg = {}; Object.keys(toets).forEach(function (k) { toets[k] = false; }); Object.keys(KNOPPEN).forEach(function (id) { $(id).classList.remove('aan'); }); }
+function losAlles() { vingers = {}; veeg = {}; if (typeof kompasZet === 'function') { kompasOud = 'x'; kompasEl.classList.remove('zie'); railTikEl.classList.remove('zie'); } Object.keys(toets).forEach(function (k) { toets[k] = false; }); Object.keys(KNOPPEN).forEach(function (id) { $(id).classList.remove('aan'); }); }
 Object.keys(KNOPPEN).forEach(function (id) {
   var el = $(id), naam = KNOPPEN[id];
   function aan(e) { e.preventDefault(); try { el.setPointerCapture(e.pointerId); } catch (x) {} el.classList.add('aan'); druk(naam, true); }
@@ -1496,16 +1505,17 @@ function vingerKant() { var l = false, r = false; Object.keys(vingers).forEach(f
 function vingerNeer(e) {
   if (staat !== 'spel') return;
   e.preventDefault(); try { cv.setPointerCapture(e.pointerId); } catch (x) {}
+  if (R.rail) { springBuffer = 0.14; veeg[e.pointerId] = { x: e.clientX, y: e.clientY, t: performance.now(), klaar: true }; return; }   // op een rail of de kabel: tik = eraf springen
   veeg[e.pointerId] = { x: e.clientX, y: e.clientY, t: performance.now(), klaar: false };
   vingers[e.pointerId] = e.clientX < window.innerWidth / 2 ? 'l' : 'r'; vingerKant();
 }
 // vegen = vette tricks: omhoog springen (op de grond) of flip (in de lucht), opzij 360, omlaag grab
-function tijdTotLanden() { var h = Math.max(0, R.y - grond(R.x, R.z)); return (R.vy + Math.sqrt(Math.max(0, R.vy * R.vy + 2 * GL * h))) / GL; }
+function tijdTotLanden() { var sh = Math.sin(R.hoek), ch = Math.cos(R.hoek), g = Math.max(grond(R.x, R.z), grond(R.x + R.v * sh * 0.35, R.z + R.v * ch * 0.35)), h = Math.max(0, R.y - g); /* let op een bult vlak voor je */ return (R.vy + Math.sqrt(Math.max(0, R.vy * R.vy + 2 * GL * h))) / GL; }
 function veegTrick(r) {
   if (staat !== 'spel' || R.val > 0) return;
   var laag = !R.grond && !R.rail && R.y - grond(R.x, R.z) < 45 && P.lucht < 0.3 && R.vy < 250;   // een hobbeltje telt als grond
   if (R.grond || R.rail || laag) {
-    if (r !== 'op') return;
+    if (r !== 'op' && r !== 'corkL' && r !== 'corkR') return;
     if (laag) { P.wasSwitch = R.switch; opstijgen(Math.max(R.vy, 0) + 660); stuif(6, 160, 0); piep(300, 0.1, 'square', 0.04, 520); }
     else springBuffer = 0.14;
     return;
@@ -1517,6 +1527,11 @@ function veegTrick(r) {
     var nieuw = (R.autoYaw || 0) + (r === 'rechts' ? TAU : -TAU);
     if (Math.abs(nieuw) / tijd > 23) return veegTeLaat();
     R.autoYaw = nieuw;
+  }
+  else if (r === 'corkL' || r === 'corkR') {
+    var ny = (R.autoYaw || 0) + (r === 'corkR' ? TAU : -TAU), np = (R.autoPitch || 0) + TAU;
+    if (Math.abs(ny) / tijd > 23 || np / tijd > 21) return veegTeLaat();
+    R.autoYaw = ny; R.autoPitch = np;
   }
   else if (r === 'neer') { R.autoGrabSoort = R.autoGrab > 0 ? (R.autoGrabSoort === 'indy' ? 'method' : 'raket') : 'indy'; R.autoGrab = 0.85; }
   piep(r === 'neer' ? 520 : 610, 0.05, 'sine', 0.035, r === 'neer' ? 420 : 820);
@@ -1531,7 +1546,8 @@ function vingerBeweeg(e) {
     if (nu - v.t > 600) { v.x = e.clientX; v.y = e.clientY; v.t = nu; }    // langzaam schuiven is geen veeg
     else if (d > 45) {
       v.klaar = true; delete vingers[e.pointerId]; vingerKant();
-      veegTrick(Math.abs(dy) > Math.abs(dx) ? (dy < 0 ? 'op' : 'neer') : (dx < 0 ? 'links' : 'rechts'));
+      var schuin = dy < 0 && Math.abs(dx) > Math.abs(dy) * 0.5 && Math.abs(dy) > Math.abs(dx) * 0.5;
+      veegTrick(schuin ? (dx < 0 ? 'corkL' : 'corkR') : Math.abs(dy) > Math.abs(dx) ? (dy < 0 ? 'op' : 'neer') : (dx < 0 ? 'links' : 'rechts'));
       return;
     }
   }
@@ -1541,6 +1557,18 @@ function vingerOp(e) { delete veeg[e.pointerId]; if (vingers[e.pointerId]) { del
 cv.addEventListener('pointerdown', vingerNeer); cv.addEventListener('pointermove', vingerBeweeg);
 cv.addEventListener('pointerup', vingerOp); cv.addEventListener('pointercancel', vingerOp); cv.addEventListener('lostpointercapture', vingerOp);
 cv.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+
+// trick-kompas (alleen op een aanraakscherm): in een echte sprong de pijlen tonen, op een rail "tik om eraf te springen"
+var kompasOud = '', kompasEl = $('kompas'), railTikEl = $('railTik');
+function kompasZet() {
+  var nu = '';
+  if (aanraak && staat === 'spel' && R.val <= 0) {
+    if (R.rail) nu = 'rail';
+    else if (!R.grond && P.lucht > 0.12 && (R.y - grond(R.x, R.z) > 55 || R.autoYaw || R.autoPitch) && tijdTotLanden() > 0.3) nu = 'lucht';
+  }
+  if (nu === kompasOud) return;
+  kompasOud = nu; kompasEl.classList.toggle('zie', nu === 'lucht'); railTikEl.classList.toggle('zie', nu === 'rail');
+}
 
 // ---------------------------------------------------------------- lus
 var laatste = 0;
@@ -1553,7 +1581,7 @@ function lus(nu) {
     cam.x += ((R.x - CAMD * Math.sin(R.camHoek)) - cam.x) * Math.min(1, dt * 7);
     var hc = Math.max(hoogte(cam.z), hoogte(R.z) + 40);
     cam.y += (hc + CAMH + Math.max(0, R.y - grond(R.x, R.z)) * 0.65 - cam.y) * Math.min(1, dt * 7);
-    hud();
+    hud(); kompasZet();
   } else if (staat === 'stof' || staat === 'start' || staat === 'eind') {      // rustig doorglijden achter het menu
     if (!minderBeweging) cam.z += 240 * dt;
     cam.x += (cx(cam.z + 500) - cam.x) * Math.min(1, dt * 2); cam.y += (hoogte(cam.z + CAMD) + CAMH - cam.y) * Math.min(1, dt * 3);
