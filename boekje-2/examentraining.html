@@ -34,20 +34,32 @@
 .score .bar{flex:1;height:6px;border-radius:6px;background:rgba(255,255,255,.16);overflow:hidden}
 .score .bar i{display:block;height:100%;width:0;background:var(--coral);transition:width .4s var(--ease-out)}
 .score b{font-variant-numeric:tabular-nums}
+.vnav{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:4px}
+.vnav button{min-width:44px;height:44px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-weight:700;cursor:pointer;transition:background .18s var(--ease-out),border-color .18s var(--ease-out)}
+.vnav button.af{border-color:var(--teal);background:color-mix(in srgb,var(--teal) 14%,var(--card))}
+.vnav button[aria-current=true]{background:var(--green);border-color:var(--green);color:#fff}
+.vnav .alles{margin-left:auto;padding:0 14px;font-weight:600;font-size:14px}
+.een .q{display:none}.een .q.aan{display:block;animation:vin .25s var(--ease-out)}
+@keyframes vin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.een .q.aan{animation:none}}
+.stap{display:flex;justify-content:space-between;gap:10px;margin:16px 0 18px}
+body:not(.eenb) .stap{display:none}
 </style>
 </head>
 <body>
 <header class="top"><div class="wrap">
   <a class="brand" href="../index.html">Meneer <span>Boersen</span></a>
-  <nav><a class="hide-s" href="index.html">Boekje 2</a><a href="app.html">Leeromgeving</a><a href="onderzoek.html">Kijkwijzer</a></nav>
+  <nav><a class="hide-s" href="index.html">Boekje 2</a><a href="app.html">Leeromgeving</a><a class="hide-s" href="onderzoek.html">Kijkwijzer</a></nav>
 </div></header>
 <section class="hero"><div class="wrap">
   <div class="eyebrow">Boekje 2 · examentraining</div>
   <h1>Oefen met examenvragen</h1>
-  <p>Elf vragen over het hele boekje. Bij de keuzevragen zie je meteen of je goed zit. Bij de open vragen kijk je jezelf na met de nakijkpunten. Je antwoorden worden bewaard.</p>
+  <p>Elf vragen over het hele boekje, één vraag tegelijk. Bij de keuzevragen zie je meteen of je goed zit. Bij de open vragen kijk je jezelf na met de nakijkpunten. Je antwoorden worden bewaard.</p>
 </div></section>
 <svg class="wave" viewBox="0 0 1200 46" preserveAspectRatio="none" aria-hidden="true" style="background:var(--green)"><path d="M0,24 C200,46 400,2 600,20 C800,38 1000,8 1200,26 L1200,46 L0,46 Z"/></svg>
-<main class="wrap stack" id="qs"></main>
+<div class="wrap" style="padding-top:22px"><div class="vnav" id="vnav" role="group" aria-label="Kies een vraag"></div></div>
+<main class="wrap stack een" id="qs" style="padding-top:12px"></main>
+<div class="wrap"><div class="stap"><button class="btn ghost" id="vorige">← Vorige</button><button class="btn" id="volgende">Volgende →</button></div></div>
 <div class="wrap" style="padding-bottom:24px">
   <div class="score" role="status"><span>Score</span><div class="bar"><i id="sBar"></i></div><b id="sTxt">0 / 0</b><button class="btn ghost" id="reset" style="color:var(--green-fg);border-color:rgba(255,255,255,.25)">Opnieuw</button></div>
 </div>
@@ -133,8 +145,25 @@ main.addEventListener("click",function(e){
     if(Q[i2].type==="keuze"){var v=get("keuze-"+i2);if(v){put("keuzechk-"+i2,"1");pickKeuze(i2,v,true);}}
     score();}
 });
-document.getElementById("reset").onclick=function(){try{Object.keys(localStorage).forEach(function(k){if(k.indexOf(LS)===0)localStorage.removeItem(k);});}catch(e){}location.reload();};
-restore();score();
+/* één vraag tegelijk; "Alle vragen" zet alles onder elkaar (handig op het digibord). #v3 opent vraag 3. */
+var cur=0,alles=false,vnav=document.getElementById("vnav");
+function af(i){var q=Q[i];return q.type==="multi"?!!get("multi-"+i):!!(get("show-"+i)||(get("t-"+i)||"").trim());}
+function teken(){
+  vnav.innerHTML=Q.map(function(q,i){return '<button data-v="'+i+'"'+(af(i)?' class="af"':'')+(!alles&&i===cur?' aria-current="true"':'')+' aria-label="Vraag '+(i+1)+(af(i)?', gemaakt':'')+'">'+(i+1)+'</button>';}).join("")+'<button class="alles" data-alles="1" aria-pressed="'+alles+'">'+(alles?"Eén vraag tegelijk":"Alle vragen")+'</button>';
+  main.classList.toggle("een",!alles);document.body.classList.toggle("eenb",!alles);
+  main.querySelectorAll(".q").forEach(function(s,i){s.classList.toggle("aan",i===cur);});
+  document.getElementById("vorige").disabled=cur===0;document.getElementById("volgende").disabled=cur===Q.length-1;
+}
+function naar(i,scroll){cur=Math.max(0,Math.min(Q.length-1,i));put("cur",String(cur));teken();
+  if(scroll){var el=alles?document.getElementById("v"+(cur+1)):vnav;el.scrollIntoView({block:"start",behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"});}}
+vnav.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;if(b.dataset.alles){alles=!alles;teken();return;}naar(+b.dataset.v,alles);});
+document.getElementById("vorige").onclick=function(){naar(cur-1,true);};
+document.getElementById("volgende").onclick=function(){naar(cur+1,true);};
+main.addEventListener("click",function(){setTimeout(teken,0);});main.addEventListener("change",function(){setTimeout(teken,0);});
+(function(){var m=/^#v(\d+)$/.exec(location.hash);cur=m?+m[1]-1:+(get("cur")||0);cur=Math.max(0,Math.min(Q.length-1,cur||0));})();
+var rb=document.getElementById("reset"),rz=false;
+rb.onclick=function(){if(!rz){rz=true;rb.textContent="Alles wissen?";setTimeout(function(){rz=false;rb.textContent="Opnieuw";},4000);return;}try{Object.keys(localStorage).forEach(function(k){if(k.indexOf(LS)===0)localStorage.removeItem(k);});}catch(e){}location.reload();};
+restore();score();teken();
 })();
 </script>
 </body>
