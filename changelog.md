@@ -1,3 +1,175 @@
+## 2026-12-12 · Nieuwe game: Poederrit, snowboarden in 3D met herhalingsvragen
+
+De docent vroeg om een snowboardgame met tricks en munten, met tussendoor vragen zoals in de racer. Hij wees een bestaand spel aan als voorbeeld. Dat spel is niet nagemaakt: Poederrit is een eigen spel in hetzelfde genre, met een eigen berg, eigen snowboarder en eigen stijl (de kleuren van de site).
+
+- **Het spel** (`snowboard/index.html`, `spel.js`, `spel.css`): camera achter de snowboarder, vrij sturen over een bochtige piste. Schansen, bulten, rotsen, bomen en rails. In de lucht: draaien (180 tot 720 en verder), backflip, de grabs Indy en Method, en samen de Raket. Wie recht landt krijgt punten, elke gelande trick maakt de combo hoger (tot ×8). Munten liggen in slierten over de piste. 18 opdrachten in 6 niveaus.
+- **Herhalen**: om de 1000 meter staat een berghut (de eerste na 500 meter). Daar krijgt de leerling 3 meerkeuzevragen, één tegelijk, zonder klok. Een goed antwoord geeft energie en punten. Bij een fout staat er "Juiste antwoord:" met de uitleg. De energie loopt leeg tijdens het rijden; is ze op, dan is de rit klaar. Vragen die fout gingen komen eerder terug. Op het eindscherm staat "Nog even oefenen" met de foute vragen.
+- **Vragen**: geen nieuwe vragenbank. `snowboard/bouw.py` haalt de vragen uit de bestaande racers: geschiedenis boekje 1 (158) en boekje 2 (106), economie 2 mavo H1 (135) en H2 (116). Bij economie staat "Vragen nog niet door de docent gecontroleerd" (besluit 4). Vijf economievragen haalden de lengteregel niet: daar zijn alleen foute antwoorden iets langer of korter gemaakt (lijst `ANDERS` in het script). Eén vraag was meerkeuze over een formule en doet niet mee.
+- **Waar**: bij de games in het Oefenlab van geschiedenis (boekje 1 en 2) en op de startpagina van boekje 2. Zonder `?set=` kiest de leerling zelf de stof.
+- **Techniek**: gewone canvas met eigen 3D-projectie, geen bibliotheek. Opslag alleen op het apparaat, nieuwe sleutel `gv-snowboard-v1` (record, opdrachten, welke vragen fout gingen). Geluid staat standaard uit. Volgt licht en donker (dag- en nachtpiste) en `prefers-reduced-motion` (minder sneeuwstof, geen schudden).
+
+Keuzes: besturing met knoppen (Links, Rechts, Spring, Flip, Indy, Method) en toetsenbord; sturen in de lucht is draaien. De game staat nog niet in de oefenomgeving van economie: dat vraagt een aanpassing in `bouw-oefen.py` en kan in een volgende ronde.
+
+Getest (Chromium, 375 en 820 px, licht en donker, geen consolefouten): stof kiezen, starten, een hele rit met een testbot (schansen, draaien, flips, grabs, rail, munten, drie berghutten met goede en foute antwoorden, energie op, eindscherm, opslag), pauze. De drie checks op 0. Niet getest: een echte iPad in Safari (tempo, knoppen met twee duimen), en of het spel leuk genoeg en niet te moeilijk is voor leerlingen. Wat de docent moet controleren: het tempo, de moeilijkheid van landen, en of 3 vragen per hut genoeg is (instellingen bovenaan `spel.js`).
+## 2026-12-12 · Boekje 2: 16 nieuwe situatievragen voor H1 en H2
+
+- Vragenbank van het Oefenlab en de racer: 8 nieuwe vragen voor H1 en 8 voor H2, allemaal een korte situatie (een zieke arbeider, een kind van tien op het land, een werkloze van 19, steunfraude, loon bij de Afsluitdijk). Uit de boektekst geschreven. De bank heeft nu 81 vragen (H1 22, H2 20, H3 19, H4 20); de racer 106.
+- Het document "alle extra bronnen" van de docent is nagekeken: alles daaruit zit al in de onderzoekspagina en de examentraining.
+
+Getest: de drie checks op 0 (5313 meerkeuzevragen); Oefenlab toont 81 vragen. Controleren door de docent: de 16 nieuwe vragen (onderaan `BANK` in `boekje-2/data-bron.py`).
+
+## 2026-12-12 · Boekje 2: examentraining met één vraag tegelijk
+
+- **Examentraining** (`boekje-2/examentraining.html`): je ziet nu één vraag tegelijk, met genummerde knoppen (gemaakte vragen krijgen een kleur) en Vorige/Volgende. "Alle vragen" zet alles onder elkaar, handig op het digibord. De pagina onthoudt bij welke vraag je was (nieuwe sleutel `b2-examen-cur`; bestaande antwoorden blijven staan). Een link als `#v3` opent vraag 3. "Opnieuw" vraagt nu eerst "Alles wissen?".
+- **Bovenbalk op de telefoon** (alle pagina's van boekje 2): "Meneer Boersen" en het menu braken af over twee regels. Nu past het op één regel; de derde menulink staat alleen op iPad en groter.
+- Oefentoets-overzicht: de link "Terug naar de leeromgeving" is makkelijker te tikken.
+
+Getest: examentraining op 375 (donker) en 820 px: vraag maken, volgende, knop 10, alle vragen, herladen, `#v3`, opnieuw; bovenbalk op 375 px op vijf pagina's; de drie checks op 0.
+
+## 2026-12-12 · Boekje 2: feitencontrole door een vierde controle-agent
+
+Een agent heeft alles wat Claude zelf schreef (doe-boek H4, oefentoets B, nieuwe vragen, bolletjes, cijfers, tijdlijn, korte begrippen) naast het materiaal van de docent gelegd. Geen verzonnen jaartallen of cijfers en geen foute sleutels gevonden. Wel zes kleine punten, nu aangepast:
+
+- Racer: "Armenwet" is nu "Gemeente alleen bij nood" (botste met Liefdadigheid), "Sociale kwestie" is "Hoe arbeiders helpen?".
+- Oefentoets B: de lasser heet niet meer Jos (in het boek hoort Jos bij het protest tegen Kok, niet bij Balkenende); Kinderwetje staat er nu zoals in de bron; "rond 1905" is "aan het begin van de twintigste eeuw".
+- Tijdlijn: "De spoorwegstaking" (zonder "grote"). Vraag over Balkenende en een nakijkpunt bij de bolletjes in kortere zinnen.
+
+Blijft staan, ter controle voor de docent: in situatievragen staan zelf gekozen jaren (zoals "in 1933" of "in 1952"). Ze botsen niet met het boek, maar staan er niet letterlijk in.
+
+## 2026-12-12 · Boekje 2: punten van de derde controle (donkere modus, racer, startpagina)
+
+- **Donkere modus leeromgeving** (boekje 1 en 2, `app.html`): rode tekst is in het donker nu lichtrood en goed leesbaar; cijfers en letters op gekleurde bolletjes zijn donker; "Open les" is leesbaar; de roze vlek op de startkaart is bijna weg.
+- **Nakijken in de quiz**: er staat nu "Juiste antwoord:" (was "Goed antwoord:"), in boekje 1 en 2.
+- **Dia's**: de pijlen links en rechts zijn zichtbaar met het toetsenbord en op elk aanraakscherm. Memory: lange woorden breken netjes af.
+- **Boekje 2**: het lege tabblad Filmpjes is weg (er zijn nog geen filmpjes). "Kopieer mijn antwoorden" in het doe-boek zet Goed of Fout neer in plaats van J of O.
+- **Geschiedenis-Racer boekje 2** (`bouw-racer.py`): de 25 begripsvragen hebben nu korte antwoorden van een paar woorden, zodat vier antwoorden op een telefoon passen. De hele omschrijving staat in de uitleg. Korte versies aangescherpt; begrippen die op elkaar lijken (uitkeringen, lonen, armenzorg) komen niet samen in één koppelrondje.
+- **Startpagina boekje 2**: tijdlijn leest nu van boven naar beneden per kolom; "AI-illustratie" op de kaarten van H3 en H4; bij "3 werkenden per uitkering" staat "(WAO, WW en bijstand samen)", zoals op de dia; menuknoppen zijn hoger.
+
+Getest: de drie checks op 0; startpagina, leeromgeving (boekje 1 en 2), Oefenlab en racer op 375 en 820 px, licht en donker, zonder horizontaal scrollen; racer: quiz, swipen, vallen en poorten gespeeld. Niet getest: echte iPad, AI-nakijker.
+
+Controleren door de docent: de korte antwoorden bij de begrippen in de racer (`KORT` in `boekje-2/bouw-racer.py`).
+
+## 2026-12-12 · Boekje 2: startpagina in drie stappen, "Goed of fout" ook in doe-boek H1 en H2
+
+- **Startpagina boekje 2** (`boekje-2/index.html`): na de vier hoofdstukken nu drie stappen, zoals de rest van de site: Stap 1 leren (leeromgeving, Kijkwijzer), Stap 2 oefenen (doe-boeken, Oefenlab, racer, onderzoek), Stap 3 test jezelf (oefentoetsen, examentraining). Daaronder "Waarom werd het te duur?" met drie cijfers van de dia's van H4 (bron erbij) en een tijdlijn van 1854 tot 2012 (jaartallen uit de tijdlijn van de leeromgeving). Op de iPad staan de kaarten nu naast elkaar.
+- **Doe-boek H1 en H2**: stellingen heten nu "Goed of fout" en je kiest Goed of Fout (was J en O). Bij het steunprogramma kies je "Wel steun" of "Geen steun", bij de controleur "Mag" of "Mag niet". De opslag is niet veranderd: bewaarde antwoorden blijven staan (in de opslag staat nog J of O, alleen wat je ziet is anders).
+
+Getest: startpagina op 375, 820 (donker) en 1280 px zonder horizontaal scrollen; doe-boek H2: kiezen, herladen, antwoord blijft staan; de drie checks op 0.
+
+## 2026-12-12 · Boekje 2: oorzaak en gevolg aangevuld, grotere knoppen, afsluiting doe-boek
+
+- Oefenlab, Oorzaak en gevolg: 4 nieuwe paren voor H3 en 4 voor H4 (uit de boektekst). Nu 27 paren.
+- Leeromgeving (boekje 1 en 2): de knoppen "Overzicht", "Schermvullend" en "Presenteer" zijn nu 40 px hoog, makkelijker te tikken.
+- Doe-boeken boekje 2: op het laatste blok staat nu "Klaar met het doe-boek", met uitleg over "Kopieer mijn antwoorden" en een link naar het Oefenlab.
+
+Getest: Oefenlab en doe-boek H4 op 375 en 820 px, vragencheck op 0.
+
+## 2026-12-12 · Boekje 2 heeft nu ook de Geschiedenis-Racer
+
+De racer bestond alleen voor boekje 1. Nu is er `boekje-2/racer.html`, met de stof van boekje 2: de 65 vragen uit de vraagbank, 25 begripsvragen met een korte versie voor de minigames (vallende blokken, poorten, koppelen) en de 4 sorteersets. Hij staat bij Oefenlab, Games.
+
+Hoe: nieuw bouwscript `boekje-2/bouw-racer.py`. Het neemt het spel uit `racer.html` (boekje 1) en vervangt alleen de instellingen, de vragen en de sorteersets door de inhoud van `boekje-2/data-bron.py`. Eigen opslag (`edu-racer:gesch3-SZ`), dus de racer van boekje 1 blijft zoals hij was. De korte omschrijvingen (1 tot 4 woorden per begrip) zijn nieuw geschreven en staan in het bouwscript.
+
+Getest: het spel meldt geen fouten in de vragen; auto kiezen, starten en de minigames quiz, swipen, vallende blokken en poorten gespeeld op 820 px; vragencheck op 0 (5281 vragen). Niet getest: de minigame koppelen, de garage en een echte iPad. Wat de docent moet controleren: de korte omschrijvingen in de minigames.
+
+## 2026-12-12 · Leeromgeving (boekje 1 en 2) heeft nu een donkere modus; dia's H3 en H4 verkleind
+
+- **Donkere modus** in `app.html` (en dus ook `boekje-2/app.html`): volgt de instelling van het apparaat, zoals de rest van de site. Hoe: 39 vaste witte en lichte achtergronden en de groene tekstkleur zijn kleurvariabelen geworden; in het donker krijgen die een donkere waarde. In licht is er niets veranderd (de variabelen hebben daar de oude kleuren). De kleuren van de hoofdstukken en het koraal zijn in het donker iets lichter voor de leesbaarheid.
+- **Dia's H3 en H4**: de 78 hele dia's waren 1600 px breed; nu 1280 px zoals de regel zegt (8,2 MB werd 5,9 MB).
+
+Getest op 820 px donker: Start, Lesstof (viewer, vragen, bolletjes), Oefenlab (flash cards, leg uit, tijdlijn, oorzaak en gevolg, quiz, games), Oefentoetsen met toets op maat, Filmpjes; en licht ter vergelijking. De drie checks op 0. Niet getest: elk scherm binnen de games en de toets op maat in het donker, en een echte iPad. Ziet de docent ergens in het donker een wit vlak of onleesbare tekst, dan graag melden.
+
+## 2026-12-12 · Tweede controle-ronde: pijlen in de dia-viewer werken weer, en 14 kleinere verbeteringen
+
+Een tweede controle-agent liep boekje 2 door als leerling (375 px licht, 820 px donker) en legde het nieuwe werk naast de dia's en de boektekst. Gevonden en opgelost:
+
+- **Dia-viewer in de leeromgeving (boekje 1 én 2)**: de pijlen Vorige en Volgende lagen onder de dia en deden niets bij tikken. Opgelost in `app.html` (`.deck-nav` ligt nu boven de dia). Een dia die je via de kleine plaatjes opent, toont nu meteen de hele dia in plaats van de eerste klikstap.
+- **Oefentoets**: "Inleveren en nakijken" vraagt nu eerst "Inleveren? Daarna kun je niets meer veranderen." Bij koppelvragen staat "Elke letter gebruik je één keer." Het etiket "Wie ben ik?" is "Kies het goede woord".
+- **Doe-boeken**: getallen als "200 euro", "78 miljard" en "3 werkenden" tellen nu goed. Bovenaan elk doe-boek staat een link "Open de dia's".
+- **Doe-boek H4**: de keten bij vraag 7 is nu een echte volgorde (minder kinderen, later minder werkenden, minder mensen die betalen); bij "Wie of wat ben ik?" staat dat je alleen de achternaam typt.
+- **Oefentoets B, pakketbezorger**: vraag a vergelijkt niet meer met de flexwerker (dat stond niet in het boek); de bron begint nu zoals in het boek.
+- **Vraagbank**: "in de jaren zeventig" weggehaald bij de vraag over werken dat niet loont (het boek noemt daar geen jaartal); twee vragen korter en duidelijker.
+- Startpagina boekje 2: de kopbalk breekt niet meer op een telefoon.
+
+**Niet opgelost, wel bekend**
+- (Later op de dag opgelost: de leeromgeving heeft nu een donkere modus, zie hierboven.)
+- (Later op de dag opgelost: de dia's van H3 en H4 zijn nu 1280 px.)
+- Enkele knoppen in de leeromgeving zijn lager dan 40 px ("Overzicht", "Schermvullend", "Presenteer").
+- De melding "Gebruik het nakijkblad" als de AI niet bereikbaar is, komt uit `nakijker.js` en past niet precies bij de toets.
+- Foto van het WAO-protest (H4 dia 1 en 3): rechten door de docent te bevestigen.
+
+Getest: pijlen in de viewer (boekje 1 H1 en boekje 2 H4), beide toetsen tot en met inleveren, doe-boek H4, de drie checks op 0.
+
+## 2026-12-12 · Boekje 2: doe-boek hoofdstuk 4 (nieuw, 25 vragen)
+
+De docent had voor hoofdstuk 4 nog geen doe-boek. Er is er nu een, gemaakt bij zijn 13 dia's: `boekje-2/doeboek.html?h=4`, 25 vragen in 5 blokken (Start, Problemen, Oplossingen, Zelf doen en flexwerk, Afsluiting). Zelfde opzet als H3: combineren, goed of fout, cijfers van de dia lezen, ketens van oorzaak en gevolg, volgorde, open vragen met AI-feedback, exit-ticket en zelfcheck met de vier doelen van dia 2. Alle feiten en cijfers komen van de dia's. Nieuwe opslagsleutel `gv-doeboek-sz-h4`. Het keuzescherm, de leeromgeving en de startpagina tonen nu vier doe-boeken.
+
+Getest: alle vijf blokken op 375 px (licht) en 820 px (donker), geen horizontaal scrollen, geen scriptfouten; de drie checks op 0. Niet getest: AI-feedback. Wat de docent moet controleren: het hele doe-boek H4, het is nieuw en niet van hem.
+
+## 2026-12-12 · Boekje 2: 16 extra oefenvragen voor H3 en H4, oefentoets B aangevuld
+
+- **Vraagbank** (Oefenlab, quiz en games van boekje 2): 8 nieuwe vragen voor H3 en 8 voor H4, vooral situaties ("Mevrouw Smit is in 1968 al twee jaar ziek. Welke wet helpt haar?"). Nu 65 vragen. Uit "alle stukken tekst" en de dia's van de docent.
+- **Oefentoets B**: drie vragen erbij op advies van de controle-agent: personen koppelen aan AOW, WW, WAO en ABW; partijen koppelen aan hun standpunt; een bronvraag over pakketbezorgers (de bron staat er in eigen woorden). Nu 21 vragen, 46 punten, 55 minuten.
+
+Getest: vragencheck op 0 (5160 vragen), beide toetsen doorlopen op 375 en 820 px. Wat de docent moet controleren: de nieuwe vragen.
+
+## 2026-12-12 · Boekje 2: controle door een agent, 17 verbeteringen verwerkt
+
+Een controle-agent heeft beide oefentoetsen als leerling gemaakt en alles naast het materiaal van de docent gelegd: 98 onderdelen (toets A 25, toets B 18, doe-boek H3 43, 9 bolletjes en 3 slotvragen). Geen foute antwoordsleutels gevonden. Wel verbeterpunten, die zijn verwerkt:
+
+- **Doe-boek H3 vraag 26**: ook de afgeronde bedragen van de dia (1582 en 1419) tellen nu goed, en een euroteken vóór het getal mag.
+- **Doe-boek H3 meerkeuze**: het goede antwoord stond 9 keer op rij op B en daarna 8 keer op A (de volgorde van het papieren doe-boek). De antwoorden staan nu door elkaar. Wie vóór vandaag 14:00 al meerkeuzevragen in doe-boek H3 had gemaakt, kan daar een ander antwoord aangevinkt zien.
+- Doe-boek H3: onderschrift van de affiche (vraag 14) klopt nu met de affiche; "zo veel"; overal "sociaaldemocraten".
+- **Oefentoets B**: vraag over Jos heet nu "Opnieuw gekeurd" en past bij het boek (Balkenende, herkeuren); Armenwet bij het koppelen noemt nu eerst de kerk; "slechts" is "alleen"; een onlogisch fout antwoord vervangen; bij twee open vragen staat wat niet gevraagd wordt nu als extra tussen haakjes.
+- **Oefentoets A** vraag 23c: de extra zin uit de bespreking van de docent staat bij het nakijkpunt.
+- **Bolletjes**: het echtpaar Jans heeft nu tekst en nakijkpunten; de AOW is "voor iedereen vanaf 65 jaar (nu 67)"; bij Drees staat dat hij niet alle wetten zelf bedacht; de slotvragen verklappen het antwoord niet meer; overal het label "AI-illustratie".
+
+Niet gedaan, wel gemeld door de agent: oefentoets B heeft geen bronvraag en mist Marshallhulp, Lubbers en Kok en de partijen; doe-boek H3 vraag 34 heeft lange antwoorden (tekst van de docent, niet ingekort); de loongolf staat in de tijdlijn op 1964 terwijl het boek "halverwege de jaren zestig" zegt.
+
+Getest: de drie checks op 0, doe-boek H3 en beide toetsen laden zonder fouten.
+
+## 2026-12-12 · Boekje 2: vier nieuwe beelden uit Gemini, met bolletjes bij H3 en H4
+
+Joost wilde beelden uit zijn Gemini-omgeving, in zijn vaste promptstijl ("A cinematic photograph illustrating ..., documentary style, photorealistic, 8k resolution"). Vier beelden gemaakt met Nano Banana 3 en verkleind naar 1400 px (150 tot 230 KB) in `img/flow/sz-*.jpg`:
+- **AOW, jaren vijftig** (ouder echtpaar met envelop): kaart hoofdstuk 3 en de Lesstof van H3.
+- **Wederopbouw op de werf** (arbeider en directeur geven een hand): Lesstof H3.
+- **Flexwerk** (fietsbezorger in de regen, vrouw met rollator): kaart hoofdstuk 4 en de Lesstof van H4.
+- **Schoolbank met schrift**: bovenaan de oefentoets-pagina, met het label "AI-illustratie".
+
+De drie beelden in de Lesstof hebben elk drie klikbare bolletjes met een vraag en nakijkpunten (`data/galerij.js`). De teksten komen uit de dia's en het antwoordenblad van de docent. Daarmee is het open punt "bolletjes voor het plaatje van H3" af.
+
+Getest: startpagina, toetspagina en de bolletjes bij H3 en H4 op 375 px (licht) en 820 px (donker); de drie checks op 0. Niet getest: de AI-knop bij de bolletjes (Worker niet bereikbaar vanuit de bouwomgeving).
+
+Wat de docent moet controleren: of de beelden passen (het zijn illustraties, geen echte foto's) en de vragen bij de bolletjes.
+
+## 2026-12-12 · Geschiedenis 3 mavo, boekje 2 aangevuld: dia's H3 en H4, doe-boek H3, twee oefentoetsen
+
+Joost: van het tweede boekje (Sociale zekerheid en verzorgingsstaat) stond nog weinig op de site. Het materiaal komt van zijn OneDrive.
+
+**Wat er bij is**
+- **Dia's hoofdstuk 3** (65 dia's) en **hoofdstuk 4** (13 dia's), met klikstappen, in de leeromgeving en in de presenteermodus (`presenteer.html?b=2&h=H3` en `H4`). Mappen `slides/SZ3` en `slides/SZ4`.
+- **Doe-boek hoofdstuk 3** online (`boekje-2/doeboek.html?h=3`): 43 vragen in 7 blokken, uit het doe-boek en het antwoordenblad van de docent, met controle en AI-feedback.
+- **Oefentoets A** (`boekje-2/toets.html?t=a`): de oefentoets H1 t/m H4 van de docent, 25 vragen, 55 punten, 60 minuten, met de antwoorden uit zijn bespreking.
+- **Oefentoets B** (`?t=b`): 21 andere vragen bij dezelfde stof, 46 punten, 55 minuten (eerst 18 vragen; later op de dag aangevuld). Door Claude geschreven uit de lesstof van de docent. Er staat bij dat de docent deze nog niet heeft gecontroleerd.
+- De toets: één vraag tegelijk, klok die doorloopt na herladen, overzicht, inleveren, cijfer, punten per deel (keuze, invul, open), per vraag "Juiste antwoord:" en uitleg. Open vragen: AI-nakijker (lesstof SZ) vinkt de nakijkpunten aan, de leerling kan dat aanpassen. Zonder AI: zelf nakijken.
+- Startpagina van boekje 2 en het tabblad Oefentoetsen wijzen nu naar de toetsen. De melding "nog in opbouw" is weg.
+
+**Keuzes**
+- Dia 14 van H4 ("Aan de slag, Feniks-opdrachten") is weggelaten. Alle 65 dia's van H3 staan erop, ook de dia's "Bespreken" met antwoorden, net als bij H1 en H2.
+- Foto's in de dia's zijn gebleven (besluit 1). Ter controle: H4 dia 1 en 3 (WAO-protest), dia 6 (portret Lubbers), dia 10 (demonstratie), dia 11 (bestelbus); H3 foto's uit het boek, affiche 1947, NIX18-poster, schermafbeeldingen SVB en Rijksoverheid (dia 38).
+- De dia's zijn omgezet met LibreOffice, niet met PowerPoint. Lettertypen kunnen iets afwijken.
+- Korte bronfragmenten uit het doe-boek van de docent staan in doe-boek H3. Beelden uit het boek staan er niet in: daar staat "kijk op dia N".
+- Doe-boek H3 gebruikt "Goed of fout". H1 en H2 hebben nog J/O; niet aangepast om bewaarde antwoorden niet te breken.
+- Doe-boek H3 vraag 23: het juiste antwoord B is iets ingekort ("niet via de vakbond" weg) voor de lengteregel.
+- Puntentelling oefentoets (keuze van Claude): meerkeuze 1 punt; meerdere antwoorden 2 punten, bij één fout 1; koppelen, Goed of fout, wie ben ik en invullen een half punt per stuk. Cijfer = punten : maximum × 9 + 1.
+- Nieuwe opslagsleutels: `gv-doeboek-sz-h3` en `gv-toets-sz-v1`. Bestaande sleutels zijn niet veranderd.
+
+**Getest**: de drie checks op 0. Browser op 375 px (licht) en 820 px (donker): startpagina, leeromgeving H3, H4 en Oefentoetsen, presenteermodus H3 en H4, doe-boek H3, beide toetsen van begin tot inleveren en het nakijkscherm. Geen horizontaal scrollen, geen scriptfouten.
+
+**Niet getest**: de AI-nakijker (de Worker is vanuit de bouwomgeving niet bereikbaar; alleen de terugval "zelf nakijken" is gezien). Een echte iPad met Safari. Niet elke klikstap van alle 78 dia's is bekeken.
+
+**Wat de docent moet controleren**: oefentoets B (vragen en antwoorden), de puntentelling, de foto's in de dia's, of de dia's "Bespreken" openbaar mogen, en of de AI-nakijker bij de toets goed nakijkt.
+
 ## 2026-12-11 · Oude films bij hoofdstuk 3 (jaar 3 mavo) weggehaald
 
 Joost: "de oude films mag je eraf halen". De oude instructiefilms Enkelvoudige rente (3.2) en Kredietkosten uitrekenen (3.3) zijn uit de lijst gehaald; daarvoor staan de nieuwe uitlegfilms er. Keuze: Nieuw saldo uitrekenen (3.1) en Samengestelde rente (3.2) blijven staan, omdat daar nog geen nieuwe film voor is. De films zelf staan nog op Drive. Getest: filmlijst SE 3.13 op 375 en 820 px, drie checks op 0.

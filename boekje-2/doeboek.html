@@ -10,7 +10,7 @@
 <noscript><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"></noscript>
 <link rel="stylesheet" href="stijl.css">
 <style>
-/* Doe-boek van boekje 2: één pagina voor hoofdstuk 1 en 2 (?h=1 of ?h=2). De vragen staan in data/doeboek-h1.js en data/doeboek-h2.js. */
+/* Doe-boek van boekje 2: één pagina voor hoofdstuk 1 t/m 4 (?h=1 t/m ?h=4). De vragen staan in data/doeboek-h1.js t/m -h4.js. */
 :root{--berry:var(--coral-d);--ok-b:#2e9b6b}
 .hero{padding-block:26px 40px}
 .hero h1{font-size:clamp(28px,5vw,44px)}
@@ -122,6 +122,7 @@ select.ok,input.ok{border-color:var(--ok-b)}select.no,input.no{border-color:var(
   <div class="tabs" id="tabs" role="group" aria-label="Blokken" hidden></div>
   <div id="blok" aria-live="off"></div>
   <div class="nav" id="nav" hidden><button class="btn ghost" id="prev">← Vorig blok</button><button class="btn ghost" id="copy">Kopieer mijn antwoorden</button><button class="btn" id="next">Volgend blok →</button></div>
+  <p id="klaar" hidden style="margin:14px 0 0;padding:14px 16px;border-radius:16px;background:var(--card);border:1px solid var(--line)"><b>Klaar met het doe-boek.</b> Wil je docent je antwoorden zien? Tik op “Kopieer mijn antwoorden” en plak ze in Teams. <a href="app.html#lab">Verder oefenen in het Oefenlab</a></p>
   <p class="klein" id="klein" hidden>Alles wordt automatisch bewaard op dit apparaat en gaat nergens naartoe, behalve de antwoorden die je zelf laat nakijken door de AI (zonder naam of klas). <button id="wis">Wis mijn antwoorden</button></p>
 </main>
 <script src="../ai.js"></script>
@@ -137,7 +138,7 @@ function save(){try{localStorage.setItem(D.key,JSON.stringify(A));}catch(e){}}
 function L(i){return "ABCDEF"[i];}
 function sk(q,pi){return q.n+"_"+pi;}
 function norm(s){return String(s==null?"":s).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^a-z0-9]/g,"");}
-function num(s){s=String(s).trim().replace(/\s/g,"").replace(/[−–]/g,"-").replace(/(procent|km|uur|gulden|cent|jaar|keer|dollar|meter|m|\$|€|ƒ|%)+$/i,"");
+function num(s){s=String(s).trim().replace(/\s/g,"").replace(/[−–]/g,"-").replace(/^[€ƒ$]/,"").replace(/(procent|km|uur|gulden|cent|jaar|keer|dollar|meter|miljard|miljoen|euro|werkenden|mensen|m|x|×|\$|€|ƒ|%)+$/i,"");
   if(/^-?\d{1,3}(\.\d{3})+(,\d+)?$/.test(s))s=s.replace(/\./g,"");s=s.replace(",",".");return /^-?\d+(\.\d+)?$/.test(s)?parseFloat(s):NaN;}
 /* k: getal · {r:[min,max]} · "tekst|tekst" (komt voor in antwoord) · [alternatieven] */
 function keyok(v,k){if(Array.isArray(k))return k.some(function(x){return keyok(v,x);});
@@ -181,7 +182,7 @@ function part(q,pi){
     if(P.t==="co")h+='<div class="leg">'+P.u.map(function(t,i){return '<div><b>'+L(i)+'</b> '+esc(t)+'</div>';}).join("")+'</div>';
     else if(P.leg)h+='<p class="hint">'+esc(P.leg)+'</p>';
     h+=P.items.map(function(it,i){var v=a[i],ok=it[1]!=null&&v!=null&&v!==""&&String(v)===String(it[1]),st=it[1]!=null&&v!=null&&v!==""?mark(a,ok):"";
-      return '<div class="row2'+st+'"><label for="'+id+'_'+i+'">'+(P.t==="co"?(i+1)+". ":"")+esc(it[0])+(st?(ok?"  ✓":"  ✗"):"")+'</label><select id="'+id+'_'+i+'" data-sel="'+k+'" data-i="'+i+'"><option value="">–</option>'+opts.map(function(o){return '<option'+(String(v)===String(o)?" selected":"")+'>'+o+'</option>';}).join("")+'</select></div>';}).join("");
+      return '<div class="row2'+st+'"><label for="'+id+'_'+i+'">'+(P.t==="co"?(i+1)+". ":"")+esc(it[0])+(st?(ok?"  ✓":"  ✗"):"")+'</label><select id="'+id+'_'+i+'" data-sel="'+k+'" data-i="'+i+'"><option value="">–</option>'+opts.map(function(o){var jo=P.t==="jo"&&!P.ch;return '<option'+(jo?' value="'+o+'"':"")+(String(v)===String(o)?" selected":"")+'>'+(jo?(P.lab?P.lab[o]:(o==="J"?"Goed":"Fout")):o)+'</option>';}).join("")+'</select></div>';}).join("");
     if(P.items.some(function(it){return it[1]!=null;}))h+=chkBtn(q,pi)+(a._c?score(q,pi):"");}
   else if(P.t==="ke"){
     a=a||{};
@@ -233,7 +234,7 @@ function draw(foc){
   A._b=cur;save();tabs();var b=D.blokken[cur];
   $("blok").innerHTML='<div class="bhead" id="bh" tabindex="-1"><h2>'+esc(b.t)+(b.p?' <span class="muted" style="font:500 16px Inter,sans-serif">'+esc(b.p)+'</span>':'')+'</h2>'+(b.s?'<p class="muted" style="margin:2px 0 0">'+esc(b.s)+'</p>':'')+'</div>'+
     Q.filter(function(q){return q.b===cur;}).map(function(q,i){return '<div class="card vc" id="q'+q.n+'" style="animation-delay:'+Math.min(i,6)*45+'ms">'+card(q)+'</div>';}).join("");
-  $("prev").style.visibility=cur?"visible":"hidden";$("next").style.visibility=cur<D.blokken.length-1?"visible":"hidden";
+  $("prev").style.visibility=cur?"visible":"hidden";$("next").style.visibility=cur<D.blokken.length-1?"visible":"hidden";$("klaar").hidden=cur<D.blokken.length-1;
   if(foc)$("bh").focus({preventScroll:true});}
 function qof(n){return Q.filter(function(x){return x.n===n;})[0];}
 function redraw(n){var q=qof(n),c=$("q"+n),ae=document.activeElement,fid=ae&&ae.id,st=ae&&ae.selectionStart,en=ae&&ae.selectionEnd;
@@ -273,7 +274,7 @@ function copyText(){var s="Doe-boek "+D.titel+"\n\n";
   Q.forEach(function(q){var lines=[];q.P.forEach(function(P,pi){var a=A[sk(q,pi)],v="";if(a==null||a==="")return;
     if(P.t==="mc")v=L(a);else if(P.t==="mm")v=(a.s||[]).map(L).join(", ");
     else if(typeof a==="object")v=Object.keys(a).filter(function(x){return x[0]!=="_"&&a[x]!=="";}).map(function(x){var it=(P.items&&P.items[x])||(P.f&&P.f[x])||(P.rows&&P.rows[x.split("_")[0]]);
-      var lab=it?(Array.isArray(it)?it[0]:(it.l||"")).slice(0,34):"";return (lab?lab+" = ":"")+a[x];}).join("\n   ");else v=a;
+      var lab=it?(Array.isArray(it)?it[0]:(it.l||"")).slice(0,34):"";var w=a[x];if(P.t==="jo"&&!P.ch&&(w==="J"||w==="O"))w=P.lab?P.lab[w]:(w==="J"?"Goed":"Fout");return (lab?lab+" = ":"")+w;}).join("\n   ");else v=a;
     if(v)lines.push(v);});
     if(lines.length)s+=q.n+". "+lines.join("\n   ")+"\n";});return s;}
 $("prev").onclick=function(){go(Math.max(0,cur-1));};
@@ -284,15 +285,15 @@ $("copy").onclick=function(){var s=copyText(),b=$("copy");
 $("wis").onclick=function(){if(confirm("Alle antwoorden van dit doe-boek wissen van dit apparaat?")){A={};try{localStorage.removeItem(D.key);}catch(e){}cur=0;draw(true);}};
 function init(){
   D=window.DOEBOEK;document.title="Doe-boek H"+D.h+" · "+D.titel+" · Boekje 2";
-  $("eb").textContent="Boekje 2 · doe-boek · hoofdstuk "+D.h;$("h1").textContent=D.titel;$("hv").innerHTML="Hoofdvraag: <b>"+esc(D.hv)+"</b> Werk de blokken door, bij de dia’s van de PowerPoint.";
+  $("eb").textContent="Boekje 2 · doe-boek · hoofdstuk "+D.h;$("h1").textContent=D.titel;$("hv").innerHTML="Hoofdvraag: <b>"+esc(D.hv)+"</b> Werk de blokken door, bij de dia’s van de PowerPoint. <a href=\"app.html#H"+D.h+"\" style=\"color:inherit;font-weight:700\">Open de dia’s</a>";
   Q=D.vragen;Q.forEach(function(q){q.P=q.P||[q];});
   try{A=JSON.parse(localStorage.getItem(D.key)||"{}")||{};}catch(e){A={};}
   cur=Math.min(+(A._b||0),D.blokken.length-1);
   $("tabs").hidden=$("nav").hidden=$("klein").hidden=false;draw(false);}
-if(HN==="1"||HN==="2"){var s=document.createElement("script");s.src=["data","doeboek-h"+HN+".js"].join("/");s.onload=init;
+if(HN==="1"||HN==="2"||HN==="3"||HN==="4"){var s=document.createElement("script");s.src=["data","doeboek-h"+HN+".js"].join("/");s.onload=init;
   s.onerror=function(){$("blok").innerHTML='<p class="card">Dit doe-boek kon niet geladen worden. Probeer het later opnieuw.</p>';};document.head.appendChild(s);}
-else{$("h1").textContent="Kies je doe-boek";$("hv").textContent="Twee doe-boeken bij de PowerPoints van boekje 2. Je antwoorden blijven bewaard op dit apparaat.";
-  $("blok").innerHTML='<div class="keuze"><a href="doeboek.html?h=1"><b>Hoofdstuk 1 · Arm in de 19e eeuw</b><span>Liefdadigheid, zwaar werk, wonen, de vier groepen in het parlement en de eerste wetten.</span></a><a href="doeboek.html?h=2"><b>Hoofdstuk 2 · Crisis, ellende en schaamte</b><span>Beurskrach, hulp en steun, werkverschaffing, bezuinigen en het Plan van de Arbeid.</span></a></div>';}
+else{$("h1").textContent="Kies je doe-boek";$("hv").textContent="Vier doe-boeken bij de PowerPoints van boekje 2. Je antwoorden blijven bewaard op dit apparaat.";
+  $("blok").innerHTML='<div class="keuze"><a href="doeboek.html?h=1"><b>Hoofdstuk 1 · Arm in de 19e eeuw</b><span>Liefdadigheid, zwaar werk, wonen, de vier groepen in het parlement en de eerste wetten.</span></a><a href="doeboek.html?h=2"><b>Hoofdstuk 2 · Crisis, ellende en schaamte</b><span>Beurskrach, hulp en steun, werkverschaffing, bezuinigen en het Plan van de Arbeid.</span></a><a href="doeboek.html?h=3"><b>Hoofdstuk 3 · Nooit meer armoede!</b><span>Samenwerken na de oorlog, Drees en de Marshallhulp, de vier wetten, de loongolf en steeds meer hulp.</span></a><a href="doeboek.html?h=4"><b>Hoofdstuk 4 · De toekomst van de verzorgingsstaat</b><span>Te duur geworden, uitkeringen omlaag, participatiesamenleving, flexwerk en de partijen.</span></a></div>';}
 })();
 </script>
 </body>

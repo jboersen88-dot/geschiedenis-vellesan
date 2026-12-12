@@ -76,7 +76,7 @@ index.html                      kaft: kies Economie of Geschiedenis
 
 - **Boekje 1** (`app.html`, ongeveer 205 KB, alles in één bestand): tabs Start, Lesstof, Oefenlab, Oefentoetsen, Oefenmateriaal en Filmpjes. 77 vragen "Kun jij dit beantwoorden?" met voortgangsring, dia-viewer met klikstappen (4 PowerPoints: 21, 9, 27 en 44 dia's), interactieve kijkplaten met bolletjes (`data/galerij.js`), quiz met 130 vragen in twee niveaus (Basis en Uitdaging), toets op maat met AI (32 onderwerpen) en de voortgangscode.
 - **Startpagina boekje 1** (`boekje-1.html`): hero met parallax, hoofdstukkaarten, tijdlijn met een beeld per jaartal en "Schat het eerst" (zes schatvragen met een schuif).
-- **Boekje 2** (`boekje-2/`): `app.html` wordt gebouwd uit de `app.html` van boekje 1 plus `boekje-2/data-bron.py`. Daarnaast de Kijkwijzer en onderzoeksopdrachten, examentraining (11 vragen met bronnen) en de doe-boeken H1 en H2 (51 en 53 vragen, datagestuurd). Dia's in `slides/SZ1` (44) en `slides/SZ2` (35). Hoofdstuk 3 en 4 hebben nog geen PowerPoint.
+- **Boekje 2** (`boekje-2/`): `app.html` wordt gebouwd uit de `app.html` van boekje 1 plus `boekje-2/data-bron.py`. Daarnaast de Kijkwijzer en onderzoeksopdrachten, examentraining (11 vragen met bronnen), de doe-boeken H1 t/m H4 (51, 53, 43 en 25 vragen, datagestuurd; H4 is door Claude gemaakt bij de dia's) en twee oefentoetsen met klok (`boekje-2/toets.html?t=a|b`, vragen in `boekje-2/data/oefentoets.js`, opslag `gv-toets-sz-v1`): A is de oefentoets van de docent, B heeft andere vragen. Dia's in `slides/SZ1` (44), `SZ2` (35), `SZ3` (65) en `SZ4` (13).
 - **Boekje 3 en 4**: nog niet gebouwd, wachten op lesstof.
 
 ### 4.2 Economie
@@ -134,6 +134,7 @@ Alle andere hoofdstukken (jaar 2 H3 tot en met H6, jaar 3 mavo H3 tot en met H8,
 | Game | Waar | Hoe het werkt |
 |---|---|---|
 | **Geschiedenis-Racer** | `racer.html` | Race over 5 rijstroken, auto ontwijkt obstakels en raapt munten. Bij elke tankstop een minigame van 5 vragen: quiz, swipen (sorteren), vallende blokken, poorten, koppelen. Goede antwoorden geven benzine. 186 vragen en 10 sorteersets bovenaan het bestand. Geen klok bij meerkeuze, 100 punten per goed antwoord. |
+| **Poederrit** | `snowboard/` | Snowboardgame in 3D: sturen, schansen, draaien, flips, grabs, rails, munten en combo's. Bij elke berghut 3 meerkeuzevragen; goede antwoorden geven energie. 18 opdrachten. Vragen komen uit de racers via `snowboard/bouw.py` (sets g1, g2, e2h1, e2h2; link met `?set=`). Opslag `gv-snowboard-v1`. |
 | **Edu-Racer Economie** | in `economie/j2h1/oefen.html`, `j2h2/oefen.html` en `economie/apps/jaar-4_se-h1-h2-h8_1.html` | Dezelfde racemotor met economievragen (jaar 2 H2: 117 vragen en 16 sorteersets). Op de tegel staat "Vragen nog niet door de docent gecontroleerd" tot de docent ze heeft nagekeken (besluit 4). |
 | **Swipe & Scoor** | Oefenlab, Games | Kaarten naar links of rechts vegen in de goede groep (sorteersets). |
 | **Memory** | Oefenlab, Games | Begrip en omschrijving bij elkaar zoeken. |
@@ -173,6 +174,8 @@ De drie speurtochten hebben elk een eigen Cloudflare Worker (codes, pestkaarten,
 | Script | Maakt |
 |---|---|
 | `boekje-2/bouw.py` | `boekje-2/app.html` uit `app.html` en `boekje-2/data-bron.py`. Draai dit na elke wijziging aan `app.html`. |
+| `boekje-2/bouw-racer.py` | `boekje-2/racer.html` uit `racer.html` (het spel) en `boekje-2/data-bron.py` (vragen, begrippen, sorteersets). Draai dit vóór `bouw.py`. |
+| `snowboard/bouw.py` | `snowboard/vragen/*.js`: de vragensets van Poederrit uit `racer.html`, `boekje-2/racer.html` en de Edu-Racer in `economie/j2h1` en `j2h2`. Draai dit na elke wijziging aan die vragenbanken (na `bouw-racer.py` en `bouw-oefen.py`). |
 | `economie/bouw-pagina.py <map>` | `data.json` voor hoofdstukpagina en leeromgeving van een hoofdstuk zonder lesapp |
 | `economie/maak-lesapp.py` | een lesapp uit `bron/lesapp.json` als er geen oude lesapp is |
 | `economie/bouw-oefen.py <map>` | `oefen.html` en `data.json` (de oefenomgeving) |
@@ -347,7 +350,7 @@ Niet van de website: `app cijfercontrole/`, de drie `n8n …`-mappen, `generals/
 - Economie jaar 3 mavo H3 "De bank en jouw geld" (fase 3) en jaar 4 H5 "Kan de overheid dat regelen?" (fase 4) in de nieuwe opzet.
 - Fase 5: alle overige Economie-hoofdstukken uit de oude Google-opzet halen (jaar 2 H3 tot H6, jaar 3 mavo H4 tot H8, jaar 4 H1 tot H8).
 - Mijn route voor 3 havo/vwo H2 staat er sinds 18 nov (13 leerdoelen, zes rekensoorten in `route.js`); de docent moet de indeling in niveaus en de nieuwe rekenvragen nog nakijken. Geen AI-verdiepingsvraag: de Worker heeft geen lesstof van dit hoofdstuk.
-- Boekje 2: PowerPoints van hoofdstuk 3 en 4, bolletjes voor het plaatje van H3, oefentoetsen.
+- Boekje 2: oefentoets B en doe-boek H4 laten controleren door de docent.
 - Boekje 3 en 4 van Geschiedenis.
 - De drie speurtochten een plek geven op de lessite.
 - Recherchebord als onderdeel op de pagina.
