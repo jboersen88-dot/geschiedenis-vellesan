@@ -102,15 +102,15 @@ var RIJK={"jaar-4/hoofdstuk-0-rekenvaardigheden":{map:"j4h0",soort:"reken",kop:[
   intro:"Welke rechten heb je als werknemer, waar kun je werken en waarom is er soms te weinig werk? Vier paragrafen over werk, bedrijven, de arbeidsmarkt en werkloosheid.",
   par:"Vier paragrafen over werk en werkloosheid.",beeld:"Beelden: gemaakt voor deze site",reken:"Loon per maand, winst verdelen, arbeidsjaren, werkloosheid in procenten.",games:"Een snelle quiz, Swipe & Scoor en begrippen-memory.",
   kleur:{"4.1":["var(--coral)","var(--berry)"],"4.2":["#7fd4c9","var(--teal)"],"4.3":["#f2c46b","var(--ochre)"],"4.4":["#b9d6cb","var(--green)"]}},
-  "jaar-4/hoofdstuk-5-kan-de-overheid-dat-regelen":{map:"j4h5",kop:["Kan de overheid dat ","regelen?"],hero:"overheid-h",kaart:{"5.1":"sectoren-k","5.2":"systemen-k","5.3":"zekerheid-k","5.4":"begroting-k"},
-  alt:"Illustratie van een overheidsgebouw met zuilen en een vlag",
+  "jaar-4/hoofdstuk-5-kan-de-overheid-dat-regelen":{map:"j4h5",foto:1,kop:["Kan de overheid dat ","regelen?"],hero:"overheid-h",kaart:{"5.1":"sectoren-k","5.2":"systemen-k","5.3":"zekerheid-k","5.4":"begroting-k"},
+  alt:"AI-illustratie: het Binnenhof in Den Haag aan het water in de schemering, een fietser rijdt voorbij",
   intro:"Wat regelt de overheid, hoe stuurt ze de economie, wie krijgt een uitkering en waar komt het geld vandaan? Vier paragrafen over de overheid.",
-  par:"Vier paragrafen over de overheid.",beeld:"Beelden: gemaakt voor deze site",reken:"Begrotingssaldo, miljoenen en miljarden, procenten, bbp en uitkeringen.",games:"Een snelle quiz, Swipe & Scoor en begrippen-memory.",
+  par:"Vier paragrafen over de overheid.",beeld:"Beelden: AI-illustraties, gemaakt voor deze site",reken:"Begrotingssaldo, miljoenen en miljarden, procenten, bbp en uitkeringen.",games:"Een snelle quiz, Swipe & Scoor en begrippen-memory.",
   kleur:{"5.1":["var(--coral)","var(--berry)"],"5.2":["#7fd4c9","var(--teal)"],"5.3":["#f2c46b","var(--ochre)"],"5.4":["#b9d6cb","var(--green)"]}},
-  "jaar-4/hoofdstuk-6-de-overheid-en-ons-inkomen":{map:"j4h6",kop:["De overheid en ons ","inkomen"],hero:"belasting-h",kaart:{"6.1":"loonstrook-k","6.2":"schijven-k","6.3":"verdelen-k","6.4":"draagkracht-k"},
-  alt:"Illustratie van een aangifteformulier en een euromunt",
+  "jaar-4/hoofdstuk-6-de-overheid-en-ons-inkomen":{map:"j4h6",foto:1,kop:["De overheid en ons ","inkomen"],hero:"belasting-h",kaart:{"6.1":"loonstrook-k","6.2":"schijven-k","6.3":"verdelen-k","6.4":"draagkracht-k"},
+  alt:"AI-illustratie: een blauwe envelop op de deurmat in een gang, met een fiets en jassen aan de kapstok",
   intro:"Hoeveel belasting betaal je over je loon en je spaargeld, en is dat eerlijk verdeeld? Vier paragrafen over belasting en inkomen.",
-  par:"Vier paragrafen over belasting.",beeld:"Beelden: gemaakt voor deze site",reken:"Nettoloon, belastbaar inkomen, box 1, box 3, heffingskorting en nivelleren.",games:"Een snelle quiz, Swipe & Scoor en begrippen-memory.",
+  par:"Vier paragrafen over belasting.",beeld:"Beelden: AI-illustraties, gemaakt voor deze site",reken:"Nettoloon, belastbaar inkomen, box 1, box 3, heffingskorting en nivelleren.",games:"Een snelle quiz, Swipe & Scoor en begrippen-memory.",
   kleur:{"6.1":["var(--coral)","var(--berry)"],"6.2":["#7fd4c9","var(--teal)"],"6.3":["#f2c46b","var(--ochre)"],"6.4":["#b9d6cb","var(--green)"]}},
   /* 3 mavo H7: hoort bij het SE H5 + H6 van 4 mavo */
   "jaar-4/hoofdstuk-7":{map:"j4h7",kop:["Nederland ","handelsland"],hero:"handel-h",kaart:{"7.1":"haven-k","7.2":"wereld-k","7.3":"euro-k","7.4":"globaal-k"},
@@ -162,23 +162,30 @@ var SE={"jaar-4/se-h1-h2-h8":{nr:1,naam:"Hoofdstuk 1 en 2",kort:"Inkomen en cons
   /* opdrachten en toetsen van de docent op papier, elk met nakijkblad (Drive): [naam, opdracht, nakijkblad] */
   papier:[["Herhalingsvragen 1.1 en 1.2", "1nNEWLh4sh3HloEJPVcE6gKEzTsMZOonZ", "13XbgOkdmB8_gTuNiRtmGqipOQfpsJw4u"], ["Oefentoets hoofdstuk 1", "1YmyDrYaRoGzlWD2c2hxozvIiN60f5at7", "1mTJMCWdLJgmAqesMiwK_yPQGFTSZiF71"], ["Opdracht Lorenzcurve", "1MvG9cx1FKFbulKRqBkRaI0l3NwXcdyRe", "12ji_cOyrx3EOslwBWytWQlUWLnvo6ZWL"], ["Oefenblad enkelvoudige en samengestelde rente", "1fFDDtVlv2j6nweXsY2d_R0DSsTQdMRIh", "1KnRr_8eqBoTZkBdxE6M2xPqp7JAdi9jo"], ["Oefen-SE 1 op papier", "1eYELEIkgzdWZdB4MWAJLitZRwYwcwVPS", "1hfqpJ49fCmHmnGDNycGoMoRU_XpbUdSa"], ["Oefen-SE 2 op papier", "1F7APmgTbqK78kjox8nRN29uavY20RNIV", "1YqJvjasMchFJDnWEmb7F1uzYDiDFSMac"], ["Oefen-SE 3 op papier", "1GGQMWQNSVYjiiXkt0dCiiz0HU1MT2-yJ", "1mInI9KSFzUSLU5UWWsHCM4xoakmM7oY0"], ["Oefen-SE 4 op papier", "1IMqCtxN1KC9DRun9qko7ErwRONCCmeGZ", "1YWXvmXNYO5Za3fDFYQWeKeVHao2VrpzD"]],beeld:"Foto's: Unsplash (gratis licentie) · beelden gemaakt voor deze site"},
   "jaar-4/se-h5-en-h6":{nr:2,naam:"Hoofdstuk 5 en 6",kort:"De overheid en belasting",kop:["SE 2: hoofdstuk 5 ","en 6"],hero:"j4h5/overheid-h",
+  /* foto: één eigen beeld voor dit SE (img/foto/<foto>.webp en -s.webp) in de hero en op de jaarpagina, in plaats van de beelden van de hoofdstukken */
+  foto:"j4h5/se-overheid-belasting",
   intro:"Alles voor het schoolexamen van januari: hoofdstuk 5 over de overheid en hoofdstuk 6 over belasting. Leer eerst de stof. Kies daarna zelf hoe je oefent: per hoofdstuk of allebei samen.",
   delen:["jaar-4/hoofdstuk-5-kan-de-overheid-dat-regelen","jaar-4/hoofdstuk-6-de-overheid-en-ons-inkomen"],
-  /* ook: stof uit een ander boek die hierbij aansluit, als één rustige regel onder de hoofdstukkaarten (geen kaart, geen kop): [link, naam, tekst] */
-  ook:[["h.html?p=jaar-3%2Fmavo%2Fhoofdstuk-7-de-overheid-voor-ons-allemaal","Hoofdstuk 7 uit het boek van 3 mavo","De overheid voor ons allemaal: stof uit jaar 3 die hierbij aansluit."]],
-  toets:["se56/toets.html","Oefen-SE","Kant-en-klare toetsen met klok over hoofdstuk 5 en 6. De site kijkt meteen na en laat zien wat je nog moet oefenen."],
-  /* kies: de keuze in het Oefenlab (seKies): één hoofdstuk of allebei samen. sleutel = de opslag op het apparaat; bank = de toetspagina met de toets op maat (#maat&...);
-     start = de starttoetsen bij "allebei samen" (rekenen of theorie); h = per hoofdstuk van delen: soort (klein op de knop), tx (één zin boven het paneel) en eventueel
-     stappen: de onderdelen als genummerde route, elk met par (Uitleg), mode (rekentrainer: oefen.html#lab/reken/<mode>) en ond (onderwerp in de vragenbank), of theorie:1 */
-  kies:{sleutel:"eco-se56-keuze-v1",bank:"se56/toets.html",
-    start:{rek:"se56/toets.html",theorie:"se56/toets.html"},
-    h:[{soort:"Vooral leren",tx:"Begrippen en theorie. Oefen met kaartjes, quiz, games en oefentoetsen."},
+  toets:["se56/toets.html?van=se","Oefen-SE","Oefen-SE's en starttoetsen over hoofdstuk 5 en 6, met klok. De site kijkt meteen na en laat zien wat je nog moet oefenen."],
+  /* kies: de keuze in het Oefenlab (seKies): één hoofdstuk of allebei samen. sleutel = de opslag op het apparaat.
+     Toetsen: <map>/toets.html per hoofdstuk en bank voor allebei samen; ?van=se zet daar de terugknop naar deze pagina; #maat&... zet de toets op maat klaar; #toets=<sleutel> wijst een kant-en-klare toets aan.
+     start = de starttoetsen bij "allebei samen" (rekenen of theorie). h = per hoofdstuk van delen: soort (klein op de knop), tx (één zin boven het paneel),
+     toets = de tekst op de tegel met de kant-en-klare toetsen, maat = de tekst op de tegel van de toets op maat, en eventueel
+     stappen: de onderdelen als genummerde route. Een onderdeel heeft par (Uitleg), mode (rekentrainer: oefen.html#lab/reken/<mode>; twee soorten: [[mode,letter,naam],...]) en ond (onderwerp in de vragenbank), of theorie:1.
+     weg = tegels die niet nog eens bij "Meer oefenen" komen, labTx = eigen tekst op een tegel daar. */
+  kies:{sleutel:"eco-se56-keuze-v1",bank:"se56/toets.html?van=se",
+    start:{rek:"se56/toets.html?van=se#toets=t2",theorie:"se56/toets.html?van=se#toets=t3"},
+    h:[{soort:"Vooral leren",tx:"Begrippen en theorie. Oefen met kaartjes, quiz, games en oefentoetsen.",
+       toets:"Een toets per paragraaf en toetsen over het hele hoofdstuk, met 1, 2 of 3 sterren. Je ziet daarna wat je nog moet oefenen.",
+       maat:"Kies zelf de onderwerpen van hoofdstuk 5 en 1, 2 of 3 sterren."},
       {soort:"Vooral rekenen",tx:"Oefen per onderdeel, van belastbaar inkomen tot geld terug of bijbetalen.",
+       toets:"Rekentoetsen met 1, 2 en 3 sterren en een theorietoets.",
        stappen:[{t:"Belastbaar inkomen",tx:"Loon, eigen woning en aftrekposten.",par:"6.1",mode:"belastbaar",ond:"belastbaar"},
          {t:"Box 1",tx:"Belasting berekenen met de schijven.",par:"6.2",mode:"box1",ond:"box1"},
          {t:"Box 3",tx:"Belasting over je vermogen.",par:"6.2",mode:"box3",ond:"box3"},
-         {t:"Te betalen belasting",tx:"Kortingen eraf. Daarna: geld terug of bijbetalen?",par:"6.2",mode:"terug",ond:"tebetalen"},
-         {t:"Theorie",tx:"Begrippen, stelsels, nivelleren en de beginselen.",theorie:1}]}]},beeld:"Beelden: gemaakt voor deze site"},
+         {t:"Te betalen belasting, geld terug of bijbetalen",tx:"a: de kortingen eraf. b: vergelijken met de loonheffing.",par:"6.2",mode:[["verschuldigd","a","te betalen belasting"],["terug","b","geld terug of bijbetalen"]],ond:"tebetalen"},
+         {t:"Theorie",tx:"Begrippen, stelsels, nivelleren en de beginselen.",theorie:1}],
+       weg:{begrippen:1,quiz:1},labTx:{reken:"Alle sommen van hoofdstuk 6 bij elkaar, ook nettoloon en nivelleren."}}]},beeld:"Beelden: AI-illustraties, gemaakt voor deze site"},
   /* jaar 3 mavo volgens het PTA 3M (2026-2027): nr = de code uit het PTA; pta = wat er in het PTA staat (vorm, weging, periode, duur, herkansing).
      De paden van de drie oude SE-pagina's blijven bestaan (se-1 was H1 + H3 en is nu SE 3.11 over H1; H3 heeft een eigen pagina). */
   "jaar-3/mavo/se-1":{nr:"3.11",naam:"Hoofdstuk 1",kort:"Hoe welvarend ben jij?",kop:["SE 3.11: hoofdstuk ","1"],hero:"welvaart",
