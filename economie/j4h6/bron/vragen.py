@@ -22,7 +22,7 @@ ONDERWERPEN = [
  dict(id="aftrek", par="6.1", rek=False, t="Boxen, aftrekposten en eigenwoningforfait",
       tip="Box 1: inkomen uit werk en eigen woning. Box 3: vermogen. Een aftrekpost maakt je belastbaar inkomen lager. Het eigenwoningforfait tel je bij je inkomen op."),
  dict(id="belastbaar", par="6.1", rek=True, t="Belastbaar inkomen berekenen",
-      tip="Belastbaar inkomen = inkomen + plusposten − aftrekposten. Inkomen: loon, vakantiegeld en 13e maand. Plusposten: eigenwoningforfait en bijtelling. Aftrekposten: hypotheekrente, giften, studiekosten en reiskosten met het ov."),
+      tip="Belastbaar inkomen = inkomen + plusposten − aftrekposten. Inkomen: loon, vakantiegeld en 13e maand. Plusposten: eigenwoningforfait en bijtelling. Aftrekposten: hypotheekrente, giften en reiskosten met het ov."),
  dict(id="box1", par="6.2", rek=True, t="Box 1: belasting berekenen met de schijven",
       tip="Vul eerst schijf 1, dan schijf 2 en dan schijf 3. Reken per schijf: (percentage : 100) × het bedrag in die schijf. Tel daarna de schijven op."),
  dict(id="stelsel", par="6.2", rek=False, t="Progressief, proportioneel en degressief",

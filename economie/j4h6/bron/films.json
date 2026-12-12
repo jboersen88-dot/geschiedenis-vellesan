@@ -12,8 +12,8 @@
    {"kop": "Voorbeeld: Sophie", "b": [["p", "Sophie verdient €3.450 bruto per maand."], ["p", "Ze krijgt 8% vakantiegeld en een 13e maand."], ["p", "Ze heeft een koophuis en een auto van de zaak."], ["klein", "We vullen het schema in: eerst het inkomen, dan de plusposten, dan de aftrekposten."]]},
    {"kop": "Het inkomen", "b": [["ol", ["Jaarloon: 12 × 3.450 = €41.400", "Vakantiegeld: (8 : 100) × 41.400 = €3.312", "13e maand: €3.450", "Inkomen: 41.400 + 3.312 + 3.450 = €48.162"]], ["klein", "Het vakantiegeld reken je over het jaarloon, zonder de 13e maand."]]},
    {"kop": "De plusposten", "b": [["p", "Het huis heeft een WOZ-waarde van €395.000. De auto kostte nieuw €38.000, met 13% bijtelling."], ["ol", ["Eigenwoningforfait: (0,35 : 100) × 395.000 = 1.382,50 → €1.382", "Bijtelling: (13 : 100) × 38.000 = €4.940", "Plusposten: 1.382 + 4.940 = €6.322"]], ["klein", "Centen hoeven niet: 1.382,50 wordt €1.382."]]},
-   {"kop": "De aftrekposten", "b": [["p", "Sophie heeft een hypotheek van €280.000. De rente is 2,3%."], ["ol", ["Hypotheekrente: (2,3 : 100) × 280.000 = €6.440", "Reiskosten openbaar vervoer: €1.180", "Giften aan goede doelen: €420", "Studiekosten: €750", "Aftrekposten: 6.440 + 1.180 + 420 + 750 = €8.790"]]]},
-   {"kop": "Het belastbaar inkomen", "b": [["p", "Nu vul je de formule in."], ["f", "48.162 + 6.322 − 8.790 = €45.694"], ["p", "Het belastbaar inkomen van Sophie is €45.694."], ["klein", "Met dit bedrag reken je de belasting in box 1 uit."]]}
+   {"kop": "De aftrekposten", "b": [["p", "Sophie heeft een hypotheek van €280.000. De rente is 2,3%."], ["ol", ["Hypotheekrente: (2,3 : 100) × 280.000 = €6.440", "Reiskosten openbaar vervoer: €1.180", "Giften aan goede doelen: €420", "Aftrekposten: 6.440 + 1.180 + 420 = €8.040"]]]},
+   {"kop": "Het belastbaar inkomen", "b": [["p", "Nu vul je de formule in."], ["f", "48.162 + 6.322 − 8.040 = €46.444"], ["p", "Het belastbaar inkomen van Sophie is €46.444."], ["klein", "Met dit bedrag reken je de belasting in box 1 uit."]]}
   ]
  },
  {
