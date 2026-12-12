@@ -1015,7 +1015,8 @@ function vraagToon() {
   $('vVraag').textContent = v.vraag; $('vNa').hidden = true;
   var doos = $('vOpties'); doos.textContent = '';
   schud4([v.goed].concat(v.fout)).forEach(function (tekst) {
-    var b = document.createElement('button'); b.type = 'button'; b.className = 'optie'; b.textContent = tekst;
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'optie'; b.dataset.tekst = tekst;
+    var nr = document.createElement('span'); nr.className = 'nr'; nr.setAttribute('aria-hidden', 'true'); nr.textContent = doos.children.length + 1; b.appendChild(nr); b.appendChild(document.createTextNode(tekst));
     b.addEventListener('click', function () { antwoord(b, tekst === v.goed, v, idx); });
     doos.appendChild(b);
   });
@@ -1023,7 +1024,7 @@ function vraagToon() {
 }
 function antwoord(knop, goed, v, idx) {
   var sd = setData(SET.id);
-  Array.prototype.forEach.call($('vOpties').children, function (b) { b.disabled = true; if (b.textContent === v.goed) b.classList.add('goed'); });
+  Array.prototype.forEach.call($('vOpties').children, function (b) { b.disabled = true; if (b.dataset.tekst === v.goed) b.classList.add('goed'); });
   spel.gehad[idx] = 1; sd.gezien[idx] = (sd.gezien[idx] || 0) + 1; spel.vragen++;
   var o = $('vOordeel');
   if (goed) {
@@ -1123,7 +1124,7 @@ $('bAndereStof').addEventListener('click', function () { try { history.replaceSt
 $('sGeluid').addEventListener('change', function () { data.geluid = this.checked; bewaar(); piep(660, 0.12, 'sine', 0.06); });
 function pauze() { if (staat !== 'spel') return; staat = 'pauze'; losAlles(); muziekDemp(); $('pMuziek').checked = data.muziek; toon('schermPauze'); $('bDoor').focus(); }
 $('bPauze').addEventListener('click', pauze);
-$('bDoor').addEventListener('click', function () { staat = 'spel'; laatste = 0; toon(''); cv.focus(); muziekOpen(); });
+$('bDoor').addEventListener('click', function () { if (document.activeElement) document.activeElement.blur(); staat = 'spel'; laatste = 0; toon(''); cv.focus(); muziekOpen(); });
 function zetMuziek(aan) { data.muziek = aan; bewaar(); $('sMuziek').checked = aan; $('pMuziek').checked = aan; if (!aan) muziekStop(); else if (staat === 'spel') muziekStart(); else if (staat === 'pauze') { muziekStart(); muziekDemp(); } }
 $('sMuziek').addEventListener('change', function () { zetMuziek(this.checked); });
 $('pMuziek').addEventListener('change', function () { zetMuziek(this.checked); });
@@ -1145,9 +1146,13 @@ Object.keys(KNOPPEN).forEach(function (id) {
 });
 var KAART = { ArrowLeft: 'l', a: 'l', A: 'l', ArrowRight: 'r', d: 'r', D: 'r', ' ': 'spring', ArrowUp: 'spring', w: 'spring', W: 'spring', f: 'flip', F: 'flip', ArrowDown: 'flip', z: 'indy', Z: 'indy', x: 'method', X: 'method' };
 window.addEventListener('keydown', function (e) {
+  var bezig = document.activeElement && /^(BUTTON|INPUT|A)$/.test(document.activeElement.tagName);
+  if (staat === 'vraag' && /^[1-4]$/.test(e.key) && $('vNa').hidden) { var o = $('vOpties').children[+e.key - 1]; if (o && !o.disabled) { e.preventDefault(); o.click(); } return; }
+  if (staat === 'vraag' && e.key === 'Enter' && !$('vNa').hidden && document.activeElement !== $('bVerder')) { e.preventDefault(); $('bVerder').click(); return; }
+  if ((staat === 'start' || staat === 'eind') && e.key === 'Enter' && !bezig) { e.preventDefault(); start(); return; }
+  if (staat === 'pauze' && (e.key === 'p' || e.key === 'P' || e.key === 'Escape')) { e.preventDefault(); $('bDoor').click(); return; }
   if (staat === 'spel' && (e.key === 'p' || e.key === 'P' || e.key === 'Escape')) { pauze(); return; }
   if (staat !== 'spel' || !KAART[e.key] || e.repeat) { if (staat === 'spel' && KAART[e.key]) e.preventDefault(); return; }
-  if (document.activeElement && document.activeElement.tagName === 'BUTTON' && e.key === ' ') return;
   e.preventDefault(); druk(KAART[e.key], true);
 });
 window.addEventListener('keyup', function (e) { if (KAART[e.key]) druk(KAART[e.key], false); });

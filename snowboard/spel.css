@@ -155,3 +155,14 @@ h2.klein{font-family:var(--letter);font-size:13px;font-weight:800;letter-spacing
   *{transition-duration:.01ms!important}
 }
 @media (prefers-color-scheme:dark){.knop{border-color:rgba(255,255,255,.28)}}
+
+/* Laptop: toetsen op de knoppen tonen */
+.toets{display:none;font:700 10.5px/1 var(--letter);padding:3px 6px;border-radius:6px;background:rgba(23,51,44,.1);color:inherit;opacity:.85;margin-top:3px}
+.toets.licht{background:rgba(255,255,255,.2);margin:0 0 0 10px;vertical-align:2px}
+.optie .nr{display:none;min-width:22px;margin-right:10px;padding:2px 0;border-radius:6px;background:rgba(47,143,134,.14);text-align:center;font-weight:800;font-size:13px}
+@media (hover:hover) and (pointer:fine){
+  .toets{display:inline-block}
+  .knop.grab{flex-direction:column;height:58px}
+  .optie .nr{display:inline-block}
+}
+@media (hover:hover) and (pointer:fine) and (max-width:420px){.knop.grab{height:52px}}
