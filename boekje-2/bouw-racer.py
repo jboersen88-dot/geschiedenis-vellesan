@@ -16,7 +16,7 @@ BANK, CARDS, SORT = ns["BANK"], ns["CARDS"], ns["SORT"]
 
 # Korte versies (1 tot 4 woorden) voor de minigames vallen, poorten en koppelen. Eigen woorden bij de begrippen uit CARDS.
 KORT = {
- "Liefdadigheid": "Hulp uit giften", "Armenwet": "Kerk helpt armen", "Sociale kwestie": "Ellende van arbeiders",
+ "Liefdadigheid": "Hulp uit giften", "Armenwet": "Gemeente alleen bij nood", "Sociale kwestie": "Hoe arbeiders helpen?",
  "Nachtwakersstaat": "Alleen orde en veiligheid", "Vakbond": "Arbeiders samen sterk", "Algemeen kiesrecht": "Iedereen mag stemmen",
  "Beurskrach": "Koersen storten in", "Stempelen": "Elke dag melden", "Werkverschaffing": "Werk voor werklozen",
  "Aanpassingspolitiek": "Overheid bezuinigt", "Plan van de Arbeid": "Overheid geeft geld uit",
