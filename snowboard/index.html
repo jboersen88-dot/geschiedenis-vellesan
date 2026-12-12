@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <noscript><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"></noscript>
-<link rel="stylesheet" href="spel.css?v=20261212e">
+<link rel="stylesheet" href="spel.css?v=20261212f">
 </head>
 <body>
 
@@ -39,6 +39,7 @@
   <div id="tip" role="status"></div>
 
   <div class="knoppen links">
+    <button type="button" class="knop boost" id="kBoost" aria-label="Boost: extra vaart"><span class="boost-balk" aria-hidden="true"><i id="hBoost"></i></span>Boost<kbd class="toets">shift</kbd></button>
     <button type="button" class="knop draai" id="kLinks" aria-label="Naar links sturen. In de lucht: naar links draaien">
       <svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
       <span>Links</span><kbd class="toets">←</kbd>
@@ -126,6 +127,7 @@
     <div class="schakels">
       <label class="schakel"><input type="checkbox" id="sMuziek"> Muziek</label>
       <label class="schakel"><input type="checkbox" id="sGeluid"> Geluidjes</label>
+      <label class="schakel"><input type="checkbox" id="sVragen"> Vragen in de berghut</label>
     </div>
   </div>
 </main>
@@ -176,7 +178,7 @@
 </main>
 
 <noscript><p style="padding:24px;font-family:sans-serif">Dit spel heeft JavaScript nodig.</p></noscript>
-<script src="vragen/sets.js?v=20261212e"></script>
-<script src="spel.js?v=20261212e"></script>
+<script src="vragen/sets.js?v=20261212f"></script>
+<script src="spel.js?v=20261212f"></script>
 </body>
 </html>

@@ -1,3 +1,11 @@
+## 2026-12-12 · Poederrit: vragen voorlopig uit, en een Boost-knop
+
+- **Vragen uit**: de docent wil eerst het snowboarden testen. Op het startscherm staat nu de schakelaar "Vragen in de berghut", voorlopig standaard uit. Bij een berghut stop je dan niet, maar krijg je 50% energie erbij ("Berghut + energie"). Zet je de schakelaar aan, dan komen de vragen terug zoals eerst. De keuze wordt bewaard in de bestaande opslag (`gv-snowboard-v1`, nieuw veld `vragen`). **Later terugzetten**: in `snowboard/spel.js` bij `var data` het veld `vragen` weer op `true` zetten, dan staan de vragen voor iedereen weer standaard aan (wie de schakelaar zelf heeft gebruikt, houdt zijn eigen keuze).
+- **Boost**: nieuwe knop "Boost" boven Links en Rechts (toetsenbord: Shift of B). Vasthouden geeft extra vaart en een hogere topsnelheid. Een balkje in de knop toont hoeveel boost je nog hebt. Hij laadt vanzelf langzaam bij, sneller met munten (+6%) en gelande tricks (+15%).
+- Versie `?v=20261212f`.
+
+Getest (Chromium) op 1280, 820 en 375 px: schakelaar staat uit, berghut zonder vragen geeft energie, boost brengt je van ongeveer 110 naar 230 km/u en de balk loopt leeg, geen consolefouten; de drie checks op 0. Niet getest op een echte iPad.
+
 ## 2026-12-12 · Boekje 1: doe-boeken H1 en H2, nu voor alle vier de hoofdstukken een doe-boek
 
 - **Doe-boek H1 "De industriële revolutie in Engeland"** (`data/doeboek-b1-h1.js`, 23 vragen in 4 blokken) en **doe-boek H2 "De industriële revolutie in Nederland"** (`data/doeboek-b1-h2.js`, 10 vragen in 2 blokken; kort, want de PowerPoint heeft maar een paar dia's met tekst). Door Claude geschreven bij de dia's van de docent; alle feiten komen van de dia's. Een controle-agent heeft beide naast de dia's gelegd: de sleutels klopten. De stoommachine (dia 12 van H1 is alleen een plaatje) is op de dia zelf nagekeken.
