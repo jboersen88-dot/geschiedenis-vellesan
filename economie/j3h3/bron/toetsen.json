@@ -43,22 +43,22 @@
      "Geld op een lopende rekening",
      "Geld op je spaarrekening",
      "Geld op je betaalrekening",
-     "Geld op een rekening-courant"
+     "Geld dat je online overmaakt"
     ],
     "j": 1,
-    "u": "Giraal geld is geld op een betaalrekening.",
+    "u": "Giraal geld is geld op een betaalrekening (lopende rekening). Met geld op een spaarrekening kun je niet direct betalen.",
     "ond": "geld"
    },
    {
-    "v": "Oma zet €8.000 drie jaar vast. Zij krijgt elk jaar hetzelfde percentage. Wat is dit?",
+    "v": "Oma zet €8.000 op de bank. Zij kan het geld drie jaar niet opnemen. Zij krijgt elk jaar hetzelfde percentage. Wat heeft oma?",
     "o": [
      "Een spaardeposito",
      "Een pakket aandelen",
-     "Een salariskrediet",
+     "Een spaarrekening",
      "Een doorlopend krediet"
     ],
     "j": 0,
-    "u": "Het geld staat vast tegen een vaste rente.",
+    "u": "Bij een spaardeposito staat het geld een afgesproken tijd vast, tegen een vaste rente. Van een spaarrekening kun je je geld altijd opnemen.",
     "ond": "sparen"
    },
    {
@@ -88,7 +88,7 @@
    {
     "v": "De spaarrente is 1,5%. De prijzen stijgen met 4%. Wat gebeurt er?",
     "o": [
-     "Het spaargeld wordt minder in euro's",
+     "Er staan minder euro's op de spaarrekening",
      "De koopkracht van het spaargeld stijgt",
      "De bank verhoogt meteen de rente",
      "De koopkracht van het spaargeld daalt"
@@ -434,7 +434,7 @@
      },
      {
       "id": "b",
-      "v": "Bereken hoeveel rente Omar in totaal krijgt.",
+      "v": "Bereken hoeveel rente Omar in 5 jaar in totaal krijgt.",
       "velden": [
        {
         "type": "num",
@@ -472,7 +472,7 @@
      },
      {
       "id": "d",
-      "v": "Bereken hoeveel er na 5 jaar op de rekening van Lina staat.",
+      "v": "Bereken hoeveel er na 5 jaar op de rekening van Lina staat. Rond af op 2 decimalen.",
       "velden": [
        {
         "type": "num",
@@ -491,7 +491,7 @@
      },
      {
       "id": "e",
-      "v": "Lina heeft na 5 jaar meer rente gekregen dan Omar. Leg uit hoe dat komt.",
+      "v": "Lina heeft na 5 jaar meer rente gekregen dan Omar. Leg uit hoe dat komt. Vertel wat er bij Lina met de rente gebeurt en wat bij Omar.",
       "velden": [
        {
         "type": "open",
@@ -509,7 +509,7 @@
           "p": 1
          }
         ],
-        "v": "Lina heeft na 5 jaar meer rente gekregen dan Omar. Leg uit hoe dat komt.",
+        "v": "Lina heeft na 5 jaar meer rente gekregen dan Omar. Leg uit hoe dat komt. Vertel wat er bij Lina met de rente gebeurt en wat bij Omar.",
         "h": []
        }
       ],
@@ -605,7 +605,7 @@
      },
      {
       "id": "e",
-      "v": "Roos kan de lening ook in 36 maanden terugbetalen. Wat gebeurt er dan met de kredietkosten? Leg uit waarom.",
+      "v": "Roos kan de lening ook in 36 maanden terugbetalen. Wat gebeurt er dan met de kredietkosten? Leg uit waarom. Je hoeft niets uit te rekenen.",
       "velden": [
        {
         "type": "open",
@@ -623,7 +623,7 @@
           "p": 1
          }
         ],
-        "v": "Roos kan de lening ook in 36 maanden terugbetalen. Wat gebeurt er dan met de kredietkosten? Leg uit waarom.",
+        "v": "Roos kan de lening ook in 36 maanden terugbetalen. Wat gebeurt er dan met de kredietkosten? Leg uit waarom. Je hoeft niets uit te rekenen.",
         "h": []
        }
       ],
@@ -661,7 +661,7 @@
      },
      {
       "id": "b",
-      "v": "Bereken hoeveel procent winst dat is van zijn inleg. Rond af op 1 decimaal.",
+      "v": "Bereken hoeveel procent winst dat is van zijn inleg: het bedrag dat hij voor de aandelen betaalde. Rond af op 1 decimaal.",
       "velden": [
        {
         "type": "num",
@@ -690,7 +690,7 @@
         "model": "Bij beleggen loop je risico: de aandelen kunnen minder waard worden, zodat je een deel van je inleg kwijt bent.",
         "g": [
          {
-          "t": "je loopt risico: de inleg kan minder waard worden",
+          "t": "je loopt risico: de koers kan dalen, de inleg kan minder waard worden (ook goed: winst of dividend is niet zeker)",
           "p": 1
          }
         ],
@@ -723,7 +723,7 @@
      },
      {
       "id": "e",
-      "v": "Na de vakantie heeft Bas nog 38 frank over. De koers is weer 0,95. Bereken hoeveel euro hij terugkrijgt.",
+      "v": "Na de vakantie heeft Bas nog 38 frank over. Hij wisselt ze terug tegen dezelfde koers: €1 = 0,95 frank. De bank rekent geen kosten. Bereken hoeveel euro hij terugkrijgt.",
       "velden": [
        {
         "type": "num",
@@ -751,7 +751,7 @@
     "delen": [
      {
       "id": "a",
-      "v": "Kies bij elke persoon: vraag naar geld of aanbod van geld.",
+      "v": "Kies bij elke situatie: is dit aanbod van geld of vraag naar geld bij de bank?",
       "velden": [
        {
         "type": "keuze",
@@ -779,9 +779,9 @@
          "Aanbod van geld",
          "Vraag naar geld"
         ],
-        "j": 1,
+        "j": 0,
         "p": 1,
-        "label": "Een student leent geld voor een laptop"
+        "label": "Een voetbalclub zet €2.000 op een spaarrekening"
        }
       ],
       "uitw": [
@@ -790,7 +790,7 @@
      },
      {
       "id": "b",
-      "v": "Leg uit hoe een bank geld verdient aan sparen en lenen. Gebruik het woord rente.",
+      "v": "Leg uit hoe een bank geld verdient aan sparen en lenen. Welke rente is hoger: die voor spaarders of die voor leners? En voor wie is het verschil?",
       "velden": [
        {
         "type": "open",
@@ -808,7 +808,7 @@
           "p": 1
          }
         ],
-        "v": "Leg uit hoe een bank geld verdient aan sparen en lenen. Gebruik het woord rente.",
+        "v": "Leg uit hoe een bank geld verdient aan sparen en lenen. Welke rente is hoger: die voor spaarders of die voor leners? En voor wie is het verschil?",
         "h": []
        }
       ],
@@ -1047,13 +1047,13 @@
         ],
         "j": 1,
         "p": 1,
-        "label": "Het geld waarmee je pint in de winkel"
+        "label": "Je betaalt in de winkel met je pinpas"
        }
       ],
       "uitw": [
        "Chartaal geld is contant geld: munten en bankbiljetten.",
        "Giraal geld is geld op een betaalrekening.",
-       "Geld op een spaarrekening is geen giraal geld."
+       "Geld op een spaarrekening is geen giraal geld: je kunt er niet direct mee betalen."
       ]
      }
     ],
@@ -1309,7 +1309,7 @@
      },
      {
       "id": "c",
-      "v": "Bereken hoeveel geld Yara na 4 jaar heeft.",
+      "v": "Bereken hoeveel geld Yara na 4 jaar in totaal heeft: haar spaargeld plus de rente.",
       "velden": [
        {
         "type": "num",
@@ -1456,7 +1456,7 @@
      },
      {
       "id": "c",
-      "v": "Bereken de kredietkosten.",
+      "v": "Bereken de kredietkosten. Gebruik je antwoord van vraag b.",
       "velden": [
        {
         "type": "num",
@@ -1532,7 +1532,7 @@
     "delen": [
      {
       "id": "",
-      "v": "Kies bij elke situatie: aanbod van geld of vraag naar geld.",
+      "v": "Kies bij elke situatie: is dit aanbod van geld of vraag naar geld bij de bank?",
       "velden": [
        {
         "type": "keuze",
@@ -1602,7 +1602,7 @@
     "delen": [
      {
       "id": "a",
-      "v": "Bereken de winst van Lars in euro's.",
+      "v": "Bereken de winst van Lars op alle 10 aandelen samen.",
       "velden": [
        {
         "type": "open",
@@ -1647,7 +1647,7 @@
         "model": "Je loopt risico: de koers kan dalen. Dan zijn je aandelen minder waard en ben je een deel van je geld kwijt.",
         "g": [
          {
-          "t": "je loopt risico: de koers kan dalen, je kunt (een deel van) je geld kwijtraken",
+          "t": "je loopt risico: de koers kan dalen, je kunt (een deel van) je geld kwijtraken (ook goed: winst of dividend is niet zeker)",
           "p": 1
          }
         ],
@@ -1762,7 +1762,7 @@
    {
     "nr": 2,
     "titel": "Een zaterdag in de stad",
-    "tekst": "Jip loopt door de stad. Bij de ene pizzeria kost een pizza €9,50, bij de andere €11,00. Hij ziet meteen welke goedkoper is. Hij koopt de pizza van €9,50 en betaalt met zijn pinpas. Wat hij overhoudt van zijn loon, zet hij opzij voor een nieuwe fiets. Zijn zus bewaart haar zakgeld in een spaarpot. Zijn vriendin Mila ruilt haar boek tegen de oortjes van Sophie.",
+    "tekst": "Jip loopt door de stad. Bij de ene pizzeria kost een pizza €9,50, bij de andere €11,00. Hij ziet meteen welke goedkoper is. Hij koopt de pizza van €9,50 en betaalt met zijn pinpas. Wat hij overhoudt van zijn loon, zet hij opzij voor een nieuwe fiets. Hij rekent uit hoeveel euro hij nog nodig heeft. Zijn zus bewaart haar zakgeld in een spaarpot. Zijn vriendin Mila ruilt haar boek tegen de oortjes van Sophie.",
     "p": 7,
     "delen": [
      {
@@ -1811,7 +1811,7 @@
         ],
         "j": 1,
         "p": 1,
-        "label": "Bij elke pizzeria staat de prijs van een pizza"
+        "label": "Jip rekent uit hoeveel euro hij nog nodig heeft voor de fiets"
        },
        {
         "type": "keuze",
@@ -1826,7 +1826,7 @@
        }
       ],
       "uitw": [
-       "Prijzen vergelijken of waarde aangeven: rekenmiddel.",
+       "Prijzen vergelijken of uitrekenen hoeveel geld je nodig hebt: rekenmiddel.",
        "Betalen: ruilmiddel.",
        "Bewaren voor later: spaarmiddel."
       ]
@@ -2035,7 +2035,7 @@
      },
      {
       "id": "b",
-      "v": "Noem twee verschillen tussen een spaarrekening en een spaardeposito.",
+      "v": "Noem twee verschillen tussen een spaarrekening en een spaardeposito: één over het opnemen van je geld en één over de rente.",
       "velden": [
        {
         "type": "open",
@@ -2053,7 +2053,7 @@
           "p": 1
          }
         ],
-        "v": "Noem twee verschillen tussen een spaarrekening en een spaardeposito.",
+        "v": "Noem twee verschillen tussen een spaarrekening en een spaardeposito: één over het opnemen van je geld en één over de rente.",
         "h": []
        }
       ],
@@ -2309,7 +2309,7 @@
     "delen": [
      {
       "id": "",
-      "v": "De spaarrente is 1,5%. De inflatie is 3%. Leg uit wat er gebeurt met de koopkracht van je spaargeld.",
+      "v": "De spaarrente is 1,5%. De inflatie is 3%. Wordt de koopkracht van je spaargeld groter of kleiner? Leg uit met de twee percentages.",
       "velden": [
        {
         "type": "open",
@@ -2327,7 +2327,7 @@
           "p": 1
          }
         ],
-        "v": "De spaarrente is 1,5%. De inflatie is 3%. Leg uit wat er gebeurt met de koopkracht van je spaargeld.",
+        "v": "De spaarrente is 1,5%. De inflatie is 3%. Wordt de koopkracht van je spaargeld groter of kleiner? Leg uit met de twee percentages.",
         "h": []
        }
       ],
@@ -2430,7 +2430,7 @@
      },
      {
       "id": "d",
-      "v": "Ruben kiest 60 maanden. Bereken hoeveel procent de kredietkosten zijn van het krediet. Rond af op 1 decimaal.",
+      "v": "Ruben kiest 60 maanden. Bereken hoeveel procent de kredietkosten zijn van het geleende bedrag. Rond af op 1 decimaal.",
       "velden": [
        {
         "type": "open",
@@ -2454,7 +2454,7 @@
         "p": 1,
         "label": "Schrijf hier je berekening",
         "ph": "Schrijf hier je berekening",
-        "v": "Ruben leent €7.500. De kredietkosten zijn €1.624,20. Bereken hoeveel procent de kredietkosten zijn van het krediet. Schrijf de berekening op.",
+        "v": "Ruben leent €7.500. De kredietkosten zijn €1.624,20. Bereken hoeveel procent de kredietkosten zijn van het geleende bedrag. Schrijf de berekening op.",
         "model": "(1.624,20 : 7.500) × 100 = 21,7",
         "g": [
          {
@@ -2482,7 +2482,7 @@
      },
      {
       "id": "e",
-      "v": "Bij 60 maanden zijn de kredietkosten hoger dan bij 36 maanden. Leg uit hoe dat komt.",
+      "v": "Bij 60 maanden zijn de kredietkosten hoger dan bij 36 maanden. Leg uit hoe dat komt. Gebruik het woord rente.",
       "velden": [
        {
         "type": "open",
@@ -2500,7 +2500,7 @@
           "p": 1
          }
         ],
-        "v": "Iemand leent €7.500. Bij een looptijd van 60 maanden zijn de kredietkosten hoger dan bij 36 maanden. Leg uit hoe dat komt.",
+        "v": "Iemand leent €7.500. Bij een looptijd van 60 maanden zijn de kredietkosten hoger dan bij 36 maanden. Leg uit hoe dat komt. Gebruik het woord rente.",
         "h": []
        }
       ],
@@ -2558,7 +2558,7 @@
         ],
         "j": 0,
         "p": 1,
-        "label": "Tessa leent €4.000 in één keer en betaalt 36 vaste termijnen"
+        "label": "Tessa leent €4.000 bij de bank. Zij krijgt het in één keer en betaalt 36 vaste termijnen"
        },
        {
         "type": "keuze",
@@ -2604,9 +2604,9 @@
          "Hypothecaire lening",
          "Koop op afbetaling"
         ],
-        "j": 2,
+        "j": 0,
         "p": 1,
-        "label": "Het huis is het onderpand voor de bank"
+        "label": "Lucas leent €9.000 bij de bank voor een auto. Hij betaalt 60 maanden hetzelfde bedrag terug"
        }
       ],
       "uitw": [
@@ -2628,7 +2628,7 @@
     "delen": [
      {
       "id": "a",
-      "v": "Bereken de winst van Sanne in euro's.",
+      "v": "Bereken de winst van Sanne op alle 36 aandelen samen.",
       "velden": [
        {
         "type": "open",
@@ -2663,7 +2663,7 @@
      },
      {
       "id": "b",
-      "v": "Bereken hoeveel procent winst dat is van haar inleg. Rond af op 1 decimaal.",
+      "v": "Bereken hoeveel procent winst dat is van haar inleg: het bedrag dat zij voor de aandelen betaalde. Rond af op 1 decimaal.",
       "velden": [
        {
         "type": "open",
@@ -2755,8 +2755,8 @@
     ],
     "tabel": [
      [
-      "U koopt ponden",
-      "U verkoopt ponden"
+      "Jij koopt ponden van de bank",
+      "Jij verkoopt ponden aan de bank"
      ],
      [
       "€1 = 0,84 pond",
@@ -2928,7 +2928,7 @@
      },
      {
       "id": "b",
-      "v": "Noem een voordeel van alleen pinnen voor de kapper. Gebruik de tekst. Noem ook een nadeel van alleen pinnen.",
+      "v": "Noem één voordeel en één nadeel van alleen pinnen voor de kapper. Gebruik de tekst.",
       "velden": [
        {
         "type": "open",
@@ -2997,7 +2997,7 @@
      },
      {
       "id": "b",
-      "v": "Mila stond op 25 oktober rood. Bereken hoeveel euro zij toen rood stond, vóór deze bij- en afschrijvingen.",
+      "v": "Mila stond op 25 oktober rood. Bereken hoeveel euro zij toen rood stond, vóór deze bij- en afschrijvingen. Vul het bedrag in zonder minteken.",
       "velden": [
        {
         "type": "num",
@@ -3019,7 +3019,7 @@
      },
      {
       "id": "c",
-      "v": "Hoe heet zo'n saldo?",
+      "v": "Hoe heet het saldo dat Mila op 25 oktober had?",
       "velden": [
        {
         "type": "keuze",
@@ -3164,7 +3164,7 @@
      },
      {
       "id": "c",
-      "v": "Wie heeft na 10 jaar het meeste geld? Bereken ook het verschil.",
+      "v": "Wie heeft na 10 jaar het meeste geld? Bereken ook het verschil. Reken met je antwoorden van vraag a en b.",
       "velden": [
        {
         "type": "keuze",
@@ -3303,7 +3303,7 @@
      },
      {
       "id": "c",
-      "v": "In die 12 jaar zijn de prijzen met 30% gestegen. Is de koopkracht van het spaargeld van Noa gestegen of gedaald? Leg uit.",
+      "v": "In die 12 jaar zijn de prijzen met 30% gestegen. Is de koopkracht van het spaargeld van Noa gestegen of gedaald? Leg uit met je antwoord van vraag b.",
       "velden": [
        {
         "type": "open",
@@ -3376,7 +3376,7 @@
      },
      {
       "id": "b",
-      "v": "Bereken hoeveel euro de familie meer aan kredietkosten betaalt als zij 72 maanden kiest.",
+      "v": "Bereken hoeveel euro de familie meer aan kredietkosten betaalt als zij 72 maanden kiest in plaats van 48 maanden.",
       "velden": [
        {
         "type": "open",
@@ -3412,7 +3412,7 @@
      },
      {
       "id": "c",
-      "v": "Bereken hoeveel procent de kredietkosten bij 72 maanden zijn van het krediet. Rond af op 1 decimaal.",
+      "v": "Bereken hoeveel procent de kredietkosten bij 72 maanden zijn van het geleende bedrag. Rond af op 1 decimaal.",
       "velden": [
        {
         "type": "open",
@@ -3420,7 +3420,7 @@
         "p": 1,
         "label": "Schrijf hier je berekening",
         "ph": "Schrijf hier je berekening",
-        "v": "Familie Bakker leent €12.500. Bij 72 maanden zijn de kredietkosten €3.280,24. Bereken hoeveel procent de kredietkosten zijn van het krediet. Schrijf de berekening op.",
+        "v": "Familie Bakker leent €12.500. Bij 72 maanden zijn de kredietkosten €3.280,24. Bereken hoeveel procent de kredietkosten zijn van het geleende bedrag. Schrijf de berekening op.",
         "model": "(3.280,24 : 12.500) × 100 = 26,2",
         "g": [
          {
@@ -3541,9 +3541,9 @@
          "Hypothecaire lening",
          "Koop op afbetaling"
         ],
-        "j": 2,
+        "j": 0,
         "p": 1,
-        "label": "Familie de Wit leent €240.000 voor een huis"
+        "label": "Eva leent €15.000 bij de bank. Zij krijgt het hele bedrag in één keer en lost het in 5 jaar af"
        },
        {
         "type": "keuze",
@@ -3567,7 +3567,7 @@
         ],
         "j": 2,
         "p": 1,
-        "label": "De bank mag het huis verkopen als de lening niet wordt betaald"
+        "label": "Familie de Wit koopt een huis. Betaalt de familie de lening niet terug, dan mag de bank het huis verkopen"
        }
       ],
       "uitw": [
@@ -3617,17 +3617,17 @@
     "delen": [
      {
       "id": "",
-      "v": "Leg uit hoe een bank geld verdient aan sparen en lenen. Gebruik het woord renteverschil.",
+      "v": "Spaarders krijgen bij een bank 1,5% rente. Leners betalen bij die bank 6% rente. Leg uit hoe de bank geld verdient aan sparen en lenen. Gebruik het woord renteverschil en de twee percentages.",
       "velden": [
        {
         "type": "open",
         "nr": "3-8",
         "p": 2,
         "label": "Uitleg met het woord renteverschil",
-        "model": "De bank leent het spaargeld van spaarders uit aan leners. Leners betalen een hogere rente dan spaarders krijgen. Dat renteverschil is voor de bank.",
+        "model": "De bank leent het spaargeld van spaarders uit aan leners. Spaarders krijgen 1,5% rente, leners betalen 6% rente. Dat renteverschil is voor de bank.",
         "g": [
          {
-          "t": "spaarders krijgen een lage rente, leners betalen een hogere rente (de bank leent spaargeld uit)",
+          "t": "de bank leent spaargeld uit: spaarders krijgen 1,5%, leners betalen 6% (leners betalen meer rente)",
           "p": 1
          },
          {
@@ -3635,12 +3635,12 @@
           "p": 1
          }
         ],
-        "v": "Leg uit hoe een bank geld verdient aan sparen en lenen. Gebruik het woord renteverschil.",
+        "v": "Spaarders krijgen bij een bank 1,5% rente. Leners betalen bij die bank 6% rente. Leg uit hoe de bank geld verdient aan sparen en lenen. Gebruik het woord renteverschil en de twee percentages.",
         "h": []
        }
       ],
       "uitw": [
-       "Spaarders krijgen een lage rente, leners betalen een hogere rente. Het renteverschil is voor de bank."
+       "Spaarders krijgen 1,5%, leners betalen 6%. Het renteverschil is voor de bank."
       ]
      }
     ],
@@ -3690,7 +3690,7 @@
      },
      {
       "id": "b",
-      "v": "Bereken hoeveel Ayoub in totaal heeft verdiend: de koerswinst en het dividend samen.",
+      "v": "Bereken hoeveel Ayoub in totaal heeft verdiend: de koerswinst en het dividend van alle 60 aandelen samen.",
       "velden": [
        {
         "type": "num",
@@ -3710,7 +3710,7 @@
      },
      {
       "id": "c",
-      "v": "Bereken hoeveel procent dat is van zijn inleg. Rond af op 1 decimaal.",
+      "v": "Bereken hoeveel procent dat is van zijn inleg: het bedrag dat hij voor de aandelen betaalde. Rond af op 1 decimaal.",
       "velden": [
        {
         "type": "open",
@@ -3836,8 +3836,8 @@
     ],
     "tabel": [
      [
-      "U koopt dollars",
-      "U verkoopt dollars"
+      "Jij koopt dollars van de bank",
+      "Jij verkoopt dollars aan de bank"
      ],
      [
       "€1 = 1,06 dollar",

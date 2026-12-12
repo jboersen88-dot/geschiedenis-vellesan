@@ -1,3 +1,17 @@
+## 2026-12-12 · Oefentoetsen H3 (jaar 3 mavo): blind gemaakt door leerling-agents, 35 vragen duidelijker
+
+- **Wat**: vier leerling-agents (Sonnet) maakten de vier kant-en-klare oefentoetsen van SE 3.13 blind: oefentoets A en de toetsen van 1, 2 en 3 sterren. Van de 156 antwoorden die de site zelf nakijkt, klopten er 154 met de sleutel. De twee andere gingen over spaargeld: de agents rekenden dat tot giraal geld. De sleutel volgt de les ("geld op een spaarrekening is geen giraal geld"); de uitleg bij het nakijken zegt nu ook waarom (je kunt er niet direct mee betalen).
+- **Verbeterd** (alleen in `j3h3/bron/toetsen.py`; punten, tijden, opslagsleutels en deep links zijn gelijk gebleven):
+  - Waar de agents twijfelden wat er bedoeld werd: "Rond af op 2 decimalen", "Gebruik je antwoord van vraag b", "in plaats van 48 maanden", "van het geleende bedrag", "op alle 36 aandelen samen", inleg uitgelegd ("het bedrag dat hij voor de aandelen betaalde"), "Vul het bedrag in zonder minteken", en bij het saldo van Mila de datum in plaats van "zo'n saldo".
+  - Koerstabellen: "U koopt ponden" werd "Jij koopt ponden van de bank" en "Jij verkoopt ponden aan de bank" (ook bij dollars). De agents wisten niet of "u" de klant of de bank was.
+  - Open vragen vragen nu precies waarop wordt nagekeken (CLAUDE.md): twee verschillen "één over het opnemen en één over de rente", "Welke rente is hoger … en voor wie is het verschil?", "Wordt de koopkracht groter of kleiner? Leg uit met de twee percentages", "Gebruik het woord rente". De vraag over het renteverschil op 3 sterren rekent nu met 1,5% en 6%.
+  - Dubbele situaties vervangen: twee keer "huis" bij de vormen van krediet (2 en 3 sterren), twee keer de prijs bij de pizzeria (2 sterren), twee leners bij vraag en aanbod (oefentoets A).
+  - Meerkeuze oefentoets A: bij "Welk geld hoort niet bij het girale geld?" waren drie foute antwoorden hetzelfde (betaalrekening, lopende rekening, rekening-courant); nu een ander voorbeeld. Bij de spaardeposito-vraag staat nu "Zij kan het geld drie jaar niet opnemen" en is "spaarrekening" een van de keuzes.
+
+Getest: `toetsen.py` en `bouw-toets.py j3h3` gebouwd; de drie checks op 0. In de browser (375 px licht, 820 px donker) alle vier de toetsen ingevuld met de sleutel en ingeleverd: nergens "fout", geen horizontaal scrollen, geen consolefouten. De nieuwe koerstabel past op 375 px. Niet getest: de AI-nakijker bij de open vragen (Worker niet bereikbaar vanuit de testomgeving) en een echte iPad. Leerlingen die een van deze toetsen half af hebben, houden hun antwoorden: het aantal vragen en velden is niet veranderd. Alleen bij de vervangen situaties kan een eerder gekozen antwoord nu fout zijn.
+
+Controleren door de docent: of je het eens bent dat spaargeld geen giraal geld is (zo staat het in de les); de agents twijfelden daar het vaakst.
+
 ## 2026-12-12 · Poederrit: vragen voorlopig uit, en een Boost-knop
 
 - **Vragen uit**: de docent wil eerst het snowboarden testen. Op het startscherm staat nu de schakelaar "Vragen in de berghut", voorlopig standaard uit. Bij een berghut stop je dan niet, maar krijg je 50% energie erbij ("Berghut + energie"). Zet je de schakelaar aan, dan komen de vragen terug zoals eerst. De keuze wordt bewaard in de bestaande opslag (`gv-snowboard-v1`, nieuw veld `vragen`). **Later terugzetten**: in `snowboard/spel.js` bij `var data` het veld `vragen` weer op `true` zetten, dan staan de vragen voor iedereen weer standaard aan (wie de schakelaar zelf heeft gebruikt, houdt zijn eigen keuze).
