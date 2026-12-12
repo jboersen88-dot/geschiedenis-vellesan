@@ -1,3 +1,9 @@
+## 2026-12-12 · Boekje 2: sleutels naast het antwoordenblad gelegd
+
+- Een controle-agent heeft de sleutels van doe-boek H1 (29 vragen met sleutel) en H2 (41) naast het antwoordenblad van de docent gelegd, en oefentoets A (25 vragen, 55 punten) naast de bespreking. Geen enkel verschil. Open vragen zonder vaste sleutel zijn niet woord voor woord vergeleken.
+- Examentraining: na de laatste vraag staat er een korte afsluiting met een link naar de oefentoetsen.
+- `docs/OVERZICHT.md` bijgewerkt (boekje 2, open punten).
+
 ## 2026-12-12 · Poederrit: board recht van achteren, eigen muziek en spelen op de laptop
 
 - **Board recht**: het board stond standaard schuin, dat maakte sturen lastig (opmerking van de docent). Nu wijst het board recht vooruit en zie je de snowboarder goed van achteren. In een bocht draait het board een klein beetje mee. De snowboarder is ook iets groter.

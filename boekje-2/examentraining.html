@@ -61,6 +61,7 @@ body:not(.eenb) .stap{display:none}
 <div class="wrap" style="padding-top:22px"><div class="vnav" id="vnav" role="group" aria-label="Kies een vraag"></div></div>
 <main class="wrap stack een" id="qs" style="padding-top:12px"></main>
 <div class="wrap"><div class="stap"><button class="btn ghost" id="vorige">← Vorige</button><button class="btn" id="volgende">Volgende →</button></div></div>
+<div class="wrap"><p class="muted" id="klaar" hidden style="margin:0 0 18px">Dit was de laatste vraag. Je score staat hieronder. Verder oefenen? Maak een <a href="toets.html">oefentoets</a>.</p></div>
 <div class="wrap" style="padding-bottom:24px">
   <div class="score" role="status"><span>Score</span><div class="bar"><i id="sBar"></i></div><b id="sTxt">0 / 0</b><button class="btn ghost" id="reset" style="color:var(--green-fg);border-color:rgba(255,255,255,.25)">Opnieuw</button></div>
 </div>
@@ -153,7 +154,7 @@ function teken(){
   vnav.innerHTML=Q.map(function(q,i){return '<button data-v="'+i+'"'+(af(i)?' class="af"':'')+(!alles&&i===cur?' aria-current="true"':'')+' aria-label="Vraag '+(i+1)+(af(i)?', gemaakt':'')+'">'+(i+1)+'</button>';}).join("")+'<button class="alles" data-alles="1" aria-pressed="'+alles+'">'+(alles?"Eén vraag tegelijk":"Alle vragen")+'</button>';
   main.classList.toggle("een",!alles);document.body.classList.toggle("eenb",!alles);
   main.querySelectorAll(".q").forEach(function(s,i){s.classList.toggle("aan",i===cur);});
-  document.getElementById("vorige").disabled=cur===0;document.getElementById("volgende").disabled=cur===Q.length-1;
+  document.getElementById("klaar").hidden=alles||cur!==Q.length-1;document.getElementById("vorige").disabled=cur===0;document.getElementById("volgende").disabled=cur===Q.length-1;
 }
 function naar(i,scroll){cur=Math.max(0,Math.min(Q.length-1,i));put("cur",String(cur));teken();
   if(scroll){var el=alles?document.getElementById("v"+(cur+1)):vnav;el.scrollIntoView({block:"start",behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"});}}
