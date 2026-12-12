@@ -8,6 +8,25 @@
 
 Getest (Chromium, iPad- en iPhone-emulatie, licht en donker): echte veegbewegingen op het scherm, acht combinaties (backflip, 360, 720, grab, cork, dubbele backflip, dubbele cork, vijf vegen achter elkaar): nul keer scheef geland. Vinger links vasthouden in de lucht stuurt bij (ongeveer 200 tot 250 eenheden opzij in een halve seconde). Geen horizontaal scrollen, geen consolefouten, de drie checks op 0. Niet getest op een echte iPad: dat doet de docent.
 
+## 2026-12-12 · Proef: een hero met diepte (twee lagen uit Gemini)
+
+Nano Banana 3 kan een los voorwerp met doorzichtige achtergrond maken. Daarmee is een proef gebouwd: `economie/proef-diepte.html`. De kamer en het koffertje van Prinsjesdag zijn twee losse lagen (`economie/img/foto/diepte/`). Bij scrollen en bij bewegen van de muis schuift het koffertje iets anders dan de kamer, zodat het beeld diepte krijgt. Bij het openen zoomt de kamer rustig in en komt het koffertje erbij. Alleen `transform` en `opacity`; met "minder beweging" aan staat alles stil.
+
+Erbij: één beeld uit Flow, `economie/img/foto/j4h5/se-overheid-belasting` (bureau met blauwe envelop, uitzicht op het Binnenhof), bedoeld als hero voor de SE over H5 en H6. In Flow is daarna alleen het schrift aangepast: het gekrabbel werd de kop "Te betalen belasting". Wat Flow kan staat in `docs/beelden-gemini.md`.
+
+Ook erbij: vijf beelden voor geschiedenis boekje 1 (`img/flow/b1-kinderwetje`, `b1-staking`, `b1-distributie`, `b1-nijverheid`, `b1-gloeilampen`), zonder tekst, mensen van achteren of op afstand. Ze zijn nog niet geplaatst. Het zijn verbeeldingen, geen historische foto's; de docent kijkt of kleding, machines en werkplaats kloppen met wat hij vertelt.
+
+De pagina is een proef en is nergens gelinkt. Ze is nog geen onderdeel van `economie.js`; dat komt pas als de docent het wil.
+
+Getest: 375, 820 en 1280 px, licht en donker, geen horizontaal scrollen, geen consolefouten, de drie checks op 0. Niet getest: op een echte iPad in Safari. Wat de docent moet controleren: of hij dit effect op de hoofdstukpagina's wil.
+
+## 2026-12-12 · Vragenbank H3: geen twee bijna gelijke vragen bij "De bank"
+
+- **Wat**: bij De bank op 2 sterren waren twee vragen bijna hetzelfde (bank-2-03 en bank-2-05: allebei €20.000 spaargeld en 2% rente, alleen een andere lener). Een leerling die beide krijgt, rekent twee keer hetzelfde uit.
+- **Hoe**: `vb34.py` kiest per vraag een ander spaarbedrag. bank-2-05 gaat nu over €25.000 met 2% rente, uitgeleend aan een bouwbedrijf tegen 6%. De andere vragen houden hun getallen. Een toets op maat die al klaarstaat, is op het apparaat bewaard en verandert niet.
+
+Getest: `vragen.py` (240 vragen, alleen bank-2-05 veranderd), de drie checks op 0. Het beoordelingsplatform heeft de nieuwe versie van de vragen.
+
 ## 2026-12-12 · Poederrit: bijsturen in de lucht en tricks met vegen op de iPad
 
 - **Bijsturen in de lucht**: houd je vinger links of rechts van je snowboarder, dan stuur je in de lucht die kant op (zonder te draaien). Met de knoppen of pijltjes op de laptop draai je in de lucht én stuur je een beetje bij.
@@ -17,6 +36,18 @@ Getest (Chromium, iPad- en iPhone-emulatie, licht en donker): echte veegbeweging
 - Versie `?v=20261212h`.
 
 Getest (Chromium): veeg-tricks geven nette landingen (cork, backflip, dubbele backflip); vinger rechts in de lucht stuurt bij zonder te draaien; pijltje links in de lucht draait en stuurt; echte veegbewegingen met iPad-emulatie komen aan; geen consolefouten; de drie checks op 0. Niet getest op een echte iPad: dat doet de docent.
+
+## 2026-12-12 · Edu-Racer H3: gespeeld door een leerling-agent
+
+- **Wat**: een leerling-agent (Sonnet) speelde de Edu-Racer van H3 blind: de 57 korte vragen die je tijdens het racen krijgt, alle 59 rekenvragen en de 10 sorteersets (94 kaartjes). Alles klopte met de sleutel (210 van 210).
+- **Verbeterd** (`j3h3/bron/racer.json`, `lesapp.py`, `bouw-racer.py`):
+  - Korte vragen met twee goede antwoorden: bij "Zelfde bank en percentage, meer rente" was "Langer sparen" ook goed (nu "Lager spaarbedrag").
+  - De koopkrachtvraag (rente 1%, inflatie 3%) stond twee keer met dezelfde korte vraag; de tweede gaat nu over Sanne en haar fiets ("Spaargeld +1%, fiets +3%").
+  - Duidelijker: "Rood staan op betaalrekening" (salariskrediet), "Vraag naar geld komt van…", "Kosten voor geld wisselen" (provisie), "Sparen is veiliger, want…" met foute antwoorden die ergens op slaan, "Lening voor een auto" (consumptief krediet) in plaats van een antwoord met hetzelfde woord als het begrip, en "Dollar wordt meer waard" in plaats van "Geen dollars meer".
+  - Sorteren (ook in het Oefenlab): "De rente komt bij je spaargeld" paste bij beide soorten rente, nu "Elk jaar meer rente"; "Lage rente" bij sparen werd "Je krijgt rente".
+  - Rekenvraag aandelen met dividend: "Hoeveel verdient … in totaal aan koerswinst en dividend?"
+
+Getest: `lesapp.py`, `maak-lesapp.py j3h3`, `bouw-oefen.py j3h3` en `bouw-racer.py j3h3` gebouwd (de racer controleert zelf de regels: 0 van 265 juiste antwoorden het langst); de drie checks op 0; racer en oefenomgeving op 375 px (licht) en 820 px (donker): geen foutmelding van het spel, geen horizontaal scrollen, geen consolefouten. Niet getest: een heel potje racen op een iPad.
 
 ## 2026-12-12 · Knoppen "Leren" en "Oefenen": de kop valt niet meer onder de balk
 

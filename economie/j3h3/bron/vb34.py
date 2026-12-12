@@ -51,9 +51,13 @@ def bank(b):
          ["Aan de rente op een lening van Kim", "Aan het dividend dat Kim krijgt", "Aan de spaarrente die Kim krijgt"],
          "Een bank verdient aan rente op leningen, aan provisie en aan extra diensten. Bij het wisselen van geld rekent de bank provisie. Kim leent niets, dus rente speelt hier geen rol.")
     r = random.Random(361)
+    r_extra, gezien = random.Random(3619), set()  # geen twee vragen met hetzelfde spaarbedrag (bank-2-03 en -05 waren bijna gelijk)
     for p in personen(3611, 3):
         S = heel(r, 10000, 50000, 5000)
         ps, pl = D(r.choice(["1", "1.5", "2"])), D(r.choice(["6", "7", "8"]))
+        while S in gezien:
+            S = heel(r_extra, 10000, 50000, 5000)
+        gezien.add(S)
         a, v = S * ps / 100, S * pl / 100
         b.reken("bank", 2, "De bank in het midden", [
             deel("a", "Bereken hoeveel rente de bank per jaar aan de spaarders betaalt.",
