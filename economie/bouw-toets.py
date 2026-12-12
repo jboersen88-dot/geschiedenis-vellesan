@@ -260,7 +260,7 @@ function rtbl(r){return '<table>'+r.map(function(c,i){return '<tr>'+c.map(functi
 function rekBron(r){return r.tekst||r.tabel?'<div class="bron">'+(r.tekst?'<div class="t">'+esc(r.tekst)+'</div>':"")+(r.tabel?rtbl(r.tabel):"")+'</div>':"";}
 function fieldEx(r,dl,f,i){var key=r.nr+dl.id,v=((st[cur].rek||{})[key]||[])[i],lab=OPG+" "+r.nr+" "+dl.id;
   if(f.type==="open")return '<label class="muted" style="font-size:13.5px" for="to-'+f.nr+'">'+esc(f.label)+'</label><textarea class="s" id="to-'+f.nr+'" data-o="'+f.nr+'" placeholder="'+escA(f.ph||"Typ hier je antwoord")+'">'+esc(st[cur].open[f.nr]||"")+'</textarea>';
-  if(f.type==="keuze")return '<div class="stepper" role="group" aria-label="'+escA(f.label||lab)+'">'+(f.label?'<span class="muted">'+esc(f.label)+(/[.?!]$/.test(f.label)?'':':')+'</span>':"")+f.opties.map(function(o,j){return '<button class="w" data-rk="'+key+'" data-f="'+i+'" data-v="'+j+'" aria-pressed="'+(v===j)+'">'+esc(o)+'</button>';}).join("")+'</div>';
+  if(f.type==="keuze")return '<div class="stepper'+(f.label?' kz':'')+'" role="group" aria-label="'+escA(f.label||lab)+'">'+(f.label?'<span class="muted">'+esc(f.label)+(/[.?!]$/.test(f.label)?'':':')+'</span>':"")+f.opties.map(function(o,j){return '<button class="w" data-rk="'+key+'" data-f="'+i+'" data-v="'+j+'" aria-pressed="'+(v===j)+'">'+esc(o)+'</button>';}).join("")+'</div>';
   var pre=f.eenh==="€"?"€":"",post=f.eenh&&!pre?f.eenh:"";
   return '<div class="ans">'+(f.label?'<label class="muted" for="rk-'+key+i+'">'+esc(f.label)+(/[.?!]$/.test(f.label)?'':':')+'</label>':"")+(pre?'<span>€</span>':"")+'<input class="num" type="text" inputmode="decimal" autocomplete="off" id="rk-'+key+i+'" data-r="'+key+'" data-f="'+i+'" value="'+escA(v==null?"":v)+'" aria-label="Antwoord '+lab+'">'+(post?'<span class="muted">'+esc(post)+'</span>':"")+'</div>';}
 function rlHtml(r,dl){return dl.v===r.titel&&r.delen.length===1?'':'<div class="rl">'+(dl.id?dl.id+') ':'')+esc(dl.v)+' <span class="muted">('+dp(dl)+'&nbsp;p)</span></div>';}
@@ -812,7 +812,7 @@ if C.get("img"):
 if C.get("bank"):
     _i = s.index("</style>")
     s = s[:_i] + BANKCSS + s[_i:]
-    s = rep(s, "if(m&&D[m[1]])open(m[1]);else home();", "var bl=bankLink();if(m&&D[m[1]])open(m[1]);else{home();if(bl)setTimeout(bankNaar,60);}")
+    s = rep(s, "if(m&&D[m[1]])open(m[1]);else home();", "var bl=bankLink();if(m&&D[m[1]])open(m[1]);else{home();if(bl){setTimeout(bankNaar,60);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){setTimeout(bankNaar,150);});}}")
 
 # ---------- toets maken: één vraag tegelijk (1 dec 2026) ----------
 s = rep(s, """<div class="eyebrow" style="margin-top:18px">Oefentoets</div><h1>'+esc(d.t.replace("Oefentoets ","Toets "))+'</h1><p class="muted">'""",
@@ -837,6 +837,9 @@ s = s[:_i] + """/* tekstkleuren met genoeg contrast in licht en donker (12 dec 2
 .bar .t.low,.grade.bad,.leeg,.tbfout{color:var(--bad-t)}
 .pk.af .tnr,.tcijfer{color:var(--ok-t)}
 .tbcnt,.tbo em{color:var(--teal-t)}
+/* keuzerijen (situaties, stellingen): eerst de zin op een eigen regel, daaronder de knoppen; geen rafelige regels meer (12 dec 2026) */
+.stepper.kz>span.muted{flex-basis:100%;color:var(--ink);line-height:1.45}
+.stepper.kz+.stepper.kz{margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
 """ + s[_i:]
 
 # ---------- controle ----------

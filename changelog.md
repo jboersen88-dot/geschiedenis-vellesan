@@ -13,6 +13,20 @@ Niet aangepast (keuze of later): bijtelling en studiekosten (vraag aan de docent
 
 Getest: de drie checks op 0; browsertest 375 en 820 px, licht en donker, geen consolefouten.
 
+## 2026-12-12 · Toets op maat: de link vanaf de SE-pagina landt altijd bij de toets op maat
+
+- **Wat**: de knop "Toets op maat" op een SE-pagina opent `toets.html?van=se#maat` en schuift naar het blok Toets op maat. Bij de eerste keer laden (lettertypes nog niet binnen) kwam je op een iPad soms bij de kant-en-klare oefentoetsen uit, omdat de pagina tijdens het schuiven nog van hoogte veranderde (gevonden door de UX-agent). Nu schuift de pagina nog een keer als de lettertypes geladen zijn.
+- Geldt voor alle toetsen met een toets op maat uit een vragenbank (H3 jaar 3, SE 2 van 4 mavo en H5/H6 jaar 4).
+
+Getest: `bouw-toets.py` opnieuw voor alle toetsen (alleen de vier toetsen met een vragenbank veranderen); de drie checks op 0; de link drie keer geopend op 820 en 375 px: het blok Toets op maat staat bovenaan; toets op maat van H3 ingevuld met de sleutel: nergens "fout".
+
+## 2026-12-12 · Alle oefentoetsen economie: keuzerijen netjes onder elkaar
+
+- **Wat**: bij opgaven met situaties of stellingen ("Kies bij elke situatie de juiste geldfunctie", "Goed of fout?") stonden de knoppen achter de zin. Op 820 px viel daardoor soms één knop alleen op de volgende regel; het zag er rafelig uit (gevonden door de UX-agent). Nu staat eerst de zin op een eigen regel, in gewone tekstkleur, en daaronder de knoppen. Tussen de rijen staat een dunne lijn. Zo lees je eerst de situatie en kies je dan.
+- Geldt voor alle oefentoetsen van economie en voor de toets op maat (`bouw-toets.py`, klasse `kz`).
+
+Getest: alle 28 toetsen opnieuw gebouwd; de drie checks op 0; op 820 px (licht) en 375 px (donker) bekeken; alle 28 toetsen geopend zonder JS-fouten; oefentoetsen en toets op maat van H3 ingevuld met de sleutel: nergens "fout".
+
 ## 2026-12-12 · Alle oefentoetsen economie: stoppen en later verder, kortere kop bij het cijfer
 
 - **Wat**: tijdens een toets kon je alleen weg via Inleveren (de UX-agent vond geen uitgang). In het overzicht staat nu de knop "Stoppen, later verder". Je antwoorden blijven bewaard; open je de toets opnieuw, dan ga je verder bij dezelfde vraag.
