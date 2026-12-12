@@ -2,7 +2,7 @@
 # Draai: python3 -I economie/j4h6/bron/vragen.py   ->  economie/j4h6/vragenbank.json
 # Eén deel testen zonder het echte bestand te overschrijven:
 #   python3 -I economie/j4h6/bron/vragen.py --alleen vb6a --uit /tmp/vb6a.json
-# Per onderwerp vragen op 1, 2 en 3 sterren. De vragen staan in vb6a.py .. vb6d.py.
+# Per onderwerp vragen op 1, 2 en 3 sterren. De vragen staan in vb6a.py .. vb6d.py. vb6e.py heeft de aanvullingen van 12 dec 2026.
 # Bron van de inhoud: de PowerPoints en werkbladen van de docent (versies 2026, belastingjaar 2025) en de begrippen
 # en leerdoelen van de leeromgeving. Nieuw geschreven: andere situaties en getallen dan de werkbladen en de oefentoetsen.
 #
@@ -19,8 +19,10 @@ PARS = [dict(id="6.1", t="Je inkomen wordt belast"), dict(id="6.2", t="Hoeveel b
 ONDERWERPEN = [
  dict(id="loonheffing", par="6.1", rek=False, t="Loonheffing, brutoloon en nettoloon",
       tip="Je werkgever houdt elke maand loonheffing in op je brutoloon en draagt die af aan de Belastingdienst. Wat overblijft is je nettoloon. Na het jaar doe je aangifte."),
- dict(id="aftrek", par="6.1", rek=False, t="Boxen, aftrekposten en eigenwoningforfait",
-      tip="Box 1: inkomen uit werk en eigen woning. Box 3: vermogen. Een aftrekpost maakt je belastbaar inkomen lager. Het eigenwoningforfait tel je bij je inkomen op."),
+ dict(id="aangifte", par="6.1", rek=False, t="Aangifte, aanslag en voorheffing",
+      tip="Loonheffing is een voorheffing: je betaalt elke maand vooruit. Eén keer per jaar doe je aangifte. Daarna volgt de aanslag van de Belastingdienst: geld terug of bijbetalen."),
+ dict(id="aftrek", par="6.1", rek=False, t="Boxen, plusposten en aftrekposten",
+      tip="Box 1: inkomen uit werk en eigen woning. Box 3: vermogen. Een aftrekpost maakt je belastbaar inkomen lager. Het eigenwoningforfait en de bijtelling tel je bij je inkomen op."),
  dict(id="belastbaar", par="6.1", rek=True, t="Belastbaar inkomen berekenen",
       tip="Belastbaar inkomen = inkomen + plusposten − aftrekposten. Inkomen: loon, vakantiegeld en 13e maand. Plusposten: eigenwoningforfait en bijtelling. Aftrekposten: hypotheekrente, giften en reiskosten met het ov."),
  dict(id="box1", par="6.2", rek=True, t="Box 1: belasting berekenen met de schijven",
@@ -40,7 +42,7 @@ ONDERWERPEN = [
  dict(id="beginselen", par="6.4", rek=False, t="Draagkracht, profijt en belastingontduiking",
       tip="Draagkrachtbeginsel: wie meer verdient, betaalt meer. Profijtbeginsel: je betaalt omdat je iets gebruikt, zoals de wegen. Belastingontduiking is strafbaar."),
 ]
-DELEN = ["vb6a", "vb6b", "vb6c", "vb6d"]
+DELEN = ["vb6a", "vb6b", "vb6c", "vb6d", "vb6e"]
 
 
 def main(argv):

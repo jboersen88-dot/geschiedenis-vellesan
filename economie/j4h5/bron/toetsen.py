@@ -49,4 +49,6 @@ rek_a = [
    deel("c", "Een jaar later is er een recessie. Noem één maatregel waarmee de overheid de economie kan stimuleren.", [open_("5c", "Een jaar later is er een recessie. Noem één maatregel waarmee de overheid de economie kan stimuleren.", "Economie stimuleren", "Bijvoorbeeld: meer investeren in de infrastructuur, de inkomstenbelasting verlagen, subsidie geven aan bedrijven die investeren in vernieuwende producten, of investeren in beter onderwijs.", ["een juiste maatregel: investeren in infrastructuur of onderwijs, inkomstenbelasting verlagen of subsidie aan bedrijven"])], "Investeren, belasting verlagen of subsidie geven."),
   ], tekst="Vorig jaar was het bbp €800 miljard. Dit jaar groeit de economie met 2,5%."),
 ]
+import vragenbank as _vb  # één vak voor berekening en antwoord, geen formulevak (Joost, 12 dec 2026)
+_vb.een_vak_opgaven(rek_a)
 schrijf(__file__, dict(mc_a=mc_a, rek_a=rek_a), dict(t1=dict(n=1, t="oefentoets A", sub="Hoofdstuk 5", min=45, mc="mc_a", open=None, rek="rek_a")))

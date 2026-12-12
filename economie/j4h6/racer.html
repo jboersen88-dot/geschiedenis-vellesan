@@ -260,6 +260,70 @@ const VRAGEN = [
   {
     hoofdstuk: "6.1",
     niveau: 1,
+    vraag: "Hoe vaak doe je aangifte inkomstenbelasting?",
+    goed: "Eén keer per jaar",
+    fout: ["Elke maand", "Elke week", "Alleen als je verhuist"],
+    uitleg: "Je doet één keer per jaar aangifte bij de Belastingdienst. Grotendeels staat die al ingevuld en jij controleert."
+  },
+  {
+    hoofdstuk: "6.1",
+    niveau: 1,
+    vraag: "Wie houdt elke maand de loonheffing in op je loon?",
+    goed: "Je werkgever",
+    fout: ["De Belastingdienst", "Je bank", "De gemeente"],
+    uitleg: "Je baas regelt de loonheffing voor je. Elke maand houdt hij een deel van je loon in."
+  },
+  {
+    hoofdstuk: "6.1",
+    niveau: 1,
+    vraag: "Wat is een aanslag van de Belastingdienst?",
+    goed: "De uitkomst na je aangifte: geld terug of bijbetalen",
+    fout: ["Het formulier waarmee je aangifte doet bij de fiscus", "De belasting die je werkgever elke maand inhoudt", "Een korting op de loonheffing van je werkgever"],
+    uitleg: "Na je aangifte krijg je een aanslag. Daarop staat of je geld terugkrijgt of moet bijbetalen."
+  },
+  {
+    hoofdstuk: "6.1",
+    niveau: 2,
+    vraag: "De loonheffing is een voorheffing. Wat betekent dat?",
+    goed: "Je betaalt elke maand vooruit, voordat de aanslag komt",
+    fout: ["Je betaalt alles in één keer na afloop van het jaar", "Je betaalt alleen belasting over je vakantiegeld", "Je werkgever betaalt de belasting uit zijn eigen zak"],
+    uitleg: "Een voorheffing is belasting die je vooraf betaalt: je baas houdt elke maand loonheffing in. Aan het einde van het jaar volgt de aanslag."
+  },
+  {
+    hoofdstuk: "6.1",
+    niveau: 2,
+    vraag: "Over het hele jaar is er meer loonheffing ingehouden dan je verschuldigd bent. Wat gebeurt er na je aangifte?",
+    goed: "Je krijgt geld terug van de Belastingdienst",
+    fout: ["Je moet bijbetalen aan de Belastingdienst", "Je krijgt een boete van de Belastingdienst", "Er verandert niets"],
+    uitleg: "Is er te veel ingehouden? Dan staat op de aanslag dat je geld terugkrijgt."
+  },
+  {
+    hoofdstuk: "6.1",
+    niveau: 2,
+    vraag: "In welke richting rondt de Belastingdienst af, in je eigen voordeel?",
+    goed: "Inkomsten naar beneden, aftrekposten naar boven",
+    fout: ["Inkomsten naar boven, aftrekposten naar boven", "Inkomsten naar boven, aftrekposten naar beneden", "Inkomsten naar beneden, aftrekposten naar beneden"],
+    uitleg: "De Belastingdienst rekent in hele euro's. Lagere inkomsten en hogere aftrekposten geven een lager belastbaar inkomen, in jouw voordeel."
+  },
+  {
+    hoofdstuk: "6.1",
+    niveau: 3,
+    vraag: "Een inkomen is €30.100,40 en een aftrekpost is €1.250,60. De Belastingdienst rekent in hele euro's en rondt in je eigen voordeel af. Met welke bedragen rekent zij?",
+    goed: "Inkomen €30.100 en aftrekpost €1.251",
+    fout: ["Inkomen €30.101 en aftrekpost €1.250", "Inkomen €30.101 en aftrekpost €1.251", "Inkomen €30.100 en aftrekpost €1.250"],
+    uitleg: "Inkomsten rond je naar beneden af (€30.100) en aftrekposten naar boven (€1.251). Dan is je belastbaar inkomen zo laag mogelijk."
+  },
+  {
+    hoofdstuk: "6.1",
+    niveau: 3,
+    vraag: "Esra heeft het hele jaar loonheffing betaald. Haar aanslag blijkt lager te zijn dan de loonheffing die zij al betaald heeft. Wat klopt?",
+    goed: "Esra heeft vooruit te veel betaald en krijgt geld terug",
+    fout: ["Esra heeft vooruit te weinig betaald en krijgt geld terug", "Esra heeft vooruit te veel betaald en moet bijbetalen", "Esra heeft vooruit te weinig betaald en moet bijbetalen"],
+    uitleg: "De aanslag is lager dan wat zij vooruit betaalde, dus zij betaalde te veel. Het verschil krijgt zij terug."
+  },
+  {
+    hoofdstuk: "6.1",
+    niveau: 1,
     vraag: "Uit welke twee delen bestaat de loonheffing?",
     goed: "Loonbelasting en premie volksverzekeringen",
     fout: ["Loonbelasting en premie werknemersverzekeringen", "Inkomstenbelasting en pensioenpremie", "Btw en premie volksverzekeringen"],
@@ -899,6 +963,46 @@ const VRAGEN = [
     goed: "Nivellering, want het verschil in procenten wordt kleiner",
     fout: ["Denivellering, want het verschil in euro's wordt groter", "Denivellering, want het verschil in procenten wordt groter", "Nivellering, want het verschil in euro's wordt kleiner"],
     uitleg: "Het verschil in procenten wordt kleiner. Dat is nivellering."
+  },
+  {
+    hoofdstuk: "6.3",
+    niveau: 1,
+    vraag: "De overheid investeert in onderwijs en training voor mensen met een laag inkomen. Wat past hierbij?",
+    goed: "Nivellerend: zij kunnen meer gaan verdienen",
+    fout: ["Denivellerend: zij kunnen meer gaan verdienen", "Nivellerend: zij gaan minder verdienen", "Denivellerend: zij gaan minder verdienen"],
+    uitleg: "Met onderwijs en training krijgen mensen met een laag inkomen betere kansen op werk en kunnen zij meer verdienen. De verschillen worden kleiner."
+  },
+  {
+    hoofdstuk: "6.3",
+    niveau: 1,
+    vraag: "Welke maatregel werkt nivellerend?",
+    goed: "Gelijke kansen op de arbeidsmarkt bevorderen",
+    fout: ["De toegang tot onderwijs beperken", "De belasting voor hoge inkomens verlagen", "Toeslagen afschaffen"],
+    uitleg: "Bij gelijke kansen krijgen mensen met een laag inkomen betere kansen op werk. De verschillen worden kleiner."
+  },
+  {
+    hoofdstuk: "6.3",
+    niveau: 2,
+    vraag: "De overheid beperkt de toegang tot onderwijs en training, vooral voor mensen met een laag inkomen. Waarom is dit denivellerend?",
+    goed: "Zij hebben minder kans op een hoger inkomen, dus de verschillen worden groter",
+    fout: ["Zij krijgen juist meer kans op een hoger inkomen, dus de verschillen worden groter", "Zij hebben minder kans op een hoger inkomen, dus de verschillen worden kleiner", "Zij betalen minder belasting, dus de verschillen worden kleiner"],
+    uitleg: "Onderwijs en training helpen om meer te verdienen, dus bij minder toegang worden de verschillen groter."
+  },
+  {
+    hoofdstuk: "6.3",
+    niveau: 2,
+    vraag: "De overheid laat flexibele contracten toe zonder genoeg bescherming voor werknemers. Waarom werkt dit denivellerend?",
+    goed: "Mensen met een vast contract zijn beter beschermd en verdienen vaak meer",
+    fout: ["Alle werknemers krijgen daardoor automatisch een hoger loon", "Mensen met een flexibel contract verdienen daardoor meer dan anderen", "Het minimumloon gaat daardoor omhoog voor alle werknemers"],
+    uitleg: "Mensen met een vast contract zijn beter beschermd en verdienen vaak meer dan mensen met een flexibel contract. De verschillen worden groter."
+  },
+  {
+    hoofdstuk: "6.3",
+    niveau: 3,
+    vraag: "Een kabinet verlaagt de belasting voor hoge inkomens en schaft toeslagen af. Wat is het gevolg?",
+    goed: "De verschillen worden groter: denivellerend",
+    fout: ["De verschillen worden kleiner: nivellerend", "De verschillen blijven precies gelijk", "Alleen de hoge inkomens worden lager: nivellerend"],
+    uitleg: "Hoge inkomens houden meer over en lage inkomens krijgen minder steun. De verschillen worden groter: denivellerend."
   },
   {
     hoofdstuk: "6.3",

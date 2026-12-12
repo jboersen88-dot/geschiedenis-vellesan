@@ -45,4 +45,6 @@ rek_a = [
    deel("d", "Leg uit waarom de overheid de AOW-leeftijd heeft verhoogd. Gebruik het woord vergrijzing.", [open_("4d", "Leg uit waarom de overheid de AOW-leeftijd heeft verhoogd. Gebruik het woord vergrijzing.", "AOW-leeftijd", "Door de vergrijzing krijgen steeds meer mensen AOW, terwijl de actieven de premies betalen. Door de AOW-leeftijd te verhogen blijft de AOW betaalbaar.", ["door vergrijzing hebben steeds meer mensen recht op AOW", "een hogere AOW-leeftijd houdt de AOW betaalbaar"])], "Meer ouderen, dus meer uitkeringen. Later met pensioen houdt het betaalbaar."),
   ], tekst="De overheid geeft iedereen €120 per maand extra. Een laag inkomen gaat van €2.000 naar €2.120. Een hoog inkomen gaat van €6.000 naar €6.120."),
 ]
+import vragenbank as _vb  # één vak voor berekening en antwoord, geen formulevak (Joost, 12 dec 2026)
+_vb.een_vak_opgaven(rek_a)
 schrijf(__file__, dict(mc_a=mc_a, rek_a=rek_a), dict(t1=dict(n=1, t="oefentoets A", sub="Hoofdstuk 6", min=50, mc="mc_a", open=None, rek="rek_a")))

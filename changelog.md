@@ -1,3 +1,17 @@
+## 2026-12-12 · H5 en H6 (4 mavo): ontbrekende onderwerpen erbij, rekenvragen in één vak
+
+De docent vroeg of de onderwerpen in de toets op maat alle stof van de paragrafen dekken. De lijst is naast zijn PowerPoints van 2026 gelegd. Wat ontbrak, is aangevuld (91 nieuwe vragen, 1 tot 3 sterren, alleen stof uit de dia's):
+- 5.2 `groei` heet nu "Economische groei, recessie, crisis en stimuleren", met vragen over crisis en conjuncturele werkloosheid.
+- 5.3 nieuw: `toeslag` "Toeslagen en de bijstand".
+- 5.4 nieuw: `koopkracht` "Prinsjesdag, tekort aanpakken en koopkracht" en `schuldbbp` "Staatsschuld en tekort in procenten van het bbp" (rekenen; zelf gekozen getallen, door het script uitgerekend en met de hand nagerekend).
+- 6.1 nieuw: `aangifte` "Aangifte, aanslag en voorheffing"; `aftrek` heet nu "Boxen, plusposten en aftrekposten" (de bijtelling hoort erbij).
+- 6.3 `nivel` met vragen over maatregelen die nivelleren of denivelleren.
+Bestaande vragen houden hun id (nieuwe vragen staan achteraan). Bestanden: `j4h5/bron/vb55.py`, `j4h6/bron/vb6e.py`. H5 heeft nu 397 vragen, H6 261.
+
+Rekenvragen: zoals de docent bij H3 vroeg (besluit 8) staat er geen apart formulevak meer; berekening en antwoord staan in één vak en de AI kijkt dat na. Dat geldt nu ook voor de vragenbanken van H5 en H6 en voor de kant-en-klare toetsen `se56`, `j4h5` en `j4h6` (`een_vak_opgaven`). Het aantal punten van die toetsen verandert daardoor.
+
+Getest: de drie checks op 0; browsertest 375 en 820 px, licht en donker, geen consolefouten. Niet getest: het nakijken van de nieuwe vakken door de AI (de Worker is hier niet bereikbaar).
+
 ## 2026-12-12 · SE 2 (4 mavo): alle links nagelopen, één kapot beeld hersteld
 
 De docent meldde dat op de SE 2-pagina niet alles meer werkte. Alle 51 links van de pagina (Leren, Oefenlab H5, H6, allebei met rekenen en theorie, toetsen op maat, rekentrainer, quiz, racer) zijn automatisch geopend en nagelopen op 820 px. Kapot: in paragraaf 6.2 een plaatje (`img/foto/j4h6/vermogen.webp` bestaat niet meer). Hersteld: de lesapp-beelden van H6 heten nu `heffingskorting` (het oude beeld staat ook als `img/j4h6/heffingskorting.jpg`), zodat zowel de lesapp als de leeromgeving een bestaand beeld vinden. De filmpjes van YouTube en Google Drive konden hier niet getest worden (die zijn vanuit deze omgeving niet bereikbaar).
