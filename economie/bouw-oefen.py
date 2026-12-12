@@ -164,7 +164,7 @@ if not films and "filmpar" in C:  # oudere app: de filmpjes staan alleen als kaa
 uj = os.path.join(OUT, "bron", "films.json")
 if os.path.exists(uj):
     films += json.load(open(uj, encoding="utf-8"))
-    films.sort(key=lambda f: f["par"])  # stabiel: extra films komen achter de bestaande films van dezelfde paragraaf
+    films.sort(key=lambda f: f.get("par", ""))  # stabiel: extra films komen achter de bestaande films van dezelfde paragraaf
 # dia's als klikbare presentatie: slides/deck.json ({"2.1": aantal dia's}) en slides/steps.json (klikstappen), zie tools/dias/README.md
 sl = lambda f: json.load(open(os.path.join(OUT, "slides", f), encoding="utf-8")) if os.path.exists(os.path.join(OUT, "slides", f)) else {}
 cards = grab("CARDS")
@@ -465,5 +465,10 @@ if os.path.exists(os.path.join(OUT, "racer.html")) and 'data-game="racer"' not i
 
 for gone in ["Plus+Jakarta", 'data-tab="les"', 'data-tab="films"', 'class="top"']:
     assert gone not in s, gone
+# onderdeel.js: vaste balk terug naar het Oefenlab als de leerling via een SE-pagina komt (?od= of ?vse=)
+ODJS = '<script src="../onderdeel.js?v=20261212f"></script>\n'
+k = s.rfind("</body>")
+if "onderdeel.js" not in s and k >= 0:
+    s = s[:k] + ODJS + s[k:]
 open(os.path.join(OUT, "oefen.html"), "w", encoding="utf-8").write(s)
 print("economie/%s/oefen.html" % name, len(s), "tekens; data.json:", len(pars), "paragrafen,", len(cards), "begrippen,", len(films), "filmpjes")
