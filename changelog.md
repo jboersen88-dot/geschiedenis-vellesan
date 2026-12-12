@@ -1,3 +1,15 @@
+## 2026-12-12 · Site overzichtelijker: SE-pagina in twee tabbladen, één kaart per jaar, "Verder waar je was"
+
+Tweede stap van het voorstel "Een overzichtelijke lessite" (Joost: "bouw maar").
+- SE-pagina's (één tot drie hoofdstukken): Leren en Oefenen zijn nu tabbladen. Je ziet één deel tegelijk; de balk "1 Leren · 2 Oefenen" wisselt. Onderaan Leren staat "Klaar met leren? Ga naar Oefenen". Welk deel open staat volgt het anker, dus alle oude links (…#oefenen, #oefense, #powerpoints, #filmpjes) werken nog. SE 2 jaar 4 op de telefoon: van ongeveer 10 naar 6 schermen per deel. Code: `seTabs` in `economie.js`.
+- Economie-startpagina: de lange lijst "Leren en oefenen op één plek" (25 hoofdstukken door elkaar) is weg; die stonden ook al op de jaarpagina's. Jaar 3 mavo en jaar 3 havo/vwo hebben elk een eigen kaart, dus geen aparte niveaukeuze meer. Op de telefoon van 14 naar 4 schermen.
+- Jaar 3 mavo: de delen heten nu Leren en Oefenen (waren Informatie en Leerlab, sinds 11 dec), zoals overal op de site. De links (`&deel=informatie`, `&deel=leerlab`) zijn gelijk gebleven.
+- Homepage: bovenaan "Verder waar je was" met de laatste economiepagina (nieuwe sleutel `gv-laatst-v1`, alleen op het apparaat, verloopt na 60 dagen). Geschiedenis doet nog niet mee.
+- Versie `economie.js`/`economie.css` naar `?v=20261212g`.
+- Getest (Playwright, 375 en 820 px, licht en donker): startpagina Economie, jaar 3 mavo en Oefenen, SE 2 en SE 3.13 wisselen tussen Leren en Oefenen, de route van de onderdelen bij SE 2 (terug scrolt naar het onderdeel), homepage met "Verder waar je was". Geen horizontaal scrollen, geen consolefouten. vragencheck, linkcheck, a11ycheck op 0.
+- Niet getest: echte iPad. Controleren: of Joost de nieuwe namen Leren en Oefenen bij jaar 3 goed vindt (terugzetten is één regel per naam).
+- Volgt nog: één vaste balk op de geschiedenis-leeromgevingen en de games, en "Verder waar je was" voor geschiedenis.
+
 ## 2026-12-12 · Eén onderdeel tegelijk, met een vaste weg terug naar het Oefenlab
 
 Joost verdwaalde op de site. Bij SE 2 (4 mavo) opende "Oefenen" bij Box 1 de hele oefenomgeving van H6 (zeven knoppen bovenaan, zeven eronder) en terug kon alleen met het pijltje van de browser. Zijn idee: per onderdeel een eigen pagina, alleen te bereiken vanuit het Oefenlab, met een weg terug. Eerste stap van het voorstel "Een overzichtelijke lessite".

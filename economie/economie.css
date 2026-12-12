@@ -732,3 +732,11 @@ html:has(body.rijk){scroll-behavior:smooth}
 .rhero-col.foto .rhero-se{right:0;top:0}
 @media (max-width:900px){.rhero-col.foto img{height:auto;aspect-ratio:16/9;flex:1 1 auto}}
 @media (max-width:520px){.rhero-col.foto img{height:auto}}
+
+/* SE-pagina als twee tabbladen (seTabs): de golven rond Oefenen alleen als Oefenen open staat; onderaan Leren de knop naar Oefenen */
+body.se-leren .rwave,body.se-leren .rwave.top{display:none}
+.rnaar-oef{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:34px 0 8px;padding:20px 24px;border-radius:22px;background:#1f5f4e;color:#f6f0e6;text-decoration:none;font:700 clamp(20px,2.6vw,26px)/1.2 Fraunces,Georgia,serif;transition:transform .2s var(--ease-out)}
+.rnaar-oef small{display:block;font:600 14px/1.4 Inter,system-ui,sans-serif;color:var(--coral)}
+.rnaar-oef .arr{display:grid;place-items:center;flex:none;width:48px;height:48px;border-radius:50%;background:var(--coral);color:#17302a;font-family:Inter,system-ui,sans-serif}
+.rnaar-oef:hover{transform:translateY(-2px)}.rnaar-oef:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){.rnaar-oef{transition:none}.rnaar-oef:hover{transform:none}}
