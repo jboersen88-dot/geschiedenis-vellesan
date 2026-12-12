@@ -289,7 +289,7 @@ De korte, bindende versie staat in [`CLAUDE.md`](../CLAUDE.md). Hieronder dezelf
 - **Beweging**: rustige fades, stap voor stap, inzoomen vanuit een overzicht. Alleen `transform` en `opacity`. Alles respecteert `prefers-reduced-motion`.
 - **Uitstraling**: licht, fris en professioneel. Niet kinderlijk (de eerste kaft met spaarvarken is om die reden vervangen) en geen standaard AI-website. De docent heeft hiervoor ontwerp-skills op de Mac staan in `~/.agents/skills/` (onder andere design-taste-frontend, high-end-visual-design, redesign-existing-projects, minimalist-ui, animate).
 - **Schermen**: perfect op iPad in Safari (820 px) en telefoon (375 px), ook 1280 px voor het digibord. Geen horizontaal scrollen.
-- **Beelden**: eigen beelden en AI-illustraties van de docent (met het label "AI-illustratie"), Unsplash, of publiek domein met bronvermelding. Verkleinen naar ongeveer 1200 px en hooguit een paar honderd KB.
+- **Beelden**: eigen beelden en AI-illustraties van de docent (met het label "AI-illustratie"), Unsplash, of publiek domein met bronvermelding. Verkleinen naar ongeveer 1200 px en hooguit een paar honderd KB. De fotobeelden uit Gemini (12 december) staan in `economie/img/foto/` en `img/flow/sz-*`; lijst en promptvorm in `docs/beelden-gemini.md`.
 
 ### Inhoud en rechten
 
