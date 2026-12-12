@@ -1,3 +1,10 @@
+## 2026-12-12 · Alle oefentoetsen economie: keuzerijen netjes onder elkaar
+
+- **Wat**: bij opgaven met situaties of stellingen ("Kies bij elke situatie de juiste geldfunctie", "Goed of fout?") stonden de knoppen achter de zin. Op 820 px viel daardoor soms één knop alleen op de volgende regel; het zag er rafelig uit (gevonden door de UX-agent). Nu staat eerst de zin op een eigen regel, in gewone tekstkleur, en daaronder de knoppen. Tussen de rijen staat een dunne lijn. Zo lees je eerst de situatie en kies je dan.
+- Geldt voor alle oefentoetsen van economie en voor de toets op maat (`bouw-toets.py`, klasse `kz`).
+
+Getest: alle 28 toetsen opnieuw gebouwd; de drie checks op 0; op 820 px (licht) en 375 px (donker) bekeken; alle 28 toetsen geopend zonder JS-fouten; oefentoetsen en toets op maat van H3 ingevuld met de sleutel: nergens "fout".
+
 ## 2026-12-12 · Alle oefentoetsen economie: stoppen en later verder, kortere kop bij het cijfer
 
 - **Wat**: tijdens een toets kon je alleen weg via Inleveren (de UX-agent vond geen uitgang). In het overzicht staat nu de knop "Stoppen, later verder". Je antwoorden blijven bewaard; open je de toets opnieuw, dan ga je verder bij dezelfde vraag.
