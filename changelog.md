@@ -1,3 +1,11 @@
+## 2026-12-12 · Boekje 2 heeft nu ook de Geschiedenis-Racer
+
+De racer bestond alleen voor boekje 1. Nu is er `boekje-2/racer.html`, met de stof van boekje 2: de 65 vragen uit de vraagbank, 25 begripsvragen met een korte versie voor de minigames (vallende blokken, poorten, koppelen) en de 4 sorteersets. Hij staat bij Oefenlab, Games.
+
+Hoe: nieuw bouwscript `boekje-2/bouw-racer.py`. Het neemt het spel uit `racer.html` (boekje 1) en vervangt alleen de instellingen, de vragen en de sorteersets door de inhoud van `boekje-2/data-bron.py`. Eigen opslag (`edu-racer:gesch3-SZ`), dus de racer van boekje 1 blijft zoals hij was. De korte omschrijvingen (1 tot 4 woorden per begrip) zijn nieuw geschreven en staan in het bouwscript.
+
+Getest: het spel meldt geen fouten in de vragen; auto kiezen, starten en de minigames quiz, swipen, vallende blokken en poorten gespeeld op 820 px; vragencheck op 0 (5281 vragen). Niet getest: de minigame koppelen, de garage en een echte iPad. Wat de docent moet controleren: de korte omschrijvingen in de minigames.
+
 ## 2026-12-12 · Leeromgeving (boekje 1 en 2) heeft nu een donkere modus; dia's H3 en H4 verkleind
 
 - **Donkere modus** in `app.html` (en dus ook `boekje-2/app.html`): volgt de instelling van het apparaat, zoals de rest van de site. Hoe: 39 vaste witte en lichte achtergronden en de groene tekstkleur zijn kleurvariabelen geworden; in het donker krijgen die een donkere waarde. In licht is er niets veranderd (de variabelen hebben daar de oude kleuren). De kleuren van de hoofdstukken en het koraal zijn in het donker iets lichter voor de leesbaarheid.
