@@ -277,7 +277,7 @@
    "3.1",
    "Ruilmiddel",
    "Geldfunctie: je betaalt ermee.",
-   "Je rekent je boodschappen af."
+   "Je betaalt je boodschappen."
   ],
   [
    "3.1",
@@ -367,13 +367,13 @@
    "3.2",
    "Enkelvoudige rente",
    "Je krijgt elk jaar rente over hetzelfde bedrag. De rente telt niet mee voor het jaar erna.",
-   "(percentage : 100) × spaarbedrag × aantal jaren."
+   "2% rente over €1.000, 4 jaar lang: (2 : 100) × 1.000 × 4 = €80."
   ],
   [
    "3.2",
    "Samengestelde rente",
    "Rente op rente. De rente komt elk jaar bij je spaargeld en levert daarna zelf ook rente op.",
-   "Beginbedrag × (groeifactor ^ aantal jaren)."
+   "€1.000 met 2% rente, 3 jaar: 1.000 × (1,02 ^ 3) = €1.061,21. Dat is 1.000 × 1,02 × 1,02 × 1,02."
   ],
   [
    "3.2",
@@ -403,7 +403,7 @@
    "3.3",
    "Kredietkosten",
    "Alles wat je meer terugbetaalt dan je geleend hebt.",
-   "(termijnbedrag × aantal termijnen) − krediet."
+   "Je leent €1.000 en betaalt 12 × €86,99 = €1.043,88 terug. De kredietkosten zijn €43,88."
   ],
   [
    "3.3",
@@ -439,7 +439,7 @@
    "3.3",
    "Koop op afbetaling",
    "Je koopt iets en betaalt het in termijnen aan de winkel.",
-   "Een bank kopen en in 12 maanden betalen."
+   "Een zitbank kopen en de winkel in 12 maanden betalen."
   ],
   [
    "3.3",
@@ -457,13 +457,13 @@
    "3.4",
    "Aanbod van geld",
    "Geld dat spaarders op de bank zetten.",
-   "De bank mag het uitlenen. De spaarder krijgt rente."
+   "Anna zet €100 op haar spaarrekening. De bank mag dat geld uitlenen."
   ],
   [
    "3.4",
    "Vraag naar geld",
    "Geld dat mensen en bedrijven bij de bank willen lenen.",
-   "De lener betaalt rente aan de bank."
+   "Een bakker leent €20.000 voor een nieuwe oven. Hij betaalt rente aan de bank."
   ],
   [
    "3.4",
@@ -544,12 +544,12 @@
   ],
   [
    "3.1",
-   "Je rekent een broodje af bij de bakker. Welke geldfunctie is dat?",
+   "Je betaalt een broodje bij de bakker. Welke geldfunctie is dat?",
    [
     "Ruilmiddel",
     "Rekenmiddel",
     "Spaarmiddel",
-    "Wisselmiddel"
+    "Leenmiddel"
    ],
    "Je ruilt geld voor een product."
   ],
@@ -560,7 +560,7 @@
     "Spaarmiddel",
     "Ruilmiddel",
     "Rekenmiddel",
-    "Betaalmiddel"
+    "Leenmiddel"
    ],
    "Je bewaart geld voor later."
   ],
@@ -614,7 +614,7 @@
    [
     "Creditsaldo",
     "Debetsaldo",
-    "Kredietsaldo",
+    "Rentesaldo",
     "Depositosaldo"
    ],
    "Een creditsaldo is een positief saldo."
@@ -877,7 +877,7 @@
    "Wat is een salariskrediet?",
    [
     "Rood staan op je betaalrekening",
-    "Een voorschot op je salaris",
+    "Een lening voor een auto",
     "Een lening van je werkgever",
     "Sparen van je salaris"
    ],
@@ -1088,7 +1088,7 @@
    "A": [
     [
      "🥖",
-     "Een broodje afrekenen"
+     "Een broodje betalen"
     ],
     [
      "🎟️",
@@ -1110,7 +1110,7 @@
     ],
     [
      "📊",
-     "De waarde van een auto bepalen"
+     "Zeggen hoeveel euro een auto waard is"
     ]
    ]
   },
@@ -1127,8 +1127,8 @@
      "Rente per jaar × aantal jaren"
     ],
     [
-     "🔒",
-     "Spaardeposito"
+     "💶",
+     "Rente over alleen het beginbedrag"
     ]
    ],
    "B": [
@@ -1142,7 +1142,7 @@
     ],
     [
      "➕",
-     "De rente komt bij je spaargeld"
+     "Elk jaar meer rente"
     ]
    ]
   },
@@ -1228,7 +1228,7 @@
     ],
     [
      "🐌",
-     "Lage rente"
+     "Je krijgt rente"
     ],
     [
      "🏦",

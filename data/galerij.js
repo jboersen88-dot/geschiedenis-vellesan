@@ -595,6 +595,113 @@ window.GALERIJ = {
         vraag: "Wat vinden SP en PVV van de verzorgingsstaat?",
         punten: [{ t: "Zij willen de verzorgingsstaat zo veel mogelijk houden", p: 1 }] }
     ]
+  },
+
+  /* Boekje 1, H2 en H3: vijf AI-illustraties uit de Gemini-omgeving van de docent (12 dec 2026). Teksten uit de dia's van H2 (dia 4, 5, 8) en H3 (dia 4, 7, 8, 9, 10, 16). */
+  "img/flow/b1-nijverheid.jpg": {
+    w: 1400, h: 788,
+    alt: "Een kleine werkplaats. Twee pottenbakkers werken met de hand aan een draaischijf. Op de planken staan veel potten van aardewerk.",
+    intro: { tekst: "Een kleine Nederlandse werkplaats (AI-illustratie). Hier wordt alles met de hand gemaakt. Tik op de bolletjes.", dia: 5 },
+    slot: { tekst: "Nederland verdiende goed met handel en nijverheid. Er was geen reden om te innoveren.",
+      vraag: "Leg met deze plaat uit waarom Nederland eerst niet meedeed met de industriële revolutie.", dia: 4 },
+    hotspots: [
+      { x: 73, y: 52, naam: "De pottenbakker", dia: 5,
+        tekst: "Nijverheid: kleinschalige bedrijven die hoogwaardige producten maken.",
+        vraag: "Welke drie producten van de nijverheid staan op de dia?",
+        punten: [{ t: "Papier, stoffen en aardewerk", p: 1 }] },
+      { x: 88, y: 20, naam: "De volle planken", dia: 5,
+        tekst: "Deze bedrijven maakten veel winst.",
+        vraag: "Waarom kochten deze bedrijven geen machines?",
+        punten: [{ t: "Ze maakten al veel winst: er was geen reden om te innoveren", p: 1 }] },
+      { x: 64, y: 22, naam: "Het raam", dia: 4,
+        tekst: "Nederland was vooral gericht op handel in speciale producten.",
+        vraag: "Welke producten waren dat?",
+        punten: [{ t: "Boter, eieren en kool", p: 1 }] }
+    ]
+  },
+  "img/flow/b1-gloeilampen.jpg": {
+    w: 1400, h: 788,
+    alt: "Een grote fabriekshal met hoge ramen. In lange rijen zitten arbeidsters aan werkbanken. Voor hen staan bakken vol glazen lampen.",
+    intro: { tekst: "Een fabriekshal waar lampen gemaakt worden (AI-illustratie). Nu gaat het wél in het groot. Tik op de bolletjes.", dia: 8 },
+    slot: { tekst: "In een paar bedrijfstakken kwamen er toch machines en grote bedrijven.",
+      vraag: "Vergelijk deze hal met de werkplaats van de pottenbakker. Noem twee verschillen.", dia: 8 },
+    hotspots: [
+      { x: 31, y: 88, naam: "De lampen", dia: 8,
+        tekst: "Er ontstonden een paar grote bedrijven. Dat was een uitzondering.",
+        vraag: "Welk groot bedrijf maakte lampen? Noem ook de twee andere grote bedrijven.",
+        punten: [{ t: "Philips maakte lampen", p: 1 }, { t: "Unilever (margarine) en Shell (olie)", p: 1 }] },
+      { x: 38, y: 62, naam: "De arbeidsters", dia: 8,
+        tekst: "Met machines kan het werk sneller en goedkoper.",
+        vraag: "Wat gebeurt er met de kostprijs en met de arbeidsproductiviteit?",
+        punten: [{ t: "De kostprijs wordt lager", p: 1 }, { t: "De arbeidsproductiviteit wordt hoger", p: 1 }] },
+      { x: 12, y: 30, naam: "De hal", dia: 8,
+        tekst: "Ook in andere bedrijfstakken kwamen machines.",
+        vraag: "In welke twee soorten industrie was dat?",
+        punten: [{ t: "De leer- en schoenenindustrie", p: 1 }, { t: "De katoen- en wolindustrie", p: 1 }] }
+    ]
+  },
+  "img/flow/b1-kinderwetje.jpg": {
+    w: 1400, h: 788,
+    alt: "Een spinnerij met lange rijen machines. Drie kinderen staan met hun rug naar ons toe en werken tussen de machines. Achterin staat een opzichter.",
+    intro: { tekst: "Kinderen aan het werk in een fabriek (AI-illustratie). Tik op de bolletjes.", dia: 7 },
+    slot: { tekst: "Het Kinderwetje van 1874 was de eerste sociale wet van Nederland.",
+      vraag: "Het Kinderwetje was een goed idee, maar het werkte niet meteen. Leg uit waarom niet.", dia: 8 },
+    hotspots: [
+      { x: 41, y: 50, naam: "De kinderen", dia: 7,
+        tekst: "Samuel van Houten maakte in 1874 het Kinderwetje: geen kinderarbeid meer in de fabrieken.",
+        vraag: "Voor welke kinderen gold het verbod?",
+        punten: [{ t: "Voor kinderen onder de twaalf jaar", p: 1 }] },
+      { x: 78, y: 36, naam: "De opzichter", dia: 8,
+        tekst: "Er werd niet gecontroleerd en niet gestraft.",
+        vraag: "Op welke plekken bleven kinderen gewoon werken?",
+        punten: [{ t: "Op het platteland", p: 1 }, { t: "In de winkels", p: 1 }] },
+      { x: 14, y: 30, naam: "De machines", dia: 9,
+        tekst: "Tussen 1880 en 1900 stegen de lonen. In 1901 kwam de leerplicht.",
+        vraag: "Waarom gingen kinderen toen wel naar school?",
+        punten: [{ t: "Ouders verdienden genoeg geld: het loon van de kinderen was niet meer nodig", p: 1 }] }
+    ]
+  },
+  "img/flow/b1-staking.jpg": {
+    w: 1400, h: 788,
+    alt: "Een grote groep arbeiders met petten staat met de rug naar ons toe voor een gesloten ijzeren fabriekshek. Achter het hek staat een fabriek met een hoge schoorsteen.",
+    intro: { tekst: "Arbeiders voor een gesloten fabriekshek (AI-illustratie). Ze werken vandaag niet. Tik op de bolletjes.", dia: 10 },
+    slot: { tekst: "Arbeiders gingen samenwerken in vakbonden.",
+      vraag: "Waarom is samen staken sterker dan alleen staken? Leg uit.", dia: 10 },
+    hotspots: [
+      { x: 50, y: 62, naam: "De arbeiders", dia: 10,
+        tekst: "In een vakbond werken arbeiders samen, vaak per bedrijfstak.",
+        vraag: "Noem twee bedrijfstakken van de dia.",
+        punten: [{ t: "Twee van deze: metaalindustrie, vervoer, onderwijs", p: 1 }] },
+      { x: 62, y: 38, naam: "Het hek", dia: 10,
+        tekst: "De arbeiders staken samen.",
+        vraag: "Waarom spaart een vakbond geld?",
+        punten: [{ t: "Om langer te kunnen staken", p: 1 }] },
+      { x: 82, y: 12, naam: "De schoorsteen", dia: 4,
+        tekst: "De sociale kwestie: de slechte situatie van de arbeider.",
+        vraag: "Noem drie dingen die slecht waren voor de arbeiders.",
+        punten: [{ t: "Drie van deze: lage lonen, geen zekerheid, lange werkdagen, korte pauzes, geen veiligheid", p: 1 }] }
+    ]
+  },
+  "img/flow/b1-distributie.jpg": {
+    w: 1400, h: 788,
+    alt: "Een lange rij mensen in winterjassen staat op straat te wachten voor een kruidenierswinkel. Een paar mensen houden een papiertje in de hand.",
+    intro: { tekst: "Een rij voor de winkel tijdens de Eerste Wereldoorlog (AI-illustratie). Tik op de bolletjes.", dia: 16 },
+    slot: { tekst: "Nederland was neutraal, maar had toch last van de oorlog.",
+      vraag: "Noem een voordeel en een nadeel van neutraal zijn voor Nederland.", dia: 14 },
+    hotspots: [
+      { x: 59, y: 71, naam: "De bon", dia: 16,
+        tekst: "Het distributiestelsel: producten kreeg je alleen met een bon.",
+        vraag: "Waarom werd de bon ingevoerd?",
+        punten: [{ t: "Om de producten eerlijk te verdelen", p: 1 }] },
+      { x: 12, y: 50, naam: "De lange rij", dia: 15,
+        tekst: "Na een paar jaar kon je niet meer varen door de duikboten.",
+        vraag: "Wat was daarvan het gevolg voor Nederland?",
+        punten: [{ t: "Minder productie en handel: economische problemen", p: 1 }] },
+      { x: 78, y: 44, naam: "De winkel", dia: 14,
+        tekst: "Nederland deed niet mee met de oorlog en kon met alle landen handelen.",
+        vraag: "Welk Nederlands bedrijf werd in deze tijd heel groot? Waardoor?",
+        punten: [{ t: "Philips", p: 1 }, { t: "Niemand wilde meer Duitse lampen hebben", p: 1 }] }
+    ]
   }
 
 };

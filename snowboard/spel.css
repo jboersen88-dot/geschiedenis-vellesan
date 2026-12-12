@@ -79,7 +79,7 @@ h2.klein{font-family:var(--letter);font-size:13px;font-weight:800;letter-spacing
 .uitleg li:last-child{border-bottom:0}
 .uitleg .toetsen{font-size:13px;color:var(--zacht)}
 @media (hover:none){.uitleg .toetsen{display:none}}
-.tricks li{display:grid;grid-template-columns:92px 1fr auto;gap:10px;align-items:baseline;padding:9px 0;border-bottom:1px solid var(--lijn);font-size:14.5px}
+.tricks li{display:grid;grid-template-columns:108px 1fr auto;gap:10px;align-items:baseline;padding:9px 0;border-bottom:1px solid var(--lijn);font-size:14.5px}
 .tricks li:last-child{border-bottom:0}
 .tricks span{color:var(--zacht)}
 .tricks i{font-style:normal;font-weight:800;color:var(--teal);font-size:13px;white-space:nowrap}
@@ -132,7 +132,13 @@ h2.klein{font-family:var(--letter);font-size:13px;font-weight:800;letter-spacing
 #tip.zie{opacity:1}
 
 .knoppen{position:absolute;bottom:max(18px,env(safe-area-inset-bottom));display:flex;gap:10px;align-items:flex-end}
-.knoppen.links{left:max(14px,env(safe-area-inset-left))}
+.knoppen.links{left:max(14px,env(safe-area-inset-left));display:grid;grid-template-columns:auto auto;grid-template-areas:"b b" "l r"}
+#kLinks{grid-area:l}#kRechts{grid-area:r}
+.knop.boost{grid-area:b;position:relative;height:46px;border-radius:16px;font-size:14px;flex-direction:row;gap:8px;overflow:hidden;background:var(--knop)}
+.boost-balk{position:absolute;left:0;right:0;bottom:0;height:5px;background:rgba(47,143,134,.18)}
+.boost-balk i{display:block;height:100%;background:var(--teal);transform-origin:left center;transform:scaleX(1)}
+.knop.boost.leeg{opacity:.6}
+.knop.boost.aan{background:var(--teal);color:#fff}
 .knoppen.rechts{right:max(14px,env(safe-area-inset-right));display:grid;grid-template-columns:auto auto;grid-template-areas:"a b" "f s";justify-items:stretch;align-items:stretch}
 .knop{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border:2px solid rgba(23,51,44,.16);box-shadow:0 4px 14px rgba(23,51,44,.12);background:var(--knop);color:var(--knop-tekst);font-weight:800;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);transition:transform .08s ease,background-color .08s ease}
 .knop.draai{width:74px;height:74px;border-radius:22px;font-size:10.5px}
@@ -147,7 +153,8 @@ h2.klein{font-family:var(--letter);font-size:13px;font-weight:800;letter-spacing
   .knop.spring{height:66px}
   .hud-afstand{display:none}
   .hud-midden{width:34vw}
-  .hud-midden small{font-size:9px;letter-spacing:.02em}
+  .hud-midden small{font-size:9px;letter-spacing:.02em;overflow:hidden;text-overflow:ellipsis}
+  .smal-weg{display:none}
   .paneel{padding:22px 18px 20px;border-radius:22px}
 }
 @media (prefers-reduced-motion:reduce){

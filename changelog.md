@@ -1,3 +1,166 @@
+## 2026-12-12 · Proef: een hero met diepte (twee lagen uit Gemini)
+
+Nano Banana 3 kan een los voorwerp met doorzichtige achtergrond maken. Daarmee is een proef gebouwd: `economie/proef-diepte.html`. De kamer en het koffertje van Prinsjesdag zijn twee losse lagen (`economie/img/foto/diepte/`). Bij scrollen en bij bewegen van de muis schuift het koffertje iets anders dan de kamer, zodat het beeld diepte krijgt. Bij het openen zoomt de kamer rustig in en komt het koffertje erbij. Alleen `transform` en `opacity`; met "minder beweging" aan staat alles stil.
+
+Erbij: één beeld uit Flow, `economie/img/foto/j4h5/se-overheid-belasting` (bureau met blauwe envelop, uitzicht op het Binnenhof), bedoeld als hero voor de SE over H5 en H6. In Flow is daarna alleen het schrift aangepast: het gekrabbel werd de kop "Te betalen belasting". Wat Flow kan staat in `docs/beelden-gemini.md`.
+
+Ook erbij: vijf beelden voor geschiedenis boekje 1 (`img/flow/b1-kinderwetje`, `b1-staking`, `b1-distributie`, `b1-nijverheid`, `b1-gloeilampen`), zonder tekst, mensen van achteren of op afstand. Ze zijn nog niet geplaatst. Het zijn verbeeldingen, geen historische foto's; de docent kijkt of kleding, machines en werkplaats kloppen met wat hij vertelt.
+
+De pagina is een proef en is nergens gelinkt. Ze is nog geen onderdeel van `economie.js`; dat komt pas als de docent het wil.
+
+Getest: 375, 820 en 1280 px, licht en donker, geen horizontaal scrollen, geen consolefouten, de drie checks op 0. Niet getest: op een echte iPad in Safari. Wat de docent moet controleren: of hij dit effect op de hoofdstukpagina's wil.
+
+## 2026-12-12 · Vragenbank H3: geen twee bijna gelijke vragen bij "De bank"
+
+- **Wat**: bij De bank op 2 sterren waren twee vragen bijna hetzelfde (bank-2-03 en bank-2-05: allebei €20.000 spaargeld en 2% rente, alleen een andere lener). Een leerling die beide krijgt, rekent twee keer hetzelfde uit.
+- **Hoe**: `vb34.py` kiest per vraag een ander spaarbedrag. bank-2-05 gaat nu over €25.000 met 2% rente, uitgeleend aan een bouwbedrijf tegen 6%. De andere vragen houden hun getallen. Een toets op maat die al klaarstaat, is op het apparaat bewaard en verandert niet.
+
+Getest: `vragen.py` (240 vragen, alleen bank-2-05 veranderd), de drie checks op 0. Het beoordelingsplatform heeft de nieuwe versie van de vragen.
+
+## 2026-12-12 · Poederrit: bijsturen in de lucht en tricks met vegen op de iPad
+
+- **Bijsturen in de lucht**: houd je vinger links of rechts van je snowboarder, dan stuur je in de lucht die kant op (zonder te draaien). Met de knoppen of pijltjes op de laptop draai je in de lucht én stuur je een beetje bij.
+- **Tricks met vegen** (iPad): veeg omhoog op de grond = springen (ook van een rail of de liftkabel). In de lucht: omhoog = backflip, opzij = 360 die kant op, omlaag = grab (nog een keer omlaag: Method, daarna Raket). Veeg vaker voor een dubbele trick, of combineer: omhoog + opzij is een cork. Een geveegde trick draait vanzelf af, net op tijd voor de landing, dus je landt hem strak als je op tijd veegt. Langzaam schuiven telt niet als veeg. De knoppen rechtsonder werken nog zoals eerst.
+- **Camera** gaat iets meer mee omhoog bij hoge sprongen, zodat je snowboarder in beeld blijft.
+- Uitleg ("Zo speel je") en de tips op een aanraakscherm aangepast.
+- Versie `?v=20261212h`.
+
+Getest (Chromium): veeg-tricks geven nette landingen (cork, backflip, dubbele backflip); vinger rechts in de lucht stuurt bij zonder te draaien; pijltje links in de lucht draait en stuurt; echte veegbewegingen met iPad-emulatie komen aan; geen consolefouten; de drie checks op 0. Niet getest op een echte iPad: dat doet de docent.
+## 2026-12-12 · Edu-Racer H3: gespeeld door een leerling-agent
+
+- **Wat**: een leerling-agent (Sonnet) speelde de Edu-Racer van H3 blind: de 57 korte vragen die je tijdens het racen krijgt, alle 59 rekenvragen en de 10 sorteersets (94 kaartjes). Alles klopte met de sleutel (210 van 210).
+- **Verbeterd** (`j3h3/bron/racer.json`, `lesapp.py`, `bouw-racer.py`):
+  - Korte vragen met twee goede antwoorden: bij "Zelfde bank en percentage, meer rente" was "Langer sparen" ook goed (nu "Lager spaarbedrag").
+  - De koopkrachtvraag (rente 1%, inflatie 3%) stond twee keer met dezelfde korte vraag; de tweede gaat nu over Sanne en haar fiets ("Spaargeld +1%, fiets +3%").
+  - Duidelijker: "Rood staan op betaalrekening" (salariskrediet), "Vraag naar geld komt van…", "Kosten voor geld wisselen" (provisie), "Sparen is veiliger, want…" met foute antwoorden die ergens op slaan, "Lening voor een auto" (consumptief krediet) in plaats van een antwoord met hetzelfde woord als het begrip, en "Dollar wordt meer waard" in plaats van "Geen dollars meer".
+  - Sorteren (ook in het Oefenlab): "De rente komt bij je spaargeld" paste bij beide soorten rente, nu "Elk jaar meer rente"; "Lage rente" bij sparen werd "Je krijgt rente".
+  - Rekenvraag aandelen met dividend: "Hoeveel verdient … in totaal aan koerswinst en dividend?"
+
+Getest: `lesapp.py`, `maak-lesapp.py j3h3`, `bouw-oefen.py j3h3` en `bouw-racer.py j3h3` gebouwd (de racer controleert zelf de regels: 0 van 265 juiste antwoorden het langst); de drie checks op 0; racer en oefenomgeving op 375 px (licht) en 820 px (donker): geen foutmelding van het spel, geen horizontaal scrollen, geen consolefouten. Niet getest: een heel potje racen op een iPad.
+
+## 2026-12-12 · Knoppen "Leren" en "Oefenen": de kop valt niet meer onder de balk
+
+- **Wat**: op hoofdstuk- en SE-pagina's met de balk "1 Leren · 2 Oefenen" sprong een tik op "Oefenen" (of "Naar het Oefenlab") net te ver. De kleine kop "Deel 2 · Oefenen" en de bovenkant van "Het Oefenlab." vielen weg onder de vaste balk bovenin. Gevonden bij het nalopen van de SE 3.13-pagina op 375 px; jaar 2 H2 had hetzelfde.
+- **Hoe**: `.rblk` (de grote blokken Leren en Oefenen) heeft nu `scroll-margin-top`. Na de sprong staat de kop 140 px van boven, net onder de balk, op 375, 820 en 1280 px.
+- SE 3.13: de inleiding zei "maak de drie oefentoetsen", maar er zijn er vier (A, 1, 2 en 3 sterren) plus de toets op maat. Nu: "Leer eerst de stof. Oefen daarna en maak de oefentoetsen."
+- Versie van `economie.js` en `economie.css`: `?v=20261212c`.
+
+Getest: de drie checks op 0; in de browser op 375 (licht), 820 (donker) en 1280 px: de sprong naar Leren en Oefenen op SE 3.13 en jaar 2 H2 (kop staat onder de balk), en de startpagina, de jaarpagina van jaar 3 (start, Informatie, Leerlab), hoofdstuk 3, jaar 2 H2 en SE 1 van jaar 4: geen horizontaal scrollen, geen consolefouten. Niet getest op een echte iPad.
+
+## 2026-12-12 · Vragenbank H3: kredietkosten 3 sterren met een uitlegvraag
+
+- **Wat**: de leerling-agents vonden dat sommige 3-sterrenvragen vooral meer rekenwerk waren. Bij kredietkosten op 3 sterren (6 vragen) komt er nu een vraag d bij: "Leg uit waarom … niet een kortere looptijd kiest. Leg ook uit waarom … niet een langere looptijd kiest." Zo combineert de leerling de tabel, het maximale bedrag per maand en de kredietkosten, en legt het uit (3 sterren volgens CLAUDE.md: twee stappen combineren of uitleggen). Nagekeken door de AI op twee punten: korter is het bedrag per maand te hoog, langer betaal je langer rente.
+- Saldo, bank en valuta op 3 sterren zijn bekeken en blijven zo: die combineren al twee stappen (eerste dag in de plus, provisie en terugwisselen, prijs omrekenen en vergelijken).
+
+Getest: `vragen.py` (240 vragen), `bouw-toets.py j3h3`, `bouw-racer.py j3h3`; de drie checks op 0; in de browser een toets op maat met kredietkosten op 3 sterren ingevuld met de sleutel: nergens "fout", geen horizontaal scrollen, geen consolefouten. Niet getest: het nakijken van de nieuwe uitlegvraag door de AI (Worker niet bereikbaar vanuit de testomgeving).
+
+## 2026-12-12 · Oefenlab H3 (jaar 3 mavo): nagelopen door een leerling-agent
+
+- **Wat**: een leerling-agent (Sonnet) maakte blind de 49 quizvragen, de 6 sorteeropdrachten en 18 sommen uit de Rekentrainer van H3, en las de 41 begrippen na. Alles klopte met de sleutel: 88 van 88 en 18 van 18.
+- **Verbeterd** (`j3h3/bron/lesapp.py` en `reken.js`):
+  - Quiz: foute antwoorden die op het goede antwoord leken, zijn vervangen ("Wisselmiddel" en "Betaalmiddel" lijken op ruilmiddel; "Kredietsaldo" lijkt op creditsaldo; "Een voorschot op je salaris" bij salariskrediet). "Je rekent een broodje af" werd "Je betaalt een broodje": het woord "rekent" zette leerlingen op het verkeerde been.
+  - Sorteren: "Spaardeposito" bij enkelvoudige of samengestelde rente was niet eenduidig; nu "Rente over alleen het beginbedrag". "Een broodje afrekenen" werd "Een broodje betalen".
+  - Begrippen: enkelvoudige rente, samengestelde rente (met uitleg van het teken ^) en kredietkosten hebben nu een voorbeeld met getallen in plaats van alleen de formule; vraag en aanbod van geld hebben een echt voorbeeld; "Een bank kopen" werd "Een zitbank kopen".
+  - Rekentrainer: bij wisselen staat "De bank rekent geen kosten"; "Betaalverzoek van een vriend" (bij) werd "Geld terug van een vriend"; bij aandelen "winst of verlies".
+- De Edu-Racer H3 gebruikt dezelfde quiz en is opnieuw gebouwd.
+
+Getest: `lesapp.py`, `maak-lesapp.py j3h3`, `bouw-oefen.py j3h3` en `bouw-racer.py j3h3` gebouwd; de drie checks op 0; oefenomgeving, hoofdstukpagina en racer op 375 px (licht) en 820 px (donker): de nieuwe teksten staan erin, geen horizontaal scrollen, geen consolefouten (alleen Google Drive is vanuit de testomgeving niet bereikbaar). Niet getest op een echte iPad.
+
+## 2026-12-12 · Boekje 1: vijf nieuwe platen met bolletjes bij H2 en H3
+
+- Vijf AI-illustraties uit de Gemini-omgeving van de docent (gemaakt door de beelden-draad, `img/flow/b1-*.jpg`) in de Lesstof van boekje 1: bij H2 de pottenbakkerij (nijverheid) en de lampenfabriek, bij H3 kinderen in de fabriek, de staking voor het hek en de rij met bonnen. Elk met drie bolletjes; teksten en nakijkpunten komen van de dia's (H2 dia 4, 5, 8; H3 dia 4, 7 t/m 10, 14 t/m 16). H2 heeft nu 5 platen (was 3), H3 ook 5 (was 2). Label "AI-illustratie" staat erbij.
+
+Getest: de vijf platen op 375 (donker) en 820 px, bolletjes openen, geen horizontaal scrollen; de drie checks op 0.
+
+Controleren door de docent: de vragen bij de bolletjes van deze vijf platen.
+
+## 2026-12-12 · Poederrit: sturen op de iPad door links of rechts te tikken
+
+- **Wat**: op de iPad (en telefoon) tik je nu ergens links van je snowboarder om naar links te sturen en rechts om naar rechts te sturen. Vasthouden is blijven sturen, loslaten is rechtdoor. Je kunt met je vinger van kant wisselen. De knoppen Links en Rechts lichten mee op. Met een tweede vinger kun je tegelijk op Spring, Boost of een grab tikken. De starttip op een aanraakscherm zegt nu "Tik links of rechts van je snowboarder om te sturen".
+- **Hoe**: pointer-events op het spelcanvas (`vingers` in `spel.js`); het midden van het scherm is de grens, want de snowboarder staat in het midden. Werkt ook met de muis op de laptop.
+- Versie `?v=20261212g`.
+
+Getest in Chromium met iPad-emulatie (aanraken, liggend): rechts tikken stuurt naar rechts, links naar links, loslaten zet het sturen uit, geen consolefouten; de drie checks op 0. Niet getest op een echte iPad; de docent test vanaf nu op de iPad.
+
+## 2026-12-12 · Oefentoetsen H3 (jaar 3 mavo): blind gemaakt door leerling-agents, 35 vragen duidelijker
+
+- **Wat**: vier leerling-agents (Sonnet) maakten de vier kant-en-klare oefentoetsen van SE 3.13 blind: oefentoets A en de toetsen van 1, 2 en 3 sterren. Van de 156 antwoorden die de site zelf nakijkt, klopten er 154 met de sleutel. De twee andere gingen over spaargeld: de agents rekenden dat tot giraal geld. De sleutel volgt de les ("geld op een spaarrekening is geen giraal geld"); de uitleg bij het nakijken zegt nu ook waarom (je kunt er niet direct mee betalen).
+- **Verbeterd** (alleen in `j3h3/bron/toetsen.py`; punten, tijden, opslagsleutels en deep links zijn gelijk gebleven):
+  - Waar de agents twijfelden wat er bedoeld werd: "Rond af op 2 decimalen", "Gebruik je antwoord van vraag b", "in plaats van 48 maanden", "van het geleende bedrag", "op alle 36 aandelen samen", inleg uitgelegd ("het bedrag dat hij voor de aandelen betaalde"), "Vul het bedrag in zonder minteken", en bij het saldo van Mila de datum in plaats van "zo'n saldo".
+  - Koerstabellen: "U koopt ponden" werd "Jij koopt ponden van de bank" en "Jij verkoopt ponden aan de bank" (ook bij dollars). De agents wisten niet of "u" de klant of de bank was.
+  - Open vragen vragen nu precies waarop wordt nagekeken (CLAUDE.md): twee verschillen "één over het opnemen en één over de rente", "Welke rente is hoger … en voor wie is het verschil?", "Wordt de koopkracht groter of kleiner? Leg uit met de twee percentages", "Gebruik het woord rente". De vraag over het renteverschil op 3 sterren rekent nu met 1,5% en 6%.
+  - Dubbele situaties vervangen: twee keer "huis" bij de vormen van krediet (2 en 3 sterren), twee keer de prijs bij de pizzeria (2 sterren), twee leners bij vraag en aanbod (oefentoets A).
+  - Meerkeuze oefentoets A: bij "Welk geld hoort niet bij het girale geld?" waren drie foute antwoorden hetzelfde (betaalrekening, lopende rekening, rekening-courant); nu een ander voorbeeld. Bij de spaardeposito-vraag staat nu "Zij kan het geld drie jaar niet opnemen" en is "spaarrekening" een van de keuzes.
+
+Getest: `toetsen.py` en `bouw-toets.py j3h3` gebouwd; de drie checks op 0. In de browser (375 px licht, 820 px donker) alle vier de toetsen ingevuld met de sleutel en ingeleverd: nergens "fout", geen horizontaal scrollen, geen consolefouten. De nieuwe koerstabel past op 375 px. Niet getest: de AI-nakijker bij de open vragen (Worker niet bereikbaar vanuit de testomgeving) en een echte iPad. Leerlingen die een van deze toetsen half af hebben, houden hun antwoorden: het aantal vragen en velden is niet veranderd. Alleen bij de vervangen situaties kan een eerder gekozen antwoord nu fout zijn.
+
+Controleren door de docent: of je het eens bent dat spaargeld geen giraal geld is (zo staat het in de les); de agents twijfelden daar het vaakst.
+
+## 2026-12-12 · Poederrit: vragen voorlopig uit, en een Boost-knop
+
+- **Vragen uit**: de docent wil eerst het snowboarden testen. Op het startscherm staat nu de schakelaar "Vragen in de berghut", voorlopig standaard uit. Bij een berghut stop je dan niet, maar krijg je 50% energie erbij ("Berghut + energie"). Zet je de schakelaar aan, dan komen de vragen terug zoals eerst. De keuze wordt bewaard in de bestaande opslag (`gv-snowboard-v1`, nieuw veld `vragen`). **Later terugzetten**: in `snowboard/spel.js` bij `var data` het veld `vragen` weer op `true` zetten, dan staan de vragen voor iedereen weer standaard aan (wie de schakelaar zelf heeft gebruikt, houdt zijn eigen keuze).
+- **Boost**: nieuwe knop "Boost" boven Links en Rechts (toetsenbord: Shift of B). Vasthouden geeft extra vaart en een hogere topsnelheid. Een balkje in de knop toont hoeveel boost je nog hebt. Hij laadt vanzelf langzaam bij, sneller met munten (+6%) en gelande tricks (+15%).
+- Versie `?v=20261212f`.
+
+Getest (Chromium) op 1280, 820 en 375 px: schakelaar staat uit, berghut zonder vragen geeft energie, boost brengt je van ongeveer 110 naar 230 km/u en de balk loopt leeg, geen consolefouten; de drie checks op 0. Niet getest op een echte iPad.
+
+## 2026-12-12 · Boekje 1: doe-boeken H1 en H2, nu voor alle vier de hoofdstukken een doe-boek
+
+- **Doe-boek H1 "De industriële revolutie in Engeland"** (`data/doeboek-b1-h1.js`, 23 vragen in 4 blokken) en **doe-boek H2 "De industriële revolutie in Nederland"** (`data/doeboek-b1-h2.js`, 10 vragen in 2 blokken; kort, want de PowerPoint heeft maar een paar dia's met tekst). Door Claude geschreven bij de dia's van de docent; alle feiten komen van de dia's. Een controle-agent heeft beide naast de dia's gelegd: de sleutels klopten. De stoommachine (dia 12 van H1 is alleen een plaatje) is op de dia zelf nagekeken.
+- Pagina: `boekje-2/doeboek.html?b=1&h=1` en `?b=1&h=2`, eigen opslag (`gv-doeboek-b1-h1`, `-h2`).
+- Startpagina boekje 1, Stap 2: één regel "Doe-boeken" met de knoppen H1, H2, H3 en H4. In het Oefenmateriaal van boekje 1 staan vier tegels.
+
+Getest: H1 en H2, alle blokken, op 375 (donker) en 820 px zonder horizontaal scrollen of fouten; startpagina boekje 1 op 375 px; de drie checks op 0. Niet getest: AI-feedback.
+
+Controleren door de docent: doe-boek H1, H2 en H3 van boekje 1 (nog niet door jou gezien).
+
+## 2026-12-12 · Poederrit: een echt skigebied om te ontdekken
+
+Wensen van de docent: scherpere bochten die er echt uitzien als snowboarden, hoge rails en meer tricks, langere hangtime, een skilift om op te grinden, hoogteverschil, een open berg om te ontdekken, liftstoeltjes die bewegen, en energie kwijt als je in de lucht een boom raakt.
+
+- **Sturen en carven**: het board heeft nu een richting. Je kunt bijna dwars op de berg sturen (scherpe bochten), de rijder leunt mee in de bocht, er stuift sneeuw aan de buitenkant en je laat sporen achter. Laat je los, dan draai je vanzelf weer naar beneden. De camera draait mee.
+- **Berg**: de piste daalt in stukken, met steile stroken, golven en bulten. Steil gaat sneller, vlak langzamer.
+- **Open berg**: links en rechts van de hoofdpiste liggen zijpistes (gele paaltjes) met eigen schansen, rails en munten. Daartussen ligt poeder (iets langzamer) en bos met doorgangen. Verborgen: schansen in het poeder, een huisje aan het eind van een zijpiste ("Verborgen huisje!", bonus) en herten die ineens oversteken (botsen = vallen, eroverheen springen = bonus). Helemaal aan de rand duwt een steile wand je terug.
+- **Tricks**: cork (Flip + sturen), tweak (grab langer vasthouden), switch (na een halve draai achterstevoren rijden, ×1,25), butter (Flip op de grond), op rails 50-50, boardslide, noseslide, tailslide en press. Spins tot 1440.
+- **Rails**: lage boxen, gewone rails en hoge rails met een schans ervoor.
+- **Skilift**: ongeveer elke 270 meter een lift met masten. Een grote schans brengt je op de kabel; grinden levert dubbele punten op en eraf springen geeft een megasprong. Aan de tweede kabel rijden echte stoeltjes naar boven die een beetje schommelen, soms met iemand erin.
+- **Hangtime**: zwaartekracht in de lucht lager en langer zweven als je de springknop vasthoudt. Een gewone sprong duurt nu ongeveer 1,3 seconde.
+- **Bomen**: raak je op de grond een boom, dan val je. Ga je tijdens een sprong door een boomkruin, dan val je niet, maar kost het 5% energie en wat snelheid ("Tak geraakt!").
+- **Opdrachten**: niveau 7 en 8 erbij (boardslide, switch, butter, huisje, hoge rail, cork, liftkabel).
+- Op de telefoon staat boven de energiebalk alleen "berghut over … m", zodat de tekst past.
+- Versie `?v=20261212e`.
+
+Getest (Chromium): rit op 375, 820 en 1280 px zonder consolefouten; bocht tot de maximale hoek met meeleunen; sprong ongeveer 1,3 tot 1,4 seconde in de lucht; schans naar de liftkabel en grinden; stoeltjes bewegen; door een boomkruin springen kost 5% energie zonder val; de drie checks op 0; ongeveer 45 beelden per seconde in de testbrowser. Niet getest: op een echte iPad in Safari (de open berg tekent meer bomen; als het daar hapert, kan het bos dunner). De test met de hoge rail heb ik niet automatisch rond gekregen; die is met de hand nog te proberen.
+
+Controleren door de docent: tempo en hoe scherp de bochten zijn, of de zijpistes te vinden zijn, en of de energie bij een tak genoeg straft.
+## 2026-12-12 · Boekje 1: doe-boek H3 "De sociale verhoudingen in Nederland"
+
+- **Nieuw doe-boek voor boekje 1, H3** (`data/doeboek-b1-h3.js`): 27 vragen in 5 blokken bij de 27 dia's van de docent (sociale kwestie, Kinderwetje, vakbonden en SDAP, Eerste Wereldoorlog, cao, crisisjaren). Door Claude geschreven; alle feiten en getallen komen van de dia's. Een controle-agent heeft de vragen naast de dia's gelegd: de sleutels klopten, drie open vragen zijn daarna aangepast zodat het antwoord echt op de genoemde dia staat. Het aantal werklozen van dia 26 is bewust niet gebruikt (elders op de site staat een ander getal).
+- Het doe-boek draait op dezelfde pagina als de doe-boeken van boekje 2: `boekje-2/doeboek.html?b=1&h=3`. Eigen opslag (`gv-doeboek-b1-h3`). De doe-boeken van boekje 2 zijn niet veranderd.
+- Te vinden via de startpagina van boekje 1 (Stap 2) en de tegel "Doe-boek H3" in het Oefenmateriaal van boekje 1.
+
+Getest: alle vijf blokken op 375 (donker) en 820 px, zonder horizontaal scrollen of fouten; doe-boek H3 van boekje 2 en het keuzescherm werken nog; de drie checks op 0. Niet getest: AI-feedback.
+
+Controleren door de docent: het hele doe-boek (nog niet door jou gezien). Voor H1 en H2 van boekje 1 is er nog geen doe-boek.
+
+## 2026-12-12 · Vragenbank H3 (jaar 3 mavo): twee toetsrondes met leerling-agents, 60 vragen duidelijker
+
+- **Wat**: vier leerling-agents (Sonnet) maakten alle 240 vragen van de toets op maat blind, zonder sleutel, zoals een leerling dat doet. Van de 492 antwoorden die de site zelf nakijkt, klopten er 491 met de sleutel (bij de ene fout zat de agent ernaast, de sleutel klopte). Tweede ronde: de 44 vragen met een tabel (saldo, kredietkosten) opnieuw, nu met de tabel erbij: 168 van 168 goed. De 38 aangepaste vragen nog een keer: 91 van 91 goed.
+- **Verbeterd** (ongeveer 60 vragen, alleen in de bronbestanden `j3h3/bron/vb31.py` t/m `vb34.py`):
+  - Waar de agents twijfelden wat er bedoeld werd, staat nu precies wat er nagekeken wordt: "Rond af op 2 decimalen", "Reken verder met je antwoord van vraag a", "Vul het bedrag in zonder minteken" bij een negatief saldo of een verlies, "procent van het geleende bedrag".
+  - Saldo: het nieuwe saldo mag zonder minteken; met minteken wordt het ook goed gerekend.
+  - Aandelen 3 sterren: eerst het bedrag, daarna kiezen: winst of verlies. Getallen waarbij de uitkomst bijna 0 is, of aandelen en sparen bijna gelijk, komen niet meer voor.
+  - Meerkeuze: foute antwoorden die ook goed konden zijn, zijn vervangen (onder andere bij spaarmotieven, spaarvormen, beleggen en de rente voor leners en spaarders).
+  - Indeelvraag "Waarom lenen mensen?" heeft nu vier groepen, met een eigen plek voor een onverwachte tegenvaller.
+  - Stellingen over ruil en giraal geld zijn korter en hebben maar één goed antwoord.
+  - Kredietkosten 1 ster: geen twee keer dezelfde vraag meer.
+- **Edu-Racer H3**: korte antwoorden en uitleg volgen de nieuwe vragen.
+- Opslagsleutels en deep links zijn niet veranderd. De vingerafdruk (`h`) van de aangepaste vragen is nieuw, dus het beoordelingsplatform laat die vragen opnieuw zien.
+
+Getest: `vragen.py` (240 vragen), `bouw-racer.py j3h3`, `bouw-toets.py j3h3`; de drie checks op 0. In de browser (375 px) vier toetsen op maat ingevuld met de sleutel (aandelen, saldo, kredietkosten op 1 en 3 sterren; soorten geld, inflatie, samengestelde rente op 3; enkelvoudige rente, valuta, bank op 2): nergens "fout", geen horizontaal scrollen, geen consolefouten. Niet getest: de AI-nakijker bij de open vragen (de Worker is vanuit de testomgeving niet bereikbaar) en een echte iPad.
+
+Controleren door de docent: of saldo, kredietkosten, bank en valuta op 3 sterren moeilijk genoeg zijn. De agents vonden die soms vooral meer rekenwerk.
+
 ## 2026-12-12 · Boekje 1: drie stappen op de startpagina, minder Drive, telefoon
 
 Een controle-agent heeft boekje 1 en de geschiedenispagina's nagelopen (375 en 820 px, licht en donker): geen fouten in de pagina's, wel deze punten.

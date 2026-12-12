@@ -82,6 +82,11 @@ section.blk{padding-block:84px}
 .stap a{display:block;padding:12px 0;border-top:1px solid var(--line);text-decoration:none;color:var(--ink);transition:transform .18s var(--ease-out)}
 .stap a:hover{transform:translateX(4px)}
 .stap a b{display:block;font-weight:700;color:var(--green)}
+.stap .db{padding:12px 0;border-top:1px solid var(--line)}.stap .db b{display:block;font-weight:700;color:var(--green)}.stap .db>span{display:block;font-size:14px;color:var(--muted)}
+.stap .dbl{display:flex!important;gap:8px;margin-top:8px}.stap .dbl a{flex:1;display:grid;place-items:center;min-height:44px;padding:0;border:1.5px solid var(--line);border-radius:12px;font-weight:700;color:var(--green)}
+.stap .dbl a:hover{transform:none;border-color:var(--green)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .stap .db b,:root:not([data-theme="light"]) .stap .dbl a{color:#8fd3bf}}
+:root[data-theme="dark"] .stap .db b,:root[data-theme="dark"] .stap .dbl a{color:#8fd3bf}
 .stap a span{display:block;font-size:14px;color:var(--muted)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .stap a b{color:#8fd3bf}}
 :root[data-theme="dark"] .stap a b{color:#8fd3bf}
@@ -221,7 +226,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
         <a href="verhaal.html"><b>Scroll-verhaal</b><span>Van crisis naar welvaart.</span></a></div>
       <div class="stap"><div class="eyebrow">Stap 2 · oefenen</div><h3>Dan zelf aan de slag.</h3>
         <a href="app.html#lab"><b>Oefenlab</b><span>Flash cards, quiz, tijdlijn en games.</span></a>
-        <a href="doeboek.html"><b>Doe-boek H4</b><span>48 vragen bij de dia's.</span></a>
+        <div class="db"><b>Doe-boeken</b><span>Vragen bij de dia's van elk hoofdstuk.</span><span class="dbl"><a href="boekje-2/doeboek.html?b=1&amp;h=1">H1</a><a href="boekje-2/doeboek.html?b=1&amp;h=2">H2</a><a href="boekje-2/doeboek.html?b=1&amp;h=3">H3</a><a href="doeboek.html">H4</a></span></div>
         <a href="filmvragen.html"><b>Filmvragen</b><span>Vragen bij de films van H1 en H2.</span></a>
         <a href="racer.html"><b>Geschiedenis-Racer</b><span>Race en tank bij met vragen.</span></a></div>
       <div class="stap"><div class="eyebrow">Stap 3 · test jezelf</div><h3>Klaar voor de toets?</h3>

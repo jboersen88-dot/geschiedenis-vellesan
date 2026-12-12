@@ -151,7 +151,7 @@ html:has(body.rijk){scroll-behavior:smooth}
 .rbtn.ghost{border-color:rgba(255,255,255,.35);color:var(--green-fg)}.rbtn.ghost:hover{background:rgba(255,255,255,.1)}
 .rbtn .arr{transition:transform .2s var(--ease-out)}.rbtn:hover .arr{transform:translateX(3px)}
 
-.rblk{padding-block:84px}
+.rblk{padding-block:84px;scroll-margin-top:calc(56px + env(safe-area-inset-top,0px))}
 .rhead{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:34px}
 .rhead h2{font-size:clamp(30px,4.6vw,50px);font-weight:700;line-height:1.02;margin-top:10px;max-width:16ch}
 .rhead p{color:var(--muted);max-width:42ch;margin:0}

@@ -41,7 +41,7 @@ def bank(b):
         ("Hugo stort zijn verjaardagsgeld op zijn spaarrekening.", 0)],
         ["Spaarders bieden geld aan: aanbod van geld.", "Leners vragen geld: vraag naar geld."])
 
-    b.gf("bank", 2, [("Spaarders krijgen meestal minder rente dan leners betalen.", True),
+    b.gf("bank", 2, [("De rente voor leners is meestal hoger dan de rente voor spaarders.", True),
                      ("De bank verdient alleen aan rente.", False),
                      ("Als je geld wisselt, rekent de bank vaak provisie.", True),
                      ("Het geld van spaarders mag de bank uitlenen.", True)],
@@ -51,9 +51,13 @@ def bank(b):
          ["Aan de rente op een lening van Kim", "Aan het dividend dat Kim krijgt", "Aan de spaarrente die Kim krijgt"],
          "Een bank verdient aan rente op leningen, aan provisie en aan extra diensten. Bij het wisselen van geld rekent de bank provisie. Kim leent niets, dus rente speelt hier geen rol.")
     r = random.Random(361)
+    r_extra, gezien = random.Random(3619), set()  # geen twee vragen met hetzelfde spaarbedrag (bank-2-03 en -05 waren bijna gelijk)
     for p in personen(3611, 3):
         S = heel(r, 10000, 50000, 5000)
         ps, pl = D(r.choice(["1", "1.5", "2"])), D(r.choice(["6", "7", "8"]))
+        while S in gezien:
+            S = heel(r_extra, 10000, 50000, 5000)
+        gezien.add(S)
         a, v = S * ps / 100, S * pl / 100
         b.reken("bank", 2, "De bank in het midden", [
             deel("a", "Bereken hoeveel rente de bank per jaar aan de spaarders betaalt.",
@@ -73,7 +77,7 @@ def bank(b):
                   % (ek(S), pc(ps), r.choice(["een bakkerij", "een garage", "een bouwbedrijf"]), pc(pl)))
 
     b.uitleg("bank", 3, "Hoe verdient de bank?",
-             "Leg met de getallen uit hoe de bank geld verdient aan het geld van spaarders. Noem ook nog een andere manier waarop de bank geld verdient.",
+             "Leg uit hoe de bank geld verdient aan het geld van spaarders. Gebruik de percentages 2% en 8%. Noem daarna nog één andere manier waarop een bank geld verdient.",
              "Uitleg en nog een manier",
              "De bank leent het geld van spaarders uit tegen 8% en geeft spaarders 2%. Het verschil van 6% is voor de bank. "
              "Een andere manier: provisie bij het wisselen van vreemd geld, of extra diensten zoals beleggen.",
@@ -81,7 +85,7 @@ def bank(b):
               "nog een manier: provisie (bijvoorbeeld bij geld wisselen) of extra diensten zoals beleggen"],
              tekst="Een bank geeft 2% rente aan spaarders. Leners betalen de bank 8% rente.")
     b.gf("bank", 3, [("Ella spaart €5.000 tegen 1% rente. De bank leent dat geld uit tegen 7%. De bank verdient daar €300 per jaar aan.", True),
-                     ("Verhoogt de bank de spaarrente en blijft de leenrente gelijk, dan verdient de bank meer.", False),
+                     ("De bank geeft spaarders meer rente. De leenrente blijft gelijk. Dan verdient de bank meer.", False),
                      ("Jan wisselt €200. De bank rekent €4 provisie. Jan krijgt dan vreemd geld voor €196.", True),
                      ("Een bank verdient niets als iemand vreemd geld wisselt.", False)],
          ["Ella: de bank krijgt (7 : 100) × 5.000 = €350 en betaalt (1 : 100) × 5.000 = €50. Verschil: €300.",
@@ -128,22 +132,22 @@ def beleggen(b):
         ("Iemand koopt een appartement om het later duurder te verkopen.", 1),
         ("Wout laat zijn geld op de bank staan voor een vaste rente.", 0)],
         ["Sparen: je geld staat veilig op de bank en je krijgt rente.", "Beleggen: je koopt iets wat meer waard kan worden, zoals aandelen, een huis of een sportauto."])
-    b.mc("beleggen", 2, "Waarom is sparen veiliger dan beleggen?", "Spaargeld is beschermd, een aandeel kan dalen",
-         ["Op een spaarrekening krijg je altijd de hoogste rente", "Aandelen kun je nooit meer verkopen als je ze hebt", "Een spaarrekening levert altijd meer op dan aandelen"],
-         "Geld op een spaarrekening is tot €100.000 beschermd. De koers van een aandeel kan dalen. Dan ben je een deel van je geld kwijt.")
+    b.mc("beleggen", 2, "Waarom is sparen veiliger dan beleggen?", "Een aandeel kan minder waard worden, spaargeld niet",
+         ["Een spaarrekening levert meer op dan aandelen", "Bij sparen krijg je elk jaar ook dividend van de bank", "Aandelen kun je pas na een paar jaar verkopen"],
+         "De koers van een aandeel kan stijgen en dalen. Daalt de koers, dan is je inleg minder waard. Het geld op je spaarrekening blijft staan, en je krijgt er rente over.")
     b.mc("beleggen", 2, "Een bedrijf keert €9.000 van de winst uit als dividend. Er zijn 600 aandelen. Hoeveel dividend is dat per aandeel?",
-         "€15", ["€150", "€1,50", "€54"], "Dividend per aandeel: 9.000 : 600 = €15.")
+         "€15", ["€150", "€1,50", "€8.400"], "Dividend per aandeel: 9.000 : 600 = €15.")
 
     b.uitleg("beleggen", 3, "Verlies en dividend",
-             "Wat betekent dat voor het dividend? Leg uit waarom.", "Dividend, met uitleg",
+             "Wat gebeurt er waarschijnlijk met het dividend? Leg uit waarom.", "Dividend, met uitleg",
              "Het bedrijf keert dit jaar waarschijnlijk geen dividend uit. Dividend is een deel van de winst, en er is geen winst.",
              ["geen (of minder) dividend", "uitleg: dividend is een deel van de winst, en het bedrijf maakt verlies"],
              tekst="Mats heeft aandelen van een fietsenfabriek. De fabriek maakt dit jaar geen winst, maar verlies.")
     b.uitleg("beleggen", 3, "Advies voor opa",
-             "Geef opa advies: sparen of beleggen? Leg uit waarom.", "Advies, met uitleg",
+             "Geef opa advies: sparen of beleggen? Leg uit waarom. Noem het risico van aandelen en wanneer opa het geld nodig heeft.", "Advies, met uitleg",
              "Sparen. Opa heeft het geld al over een jaar nodig. Aandelen kunnen in die tijd dalen. Dan heeft hij minder geld voor de auto. Spaargeld is veilig.",
              ["advies: sparen", "uitleg: aandelen kunnen dalen, en opa heeft het geld al over een jaar nodig (spaargeld is veilig)"],
-             tekst="Opa heeft €8.000. Hij wil daar over een jaar een nieuwe auto van kopen. De buurman zegt: “Koop aandelen, dan wordt het meer.”")
+             tekst="Opa heeft €8.000. Over een jaar wil hij met dit geld een nieuwe auto kopen. De buurman zegt: “Koop aandelen, dan wordt het meer.”")
     r = random.Random(371)
     for p in personen(3711, 3):
         n_aand = r.choice([10000, 12000, 15000, 20000, 25000])
@@ -202,7 +206,7 @@ def aandeel2(b):
                   num(abs(w), woord.capitalize(), abs_=verlies)],
                  ["(verkoopprijs − aankoopprijs) × aantal aandelen", "(%s − %s) × %d = %s" % (g(v, 2), g(a, 2), n, eu(w))]
                  + (["Een negatieve uitkomst is verlies: %s." % eu(abs(w))] if verlies else [])),
-            deel("b", "Bereken hoeveel procent %s dat is van de inleg. Rond af op 1 decimaal." % woord,
+            deel("b", "Bereken hoeveel procent %s dat is van de inleg: het bedrag dat %s voor de aandelen betaalde. Rond af op 1 decimaal." % (woord, p.n),
                  [form("%s, of %s" % (F_DEEL, F_NO), "Je berekent hoeveel procent %s iemand maakt op het geld dat hij of zij heeft ingelegd." % woord),
                   ber("%s legt %d × %s = %s in en maakt %s %s. Bereken hoeveel procent %s dat is van de inleg." % (p.n, n, eu(a), eu(a * n), eu(abs(w)), woord, woord),
                       "(%s : %s) × 100 = %s (ook goed: (%s − %s) : %s × 100)" % (g(abs(w), 2), g(a * n, 2), g(P, 1), g(v, 2), g(a, 2), g(a, 2))),
@@ -214,28 +218,31 @@ def aandeel2(b):
 def aandeel3(b):
     r = random.Random(383)
     for p in personen(3831, 6):
-        n = r.choice([40, 50, 60, 80, 100])
-        a = cent(r, 15, 35, 10)
-        v = a + cent(r, -2, 4, 10)
-        dv = cent(r, 0.4, 1.5, 5)
-        inleg = a * n
-        opbr = (v - a) * n + dv * n
-        sp = D(r.choice(["2", "2.5", "3"]))
-        rente = rnd(inleg * sp / 100, 2)
+        while True:  # geen uitkomst van (bijna) €0 en geen gelijkspel tussen aandelen en sparen
+            n = r.choice([40, 50, 60, 80, 100])
+            a = cent(r, 15, 35, 10)
+            v = a + cent(r, -2, 4, 10)
+            dv = cent(r, 0.4, 1.5, 5)
+            inleg = a * n
+            opbr = (v - a) * n + dv * n
+            sp = D(r.choice(["2", "2.5", "3"]))
+            rente = rnd(inleg * sp / 100, 2)
+            if abs(opbr) >= 5 and abs(opbr - rente) >= 5:
+                break
         beter = 0 if opbr > rente else 1
         b.reken("aandeel", 3, "Aandelen of sparen?", [
-            deel("a", "Bereken wat %s in totaal overhoudt aan de aandelen: de koerswinst of het koersverlies, plus het dividend." % p.n,
-                 [ber("%s koopt %d aandelen voor %s en verkoopt ze na een jaar voor %s per aandeel. %s krijgt %s dividend per aandeel. Bereken wat de aandelen in totaal opleveren."
+            deel("a", "Bereken wat de aandelen in totaal opleveren voor %s: de winst of het verlies bij de verkoop, plus het dividend. Vul het bedrag in zonder minteken en kies daarna: winst of verlies." % p.n,
+                 [ber("%s koopt %d aandelen voor %s per aandeel en verkoopt ze na een jaar voor %s per aandeel. %s krijgt %s dividend per aandeel. Bereken wat de aandelen in totaal opleveren."
                       % (p.n, n, eu(a), eu(v), p.Hij, eu(dv)),
                       "(%s − %s) × %d = %s, %d × %s = %s, samen %s" % (g(v, 2), g(a, 2), n, g((v - a) * n, 2), n, g(dv, 2), g(dv * n, 2), g(opbr, 2))),
-                  num(abs(opbr), "Totaal met aandelen" + (" (een verlies)" if opbr < 0 else ""), abs_=opbr < 0)],
-                 ["Koers: (%s − %s) × %d = %s" % (g(v, 2), g(a, 2), n, eu((v - a) * n)), "Dividend: %d × %s = %s" % (n, g(dv, 2), eu(dv * n)), "Samen: %s" % eu(opbr)]),
-            deel("b", "Bereken hoeveel rente %s had gekregen als %s de inleg een jaar op de spaarrekening had gezet." % (p.n, p.hij),
+                  num(abs(opbr), "Bedrag", abs_=True), keuze("Samen is het", ["winst", "verlies"], 0 if opbr > 0 else 1)],
+                 ["Koers: (%s − %s) × %d = %s" % (g(v, 2), g(a, 2), n, eu((v - a) * n)), "Dividend: %d × %s = %s" % (n, g(dv, 2), eu(dv * n)), "Samen: %s. Dat is %s." % (eu(opbr), "winst" if opbr > 0 else "verlies")]),
+            deel("b", "Bereken hoeveel rente %s had gekregen als %s de inleg een jaar op de spaarrekening had gezet. De inleg is het bedrag dat %s voor de aandelen betaalde." % (p.n, p.hij, p.hij),
                  [ber("%s legt %s in. Op een spaarrekening krijgt %s %s rente per jaar. Bereken de rente na een jaar." % (p.n, eu(inleg), p.hij, pc(sp)),
                       "%d × %s = %s, (%s : 100) × %s = %s" % (n, g(a, 2), g(inleg, 2), g(sp), g(inleg, 2), g(rente, 2))),
                   num(rente, "Rente bij sparen")],
                  ["Inleg: %d × %s = %s" % (n, g(a, 2), eu(inleg)), "(%s : 100) × %s = %s" % (g(sp), g(inleg, 2), eu(rente))]),
-            deel("c", "Wat leverde het meeste op? Hoeveel euro meer?",
+            deel("c", "Wat leverde het meeste op: de aandelen of sparen? Hoeveel euro scheelt het?",
                  [keuze("Het meeste leverde op", ["de aandelen", "sparen"], beter), num(abs(opbr - rente), "Verschil")],
                  [("%s + %s = %s" % (g(rente, 2), g(-opbr, 2), eu(abs(opbr - rente)))) if opbr < 0 else ("%s − %s = %s" % (g(max(opbr, rente), 2), g(min(opbr, rente), 2), eu(abs(opbr - rente))))])],
             tekst="%s koopt %d aandelen van %s voor %s per aandeel. In dat jaar krijgt %s %s dividend per aandeel. Na een jaar verkoopt %s de aandelen voor %s per aandeel. %s had het geld ook op een spaarrekening kunnen zetten, tegen %s rente per jaar."
@@ -312,7 +319,7 @@ def valuta3(b):
                       "%s − %s = %s, %s × %s = %s" % (g(X), g(prov, 2), g(X - prov, 2), g(X - prov, 2), g(k), gv(kr))),
                   num(rnd(kr, 2), kort.capitalize(), eenh="", tol=0.01)],
                  ["Eerst de provisie eraf: %s − %s = %s" % (g(X, 2), g(prov, 2), eu(X - prov)), "%s × %s = %s %s" % (g(X - prov, 2), g(k), gv(kr), kort)]),
-            deel("b", "%s geeft %s %s uit. De rest wisselt %s terug, zonder provisie. Bereken hoeveel euro %s terugkrijgt. Rond af op 2 decimalen." % (p.n, g(uit), kort, p.hij, p.hij),
+            deel("b", "%s geeft %s %s uit. De rest wisselt %s terug, zonder provisie en tegen dezelfde koers. Bereken hoeveel euro %s terugkrijgt. Reken verder met je antwoord van vraag a. Rond af op 2 decimalen." % (p.n, g(uit), kort, p.hij, p.hij),
                  [ber("%s heeft %s %s en geeft er %s uit. De koers is €1 = %s %s. Bereken hoeveel euro %s terugkrijgt voor de rest." % (p.n, gv(kr), kort, g(uit), g(k), kort, p.hij),
                       "%s − %s = %s, %s : %s = %s" % (gv(kr), g(uit), gv(rest), gv(rest), g(k), g(terug, 2))),
                   num(terug, "Terug in euro", tol=0.01)],
@@ -337,7 +344,7 @@ def valuta3(b):
                  [ber("%s %s in %s %s %s. De koers is €1 = %s %s. Reken de prijs om naar euro's." % (het.capitalize(), kst, land, g(buiten), kort, g(k), kort),
                       "%s : %s = %s" % (g(buiten), g(k), g(inE, 2))), num(inE, "Prijs in euro")],
                  ["%s : %s = %s" % (g(buiten), g(k), eu(inE))]),
-            deel("b", "Waar %s %s goedkoper? Hoeveel euro scheelt het?" % (ww, het),
+            deel("b", "Waar %s %s goedkoper? Hoeveel euro scheelt het? Reken met je antwoord van vraag a." % (ww, het),
                  [keuze("Goedkoper in", [land, "Nederland"], goedk), num(abs(inE - nl), "Verschil")],
                  ["%s − %s = %s" % (g(max(inE, nl), 2), g(min(inE, nl), 2), eu(abs(inE - nl))), "Goedkoper in %s." % (land if goedk == 0 else "Nederland")])],
             tekst="%s ziet in %s %s voor %s %s. In Nederland kost hetzelfde product %s. De koers is €1 = %s %s." % (p.n, land, ding, g(buiten), kort, eu(nl), g(k), kort))

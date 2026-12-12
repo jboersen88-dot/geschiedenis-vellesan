@@ -12,13 +12,15 @@ Gemaakt op 12 december 2026 in de Gemini-omgeving van de docent (Nano Banana 3),
 | `<naam>-s.webp` | 800 × 450 | kaarten en kleine plaatsen |
 | `<naam>-v.webp` | 900 × 900 | vierkante plaatsen |
 
-- `j4h5`: overheid, begroting, belastingen, groei, sectoren, solidair, sturen, systemen, zekerheid, flexwerk
+- `j4h5`: overheid, begroting, belastingen, groei, sectoren, solidair, sturen, systemen, zekerheid, flexwerk, se-overheid-belasting (hero voor de SE over H5 en H6, gemaakt in Flow)
 - `j4h6`: belasting, aangifte, draagkracht, loonstrook, profijt, schijven, verdelen, vergrijzing, heffingskorting, box1, box3, belastbaar-inkomen
 - `j3h3`: bank, betalen, saldo, sparen, rente, lenen, hypotheek, beleggen, valuta, toets
 
 De namen zijn gelijk aan de oude icoonplaatjes in `economie/img/<map>/`, zodat omzetten eenvoudig is. Let op: het oude `j4h6/vermogen.jpg` hoorde bij "Heffingskorting"; het nieuwe beeld heet `heffingskorting`.
 
 **Geschiedenis boekje 2**: `img/flow/sz-marshallhulp`, `sz-loongolf`, `sz-vergrijzing`, `sz-herkeuring`, `sz-participatie`, elk als `.jpg` (1400 px), `.webp` (1600 × 900) en `-s.webp` (800 × 450).
+
+**Geschiedenis boekje 1**: `img/flow/b1-kinderwetje`, `b1-staking`, `b1-distributie`, `b1-nijverheid`, `b1-gloeilampen`, in dezelfde drie vormen.
 
 ## Opschriften in beeld
 
@@ -31,3 +33,14 @@ Prompt in het Engels, in deze vorm:
 > Generate a new image, wide 16:9 format: A cinematic photograph illustrating *(begrip)*, with *(één concrete scène)*. Clean professional environment, documentary style, dramatic natural light, shallow depth of field, photorealistic, 8k resolution. The only readable text in the image is the Dutch text "…", spelled exactly like that, sharp and legible. No other readable text, no numbers, no logos, no brand names.
 
 Zonder opschrift eindigt de prompt op "No text, no logos, no brand names." Mensen bij voorkeur van achteren of op afstand. Geen bedragen in beeld: die verouderen en zijn niet te controleren. Downloaden op volledig formaat (2688 × 1512), daarna verkleinen naar de drie formaten hierboven (webp, kwaliteit 78).
+
+## Flow (flow.google.com)
+
+- Zelfde model (kies "Nano Banana 3" in het instelmenu, standaard staat er een ouder model), met meer beeldverhoudingen (ook 21:9 en 4:1 voor brede banners) en 2 tot 4 varianten per prompt.
+- **Bewerken**: open een beeld, kies Bewerken en beschrijf wat er anders moet. Alleen dat deel verandert. Zo is in `se-overheid-belasting` het gekrabbel in het schrift vervangen door de kop "Te betalen belasting".
+- Downloaden in 2K is gratis. Opschalen naar 4K en 8K vraagt een duurder abonnement en is voor de site niet nodig.
+- Onder Tools staan onder meer Image Extract (beeld in lagen), Parallax Poster (2,5D) en SVG Editor. Die kunnen tegoed kosten en zijn nog niet gebruikt.
+
+## Lagen voor een hero met diepte
+
+`economie/img/foto/diepte/`: `kamer.webp` (achtergrond) en `koffertje.webp` (los voorwerp met doorzichtige achtergrond, in Gemini gevraagd als "PNG with a fully transparent background, isolated object only"). Proef: `economie/proef-diepte.html`.
