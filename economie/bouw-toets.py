@@ -811,7 +811,7 @@ if C.get("img"):
 if C.get("bank"):
     _i = s.index("</style>")
     s = s[:_i] + BANKCSS + s[_i:]
-    s = rep(s, "if(m&&D[m[1]])open(m[1]);else home();", "var bl=bankLink();if(m&&D[m[1]])open(m[1]);else{home();if(bl)setTimeout(bankNaar,60);}")
+    s = rep(s, "if(m&&D[m[1]])open(m[1]);else home();", "var bl=bankLink();if(m&&D[m[1]])open(m[1]);else{home();if(bl){setTimeout(bankNaar,60);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){setTimeout(bankNaar,150);});}}")
 
 # ---------- toets maken: één vraag tegelijk (1 dec 2026) ----------
 s = rep(s, """<div class="eyebrow" style="margin-top:18px">Oefentoets</div><h1>'+esc(d.t.replace("Oefentoets ","Toets "))+'</h1><p class="muted">'""",
