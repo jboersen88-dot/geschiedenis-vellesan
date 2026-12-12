@@ -28,7 +28,10 @@
       "spaarvorm-3-02": "Bij een spaarrekening is de rente variabel: stijgt de rente, dan krijgt Rosa ook meer. Bij een spaardeposito blijft de rente gelijk.",
       "inflatie-2-02": "Nadia krijgt rente, dus ze heeft meer euro's. Maar de prijzen stijgen harder, dus zij kan er minder mee kopen.",
       "lenen-3-02": "Cas: (24 × 180) − 4.000 = €320 kredietkosten. Isa: (48 × 98) − 4.000 = €704, dus Cas betaalt €384 minder.",
-      "beleggen-2-02": "Geld op een spaarrekening is tot €100.000 beschermd. De koers van een aandeel kan dalen, dan ben je een deel van je geld kwijt."
+      "beleggen-2-02": "De koers van een aandeel kan dalen: dan is je inleg minder waard. Je spaargeld blijft staan.",
+      "ruil-2-02": "Ze ruilen een product tegen een product, zonder geld: directe ruil. De waarde in euro's maakt niet uit, want er wordt niet betaald.",
+      "spaarvorm-2-02": "Een spaarrekening heeft een variabele rente: die kan de bank verlagen. Bij een spaardeposito staat de rente vast, en Dewi en Kai hebben geen spaarrekening.",
+      "vormen-2-03": "Kai moet nog €1.200 − €400 = €800 terugbetalen. Wat hij heeft afgelost, mag hij opnieuw lenen: €5.000 − €800 = €4.200."
     },
     "kort": {
       "ruil-1-01": {"begrip": "Directe ruil", "goed": "Ruilen zonder geld", "fout": ["Ruilen met geld ertussen", "Betalen met je pinpas", "Geld overmaken"]},
@@ -37,10 +40,10 @@
       "soorten-1-02": {"begrip": "Andere naam betaalrekening", "goed": "Rekening-courant", "fout": ["Spaardeposito", "Spaarrekening", "Hypotheek"]},
       "soorten-2-01": {"begrip": "Geld pinnen bij de automaat", "goed": "Giraal wordt chartaal", "fout": ["Chartaal wordt giraal", "Spaargeld wordt giraal", "Giraal wordt spaargeld"]},
       "motief-1-01": {"begrip": "Sparen", "goed": "Niet alles uitgeven", "fout": ["Alles meteen uitgeven", "Geld aan anderen geven", "Een lening afsluiten"], "groep": "sparen"},
-      "motief-1-02": {"begrip": "Geld voor als iets tegenvalt", "goed": "Sparen uit voorzorg", "fout": ["Sparen voor een doel", "Sparen voor de rente", "Sparen voor dividend"], "groep": "spaarmotief"},
-      "motief-2-02": {"begrip": "Geld laten groeien", "goed": "Sparen voor de rente", "fout": ["Sparen voor een doel", "Sparen uit voorzorg", "Sparen voor een lening"], "groep": "spaarmotief"},
+      "motief-1-02": {"begrip": "Geld voor als iets tegenvalt", "goed": "Sparen uit voorzorg", "fout": ["Sparen voor een doel", "Sparen voor de rente", "Sparen voor een spaardeposito"], "groep": "spaarmotief"},
+      "motief-2-02": {"begrip": "Geld laten groeien", "goed": "Sparen voor de rente", "fout": ["Sparen voor een doel", "Sparen uit voorzorg", "Sparen voor een spaardeposito"], "groep": "spaarmotief"},
       "motief-3-02": {"begrip": "Sparen voor een reis over 4 jaar", "goed": "Spaardeposito van 4 jaar", "fout": ["Spaardeposito van 10 jaar", "Betaalrekening", "Aandelen"]},
-      "motief-2-03": {"begrip": "Zelfde bank en percentage, meer rente", "goed": "Hoger spaarbedrag", "fout": ["Ouder zijn", "Duurder spaardoel", "Dichter bij de bank"]},
+      "motief-2-03": {"begrip": "Zelfde bank en percentage, meer rente", "goed": "Hoger spaarbedrag", "fout": ["Hoger rentepercentage", "Langer sparen", "Ander spaarmotief"]},
       "spaarvorm-1-01": {"begrip": "Spaardeposito", "goed": "Je geld staat vast", "fout": ["Elke dag geld opnemen", "Lenen voor een huis", "Stukje van een bedrijf"], "groep": "vast"},
       "spaarvorm-1-02": {"begrip": "Variabele rente", "goed": "Rente kan veranderen", "fout": ["Rente blijft hetzelfde", "Rente op rente", "Rente alleen bij vastzetten"]},
       "spaarvorm-2-01": {"begrip": "Zeker weten hoeveel rente", "goed": "Spaardeposito met vaste rente", "fout": ["Spaarrekening, variabele rente", "Betaalrekening met creditsaldo", "Een doorlopend krediet"], "groep": "vast"},
@@ -59,7 +62,7 @@
       "bank-2-02": {"begrip": "Bank verdient bij geld wisselen aan", "goed": "Provisie", "fout": ["Leenrente", "Dividend", "Spaarrente"]},
       "beleggen-1-01": {"begrip": "Aandeel", "goed": "Stukje van een bedrijf", "fout": ["Lening aan de bank", "Deel van je spaargeld", "Soort vreemd geld"]},
       "beleggen-1-02": {"begrip": "Beleggen", "goed": "Kopen voor meer waarde", "fout": ["Niet alles uitgeven", "Lenen voor een huis", "Geld wisselen"]},
-      "beleggen-2-02": {"begrip": "Waarom sparen veiliger is", "goed": "Aandeel kan dalen", "fout": ["Altijd de hoogste rente", "Aandelen nooit verkopen", "Sparen levert altijd meer"]}
+      "beleggen-2-02": {"begrip": "Waarom sparen veiliger is", "goed": "Aandeel kan dalen", "fout": ["Sparen levert meer op", "Dividend van de bank", "Pas na jaren verkopen"]}
     }
   },
 

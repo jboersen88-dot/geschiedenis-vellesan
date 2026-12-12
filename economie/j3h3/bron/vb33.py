@@ -29,18 +29,19 @@ def lenen(b):
                       ("Kredietkosten krijg je van de bank als je spaart.", False)],
          ["Aflossen is terugbetalen.", "Kredietkosten betaal je als je leent. Als je spaart, krijg je rente."])
 
-    b.indeel("lenen", 2, "Waarom lenen zij?", "Kies bij elke situatie het leenmotief.", ["Tijdelijk geldtekort", "Dure aankoop", "Een huis kopen"], [
-        ("Familie De Vries leent €280.000 voor een woning.", 2),
-        ("Jens leent €1.800 voor een nieuwe wasmachine.", 1),
+    b.indeel("lenen", 2, "Waarom lenen zij?", "Kies bij elke situatie het leenmotief.", ["Tijdelijk geldtekort", "Dure aankoop", "Onverwachte tegenvaller", "Een huis kopen"], [
+        ("Familie De Vries leent €280.000 voor een woning.", 3),
+        ("Jens leent €1.800 voor een nieuwe zitbank.", 1),
         ("Puck staat aan het eind van de maand even rood. Haar loon komt over een week.", 0),
         ("Wout leent €6.000 voor een auto.", 1),
-        ("Gezin Aydin leent €350.000 voor een appartement.", 2),
+        ("De verwarmingsketel van gezin Aydin gaat plotseling kapot. Zij lenen €2.500 voor een nieuwe.", 2),
         ("Floor leent €100 van haar zus tot haar zakgeld binnenkomt.", 0)],
-        ["Kort tekort tot er weer geld binnenkomt: tijdelijk geldtekort.", "Iets duurs wat lang meegaat, zoals een auto of wasmachine: dure aankoop.", "Een woning: een huis kopen."])
-    b.mc("lenen", 2, "Mees wil €2.000 lenen voor 24 maanden. Bank A vraagt 9% rente per jaar, een webwinkel 14%. Hoe betaalt hij de laagste kredietkosten?",
-         "Lenen bij bank A, die vraagt minder rente",
-         ["Lenen bij de webwinkel, die is sneller klaar", "Het maakt niet uit, het bedrag is hetzelfde", "Lenen bij de webwinkel, daar koop je direct"],
-         "De kredietkosten hangen af van de geldverstrekker, de looptijd en de economie. Bij hetzelfde bedrag en dezelfde looptijd betaal je bij de laagste rente de minste kredietkosten.")
+        ["Kort tekort tot er weer geld binnenkomt: tijdelijk geldtekort.", "Iets duurs wat lang meegaat, zoals een auto of zitbank: dure aankoop.",
+         "Iets gaat plotseling kapot en moet meteen betaald worden: onverwachte tegenvaller.", "Een woning: een huis kopen."])
+    b.mc("lenen", 2, "Mees wil €2.000 lenen voor 24 maanden. Bank A vraagt 9% rente per jaar, een webwinkel 14%. Waar zijn de kredietkosten voor Mees het laagst?",
+         "Bij bank A, want die vraagt minder rente",
+         ["Bij de webwinkel, want die vraagt minder rente", "Het maakt niet uit, want het bedrag is hetzelfde", "Bij de webwinkel, want daar koopt hij het product"],
+         "Mees leent hetzelfde bedrag even lang. Dan betaal je bij de laagste rente de minste kredietkosten: bij bank A.")
     b.mc("lenen", 2, "Mats leent €3.000. Hij betaalt in totaal €3.420 terug. Wat klopt?", "Hij betaalt €420 aan kredietkosten",
          ["Hij betaalt €3.420 aan kredietkosten", "Hij heeft €420 te weinig afgelost", "Hij krijgt €420 rente van de bank"],
          "Kredietkosten = wat je meer terugbetaalt: 3.420 − 3.000 = €420.")
@@ -55,10 +56,10 @@ def lenen(b):
          ["Isa, want zij betaalt €384 minder kredietkosten", "Isa, want zij betaalt per maand €82 minder", "Ze betalen allebei evenveel kredietkosten"],
          "Cas: 24 × 180 = 4.320, kredietkosten €320. Isa: 48 × 98 = 4.704, kredietkosten €704. Cas betaalt 704 − 320 = €384 minder.")
     b.gf("lenen", 3, [("Lisa leent €4.000 en betaalt in totaal €4.600 terug. Haar kredietkosten zijn €600.", True),
-                      ("Bij een langere looptijd zijn de kredietkosten hoger.", True),
-                      ("Twee geldverstrekkers lenen allebei €2.000 uit voor 24 maanden. Dan zijn de kredietkosten altijd even hoog.", False),
+                      ("Je leent hetzelfde bedrag tegen dezelfde rente. Bij een langere looptijd zijn de kredietkosten dan hoger.", True),
+                      ("Twee banken lenen allebei €2.000 uit voor 24 maanden. Dan zijn de kredietkosten altijd even hoog.", False),
                       ("Joep leent €3.000 en betaalt in totaal €3.300 terug. Hij heeft dan €3.300 afgelost.", False)],
-         ["Kredietkosten = wat je meer terugbetaalt: 4.600 − 4.000 = €600.", "Hoe langer je leent, hoe langer je rente betaalt.", "Elke geldverstrekker vraagt een eigen rente.",
+         ["Kredietkosten = wat je meer terugbetaalt: 4.600 − 4.000 = €600.", "Hoe langer je leent, hoe langer je rente betaalt.", "Elke bank vraagt een eigen rente.",
           "Joep heeft €3.000 afgelost: het geleende bedrag. De €300 daarboven zijn de kredietkosten."])
 
 
@@ -91,10 +92,15 @@ def maaktabel(T):
 
 def kosten1(b):
     r = random.Random(351)
+    gehad = set()
     for p in personen(3511, 8):
-        T = r.choice(TABELLEN)
-        K, L, j = T
-        k, n = r.choice(K), r.choice(L)
+        while True:  # geen twee keer dezelfde som met een andere naam
+            T = r.choice(TABELLEN)
+            K, L, j = T
+            k, n = r.choice(K), r.choice(L)
+            if (k, n, j) not in gehad:
+                gehad.add((k, n, j))
+                break
         t = termijn(D(k), n, j)
         tot = t * n
         b.reken("kosten", 1, "Lenen voor %s" % waarvoor(r, k), [
@@ -136,13 +142,13 @@ def kosten2(b):
                       "%d × %s = %s, %s − %s = %s" % (n2, g(t2, 2), g(t2 * n2, 2), g(t2 * n2, 2), g(k), g(kk2, 2))),
                   num(kk2, "Kredietkosten bij %d maanden" % n2)],
                  ["%d × %s = %s" % (n2, g(t2, 2), eu(t2 * n2)), "%s − %s = %s" % (g(t2 * n2, 2), g(k, 2), eu(kk2))]),
-            deel("c", "Hoeveel euro bespaart %s als %s kiest voor %d maanden?" % (p.n, p.hij, n1), [num(kk2 - kk1, "Bespaard")],
+            deel("c", "Hoeveel euro minder kredietkosten betaalt %s als %s kiest voor %d maanden?" % (p.n, p.hij, n1), [num(kk2 - kk1, "Minder kredietkosten")],
                  ["%s − %s = %s" % (g(kk2, 2), g(kk1, 2), eu(kk2 - kk1))]),
-            deel("d", "Hoeveel procent zijn de kredietkosten van het krediet bij %d maanden? Rond af op 1 decimaal." % n1,
+            deel("d", "Hoeveel procent van het geleende bedrag zijn de kredietkosten bij %d maanden? Gebruik je antwoord van vraag a. Rond af op 1 decimaal." % n1,
                  [form(F_DEEL + ", of (kredietkosten : krediet) × 100", FORM_KK),
-                  ber("%s leent %s en betaalt %s aan kredietkosten. Bereken hoeveel procent de kredietkosten zijn van het krediet." % (p.n, ek(k), eu(kk1)),
+                  ber("%s leent %s en betaalt %s aan kredietkosten. Bereken hoeveel procent van het geleende bedrag de kredietkosten zijn." % (p.n, ek(k), eu(kk1)),
                       "(%s : %s) × 100 = %s" % (g(kk1, 2), g(k), g(P, 1))),
-                  num(P, "Kredietkosten", eenh="%", tol=0.05)],
+                  num(P, "Kredietkosten in procenten", eenh="%", tol=0.05)],
                  ["(deel : geheel) × 100", "(%s : %s) × 100 = %s" % (g(kk1, 2), g(k), pc(P, 1))])],
             tekst="%s wil %s lenen voor %s. %s twijfelt tussen %d en %d maanden. De bank gebruikt deze tabel met het termijnbedrag per maand."
                   % (p.n, ek(k), waarvoor(r, k), p.Hij, n1, n2),
@@ -165,7 +171,7 @@ def kosten3(b):
         kk = t * n - k
         P = rnd(kk / k * 100, 1)
         b.reken("kosten", 3, "Wat past bij %s?" % p.n, [
-            deel("a", "Welke looptijd moet %s kiezen? %s wil zo weinig mogelijk kredietkosten betalen." % (p.n, p.Hij),
+            deel("a", "Welke looptijd kiest %s? Het bedrag per maand mag niet hoger zijn dan %s. Kies de looptijd met de laagste kredietkosten." % (p.n, ek(M)),
                  [keuze("%s kiest" % p.n, ["%d maanden" % x for x in L], idx)],
                  ["%d maanden: %s per maand. %s" % (x, eu(y), "Te hoog." if y > M else "Dat past.") for x, y in zip(L, ts)]
                  + ["Er passen er meer. Hoe korter de looptijd, hoe lager de kredietkosten. Dus %d maanden." % n]),
@@ -174,10 +180,10 @@ def kosten3(b):
                       "%d × %s = %s, %s − %s = %s" % (n, g(t, 2), g(t * n, 2), g(t * n, 2), g(k), g(kk, 2))),
                   num(kk, "Kredietkosten")],
                  ["%d × %s = %s" % (n, g(t, 2), eu(t * n)), "%s − %s = %s" % (g(t * n, 2), g(k, 2), eu(kk))]),
-            deel("c", "Hoeveel procent zijn de kredietkosten van het krediet? Rond af op 1 decimaal.",
-                 [ber("%s leent %s en betaalt %s aan kredietkosten. Bereken hoeveel procent de kredietkosten zijn van het krediet." % (p.n, ek(k), eu(kk)),
+            deel("c", "Hoeveel procent van het geleende bedrag zijn de kredietkosten? Rond af op 1 decimaal.",
+                 [ber("%s leent %s en betaalt %s aan kredietkosten. Bereken hoeveel procent van het geleende bedrag de kredietkosten zijn." % (p.n, ek(k), eu(kk)),
                       "(%s : %s) × 100 = %s" % (g(kk, 2), g(k), g(P, 1))),
-                  num(P, "Kredietkosten", eenh="%", tol=0.05)],
+                  num(P, "Kredietkosten in procenten", eenh="%", tol=0.05)],
                  ["(%s : %s) × 100 = %s" % (g(kk, 2), g(k), pc(P, 1))])],
             tekst="%s wil %s lenen voor %s. %s kan elke maand niet meer dan %s betalen. De bank gebruikt deze tabel met het termijnbedrag per maand."
                   % (p.n, ek(k), waarvoor(r, k), p.Hij, ek(M)),
@@ -214,15 +220,15 @@ def vormen(b):
     b.mc("vormen", 2, "Wie heeft een lening met een onderpand?", "Anna, die €250.000 leent voor een huis",
          ["Bram, die €5.000 leent voor een keuken", "Chris, die €200 rood staat op zijn rekening", "Dina, die €2.000 opneemt van haar krediet"],
          "Een onderpand is bezit dat de bank mag verkopen als je de lening niet terugbetaalt. Bij een hypothecaire lening is dat het huis.")
-    b.mc("vormen", 2, "Kai heeft een doorlopend krediet met een maximum van €5.000. Hij neemt €1.200 op. Over welk bedrag betaalt hij rente?",
-         "€1.200", ["€5.000", "€3.800", "€6.200"],
-         "Bij een doorlopend krediet betaal je rente over het bedrag dat je echt hebt opgenomen.")
+    b.mc("vormen", 2, "Kai heeft een doorlopend krediet met een maximum van €5.000. Hij neemt €1.200 op. Later lost hij €400 af. Hoeveel mag Kai nu nog opnemen?",
+         "€4.200", ["€3.800", "€4.600", "€800"],
+         "Kai moet nog €1.200 − €400 = €800 terugbetalen. Wat hij heeft afgelost, mag hij opnieuw lenen. Hij mag dus nog €5.000 − €800 = €4.200 opnemen.")
 
     b.uitleg("vormen", 3, "Doorlopend krediet of persoonlijke lening?",
-             "Noem een voordeel en een nadeel van een doorlopend krediet tegenover een persoonlijke lening.", "Een voordeel en een nadeel",
-             "Voordeel: je kunt opnemen wanneer je wilt, tot het maximum, en wat je hebt afgelost opnieuw lenen. Je betaalt alleen rente over wat je opneemt. "
+             "Noem een voordeel en een nadeel van een doorlopend krediet voor Nina. Denk bij het voordeel aan het opnemen van geld en bij het nadeel aan de rente.", "Een voordeel en een nadeel",
+             "Voordeel: Nina kan geld opnemen als er een rekening komt, tot het maximum. Wat zij heeft afgelost, mag zij opnieuw lenen. "
              "Nadeel: de rente is vaak variabel. Die kan stijgen.",
-             ["voordeel: steeds opnieuw opnemen tot het maximum, of alleen rente over wat je opneemt", "nadeel: de rente is vaak variabel, dus die kan stijgen"],
+             ["voordeel: opnemen wanneer zij wil, tot het maximum (wat zij heeft afgelost, mag zij opnieuw lenen)", "nadeel: de rente is vaak variabel, dus die kan stijgen"],
              tekst="Nina wil haar huis in stukjes verbouwen. De bank biedt haar een doorlopend krediet of een persoonlijke lening aan.")
     b.mc("vormen", 3, "Lotte leent €6.000 voor een keuken. Ze krijgt het hele bedrag in één keer en betaalt het terug in een vast aantal maanden. Wat ze heeft afgelost, kan ze niet opnieuw opnemen. Welke vorm van krediet heeft Lotte?",
          "Een persoonlijke lening",
@@ -231,7 +237,7 @@ def vormen(b):
     b.indeel("vormen", 3, "Welke vorm past het best?", "Kies bij elke situatie de vorm van krediet die het best past.",
              ["Persoonlijke lening", "Doorlopend krediet", "Hypothecaire lening", "Salariskrediet"], [
                  ("Je wilt een appartement kopen en dertig jaar lang terugbetalen.", 2),
-                 ("Je weet nog niet hoeveel je nodig hebt. Je wilt af en toe kleine bedragen opnemen.", 1),
+                 ("Je weet nog niet hoeveel je nodig hebt. Je wilt geld opnemen, aflossen en later opnieuw lenen.", 1),
                  ("Je wilt een auto van €9.000 kopen en vooraf weten wat je elke maand betaalt.", 0),
                  ("Je loon komt drie dagen later binnen en je moet nu boodschappen doen.", 3),
                  ("Je wilt een verbouwing in stukjes betalen, steeds als er een rekening komt.", 1),
