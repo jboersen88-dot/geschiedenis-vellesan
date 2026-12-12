@@ -1,3 +1,11 @@
+## 2026-12-12 · Boekje 1: vijf nieuwe platen met bolletjes bij H2 en H3
+
+- Vijf AI-illustraties uit de Gemini-omgeving van de docent (gemaakt door de beelden-draad, `img/flow/b1-*.jpg`) in de Lesstof van boekje 1: bij H2 de pottenbakkerij (nijverheid) en de lampenfabriek, bij H3 kinderen in de fabriek, de staking voor het hek en de rij met bonnen. Elk met drie bolletjes; teksten en nakijkpunten komen van de dia's (H2 dia 4, 5, 8; H3 dia 4, 7 t/m 10, 14 t/m 16). H2 heeft nu 5 platen (was 3), H3 ook 5 (was 2). Label "AI-illustratie" staat erbij.
+
+Getest: de vijf platen op 375 (donker) en 820 px, bolletjes openen, geen horizontaal scrollen; de drie checks op 0.
+
+Controleren door de docent: de vragen bij de bolletjes van deze vijf platen.
+
 ## 2026-12-12 · Poederrit: sturen op de iPad door links of rechts te tikken
 
 - **Wat**: op de iPad (en telefoon) tik je nu ergens links van je snowboarder om naar links te sturen en rechts om naar rechts te sturen. Vasthouden is blijven sturen, loslaten is rechtdoor. Je kunt met je vinger van kant wisselen. De knoppen Links en Rechts lichten mee op. Met een tweede vinger kun je tegelijk op Spring, Boost of een grab tikken. De starttip op een aanraakscherm zegt nu "Tik links of rechts van je snowboarder om te sturen".
