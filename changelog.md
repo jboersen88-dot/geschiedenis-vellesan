@@ -1,3 +1,9 @@
+## 2026-12-12 · Geschiedenis 3 mavo: link naar het Oefenlab per hoofdstuk werkt
+
+- `app.html#H3-lab` (en `boekje-2/app.html#H2-lab` enz.) opende wel het Oefenlab, maar flashcards, tijdlijn, oorzaak-gevolg en quiz stonden op "Alles". Nu staan ze meteen op dat hoofdstuk. Links zonder `-lab` blijven hetzelfde.
+- "Oefen begrippen" in de Lesstof blijft: het is een knop naar het Oefenlab, geen oefening tussen de lesstof.
+- Getest: Playwright op 375 px, boekje 1 `#H3-lab`, boekje 2 `#H2-lab` en `#H2`, geen JS-fouten. Drie controles op 0.
+
 ## 2026-12-12 · Toets op maat: na de uitslag meteen een nieuwe oefentoets, met keuze niveau en soort vragen
 
 Wens van Joost: na de starttoets ziet de leerling wat nog beter kan, en maakt dan met één knop een nieuwe oefentoets over die onderwerpen. Eerst kiest de leerling het niveau en het soort vragen.
