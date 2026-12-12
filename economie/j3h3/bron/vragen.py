@@ -18,7 +18,7 @@ ONDERWERPEN = [
  dict(id="saldo", par="3.1", t="Saldo berekenen", tip="Nieuw saldo = oud saldo + bij − af. Terugrekenen: oud saldo = nieuw saldo − bij + af. Negatief is een debetsaldo."),
  dict(id="motief", par="3.2", t="Sparen en spaarmotieven", tip="Je spaart voor een doel, uit voorzorg of voor de rente."),
  dict(id="spaarvorm", par="3.2", t="Vaste en variabele rente, spaardeposito", tip="Spaarrekening: je kunt je geld opnemen, de rente is variabel. Spaardeposito: je geld staat vast, de rente is vast."),
- dict(id="enkel", par="3.2", t="Enkelvoudige rente berekenen", tip="Rente per jaar = (percentage : 100) × spaarbedrag. Daarna keer het aantal jaren."),
+ dict(id="enkel", par="3.2", t="Enkelvoudige rente berekenen", tip="Rente per jaar = (percentage : 100) × spaarbedrag. Reken daarna keer het aantal jaren."),
  dict(id="samen", par="3.2", t="Samengestelde rente berekenen", tip="Groeifactor = (percentage : 100) + 1. Eindbedrag = begingetal × (groeifactor ^ aantal jaren)."),
  dict(id="inflatie", par="3.2", t="Inflatie en je spaargeld", tip="Is de inflatie hoger dan de rente, dan daalt de koopkracht van je spaargeld."),
  dict(id="lenen", par="3.3", t="Lenen, aflossen en leenmotieven", tip="Aflossen is het geleende bedrag terugbetalen. Daarbovenop betaal je rente: de kredietkosten."),

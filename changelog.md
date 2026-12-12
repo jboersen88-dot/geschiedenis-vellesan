@@ -1,3 +1,14 @@
+## 2026-12-12 · H3: taalcontrole van de leeromgeving en het Oefenlab
+
+- **Wat**: een taal-agent (Sonnet) las alle teksten van H3 die leerlingen zien in de leeromgeving en het Oefenlab: paragrafen, leerdoelen, Check jezelf, begrippen, quiz, sorteren, filmpjes en de tips bij de toets op maat. De rekensommen en voorbeelden klopten. Verbeterd:
+  - Check jezelf 3.2: in "Waar hangt het af hoeveel rente je krijgt?" ontbrak "van". Nu: "Wat bepaalt hoeveel rente je krijgt?" Bij 3.3 net zo: "Wat bepaalt hoe hoog de kredietkosten zijn?"
+  - Leerdoel: "Ik weet wat een creditsaldo en een debetsaldo zijn."
+  - Quiz: bij "Welke naam is geen andere naam voor een betaalrekening?" was "Bankrekening" een fout antwoord, maar een spaarrekening is ook een bankrekening. Nu: "Welke rekening is géén betaalrekening?" met "Rekening waarmee je pint" als fout antwoord.
+  - Quiz: "Wie zorgt voor het aanbod van geld?" Bij de vraag over het spaardeposito zegt de uitleg nu waarom er geen rente op rente komt.
+  - Tip bij Enkelvoudige rente (toets op maat): "Reken daarna keer het aantal jaren."
+- **Ook nagelopen**: de leeromgeving per paragraaf (dia's, filmpjes, begrippen, Check jezelf) op 375 en 820 px. Alles werkt. De voortgang van Check jezelf blijft staan, want die is per vraagnummer bewaard.
+
+Getest: `vragen.py` (alleen de tip veranderd), `lesapp.py`, `maak-lesapp.py j3h3`, `bouw-oefen.py j3h3`, `bouw-racer.py j3h3`; de drie checks op 0; Oefenlab en racer op 375 px (licht) en 820 px (donker): geen horizontaal scrollen, geen consolefouten.
 ## 2026-12-12 · SE 2 van 4 mavo (H5 en H6): oefenen met keuze, vragenbanken, toets op maat
 
 Het schoolexamen van januari gaat over hoofdstuk 5 en 6. De SE-pagina (`h.html?p=jaar-4/se-h5-en-h6`) is daarvoor opnieuw ingericht. Gebouwd in twee draden; dit is het geheel.
