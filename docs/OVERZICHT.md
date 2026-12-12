@@ -42,6 +42,8 @@ De docent is het meest tevreden over Economie jaar 2 mavo hoofdstuk 2. Elk nieuw
 
 **Jaar 4 draait om de schoolexamens** (sinds 30 nov 2026): op de jaarpagina staan de SE's als brede rijen onder elkaar met hun hoofdstukken erin (`rSeRij` in `economie.js`; een SE met `nr` in `SE` zet dit aan). Een SE-pagina heeft drie delen onder elkaar: leren (de hoofdstukken), oefenen (per hoofdstuk een rij) en het oefen-SE.
 
+**Eén onderdeel tegelijk** (sinds 12 dec 2026): een SE met `stappen` in `kies` (SE 2 jaar 4) toont de onderdelen als route. Elke knop opent de pagina met `?od=`; `economie/onderdeel.js` zet dan een vaste balk terug naar het Oefenlab, de stappen Uitleg, Oefenen, Toets en "Volgende onderdeel" neer en verbergt de rest van de oefenomgeving. Andere tegels uit het Oefenlab van een SE krijgen `?vse=1` (alleen de terugknop). De route staat in `sessionStorage` (`eco-onderdeel-v1`).
+
 De scheiding is de kernregel: informatie staat in de leeromgeving, verwerken en oefenen in de oefenomgeving. Lesstof en filmpjes staan niet in de oefenomgeving, en begrippen oefenen of quizzen staat niet tussen de lesstof. De twee delen gebruiken dezelfde opslag, dus afvinken in het ene telt mee in het andere.
 
 ## 4. Hoe de site is opgebouwd

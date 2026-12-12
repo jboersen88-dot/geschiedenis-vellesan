@@ -1,3 +1,17 @@
+## 2026-12-12 · Eén onderdeel tegelijk, met een vaste weg terug naar het Oefenlab
+
+Joost verdwaalde op de site. Bij SE 2 (4 mavo) opende "Oefenen" bij Box 1 de hele oefenomgeving van H6 (zeven knoppen bovenaan, zeven eronder) en terug kon alleen met het pijltje van de browser. Zijn idee: per onderdeel een eigen pagina, alleen te bereiken vanuit het Oefenlab, met een weg terug. Eerste stap van het voorstel "Een overzichtelijke lessite".
+- Nieuw: `economie/onderdeel.js`. Op `h.html`, alle `oefen.html` en alle `toets.html`.
+- Een knop van een onderdeel (Uitleg, Oefenen, Toets) krijgt `?od=<onderdeel>.<knop>`. Dan staat bovenaan een vaste groene balk: "‹ Oefenlab SE 2", "Onderdeel 2 van 5 · Box 1" en de stappen 1 Uitleg, 2 Oefenen, 3 Toets. De eigen kop, tabbladen en de keuzeknoppen van de rekentrainer zijn weg, dus je ziet alleen dit onderdeel. Onderaan: "Volgende: Box 3 →" en "Terug naar het Oefenlab".
+- Terug op de SE-pagina scrolt de pagina naar het onderdeel waar je was. Wie Oefenen of de Toets van een onderdeel opent, krijgt een vinkje en "gedaan" bij dat onderdeel (nieuwe sleutel `eco-onderdeel-gedaan-v1`, per SE).
+- Elke andere tegel uit het Oefenlab van een SE-pagina (ook SE 3.13 en de andere SE's) krijgt `?vse=1`: bovenaan de balk "‹ Terug naar het Oefenlab van SE …".
+- De route staat in `sessionStorage` (`eco-onderdeel-v1`), gezet bij de klik op de SE-pagina (`odKlik` in `economie.js`). Wie een link zonder die route opent (gedeeld, nieuw tabblad), ziet de pagina zoals altijd. Geen bestaande sleutel of deep link veranderd.
+- Bouwscripts: `bouw-oefen.py` en `bouw-toets.py` zetten de scripttag erin; alle oefen- en toetspagina's zijn opnieuw gebouwd. Daardoor kwamen ook eerdere, nog niet gebouwde verbeteringen mee (o.a. de punten van de toetsen H3 jaar 3 op de oefenpagina kloppen weer). `bouw-oefen.py j4h1` liep vast op een film zonder paragraaf; opgelost.
+- Versie `economie.js`/`economie.css` naar `?v=20261212f`.
+- Getest (Playwright, 375 en 820 px, licht en donker): SE 2 → H6 → Box 1 Oefenen, Toets, Uitleg, Volgende onderdeel, terug (scrolt naar het onderdeel, vinkje staat); tegel uit "Meer oefenen"; SE 3.13 → Rekentrainer → terug. Geen horizontaal scrollen, geen consolefouten (alleen Drive, dat in de testomgeving geblokkeerd is). vragencheck, linkcheck en a11ycheck op 0.
+- Niet getest: op een echte iPad in Safari. Controleren: of de balk op de telefoon niet te hoog is (twee regels).
+- Volgt (zie het voorstel): één vaste balk op alle pagina's, Leren | Oefenen als tabbladen op SE- en hoofdstukpagina's, startscherm "Verder waar je was", overal dezelfde namen.
+
 ## 2026-12-12 · Toets op maat: na de uitslag meteen een nieuwe oefentoets, met keuze niveau en soort vragen
 
 Wens van Joost: na de starttoets ziet de leerling wat nog beter kan, en maakt dan met één knop een nieuwe oefentoets over die onderwerpen. Eerst kiest de leerling het niveau en het soort vragen.

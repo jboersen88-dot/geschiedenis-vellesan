@@ -887,5 +887,10 @@ for need in ['vak:"economie"', C["key"], "../../ai.js", "../../nakijker.js", "t[
     assert need in s, need
 
 os.makedirs(OUT, exist_ok=True)
+# onderdeel.js: vaste balk terug naar het Oefenlab als de leerling via een SE-pagina komt (?od= of ?vse=)
+ODJS = '<script src="../onderdeel.js?v=20261212f"></script>\n'
+k = s.rfind("</body>")
+if "onderdeel.js" not in s and k >= 0:
+    s = s[:k] + ODJS + s[k:]
 open(os.path.join(OUT, "toets.html"), "w", encoding="utf-8").write(s)
 print("economie/%s/toets.html" % name, len(s), "tekens;", ", ".join(T))

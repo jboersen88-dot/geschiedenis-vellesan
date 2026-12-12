@@ -682,8 +682,10 @@ function hoofdstuk(){
   if(lk){lk.hidden=true;fetch(lo[0],{method:"HEAD"}).then(function(r){if(r.ok)lk.hidden=false;}).catch(function(){});}}
 /* SE-pagina: deel 1 de hoofdstukken (leren), deel 2 oefenen per hoofdstuk en het oefen-SE */
 function sePagina(p,j,n,s){
+  SECTX.pad=p.pad;SECTX.r={};document.addEventListener("click",odKlik,true);
   var bn=jaarUrl(j,n),D=s.delen.map(function(pad){var c=RIJK[pad],q=P.filter(function(x){return x.pad===pad;})[0],jn=jaarVan(pad);return {pad:pad,c:c,nr:hNum(q)[0],uit:jn[0]!==j?(n.pta?" · boek "+jn[0].titel.slice(-1)+" "+jn[1].titel.toLowerCase():" · "+naam(jn[0],jn[1])):""};});
   var N=D.length,SP=s.po?"PO":"SE",lab=s.nr?SP+" "+s.nr:(s.lab?s.naam:s.soort||"SE"),dit=s.po?"deze PO":s.soort?(s.lab?"het "+s.naam.toLowerCase():"deze herhaling"):"dit SE",HST=N===1?"hoofdstuk":"hoofdstukken",TN=function(g){return esc(g[1])+(s.nr&&g[1]==="Oefen-SE"?" "+s.nr:"");},TEL=["","Eén","Twee","Drie","Vier","Vijf","Zes","Zeven","Acht"];
+  SECTX.naam=lab;
   document.title=s.naam+" · Economie "+naam(j,n);document.body.className="rijk";
   var kaart=function(d,i){return '<a class="rchap io" style="--c:'+KLEUREN[i%4]+';--d:'+(i%4)+'" href="h.html?p='+encodeURIComponent(d.pad)+'"><img src="'+rSrc(d.c,d.c.hero,1)+'" alt="" loading="lazy"><span class="glare"></span><span class="num">'+d.nr+'</span><div class="body"><span class="tag">Hoofdstuk '+d.nr+esc(d.uit)+'</span><h3>'+esc(d.c.kop.join(""))+'</h3>'+(N>3?'':'<p>'+esc(d.c.intro)+'</p>')+'</div></a>';};
   /* oefenen: per hoofdstuk één rij met de oefenomgeving en de oefentoets van dat hoofdstuk; extra (papier, verwant hoofdstuk) als gewone rij eronder */
@@ -738,6 +740,21 @@ function sePagina(p,j,n,s){
    Een hoofdstuk met stappen krijgt de onderdelen als genummerde route (Uitleg, Oefenen, Toets) en de rest van het Oefenlab ingeklapt.
    Samen: eerst rekenen of theorie kiezen, daarna drie stappen (starttoets, toets op maat, oefen-SE).
    De laatste keuze staat op het apparaat onder kies.sleutel: {h:<map van het hoofdstuk> of "samen", soort:"rek" of "theorie"}. */
+/* het SE dat open staat, voor onderdeel.js: pad, naam en per hoofdstuk de route van onderdelen (r[i]) */
+var SECTX={pad:"",naam:"",r:{}};
+function odLink(u,par){var i=u.indexOf("#"),h=i<0?"":u.slice(i),b=i<0?u:u.slice(0,i);return b+(b.indexOf("?")<0?"?":"&")+par+h;}
+function odGedaan(){try{return (JSON.parse(localStorage.getItem("eco-onderdeel-gedaan-v1"))||{})["h.html?p="+encodeURIComponent(SECTX.pad)]||{};}catch(e){return {};}}
+/* klik in het Oefenlab van een SE-pagina: bewaar de weg terug (sessionStorage), en een tegel naar de oefenomgeving of een toets krijgt ?vse=1 */
+function odKlik(e){var a=e.target.closest("#oefenen a[href]");if(!a||!SECTX.pad||/^https?:/.test(a.getAttribute("href")))return;
+  var href=a.getAttribute("href"),rt=a.closest("[data-odr]"),C={se:["h.html?p="+encodeURIComponent(SECTX.pad)+"#oefenen",SECTX.naam]};
+  if(rt){C.r=SECTX.r[rt.dataset.odr];C.h=rt.dataset.odr;}
+  try{sessionStorage.setItem("eco-onderdeel-v1",JSON.stringify(C));}catch(x){return;}
+  if(!/[?&](od|vse|van)=/.test(href)&&/\/(oefen|toets)\.html/.test(href))a.setAttribute("href",odLink(href,"vse=1"));}
+/* terug uit onderdeel.js: scroll naar het onderdeel waar de leerling was (sessionStorage "eco-onderdeel-terug" = "<hoofdstuk>.<onderdeel>"), anders naar het anker */
+function odTerugScroll(){var h=location.hash,t=null,el=null;if(!h)return;try{t=sessionStorage.getItem("eco-onderdeel-terug");sessionStorage.removeItem("eco-onderdeel-terug");}catch(e){}
+  if(t){var q=t.split("."),r=document.querySelector('[data-odr="'+q[0]+'"]');if(r&&!r.closest("[hidden]"))el=r.querySelectorAll("ol>li")[+q[1]]||null;}
+  if(!el)try{el=document.querySelector(h);}catch(e){}
+  if(el)setTimeout(function(){el.scrollIntoView({block:el.tagName==="LI"?"center":"start"});if(el.tagName==="LI"){el.classList.add("terug");}},80);}
 function seKiesStand(k,D){var st={h:D[0].c.map,soort:"rek"};
   try{var o=JSON.parse(localStorage.getItem(k.sleutel))||{};if(o.h==="samen"||D.some(function(d){return d.c.map===o.h;}))st.h=o.h;if(o.soort==="theorie")st.soort="theorie";}catch(e){}
   return st;}
@@ -751,15 +768,17 @@ function seKies(s,D){var k=s.kies,N=D.length,st=seKiesStand(k,D),aan=st.h==="sam
     knop=function(i,b,t,klein){return '<button type="button" data-sehk="'+i+'" aria-pressed="'+(i===aan)+'"><b>'+b+'</b><span>'+esc(t)+(klein?'<small>'+esc(klein)+'</small>':'')+'</span></button>';},
     paneel=function(i,h){return '<div class="rlabp rkp" data-olabp="'+i+'"'+(i===aan?'':' hidden')+'>'+h+'</div>';},
     /* één onderdeel van de route: nummer, naam, één zin en drie knoppen */
-    stap=function(d,x,i){var lab=d.c.map+'/oefen.html#lab/',ms=Array.isArray(x.mode)?x.mode:[[x.mode,"",""]],
+    stap=function(d,x,i,R){var lab=d.c.map+'/oefen.html#lab/',ms=Array.isArray(x.mode)?x.mode:[[x.mode,"",""]],
         /* [link, tekst op de knop, naam voor de schermlezer, oefenknop?]; twee soorten sommen: "Oefen a" en "Oefen b" */
         kn=x.theorie?[[lab+'begrippen','Begrippen'],[lab+'quiz','Quiz',0,1],[k.bank+'#maat&h='+d.c.map+'&soort=theorie&n=1','Toets']]
           :[['h.html?p='+encodeURIComponent(d.pad)+'&par='+x.par,'Uitleg']].concat(ms.map(function(m){return [lab+'reken/'+m[0],ms.length>1?'Oefen '+m[1]:'Oefenen',m[2]?'Oefenen: '+m[2]:0,1];})).concat([[k.bank+'#maat&ond='+x.ond,'Toets']]);
-      return '<li><b aria-hidden="true">'+(i+1)+'</b><div class="rk-o"><h4>'+esc(x.t)+'</h4><p>'+esc(x.tx)+'</p></div><div class="rk-k'+(kn.length>3?' vier':'')+'">'
-        +kn.map(function(g){return '<a'+(g[3]?' class="doe"':'')+' href="'+esc(g[0])+'" aria-label="'+esc((g[2]||g[1])+": "+x.t)+'">'+g[1]+'</a>';}).join("")+'</div></li>';},
+      /* R: de route voor onderdeel.js (één onderdeel per pagina, met terugknop); de knoppen krijgen ?od=<onderdeel>.<knop> */
+      if(R)R.push({t:x.t,k:kn.map(function(g){return [g[1],g[0]];})});var af=odGedaan()[x.t];
+      return '<li'+(af?' class="af"':'')+'><b aria-hidden="true">'+(af?'✓':i+1)+'</b><div class="rk-o"><h4>'+esc(x.t)+(af?'<span class="rk-af">gedaan</span>':'')+'</h4><p>'+esc(x.tx)+'</p></div><div class="rk-k'+(kn.length>3?' vier':'')+'">'
+        +kn.map(function(g,j){return '<a'+(g[3]?' class="doe"':'')+' href="'+esc(odLink(g[0],"od="+i+"."+j))+'" aria-label="'+esc((g[2]||g[1])+": "+x.t)+'">'+g[1]+'</a>';}).join("")+'</div></li>';},
     hoofdstuk=function(d,i){var c=k.h[i]||{},tx=c.tx?'<p class="rk-tx">'+esc(c.tx)+'</p>':'';
-      if(c.stappen)return tx+'<div class="rk-route"><h3>De '+(TEL[c.stappen.length]||c.stappen.length)+' onderdelen</h3><ol role="list">'+c.stappen.map(function(x,m){return stap(d,x,m);}).join("")+'</ol></div>'
-        +'<details class="rk-meer"><summary><span>Meer oefenen bij hoofdstuk '+d.nr+'<small>'+(c.weg?'Je volgende stap, alle sommen, leg uit, games en de oefentoets.':'Begrippen, leg uit, quiz, games en de oefentoets.')+'</small></span><i aria-hidden="true"></i></summary><div class="roef lab">'+labTegels(d,false,c)+'</div></details>';
+      if(c.stappen){var R=SECTX.r[i]=[];return tx+'<div class="rk-route" data-odr="'+i+'"><h3>De '+(TEL[c.stappen.length]||c.stappen.length)+' onderdelen</h3><p class="rk-uit">Tik op een knop. Je oefent dan alleen dat onderdeel, en met <b>‹ Oefenlab</b> kom je hier terug.</p><ol role="list">'+c.stappen.map(function(x,m){return stap(d,x,m,R);}).join("")+'</ol></div>'
+        +'<details class="rk-meer"><summary><span>Meer oefenen bij hoofdstuk '+d.nr+'<small>'+(c.weg?'Je volgende stap, alle sommen, leg uit, games en de oefentoets.':'Begrippen, leg uit, quiz, games en de oefentoets.')+'</small></span><i aria-hidden="true"></i></summary><div class="roef lab">'+labTegels(d,false,c)+'</div></details>';}
       return tx+'<div class="roef lab rk3">'+seTeg(d.c.map+'/toets.html?van=se','','Test jezelf','Oefentoetsen hoofdstuk '+d.nr,esc(c.toets||'Kant-en-klare toetsen. Je ziet daarna wat je nog moet oefenen.'),'start')
         +seTeg(d.c.map+'/toets.html?van=se#maat','','Op maat','Toets op maat',esc(c.maat||'Kies zelf je onderwerpen en het niveau: 1, 2 of 3 sterren.'),'start')+labTegels(d,true,c)+'</div>';};
   seKiesGedrag(s,D,st);
@@ -848,6 +867,6 @@ document.addEventListener("click",function(e){
 document.addEventListener("close",function(e){if(e.target.id==="viewer")$("vframe").src="about:blank";},true);
 document.addEventListener("change",function(e){var c=e.target.closest("[data-k]");if(!c)return;if(c.checked)K[c.dataset.k]=1;else delete K[c.dataset.k];c.closest("li").classList.toggle("af",c.checked);try{localStorage.setItem("gv-eco-kunnen",JSON.stringify(K));}catch(x){}});
 
-fetch("data/paginas.json").then(function(r){return r.json();}).then(function(d){P=d;["jaar-3/mavo/po-h2-h4","jaar-3/mavo/se-3-13-h3"].forEach(function(pad){if(!P.some(function(x){return x.pad===pad;}))P.push({pad:pad,titel:NAAM[pad],url:"",secties:[]});});({index:index,jaar:jaar,hoofdstuk:hoofdstuk})[PAGE]();})
+fetch("data/paginas.json").then(function(r){return r.json();}).then(function(d){P=d;["jaar-3/mavo/po-h2-h4","jaar-3/mavo/se-3-13-h3"].forEach(function(pad){if(!P.some(function(x){return x.pad===pad;}))P.push({pad:pad,titel:NAAM[pad],url:"",secties:[]});});({index:index,jaar:jaar,hoofdstuk:hoofdstuk})[PAGE]();odTerugScroll();})
   .catch(function(){document.body.innerHTML='<main class="wrap"><p>De pagina kon niet laden. Probeer het opnieuw.</p></main>';});
 })();
