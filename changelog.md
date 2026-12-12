@@ -1,3 +1,13 @@
+## 2026-12-12 · Poederrit: veeg-tricks lukken altijd, trick-knoppen weg op de iPad
+
+- **Nooit meer scheef landen door vegen**: een geveegde trick komt er alleen bij als hij nog voor de landing af kan. Veeg je te laat, dan hoor je een zacht tikje en krijg je één keer de tip "Veeg vroeg in je sprong". Zo kun je wild vegen zonder te vallen.
+- **Hobbeltjes**: op een bobbel ben je heel even los van de grond. Een veeg omhoog gaf daar eerst een mislukte flip. Nu telt een laag hobbeltje als grond: veeg omhoog is dan gewoon springen.
+- **iPad en telefoon**: de knoppen Indy, Method en Flip rechtsonder zijn weg. Daar staat nu een klein geheugensteuntje ("Veeg: ↑ spring · flip, ←→ 360, ↓ grab") boven de knop Spring. Op de laptop blijven alle knoppen en toetsen.
+- Een zacht geluidje bij elke geveegde trick.
+- Versie `?v=20261212i`.
+
+Getest (Chromium, iPad- en iPhone-emulatie, licht en donker): echte veegbewegingen op het scherm, acht combinaties (backflip, 360, 720, grab, cork, dubbele backflip, dubbele cork, vijf vegen achter elkaar): nul keer scheef geland. Vinger links vasthouden in de lucht stuurt bij (ongeveer 200 tot 250 eenheden opzij in een halve seconde). Geen horizontaal scrollen, geen consolefouten, de drie checks op 0. Niet getest op een echte iPad: dat doet de docent.
+
 ## 2026-12-12 · Poederrit: bijsturen in de lucht en tricks met vegen op de iPad
 
 - **Bijsturen in de lucht**: houd je vinger links of rechts van je snowboarder, dan stuur je in de lucht die kant op (zonder te draaien). Met de knoppen of pijltjes op de laptop draai je in de lucht én stuur je een beetje bij.
