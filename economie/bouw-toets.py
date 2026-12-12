@@ -84,6 +84,7 @@ for _n in (3, 4, 5, 6):
     CONFIG["j2h%d" % _n] = dict(titel="Online oefentoets · Economie jaar 2 mavo · hoofdstuk %d" % _n, key="eco-j2h%d-toets-v1" % _n, bron="j2h%d/bron" % _n, data="j2h%d/bron/toetsen.json" % _n,
                                 lab="oefen.html#lab", opg="Opgave", rek="Opgaven", terug=("oefen.html#toets", "Terug naar de oefenomgeving"))
 # SE 3.13 (H3 jaar 3 mavo, 12 dec 2026): onder de kant-en-klare oefentoetsen een toets op maat uit de vragenbank j3h3/vragenbank.json
+CONFIG["j3h3"]["img"] = "../img/foto/j3h3/toets"
 CONFIG["j3h3"]["bank"] = dict(maps=["j3h3"], terug2=("../h.html?p=jaar-3%2Fmavo%2Fse-3-13-h3#oefenen", "Terug naar SE 3.13"), koppel={
     "geld": ["ruil", "functies", "soorten"], "saldo": ["saldo"], "sparen": ["motief", "spaarvorm"], "rente": ["enkel", "samen", "inflatie"],
     "lenen": ["lenen", "kosten", "vormen"], "bank": ["bank", "beleggen", "aandeel", "valuta"]})
@@ -244,7 +245,7 @@ function rekFields(k){var a=[];D[k].rek.forEach(function(r){r.delen.forEach(func
 /* punten van een deelvraag: goede velden + (als een rekenantwoord fout is) punten voor de berekening die de leerling zichzelf geeft, nooit het volle aantal */
 function deelPts(r,dl){var a=((st[cur].rek||{})[r.nr+dl.id])||[],p=0,w=0;
   dl.velden.forEach(function(f,i){if(f.type==="open")return;if(fieldOk(f,a[i]))p+=f.p;else if(f.type==="num")w+=f.p;});
-  var max=Math.max(w-1,0),ex=Math.min(max,+st[cur].self["x"+r.nr+dl.id]||0);return {p:p,ex:ex,max:max,ok:a};}
+  var max=r.kalc===false?0:Math.max(w-1,0),ex=Math.min(max,+st[cur].self["x"+r.nr+dl.id]||0);return {p:p,ex:ex,max:max,ok:a};}
 function rekScore(){var s=0;D[cur].rek.forEach(function(r){r.delen.forEach(function(dl){var q=deelPts(r,dl);s+=q.p+q.ex;});});return s;}
 /* een tabel kan bij de hele opgave horen (r.tabel) of bij één deelvraag (dl.tabel, staat dan boven die deelvraag) */
 function rtbl(r){return '<table>'+r.map(function(c,i){return '<tr>'+c.map(function(x){return i?'<td>'+esc(x)+'</td>':'<th scope="col">'+esc(x)+'</th>';}).join("")+'</tr>';}).join("")+'</table>';}
@@ -396,7 +397,7 @@ function home(){
       :String(d.sub||"").split(" · ").filter(function(x){return x&&!/^\d sterr?(en)?$/.test(x)&&nm.toLowerCase().indexOf(x.toLowerCase())<0;}).map(function(x){return '<span>'+esc(x)+'</span>';}).join("");
     var nv=d.mc.length+d.open.length+d.rek.length,g=a&&a.done?cijferVan(k):null,isNu=k===nu;
     var stand=a?(a.done?'<span class="tcijfer" aria-label="Je cijfer">'+(g==null?"✓":g.toFixed(1).replace(".",","))+'</span>':'<span class="tbezig">Bezig</span>'):"";
-    h+='<button class="pk'+(isNu?" nu":"")+(a&&a.done?" af":"")+'" type="button" data-k="'+k+'"><span class="tnr'+(ster?" st":"")+'" aria-hidden="true">'+(ster?"★★★".slice(0,ster):(i+1))+'</span>'
+    h+='<button class="pk'+(isNu?" nu":"")+(a&&a.done?" af":"")+'" type="button" data-k="'+k+'"><span class="tnr'+(ster?" st":"")+'" aria-hidden="true">'+(ster?"★★★".slice(0,ster):(/\s([A-Z0-9])$/.exec(nm)||[0,i+1])[1])+'</span>'
       +'<span class="ttx">'+(isNu?'<span class="tnu">'+(bezig?"Ga hier verder":"Aan de beurt")+'</span>':'')+'<b>'+esc(nm)+'</b>'+(ster?'<span class="tster">'+ster+(ster>1?" sterren":" ster")+'</span>':"")+(niv?'<span class="tniv">'+niv+'</span>':"")
       +'<small>'+maxPts(k)+' punten · '+d.min+' minuten · '+nv+' vragen</small></span>'
       +'<span class="tkant">'+stand+'<span class="go">'+(a?(a.done?"Resultaat":"Verder"):"Start")+' <i aria-hidden="true">→</i></span></span></button>';});
@@ -508,17 +509,17 @@ function heeftOnd(k){var d=D[k];return d.mc.some(function(q){return q.ond;})||d.
 function tAf(k){return st[k].af||st[k].end||0;}
 function bankAdvies(){var best=null;Object.keys(D).forEach(function(k){if(k==="op"||k==="maat"||!st[k]||!st[k].done||!heeftOnd(k))return;if(!best||tAf(k)>tAf(best))best=k;});
   if(!best)return null;var c=cur,X=[];try{cur=best;X=ovzData();}catch(e){}cur=c;
-  var nog=X.filter(function(x){return x.st<2;}),ids=[];
-  nog.forEach(function(x){bankFijn(x.k).forEach(function(i){if(ids.indexOf(i)<0)ids.push(i);});});
-  return {k:best,ids:ids,t:nog.map(function(x){return ONDW[x.k].t;}),leeg:!X.length};}
+  var nog=X.filter(function(x){return x.st<2;}).sort(function(a,b){return a.pct-b.pct;});
+  return {k:best,v:bankVoorstel(best,nog),t:nog.map(function(x){return ONDW[x.k].t;}),leeg:!X.length};}
 /* grof onderwerp van de kant-en-klare toetsen naar de onderwerpen van de vragenbank (koppel), of hetzelfde id */
 function bankFijn(k){return (BKOP[k]||[k]).filter(function(i){return !BK||BK.ond[i];});}
 /* na een toets: de zwakste onderwerpen (hooguit 6) klaarzetten, op het niveau van die toets; bij meer dan 3 onderwerpen 1 vraag per onderwerp */
 function tSter(k){var d=D[k];return d.op?d.s:+(/^(\d)-ster/.exec(d.t)||[0,0])[1];}
-function bankCta(nog){if(!nog.length)return "";var ids=[],d=D[cur],s=tSter(cur)||bz.s;
-  nog.forEach(function(x){(d.op?[x.k]:bankFijn(x.k)).forEach(function(i){if(ids.indexOf(i)<0)ids.push(i);});});
-  ids=ids.slice(0,6);if(!ids.length)return "";var n=ids.length>3?1:2;
-  return '<div class="tbcta"><p>Oefen '+(ids.length>1?'deze '+ids.length+' onderwerpen':'dit onderwerp')+' in een toets op maat: '+SNAAM[s]+', '+n+(n>1?' vragen':' vraag')+' per onderwerp.</p><button class="btn" type="button" data-bpre="'+escA(ids.join(","))+'" data-bs="'+s+'" data-bn="'+n+'">Zet mijn toets klaar <i aria-hidden="true">→</i></button></div>';}
+function bankVoorstel(k,nog){var ids=[],d=D[k];nog.forEach(function(x){(d.op?[x.k]:bankFijn(x.k)).forEach(function(i){if(ids.indexOf(i)<0)ids.push(i);});});
+  ids=ids.slice(0,6);return {ids:ids,s:tSter(k)||bz.s,n:ids.length>3?1:2};}
+function bankKnop(v,tx){return '<button class="btn" type="button" data-bpre="'+escA(v.ids.join(","))+'" data-bs="'+v.s+'" data-bn="'+v.n+'">'+tx+' <i aria-hidden="true">→</i></button>';}
+function bankCta(nog){if(!nog.length)return "";var v=bankVoorstel(cur,nog);if(!v.ids.length)return "";
+  return '<div class="tbcta"><p>Oefen je zwakste onderwerpen in een toets op maat: '+v.ids.length+(v.ids.length>1?' onderwerpen':' onderwerp')+', '+SNAAM[v.s]+', '+v.n+(v.n>1?' vragen':' vraag')+' per onderwerp.</p>'+bankKnop(v,"Zet mijn toets klaar")+'</div>';}
 /* diepe link: toets.html#maat&h=<map>&soort=rek|theorie&ond=a,b&s=2 (bijvoorbeeld vanaf de SE-pagina) */
 var BPRE=null;
 function bankLink(){var m=/^#maat(.*)$/.exec(location.hash);if(!m)return false;var p={};
@@ -536,7 +537,7 @@ function bankKaart(fout){var a=D.op&&st.op,g=a&&a.done?cijferVan("op"):null,
   if(adv===false)h+='<div class="tbklaar" id="tbklaar"><p><b>Klaargezet:</b> <span class="tbkt">'+esc(bankInfo())+'</span></p><button class="btn" type="button" data-bmaak="1">Maak deze toets <i aria-hidden="true">→</i></button><small>Of pas je keuze hieronder aan.</small></div>';
   h+='<div class="tbstap"><h3><span class="tbn" aria-hidden="true">1</span>Kies je onderwerpen</h3>';
   if(adv===false);else if(!adv)h+='<p class="tbtip">Tip: maak eerst een kant-en-klare oefentoets. Daarna zie je hier welke onderwerpen je nog moet oefenen.</p>';
-  else if(adv.ids.length)h+='<div class="tbadvies"><p><b>Uit je '+esc(D[adv.k].t.split(" · ")[0])+':</b> nog oefenen: '+adv.t.map(esc).join(", ")+'.</p><button class="btn ghost" type="button" data-bpre="'+escA(adv.ids.join(","))+'">Kies deze onderwerpen</button></div>';
+  else if(adv.v.ids.length)h+='<div class="tbadvies"><p><b>Uit je '+esc(D[adv.k].t.split(" · ")[0])+':</b> nog oefenen: '+adv.t.map(esc).join(", ")+'.</p>'+bankKnop(adv.v,"Zet een toets klaar")+'</div>';
   else if(!adv.leeg)h+='<div class="tbadvies goed"><p><b>Uit je '+esc(D[adv.k].t.split(" · ")[0])+':</b> alles ging goed. Kies hieronder een hoger niveau.</p></div>';
   h+='<div class="tbsnel" role="group" aria-label="Snel kiezen">'+[["alles","Alles"],["rek","Alleen rekenen"],["theorie","Alleen theorie"],["niets","Niets"]].map(function(x){return '<button type="button" data-bq="'+x[0]+'">'+x[1]+'</button>';}).join("")+'</div>';
   BK.kop.forEach(function(k){
@@ -788,6 +789,11 @@ body.ovz-open .tnav{display:none}
   .tnav .btn{min-width:0;padding:10px 14px}.tovz-knop .btn{flex:1 1 100%}}
 """ + s[_i:]
 
+# eigen beeld in de hero (AI-illustratie van de docent, <pad>.webp 1600 px en <pad>-s.webp 800 px)
+if C.get("img"):
+    _i = s.index("</style>")
+    s = s[:_i] + ".thero-img{background-image:url(%s.webp)}\n@media(max-width:600px){.thero-img{background-image:url(%s-s.webp)}}\n" % (C["img"], C["img"]) + s[_i:]
+    s = rep(s, "Foto: Unsplash.", "Beeld: AI-illustratie.")
 if C.get("bank"):
     _i = s.index("</style>")
     s = s[:_i] + BANKCSS + s[_i:]
