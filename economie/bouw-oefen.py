@@ -432,6 +432,29 @@ nav.tabs button span{display:flex!important;flex-direction:column;line-height:1.
 @media (max-width:400px){.otabs nav.tabs button .i{display:none}}
 </style>""")
 
+# Edu-Racer: alleen bij hoofdstukken met een racer.html (gebouwd door bouw-racer.py) een tegel bij de games.
+# Het spel draait als losse pagina in een iframe; uit beeld (ander tabblad, weggescrold) gaat het op pauze.
+# Deep link #lab/racer opent het spel meteen.
+if os.path.exists(os.path.join(OUT, "racer.html")) and 'data-game="racer"' not in s:
+    RJ = os.path.join(OUT, "bron", "racer.json")
+    RC = json.load(open(RJ, encoding="utf-8")) if os.path.exists(RJ) else {}
+    doel = RC.get("instellingen", {}).get("doelTankstops", 7)
+    em = "<em>Theorie + rekenen</em>" + ("<em>%s</em>" % RC["melding"] if RC.get("melding") else "")
+    tegel = ("'<button class=\"gtile\" data-game=\"racer\"><span class=\"gico\" aria-hidden=\"true\">🏎️</span><b>Edu-Racer</b>"
+             "<span>Race over de weg, ontwijk auto\\'s en overstekers, en tank bij met goede antwoorden. Haal jij alle %d tankstops?</span>%s</button>'+\n" % (doel, em))
+    m = re.search(r"\n'<button class=\"gtile\" data-game=\"memory\">[^\n]*\n", s)
+    assert m, "memory-tegel niet gevonden"
+    s = s[:m.end()] + tegel + s[m.end():]
+    s = rep(s, 'f.srcdoc=window.EDU_RACER_HTML||"<p>Het spel kon niet laden.</p>";',
+            'f.src="racer.html";\n'
+            '  if("IntersectionObserver" in window){var io=new IntersectionObserver(function(es){\n'
+            '    if(!f.isConnected){io.disconnect();return;}\n'
+            '    if(!es[es.length-1].isIntersecting){try{var w=f.contentWindow;w.document.dispatchEvent(new w.KeyboardEvent("keydown",{key:"p"}));}catch(e){}}\n'
+            '  });io.observe(f);}')
+    s = rep(s, '  else if(h[1])showLab(h[1]);}', '  else if(h[1]==="racer"){showLab("games");startRacer();}\n  else if(h[1])showLab(h[1]);}')
+    # donkere tekst op de lichte tegel (wit op geel/koraal is slecht leesbaar)
+    s = rep(s, "</style>", ".gtile[data-game=racer]{color:#3a1412}.gtile em+em{margin-top:0}\n</style>")
+
 for gone in ["Plus+Jakarta", 'data-tab="les"', 'data-tab="films"', 'class="top"']:
     assert gone not in s, gone
 open(os.path.join(OUT, "oefen.html"), "w", encoding="utf-8").write(s)

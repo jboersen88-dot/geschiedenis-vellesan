@@ -11,7 +11,7 @@ mc_a = mc(33, [
  ("Fleur betaalt in de kantine met haar telefoon. Met welk geld betaalt zij?", ["Giraal geld", "Chartaal geld", "Vreemd geld", "Geleend geld"], "Het geld gaat van haar betaalrekening af."),
  ("Op het rekeningoverzicht van Tim staat −€32,10. Wat klopt?", ["Tim heeft een debetsaldo", "Tim heeft een creditsaldo", "Tim heeft een spaardeposito", "Tim heeft een hypotheek"], "Een negatief saldo is een debetsaldo: Tim staat rood."),
  ("Welk geld hoort níét bij het girale geld?", ["Geld op je spaarrekening", "Geld op je betaalrekening", "Geld op een lopende rekening", "Geld op een rekening-courant"], "Giraal geld is geld op een betaalrekening."),
- ("Oma zet €8.000 drie jaar vast. Zij krijgt elk jaar hetzelfde percentage. Wat is dit?", ["Een spaardeposito", "Een salariskrediet", "Een doorlopend krediet", "Een aandeel"], "Het geld staat vast tegen een vaste rente."),
+ ("Oma zet €8.000 drie jaar vast. Zij krijgt elk jaar hetzelfde percentage. Wat is dit?", ["Een spaardeposito", "Een salariskrediet", "Een doorlopend krediet", "Een pakket aandelen"], "Het geld staat vast tegen een vaste rente."),
  ("Kim spaart voor een reis naar Spanje. Welk spaarmotief is dat?", ["Sparen voor een doel", "Sparen uit voorzorg", "Sparen voor de rente", "Sparen voor dividend"], "Zij weet waarvoor zij spaart."),
  ("De rente is 2,4%. Met welke groeifactor reken je bij samengestelde rente?", ["1,024", "1,24", "0,024", "2,4"], "(2,4 : 100) + 1 = 1,024."),
  ("De spaarrente is 1,5%. De prijzen stijgen met 4%. Wat gebeurt er?", ["De koopkracht van het spaargeld daalt", "De koopkracht van het spaargeld stijgt", "Het spaargeld wordt minder in euro's", "De bank verhoogt meteen de rente"], "De prijzen stijgen harder dan het spaargeld groeit."),
@@ -434,9 +434,9 @@ rek_3 = [
 # volgorde op het keuzescherm: eerst de drie oefentoetsen voor SE 3.13, daarna de eerdere oefentoets A (t1 houdt zijn sleutel)
 BLOK = dict(mc_a=mc_a, rek_a=rek_a, mc_geen=[], rek_1=rek_1, rek_2=rek_2, rek_3=rek_3)
 TOETSEN = dict(
- t2=dict(n=2, t="1-ster oefentoets hoofdstuk 3", sub="1 ster · heel hoofdstuk 3", ster=1, min=45, mc="mc_geen", open=None, rek="rek_1"),
- t3=dict(n=3, t="2-ster oefentoets hoofdstuk 3", sub="2 sterren · heel hoofdstuk 3", ster=2, min=60, mc="mc_geen", open=None, rek="rek_2"),
- t4=dict(n=4, t="3-ster oefentoets hoofdstuk 3", sub="3 sterren · heel hoofdstuk 3", ster=3, min=60, mc="mc_geen", open=None, rek="rek_3"),
+ t2=dict(n=2, t="1-ster oefentoets · Basis", sub="1 ster · alle onderwerpen van hoofdstuk 3", ster=1, min=45, mc="mc_geen", open=None, rek="rek_1"),
+ t3=dict(n=3, t="2-ster oefentoets · Toepassen", sub="2 sterren · alle onderwerpen van hoofdstuk 3", ster=2, min=60, mc="mc_geen", open=None, rek="rek_2"),
+ t4=dict(n=4, t="3-ster oefentoets · Uitdaging", sub="3 sterren · alle onderwerpen van hoofdstuk 3", ster=3, min=60, mc="mc_geen", open=None, rek="rek_3"),
  t1=dict(n=1, t="oefentoets A", sub="Meerkeuze en opgaven", min=60, mc="mc_a", open=None, rek="rek_a"))
 schrijf(__file__, BLOK, TOETSEN)
 _p = os.path.join(os.path.dirname(os.path.abspath(__file__)), "toetsen.json")
