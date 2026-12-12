@@ -8,6 +8,18 @@ Keuze van de docent (12 dec): studiekosten zijn sinds 2022 geen aftrekpost meer,
 
 Getest: de drie checks op 0; browsertest 375 en 820 px, licht en donker, geen consolefouten; in de rekentrainer en de oefenomgeving komt het woord studiekosten niet meer voor. Let op: de werkbladen van de docent zelf (Drive) noemen nog studiekosten.
 
+## 12 december 2026: H3 rekenvragen: berekening en antwoord in één vak (oordeel van Joost)
+
+**Wat**: Joost schreef in het beoordelingsplatform (enkel-1-01, enkel-2-01, enkel-3-01): geen formules opschrijven, behalve bij de basisformules aan het begin van het jaar; berekening en antwoord in hetzelfde vak; Haiku kijkt na. Dat geldt voor alle rekenvragen.
+- `economie/vragenbank.py`: `een_vak()` haalt het formulevak weg en maakt van berekening + getal één open vak ("Berekening en antwoord: ..."), met antwoordmodel en nakijkpunten (juiste berekening, juiste antwoord). Ook een los getal bij een rekenvraag ("Bereken ...", "Hoeveel ...") wordt zo'n vak. Een getal opzoeken (groeifactor, termijnbedrag uit de tabel) blijft een invulvak. Elke vragenbank krijgt dit bij opnieuw bouwen; nu alleen H3 opnieuw gebouwd.
+- H3 oefentoetsen t1-t4 via `een_vak_opgaven()` in `toetsen.py`. Punten: t2 46 → 45, t3 58 → 54 (formulevakken weg), t1 en t4 gelijk.
+- `bouw-toets.py`: de uitleg boven een toets zegt bij zulke toetsen "schrijf je berekening en je antwoord samen in het vak". Alle toetsen opnieuw gebouwd (alleen die tekstregel veranderd).
+- Besluit 8 in `docs/besluiten.md`, regel in `CLAUDE.md` aangepast.
+
+**Getest**: drie controles (linkcheck: alleen de 2 bekende kapotte links naar `img/j4h6/heffingskorting.jpg`, niet van deze wijziging). Playwright: t1-t4 met de sleutel (375 en 820 px, licht en donker), toets op maat helemaal, alle 28 toetsen openen: geen fouten. Niet getest: het nakijken door Haiku zelf (Worker niet bereikbaar vanuit de container). Zonder Worker kijkt de leerling zelf na met het antwoordmodel.
+
+**Docent controleren**: maak één rekenvraag op de live site en kijk of Haiku berekening en antwoord goed nakijkt. Halfgemaakte oefentoetsen t1-t4 op een iPad kunnen na deze wijziging lege vakken tonen; opnieuw beginnen lost dat op.
+
 ## 2026-12-12 · Poederrit: meteen grinden op de skilift, één tik eraf, trick-pijlen in de lucht
 
 - **Skilift**: kom je na een sprong bij de liftkabel, dan grind je meteen. De kabel vangt je ruim op (ook net ernaast of net eronder). Op de kabel of een rail is één tik op het scherm genoeg om eraf te springen; van de kabel spring je extra hoog. De kabel waar je net vanaf sprong, vangt je niet opnieuw. Onder en na de kabel staan minder bomen, zodat je vrij landt.

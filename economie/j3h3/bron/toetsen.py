@@ -471,6 +471,10 @@ TOETSEN = dict(
  t3=dict(n=3, t="2-ster oefentoets · Toepassen", sub="2 sterren · alle onderwerpen van hoofdstuk 3", ster=2, min=60, mc="mc_geen", open=None, rek="rek_2"),
  t4=dict(n=4, t="3-ster oefentoets · Uitdaging", sub="3 sterren · alle onderwerpen van hoofdstuk 3", ster=3, min=60, mc="mc_geen", open=None, rek="rek_3"),
  t1=dict(n=1, t="oefentoets A", sub="Meerkeuze en opgaven", min=60, mc="mc_a", open=None, rek="rek_a"))
+import vragenbank as _vb  # één vak voor berekening en antwoord, geen formulevak (Joost, 12 dec 2026)
+for _k, _bl in BLOK.items():
+    if _k.startswith("rek"):
+        _vb.een_vak_opgaven(_bl)
 schrijf(__file__, BLOK, TOETSEN)
 _p = os.path.join(os.path.dirname(os.path.abspath(__file__)), "toetsen.json")
 _J = json.load(open(_p, encoding="utf-8")); _J["onderwerpen"] = ONDERWERPEN
