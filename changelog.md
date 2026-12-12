@@ -1,3 +1,10 @@
+## 2026-12-12 · Alle oefentoetsen economie: stoppen en later verder, kortere kop bij het cijfer
+
+- **Wat**: tijdens een toets kon je alleen weg via Inleveren (de UX-agent vond geen uitgang). In het overzicht staat nu de knop "Stoppen, later verder". Je antwoorden blijven bewaard; open je de toets opnieuw, dan ga je verder bij dezelfde vraag.
+- De kop boven het cijfer was lang: "Je cijfer (voorlopig, tot je de open vragen hebt nagekeken)". Nu: "Je cijfer (voorlopig)". De uitleg eronder zegt al dat je de uitlegvragen nog nakijkt.
+
+Getest: `bouw-toets.py` voor alle 28 toetsen; de drie checks op 0; op 375 px (donker) en 820 px (licht): toets openen, naar vraag 3, overzicht, stoppen: keuzescherm met "Bezig", weer openen gaat verder bij vraag 3; alle 28 toetsen geopend zonder JS-fouten; oefentoetsen H3 ingevuld met de sleutel: nergens "fout".
+
 ## 2026-12-12 · Alle oefentoetsen economie: beter leesbaar in donker, duidelijke melding bij inleveren
 
 - **Wat**: een UX-agent (Sonnet) liep als leerling door SE 3.13 (SE-pagina, oefentoets, toets op maat, Oefenlab) op 820 px (licht) en 375 px (donker). Twee fouten zaten in alle oefentoetsen van economie (`bouw-toets.py`), dus die zijn overal verbeterd:
