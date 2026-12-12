@@ -72,7 +72,6 @@ if(o.hs){x=pv(o.rp,o.hs);af.push(x);c.push("Hypotheekrente: "+pf(o.rp,o.hs)+" = 
 else if(o.hy)af.push(o.hy);
 if(o.gi){af.push(o.gi);rows.push(["Giften aan goede doelen per jaar",e0(o.gi)]);}
 if(o.ov){af.push(o.ov);rows.push(["Reiskosten openbaar vervoer per jaar",e0(o.ov)]);}
-if(o.stm){x=12*o.stm;af.push(x);rows.push(["Studiekosten per maand",e0(o.stm)]);c.push("Studiekosten: 12 × "+num(o.stm)+" = "+e0(x));}
 if(af.length>1)c.push("Aftrekposten: "+plus(af)+" = "+e0(som(af)));
 else if(!o.hs)c.push("Aftrekposten: "+e0(som(af)));
 I=som(ink);P=som(pl);A=som(af);
@@ -87,7 +86,7 @@ return biSom(o);
 }
 function biSchema(drie){
 var w=woz(),h=hypo(Math.min(30,w/10000-2)),o={ml:loon(),vak:1,woz:w,hs:h[0],rp:h[1]},t=rnd(1,3),a;
-if(drie){a=auto();o.m13=1;o.cat=a[0];o.bp=a[1];o.stm=pick([40,50,60,75,90,120,150]);}
+if(drie){a=auto();o.m13=1;o.cat=a[0];o.bp=a[1];}
 if(t===1)o.gi=pick(GIFT);
 if(t===2)o.ov=pick(OVK);
 return biSom(o);

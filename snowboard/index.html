@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <noscript><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"></noscript>
-<link rel="stylesheet" href="spel.css?v=20261212i">
+<link rel="stylesheet" href="spel.css?v=20261212j">
 </head>
 <body>
 
@@ -37,6 +37,13 @@
   </div>
   <div id="trick" aria-hidden="true"></div>
   <div id="tip" role="status"></div>
+  <div id="kompas" aria-hidden="true">
+    <span class="k-op"><i>↑</i>Backflip</span>
+    <span class="k-lo"><i>↖</i>Cork</span><span class="k-ro"><i>↗</i>Cork</span>
+    <span class="k-l"><i>←</i>360</span><span class="k-r"><i>→</i>360</span>
+    <span class="k-neer"><i>↓</i>Grab</span>
+  </div>
+  <div id="railTik" aria-hidden="true">Tik om eraf te springen</div>
 
   <div class="knoppen links">
     <button type="button" class="knop boost" id="kBoost" aria-label="Boost: extra vaart"><span class="boost-balk" aria-hidden="true"><i id="hBoost"></i></span>Boost<kbd class="toets">shift</kbd></button>
@@ -53,7 +60,7 @@
     <button type="button" class="knop grab" id="kIndy" aria-label="Grab: Indy">Indy<kbd class="toets">Z</kbd></button>
     <button type="button" class="knop grab" id="kMethod" aria-label="Grab: Method">Method<kbd class="toets">X</kbd></button>
     <button type="button" class="knop grab hoog" id="kFlip" aria-label="Backflip">Flip<kbd class="toets">↓</kbd></button>
-    <div class="veeg-hint" aria-hidden="true"><b>Veeg</b><span><i>↑</i>spring · flip</span><span><i>←→</i>360</span><span><i>↓</i>grab</span></div>
+    <div class="veeg-hint" aria-hidden="true"><b>Veeg</b><span><i>↑</i>spring · flip</span><span><i>↗</i>cork</span><span><i>←→</i>360</span><span><i>↓</i>grab</span></div>
     <button type="button" class="knop spring" id="kSpring" aria-label="Springen">Spring<kbd class="toets">spatie</kbd></button>
   </div>
 </div>
@@ -98,7 +105,7 @@
     </div>
     <div id="pUitleg" role="tabpanel" aria-labelledby="tabUitleg" hidden>
       <ul class="uitleg">
-        <li><b>iPad</b>: houd je vinger links of rechts van je snowboarder om te sturen, ook in de lucht. <b>Veeg</b> omhoog om te springen. In de lucht: veeg omhoog voor een flip, opzij voor een 360 en omlaag voor een grab. Veeg vaker voor een dubbele trick.</li>
+        <li><b>iPad</b>: houd je vinger links of rechts van je snowboarder om te sturen, ook in de lucht. <b>Veeg</b> omhoog om te springen. In de lucht verschijnen pijlen: veeg omhoog voor een backflip, schuin omhoog voor een cork, opzij voor een 360 en omlaag voor een grab (nog eens omlaag: Method, daarna Raket). Veeg vaker voor een dubbele trick. Op een rail of de liftkabel: tik om eraf te springen.</li>
         <li><b>Links</b> en <b>Rechts</b>: carven. Houd vast voor een scherpe bocht. Dwars remt.</li>
         <li><b>Spring</b> bij een schans. Houd vast: dan zweef je langer.</li>
         <li>In de lucht: <b>Links</b> of <b>Rechts</b> is draaien en bijsturen, <b>Flip</b> is een backflip. Samen is een cork.</li>
@@ -180,7 +187,7 @@
 </main>
 
 <noscript><p style="padding:24px;font-family:sans-serif">Dit spel heeft JavaScript nodig.</p></noscript>
-<script src="vragen/sets.js?v=20261212i"></script>
-<script src="spel.js?v=20261212i"></script>
+<script src="vragen/sets.js?v=20261212j"></script>
+<script src="spel.js?v=20261212j"></script>
 </body>
 </html>

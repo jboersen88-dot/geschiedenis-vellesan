@@ -1,3 +1,39 @@
+## 2026-12-12 · H6 (4 mavo): studiekosten eruit, bijtelling blijft
+
+Keuze van de docent (12 dec): studiekosten zijn sinds 2022 geen aftrekpost meer, dus ze gaan uit het oefenmateriaal. De bijtelling blijft, zoals in zijn dia's en werkbladen van 2026.
+- Vragenbank H6 (`vb6a.py`): belastbaar-1-06 rekent nu met reiskosten voor het openbaar vervoer in plaats van studiekosten; de opgaven "Alle bedragen van ..." (3 sterren) hebben geen studiekosten meer (wel giften en reiskosten); de stelling over studiekosten is vervangen door een over reiskosten. Tip bij het onderwerp aangepast.
+- Rekentrainer (`reken.js`): de sommen met 3 sterren hebben geen studiekosten meer.
+- Uitleg in klikstappen "Belastbaar inkomen" (Sophie): zonder studiekosten. Aftrekposten €8.040, belastbaar inkomen €46.444.
+- Alle nieuwe bedragen twee keer nagerekend (door het script en met de hand: belastbaar-1-06, 3-02, 3-03 en de uitleg van Sophie).
+
+Getest: de drie checks op 0; browsertest 375 en 820 px, licht en donker, geen consolefouten; in de rekentrainer en de oefenomgeving komt het woord studiekosten niet meer voor. Let op: de werkbladen van de docent zelf (Drive) noemen nog studiekosten.
+
+## 2026-12-12 · Poederrit: meteen grinden op de skilift, één tik eraf, trick-pijlen in de lucht
+
+- **Skilift**: kom je na een sprong bij de liftkabel, dan grind je meteen. De kabel vangt je ruim op (ook net ernaast of net eronder). Op de kabel of een rail is één tik op het scherm genoeg om eraf te springen; van de kabel spring je extra hoog. De kabel waar je net vanaf sprong, vangt je niet opnieuw. Onder en na de kabel staan minder bomen, zodat je vrij landt.
+- **Trick-pijlen**: op de iPad verschijnen in een sprong pijlen rond je snowboarder: ↑ Backflip, ↖ ↗ Cork, ← → 360, ↓ Grab. Zo zie je welke veeg welke trick geeft. Op een rail of de kabel staat "Tik om eraf te springen".
+- **Nieuwe veeg**: schuin omhoog is een cork (flip en 360 tegelijk). Op het geheugensteuntje rechtsonder staat de cork erbij.
+- **Landen**: een geveegde trick die bij de landing nog niet af is, maakt het spel af (bijna klaar) of zet je recht neer (de trick telt dan niet). Het spel kijkt ook naar een bult vlak voor je. Zo val je nooit door vegen.
+- Dubbele tip op de rail weggehaald (de tekst "Tik om eraf te springen" staat er al).
+- Versie `?v=20261212j`.
+
+Getest (Chromium, iPad- en iPhone-emulatie, licht en donker): vier keer naar de skilift gereden (recht, 70 en 100 naast de kabel, met en zonder extra sprong): elke keer meteen grinden, en met één tik eraf. Zes rondes van acht veegcombinaties op iPad en telefoon: nul keer gevallen. Trick-pijlen verschijnen in de sprong. Geen consolefouten, geen horizontaal scrollen, de drie checks op 0. Niet getest op een echte iPad.
+
+## 2026-12-12 · SE 2 (4 mavo): verbeterd na een test door een leerling-agent
+
+Een leerling-agent (Sonnet) deed de hele SE-pagina na: alle knoppen, de rekentrainer van H6 (10 sommen per soort, zelf nagerekend), beide starttoetsen en een toets op maat. Rekenfouten: geen. Wat daarna is aangepast:
+- De oefen-SE heette op de toetspagina nog "H5, H6 en H7 (3 mavo)"; nu "H5 en H6".
+- Starttoets theorie op 1 ster (was 2): minder zware uitlegvragen. Op de tegel staat nu hoe lang een starttoets duurt.
+- De tegel "Toets op maat" bij H5 vinkte alle 16 onderwerpen aan (32 vragen). Nu opent hij de toets op maat van H5 zonder iets aan te vinken; de leerling kiest zelf. De knop Toets bij Theorie (H6) geeft 1 vraag per onderwerp.
+- Zin op de tegels: "Kies zelf je onderwerpen en het niveau: 1, 2 of 3 sterren."
+- Toets op maat: het getal "2 gekozen" viel op de iPad over de naam van de paragraaf; tot 900 px is het nu weg (geldt voor alle toetsen op maat).
+- Nagekeken: de bedragen uit de Miljoenennota 2027 in de vragen (€516,8 en €481,2 miljard) staan zo in de dia's van de docent.
+- Versie `?v=20261212e`.
+
+Niet aangepast (keuze of later): bijtelling en studiekosten (vraag aan de docent: zijn werkbladen van 2026 rekenen ermee, zijn besluit van 19 nov niet, en studiekosten zijn sinds 2022 niet meer aftrekbaar); het lange blok "Dit moet je nog doen" na een toets en de knoppen "Probeer AI-nakijken opnieuw" als de AI niet bereikbaar is (dat is de motor van alle toetsen, apart oppakken).
+
+Getest: de drie checks op 0; browsertest 375 en 820 px, licht en donker, geen consolefouten.
+
 ## 2026-12-12 · Toets op maat: de link vanaf de SE-pagina landt altijd bij de toets op maat
 
 - **Wat**: de knop "Toets op maat" op een SE-pagina opent `toets.html?van=se#maat` en schuift naar het blok Toets op maat. Bij de eerste keer laden (lettertypes nog niet binnen) kwam je op een iPad soms bij de kant-en-klare oefentoetsen uit, omdat de pagina tijdens het schuiven nog van hoogte veranderde (gevonden door de UX-agent). Nu schuift de pagina nog een keer als de lettertypes geladen zijn.
