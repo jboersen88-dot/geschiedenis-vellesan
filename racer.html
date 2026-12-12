@@ -2494,7 +2494,7 @@ function toonEind(terugUitGarage) {
       var set = SETS.filter(function (s) { return s.kaartjes.indexOf(it) >= 0; })[0];
       return '<div class="oefen-item"><b>' + esc(it.tekst) + '</b><span class="ant">Hoort bij: ' + esc(set ? (it.bak === 'links' ? set.links : set.rechts) : it.bak) + '</span><br>' + esc(it.uitleg) + '</div>';
     }
-    return '<div class="oefen-item"><b>' + esc(it.vraag) + '</b><span class="ant">Goed antwoord: ' + esc(it.goed) + '</span><br>' + esc(it.uitleg) + '</div>';
+    return '<div class="oefen-item"><b>' + esc(it.vraag) + '</b><span class="ant">Juiste antwoord: ' + esc(it.goed) + '</span><br>' + esc(it.uitleg) + '</div>';
   }).join('') : '<div class="oefen-item">Je had dit potje niets fout. Knap gedaan!</div>';
   var s = $('#s-eind');
   s.innerHTML = '<div class="paneel eind" style="max-height:100%">' +

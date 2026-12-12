@@ -10,6 +10,37 @@ Getest: de drie checks op 0; `bouw-oefen.py j3h3` opnieuw gebouwd; browsertest o
 
 Controleren door de docent: of de foto's passen bij hoe je het hoofdstuk uitlegt.
 
+## 2026-12-12 · Boekje 2: sleutels naast het antwoordenblad gelegd
+
+- Een controle-agent heeft de sleutels van doe-boek H1 (29 vragen met sleutel) en H2 (41) naast het antwoordenblad van de docent gelegd, en oefentoets A (25 vragen, 55 punten) naast de bespreking. Geen enkel verschil. Open vragen zonder vaste sleutel zijn niet woord voor woord vergeleken.
+- Examentraining: na de laatste vraag staat er een korte afsluiting met een link naar de oefentoetsen.
+- `docs/OVERZICHT.md` bijgewerkt (boekje 2, open punten).
+
+## 2026-12-12 · Poederrit: board recht van achteren, eigen muziek en spelen op de laptop
+
+- **Board recht**: het board stond standaard schuin, dat maakte sturen lastig (opmerking van de docent). Nu wijst het board recht vooruit en zie je de snowboarder goed van achteren. In een bocht draait het board een klein beetje mee. De snowboarder is ook iets groter.
+- **Muziek**: een eigen elektronische beat (a-mineur, 120 tellen per minuut), die het spel zelf maakt met Web Audio. Geen muziekbestand en geen bestaand nummer, dus geen rechtenprobleem en niets extra te laden. De muziek wordt voller als je harder gaat, klinkt gedempt in de berghut en bij pauze, en stopt aan het eind van de rit. Schakelaar "Muziek" op het startscherm en in het pauzescherm; staat standaard aan. "Geluidjes" (de piepjes bij munten en tricks) staat apart en blijft standaard uit. De keuze wordt bewaard in de bestaande opslag (`gv-snowboard-v1`, nieuw veld `muziek`).
+
+- **Laptop**: alles werkt met het toetsenbord. ← en → sturen en draaien, spatie of ↑ springen, ↓ of F flip, Z Indy, X Method, P of Esc pauze. Bij een vraag kies je met 1 tot 4 en ga je verder met Enter. Enter start ook een rit vanaf het start- en eindscherm. Op een apparaat met muis staan de toetsen klein op de knoppen en de nummers bij de antwoorden; op de iPad zie je die niet.
+
+Getest met alleen het toetsenbord op 1280 px: starten, sturen, springen, draaien, grab, pauze en verder, drie vragen beantwoorden, eindscherm en opnieuw starten. Getest (Chromium): muziek speelt na "Start de rit", schakelaar in het pauzescherm zet hem uit en dat blijft bewaard; een rit op 375, 820 en 1280 px zonder consolefouten; de drie checks op 0. Een fragment van 20 seconden staat in de projectmap. Niet getest: hoe het klinkt op een iPad-speaker, en of Safari op de iPad de muziek pas start na de eerste tik (dat hoort zo).
+## 2026-12-12 · Leeromgeving en toets: meer ruimte op de telefoon
+
+- **Leeromgeving** (boekje 1 en 2, `app.html`): de groene kop is op de telefoon lager (was 243 px, nu ongeveer 160 px). Er blijft meer scherm over voor de vraag. De regel "Geschiedenis · jaar 3 · mavo" staat alleen nog op iPad en groter.
+- **Oefentoets boekje 2, koppelvraag**: in het keuzemenu staat nu de letter met het begin van de uitleg ("a · Kinderen van zes tot twaalf…"), zodat je op de telefoon niet terug hoeft te scrollen.
+
+Getest: kop op 375 px in boekje 1 en 2; koppelvraag in toets B op 375 en 820 px; de drie checks op 0.
+
+## 2026-12-12 · Boekje 2: vijf nieuwe beelden met bolletjes en 20 punten van een leerling-controle
+
+- **Vijf nieuwe AI-illustraties** (uit de Gemini-omgeving van de docent, gemaakt door de beelden-draad) in de Lesstof: H3 Marshallhulp en loongolf, H4 vergrijzing, herkeuring en hulp van de buren. Elk met drie bolletjes; teksten en nakijkpunten komen van de dia's (H3 dia 23, 24, 50, 51; H4 dia 4, 5, 8, 9, 10, 13). De oude losse foto's uit boekje 1 bij H3 en H4 zijn daardoor vervangen.
+- **Doe-boek H3, vraag 38**: de zevende keuze heette "undefined" en werd fout gerekend. Hersteld (letters lopen nu door tot J).
+- **Leeromgeving op de telefoon** (boekje 1 en 2): Swipe & Scoor past weer in beeld; lange woorden in de tijdlijn breken af; memorykaartjes zijn hoger; de tabs hebben een naam voor de schermlezer; knoppen in het Oefenlab en "Ik wist het" zijn 40 px hoog. Donker: het label "Nog niet goed" is leesbaar.
+- **Examentraining**: de uitleg klopt nu (eerst antwoorden, dan "Toon nakijkpunten"); na het nakijken kun je de keuze niet meer wisselen; vraag 5 vraagt "groter of kleiner", net als de knoppen; rode en groene melding leesbaar in donker.
+- **Overig**: racer-eindscherm "Juiste antwoord:" (boekje 1 en 2); onderzoekspagina: afgeronde stappen leesbaar in donker; doe-boek: smalle invulvelden vallen op de telefoon onder het label; "Kies hoofdstuk" na de quiz; de eerste oefentoets heet nu "Oefentoets A".
+
+Getest: alle acht platen met bolletjes op 375 (donker) en 820 px; doe-boek H3 zonder "undefined"; de drie checks op 0. Niet gedaan (bewust, groter werk): de kop van de leeromgeving blijft op de telefoon staan en neemt veel ruimte; de benzinemeter in de racer is smal op 375 px; de koppelvraag in de toets toont op de telefoon alleen letters in het keuzemenu; "0 van 52 vragen" telt de afgevinkte leerdoelen, niet de quizvragen.
+
 ## 2026-12-12 · SE 3.13: tweede controleronde (niveau van de vragen, oefentoets A per onderwerp)
 
 - **Niveau**: 11 vragen in de vragenbank pasten niet bij hun sterren. Bij 2 sterren pas je nu toe in een situatie (de rente van Lars en Noor, lenen bij een bank of een webwinkel, provisie bij geld wisselen, wie een lening met onderpand heeft). Bij 3 sterren combineer je twee stappen (koopkracht met een fiets die duurder wordt, welke lening Lotte heeft, een spaardeposito voor een reis) of leg je na het indelen één keuze uit (markt, scooter van Ilias, spaarmotief van Teun).
