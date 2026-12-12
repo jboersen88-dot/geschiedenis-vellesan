@@ -173,6 +173,7 @@ De drie speurtochten hebben elk een eigen Cloudflare Worker (codes, pestkaarten,
 | Script | Maakt |
 |---|---|
 | `boekje-2/bouw.py` | `boekje-2/app.html` uit `app.html` en `boekje-2/data-bron.py`. Draai dit na elke wijziging aan `app.html`. |
+| `boekje-2/bouw-racer.py` | `boekje-2/racer.html` uit `racer.html` (het spel) en `boekje-2/data-bron.py` (vragen, begrippen, sorteersets). Draai dit vóór `bouw.py`. |
 | `economie/bouw-pagina.py <map>` | `data.json` voor hoofdstukpagina en leeromgeving van een hoofdstuk zonder lesapp |
 | `economie/maak-lesapp.py` | een lesapp uit `bron/lesapp.json` als er geen oude lesapp is |
 | `economie/bouw-oefen.py <map>` | `oefen.html` en `data.json` (de oefenomgeving) |
