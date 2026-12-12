@@ -182,7 +182,7 @@ function part(q,pi){
     if(P.t==="co")h+='<div class="leg">'+P.u.map(function(t,i){return '<div><b>'+L(i)+'</b> '+esc(t)+'</div>';}).join("")+'</div>';
     else if(P.leg)h+='<p class="hint">'+esc(P.leg)+'</p>';
     h+=P.items.map(function(it,i){var v=a[i],ok=it[1]!=null&&v!=null&&v!==""&&String(v)===String(it[1]),st=it[1]!=null&&v!=null&&v!==""?mark(a,ok):"";
-      return '<div class="row2'+st+'"><label for="'+id+'_'+i+'">'+(P.t==="co"?(i+1)+". ":"")+esc(it[0])+(st?(ok?"  ✓":"  ✗"):"")+'</label><select id="'+id+'_'+i+'" data-sel="'+k+'" data-i="'+i+'"><option value="">–</option>'+opts.map(function(o){return '<option'+(String(v)===String(o)?" selected":"")+'>'+o+'</option>';}).join("")+'</select></div>';}).join("");
+      return '<div class="row2'+st+'"><label for="'+id+'_'+i+'">'+(P.t==="co"?(i+1)+". ":"")+esc(it[0])+(st?(ok?"  ✓":"  ✗"):"")+'</label><select id="'+id+'_'+i+'" data-sel="'+k+'" data-i="'+i+'"><option value="">–</option>'+opts.map(function(o){var jo=P.t==="jo"&&!P.ch;return '<option'+(jo?' value="'+o+'"':"")+(String(v)===String(o)?" selected":"")+'>'+(jo?(P.lab?P.lab[o]:(o==="J"?"Goed":"Fout")):o)+'</option>';}).join("")+'</select></div>';}).join("");
     if(P.items.some(function(it){return it[1]!=null;}))h+=chkBtn(q,pi)+(a._c?score(q,pi):"");}
   else if(P.t==="ke"){
     a=a||{};
