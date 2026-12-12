@@ -745,7 +745,7 @@ document.getElementById("ptsMax").addEventListener("input",gradeIt);
 document.getElementById("mats").innerHTML=Object.keys(MAT).map(function(k){var m=MAT[k];
 return '<div class="mat">📝 '+m[0]+'<div class="row">'+m[1].map(function(l){return '<a target="_blank" rel="noopener" href="'+LNK(l[1])+'">'+l[0]+' ↗</a>';}).join("")+'</div></div>';}).join("");
 
-var FILMS=[{"par": "6.2", "yt": "sJvmzA3Tqw0", "k": "Instructiefilm", "t": "Loonbelasting uitrekenen", "d": "Stap voor stap de belasting in box 1 berekenen.", "lab": "reken", "mode": "box1", "btn": "Oefen: box 1"}, {"par": "6.2", "yt": "w1b6BJ-UwUM", "k": "Introfilm", "t": "Hoe zwaar word je belast?", "d": "De inkomstenbelasting uitgelegd.", "lab": "quiz", "qpar": "6.2", "btn": "Oefen: quiz 6.2"}, {"par": "6.4", "yt": "TXLwNcphxJE", "k": "Introfilm", "t": "Beginselen van belasting heffen", "d": "Draagkracht en profijt: wie betaalt wat?", "lab": "quiz", "qpar": "6.4", "btn": "Oefen: quiz 6.4"}];
+var FILMS=[];
 var ff="alle";
 function renderFilms(){
 document.getElementById("fFilters").innerHTML=["alle"].concat(PARS.map(function(p){return p.id;}).filter(function(id){return FILMS.some(function(f){return f.par===id;});})).map(function(f){return '<button data-ff="'+f+'" class="'+(f===ff?"on":"")+'">'+(f==="alle"?"Alle filmpjes":f+" "+P(f).t)+'</button>';}).join("");
