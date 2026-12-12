@@ -1,3 +1,14 @@
+## 2026-12-12 · Poederrit: nu in echte 3D, met een bredere piste en meer diepte
+
+De docent vond de eerste versie te vlak: hij miste het 3D-effect, de breedte en de diepte. Het beeld is opnieuw gebouwd.
+
+- **Echte 3D** (WebGL, nog steeds zonder bibliotheek): de piste ligt in een dal met oevers en berghellingen, alles in vlakken met licht en schaduw. Bomen, rotsen, schansen, rails, munten, de poort van de berghut en de snowboarder zijn 3D-vormen. Mist in de verte, schaduwen op de sneeuw.
+- **Breder en dieper**: de piste is anderhalf keer zo breed, de bochten zijn ruimer, je kijkt verder vooruit en de camera hangt hoger. De camera kantelt mee in bochten en het beeld wordt wijder bij hoge snelheid (niet bij `prefers-reduced-motion`).
+- De lucht en de verre bergen staan op een tweede doek erachter. Kan een apparaat geen WebGL aan, dan speelt het spel in de oude 2D-tekening.
+- Spelregels, tricks, vragen, opdrachten en opslag zijn niet veranderd. Sturen gaat iets sneller, passend bij de bredere piste.
+
+Getest (Chromium, 375, 820 en 1280 px, licht en donker, geen consolefouten): een hele rit met de testbot, twee berghutten, eindscherm. De drie checks op 0. Niet getest: een echte iPad in Safari, dus ook niet of het daar vloeiend loopt. Hapert het op de iPad, dan graag melden: het aantal bomen en de zichtdiepte kunnen omlaag.
+
 ## 2026-12-12 · Nieuwe game: Poederrit, snowboarden in 3D met herhalingsvragen
 
 De docent vroeg om een snowboardgame met tricks en munten, met tussendoor vragen zoals in de racer. Hij wees een bestaand spel aan als voorbeeld. Dat spel is niet nagemaakt: Poederrit is een eigen spel in hetzelfde genre, met een eigen berg, eigen snowboarder en eigen stijl (de kleuren van de site).
