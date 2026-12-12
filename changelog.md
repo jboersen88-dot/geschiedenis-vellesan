@@ -1,3 +1,16 @@
+## 2026-12-12 · Boekje 2: doe-boek hoofdstuk 4 (nieuw, 25 vragen)
+
+De docent had voor hoofdstuk 4 nog geen doe-boek. Er is er nu een, gemaakt bij zijn 13 dia's: `boekje-2/doeboek.html?h=4`, 25 vragen in 5 blokken (Start, Problemen, Oplossingen, Zelf doen en flexwerk, Afsluiting). Zelfde opzet als H3: combineren, goed of fout, cijfers van de dia lezen, ketens van oorzaak en gevolg, volgorde, open vragen met AI-feedback, exit-ticket en zelfcheck met de vier doelen van dia 2. Alle feiten en cijfers komen van de dia's. Nieuwe opslagsleutel `gv-doeboek-sz-h4`. Het keuzescherm, de leeromgeving en de startpagina tonen nu vier doe-boeken.
+
+Getest: alle vijf blokken op 375 px (licht) en 820 px (donker), geen horizontaal scrollen, geen scriptfouten; de drie checks op 0. Niet getest: AI-feedback. Wat de docent moet controleren: het hele doe-boek H4, het is nieuw en niet van hem.
+
+## 2026-12-12 · Boekje 2: 16 extra oefenvragen voor H3 en H4, oefentoets B aangevuld
+
+- **Vraagbank** (Oefenlab, quiz en games van boekje 2): 8 nieuwe vragen voor H3 en 8 voor H4, vooral situaties ("Mevrouw Smit is in 1968 al twee jaar ziek. Welke wet helpt haar?"). Nu 65 vragen. Uit "alle stukken tekst" en de dia's van de docent.
+- **Oefentoets B**: drie vragen erbij op advies van de controle-agent: personen koppelen aan AOW, WW, WAO en ABW; partijen koppelen aan hun standpunt; een bronvraag over pakketbezorgers (de bron staat er in eigen woorden). Nu 21 vragen, 46 punten, 55 minuten.
+
+Getest: vragencheck op 0 (5160 vragen), beide toetsen doorlopen op 375 en 820 px. Wat de docent moet controleren: de nieuwe vragen.
+
 ## 2026-12-12 · Boekje 2: controle door een agent, 17 verbeteringen verwerkt
 
 Een controle-agent heeft beide oefentoetsen als leerling gemaakt en alles naast het materiaal van de docent gelegd: 98 onderdelen (toets A 25, toets B 18, doe-boek H3 43, 9 bolletjes en 3 slotvragen). Geen foute antwoordsleutels gevonden. Wel verbeterpunten, die zijn verwerkt:
@@ -35,7 +48,7 @@ Joost: van het tweede boekje (Sociale zekerheid en verzorgingsstaat) stond nog w
 - **Dia's hoofdstuk 3** (65 dia's) en **hoofdstuk 4** (13 dia's), met klikstappen, in de leeromgeving en in de presenteermodus (`presenteer.html?b=2&h=H3` en `H4`). Mappen `slides/SZ3` en `slides/SZ4`.
 - **Doe-boek hoofdstuk 3** online (`boekje-2/doeboek.html?h=3`): 43 vragen in 7 blokken, uit het doe-boek en het antwoordenblad van de docent, met controle en AI-feedback.
 - **Oefentoets A** (`boekje-2/toets.html?t=a`): de oefentoets H1 t/m H4 van de docent, 25 vragen, 55 punten, 60 minuten, met de antwoorden uit zijn bespreking.
-- **Oefentoets B** (`?t=b`): 18 andere vragen bij dezelfde stof, 38 punten, 45 minuten. Door Claude geschreven uit de lesstof van de docent. Er staat bij dat de docent deze nog niet heeft gecontroleerd.
+- **Oefentoets B** (`?t=b`): 21 andere vragen bij dezelfde stof, 46 punten, 55 minuten (eerst 18 vragen; later op de dag aangevuld). Door Claude geschreven uit de lesstof van de docent. Er staat bij dat de docent deze nog niet heeft gecontroleerd.
 - De toets: één vraag tegelijk, klok die doorloopt na herladen, overzicht, inleveren, cijfer, punten per deel (keuze, invul, open), per vraag "Juiste antwoord:" en uitleg. Open vragen: AI-nakijker (lesstof SZ) vinkt de nakijkpunten aan, de leerling kan dat aanpassen. Zonder AI: zelf nakijken.
 - Startpagina van boekje 2 en het tabblad Oefentoetsen wijzen nu naar de toetsen. De melding "nog in opbouw" is weg.
 
