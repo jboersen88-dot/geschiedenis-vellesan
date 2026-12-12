@@ -318,7 +318,7 @@ if RC:
         v = k + D(rnd.randint(20, 400)) / 100
         d = D(rnd.choice(range(40, 155, 5))) / 100
         kw, dv = (v - k) * a, d * a
-        return dict(vraag="%s koopt %d aandelen voor %s per aandeel. %s krijgt %s dividend per aandeel. Daarna verkoopt %s ze voor %s per aandeel. Hoeveel verdient %s in totaal?" % (n, a, euro(k), Hij, euro(d), hij, euro(v), hij),
+        return dict(vraag="%s koopt %d aandelen voor %s per aandeel. %s krijgt %s dividend per aandeel. Daarna verkoopt %s ze voor %s per aandeel. Hoeveel verdient %s in totaal aan koerswinst en dividend?" % (n, a, euro(k), Hij, euro(d), hij, euro(v), hij),
                     goed=kw + dv, fout=[kw, (v - k) + d, kw + d],
                     denk=["Je vergat het dividend.", "Je vergat keer %d aandelen." % a, "Het dividend krijgt %s per aandeel. Doe dividend × %d." % (hij, a)],
                     uitleg="Koerswinst: (%s − %s) × %d = %s. Dividend: %d × %s = %s, samen %s." % (getal(v), getal(k), a, euro(kw), a, getal(d), euro(dv), euro(kw + dv)),
