@@ -441,6 +441,52 @@ nav.tabs button:active{transform:scale(.97)}
 .home-link{color:rgba(255,255,255,.85);text-decoration:none;font-size:13px;font-weight:700;display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border-radius:10px;border:1px solid rgba(255,255,255,.22);min-height:40px;display:inline-flex;align-items:center}
 .home-link:hover{background:rgba(255,255,255,.12);color:#fff}
 @media (prefers-reduced-motion:reduce){*,*:before,*:after{transition-duration:.01ms!important;animation-duration:.01ms!important}}
+/* ---------- huisstijl van de site: kop, tabbladen en oefenlab zoals de oefenomgeving van economie ---------- */
+html,body{height:auto}
+.app{height:auto;min-height:0;max-width:none;padding:0;display:block}
+main{overflow:visible;max-width:1180px;margin:0 auto;padding:22px max(16px,env(safe-area-inset-left,0px)) 64px}
+.owrap{max-width:1180px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-left,0px))}
+.onav{background:#123a30;padding-top:env(safe-area-inset-top,0px)}
+.onav .owrap{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:60px}
+.onav .brand{font:700 19px Fraunces,Georgia,serif;color:#f3efe0;text-decoration:none;white-space:nowrap}.onav .brand span{color:var(--coral)}
+.onav .home-link{color:#f3efe0}
+.top{background:color-mix(in srgb,var(--line) 38%,var(--bg));color:var(--ink);border-radius:0;padding:0;display:block;box-shadow:none;overflow:visible;position:static}
+.top:after{display:none}
+.ohero{display:flex;align-items:center;gap:14px 28px;flex-wrap:wrap;padding-top:24px;padding-bottom:22px}
+.top .ttl{flex:1 1 320px}
+.top .ttl small{display:block;color:var(--berry-t);opacity:1;font-size:12.5px;font-weight:800;letter-spacing:.1em}
+.top .ttl b{font-size:clamp(26px,3.8vw,42px);font-weight:700;line-height:1.06;color:var(--ink);margin-top:6px}
+.top .prog{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:10px 16px 10px 10px;color:var(--ink);font-size:14px;opacity:1}
+.top .ring{width:50px;height:50px;background:conic-gradient(var(--berry) calc(var(--v)*1%),color-mix(in srgb,var(--line) 70%,transparent) 0)}
+.top .ring span{width:40px;height:40px;background:var(--card);color:var(--ink);font-size:12px}
+.otabs{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:10px 0}
+.otabs nav.tabs{background:none;border:0;padding:0;gap:8px;flex-wrap:nowrap}
+.otabs nav.tabs button{flex:1 1 0;min-width:0;justify-content:flex-start;gap:10px;color:var(--ink);border-radius:16px;border:1.5px solid var(--line);background:var(--card);padding:7px 12px 7px 7px;font-size:15px;font-weight:800;box-shadow:none;transition:border-color .16s,background .16s,transform .16s var(--ease-out)}
+.otabs nav.tabs button .i{width:36px;height:36px;padding:8px;border-radius:11px;background:var(--berry-soft);color:var(--berry-t)}
+.otabs nav.tabs button span{overflow:hidden;text-overflow:ellipsis}
+.otabs nav.tabs button:hover{border-color:var(--berry);background:var(--card);color:var(--ink)}
+.otabs nav.tabs button[aria-selected=true]{background:var(--berry);border-color:var(--berry);color:#fff;box-shadow:none}
+.otabs nav.tabs button[aria-selected=true] .i{background:rgba(255,255,255,.2);color:#fff}
+@media (min-width:561px) and (max-width:900px){.otabs nav.tabs{gap:6px}.otabs nav.tabs button{flex:1 1 auto;justify-content:center;padding:12px 6px;font-size:14px}}
+@media (max-width:560px){.otabs{padding:8px 0}.otabs nav.tabs{gap:6px}.otabs nav.tabs button{justify-content:center;padding:4px;min-height:48px}
+  .otabs nav.tabs button .i{width:34px;height:34px}.ohero{padding-top:18px;padding-bottom:16px;gap:12px}.top .prog{padding:6px 12px 6px 6px}}
+.blob,.coins{display:none}
+/* oefenlab: eerst een keuzemenu met tegels, daarna een smalle balk met "Alle oefeningen" */
+#lab>.card{background:transparent;border:0;box-shadow:none;padding-left:0;padding-right:0;padding-top:0}
+#lab>.card>.row h2{font-size:clamp(28px,4.2vw,46px);line-height:1.04;margin-top:8px}
+.olabtx{max-width:640px;color:var(--muted);font-size:16px;margin:-4px 0 18px}
+.olab{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
+.otile{display:flex;flex-direction:column;align-items:flex-start;gap:6px;text-align:left;padding:20px 20px 18px;border:1.5px solid var(--line);border-top:6px solid var(--c);border-radius:22px;background:var(--card);color:var(--ink);box-shadow:var(--shadow);font:inherit;cursor:pointer;transition:border-color .16s,transform .16s var(--ease-out)}
+.otile:hover{border-color:var(--c)}.otile:active{transform:scale(.98)}
+.otile .ok{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--c)}
+.otile h3{font-size:24px;margin:0}.otile p{margin:0 0 8px;color:var(--muted);font-size:15px;flex:1}
+.otile .ogo{font-weight:800;color:var(--c)}
+@media (max-width:560px){.olab{grid-template-columns:1fr 1fr;gap:10px}.otile{padding:14px 14px 12px;border-radius:18px}.otile h3{font-size:19px}.otile p{font-size:13.5px}}
+.banner .cap b{display:none}
+#labNav[hidden]{display:none}#labNav button[aria-selected=false]:not(.oall){display:none}#labNav .oall{font-weight:800;border-color:var(--ink)}
+/* lesstof: grotere kop, rustige kaart */
+#lTitle{font-size:clamp(24px,3.4vw,34px);line-height:1.08}
+@media (prefers-reduced-motion:reduce){.otile,.otabs nav.tabs button{transition:none}}
 
 /* ---------- HTML-presentatie (dia-viewer) ---------- */
 .sdeck{position:relative;border-radius:16px;overflow:hidden;background:#0f2c25;outline:none;user-select:none;-webkit-user-select:none}
@@ -538,10 +584,12 @@ button[data-tab=films]{display:none!important}
 </head>
 <body>
 <div class="app">
-  <div class="top">
-    <div class="badge">GS</div>
+  <header class="onav"><div class="owrap"><a class="brand" href="../index.html" aria-label="Meneer Boersen, naar de startpagina"><b>Meneer <span>Boersen</span></b></a><a class="home-link" href="index.html">← Overzicht</a></div></header>
+  <div class="top"><div class="owrap ohero">
     <div class="ttl"><small>Geschiedenis · jaar 3 · mavo · boekje 2</small><b>Sociale zekerheid en verzorgingsstaat</b></div>
-    <a class="home-link" href="index.html">← Overzicht</a><div class="prog"><div class="ring" id="ring"><span id="ringTxt">0%</span></div><div>jouw voortgang<br><b id="progTxt" style="font-weight:800">0 vragen</b></div></div>
+    <div class="prog"><div class="ring" id="ring"><span id="ringTxt">0%</span></div><div>jouw voortgang<br><b id="progTxt" style="font-weight:800">0 vragen</b></div></div>
+  </div></div>
+  <div class="otabs"><div class="owrap">
     <nav class="tabs" role="tablist">
       <button role="tab" data-tab="start" aria-selected="true"><svg class="i" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg><span>Start</span></button>
       <button role="tab" data-tab="les" aria-selected="false"><svg class="i" viewBox="0 0 24 24"><path d="M2 4h7a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H2z"/><path d="M22 4h-7a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h8z"/></svg><span>Lesstof</span></button>
@@ -550,7 +598,7 @@ button[data-tab=films]{display:none!important}
       <button role="tab" data-tab="oefen" aria-selected="false"><svg class="i" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6"/><path d="M9 12h6"/><path d="M9 16h3"/></svg><span>Oefenmateriaal</span></button>
       <button role="tab" data-tab="films" aria-selected="false"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m10 8 6 4-6 4z"/></svg><span>Filmpjes</span></button>
     </nav>
-  </div>
+  </div></div>
 
   <main id="main">
     <!-- START -->
@@ -633,7 +681,8 @@ button[data-tab=films]{display:none!important}
     <section class="panel" id="lab" hidden>
       <div class="card pad">
         <div class="row" style="justify-content:space-between;margin-bottom:12px"><div><div class="eyebrow">Oefenlab</div><h2>Oefen zo vaak als je wilt</h2></div></div>
-        <div class="sub" role="tablist" id="labNav">
+        <div class="sub" role="tablist" id="labNav" hidden>
+          <button data-lab="" aria-selected="false" class="oall">← Alle oefeningen</button>
           <button data-lab="begrippen" aria-selected="false">Flash cards</button>
 <button data-lab="leguit" aria-selected="false">🤖 Leg uit</button>
           <button data-lab="tijd" aria-selected="false">🕰️ Tijdlijn</button>
@@ -641,7 +690,7 @@ button[data-tab=films]{display:none!important}
           <button data-lab="quiz" aria-selected="false">⚡ Quiz</button>
           <button data-lab="games" aria-selected="false">🎮 Games</button>
         </div>
-        <p class="muted labhint" id="labHint" style="text-align:center;margin:26px 0 14px">Kies hierboven wat je wilt oefenen.</p>
+        <div id="labHint"><p class="olabtx">Kies wat je wilt oefenen. Begin met de begrippen.</p><div class="olab"><button class="otile" data-golab="begrippen" style="--c:var(--p1)"><span class="ok">Begrippen</span><h3>Flash cards</h3><p>Draai de kaarten om en leer de begrippen.</p><span class="ogo">Start →</span></button><button class="otile" data-golab="leguit" style="--c:var(--p2)"><span class="ok">Met de AI</span><h3>Leg uit</h3><p>Leg een begrip uit in je eigen woorden. Je krijgt feedback.</p><span class="ogo">Start →</span></button><button class="otile" data-golab="tijd" style="--c:var(--p3)"><span class="ok">Volgorde</span><h3>Tijdlijn</h3><p>Zet de gebeurtenissen van vroeg naar laat.</p><span class="ogo">Start →</span></button><button class="otile" data-golab="oorzaak" style="--c:var(--p4)"><span class="ok">Verbanden</span><h3>Oorzaak en gevolg</h3><p>Zoek bij elke oorzaak het goede gevolg.</p><span class="ogo">Start →</span></button><button class="otile" data-golab="quiz" style="--c:var(--p1)"><span class="ok">Vragen</span><h3>Quiz</h3><p>Meerkeuzevragen per hoofdstuk, direct nagekeken.</p><span class="ogo">Start →</span></button><button class="otile" data-golab="games" style="--c:var(--p2)"><span class="ok">Spelen</span><h3>Games</h3><p>Oefen de stof met een spel.</p><span class="ogo">Start →</span></button></div></div>
         <div class="lab" id="lab-begrippen" hidden>
           <div class="filters" id="cardFilters"></div>
           <div class="cgrid" id="cardGrid"></div>
@@ -748,7 +797,7 @@ var tabs=document.querySelectorAll("nav.tabs button"),main=document.getElementBy
 function show(name){
   tabs.forEach(function(b){b.setAttribute("aria-selected",b.dataset.tab===(name==="maat"?"toets":name)?"true":"false");});
   document.querySelectorAll(".panel").forEach(function(p){p.hidden=p.id!==name;});
-  main.scrollTop=0;
+  main.scrollTop=0;var tp=document.querySelector(".top");if(tp&&window.scrollY>tp.offsetTop+tp.offsetHeight)window.scrollTo(0,tp.offsetTop+tp.offsetHeight);
   if(name!=="lab"&&SW)gamesHome();
   if(name==="lab")showLab("");
   if(name==="les")loadLes();
@@ -1015,7 +1064,7 @@ renderFilms();
 function showLab(name){
   document.querySelectorAll("#labNav button").forEach(function(b){b.setAttribute("aria-selected",b.dataset.lab===name?"true":"false");});
   document.querySelectorAll(".lab").forEach(function(l){l.hidden=l.id!=="lab-"+name;});
-  document.getElementById("labHint").hidden=!!name;
+  document.getElementById("labHint").hidden=!!name;document.getElementById("labNav").hidden=!name;
   if(name!=="games"&&SW)gamesHome();
 }
 document.getElementById("labNav").addEventListener("click",function(e){var b=e.target.closest("[data-lab]");if(b)showLab(b.dataset.lab);});
