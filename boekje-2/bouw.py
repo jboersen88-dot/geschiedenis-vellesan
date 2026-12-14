@@ -74,12 +74,19 @@ s = s.replace("De industriële samenleving", "Sociale zekerheid en verzorgingsst
 s = re.sub(r"background-image:url\(https://drive\.google\.com/thumbnail\?id=[^)]*\)", "background-image:url(../img/flow/arbeidsbeurs.jpg)", s, count=1)
 s = s.replace('href="boekje-1.html"', 'href="index.html"')
 
-# oefentoetsen van boekje 1 vervangen door de examentraining van boekje 2
-s = re.sub(r'<div class="row"><a class="btn" href="toets\.html\?t=t1">H1 \+ H2</a><a class="btn" href="toets\.html\?t=t2">H3 \+ H4</a><a class="btn" href="toets\.html\?t=t3">H1 t/m H4</a></div>',
-           '<div class="row"><a class="btn" href="toets.html?t=a">Oefentoets A · H1 t/m H4</a><a class="btn" href="toets.html?t=b">Oefentoets B · andere vragen</a><a class="btn ghost" href="examentraining.html">Examentraining</a><a class="btn ghost" href="onderzoek.html">Kijkwijzer en onderzoek</a></div>', s)
-s = s.replace("Maak de toets hier, met klok en automatisch nakijken", "Twee oefentoetsen met klok, plus de examentraining")
-s = s.replace("Maak de toets zonder boek en zonder hulp. Meerkeuze wordt direct nagekeken, bij de open vragen krijg je feedback van de AI-nakijker. Werkt ook op de iPad.",
-              "Maak de toets zonder boek. Keuzevragen worden direct nagekeken. Bij open vragen krijg je feedback van de AI-nakijker, of je kijkt zelf na met de nakijkpunten. Daarna: de examentraining met 11 vragen met bronnen.")
+# oefentoetsen van boekje 1 vervangen door die van boekje 2 plus de examentraining (kaarten zoals in de oefenomgeving van economie)
+def tkaart(href, img, ey, t, meta, go="Maak de toets"):
+    return ('        <a class="tcard" href="%s"><span class="timg"><img src="%s" alt="" loading="lazy"></span><span class="tbody"><span class="eyebrow">%s</span><b>%s</b><span class="tmeta">%s</span><span class="tgo">%s <svg class="i" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span></span></a>\n'
+            % (href, img, ey, t, meta, go))
+s, n_t = re.subn(r'      <div class="tgrid">\n.*?      </div>\n', lambda m: '      <div class="tgrid">\n'
+           + tkaart("toets.html?t=a", "img/flow/sz-toets-bureau.jpg", "Oefentoets A", "H1 t/m H4", "25 vragen · 60 minuten")
+           + tkaart("toets.html?t=b", "img/flow/sz-loongolf-s.webp", "Oefentoets B", "Andere vragen, met een bron", "21 vragen · 55 minuten")
+           + tkaart("examentraining.html", "img/flow/sz-aow-1957.jpg", "Examentraining", "Vragen met bronnen", "11 vragen · één vraag tegelijk", "Begin")
+           + '      </div>\n', s, flags=re.S)
+assert n_t == 1
+s = s.replace("<h2>Test jezelf met de klok</h2>", "<h2>Twee oefentoetsen en de examentraining</h2>")
+s = s.replace("Maak de toets zonder boek en zonder hulp. Keuzevragen worden direct nagekeken. Bij open vragen kijkt de AI mee.",
+              "Maak de toets zonder boek. Keuzevragen worden direct nagekeken. Bij open vragen kijkt de AI mee, of je kijkt zelf na.")
 
 # games die alleen boekje 1-vragen hebben weglaten; kaart en beeldquiz passen bij H2
 s = re.sub(r'<a class="gtile" href="nakijken\.html".*?</a>', "", s, flags=re.S)

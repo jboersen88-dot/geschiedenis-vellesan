@@ -1,3 +1,13 @@
+## 2026-12-14 · Geschiedenis boekje 1 en 2: tabblad Oefentoetsen in de huisstijl
+
+Vraag van Joost bij `boekje-2/app.html#toets`: "hier zit nog de google opmaak". Het tabblad was nog een witte kaart met een rij rode knoppen, zoals in de oude lesapps.
+- Nu zoals de oefentoetsen in de oefenomgeving van economie: grote kop op de achtergrond, en per toets een kaart met een AI-illustratie, de naam, het aantal vragen en de tijd, en een knop "Maak de toets".
+- Gewijzigd in `app.html` (bron, boekje 1: drie kaarten H1 en H2, H3 en H4, H1 t/m H4) en in `boekje-2/bouw.py` (Oefentoets A, Oefentoets B en de examentraining). `boekje-2/app.html` opnieuw gebouwd.
+- "Kijkwijzer en onderzoek" staat niet meer bij de oefentoetsen: het staat al bij Oefenmateriaal (niets dubbel).
+- Beelden: bestaande AI-illustraties uit `img/flow/`, met de regel "Beelden: AI-illustraties." eronder.
+- Getest: Playwright op 375 en 820 px, licht en donker, boekje 1 en 2: geen consolefouten, geen horizontaal scrollen, kaarten even hoog. vragencheck, linkcheck en a11ycheck op 0.
+- Niet veranderd: de rest van de leeromgeving (kop met tabbladen, Lesstof, Oefenlab). De aantallen vragen en minuten van toets A en B staan vast in `bouw.py`; pas die aan als de toets verandert.
+
 ## 2026-12-12 · H3 (3 mavo): acht onderwerpen erbij in de toets op maat
 
 Vraag van Joost: "zijn dit bij jaar 3 de enige onderwerpen? volgens mij mis ik er nog wat". Vergeleken met de PowerPoints van H3. Er kwamen acht onderwerpen bij, elk met vragen op 1, 2 en 3 sterren (nieuw bestand `economie/j3h3/bron/vb35.py`):
