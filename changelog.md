@@ -1,3 +1,15 @@
+## 2026-12-14 · Geschiedenis boekje 1 en 2: kop, tabbladen en Oefenlab in de huisstijl
+
+Vervolg op de oefentoetsen (zelfde dag): de rest van de leeromgeving had nog de opmaak van de oude lesapps (groen blok met badge "GS" en een balk met witte tabbladen).
+- Kop zoals de oefenomgeving van economie: donkergroene balk met "Meneer Boersen" (naar de startpagina) en "← Overzicht", daaronder een lichte band met titel en voortgang.
+- Tabbladen: losse knoppen met icoon, de gekozen in koraalrood; de balk blijft bovenaan staan tijdens het scrollen. De pagina scrolt nu zelf (niet meer een vak binnen het scherm). Bij een ander tabblad springt de pagina terug naar de tabbladen.
+- Oefenlab: eerst een keuzemenu met zes tegels (één ding tegelijk). Na het kiezen alleen "← Alle oefeningen" en de naam van de oefening, in plaats van een rij van zes knoppen.
+- Startpagina: de roze cirkel in de intro is weg, en de titel op de grote foto ook (die stond al in de kop).
+- Lesstof: grotere titel; verder gelijk.
+- Alles in `app.html` (bron); `boekje-2/bouw.py` zet het merk naar `../index.html`. `boekje-2/app.html` opnieuw gebouwd. Geen opslagsleutels of deep links veranderd.
+- Getest: Playwright, boekje 1 en 2, tabbladen Start, H1, Oefenlab (tegels en terug), Oefentoetsen, Oefenmateriaal, op 375, 820 en 1280 px, licht en donker: geen JS-fouten, geen horizontaal scrollen. vragencheck, linkcheck en a11ycheck op 0.
+- Niet getest: op een echte iPad in Safari (sticky balk met vervaging). De bannerfoto van boekje 1 komt van Drive en was in de testomgeving niet te laden.
+
 ## 2026-12-14 · Geschiedenis boekje 1 en 2: tabblad Oefentoetsen in de huisstijl
 
 Vraag van Joost bij `boekje-2/app.html#toets`: "hier zit nog de google opmaak". Het tabblad was nog een witte kaart met een rij rode knoppen, zoals in de oude lesapps.
