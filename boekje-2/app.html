@@ -239,7 +239,7 @@ code,.calc{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14px}
 }
 
 /* ---------- toets ---------- */
-.tgrid{display:grid;grid-template-columns:1.25fr 1fr;gap:16px;align-items:start}
+.tgrid{display:grid;align-items:stretch;grid-template-columns:1.25fr 1fr;gap:16px;align-items:start}
 .timer{display:flex;align-items:center;gap:16px}
 .clock{--v:100;width:110px;height:110px;border-radius:50%;background:conic-gradient(var(--berry) calc(var(--v)*1%),#efe6db 0);display:grid;place-items:center;flex:none}
 .clock span{width:90px;height:90px;border-radius:50%;background:var(--paper);display:grid;place-items:center;font-weight:800;font-size:22px;color:var(--plum-t);font-variant-numeric:tabular-nums}
@@ -477,6 +477,22 @@ nav.tabs button:active{transform:scale(.97)}
 @media (prefers-reduced-motion:reduce){.deck-stage img{transition:opacity .01ms}}
 #lViewer{aspect-ratio:auto;background:transparent;overflow:hidden;min-width:0;max-width:100%}
 .les>*{min-width:0}.sdeck{min-width:0;max-width:100%}
+/* ---------- oefentoetsen: kaarten zoals in de oefenomgeving van economie ---------- */
+.tkop{margin:14px 0 18px}.tkop h2{font-size:clamp(28px,4.2vw,46px);line-height:1.04;margin:8px 0 10px}.tkop p{max-width:640px;margin:0;font-size:16px}
+.tgrid{display:grid;align-items:stretch;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px}
+.tcard{display:flex;flex-direction:column;border:1.5px solid var(--line);border-radius:22px;background:var(--card);color:var(--ink);text-decoration:none;overflow:hidden;box-shadow:var(--shadow);transition:border-color .16s,transform .16s var(--ease-out)}
+.tcard:hover{border-color:var(--berry)}.tcard:active{transform:scale(.98)}
+.timg{display:block;aspect-ratio:16/9;flex:none;overflow:hidden;background:var(--s1)}
+.timg img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease-out)}
+@media (hover:hover){.tcard:hover .timg img{transform:scale(1.05)}}
+.tbody{display:flex;flex-direction:column;gap:6px;padding:16px 18px 18px;flex:1}
+.tbody b{font:700 23px/1.12 Fraunces,Georgia,serif;letter-spacing:-.015em}
+.tmeta{color:var(--muted);font-size:14px;flex:1}
+.tgo{display:inline-flex;align-items:center;gap:6px;align-self:flex-start;margin-top:8px;padding:10px 16px;border-radius:999px;background:var(--berry);color:#fff;font-weight:700;font-size:14.5px}
+.tgo .i{width:16px;height:16px}
+.tnoot{font-size:13px;margin:14px 0 0}
+@media (max-width:560px){.timg{aspect-ratio:2/1}.tbody b{font-size:21px}}
+@media (prefers-reduced-motion:reduce){.tcard,.timg img{transition:none}.tcard:hover .timg img{transform:none}}
 /* ---------- toets op maat ---------- */
 .maatcard{margin-top:16px;background:linear-gradient(135deg,var(--card),var(--g1))}
 .maatcard[hidden]{display:none}
@@ -667,12 +683,17 @@ button[data-tab=films]{display:none!important}
 
     <!-- TOETS -->
     <section class="panel" id="toets" hidden>
-      <div class="card pad" style="margin-bottom:16px;background:linear-gradient(135deg,var(--card),var(--g1))">
-        <div class="eyebrow">Oefentoetsen</div><h2>Twee oefentoetsen met klok, plus de examentraining</h2>
-        <p class="muted" style="margin:2px 0 12px;font-size:14px;max-width:700px">Maak de toets zonder boek. Keuzevragen worden direct nagekeken. Bij open vragen krijg je feedback van de AI-nakijker, of je kijkt zelf na met de nakijkpunten. Daarna: de examentraining met 11 vragen met bronnen.</p>
-        <div class="row"><a class="btn" href="toets.html?t=a">Oefentoets A · H1 t/m H4</a><a class="btn" href="toets.html?t=b">Oefentoets B · andere vragen</a><a class="btn ghost" href="examentraining.html">Examentraining</a><a class="btn ghost" href="onderzoek.html">Kijkwijzer en onderzoek</a></div>
-        <p class="muted" style="margin:12px 0 0;font-size:13px" id="pdfLinks" hidden></p>
+      <div class="tkop">
+        <div class="eyebrow">Oefentoetsen</div><h2>Twee oefentoetsen en de examentraining</h2>
+        <p class="muted">Maak de toets zonder boek. Keuzevragen worden direct nagekeken. Bij open vragen kijkt de AI mee, of je kijkt zelf na.</p>
       </div>
+      <div class="tgrid">
+        <a class="tcard" href="toets.html?t=a"><span class="timg"><img src="../img/flow/sz-toets-bureau.jpg" alt="" loading="lazy"></span><span class="tbody"><span class="eyebrow">Oefentoets A</span><b>H1 t/m H4</b><span class="tmeta">25 vragen · 60 minuten</span><span class="tgo">Maak de toets <svg class="i" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span></span></a>
+        <a class="tcard" href="toets.html?t=b"><span class="timg"><img src="../img/flow/sz-loongolf-s.webp" alt="" loading="lazy"></span><span class="tbody"><span class="eyebrow">Oefentoets B</span><b>Andere vragen, met een bron</b><span class="tmeta">21 vragen · 55 minuten</span><span class="tgo">Maak de toets <svg class="i" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span></span></a>
+        <a class="tcard" href="examentraining.html"><span class="timg"><img src="../img/flow/sz-aow-1957.jpg" alt="" loading="lazy"></span><span class="tbody"><span class="eyebrow">Examentraining</span><b>Vragen met bronnen</b><span class="tmeta">11 vragen · één vraag tegelijk</span><span class="tgo">Begin <svg class="i" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span></span></a>
+      </div>
+      <p class="muted tnoot" id="pdfLinks" hidden></p>
+      <p class="muted tnoot">Beelden: AI-illustraties.</p>
       <div class="card pad maatcard" id="maatCard" hidden>
         <div class="eyebrow">Toets op maat</div><h2>Maak je eigen oefentoets</h2>
         <p class="muted" style="margin:2px 0 0;font-size:14px;max-width:760px">Kies de onderwerpen waar je op wilt oefenen. De AI maakt daar nieuwe vragen over, gebaseerd op de lesstof, en kijkt je antwoorden na. Elke toets is anders.</p>
