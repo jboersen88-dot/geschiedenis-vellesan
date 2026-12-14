@@ -73,6 +73,8 @@ s = re.sub(r"Alles voor het boekje De industriële samenleving op één plek:[^<
 s = s.replace("De industriële samenleving", "Sociale zekerheid en verzorgingsstaat")
 s = re.sub(r"background-image:url\(https://drive\.google\.com/thumbnail\?id=[^)]*\)", "background-image:url(../img/flow/arbeidsbeurs.jpg)", s, count=1)
 s = s.replace('href="boekje-1.html"', 'href="index.html"')
+assert s.count('<a class="brand" href="index.html"') == 1
+s = s.replace('<a class="brand" href="index.html"', '<a class="brand" href="../index.html"')  # merk naar de startpagina van de site
 
 # oefentoetsen van boekje 1 vervangen door die van boekje 2 plus de examentraining (kaarten zoals in de oefenomgeving van economie)
 def tkaart(href, img, ey, t, meta, go="Maak de toets"):
