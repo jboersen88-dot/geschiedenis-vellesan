@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Poederrit · snowboarden en je stof herhalen</title>
-<meta name="description" content="Poederrit: snowboard de berg af, doe tricks, pak munten en herhaal je stof bij elke berghut.">
+<meta name="description" content="Poederrit: snowboard de berg af, doe tricks, pak munten en herhaal je stof: na elke minuut snowboarden een paar vragen.">
 <meta name="theme-color" content="#1f5f4e">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <noscript><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"></noscript>
-<link rel="stylesheet" href="spel.css?v=20261212j">
+<link rel="stylesheet" href="spel.css?v=20261214a">
 </head>
 <body>
 
@@ -71,7 +71,7 @@
     <a class="terug" href="../index.html" data-terug data-terug-tx="← Terug naar de les">← Terug naar de lessite</a>
     <p class="boven">Snowboardgame</p>
     <h1>Poederrit</h1>
-    <p class="intro">Rijd de berg af. Doe tricks. Herhaal je stof bij elke berghut.</p>
+    <p class="intro">Rijd de berg af. Doe tricks. Na elke minuut krijg je een paar vragen.</p>
     <h2 class="klein">Kies je stof</h2>
     <div id="stofLijst" class="stoflijst"></div>
     <p id="stofFout" class="melding" hidden></p>
@@ -113,7 +113,7 @@
         <li>Land op een rail, box of de kabel van de skilift en glij. <b>Links/Rechts</b> wisselt, <b>Indy</b> en <b>Method</b> zijn nose en tail press.</li>
         <li><b>Flip</b> op de grond: butter. Je combo blijft dan staan.</li>
         <li>Land je na een 180, dan rijd je <b>switch</b> (andersom). Tricks tellen dan extra.</li>
-        <li>Je <b>energie</b> loopt leeg. Munten en de berghut vullen haar bij.</li>
+        <li>Je <b>energie</b> loopt leeg. Munten, de berghut en goede antwoorden vullen haar bij.</li>
       </ul>
     </div>
     <div id="pTricks" role="tabpanel" aria-labelledby="tabTricks" hidden>
@@ -136,7 +136,7 @@
     <div class="schakels">
       <label class="schakel"><input type="checkbox" id="sMuziek"> Muziek</label>
       <label class="schakel"><input type="checkbox" id="sGeluid"> Geluidjes</label>
-      <label class="schakel"><input type="checkbox" id="sVragen"> Vragen in de berghut</label>
+      <label class="schakel"><input type="checkbox" id="sVragen"> Vragen na elke minuut</label>
     </div>
   </div>
 </main>
@@ -187,8 +187,8 @@
 </main>
 
 <noscript><p style="padding:24px;font-family:sans-serif">Dit spel heeft JavaScript nodig.</p></noscript>
-<script src="vragen/sets.js?v=20261212j"></script>
-<script src="spel.js?v=20261212j"></script>
+<script src="vragen/sets.js?v=20261214a"></script>
+<script src="spel.js?v=20261214a"></script>
 <script src="../terug.js"></script>
 </body>
 </html>
