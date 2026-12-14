@@ -1,3 +1,12 @@
+## 2026-12-14 · Poederrit: vragen weer aan, na elke minuut snowboarden
+
+- **Wat**: de docent wil de vragen terug: één minuut snowboarden, dan een vragenronde (3 vragen), dan weer een minuut. Boven de energiebalk staat "vragen over 0:45". Na de ronde begint de minuut opnieuw.
+- **Hoe**: een klok in `spel.vraagKlok` (`INST.vraagElke = 60`). De vragen komen pas als je op de grond rijdt, niet midden in een sprong of op een rail. Pauze en vragen tellen niet mee. De berghutten onderweg geven nu altijd 50% energie.
+- **Standaard aan**: `data.vragen` staat weer op `true`. Sinds 12 december is `vragen: false` op apparaten opgeslagen zonder dat leerlingen dat zelf kozen; die oude waarde telt niet meer. Alleen wie de schakelaar ("Vragen na elke minuut") zelf omzet, houdt zijn keuze (nieuw veld `vragenZelf` in `gv-snowboard-v1`).
+- Teksten op het startscherm aangepast. Versie `?v=20261214a`.
+
+Getest (Chromium, iPad-emulatie): oude opslag met `vragen: false` geeft toch vragen; na een minuut verschijnt de vragenronde, na 3 vragen rijd je verder en staat de klok weer op 1:00; geen consolefouten; de drie checks op 0. Niet getest op een echte iPad.
+
 ## 2026-12-14 · Geschiedenis boekje 1 en 2: tabblad Oefentoetsen in de huisstijl
 
 Vraag van Joost bij `boekje-2/app.html#toets`: "hier zit nog de google opmaak". Het tabblad was nog een witte kaart met een rij rode knoppen, zoals in de oude lesapps.
