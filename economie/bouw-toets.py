@@ -111,6 +111,8 @@ CONFIG["j3se78"] = dict(titel="Oefen-SE · Economie jaar 3 mavo · H7 en H8", ke
 CONFIG["j3se56"]["bank"] = dict(maps=["j3h5", "j3h6"], terug2=("../h.html?p=jaar-3%2Fmavo%2Fse-3-h5-h6#oefenen", "Terug naar SE 3.21"))
 for _m in ("j3h5", "j3h6"):
     CONFIG[_m]["bank"] = dict(maps=[_m], terug2=("../h.html?p=jaar-3%2Fmavo%2Fse-3-h5-h6#oefenen", "Terug naar SE 3.21"))
+# SE 3.22 (15 dec 2026): toets op maat uit de vragenbank van 3 mavo H8; de vragenbanken van 4 mavo H7 en H8 volgen.
+CONFIG["j3h8"]["bank"] = dict(maps=["j3h8"], terug2=("../h.html?p=jaar-3%2Fmavo%2Fse4-h7-h8#oefenen", "Terug naar SE 3.22"))
 CONFIG["se34"] = dict(titel="Oefen-SE · Economie jaar 4 mavo · H3 en H4", key="eco-se34-toets-v1", bron="se34/bron", data="se34/bron/toetsen.json",
                       lab="../h.html?p=jaar-4%2Fse4#oefenen", opg="Opgave", rek="Opgaven", terug=("../h.html?p=jaar-4%2Fse4", "Terug naar het SE"))
 

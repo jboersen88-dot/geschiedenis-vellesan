@@ -1,3 +1,11 @@
+## 2026-12-15 · SE 3.22: toets op maat voor 3 mavo H8
+
+- **Wat**: op de oefenpagina van SE 3.22 staat nu een toets op maat voor hoofdstuk 8 uit het boek van 3 mavo. Kies zelf onderwerpen en 1, 2 of 3 sterren.
+- **Vragenbank**: `economie/j3h8/vragenbank.json` (85 vragen, 14 onderwerpen: handel, wederuitvoer, invoerquote, betalingsbalans, concurrentie, protectie, invoerrechten, vrijhandel, EU, euro, wisselkoers, rekenen met de wisselkoers, ontwikkelingslanden, ontwikkelingshulp). Bron: `economie/j3h8/bron/vragen.py` met `vb8.py`. Landen in rekenvragen zijn verzonnen ("land A"); geen tekst van de uitgever.
+- **Hoe**: `bouw-toets.py` (instelling `bank` bij `j3h8`, terugknop naar SE 3.22) en `maat` bij SE 3.22 in `economie.js`. Geen nieuwe sleutels; versie `?v=20261215f`.
+- **Getest** (Chrome via Playwright, 375 px donker en 820 px licht): de tegel op SE 3.22, de toets op maat laadt, geen horizontaal scrollen, geen JS-fouten. vragencheck, linkcheck en a11ycheck op 0.
+- **Nog niet**: vragenbanken voor 4 mavo H7 en H8 (ook stof van SE 3.22).
+
 ## 2026-12-15 · SE 3.21 (3 mavo H5 en H6): toets op maat en keuze per hoofdstuk
 
 - **Wat**: SE 3.21 krijgt dezelfde opzet als SE 2 van 4 mavo. In het Oefenlab kies je H5, H6 of allebei samen. Per hoofdstuk: de kant-en-klare oefentoets, een toets op maat en de oefenomgeving. Bij allebei samen: starttoets, toets op maat (rekenen of theorie) en het oefen-SE.
