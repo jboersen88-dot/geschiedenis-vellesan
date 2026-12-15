@@ -117,6 +117,11 @@ CONFIG["j3h8"]["bank"] = dict(maps=["j3h8"], terug2=("../h.html?p=jaar-3%2Fmavo%
 CONFIG["se34"] = dict(titel="Oefen-SE · Economie jaar 4 mavo · H3 en H4", key="eco-se34-toets-v1", bron="se34/bron", data="se34/bron/toetsen.json",
                       lab="../h.html?p=jaar-4%2Fse4#oefenen", opg="Opgave", rek="Opgaven", terug=("../h.html?p=jaar-4%2Fse4", "Terug naar het SE"))
 
+# 15 dec 2026: elk hoofdstuk met een vragenbank krijgt de toets op maat (zonder koppeling: de sterrentoetsen gebruiken de onderwerpen van de bank zelf)
+for _m in CONFIG:
+    if "bank" not in CONFIG[_m] and os.path.exists(os.path.join(ECO, _m, "vragenbank.json")):
+        CONFIG[_m]["bank"] = dict(maps=[_m])
+
 if len(sys.argv) != 2 or sys.argv[1] not in CONFIG:
     sys.exit("Gebruik: python3 -I economie/bouw-toets.py <" + "|".join(CONFIG) + ">")
 name = sys.argv[1]
