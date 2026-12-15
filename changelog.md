@@ -1,3 +1,7 @@
+## 2026-12-15 · Economie 3 mavo H4 "Ben je verzekerd?": eigen fotobeelden uit Gemini
+
+Acht AI-illustraties (Nano Banana 3, vaste promptstijl) in `economie/img/foto/j3h4/`: verzekeren (hero: gezin onder één paraplu in de regen), polis (een "Polis" tekenen aan de keukentafel), inboedel (lekkage in de woonkamer), opstal (dakdekker herstelt stormschade), auto (twee bestuurders na een blikschade, zonder kentekens), ladder (schadevrij rijden over een dijk), zorg (verpleegkundige met een patiënt in een rolstoel) en samen (wachtkamer van de huisarts met mensen van alle leeftijden). Het eerste autobeeld had een spelfout in het opschrift; vervangen door een beeld zonder tekst. `foto:1` in RIJK; oefentoets-hero `j3h4/verzekeren`.
+
 ## 2026-12-15 · Economie 4 mavo H2 "Geld moet rollen": eigen fotobeelden uit Gemini
 
 Negen AI-illustraties (Nano Banana 3, vaste promptstijl) in `economie/img/foto/j4h2/`: geld (hero: drukke winkelstraat op zaterdag), budget (budgetplan met "Inkomsten" en "Uitgaven"), uitgeven (boodschappen, vaste lasten en een nieuwe fiets in de gang), sparen (munten in een pot onder een foto van een scooter), beleggen (koersgrafiek op een groot scherm), lenen (autolening, klembord "Lening"), hypotheek (stel met de sleutels, bord "Verkocht"), betalen (contant en met de telefoon op de markt) en kringloop (fabrieksarbeider loopt na het werk de bakker in). `foto:1` in RIJK; oefentoets-hero `j4h2/geld`.
