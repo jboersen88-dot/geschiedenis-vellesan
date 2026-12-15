@@ -1236,7 +1236,7 @@ function tekenRijder() {
     ['voetA', 'knieA', 9, '#17332c'], ['knieA', 'heup', 10, '#17332c'],
     ['voetV', 'knieV', 9, '#1c3d35'], ['knieV', 'heup', 10, '#1c3d35'],
     ['heup', 'nek', 17, '#e5565c'],
-    ['schA', 'handA', 7, '#c2484d'], ['schV', 'handV', 7, '#e5565c']
+    ['schA', 'handA', 7, '#b44147'], ['schV', 'handV', 7, '#e5565c']
   ];
   delen.forEach(function (d) { d.diep = (J[d[0]].d + J[d[1]].d) / 2; });
   delen.push({ hoofd: true, diep: J.hoofd.d });

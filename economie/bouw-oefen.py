@@ -193,7 +193,7 @@ for oud, nieuw in [('perc:"deel : geheel × 100"', 'perc:"(deel : geheel) × 100
                    ("Week → maand: × 52 : 12", "Week → maand: (weekbedrag × 52) : 12"), ("Maand → week: × 12 : 52", "Maand → week: (maandbedrag × 12) : 52"), ("Rentebedrag per jaar = rentepercentage : 100 × spaarbedrag", "Rentebedrag per jaar = (rentepercentage : 100) × spaarbedrag")]:
     s = s.replace(oud, nieuw)
 # oude paars/roze kleuren -> groen, koraal en beige van de site (ook de vaste kleuren in games, munten en verloop)
-KLEUR = {"#3b1534": "#123a30", "#5a1f4f": "#1f5f4e", "#6a2559": "#174a3d", "#2a0f26": "#0c241d", "#a01a58": "#c2484d", "#e2457f": "#ff8d90",
+KLEUR = {"#3b1534": "#123a30", "#5a1f4f": "#1f5f4e", "#6a2559": "#174a3d", "#2a0f26": "#0c241d", "#a01a58": "#b44147", "#e2457f": "#ff8d90",
          "#ffd6e8": "#ffc9c8", "#fbe8f0": "#ffe6e4", "#f1e8ec": "#efe6d6", "#fcf6f9": "#fbf6ee", "#fff9fc": "#fffdf9", "#f8f1f5": "#f9f3ea",
          "#f6eef2": "#f6efe4", "#f4ecf0": "#f4ecdf", "#d9c9d1": "#d8cbb5", "#e3c3d3": "#e3d3bb", "#e1cfd8": "#e0d2bc", "#8a7f88": "#8a7f6e",
          "#2f6fb0": "#2f8f86", "#1f4f86": "#1f5f4e", "#251b25": "#201a14", "#6d6270": "#6f6556", "#ece3e7": "#e6dac4", "#f7f3f1": "#f6f0e6",
@@ -218,12 +218,12 @@ tabs = "".join(re.sub(r"<span>[^<]*</span>", "<span><b>%s</b><small>%s</small></
 if ROUTE:
     tabs = tabs.replace("</button>", '</button><button role="tab" data-tab="route" aria-selected="false"><svg class="i" viewBox="0 0 24 24"><path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.9z"/></svg><span><b>Mijn route</b><small>Oefenen op jouw niveau</small></span></button>', 1)
 s = rex(s, r'<div class="top">.*?</nav>\s*</div>',
-        '<header class="onav"><div class="owrap"><a class="brand" href="%s" aria-label="Meneer Boersen, terug naar het hoofdstuk"><b class="ofull">Meneer <span>Boersen</span></b><b class="oshort" aria-hidden="true">M<span>B</span></b></a>'
+        '<header class="onav"><div class="owrap"><a class="brand" href="%s" aria-label="MB, Meneer Boersen, terug naar het hoofdstuk"><b class="ofull">Meneer <span>Boersen</span></b><b class="oshort" aria-hidden="true">M<span>B</span></b></a>'
         '<nav class="olinks" aria-label="Menu"><a href="%s">%s</a><a href="%s">Leeromgeving</a><a class="cta" href="#" aria-current="page">Oefenomgeving</a></nav></div></header>\n'
         '<section class="otop"><div class="owrap"><div class="oeyebrow">Oefenomgeving · %s</div><div class="otop-in"><div>'
         '<div class="onum">%s</div><h1>%s<em>%s</em></h1><p>Begrippen, rekenen, quiz, games en oefentoetsen met nakijkblad. De PowerPoints en filmpjes staan in de <a href="%s">leeromgeving</a>.</p>'
         '<div class="prog"><div class="ring" id="ring"><span id="ringTxt">0%%</span></div><div>jouw voortgang<br><b id="progTxt">0 vragen</b></div></div></div>'
-        '<div class="ogal">%s</div></div></div></section>\n'
+        '<div class="ogal" tabindex="0" role="region" aria-label="Beelden bij dit hoofdstuk">%s</div></div></div></section>\n'
         '<div class="otabs"><div class="owrap"><nav class="tabs" role="tablist">%s</nav></div></div>'
         % (TERUG, TERUG, C["hoofdstuk"], LES, C["eyebrow"], C["nr"], C["kop"][0], C["kop"][1], LES,
            "".join('<img src="%s" alt="" loading="lazy">' % beeld(b, True) for b in C["beelden"]), tabs))
@@ -348,12 +348,12 @@ s = rep(s, 'if(name==="toets")loadToets();', "")
 # huisstijl van de site: zelfde kleuren en letters als economie.css en boekje 1; de pagina scrolt als geheel
 s = rep(s, "</style>", """
 /* ---------- huisstijl van de site (bouw-oefen.py) ---------- */
-:root{--plum:#1f5f4e;--plum-2:#123a30;--berry:#c2484d;--berry-soft:#ffe6e4;--bg:#f6f0e6;--card:#fffdf9;--ink:#201a14;--muted:#6f6556;--line:#e6dac4;
-  --p1:#c2484d;--p2:#2f8f86;--p3:#1f5f4e;--p4:#b97a1f;--p5:#c2484d;--p6:#2f8f86;--coral:#ff8d90;--teal:#2f8f86;--ochre:#b97a1f;--green:#1f5f4e;--green-fg:#f3efe0;--green-mu:#b9d6cb;
+:root{--plum:#1f5f4e;--plum-2:#123a30;--berry:#b44147;--berry-soft:#ffe6e4;--bg:#f6f0e6;--card:#fffdf9;--ink:#201a14;--muted:#6f6556;--line:#e6dac4;
+  --p1:#b44147;--p2:#22716a;--p3:#1f5f4e;--p4:#9a6418;--p5:#b44147;--p6:#22716a;--coral:#ff8d90;--teal:#2f8f86;--ochre:#b97a1f;--green:#1f5f4e;--green-fg:#f3efe0;--green-mu:#b9d6cb;
   --soft:#f4ecdf;--shadow:0 1px 2px rgba(31,95,78,.06),0 10px 28px rgba(31,95,78,.08);--r:20px;--ease-out:cubic-bezier(.23,1,.32,1);color-scheme:light}
 /* donkere modus: dezelfde kleuren als economie.css */
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#15120d;--card:#1f1a13;--soft:#2a2319;--ink:#f3ecdd;--muted:#b2a68d;--line:#352c20;--berry:#ff9a9d;--berry-soft:#3b2322;--plum:#8fd3bd;--green:#8fd3bd;--ok-soft:#183a2b;--bad-soft:#44201c;--warn-soft:#3d2f10;--shadow:0 1px 2px rgba(0,0,0,.3),0 10px 28px rgba(0,0,0,.35);color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#15120d;--card:#1f1a13;--soft:#2a2319;--ink:#f3ecdd;--muted:#b2a68d;--line:#352c20;--berry:#ff9a9d;--berry-soft:#3b2322;--plum:#8fd3bd;--green:#8fd3bd;--ok-soft:#183a2b;--bad-soft:#44201c;--warn-soft:#3d2f10;--shadow:0 1px 2px rgba(0,0,0,.3),0 10px 28px rgba(0,0,0,.35);color-scheme:dark}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#15120d;--card:#1f1a13;--soft:#2a2319;--ink:#f3ecdd;--muted:#b2a68d;--line:#352c20;--berry:#ff9a9d;--on-berry:#1f1a13;--berry-soft:#3b2322;--plum:#8fd3bd;--green:#8fd3bd;--ok-soft:#183a2b;--bad-soft:#44201c;--warn-soft:#3d2f10;--shadow:0 1px 2px rgba(0,0,0,.3),0 10px 28px rgba(0,0,0,.35);color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#15120d;--card:#1f1a13;--soft:#2a2319;--ink:#f3ecdd;--muted:#b2a68d;--line:#352c20;--berry:#ff9a9d;--on-berry:#1f1a13;--berry-soft:#3b2322;--plum:#8fd3bd;--green:#8fd3bd;--ok-soft:#183a2b;--bad-soft:#44201c;--warn-soft:#3d2f10;--shadow:0 1px 2px rgba(0,0,0,.3),0 10px 28px rgba(0,0,0,.35);color-scheme:dark}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .fb.ok,:root:not([data-theme="light"]) .lubox.goed{color:#bfe9d3}:root:not([data-theme="light"]) .fb.no,:root:not([data-theme="light"]) .lubox.nognietgoed{color:#ffb3a7}:root:not([data-theme="light"]) .fb.mid,:root:not([data-theme="light"]) .lubox.bijna{color:#f6d78a}
   :root:not([data-theme="light"]) .olinks a.cta,:root:not([data-theme="light"]) .btn:not(.ghost):not(.soft){color:#3a1412}}
 /* zachte overgang als een tabblad of oefening verschijnt */
@@ -369,7 +369,7 @@ h2{font-size:clamp(24px,2.8vw,32px);font-weight:700;line-height:1.08}
 #lab>.card>.row h2,#toets>.card h2,.hero .intro h2,.checkcard h2{font-size:clamp(30px,4.4vw,50px);font-weight:700;line-height:1.02;margin-top:8px}
 .blob,.coins{display:none}
 .sub button,.filters button{background:var(--card);color:var(--ink);padding:8px 15px;font-size:14px}
-.sub button[aria-selected=true],.filters button.on{background:var(--berry);border-color:var(--berry);color:#fff}
+.sub button[aria-selected=true],.filters button.on{background:var(--berry);border-color:var(--berry);color:var(--on-berry,#fff)}
 .sub button[data-lab=home]{border-color:var(--ink);font-weight:800}
 .sub{margin-bottom:22px}#labNav[hidden]{display:none}
 .app{height:auto;min-height:0;max-width:none;padding:0;display:block}
@@ -405,13 +405,13 @@ main{overflow:visible;max-width:1180px;margin:0 auto;padding:28px max(16px,env(s
 .ostart .otabs nav.tabs button{flex:1 1 0;min-width:0;padding:14px 18px 14px 14px;box-shadow:var(--shadow)}
 .otabs nav.tabs button:hover{border-color:var(--berry);background:var(--card);color:var(--ink)}
 .otabs nav.tabs button:active{transform:scale(.98)}
-.otabs nav.tabs button[aria-selected=true]{background:var(--berry);border-color:var(--berry);color:#fff;box-shadow:none}
+.otabs nav.tabs button[aria-selected=true]{background:var(--berry);border-color:var(--berry);color:var(--on-berry,#fff);box-shadow:none}
 .otabs nav.tabs button .i{width:42px;height:42px;padding:10px;border-radius:13px;background:var(--berry-soft);color:var(--berry)}
 .otabs nav.tabs button[aria-selected=true] .i{background:rgba(255,255,255,.2);color:#fff}
 nav.tabs button span{display:flex!important;flex-direction:column;line-height:1.15;min-width:0}
 .otabs small{display:none;font:500 14px/1.3 Inter,system-ui,sans-serif;color:var(--muted);margin-top:4px;white-space:normal}
 .ostart .otabs small{display:block}
-.otabs button[aria-selected=true] small{color:rgba(255,255,255,.88)}
+.otabs button[aria-selected=true] small{color:var(--on-berry,#fff);opacity:.9}
 /* keuzemenu van het oefenlab */
 .olabtx{max-width:640px;color:var(--muted);font-size:17px;margin:-4px 0 22px}
 .olab{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
@@ -440,7 +440,7 @@ nav.tabs button span{display:flex!important;flex-direction:column;line-height:1.
 .opapier{font-size:14px}.opapier a{color:var(--ink)}
 .ofoot{background:var(--plum-2);color:var(--green-mu);font-size:13px;padding:22px 0 34px}
 .ofoot .owrap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
-@media (max-width:760px){.ostart .otabs small{display:none}.ostart .otabs nav.tabs button{padding:10px 12px 10px 10px}}
+@media (max-width:900px){.ostart .otabs small{display:none}.ostart .otabs nav.tabs button{padding:10px 12px 10px 10px}}
 @media (max-width:560px){.ofull,.olinks a:not(.cta):first-child{display:none}.oshort{display:inline}.olinks a{padding:8px 8px;font-size:13px}
   .otabs nav.tabs{gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:0 16px}.otabs nav.tabs::-webkit-scrollbar{display:none}.otabs nav.tabs button,.ostart .otabs nav.tabs button{flex:1 0 auto;justify-content:center;padding:8px 10px;font-size:14px;gap:6px;border-radius:14px}
   .otabs nav.tabs button .i{width:30px;height:30px;padding:6px;border-radius:9px}}

@@ -1,6 +1,6 @@
 // Scènes per hoofdstukmap: naam -> {bg:[kleur1,kleur2], d:[onderdelen]}. g(x, y, schaal, onderdeel) plaatst een onderdeel uit maak.js.
 module.exports = (K, g, P) => {
-  const GR = [K.green, K.deep], TE = [K.teal, "#1b5c56"], BE = ["#c2484d", "#7d2b33"], OC = ["#c9952f", "#8a6212"], IN = ["#2c5f7a", "#173848"];
+  const GR = [K.green, K.deep], TE = [K.teal, "#1b5c56"], BE = ["#b44147", "#7d2b33"], OC = ["#c9952f", "#8a6212"], IN = ["#2c5f7a", "#173848"];
   return {
     j4h2: {
       geld: { hero: 1, bg: GR, d: [g(400, 440, 1.8, P.munten(K.ochre, 5)), g(840, 430, 1.7, P.euro())] },

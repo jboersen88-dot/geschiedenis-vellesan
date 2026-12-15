@@ -281,16 +281,16 @@
     // een kwart (200x200) van het 400x400 patroon, middelpunt van het bord op (200,200)
     return '<circle cx="200" cy="200" r="158" fill="#1f5f4e"/>' +
       '<circle cx="200" cy="200" r="118" fill="#f6f0e6"/>' +
-      '<circle cx="200" cy="200" r="78" fill="#c2484d"/>' +
+      '<circle cx="200" cy="200" r="78" fill="#b44147"/>' +
       '<circle cx="200" cy="200" r="34" fill="#f39200"/>' +
-      '<path d="M0 0H92A92 92 0 0 1 0 92Z" fill="#c2484d"/>' +
+      '<path d="M0 0H92A92 92 0 0 1 0 92Z" fill="#b44147"/>' +
       '<path d="M0 0H52A52 52 0 0 1 0 52Z" fill="#f39200"/>' +
       '<path d="M100 38L138 76L100 114L62 76Z" fill="#f39200"/>' +
       '<circle cx="100" cy="76" r="13" fill="#1f5f4e"/>' +
       '<path d="M178 0H200V28A28 28 0 0 1 178 0Z" fill="#1f5f4e"/>' +
       '<path d="M0 178V200H28A28 28 0 0 1 0 178Z" fill="#1f5f4e"/>' +
       '<circle cx="64" cy="150" r="9" fill="#1f5f4e"/>' +
-      '<circle cx="150" cy="40" r="7" fill="#c2484d"/>';
+      '<circle cx="150" cy="40" r="7" fill="#b44147"/>';
   };
   function tileSvg(r, c) {
     // r,c: 0..3 in het bord

@@ -301,6 +301,7 @@ De korte, bindende versie staat in [`CLAUDE.md`](../CLAUDE.md). Hieronder dezelf
 - **Uitstraling**: licht, fris en professioneel. Niet kinderlijk (de eerste kaft met spaarvarken is om die reden vervangen) en geen standaard AI-website. De docent heeft hiervoor ontwerp-skills op de Mac staan in `~/.agents/skills/` (onder andere design-taste-frontend, high-end-visual-design, redesign-existing-projects, minimalist-ui, animate).
 - **Schermen**: perfect op iPad in Safari (820 px) en telefoon (375 px), ook 1280 px voor het digibord. Geen horizontaal scrollen.
 - **Beelden**: eigen beelden en AI-illustraties van de docent (met het label "AI-illustratie"), Unsplash, of publiek domein met bronvermelding. Verkleinen naar ongeveer 1200 px en hooguit een paar honderd KB. De fotobeelden uit Gemini (12 december) staan in `economie/img/foto/` en `img/flow/sz-*`; lijst en promptvorm in `docs/beelden-gemini.md`. Een hoofdstuk gebruikt ze met `foto:1` in zijn `RIJK`-regel: `rSrc` in `economie.js` en `beeld()` in `bouw-oefen.py` wijzen dan naar `img/foto/<map>/<naam>.webp` (kaarten: `-s.webp`). Staat aan voor jaar 3 mavo H3 (`j3h3`).
+- **Skills**: bij elk bouwwerk de design-skills van de docent. Wegwijzer: `.claude/skills/lessite-ontwerp/SKILL.md`; overgenomen skills met bron en licentie in `.claude/skills/README.md`.
 - **Beweging**: vaste bewegingsrecepten met een naam staan in `docs/beweging.md` (binnenkomen, opduiken bij scrollen, Reken mee). Kies daaruit voordat je iets nieuws laat bewegen.
 
 ### Inhoud en rechten
@@ -322,7 +323,7 @@ De korte, bindende versie staat in [`CLAUDE.md`](../CLAUDE.md). Hieronder dezelf
 - Gewone HTML, CSS en JavaScript. Geen framework, geen build-stap, geen externe bibliotheken.
 - Inhoud in databestanden, pagina's uit bouwscripts. Verbeteringen horen in `economie.js`, `economie.css` en de bouwscripts, zodat alle hoofdstukken ze krijgen.
 - Bestaande opslagsleutels en deep links blijven werken.
-- Vóór elke push: `vragencheck`, `linkcheck` en `a11ycheck` op 0, en een browsertest op 375 en 820 px in licht en donker.
+- Vóór elke push: `vragencheck`, `linkcheck`, `a11ycheck` en `axecheck` (axe-core in een echte browser, `tools/axecheck.js`) op 0, en een browsertest op 375 en 820 px in licht en donker. Sinds 15 dec 2026 draaien ze ook vanzelf op GitHub bij elke pull request (`.github/workflows/controles.yml`).
 - Elke wijziging krijgt een stukje in `changelog.md`: wat, hoe, wat getest is en wat niet, en wat de docent moet controleren. Eerlijk over wat niet getest is.
 - De site is live en leerlingen gebruiken hem. Alleen werk dat af is en getest komt op `main`.
 - Stop alleen bij iets wat niet terug te draaien is, zoals bestanden of voortgang van leerlingen verwijderen.

@@ -6,6 +6,50 @@
 - **Getest** (Chromium, 375 en 820 px): toets op maat op `se56` toont de onderwerpen van H5, H6 en H7; op `j3h7` alleen H7; een toets op maat met "De WW berekenen" en "Regering, Tweede en Eerste Kamer" start en toont de vragen; geen consolefouten. vragencheck (7.078 vragen), linkcheck en a11ycheck op 0.
 - **Niet getest**: het nakijken van de open vragen door de AI (Worker niet bereikbaar vanuit de testomgeving).
 - **Controleren door de docent**: kloppen de vragen van H7? Ze staan ook in je beoordelingsplatform als je dat voor H7 wilt.
+## 2026-12-15 · Skills: de taste-skills van de Mac van de docent erbij
+
+Joost: "als hij al op mijn mac staat, kan je die toch ook gebruiken". Klopt. De map `~/.agents/skills` op zijn Mac is nu gekoppeld (alleen lezen). Vier skills van de taste-skill (MIT) staan nu ook in `.claude/skills/`, zodat elke sessie ze heeft, ook zonder Mac: `design-taste-frontend`, `redesign-existing-projects`, `high-end-visual-design` en `minimalist-ui` (de laatste twee alleen op naam, zoals de maker dat zelf later instelde). De twee skills van Emil Kowalski (`emil-design-eng`, `animate`) hebben geen bekende licentie en blijven op de Mac; sessies lezen ze daar of gebruiken de plugin `audit-suite:emil-design-engineering`. `lessite-ontwerp` en `.claude/skills/README.md` bijgewerkt. Geen wijziging aan de site zelf; de drie checks op 0.
+
+## 2026-12-15 · Plug-ins van andere ontwikkelaars: axe-test, automatische controles en contrast
+
+Joost vroeg om diep te zoeken naar plug-ins die de site beter maken, ook van andere ontwikkelaars. Twee daarvan zijn meteen ingezet, omdat ze gratis zijn, geen account vragen en niets aan de site toevoegen wat leerlingen laden.
+
+- **axe-core** (Deque, open source): nieuwe test `tools/axecheck.js`. Opent tien belangrijke pagina's in een echte browser op 375 en 820 px, licht en donker, en meet wat `a11ycheck.py` niet kan zien: kleurcontrast, namen van knoppen en beelden, knoppen in knoppen, consolefouten en horizontaal scrollen. De eerste ronde vond ruim 100 fouten.
+- **GitHub Actions**: `.github/workflows/controles.yml` draait vragencheck, linkcheck, a11ycheck en axecheck bij elke pull request en elke wijziging op `main`. Rood betekent niet samenvoegen. Het live zetten via GitHub Pages verandert niet.
+- **Opgelost door de axe-test**:
+  - Koraal als tekst op crème: `#c2484d` wordt `#b44147` in alle pagina's en bouwscripts (contrast 4,3 en 4,0 werd 4,9 en 4,6). Het verschil is nauwelijks te zien. CLAUDE.md is aangepast.
+  - Donkere modus, oefenomgeving: wit op lichtkoraal (2,0:1) bij het gekozen tabblad en gekozen knoppen. Nu donkere tekst (`--on-berry`).
+  - Teal en oker als achtergrond van labels met witte tekst (3,9 en 3,6): donkerder teal `#22716a` en oker `#9a6418` in de oefenomgeving. Kopjes in teal op crème ook donkerder (`--teal-t`).
+  - Boekje 2 donker: knoppen `#d9575c` worden `#c94a50` (wit erop 4,6). PowerPoint-icoontje iets donkerder. Nummertjes op de Geschiedenis-startpagina iets donkerder.
+  - Begrippenkaarten (flipkaarten): de kaart had de rol knop met een knop erin. Nu rol `group`; tikken en Enter werken zoals eerst.
+  - Heldenbeelden zonder beschrijving krijgen `aria-hidden` in plaats van een lege `role="img"`. De fotostrip in de oefenomgeving is met het toetsenbord te bereiken.
+  - "Klaar met leren?" op de groene band naar de oefenomgeving (nieuw uit #121): koraal op groen had contrast 3,4. Nu lichter koraal `#ffc2c3` (4,9). Direct gevonden door de nieuwe test.
+  - Oefenomgeving op 820 px (iPad): de vier grote tabbladknoppen liepen met een breder lettertype (als Inter niet laadt) buiten beeld. De uitlegregel onder de knoppen verdwijnt nu tot 900 px in plaats van 760 px. Gevonden doordat de test op GitHub andere lettertypes heeft.
+  - Het logo "MB" op de telefoon: de naam voor de schermlezer begint nu ook met "MB", zodat spraakbesturing ("tik op MB") werkt.
+- Versie van `economie.js` en `economie.css` op `20261215d` (na samenvoegen met #121 en #124). Alle oefenomgevingen en `boekje-2/app.html` opnieuw gebouwd met de bouwscripts.
+
+Bewust overgeslagen in de axe-test: de menubalk boven de foto in de hero (axe kan contrast op een foto niet meten en meldt dan onterecht 1:1) en de kaarten "Boekje 3/4 volgt later".
+
+Getest: axecheck op 0 (40 combinaties van pagina, breedte en thema), vragencheck, linkcheck en a11ycheck op 0, schermafbeeldingen van de oefenomgeving (licht en donker) en een leerpagina bekeken. De workflow op GitHub is getest bij het openen van de pull request. Niet getest: echte iPad met Safari, en pagina's buiten de tien in de test (die hebben dezelfde stylesheet, maar kunnen eigen kleuren hebben).
+
+Voor Joost om te controleren: of het koraal er nog goed uitziet (iets donkerder), en of je de donkere tekst op de koraal knoppen in de donkere modus mooi vindt.
+
+## 2026-12-15 · Economie 4 mavo H3 "We gaan voor winst": eigen fotobeelden uit Gemini
+
+Negen AI-illustraties (Nano Banana 3, vaste promptstijl) in `economie/img/foto/j4h3/`: winst (hero: ondernemer achter de toonbank van een drukke koffiebar), kosten (bakker met rekeningen, map "Kosten"), kostprijs (meubelmaker met label "Verkoopprijs"), omzet (rij in de bakkerij, bordje "Omzet"), productie (één technicus bij een volautomatische lijn), markt (zaterdagmarkt), prijs (bord "Aanbieding" in de supermarkt), macht (klein winkeltje naast een megawinkel) en toezicht (inspecteurs met een rapport "Eerlijke concurrentie"). `foto:1` in RIJK; oefentoets-hero `j4h3/winst`. Getest: hoofdstukpagina en paragraaf 3.4, alle beelden laden.
+
+## 2026-12-15 · Skills: elke sessie die aan de site bouwt gebruikt de design-skills
+
+Joost: "zorg ervoor dat als er iets gebouwd wordt voor de website, altijd deze skills en de overige skills die ik heb worden gebruikt."
+- **`.claude/skills/`**: Claude Code laadt deze map automatisch in elke sessie in deze repo. Erin:
+  - `lessite-ontwerp`: eigen skill met de stijl van de site en een wegwijzer (welke skill wanneer, in welke volgorde, en dat `CLAUDE.md` voorgaat). Idee uit het filmpje van Create With AI: maak van je ontwerp je eigen skill.
+  - Zeven skills van Meng To (MIT): `no-ai-design-slop`, `audit-ai-design-slop`, `optimize-web-animations`, `animation-systems`, `staggered-word-reveal`, `scroll-scrubbed-word-reveal`, `css-alpha-masking`. Alleen de teksten, geen demo's of scripts.
+  - `README.md` met bron, commit en licentie per skill, en wat bewust niet is overgenomen (taste-skill, algorithmic-art, de GSAP/Three.js-skills) en waarom.
+- **`CLAUDE.md`**: nieuw kort stuk "Skills" dat naar de wegwijzer verwijst. **`docs/OVERZICHT.md`**: één regel.
+- De plugins van het account (frontend-design, audit-suite, design-skills, a11y-enforcer, perf-profiler) staan al in elke sessie; de wegwijzer zegt wanneer je ze gebruikt. De skills in `~/.agents/skills` op de Mac van de docent gelden voor sessies op die Mac.
+
+Getest: de skills hebben geldige kop (`name`, `description`); de drie checks op 0. Niet getest: of een nieuwe sessie de skills echt vanzelf oppakt; dat blijkt bij de volgende thread.
+Docent controleren: niets nodig.
 
 ## 2026-12-15 · Jaar 4: SE's heten naar hun hoofdstukken, H7 (jaar 3) weer bij het SE van januari
 
