@@ -1,3 +1,10 @@
+## 2026-12-15 · 3 mavo H7: oefentoetsen van 1, 2 en 3 sterren uit de vragenbank
+
+- De vragenbank van H7 (jaar 3) die vandaag op main kwam, maakt nu ook `bron/sterren.json` (één regel in `j3h7/bron/vragen.py`: `sterren=`). In `toetsen.py` staan de sterrentoetsen als t2, t3 en t4 (18, 28 en 32 punten) naast oefentoets A (t1). De inhoud van `vragenbank.json` is verder niet veranderd (gecontroleerd: alleen `tk`).
+- De oefenomgeving van H7 heeft de kaarten met sterren en Toets op maat.
+
+Getest: vragencheck, linkcheck en a11ycheck op 0; de toetspagina's van H7, het oefen-SE H5, H6 en H7 en 4 mavo H5 en H6 opnieuw gebouwd.
+
 ## 2026-12-15 · 4 mavo H3 en H4: vragenbank, toets op maat en oefentoetsen van 1, 2 en 3 sterren; toets op maat onder het oefen-SE H3 en H4
 
 - Nieuwe vragenbanken: H3 "We gaan voor winst" (`economie/j4h3/bron/vragen.py`, 167 vragen, 15 onderwerpen, begin "k") en H4 "Aan het werk" (`economie/j4h4/bron/vragen.py`, 102 vragen, 15 onderwerpen, begin "a"). Bron: de begrippen, leerdoelen, quizvragen en rekensoorten van de oefenomgeving. De opgaven en uitlegvragen zijn nieuw, met andere getallen dan oefentoets A.
@@ -5,16 +12,6 @@
 - Het oefen-SE H3 en H4 (`se34`) heeft nu een toets op maat met beide banken.
 
 Getest: vragencheck (7739 vragen), linkcheck en a11ycheck op 0; in de browser (375 px) de toets op maat van het oefen-SE met beide hoofdstukken en de 1-ster toets van H4. Niet getest: het nakijken door de AI van de nieuwe uitlegvragen.
-
-## 2026-12-15 · 3 mavo H7 "De overheid voor ons allemaal": vragenbank, toets op maat en oefentoetsen van 1, 2 en 3 sterren; ook in de toets op maat van het oefen-SE H5, H6 en H7 (4 mavo)
-
-- H7 uit het boek van 3 mavo hoort sinds vandaag bij het SE van januari van 4 mavo. Nieuwe vragenbank `economie/j3h7/bron/vragen.py`: 99 vragen, 12 onderwerpen (begin "v"), uit de begrippen, leerdoelen, quizvragen en rekensoorten van de oefenomgeving. Opgaven en uitlegvragen zijn nieuw, met andere getallen dan oefentoets A.
-- Drie sterrentoetsen (15, 30 en 28 punten) naast oefentoets A, de toets op maat en de kaart in de oefenomgeving.
-- De toets op maat van het oefen-SE (`se56`) gebruikt nu de banken van 4 mavo H5, H6 en 3 mavo H7; de terugknop heet "Terug naar het SE". De vragen van het oefen-SE zelf zijn niet veranderd.
-
-Getest: vragencheck, linkcheck en a11ycheck op 0; in de browser de toets op maat van het oefen-SE met de drie hoofdstukken en de kaart Toets op maat in de oefenomgeving van H7. Niet getest: het nakijken door de AI van de nieuwe uitlegvragen.
-
-Controleren door de docent: de WW-opgaven gaan uit van 1 maand WW per gewerkt jaar, 75% in de eerste twee maanden en 70% daarna (zoals in de oefenomgeving).
 
 ## 2026-12-15 · Vragenbank, toets op maat en oefentoetsen van 1, 2 en 3 sterren: 3 mavo H5, H6, H8 en 4 mavo H7, H8; toets op maat onder oefen-SE 3.21 en 3.22
 
