@@ -161,7 +161,7 @@ var SE={"jaar-4/se-h1-h2-h8":{nr:1,naam:"Hoofdstuk 1 en 2",kort:"Inkomen en cons
   toets:["se3/toets.html","Oefen-SE","Vier oefen-SE's over beide hoofdstukken, met klok. De site kijkt meteen na. Ook: een toets op maat met AI, en je eigen oefen-SE als meneer Boersen die voor je maakte."],
   /* opdrachten en toetsen van de docent op papier, elk met nakijkblad (Drive): [naam, opdracht, nakijkblad] */
   papier:[["Herhalingsvragen 1.1 en 1.2", "1nNEWLh4sh3HloEJPVcE6gKEzTsMZOonZ", "13XbgOkdmB8_gTuNiRtmGqipOQfpsJw4u"], ["Oefentoets hoofdstuk 1", "1YmyDrYaRoGzlWD2c2hxozvIiN60f5at7", "1mTJMCWdLJgmAqesMiwK_yPQGFTSZiF71"], ["Opdracht Lorenzcurve", "1MvG9cx1FKFbulKRqBkRaI0l3NwXcdyRe", "12ji_cOyrx3EOslwBWytWQlUWLnvo6ZWL"], ["Oefenblad enkelvoudige en samengestelde rente", "1fFDDtVlv2j6nweXsY2d_R0DSsTQdMRIh", "1KnRr_8eqBoTZkBdxE6M2xPqp7JAdi9jo"], ["Oefen-SE 1 op papier", "1eYELEIkgzdWZdB4MWAJLitZRwYwcwVPS", "1hfqpJ49fCmHmnGDNycGoMoRU_XpbUdSa"], ["Oefen-SE 2 op papier", "1F7APmgTbqK78kjox8nRN29uavY20RNIV", "1YqJvjasMchFJDnWEmb7F1uzYDiDFSMac"], ["Oefen-SE 3 op papier", "1GGQMWQNSVYjiiXkt0dCiiz0HU1MT2-yJ", "1mInI9KSFzUSLU5UWWsHCM4xoakmM7oY0"], ["Oefen-SE 4 op papier", "1IMqCtxN1KC9DRun9qko7ErwRONCCmeGZ", "1YWXvmXNYO5Za3fDFYQWeKeVHao2VrpzD"]],beeld:"Foto's: Unsplash (gratis licentie) · beelden gemaakt voor deze site"},
-  "jaar-4/se-h5-en-h6":{nr:2,naam:"Hoofdstuk 5 en 6",kort:"De overheid en belasting",kop:["SE 2: hoofdstuk 5 ","en 6"],hero:"j4h5/overheid-h",
+  "jaar-4/se-h5-en-h6":{nr:2,nu:"Nu aan de beurt · SE in januari",naam:"Hoofdstuk 5 en 6",kort:"De overheid en belasting",kop:["SE 2: hoofdstuk 5 ","en 6"],hero:"j4h5/overheid-h",
   /* foto: één eigen beeld voor dit SE (img/foto/<foto>.webp en -s.webp) in de hero en op de jaarpagina, in plaats van de beelden van de hoofdstukken */
   foto:"j4h5/se-overheid-belasting",
   intro:"Alles voor het schoolexamen van januari: hoofdstuk 5 over de overheid en hoofdstuk 6 over belasting. Leer eerst de stof. Kies daarna zelf hoe je oefent: per hoofdstuk of allebei samen.",
@@ -252,8 +252,8 @@ function rMini(pad){var c=RIJK[pad],q=P.filter(function(x){return x.pad===pad;})
   return '<li><a href="h.html?p='+encodeURIComponent(pad)+'"><img src="'+rSrc(c,c.hero,1)+'" alt="" loading="lazy"><span><small>Hoofdstuk '+nr+(pad.indexOf("jaar-3/")===0?" · boek 3 mavo":"")+'</small><b>'+esc(c.kop.join(""))+'</b></span><i aria-hidden="true">→</i></a></li>';}
 /* een schoolexamen als brede rij: links het nummer, rechts de hoofdstukken en de knoppen. vol=false: zonder de hoofdstukken (die staan dan al op de pagina) */
 function rSeRij(p,i,vol){var z=SE[p.pad],u="h.html?p="+encodeURIComponent(p.pad),lab=z.nr?"SE "+z.nr:(z.lab||"SE"),m=/^(\D*)\s*(\d*)$/.exec(lab);
-  return '<article class="rse io'+(vol?"":" kort")+'" style="--c:'+KLEUREN[i%4]+';--d:'+(i%4)+'"><a class="rse-kop" href="'+u+'" aria-label="'+esc(lab+": "+z.naam)+'"><img src="'+(z.foto?'img/foto/'+z.foto+'-s.webp':'img/'+z.hero+'.jpg')+'" alt="" loading="lazy"><span class="rse-nr"><small>'+esc(m[2]?m[1].trim():z.soort||"Toets")+'</small><b>'+esc(m[2]||lab)+'</b></span></a>'
-  +'<div class="rse-tx"><div class="eyebrow">'+esc(z.kort)+'</div><h3><a href="'+u+'">'+esc(z.naam)+'</a></h3>'
+  return '<article class="rse io'+(vol?"":" kort")+(z.nu?" nu":"")+'" style="--c:'+KLEUREN[i%4]+';--d:'+(i%4)+'"><a class="rse-kop" href="'+u+'" aria-label="'+esc(lab+": "+z.naam)+'"><img src="'+(z.foto?'img/foto/'+z.foto+'-s.webp':'img/'+z.hero+'.jpg')+'" alt="" loading="lazy"><span class="rse-nr"><small>'+esc(m[2]?m[1].trim():z.soort||"Toets")+'</small><b>'+esc(m[2]||lab)+'</b></span></a>'
+  +'<div class="rse-tx">'+(z.nu?'<div class="rnu">'+esc(z.nu)+'</div>':'')+'<div class="eyebrow">'+esc(z.kort)+'</div><h3><a href="'+u+'">'+esc(z.naam)+'</a></h3>'
   +(vol?((z.toon||z.delen).length?'<ul class="rmini">'+(z.toon||z.delen).map(rMini).join("")+'</ul>':'')+(z.toonTx?'<p class="rse-noot">'+esc(z.toonTx)+'</p>':''):'')
   +'<div class="rse-acties"><a class="rbtn primary" href="'+u+'">'+(z.nr?"Open SE "+z.nr:z.lab?"Open het "+z.naam.toLowerCase():"Open dit SE")+' <span class="arr">→</span></a>'+(z.toets?'<a class="rbtn line" href="'+z.toets[0]+'">'+esc(z.toets[1])+' maken</a>':'')+'</div></div></article>';}
 var NAAM={"jaar-3/mavo/se-3-h5-h6":"SE 3.21 · H5 + H6","jaar-3/mavo/se4-h7-h8":"SE 3.22 · H7 + H8","jaar-3/mavo/po-h2-h4":"PO 3.12 · H2 + H4","jaar-3/mavo/se-3-13-h3":"SE 3.13 · H3","jaar-3/mavo/hoofdstuk-8-over-economische-grenzen":"Hoofdstuk 8: Over de grens","jaar-3/mavo/hoofdstuk-6-productie-en-markt":"Hoofdstuk 6: Productie en markt","jaar-3/mavo/hoofdstuk-5-werkt-dat-zo":"Hoofdstuk 5: Is er werk voor jou?","jaar-3/mavo/hoofdstuk-4-ben-je-verzekerd":"Hoofdstuk 4: Kies je voor zekerheid?","jaar-3/mavo/se-1":"SE 3.11 · H1","jaar-3/mavo/hoofdstuk-1-hoe-groot-is-jouw-welvaart":"Hoofdstuk 1: Hoe welvarend ben jij?","jaar-4/se4":"SE 3 · H3 + H4","jaar-4/se6":"Herhaling H7 + H8","jaar-4/eindexamen":"Eindexamen","jaar-4/se-h1-h2-h8":"SE 1 · H1 + H2","jaar-4/se-h5-en-h6":"SE 2 · H5 + H6","jaar-2/mavo/kopie-van-hoofdstuk-1":"Hoofdstuk 1 · lesstof en PowerPoints"};
@@ -339,8 +339,9 @@ function jaar(){
     +zicht.map(function(p,i){return SE[p.pad]?rSeRij(p,i,seEerst):oudeRij(p,i);}).join("")+'</div></div></section>';};
   var nulBlok=function(){return nul.length?'<section class="rblk rnul'+(seEerst?" ralt na":"")+'" id="rekenen"><div class="wrap"><div class="rhead io"><div><div class="eyebrow">'+(seEerst?"Loop je vast met rekenen?":"Begin hier")+'</div><h2>'+(seEerst?"De rekenvaardigheden.":"Eerst de rekenvaardigheden.")+'</h2></div><p>De formules die je het hele jaar nodig hebt, met instructiefilms en oefenopgaven. Kom hier terug als je bij een hoofdstuk vastloopt met rekenen.</p></div>'
     +nul.map(function(p){return '<a class="rchap breed io" style="--c:var(--coral)" href="'+url(p)+'"><img src="'+kaartImg(p,j)+'" alt="" loading="lazy"><span class="glare"></span><span class="num">0</span><div class="body"><span class="tag">Hoofdstuk 0</span><h3>'+esc(hNum(p)[1])+'</h3><div class="links">'+tags(p)+'</div></div></a>';}).join("")+'</div></section>':'';};
+  var nuSe=seEerst?zicht.filter(function(p){return SE[p.pad]&&SE[p.pad].nu&&SE[p.pad].nr;})[0]:null;
   var h=rNav([["index.html","Economie"],[jaarUrl(j),j.titel]],seEerst?"#toetsen":"#hoofdstukken",seEerst?"Schoolexamens":"Kies je hoofdstuk")
-  +rHero("img/"+(n.img||j.img)+".jpg",n.alt||"",'Economie · '+j.titel+' · '+n.titel.toLowerCase(),j.titel+" ",n.titel.toLowerCase(),n.intro||j.intro,seEerst?'<a class="rbtn primary" href="#toetsen">Naar de schoolexamens <span class="arr">→</span></a>'+(nul.length?'<a class="rbtn ghost" href="#rekenen">Rekenvaardigheden</a>':''):'<a class="rbtn primary" href="#hoofdstukken">'+(een?"Naar hoofdstuk "+hNum(een)[0]:"Naar de hoofdstukken")+' <span class="arr">→</span></a>'+(se.length?'<a class="rbtn ghost" href="#toetsen">Toetsen en SE\'s</a>':''));
+  +rHero("img/"+(n.img||j.img)+".jpg",n.alt||"",'Economie · '+j.titel+' · '+n.titel.toLowerCase(),j.titel+" ",n.titel.toLowerCase(),n.intro||j.intro,seEerst?(nuSe?'<a class="rbtn primary" href="'+url(nuSe)+'">Naar SE '+SE[nuSe.pad].nr+' <span class="arr">→</span></a>':'<a class="rbtn primary" href="#toetsen">Naar de schoolexamens <span class="arr">→</span></a>')+(nul.length?'<a class="rbtn ghost" href="#rekenen">Rekenvaardigheden</a>':''):'<a class="rbtn primary" href="#hoofdstukken">'+(een?"Naar hoofdstuk "+hNum(een)[0]:"Naar de hoofdstukken")+' <span class="arr">→</span></a>'+(se.length?'<a class="rbtn ghost" href="#toetsen">Toetsen en SE\'s</a>':''));
   if(seEerst){h+=seBlok();
     if(los.length)h+='<section class="rblk" id="hoofdstukken"><div class="wrap"><div class="rhead io"><div><div class="eyebrow">'+esc(naam(j,n))+'</div><h2>Ook dit jaar.</h2></div><p>Deze hoofdstukken horen niet bij een schoolexamen.</p></div><div class="rchaps vier">'+los.map(kaart).join("")+'</div></div></section>';
     h+=nulBlok();}
@@ -450,7 +451,7 @@ function rijk(p,j,n,c){
     if(c.soort==="reken"){rekenen(p,j,n,c,D);rijkGedrag(D,false);return;}
     var x=D.pars.filter(function(y){return y.id===Q.get("par");})[0];
     document.body.className="rijk";
-    if(x)paragraaf(p,j,n,c,D,x);else hoofdpagina(p,j,n,c,D);
+    if(x)paragraaf(p,j,n,c,D,x);else{hoofdpagina(p,j,n,c,D);hfTabs();}
     if(x)rLicht(c,x);
     var dv=x&&c.dias&&c.dias[x.id]||x&&x.id;if(x&&D.deck[dv])rDeck($("rdeck"),c.map+"/slides/"+dv+"/",D.deck[dv],D.steps[dv]||{},"deck-"+c.map+"-"+dv);
     rijkGedrag(D,!!x);
@@ -583,7 +584,7 @@ function hoofdpagina(p,j,n,c,D){
   var nq=D.pars.reduce(function(a,y){return a+y.q.length;},0),tot=D.pars.reduce(function(a,y){return a+rTel(D,y);},0);
   /* leerdoelen van het hele hoofdstuk, per paragraaf uitklapbaar */
   var doelen=D.pars.some(function(y){return y.g&&y.g.length;})?'<div class="rdoelen io"><div class="rdoelen-k"><div class="eyebrow">Leerdoelen</div><h3>Dit kun je na '+esc(t.toLowerCase())+'.</h3><p>Klap een paragraaf open en kijk wat je moet kunnen. Dezelfde leerdoelen staan bovenaan elke paragraaf.</p></div><div class="rdoelen-l">'
-    +D.pars.map(function(y,m){return y.g&&y.g.length?'<details style="--k:'+c.kleur[y.id][1]+'"'+(m?'':' open')+'><summary><b>'+y.id+'</b><span>'+esc(y.t)+'</span><small>'+y.g.length+' leerdoelen</small></summary><ul class="rq doel">'+y.g.map(function(g){return '<li>'+esc(g)+'</li>';}).join("")+'</ul><a class="rlink" href="'+rUrl(p,y.id)+'">Leer '+y.id+' →</a></details>':'';}).join("")+'</div></div>':'';
+    +D.pars.map(function(y,m){return y.g&&y.g.length?'<details style="--k:'+c.kleur[y.id][1]+'"><summary><b>'+y.id+'</b><span>'+esc(y.t)+'</span><small>'+y.g.length+' leerdoelen</small></summary><ul class="rq doel">'+y.g.map(function(g){return '<li>'+esc(g)+'</li>';}).join("")+'</ul><a class="rlink" href="'+rUrl(p,y.id)+'">Leer '+y.id+' →</a></details>':'';}).join("")+'</div></div>':'';
   document.title=c.kop.join("")+" · Economie "+naam(j,n);
   document.body.innerHTML=rNav([["index.html","Economie"],[bn,j.titel]],oef,zonder?"Oefenstof":"")
   +'<section class="rhero"><div class="rhero-img" id="rimg" style="background-image:url('+rSrc(c,c.hero)+')" role="img" aria-label="'+esc(c.alt)+'"></div><div class="wrap rhero-in"><div class="eyebrow rv" style="--i:0;color:var(--coral)">Economie · '+esc(naam(j,n))+' · '+esc(t.toLowerCase())+'</div><h1 class="rv" style="--i:1">'+esc(c.kop[0])+'<em>'+esc(c.kop[1])+'</em>'+esc(c.kop[2]||"")+'</h1><p class="rv" style="--i:2">'+esc(c.intro)+'</p><div class="rbtns rv" style="--i:3">'+(verder?'<a class="rbtn primary" href="'+rUrl(p,verder.id)+'">Ga verder met '+verder.id+' <span class="arr">→</span></a>':'<a class="rbtn primary" href="'+rUrl(p,D.pars[0].id)+'">Begin met '+D.pars[0].id+' <span class="arr">→</span></a>')+'<a class="rbtn ghost" href="'+oef+'">'+(zonder?"Naar de oefenstof":"Naar de oefenomgeving")+'</a>'+(ver?'<a class="rbtn ghost" href="h.html?p='+encodeURIComponent(ver)+'">'+esc(RIJK[ver].versie)+'</a>':c.van?'<a class="rbtn ghost" href="h.html?p='+encodeURIComponent(c.van)+'">Andere versie</a>':'')+'</div>'
@@ -777,15 +778,18 @@ function sePagina(p,j,n,s){
 /* SE-pagina in twee tabbladen (12 dec 2026): Leren of Oefenen, nooit allebei onder elkaar.
    Welk deel open staat, volgt het anker: #oefenen, #oefense of iets anders binnen Oefenen opent Oefenen; zonder anker of met #leren, #powerpoints of #filmpjes staat Leren open.
    Zo blijven alle oude links (ook ...#oefenen uit de toetsen en de onderdelen) werken. */
-function seTabs(){var L=$("leren"),O=$("oefenen");if(!L||!O||L.contains(O)||O.contains(L))return;
-  L.insertAdjacentHTML("beforeend",'<div class="wrap"><a class="rnaar-oef" href="#oefenen"><span><small>Klaar met leren?</small>Ga naar Oefenen</span><span class="arr" aria-hidden="true">→</span></a></div>');
+function seTabs(){deelTabs($("leren"),$("oefenen"));}
+/* Hoofdstukpagina in twee tabbladen (15 dec 2026), zelfde gedrag als de SE-pagina: Leren (#paragrafen) of Oefenen (#oefenen of #oefenstof). */
+function hfTabs(){deelTabs($("paragrafen"),$("oefenen")||$("oefenstof"));}
+function deelTabs(L,O){if(!L||!O||L.contains(O)||O.contains(L))return;var lh="#"+L.id,oh="#"+O.id;
+  L.insertAdjacentHTML("beforeend",'<div class="wrap"><a class="rnaar-oef" href="'+oh+'"><span><small>Klaar met leren?</small>Ga naar Oefenen</span><span class="arr" aria-hidden="true">→</span></a></div>');
   var zet=function(oef){L.hidden=oef;O.hidden=!oef;document.body.classList.toggle("se-leren",!oef);
-    document.querySelectorAll("#rsteps a").forEach(function(a){var h=a.getAttribute("href");if(h==="#oefenen"||h==="#leren")a.toggleAttribute("aria-current",h===(oef?"#oefenen":"#leren"));});},
+    document.querySelectorAll("#rsteps a").forEach(function(a){var h=a.getAttribute("href");if(h===oh||h===lh)a.toggleAttribute("aria-current",h===(oef?oh:lh));});},
     welk=function(){var h=location.hash,el=null;try{el=h&&h.length>1?document.querySelector(h):null;}catch(e){}return !!(el&&(el===O||O.contains(el)));};
   zet(welk());
   window.addEventListener("hashchange",function(){var oef=welk(),h=location.hash;zet(oef);bewaarLaatst();
     /* naar het begin van het deel, net onder de balk; een anker diep in een deel laat de browser zelf zien */
-    if(h==="#oefenen"||h==="#leren"){var y=(oef?O:L).getBoundingClientRect().top+scrollY-($("rsteps")?$("rsteps").offsetHeight:0)-70;scrollTo(0,Math.max(0,y));}});}
+    if(h===oh||h===lh){var y=(oef?O:L).getBoundingClientRect().top+scrollY-($("rsteps")?$("rsteps").offsetHeight:0)-70;scrollTo(0,Math.max(0,y));}});}
 /* het SE dat open staat, voor onderdeel.js: pad, naam en per hoofdstuk de route van onderdelen (r[i]) */
 var SECTX={pad:"",naam:"",r:{}};
 function odLink(u,par){var i=u.indexOf("#"),h=i<0?"":u.slice(i),b=i<0?u:u.slice(0,i);return b+(b.indexOf("?")<0?"?":"&")+par+h;}
