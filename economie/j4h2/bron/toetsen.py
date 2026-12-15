@@ -50,4 +50,7 @@ rek_a = [
    deel("c", "Leg uit waarom rood staan duur is.", [open_("5c", "Leg uit waarom rood staan duur is.", "Rood staan", "Als je rood staat, leen je geld van de bank. Over dat bedrag betaal je een hoge rente.", ["je leent dan geld van de bank", "je betaalt daarover een hoge rente"])], "Rood staan is lenen tegen een hoge rente."),
   ], tekst="Jens heeft €140 op zijn rekening. Hij ontvangt €85 loon en betaalt €250 voor een jas."),
 ]
-schrijf(__file__, dict(mc_a=mc_a, rek_a=rek_a), dict(t1=dict(n=1, t="oefentoets A", sub="Hoofdstuk 2", min=50, mc="mc_a", open=None, rek="rek_a")))
+# 15 dec 2026: daarnaast de oefentoetsen van 1, 2 en 3 sterren uit de vragenbank (bron/sterren.json, gemaakt door vragen.py)
+BLOK, TOETSEN = dict(mc_a=mc_a, rek_a=rek_a), dict(t1=dict(n=1, t="oefentoets A", sub="Hoofdstuk 2", min=50, mc="mc_a", open=None, rek="rek_a"))
+OND = sterren(__file__, BLOK, TOETSEN, 'hoofdstuk 2')
+schrijf_met_onderwerpen(__file__, BLOK, TOETSEN, OND, eerst=['t2', 't3', 't4', 't1'])
