@@ -1,3 +1,11 @@
+## 2026-12-15 · SE 3.21 (3 mavo H5 en H6): toets op maat en keuze per hoofdstuk
+
+- **Wat**: SE 3.21 krijgt dezelfde opzet als SE 2 van 4 mavo. In het Oefenlab kies je H5, H6 of allebei samen. Per hoofdstuk: de kant-en-klare oefentoets, een toets op maat en de oefenomgeving. Bij allebei samen: starttoets, toets op maat (rekenen of theorie) en het oefen-SE.
+- **Vragenbanken**: `economie/j3h5/vragenbank.json` (190 vragen, 19 onderwerpen) en `economie/j3h6/vragenbank.json` (183 vragen, 17 onderwerpen), elk onderwerp op 1, 2 en 3 sterren. Bron: `economie/j3h5/bron/vragen.py` met `vb51.py` t/m `vb53.py`, `economie/j3h6/bron/vragen.py` met `vb61.py` t/m `vb63.py`. Alle getallen rekent het script uit. De inhoud komt uit de leeromgeving van H5 en H6 (vragen, antwoorden en begrippen uit de PowerPoints van de docent) en de formules van de rekentrainer; nieuw geschreven situaties, geen tekst van de uitgever.
+- **Hoe**: `bouw-toets.py` (instelling `bank` bij `j3se56`, `j3h5` en `j3h6`, terugknop naar SE 3.21) en `kies` bij SE 3.21 in `economie.js`. De starttoets zegt geen vaste tijd meer ("ongeveer 35 minuten" klopte niet bij elk SE). Nieuwe sleutel `eco-j3se56-keuze-v1` (de keuze H5/H6/samen). Bestaande sleutels en links zijn niet veranderd. Versie `?v=20261215e`.
+- **Getest** (Chrome via Playwright, 375 px licht en 820 px donker): de keuzeknoppen H5, H6 en samen, de links per hoofdstuk, de starttoets laadt beide vragenbanken (15 rekenonderwerpen) en start; geen horizontaal scrollen, geen JS-fouten. vragencheck, linkcheck en a11ycheck op 0.
+- **Niet getest**: op een echte iPad; het nakijken van open antwoorden door de AI.
+- **Docent controleren**: de vragen in de twee vragenbanken. De WW-percentages (75% en daarna 70%) komen uit de rekentrainer van H5; klopt dat nog met wat je in de les zegt?
 ## 2026-12-15 · Vragenbank H7 (jaar 3) voor het SE H5, H6 en H7
 
 - **Wat**: H7 uit het boek van 3 mavo ("De overheid voor ons allemaal") hoort bij het SE van januari van 4 mavo. Nu heeft H7 ook een toets op maat, en de toets op maat van het SE ("H5 + H6 + H7 alles samen") heeft vragen uit H7.

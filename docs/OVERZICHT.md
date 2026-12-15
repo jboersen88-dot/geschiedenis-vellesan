@@ -109,7 +109,7 @@ Alles wordt gestuurd vanuit `economie/economie.js` en `economie/data/paginas.jso
 | Jaar 3 mavo SE 3.11, H1 (SE-pagina `jaar-3/mavo/se-1`) | n.v.t. | n.v.t. | n.v.t. | nee | de oefentoets van H1 |
 | Jaar 3 mavo PO 3.12, H2 + H4 (pagina `jaar-3/mavo/po-h2-h4`) | n.v.t. | n.v.t. | n.v.t. | nee | nee |
 | Jaar 3 mavo SE 3.13, H3 (SE-pagina `jaar-3/mavo/se-3-13-h3`) | `j3h3` | n.v.t. | n.v.t. | nee | 3 oefentoetsen (1, 2 en 3 sterren) met AI-nakijker, plus oefentoets A; daaronder de toets op maat uit de vragenbank (240 vragen, 16 onderwerpen, 1 tot 3 sterren) |
-| Jaar 3 mavo SE 3.21, H5 + H6 (SE-pagina `jaar-3/mavo/se-3-h5-h6`) | `j3se56` | n.v.t. | n.v.t. | nee | 1 (oefen-SE) |
+| Jaar 3 mavo SE 3.21, H5 + H6 (SE-pagina `jaar-3/mavo/se-3-h5-h6`, keuze H5 / H6 / allebei in `SE[..].kies`) | `j3se56` | n.v.t. | n.v.t. | nee | 1 (oefen-SE) + toets op maat uit de vragenbanken `j3h5` (190 vragen) en `j3h6` (183 vragen), bron in `<map>/bron/vragen.py` |
 | Jaar 3 mavo SE 3.22, H7 + H8 (SE-pagina `jaar-3/mavo/se4-h7-h8`, stof van 4 mavo H7 en H8 en 3 mavo H8) | `j3se78` | n.v.t. | n.v.t. | nee | 1 (oefen-SE) |
 | Jaar 3 havo/vwo H2 "De rol van geld" | `j3vh2` | ja | ja | ja | 2 |
 | Jaar 4 mavo H1 "Verdien je genoeg?" | `j4h1` | ja | ja | nee | 1 |
@@ -359,7 +359,7 @@ Niet van de website: `app cijfercontrole/`, de drie `n8n …`-mappen, `generals/
 
 **Bouwen**
 
-- Economie jaar 3 mavo: H5, H6 en H8 en de SE-pagina's H5 + H6 en H7 + H8 (H1 tot en met H4, H7 en het SE H1 + H3 staan er sinds 18 nov 2026).
+- Economie: toets op maat (vragenbank) nog bij SE 3.22 (3 mavo H8, 4 mavo H7 en H8), SE 3 van 4 mavo (H3 en H4) en 3 mavo H1, H2 en H4. SE 3.13 (H3), SE 3.21 (H5 en H6) en SE 2 van 4 mavo (H5 en H6) hebben er een.
 - Economie jaar 3 mavo H3 "De bank en jouw geld" (fase 3) en jaar 4 H5 "Kan de overheid dat regelen?" (fase 4) in de nieuwe opzet.
 - Fase 5: alle overige Economie-hoofdstukken uit de oude Google-opzet halen (jaar 2 H3 tot H6, jaar 3 mavo H4 tot H8, jaar 4 H1 tot H8).
 - Mijn route voor 3 havo/vwo H2 staat er sinds 18 nov (13 leerdoelen, zes rekensoorten in `route.js`); de docent moet de indeling in niveaus en de nieuwe rekenvragen nog nakijken. Geen AI-verdiepingsvraag: de Worker heeft geen lesstof van dit hoofdstuk.
