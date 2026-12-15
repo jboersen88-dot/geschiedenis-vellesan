@@ -12,9 +12,10 @@ Feedback van de werkgroep werving (via Joost), met het oog op de testronde van d
 - **Nieuw veld `vandaag`** per stop: kaartje "Vandaag hier" boven de uitleg, voor wat er op de open dag in dat lokaal gebeurt. Nog nergens ingevuld; de secties leveren die zinnen aan.
 - **Vormgeving** (met de regels van de plugin frontend-design): rustiger knoppen, film en knop samen in beeld op een telefoon, label "Een gewone schooldag" op de films, melding met knop "Opnieuw" als een film niet laadt (het spelletje blijft dan beschikbaar), favicon, contrast van de leerlingenpas, geen hoofdletter-labels meer, animaties alleen met `transform` en `opacity`.
 - **Links**: `#/stop/N` en `?stop=N` tellen in de volledige lijst, ook met stops die uit staan, zodat oude links naar dezelfde plek gaan. De app linkt zelf met de id (`#/stop/s06`).
-- **Oudere Safari**: geen lookbehind meer in de ondertitel-code (brak Safari ouder dan 16.4), `vh` naast `dvh`, gewone achtergrond naast `color-mix`.
+- **Oudere Safari**: geen lookbehind meer in de ondertitel-code (brak Safari ouder dan 16.4), `vh` naast `dvh`, gewone achtergrond naast `color-mix`. De app vraagt wel minstens iOS 15 (`aspect-ratio`, `inset`).
+- **Na de controle**: de kluisdeur op het eindscherm had een ring met een kruis (leek ook op een vizier); nu een draaiwiel met drie spaken. In de radar vielen de regels "Trap op" over de tekst onderaan; die schuiven nu mee en de zin is korter. Lange namen in de radar lopen door op een tweede regel. Kleurkiezers 44 px. De etagetabs van de kaart passen op 375 px. De knop "Speel het spelletje" blijft staan als een kind de film nog een keer bekijkt.
 
-Getest: TESTVERSLAG
+Getest (Chromium met Playwright, een code-review en een aparte test-agent): alle feedbackpunten één voor één. Verse scan zonder onderzoeker, eerst film dan spel bij alle 17 stops, film, poster, stem en ondertitel bij alle 17 stops, de stops die uit staan (codes en oude links geven een melding), oude opslag met s05 en s18 (telt niet mee), speelhal met 6 spelletjes, alle 23 spelletjes openen, kluis 1926 opent de pas, filmfout en "Opnieuw", stem langer dan de film. Op 375, 820 en 1280 px, met en zonder beperkte beweging: geen consolefouten, geen horizontaal scrollen. Lighthouse (telefoon): toegankelijkheid, best practices en SEO 100; startpagina laadt op snel 4G in 1,4 s. vragencheck, linkcheck en a11ycheck op 0.
 
 Niet getest: op een echte iPhone of Android-telefoon, scannen met een echte camera, trage wifi in het gebouw.
 

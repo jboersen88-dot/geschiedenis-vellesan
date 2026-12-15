@@ -885,6 +885,9 @@
     }, "reward");
   }
 
+  /* draaiwiel op de kluisdeur: drie spaken met knoppen (bewust geen ring met kruis, dat leek op een vizier) */
+  function vaultHandle() { return el("div", { class: "vault-handle", "aria-hidden": "true" }, el("i"), el("i"), el("i")); }
+
   /* ================= kluisje ================= */
   function renderLocker() {
     ambient();
@@ -915,7 +918,7 @@
       show([hud(),
         el("div", { class: "center finale-head" }, el("p", { class: "eyebrow", text: "De laatste missie" }), el("h1", { class: "h-display", text: "De grote kluis zit nog op slot" }),
           el("p", { class: "lead", text: "Speel nog " + left + (left === 1 ? " spelletje" : " spelletjes") + ". Dan mag je de kluis kraken en win je een prijs." })),
-        aiBeeld("kluis", "vault-art") || el("div", { class: "vault locked-vault", "aria-hidden": "true" }, el("div", { class: "vault-door" }, el("div", { class: "vault-handle" }), el("div", { class: "vault-bolts" }))),
+        aiBeeld("kluis", "vault-art") || el("div", { class: "vault locked-vault", "aria-hidden": "true" }, el("div", { class: "vault-door" }, vaultHandle(), el("div", { class: "vault-bolts" }))),
         prizeBar(true),
         el("div", { class: "g-row center" }, btn([el("span", { "aria-hidden": "true", text: "🕹️" }), "Naar de speelhal"], "glow", function () { go("#/speelhal"); }), btn([icon("map"), "Naar de kaart"], "ghost", function () { go("#/kaart"); }))
       ], "finale");
@@ -934,7 +937,7 @@
       wheels.appendChild(w);
     });
     var known = digits().map(function (s) { return isDone(s) ? String(s.cijfer) : "?"; }).join(" ");
-    var door = el("div", { class: "vault" }, el("div", { class: "vault-door" }, el("div", { class: "vault-handle", "aria-hidden": "true" }), el("div", { class: "vault-bolts", "aria-hidden": "true" })), el("div", { class: "vault-inside", "aria-hidden": "true" }, el("span", { text: "🏆" })));
+    var door = el("div", { class: "vault" }, el("div", { class: "vault-door" }, vaultHandle(), el("div", { class: "vault-bolts", "aria-hidden": "true" })), el("div", { class: "vault-inside", "aria-hidden": "true" }, el("span", { text: "🏆" })));
     show([hud(),
       el("div", { class: "center finale-head" }, el("p", { class: "eyebrow", text: "De laatste missie" }), el("h1", { class: "h-display", text: "Kraak de grote kluis" }),
         el("p", { class: "lead", text: "Zet de vier cijfers in de goede volgorde." })),
@@ -1177,18 +1180,22 @@
     var stream = null, raf = 0, closed = false, lastTick = 0;
     var video = el("video", { class: "scan-video", playsinline: true, muted: true, autoplay: true, "aria-label": "Camerabeeld" });
     video.muted = true; video.setAttribute("webkit-playsinline", "");
-    var msg = el("p", { class: "scan-msg", role: "status", "aria-live": "polite", text: "Kijk rond: de pijlen wijzen de weg. Zie je een QR-poster? Richt je camera erop." });
+    var msg = el("p", { class: "scan-msg", role: "status", "aria-live": "polite", text: "Volg de pijlen. Zie je een QR-poster? Richt je camera erop." });
     var readout = el("div", { class: "scan-readout", "aria-hidden": "true" }, el("span", { text: "RADAR" }), el("span", { class: "blink", text: "● ZOEKEN" }));
     var ov = el("div", { class: "scanner", role: "dialog", "aria-modal": "true", "aria-label": "QR-code scannen" },
       video,
       el("div", { class: "scan-hud", "aria-hidden": "true" }, el("div", { class: "scan-box" }, el("i", { class: "c1" }), el("i", { class: "c2" }), el("i", { class: "c3" }), el("i", { class: "c4" }), el("b", { class: "scan-line" }))),
       el("div", { class: "scan-top" }, readout, btn(icon("close"), "ghost round", function () { stop(); }, "Sluiten")),
       el("div", { class: "scan-bottom" }, msg, btn("Typ de code", "ghost", function () { stop(); typeCode(); })));
+    /* de regels "Trap op" staan altijd boven het vak onderaan, ook als de tekst daar langer wordt */
+    var bottomEl = ov.querySelector(".scan-bottom"), ro = null;
+    function fitBottom() { ov.style.setProperty("--sb", bottomEl.offsetHeight + "px"); }
+    if (window.ResizeObserver) { ro = new ResizeObserver(fitBottom); ro.observe(bottomEl); }
     var prevFocus = document.activeElement;
     function onKey(e) { if (e.key === "Escape") stop(); }
     function stop() {
       if (closed) return; closed = true;
-      cancelAnimationFrame(raf); document.removeEventListener("keydown", onKey); hudA.stop();
+      cancelAnimationFrame(raf); document.removeEventListener("keydown", onKey); hudA.stop(); if (ro) ro.disconnect();
       if (stream) { stream.getTracks().forEach(function (t) { try { t.stop(); } catch (e) {} }); stream = null; }
       try { video.srcObject = null; } catch (e) {}
       ov.remove();
@@ -1197,7 +1204,7 @@
     var hudA = hudArrows(ov);
     ov.insertBefore(hudA.el, ov.querySelector(".scan-top"));
     document.addEventListener("keydown", onKey);
-    document.body.appendChild(ov);
+    document.body.appendChild(ov); fitBottom();
     ov.querySelector(".scan-top button").focus();
     sfx("whoosh");
     var md = navigator.mediaDevices;
