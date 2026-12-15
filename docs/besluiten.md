@@ -14,6 +14,7 @@ Vastgelegd op 2026-10-18. Elke sessie of geplande taak volgt deze besluiten.
 | 6 | Koppeling meneerboersen.nl | **Pas later, als alles af is.** Niets aan doen. |
 | 7 | 72 twijfelplekken `[?]` in de lesstof van de nakijker | **Ja**: per hoofdstuk een lijstje (zin, twijfel, vraag), te beginnen met H4. De docent kijkt later. Let op: de lesstof is niet openbaar, dus de lijstjes **niet** in deze repo zetten maar lokaal in `~/Claude/geschiedenis-controle/`. |
 | 8 | Rekenvragen economie: formule en berekening | **Geen apart formulevak, behalve bij het rekenen met de basisformules aan het begin van het jaar.** De leerling schrijft de berekening en het antwoord samen in één vak; de AI (Haiku) kijkt dat na (Joost, 12 dec 2026, beoordelingsplatform H3). Gebouwd in `economie/vragenbank.py` (`een_vak`): elke vragenbank krijgt het bij opnieuw bouwen; kant-en-klare toetsen via `een_vak_opgaven` in hun `toetsen.py` (H3 gedaan). Een getal opzoeken (groeifactor, tabel) blijft een invulvak. |
+| 9 | Bibliotheken van anderen in de snowboardgame | **Mag, alleen voor Poederrit 3D in `snowboard/nieuw/`** (Joost, 15 dec 2026: "gebruik de plugins die je denkt dat het spel toffer kunnen maken"). Three.js, postprocessing en simplex-noise zitten samen in één bestand in de repo, `snowboard/nieuw/js/motor.js` (geen CDN). Licenties in `snowboard/nieuw/LICENTIES.txt`. De rest van de site blijft zonder externe bibliotheken. |
 
 ## Nog te doen buiten deze repo
 
