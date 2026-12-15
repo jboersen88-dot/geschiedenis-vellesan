@@ -18,6 +18,7 @@ Gemaakt op 12 december 2026 in de Gemini-omgeving van de docent (Nano Banana 3),
 - `j4h3` (15 dec 2026): winst, kosten, kostprijs, omzet, productie, markt, prijs, macht, toezicht
 - `j4h7` (15 dec 2026): handel, haven, quote, wereld, grens, europa, euro, globaal, verdrag
 - `j4h8` (15 dec 2026): welvaart, verdeling, cirkel, monocultuur, ruilvoet, noodhulp, krediet, samen, fairtrade
+- `j4h1` (15 dec 2026): inkomen, besteden, munten, loonstrook, welvaart, samen, prijzen, boodschappen (ook hero van SE 1)
 - `j4h4` (15 dec 2026): werk, bescherming, cao, baan, vormen, sectoren, arbeidsmarkt, zoeken, conjunctuur
 
 De namen zijn gelijk aan de oude icoonplaatjes in `economie/img/<map>/`, zodat omzetten eenvoudig is. Let op: het oude `j4h6/vermogen.jpg` hoorde bij "Heffingskorting"; het nieuwe beeld heet `heffingskorting`.
