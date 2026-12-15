@@ -226,6 +226,7 @@ var SE={"jaar-4/se-h1-h2-h8":{nr:1,noem:"H1 en H2",nrKort:"H1-2",naam:"Hoofdstuk
   intro:"Dit schoolexamen gaat over ontwikkelingslanden en internationale handel: hoofdstuk 7 en 8 uit het boek van 4 mavo en hoofdstuk 8 uit het boek van 3 mavo. Leer eerst per hoofdstuk, oefen daarna en maak als laatste het oefen-SE.",
   delen:["jaar-4/hoofdstuk-7","jaar-4/hoofdstuk-8","jaar-3/mavo/hoofdstuk-8-over-economische-grenzen"],
   toets:["j3se78/toets.html","Oefen-SE","Eén toets over hoofdstuk 7 en 8 uit het boek van 4 mavo, met klok. Meerkeuze en rekenen kijkt de site na."],
+  maat:["j3h8/toets.html?van=se#maat","Toets op maat H8 (boek 3 mavo)","Kies zelf onderwerpen van hoofdstuk 8 uit het boek van 3 mavo en het niveau: 1, 2 of 3 sterren."],
   extra:[["https://drive.google.com/file/d/15gUDjc97ZMMTT7raxKN2oJ9kNJJaPat8/view","Oefentoets hoofdstuk 7 op papier","De oefentoets uit de les.",""],
     ["https://drive.google.com/file/d/12-pTNqw8ov_xtKFu-Y0vsO6U33mLZyqZ/view","Oefentoets hoofdstuk 7 met antwoorden","Kijk je oefentoets zelf na.",""]],beeld:"Beelden: gemaakt voor deze site"},
   "jaar-4/se4":{nr:3,noem:"H3 en H4",nrKort:"H3-4",naam:"Hoofdstuk 3 en 4",kort:"Bedrijven en werk",kop:["SE: hoofdstuk 3 ","en 4"],hero:"j4h3/winst-h",

@@ -359,7 +359,7 @@ Niet van de website: `app cijfercontrole/`, de drie `n8n …`-mappen, `generals/
 
 **Bouwen**
 
-- Economie: toets op maat (vragenbank) nog bij SE 3.22 (3 mavo H8, 4 mavo H7 en H8), SE 3 van 4 mavo (H3 en H4) en 3 mavo H1, H2 en H4. SE 3.13 (H3), SE 3.21 (H5 en H6) en SE 2 van 4 mavo (H5 en H6) hebben er een.
+- Economie: toets op maat (vragenbank) nog bij SE 3.22 voor 4 mavo H7 en H8 (3 mavo H8 heeft er een sinds 15 dec), SE 3 van 4 mavo (H3 en H4) en 3 mavo H1, H2 en H4. SE 3.13 (H3), SE 3.21 (H5 en H6) en SE 2 van 4 mavo (H5 en H6) hebben er een.
 - Economie jaar 3 mavo H3 "De bank en jouw geld" (fase 3) en jaar 4 H5 "Kan de overheid dat regelen?" (fase 4) in de nieuwe opzet.
 - Fase 5: alle overige Economie-hoofdstukken uit de oude Google-opzet halen (jaar 2 H3 tot H6, jaar 3 mavo H4 tot H8, jaar 4 H1 tot H8).
 - Mijn route voor 3 havo/vwo H2 staat er sinds 18 nov (13 leerdoelen, zes rekensoorten in `route.js`); de docent moet de indeling in niveaus en de nieuwe rekenvragen nog nakijken. Geen AI-verdiepingsvraag: de Worker heeft geen lesstof van dit hoofdstuk.
