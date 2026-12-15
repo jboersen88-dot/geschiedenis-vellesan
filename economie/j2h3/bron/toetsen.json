@@ -605,9 +605,1935 @@
      }
     ]
    }
+  ],
+  "mc_s1": [
+   {
+    "v": "Welke taak hoort bij een werkgever?",
+    "o": [
+     "Loonbelasting ontvangen",
+     "Leidinggeven aan het personeel",
+     "Alleen uitvoerende taken doen",
+     "Een WW-uitkering aanvragen"
+    ],
+    "j": 1,
+    "u": "Een werkgever stuurt het personeel aan.",
+    "ond": "hwerk"
+   },
+   {
+    "v": "Voor wie geldt een cao?",
+    "o": [
+     "Alleen voor mensen die werkloos zijn en een uitkering krijgen",
+     "Alleen voor de directeur en de leiding van een bedrijf",
+     "Voor de werknemers in een bedrijfstak (of een groot bedrijf)",
+     "Voor iedereen in Nederland, ook als je niet werkt"
+    ],
+    "j": 2,
+    "u": "Grote bedrijven zoals KLM hebben soms een eigen cao.",
+    "ond": "hcao"
+   },
+   {
+    "v": "Wat is een vaste baan?",
+    "o": [
+     "Een baan zonder einddatum",
+     "Een baan alleen in de zomer",
+     "Een baan voor een paar maanden",
+     "Een baan zonder loon"
+    ],
+    "j": 0,
+    "u": "Een vaste baan is voor onbepaalde tijd.",
+    "ond": "hbaan"
+   },
+   {
+    "v": "Waarover gaat de Arbeidstijdenwet?",
+    "o": [
+     "Over het minimumloon",
+     "Over werk- en rusttijden",
+     "Over ontslag",
+     "Over de WW-uitkering"
+    ],
+    "j": 1,
+    "u": "Voor jongeren gelden speciale regels.",
+    "ond": "hwet"
+   },
+   {
+    "v": "Wat is ontslag?",
+    "o": [
+     "Het einde van je arbeidsovereenkomst",
+     "Het begin van je proeftijd bij een baan",
+     "Een vacature waarop je kunt reageren",
+     "Een loonsverhoging aan het eind van het jaar"
+    ],
+    "j": 0,
+    "u": "Er komt een eind aan je baan.",
+    "ond": "hontslag"
+   }
+  ],
+  "rek_s1": [
+   {
+    "nr": 1,
+    "titel": "Goed of fout?",
+    "tekst": "",
+    "p": 3,
+    "delen": [
+     {
+      "id": "",
+      "v": "Goed of fout?",
+      "velden": [
+       {
+        "type": "keuze",
+        "opties": [
+         "Goed",
+         "Fout"
+        ],
+        "j": 0,
+        "p": 1,
+        "label": "Een vacature is een baan waarvoor een bedrijf iemand zoekt."
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Goed",
+         "Fout"
+        ],
+        "j": 0,
+        "p": 1,
+        "label": "Als je solliciteert, stuur je een sollicitatiebrief en je cv."
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Goed",
+         "Fout"
+        ],
+        "j": 1,
+        "p": 1,
+        "label": "Tijdens de proeftijd mag alleen de werknemer meteen stoppen."
+       }
+      ],
+      "uitw": [
+       "Tijdens de proeftijd mogen werkgever en werknemer allebei meteen stoppen."
+      ]
+     }
+    ],
+    "ond": "hcontract"
+   },
+   {
+    "nr": 2,
+    "titel": "Nettoloon",
+    "tekst": "Het brutoloon van Mark is €1.850 per maand. Er wordt €296 ingehouden.",
+    "p": 1,
+    "delen": [
+     {
+      "id": "",
+      "v": "Bereken zijn nettoloon.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: nettoloon",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Het brutoloon van Mark is €1.850 per maand. Er wordt €296 ingehouden. Bereken zijn nettoloon. Schrijf de berekening en het antwoord op.",
+        "model": "brutoloon − inhoudingen = 1.850 − 296 = €1.554,00",
+        "g": [
+         {
+          "t": "het juiste antwoord: €1.554,00, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "hloon-1-05-1"
+       }
+      ],
+      "uitw": [
+       "brutoloon − inhoudingen = 1.850 − 296 = €1.554,00"
+      ]
+     }
+    ],
+    "ond": "hloon"
+   },
+   {
+    "nr": 3,
+    "titel": "Welke sector?",
+    "tekst": "",
+    "p": 6,
+    "delen": [
+     {
+      "id": "",
+      "v": "In welke productiesector hoort het bedrijf?",
+      "velden": [
+       {
+        "type": "keuze",
+        "opties": [
+         "Agrarisch",
+         "Industrieel",
+         "Dienstverlenend"
+        ],
+        "j": 0,
+        "p": 1,
+        "label": "Een appelboomgaard"
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Agrarisch",
+         "Industrieel",
+         "Dienstverlenend"
+        ],
+        "j": 1,
+        "p": 1,
+        "label": "Een autofabriek"
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Agrarisch",
+         "Industrieel",
+         "Dienstverlenend"
+        ],
+        "j": 2,
+        "p": 1,
+        "label": "Een tandarts"
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Agrarisch",
+         "Industrieel",
+         "Dienstverlenend"
+        ],
+        "j": 0,
+        "p": 1,
+        "label": "Een bloembollenkweker"
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Agrarisch",
+         "Industrieel",
+         "Dienstverlenend"
+        ],
+        "j": 1,
+        "p": 1,
+        "label": "Een fabriek die schoenen maakt"
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Agrarisch",
+         "Industrieel",
+         "Dienstverlenend"
+        ],
+        "j": 2,
+        "p": 1,
+        "label": "Een bioscoop"
+       }
+      ],
+      "uitw": [
+       "Agrarisch: grondstoffen met de natuur. Industrieel: goederen maken. Dienstverlenend: diensten leveren."
+      ]
+     }
+    ],
+    "ond": "hsector"
+   },
+   {
+    "nr": 4,
+    "titel": "Cirkeldiagram",
+    "tekst": "In een cirkeldiagram over de banen in een dorp is de zorg 22%, de handel 31% en de bouw 9%. De rest is 'overig'.",
+    "p": 1,
+    "delen": [
+     {
+      "id": "",
+      "v": "Hoeveel procent is 'overig'?",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: overig",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "In een cirkeldiagram over de banen in een dorp is de zorg 22%, de handel 31% en de bouw 9%. De rest is 'overig'. Hoeveel procent is 'overig'? Schrijf de berekening en het antwoord op.",
+        "model": "100% − 22% − 31% − 9% = 38%",
+        "g": [
+         {
+          "t": "het juiste antwoord: 38,0%, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "hdiagram-1-06-1"
+       }
+      ],
+      "uitw": [
+       "100% − 22% − 31% − 9% = 38%"
+      ]
+     }
+    ],
+    "ond": "hdiagram"
+   },
+   {
+    "nr": 5,
+    "titel": "Minimumjeugdloon",
+    "tekst": "Stel: het minimumloon is €13,50 per uur. Een 19-jarige krijgt minstens 60% daarvan.",
+    "p": 1,
+    "delen": [
+     {
+      "id": "",
+      "v": "Bereken het minimumjeugdloon per uur voor een 19-jarige.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: 19 jaar",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Stel: het minimumloon is €13,50 per uur. Een 19-jarige krijgt minstens 60% daarvan. Bereken het minimumjeugdloon per uur voor een 19-jarige. Schrijf de berekening en het antwoord op.",
+        "model": "60 : 100 × 13,50 = €8,10",
+        "g": [
+         {
+          "t": "het juiste antwoord: €8,10, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "hminimum-1-06-1"
+       }
+      ],
+      "uitw": [
+       "60 : 100 × 13,50 = €8,10"
+      ]
+     }
+    ],
+    "ond": "hminimum"
+   },
+   {
+    "nr": 6,
+    "titel": "Geschoold of ongeschoold?",
+    "tekst": "",
+    "p": 6,
+    "delen": [
+     {
+      "id": "",
+      "v": "Is het geschoold of ongeschoold werk?",
+      "velden": [
+       {
+        "type": "keuze",
+        "opties": [
+         "Geschoold werk",
+         "Ongeschoold werk"
+        ],
+        "j": 0,
+        "p": 1,
+        "label": "Kapper"
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Geschoold werk",
+         "Ongeschoold werk"
+        ],
+        "j": 1,
+        "p": 1,
+        "label": "Folderbezorger"
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Geschoold werk",
+         "Ongeschoold werk"
+        ],
+        "j": 0,
+        "p": 1,
+        "label": "Loodgieter"
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Geschoold werk",
+         "Ongeschoold werk"
+        ],
+        "j": 1,
+        "p": 1,
+        "label": "Vakkenvuller"
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Geschoold werk",
+         "Ongeschoold werk"
+        ],
+        "j": 0,
+        "p": 1,
+        "label": "Verpleegkundige"
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Geschoold werk",
+         "Ongeschoold werk"
+        ],
+        "j": 1,
+        "p": 1,
+        "label": "Krantenbezorger"
+       }
+      ],
+      "uitw": [
+       "Geschoold: je doet eerst een beroepsopleiding of cursus. Ongeschoold: geen beroepsopleiding nodig."
+      ]
+     }
+    ],
+    "ond": "htech"
+   },
+   {
+    "nr": 7,
+    "titel": "Werkloos of niet?",
+    "tekst": "",
+    "p": 6,
+    "delen": [
+     {
+      "id": "",
+      "v": "Is de persoon officieel werkloos?",
+      "velden": [
+       {
+        "type": "keuze",
+        "opties": [
+         "Werkloos",
+         "Niet werkloos"
+        ],
+        "j": 0,
+        "p": 1,
+        "label": "Ali (34) heeft geen baan, solliciteert elke week en kan meteen beginnen."
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Werkloos",
+         "Niet werkloos"
+        ],
+        "j": 1,
+        "p": 1,
+        "label": "Opa (75) is met pensioen."
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Werkloos",
+         "Niet werkloos"
+        ],
+        "j": 1,
+        "p": 1,
+        "label": "Lotte (19) studeert en zoekt geen werk."
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Werkloos",
+         "Niet werkloos"
+        ],
+        "j": 0,
+        "p": 1,
+        "label": "Petra (45) is ontslagen, zoekt werk en kan direct beginnen."
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Werkloos",
+         "Niet werkloos"
+        ],
+        "j": 1,
+        "p": 1,
+        "label": "Een kind van 12 heeft geen baan."
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Werkloos",
+         "Niet werkloos"
+        ],
+        "j": 0,
+        "p": 1,
+        "label": "Joris (28) zoekt actief werk, maar vindt nog geen baan."
+       }
+      ],
+      "uitw": [
+       "Werkloos: geen baan, tussen 15 jaar en de pensioenleeftijd, actief op zoek en meteen beschikbaar."
+      ]
+     }
+    ],
+    "ond": "hwerkloos"
+   },
+   {
+    "nr": 8,
+    "titel": "WW",
+    "tekst": "Het laatste brutoloon van Ron was €2.400 per maand. Hij krijgt WW.",
+    "p": 1,
+    "delen": [
+     {
+      "id": "",
+      "v": "Hoeveel WW krijgt hij per maand in de eerste twee maanden?",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: eerste twee maanden",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Het laatste brutoloon van Ron was €2.400 per maand. Hij krijgt WW. Hoeveel WW krijgt hij per maand in de eerste twee maanden? Schrijf de berekening en het antwoord op.",
+        "model": "75 : 100 × 2.400 = €1.800,00",
+        "g": [
+         {
+          "t": "het juiste antwoord: €1.800,00, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "hww-1-07-1"
+       }
+      ],
+      "uitw": [
+       "75 : 100 × 2.400 = €1.800,00"
+      ]
+     }
+    ],
+    "ond": "hww"
+   }
+  ],
+  "mc_s2": [
+   {
+    "v": "Welke staat NIET in een arbeidsovereenkomst?",
+    "o": [
+     "Het aantal uren per week",
+     "De proeftijd",
+     "Het aantal vakantiedagen",
+     "Je nettoloon"
+    ],
+    "j": 3,
+    "u": "In de arbeidsovereenkomst staat het brutoloon.",
+    "ond": "hcontract"
+   },
+   {
+    "v": "Een bakkerij die brood maakt, hoort volgens het boek bij de ...",
+    "o": [
+     "agrarische sector",
+     "industriële sector",
+     "dienstverlenende sector",
+     "financiële sector"
+    ],
+    "j": 1,
+    "u": "Van meel (grondstof) maakt de bakker brood.",
+    "ond": "hsector"
+   },
+   {
+    "v": "Waarom is een goede opleiding belangrijk voor later?",
+    "o": [
+     "Je hoeft dan geen inhoudingen meer op je loon te betalen",
+     "Je hoeft dan de rest van je leven nooit meer te leren",
+     "Je krijgt dan altijd meteen een vaste baan aangeboden",
+     "Je vindt makkelijker een baan en verdient vaak meer"
+    ],
+    "j": 3,
+    "u": "Door automatisering is er meer vraag naar geschoold personeel.",
+    "ond": "htech"
+   },
+   {
+    "v": "Wie telt NIET mee als werkloze?",
+    "o": [
+     "Iemand die meteen kan beginnen en geen baan heeft",
+     "Iemand die geen baan heeft en actief zoekt",
+     "Iemand van 30 zonder baan die solliciteert",
+     "Iemand die geen werk heeft en ook niet zoekt"
+    ],
+    "j": 3,
+    "u": "Wie niet zoekt, telt niet mee.",
+    "ond": "hwerkloos"
+   }
+  ],
+  "rek_s2": [
+   {
+    "nr": 1,
+    "titel": "Goed of fout?",
+    "tekst": "",
+    "p": 3,
+    "delen": [
+     {
+      "id": "",
+      "v": "Goed of fout?",
+      "velden": [
+       {
+        "type": "keuze",
+        "opties": [
+         "Goed",
+         "Fout"
+        ],
+        "j": 0,
+        "p": 1,
+        "label": "Met een eigen bedrijf is de winst je inkomen."
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Goed",
+         "Fout"
+        ],
+        "j": 1,
+        "p": 1,
+        "label": "Een zelfstandige schilder heeft ook zonder opdrachten elke maand een inkomen."
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Goed",
+         "Fout"
+        ],
+        "j": 0,
+        "p": 1,
+        "label": "De meeste mensen in Nederland verdienen hun inkomen als werknemer."
+       }
+      ],
+      "uitw": [
+       "Zonder opdrachten heeft een zelfstandige geen inkomen."
+      ]
+     }
+    ],
+    "ond": "hwerk"
+   },
+   {
+    "nr": 2,
+    "titel": "Goed of fout?",
+    "tekst": "",
+    "p": 4,
+    "delen": [
+     {
+      "id": "",
+      "v": "Goed of fout?",
+      "velden": [
+       {
+        "type": "keuze",
+        "opties": [
+         "Goed",
+         "Fout"
+        ],
+        "j": 0,
+        "p": 1,
+        "label": "Cao betekent collectieve arbeidsovereenkomst."
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Goed",
+         "Fout"
+        ],
+        "j": 1,
+        "p": 1,
+        "label": "Een cao geldt voor één werknemer."
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Goed",
+         "Fout"
+        ],
+        "j": 0,
+        "p": 1,
+        "label": "Een cao moet zich aan de wet houden."
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Goed",
+         "Fout"
+        ],
+        "j": 0,
+        "p": 1,
+        "label": "In een cao staan afspraken over arbeidsvoorwaarden, zoals loon."
+       }
+      ],
+      "uitw": [
+       "Een cao geldt voor de werknemers in een bedrijfstak (of een groot bedrijf)."
+      ]
+     }
+    ],
+    "ond": "hcao"
+   },
+   {
+    "nr": 3,
+    "titel": "De bijbaan van Lotte",
+    "tekst": "Lotte (16) werkt 8 uur per week bij een pizzeria. Ze verdient €7,15 per uur.",
+    "p": 2,
+    "delen": [
+     {
+      "id": "a",
+      "v": "Bereken haar loon per week.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: per week",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Lotte (16) werkt 8 uur per week bij een pizzeria. Ze verdient €7,15 per uur. Bereken haar loon per week. Schrijf de berekening en het antwoord op.",
+        "model": "uurloon × aantal uren = 7,15 × 8 = €57,20",
+        "g": [
+         {
+          "t": "het juiste antwoord: €57,20, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "hloon-2-04-1"
+       }
+      ],
+      "uitw": [
+       "uurloon × aantal uren = 7,15 × 8 = €57,20"
+      ]
+     },
+     {
+      "id": "b",
+      "v": "Bereken haar loon per maand.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: per maand",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Lotte (16) werkt 8 uur per week bij een pizzeria. Ze verdient €7,15 per uur. Bereken haar loon per maand. Schrijf de berekening en het antwoord op.",
+        "model": "57,20 × 52 : 12 = €247,87",
+        "g": [
+         {
+          "t": "het juiste antwoord: €247,87, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "hloon-2-04-2"
+       }
+      ],
+      "uitw": [
+       "57,20 × 52 : 12 = €247,87"
+      ]
+     }
+    ],
+    "ond": "hloon"
+   },
+   {
+    "nr": 4,
+    "titel": "Voltijd of deeltijd?",
+    "tekst": "",
+    "p": 6,
+    "delen": [
+     {
+      "id": "",
+      "v": "Bij elk bedrijf is een volledige werkweek 38 of 40 uur. Is het voltijd of deeltijd?",
+      "velden": [
+       {
+        "type": "keuze",
+        "opties": [
+         "Voltijd",
+         "Deeltijd"
+        ],
+        "j": 0,
+        "p": 1,
+        "label": "Mo werkt vijf dagen van acht uur."
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Voltijd",
+         "Deeltijd"
+        ],
+        "j": 1,
+        "p": 1,
+        "label": "Lynn werkt drie dagen per week."
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Voltijd",
+         "Deeltijd"
+        ],
+        "j": 0,
+        "p": 1,
+        "label": "Sanne werkt 38 uur per week."
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Voltijd",
+         "Deeltijd"
+        ],
+        "j": 1,
+        "p": 1,
+        "label": "Kees werkt 16 uur per week."
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Voltijd",
+         "Deeltijd"
+        ],
+        "j": 0,
+        "p": 1,
+        "label": "Fenna werkt een volledige werkweek."
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Voltijd",
+         "Deeltijd"
+        ],
+        "j": 1,
+        "p": 1,
+        "label": "Daan werkt alleen op zaterdag."
+       }
+      ],
+      "uitw": [
+       "Voltijd: een volledige werkweek, meestal 36, 38 of 40 uur. Deeltijd: minder uren."
+      ]
+     }
+    ],
+    "ond": "hbaan"
+   },
+   {
+    "nr": 5,
+    "titel": "Bijbanen",
+    "tekst": "Op een school hebben 600 leerlingen een bijbaan. Een cirkeldiagram laat zien waar: 45% in een winkel, 30% in de horeca en de rest bij een ander bedrijf.",
+    "p": 2,
+    "delen": [
+     {
+      "id": "a",
+      "v": "Hoeveel procent werkt bij een ander bedrijf?",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: ander bedrijf",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Op een school hebben 600 leerlingen een bijbaan. Een cirkeldiagram laat zien waar: 45% in een winkel, 30% in de horeca en de rest bij een ander bedrijf. Hoeveel procent werkt bij een ander bedrijf? Schrijf de berekening en het antwoord op.",
+        "model": "100% − 45% − 30% = 25%",
+        "g": [
+         {
+          "t": "het juiste antwoord: 25,0%, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "hdiagram-2-02-1"
+       }
+      ],
+      "uitw": [
+       "100% − 45% − 30% = 25%"
+      ]
+     },
+     {
+      "id": "b",
+      "v": "Hoeveel leerlingen werken in de horeca?",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: horeca",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Op een school hebben 600 leerlingen een bijbaan. Een cirkeldiagram laat zien waar: 45% in een winkel, 30% in de horeca en de rest bij een ander bedrijf. Hoeveel leerlingen werken in de horeca? Schrijf de berekening en het antwoord op.",
+        "model": "(30 : 100) × 600 = 180",
+        "g": [
+         {
+          "t": "het juiste antwoord: 180 leerlingen, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "hdiagram-2-02-2"
+       }
+      ],
+      "uitw": [
+       "(30 : 100) × 600 = 180"
+      ]
+     }
+    ],
+    "ond": "hdiagram"
+   },
+   {
+    "nr": 6,
+    "titel": "Het loon van Eva",
+    "tekst": "Stel: het minimumloon is €13,50 per uur. Eva is 19 jaar en krijgt het minimumjeugdloon van 60%. Ze werkt 12 uur per week.",
+    "p": 2,
+    "delen": [
+     {
+      "id": "a",
+      "v": "Bereken haar uurloon.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: per uur",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Stel: het minimumloon is €13,50 per uur. Eva is 19 jaar en krijgt het minimumjeugdloon van 60%. Ze werkt 12 uur per week. Bereken haar uurloon. Schrijf de berekening en het antwoord op.",
+        "model": "60 : 100 × 13,50 = €8,10",
+        "g": [
+         {
+          "t": "het juiste antwoord: €8,10, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "hminimum-2-05-1"
+       }
+      ],
+      "uitw": [
+       "60 : 100 × 13,50 = €8,10"
+      ]
+     },
+     {
+      "id": "b",
+      "v": "Bereken wat ze minstens per week verdient.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: per week",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Stel: het minimumloon is €13,50 per uur. Eva is 19 jaar en krijgt het minimumjeugdloon van 60%. Ze werkt 12 uur per week. Bereken wat ze minstens per week verdient. Schrijf de berekening en het antwoord op.",
+        "model": "8,10 × 12 = €97,20",
+        "g": [
+         {
+          "t": "het juiste antwoord: €97,20, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "hminimum-2-05-2"
+       }
+      ],
+      "uitw": [
+       "8,10 × 12 = €97,20"
+      ]
+     }
+    ],
+    "ond": "hminimum"
+   },
+   {
+    "nr": 7,
+    "titel": "Goed of fout?",
+    "tekst": "",
+    "p": 3,
+    "delen": [
+     {
+      "id": "",
+      "v": "Goed of fout?",
+      "velden": [
+       {
+        "type": "keuze",
+        "opties": [
+         "Goed",
+         "Fout"
+        ],
+        "j": 0,
+        "p": 1,
+        "label": "Arbo betekent arbeidsomstandigheden."
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Goed",
+         "Fout"
+        ],
+        "j": 1,
+        "p": 1,
+        "label": "Een cao mag minder bescherming geven dan de Arbowet."
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Goed",
+         "Fout"
+        ],
+        "j": 0,
+        "p": 1,
+        "label": "Voor jongeren gelden in de Arbeidstijdenwet extra regels."
+       }
+      ],
+      "uitw": [
+       "Een cao is een aanvulling en moet zich aan de wet houden."
+      ]
+     }
+    ],
+    "ond": "hwet"
+   },
+   {
+    "nr": 8,
+    "titel": "Hoe stopt het werk?",
+    "tekst": "",
+    "p": 6,
+    "delen": [
+     {
+      "id": "",
+      "v": "Hoe stopt het werk?",
+      "velden": [
+       {
+        "type": "keuze",
+        "opties": [
+         "Ontslagen",
+         "Zelf ontslag genomen",
+         "Contract loopt af"
+        ],
+        "j": 0,
+        "p": 1,
+        "label": "De fabriek sluit en heeft geen werk meer voor Ivo."
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Ontslagen",
+         "Zelf ontslag genomen",
+         "Contract loopt af"
+        ],
+        "j": 1,
+        "p": 1,
+        "label": "Sanne heeft een nieuwe baan en stopt bij haar oude werkgever."
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Ontslagen",
+         "Zelf ontslag genomen",
+         "Contract loopt af"
+        ],
+        "j": 2,
+        "p": 1,
+        "label": "Het jaarcontract van Tim stopt op de afgesproken einddatum."
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Ontslagen",
+         "Zelf ontslag genomen",
+         "Contract loopt af"
+        ],
+        "j": 0,
+        "p": 1,
+        "label": "De winkel verkoopt minder en stuurt twee verkopers weg."
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Ontslagen",
+         "Zelf ontslag genomen",
+         "Contract loopt af"
+        ],
+        "j": 1,
+        "p": 1,
+        "label": "Mo zegt zijn baan op, omdat hij wil verhuizen."
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Ontslagen",
+         "Zelf ontslag genomen",
+         "Contract loopt af"
+        ],
+        "j": 2,
+        "p": 1,
+        "label": "Het vakantiewerk van Lisa stopt aan het eind van de zomer."
+       }
+      ],
+      "uitw": [
+       "Ontslagen: de werkgever stopt. Zelf ontslag: de werknemer stopt. Een tijdelijk contract stopt op de afgesproken einddatum."
+      ]
+     }
+    ],
+    "ond": "hontslag"
+   },
+   {
+    "nr": 9,
+    "titel": "WW van Hanna",
+    "tekst": "Het laatste brutoloon van Hanna was €2.260 per maand. Ze krijgt WW.",
+    "p": 3,
+    "delen": [
+     {
+      "id": "a",
+      "v": "Hoeveel WW krijgt ze per maand in de eerste twee maanden?",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: eerste twee maanden",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Het laatste brutoloon van Hanna was €2.260 per maand. Ze krijgt WW. Hoeveel WW krijgt ze per maand in de eerste twee maanden? Schrijf de berekening en het antwoord op.",
+        "model": "75 : 100 × 2.260 = €1.695,00",
+        "g": [
+         {
+          "t": "het juiste antwoord: €1.695,00, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "hww-2-03-1"
+       }
+      ],
+      "uitw": [
+       "75 : 100 × 2.260 = €1.695,00"
+      ]
+     },
+     {
+      "id": "b",
+      "v": "Hoeveel WW krijgt ze per maand daarna?",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: daarna",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Het laatste brutoloon van Hanna was €2.260 per maand. Ze krijgt WW. Hoeveel WW krijgt ze per maand daarna? Schrijf de berekening en het antwoord op.",
+        "model": "70 : 100 × 2.260 = €1.582,00",
+        "g": [
+         {
+          "t": "het juiste antwoord: €1.582,00, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "hww-2-03-2"
+       }
+      ],
+      "uitw": [
+       "70 : 100 × 2.260 = €1.582,00"
+      ]
+     },
+     {
+      "id": "c",
+      "v": "Hoeveel krijgt ze daarna per maand minder dan haar oude brutoloon?",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: minder",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Het laatste brutoloon van Hanna was €2.260 per maand. Ze krijgt WW. Hoeveel krijgt ze daarna per maand minder dan haar oude brutoloon? Schrijf de berekening en het antwoord op.",
+        "model": "2.260 − 1.582 = €678,00",
+        "g": [
+         {
+          "t": "het juiste antwoord: €678,00, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "hww-2-03-3"
+       }
+      ],
+      "uitw": [
+       "2.260 − 1.582 = €678,00"
+      ]
+     }
+    ],
+    "ond": "hww"
+   }
+  ],
+  "mc_s3": [],
+  "rek_s3": [
+   {
+    "nr": 1,
+    "titel": "Een eigen foodtruck",
+    "tekst": "",
+    "p": 2,
+    "delen": [
+     {
+      "id": "",
+      "v": "Jesse werkt als kok in loondienst bij een restaurant. Hij wil een eigen foodtruck beginnen. Leg uit hoe zijn inkomen verandert. Noem ook een voordeel en een risico van een eigen bedrijf.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 2,
+        "label": "Uitleg",
+        "ph": "Typ hier je antwoord",
+        "model": "Nu is Jesse werknemer en krijgt hij loon van zijn werkgever. Met een eigen bedrijf is de winst zijn inkomen. Voordeel: hij kan alles zelf bepalen. Risico: als hij geen klanten of opdrachten heeft, heeft hij geen inkomen.",
+        "g": [
+         {
+          "t": "nu loon als werknemer, straks winst met een eigen bedrijf",
+          "p": 1
+         },
+         {
+          "t": "voordeel: alles zelf bepalen; risico: zonder klanten of opdrachten geen inkomen",
+          "p": 1
+         }
+        ],
+        "v": "Jesse werkt als kok in loondienst bij een restaurant. Hij wil een eigen foodtruck beginnen. Leg uit hoe zijn inkomen verandert. Noem ook een voordeel en een risico van een eigen bedrijf.",
+        "h": [],
+        "nr": "hwerk-3-01-1"
+       }
+      ],
+      "uitw": [
+       "Nu is Jesse werknemer en krijgt hij loon van zijn werkgever. Met een eigen bedrijf is de winst zijn inkomen. Voordeel: hij kan alles zelf bepalen. Risico: als hij geen klanten of opdrachten heeft, heeft hij geen inkomen."
+      ]
+     }
+    ],
+    "ond": "hwerk"
+   },
+   {
+    "nr": 2,
+    "titel": "De eerste baan van Fatima",
+    "tekst": "",
+    "p": 2,
+    "delen": [
+     {
+      "id": "",
+      "v": "Fatima mag na een sollicitatiegesprek beginnen bij een kinderopvang. Ze krijgt een arbeidsovereenkomst met een proeftijd van een maand. Leg uit wat een arbeidsovereenkomst is. Leg ook uit waarom een proeftijd handig is voor Fatima én voor haar werkgever.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 2,
+        "label": "Uitleg",
+        "ph": "Typ hier je antwoord",
+        "model": "Een arbeidsovereenkomst is de afspraak dat Fatima als werknemer bepaald werk komt doen, met arbeidsvoorwaarden zoals haar uren, loon en vakantiedagen. In de proeftijd kunnen Fatima en haar werkgever kijken of het bevalt. Bevalt het niet, dan mogen ze allebei meteen stoppen.",
+        "g": [
+         {
+          "t": "arbeidsovereenkomst: afspraak dat je als werknemer bepaald werk doet, met arbeidsvoorwaarden",
+          "p": 1
+         },
+         {
+          "t": "proeftijd: allebei kijken of het bevalt en zo nodig meteen stoppen",
+          "p": 1
+         }
+        ],
+        "v": "Fatima mag na een sollicitatiegesprek beginnen bij een kinderopvang. Ze krijgt een arbeidsovereenkomst met een proeftijd van een maand. Leg uit wat een arbeidsovereenkomst is. Leg ook uit waarom een proeftijd handig is voor Fatima én voor haar werkgever.",
+        "h": [],
+        "nr": "hcontract-3-01-1"
+       }
+      ],
+      "uitw": [
+       "Een arbeidsovereenkomst is de afspraak dat Fatima als werknemer bepaald werk komt doen, met arbeidsvoorwaarden zoals haar uren, loon en vakantiedagen. In de proeftijd kunnen Fatima en haar werkgever kijken of het bevalt. Bevalt het niet, dan mogen ze allebei meteen stoppen."
+      ]
+     }
+    ],
+    "ond": "hcontract"
+   },
+   {
+    "nr": 3,
+    "titel": "Twee metselaars",
+    "tekst": "",
+    "p": 2,
+    "delen": [
+     {
+      "id": "",
+      "v": "Lisa en Bram werken allebei als metselaar, maar bij een ander bouwbedrijf. Toch hebben ze dezelfde afspraken over hun vakantiedagen. Leg uit hoe dat kan.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 2,
+        "label": "Uitleg",
+        "ph": "Typ hier je antwoord",
+        "model": "Ze werken in dezelfde bedrijfstak: de bouw. Voor een bedrijfstak geldt een cao: gezamenlijke afspraken over arbeidsvoorwaarden, zoals loon en vakantiedagen. Die afspraken gelden voor de werknemers in die bedrijfstak, dus voor allebei.",
+        "g": [
+         {
+          "t": "ze werken in dezelfde bedrijfstak (de bouw)",
+          "p": 1
+         },
+         {
+          "t": "de cao heeft afspraken over arbeidsvoorwaarden voor de hele bedrijfstak",
+          "p": 1
+         }
+        ],
+        "v": "Lisa en Bram werken allebei als metselaar, maar bij een ander bouwbedrijf. Toch hebben ze dezelfde afspraken over hun vakantiedagen. Leg uit hoe dat kan.",
+        "h": [],
+        "nr": "hcao-3-01-1"
+       }
+      ],
+      "uitw": [
+       "Ze werken in dezelfde bedrijfstak: de bouw. Voor een bedrijfstak geldt een cao: gezamenlijke afspraken over arbeidsvoorwaarden, zoals loon en vakantiedagen. Die afspraken gelden voor de werknemers in die bedrijfstak, dus voor allebei."
+      ]
+     }
+    ],
+    "ond": "hcao"
+   },
+   {
+    "nr": 4,
+    "titel": "Terugrekenen",
+    "tekst": "Het nettoloon van Iris is €1.712 per maand. Er wordt €428 ingehouden. Ze werkt 32 uur per week.",
+    "p": 4,
+    "delen": [
+     {
+      "id": "a",
+      "v": "Bereken haar brutoloon per maand.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: brutoloon",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Het nettoloon van Iris is €1.712 per maand. Er wordt €428 ingehouden. Ze werkt 32 uur per week. Bereken haar brutoloon per maand. Schrijf de berekening en het antwoord op.",
+        "model": "brutoloon = nettoloon + inhoudingen = 1.712 + 428 = €2.140,00",
+        "g": [
+         {
+          "t": "het juiste antwoord: €2.140,00, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "hloon-3-01-1"
+       }
+      ],
+      "uitw": [
+       "brutoloon = nettoloon + inhoudingen = 1.712 + 428 = €2.140,00"
+      ]
+     },
+     {
+      "id": "b",
+      "v": "Hoeveel procent van haar brutoloon wordt ingehouden?",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: inhoudingen",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Het nettoloon van Iris is €1.712 per maand. Er wordt €428 ingehouden. Ze werkt 32 uur per week. Hoeveel procent van haar brutoloon wordt ingehouden? Schrijf de berekening en het antwoord op.",
+        "model": "428 : 2.140 × 100 = 20%",
+        "g": [
+         {
+          "t": "het juiste antwoord: 20,0%, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "hloon-3-01-2"
+       }
+      ],
+      "uitw": [
+       "428 : 2.140 × 100 = 20%"
+      ]
+     },
+     {
+      "id": "c",
+      "v": "Bereken haar brutoloon per week.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: per week",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Het nettoloon van Iris is €1.712 per maand. Er wordt €428 ingehouden. Ze werkt 32 uur per week. Bereken haar brutoloon per week. Schrijf de berekening en het antwoord op.",
+        "model": "2.140 × 12 : 52 = €493,85",
+        "g": [
+         {
+          "t": "het juiste antwoord: €493,85, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "hloon-3-01-3"
+       }
+      ],
+      "uitw": [
+       "2.140 × 12 : 52 = €493,85"
+      ]
+     },
+     {
+      "id": "d",
+      "v": "Bereken haar brutoloon per uur.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: per uur",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Het nettoloon van Iris is €1.712 per maand. Er wordt €428 ingehouden. Ze werkt 32 uur per week. Bereken haar brutoloon per uur. Schrijf de berekening en het antwoord op.",
+        "model": "493,85 : 32 = €15,43",
+        "g": [
+         {
+          "t": "het juiste antwoord: €15,43, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "hloon-3-01-4"
+       }
+      ],
+      "uitw": [
+       "493,85 : 32 = €15,43"
+      ]
+     }
+    ],
+    "ond": "hloon"
+   },
+   {
+    "nr": 5,
+    "titel": "Vast of tijdelijk?",
+    "tekst": "",
+    "p": 2,
+    "delen": [
+     {
+      "id": "",
+      "v": "Een supermarkt neemt een nieuwe medewerker aan. De medewerker wil een vaste baan, maar de supermarkt biedt een contract van een jaar. Leg uit waarom de medewerker een vaste baan wil en waarom de werkgever twijfelt.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 2,
+        "label": "Uitleg",
+        "ph": "Typ hier je antwoord",
+        "model": "Met een vaste baan heeft de medewerker meer zekerheid over zijn inkomen, want de baan heeft geen einddatum. De werkgever twijfelt, want bij een vast contract is ontslag moeilijker en duurder.",
+        "g": [
+         {
+          "t": "werknemer: vaste baan geeft meer zekerheid over je inkomen",
+          "p": 1
+         },
+         {
+          "t": "werkgever: bij een vast contract is ontslag moeilijker en duurder",
+          "p": 1
+         }
+        ],
+        "v": "Een supermarkt neemt een nieuwe medewerker aan. De medewerker wil een vaste baan, maar de supermarkt biedt een contract van een jaar. Leg uit waarom de medewerker een vaste baan wil en waarom de werkgever twijfelt.",
+        "h": [],
+        "nr": "hbaan-3-01-1"
+       }
+      ],
+      "uitw": [
+       "Met een vaste baan heeft de medewerker meer zekerheid over zijn inkomen, want de baan heeft geen einddatum. De werkgever twijfelt, want bij een vast contract is ontslag moeilijker en duurder."
+      ]
+     }
+    ],
+    "ond": "hbaan"
+   },
+   {
+    "nr": 6,
+    "titel": "Een meubelmakerij",
+    "tekst": "",
+    "p": 2,
+    "delen": [
+     {
+      "id": "",
+      "v": "In een meubelmakerij zaagt Ruud het hout, schuurt en lakt Ilse de planken en zet Ahmed de kasten in elkaar. Leg uit in welke sector dit bedrijf hoort. Leg ook uit wat arbeidsverdeling is en wat het voordeel ervan is.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 2,
+        "label": "Uitleg",
+        "ph": "Typ hier je antwoord",
+        "model": "Het bedrijf is industrieel: het maakt goederen (meubels) van grondstoffen en materialen. Arbeidsverdeling: het werk is verdeeld in verschillende banen met eigen taken, zoals zagen, schuren en in elkaar zetten. Voordeel: het werk gaat sneller en beter.",
+        "g": [
+         {
+          "t": "industrieel: maakt goederen van grondstoffen en materialen",
+          "p": 1
+         },
+         {
+          "t": "arbeidsverdeling: werk verdeeld in banen met eigen taken; het gaat sneller en beter",
+          "p": 1
+         }
+        ],
+        "v": "In een meubelmakerij zaagt Ruud het hout, schuurt en lakt Ilse de planken en zet Ahmed de kasten in elkaar. Leg uit in welke sector dit bedrijf hoort. Leg ook uit wat arbeidsverdeling is en wat het voordeel ervan is.",
+        "h": [],
+        "nr": "hsector-3-01-1"
+       }
+      ],
+      "uitw": [
+       "Het bedrijf is industrieel: het maakt goederen (meubels) van grondstoffen en materialen. Arbeidsverdeling: het werk is verdeeld in verschillende banen met eigen taken, zoals zagen, schuren en in elkaar zetten. Voordeel: het werk gaat sneller en beter."
+      ]
+     }
+    ],
+    "ond": "hsector"
+   },
+   {
+    "nr": 7,
+    "titel": "Een lijndiagram",
+    "tekst": "Een lijndiagram laat het aantal werklozen in een gemeente zien. De tabel geeft de getallen bij de punten van de lijn.",
+    "p": 3,
+    "delen": [
+     {
+      "id": "a",
+      "v": "Hoeveel werklozen waren er in 2023 minder dan in 2021?",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: minder",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Een lijndiagram laat het aantal werklozen in een gemeente zien. De tabel geeft de getallen bij de punten van de lijn. Hoeveel werklozen waren er in 2023 minder dan in 2021? Schrijf de berekening en het antwoord op.",
+        "model": "840 − 700 = 140",
+        "g": [
+         {
+          "t": "het juiste antwoord: 140 werklozen, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "hdiagram-3-01-1"
+       }
+      ],
+      "uitw": [
+       "840 − 700 = 140"
+      ]
+     },
+     {
+      "id": "b",
+      "v": "Met hoeveel procent daalde het aantal van 2021 tot 2023? Rond af op één decimaal.",
+      "velden": [
+       {
+        "type": "num",
+        "ans": [
+         16.7
+        ],
+        "p": 1,
+        "eenh": "%",
+        "tol": 0.05,
+        "label": "Daling"
+       }
+      ],
+      "uitw": [
+       "(840 − 700) : 840 × 100 = 16,7%"
+      ]
+     },
+     {
+      "id": "c",
+      "v": "Met hoeveel procent steeg het aantal van 2023 naar 2024?",
+      "velden": [
+       {
+        "type": "num",
+        "ans": [
+         11.0
+        ],
+        "p": 1,
+        "eenh": "%",
+        "tol": 0.05,
+        "label": "Stijging"
+       }
+      ],
+      "uitw": [
+       "(777 − 700) : 700 × 100 = 11%"
+      ]
+     }
+    ],
+    "ond": "hdiagram",
+    "tabel": [
+     [
+      "Jaar",
+      "2021",
+      "2022",
+      "2023",
+      "2024"
+     ],
+     [
+      "Aantal werklozen",
+      "840",
+      "760",
+      "700",
+      "777"
+     ]
+    ]
+   },
+   {
+    "nr": 8,
+    "titel": "Een jaar ouder",
+    "tekst": "Stel: het minimumloon is €13,80 per uur. Als 18-jarige kreeg Noah 50% daarvan. Nu is hij 19 en krijgt hij 60%. Hij werkt 10 uur per week.",
+    "p": 4,
+    "delen": [
+     {
+      "id": "a",
+      "v": "Bereken zijn uurloon toen hij 18 was.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: 18 jaar",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Stel: het minimumloon is €13,80 per uur. Als 18-jarige kreeg Noah 50% daarvan. Nu is hij 19 en krijgt hij 60%. Hij werkt 10 uur per week. Bereken zijn uurloon toen hij 18 was. Schrijf de berekening en het antwoord op.",
+        "model": "50 : 100 × 13,80 = €6,90",
+        "g": [
+         {
+          "t": "het juiste antwoord: €6,90, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "hminimum-3-01-1"
+       }
+      ],
+      "uitw": [
+       "50 : 100 × 13,80 = €6,90"
+      ]
+     },
+     {
+      "id": "b",
+      "v": "Bereken zijn uurloon nu.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: 19 jaar",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Stel: het minimumloon is €13,80 per uur. Als 18-jarige kreeg Noah 50% daarvan. Nu is hij 19 en krijgt hij 60%. Hij werkt 10 uur per week. Bereken zijn uurloon nu. Schrijf de berekening en het antwoord op.",
+        "model": "60 : 100 × 13,80 = €8,28",
+        "g": [
+         {
+          "t": "het juiste antwoord: €8,28, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "hminimum-3-01-2"
+       }
+      ],
+      "uitw": [
+       "60 : 100 × 13,80 = €8,28"
+      ]
+     },
+     {
+      "id": "c",
+      "v": "Met hoeveel procent is zijn uurloon gestegen?",
+      "velden": [
+       {
+        "type": "num",
+        "ans": [
+         20.0
+        ],
+        "p": 1,
+        "eenh": "%",
+        "tol": 0.05,
+        "label": "Stijging"
+       }
+      ],
+      "uitw": [
+       "(8,28 − 6,90) : 6,90 × 100 = 20%"
+      ]
+     },
+     {
+      "id": "d",
+      "v": "Hoeveel verdient hij nu per maand meer dan eerst?",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: per maand meer",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Stel: het minimumloon is €13,80 per uur. Als 18-jarige kreeg Noah 50% daarvan. Nu is hij 19 en krijgt hij 60%. Hij werkt 10 uur per week. Hoeveel verdient hij nu per maand meer dan eerst? Schrijf de berekening en het antwoord op.",
+        "model": "(8,28 − 6,90) × 10 = €13,80 per week; 13,80 × 52 : 12 = €59,80",
+        "g": [
+         {
+          "t": "het juiste antwoord: €59,80, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "hminimum-3-01-3"
+       }
+      ],
+      "uitw": [
+       "(8,28 − 6,90) × 10 = €13,80 per week; 13,80 × 52 : 12 = €59,80"
+      ]
+     }
+    ],
+    "ond": "hminimum"
+   },
+   {
+    "nr": 9,
+    "titel": "In de keuken",
+    "tekst": "",
+    "p": 2,
+    "delen": [
+     {
+      "id": "",
+      "v": "Fenna (15) werkt in de keuken van een restaurant. Ze krijgt snijhandschoenen om veilig met messen te werken. Ze mag ook minder lang werken dan haar collega's van 30. Leg uit welke wet bij elke regel hoort. Leg ook uit waarom er voor Fenna extra regels gelden.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 2,
+        "label": "Uitleg",
+        "ph": "Typ hier je antwoord",
+        "model": "De snijhandschoenen horen bij de Arbowet: regels voor veilige en gezonde arbeidsomstandigheden. Hoe lang ze mag werken, hoort bij de Arbeidstijdenwet: regels voor werk- en rusttijden. Voor jongeren zijn er extra regels om hen extra te beschermen.",
+        "g": [
+         {
+          "t": "handschoenen: Arbowet (veilig en gezond werken); werktijden: Arbeidstijdenwet",
+          "p": 1
+         },
+         {
+          "t": "extra regels voor jongeren om hen extra te beschermen",
+          "p": 1
+         }
+        ],
+        "v": "Fenna (15) werkt in de keuken van een restaurant. Ze krijgt snijhandschoenen om veilig met messen te werken. Ze mag ook minder lang werken dan haar collega's van 30. Leg uit welke wet bij elke regel hoort. Leg ook uit waarom er voor Fenna extra regels gelden.",
+        "h": [],
+        "nr": "hwet-3-01-1"
+       }
+      ],
+      "uitw": [
+       "De snijhandschoenen horen bij de Arbowet: regels voor veilige en gezonde arbeidsomstandigheden. Hoe lang ze mag werken, hoort bij de Arbeidstijdenwet: regels voor werk- en rusttijden. Voor jongeren zijn er extra regels om hen extra te beschermen."
+      ]
+     }
+    ],
+    "ond": "hwet"
+   },
+   {
+    "nr": 10,
+    "titel": "Robots in het magazijn",
+    "tekst": "",
+    "p": 2,
+    "delen": [
+     {
+      "id": "",
+      "v": "Een webwinkel zet robots in die de pakketten inpakken. Leg uit wat dit betekent voor het werk in het magazijn. Leg ook uit waarom bijscholing belangrijk is voor de medewerkers.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 2,
+        "label": "Uitleg",
+        "ph": "Typ hier je antwoord",
+        "model": "Met robots gaat het werk sneller en goedkoper, maar sommige banen verdwijnen, zoals het inpakken. Er ontstaan ook nieuwe banen. Met bijscholing blijven de medewerkers op de hoogte van de nieuwste ontwikkelingen in hun beroep, zodat ze ander werk kunnen doen.",
+        "g": [
+         {
+          "t": "sneller en goedkoper, maar sommige banen verdwijnen (en nieuwe ontstaan)",
+          "p": 1
+         },
+         {
+          "t": "bijscholing: op de hoogte blijven van nieuwe ontwikkelingen in je beroep",
+          "p": 1
+         }
+        ],
+        "v": "Een webwinkel zet robots in die de pakketten inpakken. Leg uit wat dit betekent voor het werk in het magazijn. Leg ook uit waarom bijscholing belangrijk is voor de medewerkers.",
+        "h": [],
+        "nr": "htech-3-01-1"
+       }
+      ],
+      "uitw": [
+       "Met robots gaat het werk sneller en goedkoper, maar sommige banen verdwijnen, zoals het inpakken. Er ontstaan ook nieuwe banen. Met bijscholing blijven de medewerkers op de hoogte van de nieuwste ontwikkelingen in hun beroep, zodat ze ander werk kunnen doen."
+      ]
+     }
+    ],
+    "ond": "htech"
+   },
+   {
+    "nr": 11,
+    "titel": "Nog een maand",
+    "tekst": "",
+    "p": 2,
+    "delen": [
+     {
+      "id": "",
+      "v": "Kevin neemt ontslag bij een fietsenwinkel, want hij heeft een andere baan. Hij werkt nog een maand door. Leg uit hoe die periode heet en waarom die handig is voor zijn werkgever. Leg ook uit waarom die periode handig is als je zelf wordt ontslagen.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 2,
+        "label": "Uitleg",
+        "ph": "Typ hier je antwoord",
+        "model": "Die periode heet de opzegtermijn: de tijd tussen het moment van ontslag en de einddatum van je baan. De werkgever heeft dan tijd om een vervanger te zoeken. Word je zelf ontslagen, dan heb je tijd om ander werk te zoeken.",
+        "g": [
+         {
+          "t": "opzegtermijn: tijd tussen ontslag en einddatum; werkgever kan een vervanger zoeken",
+          "p": 1
+         },
+         {
+          "t": "wie ontslagen wordt, heeft tijd om ander werk te zoeken",
+          "p": 1
+         }
+        ],
+        "v": "Kevin neemt ontslag bij een fietsenwinkel, want hij heeft een andere baan. Hij werkt nog een maand door. Leg uit hoe die periode heet en waarom die handig is voor zijn werkgever. Leg ook uit waarom die periode handig is als je zelf wordt ontslagen.",
+        "h": [],
+        "nr": "hontslag-3-01-1"
+       }
+      ],
+      "uitw": [
+       "Die periode heet de opzegtermijn: de tijd tussen het moment van ontslag en de einddatum van je baan. De werkgever heeft dan tijd om een vervanger te zoeken. Word je zelf ontslagen, dan heb je tijd om ander werk te zoeken."
+      ]
+     }
+    ],
+    "ond": "hontslag"
+   },
+   {
+    "nr": 12,
+    "titel": "Kees is ontslagen",
+    "tekst": "",
+    "p": 2,
+    "delen": [
+     {
+      "id": "",
+      "v": "Kees is ontslagen. Leg uit welke twee taken het UWV voor Kees heeft. Noem ook een financieel en een niet-financieel gevolg van werkloosheid voor Kees.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 2,
+        "label": "Uitleg",
+        "ph": "Typ hier je antwoord",
+        "model": "Het UWV bepaalt of Kees recht heeft op een WW-uitkering en helpt hem een baan te vinden, bijvoorbeeld met hulp bij solliciteren en vacatures. Financieel gevolg: hij heeft minder geld te besteden. Niet-financieel gevolg: hij mist het contact met collega's.",
+        "g": [
+         {
+          "t": "UWV: bepaalt of hij recht heeft op WW en helpt hem een baan te vinden",
+          "p": 1
+         },
+         {
+          "t": "financieel: minder geld; niet financieel: bijvoorbeeld minder contact met collega's",
+          "p": 1
+         }
+        ],
+        "v": "Kees is ontslagen. Leg uit welke twee taken het UWV voor Kees heeft. Noem ook een financieel en een niet-financieel gevolg van werkloosheid voor Kees.",
+        "h": [],
+        "nr": "hwerkloos-3-01-1"
+       }
+      ],
+      "uitw": [
+       "Het UWV bepaalt of Kees recht heeft op een WW-uitkering en helpt hem een baan te vinden, bijvoorbeeld met hulp bij solliciteren en vacatures. Financieel gevolg: hij heeft minder geld te besteden. Niet-financieel gevolg: hij mist het contact met collega's."
+      ]
+     }
+    ],
+    "ond": "hwerkloos"
+   },
+   {
+    "nr": 13,
+    "titel": "Een halfjaar WW",
+    "tekst": "Sevda verdiende €2.840 bruto per maand. Ze krijgt 6 maanden WW en vindt daarna een nieuwe baan.",
+    "p": 4,
+    "delen": [
+     {
+      "id": "a",
+      "v": "Hoeveel WW krijgt ze per maand in de eerste twee maanden?",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: eerste twee maanden",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Sevda verdiende €2.840 bruto per maand. Ze krijgt 6 maanden WW en vindt daarna een nieuwe baan. Hoeveel WW krijgt ze per maand in de eerste twee maanden? Schrijf de berekening en het antwoord op.",
+        "model": "75 : 100 × 2.840 = €2.130,00",
+        "g": [
+         {
+          "t": "het juiste antwoord: €2.130,00, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "hww-3-01-1"
+       }
+      ],
+      "uitw": [
+       "75 : 100 × 2.840 = €2.130,00"
+      ]
+     },
+     {
+      "id": "b",
+      "v": "Hoeveel WW krijgt ze per maand daarna?",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: daarna",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Sevda verdiende €2.840 bruto per maand. Ze krijgt 6 maanden WW en vindt daarna een nieuwe baan. Hoeveel WW krijgt ze per maand daarna? Schrijf de berekening en het antwoord op.",
+        "model": "70 : 100 × 2.840 = €1.988,00",
+        "g": [
+         {
+          "t": "het juiste antwoord: €1.988,00, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "hww-3-01-2"
+       }
+      ],
+      "uitw": [
+       "70 : 100 × 2.840 = €1.988,00"
+      ]
+     },
+     {
+      "id": "c",
+      "v": "Hoeveel WW krijgt ze in de zes maanden samen?",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: samen",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Sevda verdiende €2.840 bruto per maand. Ze krijgt 6 maanden WW en vindt daarna een nieuwe baan. Hoeveel WW krijgt ze in de zes maanden samen? Schrijf de berekening en het antwoord op.",
+        "model": "2 × 2.130 + 4 × 1.988 = 4.260 + 7.952 = €12.212,00",
+        "g": [
+         {
+          "t": "het juiste antwoord: €12.212,00, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "hww-3-01-3"
+       }
+      ],
+      "uitw": [
+       "2 × 2.130 + 4 × 1.988 = 4.260 + 7.952 = €12.212,00"
+      ]
+     },
+     {
+      "id": "d",
+      "v": "Hoeveel procent van haar oude brutoloon kreeg ze gemiddeld per maand? Rond af op één decimaal.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: gemiddeld",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Sevda verdiende €2.840 bruto per maand. Ze krijgt 6 maanden WW en vindt daarna een nieuwe baan. Hoeveel procent van haar oude brutoloon kreeg ze gemiddeld per maand? Rond af op één decimaal. Schrijf de berekening en het antwoord op.",
+        "model": "12.212 : 6 = 2.035,33 per maand; 2.035,33 : 2.840 × 100 = 71,7%",
+        "g": [
+         {
+          "t": "het juiste antwoord: 71,7%, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "hww-3-01-4"
+       }
+      ],
+      "uitw": [
+       "12.212 : 6 = 2.035,33 per maand; 2.035,33 : 2.840 × 100 = 71,7%"
+      ]
+     }
+    ],
+    "ond": "hww"
+   }
   ]
  },
  "toetsen": {
+  "t2": {
+   "n": 2,
+   "t": "1-ster oefentoets · Basis",
+   "sub": "1 ster · alle onderwerpen van hoofdstuk 3",
+   "ster": 1,
+   "min": 30,
+   "mc": "mc_s1",
+   "open": null,
+   "rek": "rek_s1"
+  },
+  "t3": {
+   "n": 3,
+   "t": "2-ster oefentoets · Toepassen",
+   "sub": "2 sterren · alle onderwerpen van hoofdstuk 3",
+   "ster": 2,
+   "min": 45,
+   "mc": "mc_s2",
+   "open": null,
+   "rek": "rek_s2"
+  },
+  "t4": {
+   "n": 4,
+   "t": "3-ster oefentoets · Uitdaging",
+   "sub": "3 sterren · alle onderwerpen van hoofdstuk 3",
+   "ster": 3,
+   "min": 65,
+   "mc": "mc_s3",
+   "open": null,
+   "rek": "rek_s3"
+  },
   "t1": {
    "n": 1,
    "t": "oefentoets A",
@@ -620,9 +2546,91 @@
  },
  "VERS": [
   {
+   "n": 2,
+   "min": 30,
+   "pts": 30
+  },
+  {
+   "n": 3,
+   "min": 45,
+   "pts": 35
+  },
+  {
+   "n": 4,
+   "min": 65,
+   "pts": 33
+  },
+  {
    "n": 1,
    "min": 45,
    "pts": 39
   }
- ]
+ ],
+ "onderwerpen": {
+  "hwerk": {
+   "t": "Werkgever, werknemer en eigen bedrijf",
+   "par": "3.1",
+   "tip": "Een werkgever heeft mensen in dienst en betaalt hun loon. Een werknemer werkt in loondienst. Met een eigen bedrijf ben je je eigen baas: de winst is je inkomen. Voordeel: je bepaalt alles zelf. Risico: zonder opdrachten geen inkomen."
+  },
+  "hcontract": {
+   "t": "Solliciteren en de arbeidsovereenkomst",
+   "par": "3.1",
+   "tip": "Een vacature: een baan waarvoor een bedrijf iemand zoekt. Solliciteren: sollicitatiebrief en cv, dan een gesprek. Arbeidsovereenkomst: de afspraak dat je als werknemer bepaald werk komt doen. Arbeidsvoorwaarden: uren, loon, vakantiedagen. Proeftijd: maximaal twee maanden; beide mogen meteen stoppen."
+  },
+  "hcao": {
+   "t": "Bedrijfstak en cao",
+   "par": "3.1",
+   "tip": "Een bedrijfstak is een groep gelijksoortige bedrijven, zoals de bouw, de zorg of het onderwijs. Een cao (collectieve arbeidsovereenkomst) bevat gezamenlijke afspraken over arbeidsvoorwaarden voor een bedrijfstak. Een cao moet zich aan de wet houden."
+  },
+  "hloon": {
+   "t": "Brutoloon, inhoudingen en nettoloon",
+   "par": "3.1",
+   "tip": "Nettoloon = brutoloon − inhoudingen. Inhoudingen: loonbelasting en sociale premies; de werkgever betaalt ze aan de overheid. Loon = uurloon × aantal uren. Week → maand: × 52 : 12."
+  },
+  "hbaan": {
+   "t": "Soorten banen",
+   "par": "3.2",
+   "tip": "Vaste baan: zonder einddatum, meer zekerheid over je inkomen. Tijdelijke baan: voor een afgesproken periode. Flexibel werk: je werkt als de werkgever je nodig heeft. Voltijd: meestal 36, 38 of 40 uur per week. Deeltijd: minder uren dan een volledige werkweek."
+  },
+  "hsector": {
+   "t": "Productiesectoren en arbeidsverdeling",
+   "par": "3.2",
+   "tip": "Agrarisch: grondstoffen met hulp van de natuur. Industrieel: goederen maken van grondstoffen en materialen. Dienstverlenend: diensten leveren. Arbeidsverdeling: het werk is verdeeld in banen met eigen taken. Specialiseren: je richt je op waar je goed in bent; dat gaat beter en sneller."
+  },
+  "hdiagram": {
+   "t": "Diagrammen lezen",
+   "par": "3.2",
+   "tip": "Staafdiagram: aantallen of bedragen vergelijken. Cirkeldiagram: hoe een geheel in delen is verdeeld; de hele cirkel is 100%. Lijndiagram: hoe iets in de loop van de tijd stijgt of daalt. Verandering in procenten = (nieuw − oud) : oud × 100."
+  },
+  "hminimum": {
+   "t": "Minimumloon en minimumjeugdloon",
+   "par": "3.3",
+   "tip": "Minimumloon: het brutoloon dat een werknemer van 21 jaar en ouder minstens per uur verdient; het staat in de wet. Minimumjeugdloon (15 tot 21 jaar): een percentage van het minimumloon, hoe jonger hoe lager. Minimumjeugdloon = percentage : 100 × minimumloon."
+  },
+  "hwet": {
+   "t": "Arbowet en Arbeidstijdenwet",
+   "par": "3.3",
+   "tip": "De Arbowet: regels voor veilige en gezonde arbeidsomstandigheden, zoals een helm of een goede bureaustoel. De Arbeidstijdenwet: regels voor werk- en rusttijden, met extra regels om jongeren te beschermen. Een cao is een aanvulling en moet zich aan de wet houden."
+  },
+  "htech": {
+   "t": "Technologie en scholing",
+   "par": "3.3",
+   "tip": "Technologische ontwikkelingen, zoals robots: het werk gaat sneller en goedkoper, sommige banen verdwijnen en nieuwe ontstaan. Ongeschoold werk: geen beroepsopleiding nodig. Geschoold werk: eerst een opleiding of cursus. Bijscholing: cursussen terwijl je al werkt, om bij te blijven."
+  },
+  "hontslag": {
+   "t": "Ontslag en opzegtermijn",
+   "par": "3.4",
+   "tip": "Ontslag: het einde van je arbeidsovereenkomst; je wordt ontslagen of je neemt zelf ontslag. Een tijdelijk contract stopt op de afgesproken einddatum. Opzegtermijn: de tijd tussen ontslag en de einddatum, meestal één of twee maanden. De werkgever zoekt een vervanger, de werknemer ander werk."
+  },
+  "hwerkloos": {
+   "t": "Werkloosheid en het UWV",
+   "par": "3.4",
+   "tip": "Werkloos: je hebt geen baan, bent tussen 15 jaar en de pensioenleeftijd, zoekt actief werk en kunt meteen beginnen. Werkloosheid stijgt vaak in een crisis. Gevolgen: minder geld, maar ook minder contact met collega's. Het UWV bepaalt of je recht hebt op WW en helpt je een baan te vinden."
+  },
+  "hww": {
+   "t": "De WW-uitkering",
+   "par": "3.4",
+   "tip": "WW: de eerste twee maanden 75%, daarna 70% van je laatste brutoloon. Regels: ontslag niet je eigen schuld, minstens 26 weken gewerkt, binnen een week ingeschreven bij het UWV, direct kunnen beginnen."
+  }
+ }
 }

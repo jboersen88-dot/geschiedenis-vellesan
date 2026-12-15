@@ -645,9 +645,1888 @@
      }
     ]
    }
+  ],
+  "mc_s1": [
+   {
+    "v": "Wat is een bedrijfskolom?",
+    "o": [
+     "Een lijst met alle werknemers van een groot bedrijf",
+     "Alle bedrijven die na elkaar aan een product werken",
+     "Een rij met alle producten die één bedrijf verkoopt",
+     "Een grafiek met de winst van een bedrijf per jaar"
+    ],
+    "j": 1,
+    "u": "Van grondstof tot eindproduct in de winkel.",
+    "ond": "pkolom"
+   },
+   {
+    "v": "Tot welke productiefactor horen de kappers in een kapsalon?",
+    "o": [
+     "Kapitaal",
+     "Natuur",
+     "Arbeid",
+     "Grondstof"
+    ],
+    "j": 2,
+    "u": "Arbeid is het werk dat mensen doen, met hun tijd en kennis.",
+    "ond": "pfactor"
+   },
+   {
+    "v": "Welke van deze is GEEN vorm van milieuschade?",
+    "o": [
+     "Afval scheiden",
+     "Energieverbruik",
+     "Vervuiling van water",
+     "Verbruik van grondstoffen"
+    ],
+    "j": 0,
+    "u": "Afval scheiden helpt juist het milieu.",
+    "ond": "pmilieu"
+   }
+  ],
+  "rek_s1": [
+   {
+    "nr": 1,
+    "titel": "Een fiets",
+    "tekst": "Een fietsenwinkel koopt een fiets in voor €420 en verkoopt hem voor €699.",
+    "p": 1,
+    "delen": [
+     {
+      "id": "",
+      "v": "Bereken de toegevoegde waarde van de winkel.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: toegevoegde waarde",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Een fietsenwinkel koopt een fiets in voor €420 en verkoopt hem voor €699. Bereken de toegevoegde waarde van de winkel. Schrijf de berekening en het antwoord op.",
+        "model": "verkoopprijs − inkoopprijs = 699 − 420 = €279,00",
+        "g": [
+         {
+          "t": "het juiste antwoord: €279,00, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "ptoeg-1-03-1"
+       }
+      ],
+      "uitw": [
+       "verkoopprijs − inkoopprijs = 699 − 420 = €279,00"
+      ]
+     }
+    ],
+    "ond": "ptoeg"
+   },
+   {
+    "nr": 2,
+    "titel": "Taarten",
+    "tekst": "Een bakker maakt 400 taarten. De totale productiekosten zijn €3.600.",
+    "p": 1,
+    "delen": [
+     {
+      "id": "",
+      "v": "Bereken de kostprijs per taart.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: kostprijs",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Een bakker maakt 400 taarten. De totale productiekosten zijn €3.600. Bereken de kostprijs per taart. Schrijf de berekening en het antwoord op.",
+        "model": "totale productiekosten : aantal producten = 3.600 : 400 = €9,00",
+        "g": [
+         {
+          "t": "het juiste antwoord: €9,00, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "pkost-1-03-1"
+       }
+      ],
+      "uitw": [
+       "totale productiekosten : aantal producten = 3.600 : 400 = €9,00"
+      ]
+     }
+    ],
+    "ond": "pkost"
+   },
+   {
+    "nr": 3,
+    "titel": "Lineair of kringloop?",
+    "tekst": "",
+    "p": 6,
+    "delen": [
+     {
+      "id": "",
+      "v": "Past het bij een lineaire economie of bij een kringloopeconomie?",
+      "velden": [
+       {
+        "type": "keuze",
+        "opties": [
+         "Lineaire economie",
+         "Kringloopeconomie"
+        ],
+        "j": 0,
+        "p": 1,
+        "label": "Een wegwerpbeker"
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Lineaire economie",
+         "Kringloopeconomie"
+        ],
+        "j": 1,
+        "p": 1,
+        "label": "Tweedehands kleding kopen"
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Lineaire economie",
+         "Kringloopeconomie"
+        ],
+        "j": 0,
+        "p": 1,
+        "label": "Een plastic rietje na één keer weggooien"
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Lineaire economie",
+         "Kringloopeconomie"
+        ],
+        "j": 1,
+        "p": 1,
+        "label": "Van oud papier nieuw karton maken"
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Lineaire economie",
+         "Kringloopeconomie"
+        ],
+        "j": 0,
+        "p": 1,
+        "label": "Een telefoon na twee jaar weggooien"
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Lineaire economie",
+         "Kringloopeconomie"
+        ],
+        "j": 1,
+        "p": 1,
+        "label": "Een kledingmerk neemt oude shirts in en maakt er nieuwe van"
+       }
+      ],
+      "uitw": [
+       "Lineair: grondstof, product, weggooien. Kringloop: afval wordt grondstof en producten gaan langer mee."
+      ]
+     }
+    ],
+    "ond": "pduur"
+   },
+   {
+    "nr": 4,
+    "titel": "Een machine",
+    "tekst": "Een machine kost €12.000. Hij gaat 4 jaar mee en heeft dan een restwaarde van €2.000.",
+    "p": 1,
+    "delen": [
+     {
+      "id": "",
+      "v": "Bereken de afschrijving per jaar.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: afschrijving",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Een machine kost €12.000. Hij gaat 4 jaar mee en heeft dan een restwaarde van €2.000. Bereken de afschrijving per jaar. Schrijf de berekening en het antwoord op.",
+        "model": "(aanschafprijs − restwaarde) : gebruiksjaren = (12.000 − 2.000) : 4 = €2.500,00",
+        "g": [
+         {
+          "t": "het juiste antwoord: €2.500,00, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "pinvest-1-07-1"
+       }
+      ],
+      "uitw": [
+       "(aanschafprijs − restwaarde) : gebruiksjaren = (12.000 − 2.000) : 4 = €2.500,00"
+      ]
+     }
+    ],
+    "ond": "pinvest"
+   },
+   {
+    "nr": 5,
+    "titel": "Welke ontwikkeling?",
+    "tekst": "",
+    "p": 6,
+    "delen": [
+     {
+      "id": "",
+      "v": "Welke ontwikkeling zie je?",
+      "velden": [
+       {
+        "type": "keuze",
+        "opties": [
+         "Mechanisering",
+         "Automatisering",
+         "Robotisering"
+        ],
+        "j": 0,
+        "p": 1,
+        "label": "Een graafmachine graaft een gat."
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Mechanisering",
+         "Automatisering",
+         "Robotisering"
+        ],
+        "j": 1,
+        "p": 1,
+        "label": "Een computerprogramma bestelt zelf nieuwe voorraad."
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Mechanisering",
+         "Automatisering",
+         "Robotisering"
+        ],
+        "j": 2,
+        "p": 1,
+        "label": "Lasrobots in een autofabriek"
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Mechanisering",
+         "Automatisering",
+         "Robotisering"
+        ],
+        "j": 0,
+        "p": 1,
+        "label": "Een tractor ploegt de akker."
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Mechanisering",
+         "Automatisering",
+         "Robotisering"
+        ],
+        "j": 1,
+        "p": 1,
+        "label": "Een computer regelt de temperatuur in een kas."
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Mechanisering",
+         "Automatisering",
+         "Robotisering"
+        ],
+        "j": 2,
+        "p": 1,
+        "label": "Een robotarm legt snoepjes in doosjes."
+       }
+      ],
+      "uitw": [
+       "Mechanisering: machines doen zwaar werk. Automatisering: computers sturen de productie. Robotisering: robots doen het werk."
+      ]
+     }
+    ],
+    "ond": "ptech"
+   },
+   {
+    "nr": 6,
+    "titel": "Stoelen",
+    "tekst": "In een fabriek maken 15 werknemers 3.000 stoelen per maand.",
+    "p": 1,
+    "delen": [
+     {
+      "id": "",
+      "v": "Bereken de arbeidsproductiviteit.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: per werknemer",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "In een fabriek maken 15 werknemers 3.000 stoelen per maand. Bereken de arbeidsproductiviteit. Schrijf de berekening en het antwoord op.",
+        "model": "totale productie : aantal werknemers = 3.000 : 15 = 200 stoelen per werknemer per maand",
+        "g": [
+         {
+          "t": "het juiste antwoord: 200 stoelen, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "pprod-1-05-1"
+       }
+      ],
+      "uitw": [
+       "totale productie : aantal werknemers = 3.000 : 15 = 200 stoelen per werknemer per maand"
+      ]
+     }
+    ],
+    "ond": "pprod"
+   },
+   {
+    "nr": 7,
+    "titel": "Mensen of machines?",
+    "tekst": "",
+    "p": 6,
+    "delen": [
+     {
+      "id": "",
+      "v": "Produceert het bedrijf arbeidsintensief of kapitaalintensief?",
+      "velden": [
+       {
+        "type": "keuze",
+        "opties": [
+         "Arbeidsintensief",
+         "Kapitaalintensief"
+        ],
+        "j": 0,
+        "p": 1,
+        "label": "Een kinderopvang"
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Arbeidsintensief",
+         "Kapitaalintensief"
+        ],
+        "j": 1,
+        "p": 1,
+        "label": "Een olieraffinaderij"
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Arbeidsintensief",
+         "Kapitaalintensief"
+        ],
+        "j": 0,
+        "p": 1,
+        "label": "Een schoonmaakbedrijf"
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Arbeidsintensief",
+         "Kapitaalintensief"
+        ],
+        "j": 1,
+        "p": 1,
+        "label": "Een elektriciteitscentrale"
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Arbeidsintensief",
+         "Kapitaalintensief"
+        ],
+        "j": 0,
+        "p": 1,
+        "label": "Een school"
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Arbeidsintensief",
+         "Kapitaalintensief"
+        ],
+        "j": 1,
+        "p": 1,
+        "label": "Een staalfabriek"
+       }
+      ],
+      "uitw": [
+       "Arbeidsintensief: naar verhouding meer met mensen. Kapitaalintensief: naar verhouding meer met kapitaalgoederen."
+      ]
+     }
+    ],
+    "ond": "pondern"
+   },
+   {
+    "nr": 8,
+    "titel": "Bloemen",
+    "tekst": "Een kraam verkoopt 160 bossen bloemen voor €6,50 per bos.",
+    "p": 1,
+    "delen": [
+     {
+      "id": "",
+      "v": "Bereken de omzet.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: omzet",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Een kraam verkoopt 160 bossen bloemen voor €6,50 per bos. Bereken de omzet. Schrijf de berekening en het antwoord op.",
+        "model": "afzet × verkoopprijs = 160 × 6,50 = €1.040,00",
+        "g": [
+         {
+          "t": "het juiste antwoord: €1.040,00, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "pwinst-1-10-1"
+       }
+      ],
+      "uitw": [
+       "afzet × verkoopprijs = 160 × 6,50 = €1.040,00"
+      ]
+     }
+    ],
+    "ond": "pwinst"
+   }
+  ],
+  "mc_s2": [
+   {
+    "v": "Welk voorbeeld past bij een kringloopeconomie?",
+    "o": [
+     "Een fabriek gooit al het restmateriaal na de productie weg",
+     "Een winkel verbrandt de kleding die niet verkocht is",
+     "Je koopt elk jaar een nieuwe telefoon en gooit de oude weg",
+     "Een kledingmerk neemt oude shirts in en maakt er nieuwe van"
+    ],
+    "j": 3,
+    "u": "Afval wordt de grondstof voor iets nieuws.",
+    "ond": "pduur"
+   },
+   {
+    "v": "Wat is het gevolg van mechanisering, automatisering en robotisering?",
+    "o": [
+     "Bedrijven hebben juist veel meer personeel nodig om alles te bedienen",
+     "Bedrijven produceren sneller en beter en de productiekosten dalen",
+     "De kostprijs per product stijgt, omdat machines duur zijn in aanschaf",
+     "Er wordt minder geproduceerd, omdat machines vaak stilstaan"
+    ],
+    "j": 1,
+    "u": "Dat komt door technologische ontwikkelingen.",
+    "ond": "ptech"
+   }
+  ],
+  "rek_s2": [
+   {
+    "nr": 1,
+    "titel": "Grondstof of eindproduct?",
+    "tekst": "",
+    "p": 6,
+    "delen": [
+     {
+      "id": "",
+      "v": "Is het een grondstof of een eindproduct?",
+      "velden": [
+       {
+        "type": "keuze",
+        "opties": [
+         "Grondstof",
+         "Eindproduct"
+        ],
+        "j": 0,
+        "p": 1,
+        "label": "IJzererts"
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Grondstof",
+         "Eindproduct"
+        ],
+        "j": 1,
+        "p": 1,
+        "label": "Een fiets in de fietsenwinkel"
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Grondstof",
+         "Eindproduct"
+        ],
+        "j": 0,
+        "p": 1,
+        "label": "Hout uit het bos"
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Grondstof",
+         "Eindproduct"
+        ],
+        "j": 1,
+        "p": 1,
+        "label": "Een spijkerbroek in de kledingwinkel"
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Grondstof",
+         "Eindproduct"
+        ],
+        "j": 0,
+        "p": 1,
+        "label": "Olie"
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Grondstof",
+         "Eindproduct"
+        ],
+        "j": 1,
+        "p": 1,
+        "label": "Een pak hagelslag in de supermarkt"
+       }
+      ],
+      "uitw": [
+       "Grondstoffen komen uit de natuur. Het eindproduct wordt in de winkel aan de consument verkocht."
+      ]
+     }
+    ],
+    "ond": "pkolom"
+   },
+   {
+    "nr": 2,
+    "titel": "Een brood",
+    "tekst": "Per brood: de boer verkoopt tarwe voor €0,30 aan een meelfabriek. De meelfabriek verkoopt het meel voor €0,85 aan de bakker. De bakker verkoopt het brood voor €3,10.",
+    "p": 2,
+    "delen": [
+     {
+      "id": "a",
+      "v": "Bereken de toegevoegde waarde van de meelfabriek.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: meelfabriek",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Per brood: de boer verkoopt tarwe voor €0,30 aan een meelfabriek. De meelfabriek verkoopt het meel voor €0,85 aan de bakker. De bakker verkoopt het brood voor €3,10. Bereken de toegevoegde waarde van de meelfabriek. Schrijf de berekening en het antwoord op.",
+        "model": "0,85 − 0,30 = €0,55",
+        "g": [
+         {
+          "t": "het juiste antwoord: €0,55, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "ptoeg-2-03-1"
+       }
+      ],
+      "uitw": [
+       "0,85 − 0,30 = €0,55"
+      ]
+     },
+     {
+      "id": "b",
+      "v": "Bereken de toegevoegde waarde van de bakker.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: bakker",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Per brood: de boer verkoopt tarwe voor €0,30 aan een meelfabriek. De meelfabriek verkoopt het meel voor €0,85 aan de bakker. De bakker verkoopt het brood voor €3,10. Bereken de toegevoegde waarde van de bakker. Schrijf de berekening en het antwoord op.",
+        "model": "3,10 − 0,85 = €2,25",
+        "g": [
+         {
+          "t": "het juiste antwoord: €2,25, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "ptoeg-2-03-2"
+       }
+      ],
+      "uitw": [
+       "3,10 − 0,85 = €2,25"
+      ]
+     }
+    ],
+    "ond": "ptoeg"
+   },
+   {
+    "nr": 3,
+    "titel": "Goed of fout?",
+    "tekst": "",
+    "p": 3,
+    "delen": [
+     {
+      "id": "",
+      "v": "Goed of fout?",
+      "velden": [
+       {
+        "type": "keuze",
+        "opties": [
+         "Goed",
+         "Fout"
+        ],
+        "j": 0,
+        "p": 1,
+        "label": "Een visser hoort bij de agrarische sector."
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Goed",
+         "Fout"
+        ],
+        "j": 1,
+        "p": 1,
+        "label": "Een taxibedrijf hoort bij de industriële sector."
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Goed",
+         "Fout"
+        ],
+        "j": 0,
+        "p": 1,
+        "label": "Gebouwen, machines en gereedschap zijn kapitaalgoederen."
+       }
+      ],
+      "uitw": [
+       "Een taxibedrijf levert een dienst: het hoort bij de dienstverlenende sector."
+      ]
+     }
+    ],
+    "ond": "pfactor"
+   },
+   {
+    "nr": 4,
+    "titel": "Posters",
+    "tekst": "Een drukkerij maakt 2.500 posters. De kosten: papier €450, inkt €320, loon €980 en energie €250.",
+    "p": 2,
+    "delen": [
+     {
+      "id": "a",
+      "v": "Bereken de totale productiekosten.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: totaal",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Een drukkerij maakt 2.500 posters. De kosten: papier €450, inkt €320, loon €980 en energie €250. Bereken de totale productiekosten. Schrijf de berekening en het antwoord op.",
+        "model": "450 + 320 + 980 + 250 = €2.000,00",
+        "g": [
+         {
+          "t": "het juiste antwoord: €2.000,00, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "pkost-2-04-1"
+       }
+      ],
+      "uitw": [
+       "450 + 320 + 980 + 250 = €2.000,00"
+      ]
+     },
+     {
+      "id": "b",
+      "v": "Bereken de kostprijs per poster.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: kostprijs",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Een drukkerij maakt 2.500 posters. De kosten: papier €450, inkt €320, loon €980 en energie €250. Bereken de kostprijs per poster. Schrijf de berekening en het antwoord op.",
+        "model": "2.000 : 2.500 = €0,80",
+        "g": [
+         {
+          "t": "het juiste antwoord: €0,80, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "pkost-2-04-2"
+       }
+      ],
+      "uitw": [
+       "2.000 : 2.500 = €0,80"
+      ]
+     }
+    ],
+    "ond": "pkost"
+   },
+   {
+    "nr": 5,
+    "titel": "Goed of fout?",
+    "tekst": "",
+    "p": 3,
+    "delen": [
+     {
+      "id": "",
+      "v": "Goed of fout?",
+      "velden": [
+       {
+        "type": "keuze",
+        "opties": [
+         "Goed",
+         "Fout"
+        ],
+        "j": 0,
+        "p": 1,
+        "label": "'De vervuiler betaalt': wie milieuschade veroorzaakt, moet het zelf oplossen en betalen."
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Goed",
+         "Fout"
+        ],
+        "j": 1,
+        "p": 1,
+        "label": "Als de vervuiler niet betaalt, betaalt niemand de schade."
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Goed",
+         "Fout"
+        ],
+        "j": 0,
+        "p": 1,
+        "label": "Overlast voor buren is een negatief extern effect."
+       }
+      ],
+      "uitw": [
+       "Betaalt de vervuiler niet, dan betalen we de kosten met z'n allen."
+      ]
+     }
+    ],
+    "ond": "pmilieu"
+   },
+   {
+    "nr": 6,
+    "titel": "Nieuwe stoelen",
+    "tekst": "Een kapper koopt kappersstoelen voor €4.800. Ze gaan 6 jaar mee en zijn daarna niets meer waard.",
+    "p": 2,
+    "delen": [
+     {
+      "id": "a",
+      "v": "Bereken de afschrijving per jaar.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: afschrijving",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Een kapper koopt kappersstoelen voor €4.800. Ze gaan 6 jaar mee en zijn daarna niets meer waard. Bereken de afschrijving per jaar. Schrijf de berekening en het antwoord op.",
+        "model": "(4.800 − 0) : 6 = €800,00",
+        "g": [
+         {
+          "t": "het juiste antwoord: €800,00, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "pinvest-2-06-1"
+       }
+      ],
+      "uitw": [
+       "(4.800 − 0) : 6 = €800,00"
+      ]
+     },
+     {
+      "id": "b",
+      "v": "Hoeveel zijn de stoelen na 3 jaar nog waard?",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: na 3 jaar",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Een kapper koopt kappersstoelen voor €4.800. Ze gaan 6 jaar mee en zijn daarna niets meer waard. Hoeveel zijn de stoelen na 3 jaar nog waard? Schrijf de berekening en het antwoord op.",
+        "model": "4.800 − 3 × 800 = €2.400,00",
+        "g": [
+         {
+          "t": "het juiste antwoord: €2.400,00, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "pinvest-2-06-2"
+       }
+      ],
+      "uitw": [
+       "4.800 − 3 × 800 = €2.400,00"
+      ]
+     }
+    ],
+    "ond": "pinvest"
+   },
+   {
+    "nr": 7,
+    "titel": "Een nieuwe machine",
+    "tekst": "Een drukkerij maakt met 6 werknemers 7.200 boeken per week. Na de aankoop van een nieuwe machine maken 5 werknemers 7.500 boeken per week.",
+    "p": 3,
+    "delen": [
+     {
+      "id": "a",
+      "v": "Bereken de arbeidsproductiviteit vóór de nieuwe machine.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: eerst",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Een drukkerij maakt met 6 werknemers 7.200 boeken per week. Na de aankoop van een nieuwe machine maken 5 werknemers 7.500 boeken per week. Bereken de arbeidsproductiviteit vóór de nieuwe machine. Schrijf de berekening en het antwoord op.",
+        "model": "7.200 : 6 = 1.200 boeken per werknemer per week",
+        "g": [
+         {
+          "t": "het juiste antwoord: 1.200 boeken, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "pprod-2-06-1"
+       }
+      ],
+      "uitw": [
+       "7.200 : 6 = 1.200 boeken per werknemer per week"
+      ]
+     },
+     {
+      "id": "b",
+      "v": "Bereken de arbeidsproductiviteit na de nieuwe machine.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: nu",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Een drukkerij maakt met 6 werknemers 7.200 boeken per week. Na de aankoop van een nieuwe machine maken 5 werknemers 7.500 boeken per week. Bereken de arbeidsproductiviteit na de nieuwe machine. Schrijf de berekening en het antwoord op.",
+        "model": "7.500 : 5 = 1.500 boeken per werknemer per week",
+        "g": [
+         {
+          "t": "het juiste antwoord: 1.500 boeken, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "pprod-2-06-2"
+       }
+      ],
+      "uitw": [
+       "7.500 : 5 = 1.500 boeken per werknemer per week"
+      ]
+     },
+     {
+      "id": "c",
+      "v": "Met hoeveel procent is de arbeidsproductiviteit gestegen?",
+      "velden": [
+       {
+        "type": "num",
+        "ans": [
+         25.0
+        ],
+        "p": 1,
+        "eenh": "%",
+        "tol": 0.05,
+        "label": "Stijging"
+       }
+      ],
+      "uitw": [
+       "(1.500 − 1.200) : 1.200 × 100 = 25%"
+      ]
+     }
+    ],
+    "ond": "pprod"
+   },
+   {
+    "nr": 8,
+    "titel": "Goed of fout?",
+    "tekst": "",
+    "p": 3,
+    "delen": [
+     {
+      "id": "",
+      "v": "Goed of fout?",
+      "velden": [
+       {
+        "type": "keuze",
+        "opties": [
+         "Goed",
+         "Fout"
+        ],
+        "j": 1,
+        "p": 1,
+        "label": "Een ondernemer krijgt elke maand een afgesproken loon."
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Goed",
+         "Fout"
+        ],
+        "j": 0,
+        "p": 1,
+        "label": "Het inkomen van een ondernemer hangt af van de hoeveelheid werk en de prijzen die hij kan vragen."
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Goed",
+         "Fout"
+        ],
+        "j": 0,
+        "p": 1,
+        "label": "In de zorg en het onderwijs komt arbeidsintensief werk veel voor."
+       }
+      ],
+      "uitw": [
+       "Een werknemer in loondienst krijgt een afgesproken loon; een ondernemer heeft geen zeker inkomen."
+      ]
+     }
+    ],
+    "ond": "pondern"
+   },
+   {
+    "nr": 9,
+    "titel": "De snackbar",
+    "tekst": "Een snackbar verkoopt in een week 850 patatjes voor €3,20 per stuk. De kosten: inkoop €780, loon €1.050, huur €400 en energie €210.",
+    "p": 3,
+    "delen": [
+     {
+      "id": "a",
+      "v": "Bereken de omzet.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: omzet",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Een snackbar verkoopt in een week 850 patatjes voor €3,20 per stuk. De kosten: inkoop €780, loon €1.050, huur €400 en energie €210. Bereken de omzet. Schrijf de berekening en het antwoord op.",
+        "model": "850 × 3,20 = €2.720,00",
+        "g": [
+         {
+          "t": "het juiste antwoord: €2.720,00, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "pwinst-2-08-1"
+       }
+      ],
+      "uitw": [
+       "850 × 3,20 = €2.720,00"
+      ]
+     },
+     {
+      "id": "b",
+      "v": "Bereken de totale kosten.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: kosten",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Een snackbar verkoopt in een week 850 patatjes voor €3,20 per stuk. De kosten: inkoop €780, loon €1.050, huur €400 en energie €210. Bereken de totale kosten. Schrijf de berekening en het antwoord op.",
+        "model": "780 + 1.050 + 400 + 210 = €2.440,00",
+        "g": [
+         {
+          "t": "het juiste antwoord: €2.440,00, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "pwinst-2-08-2"
+       }
+      ],
+      "uitw": [
+       "780 + 1.050 + 400 + 210 = €2.440,00"
+      ]
+     },
+     {
+      "id": "c",
+      "v": "Bereken de winst.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: winst",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Een snackbar verkoopt in een week 850 patatjes voor €3,20 per stuk. De kosten: inkoop €780, loon €1.050, huur €400 en energie €210. Bereken de winst. Schrijf de berekening en het antwoord op.",
+        "model": "2.720 − 2.440 = €280,00",
+        "g": [
+         {
+          "t": "het juiste antwoord: €280,00, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "pwinst-2-08-3"
+       }
+      ],
+      "uitw": [
+       "2.720 − 2.440 = €280,00"
+      ]
+     }
+    ],
+    "ond": "pwinst"
+   }
+  ],
+  "mc_s3": [],
+  "rek_s3": [
+   {
+    "nr": 1,
+    "titel": "Van koe tot kaas",
+    "tekst": "",
+    "p": 2,
+    "delen": [
+     {
+      "id": "",
+      "v": "Een boer melkt koeien. Een kaasfabriek maakt van de melk kaas. Een supermarkt verkoopt de kaas. Jij koopt een stuk kaas. Leg uit welke bedrijven in de bedrijfskolom staan en wie bovenaan staat. Leg ook uit waarom jij er niet bij hoort.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 2,
+        "label": "Uitleg",
+        "ph": "Typ hier je antwoord",
+        "model": "In de bedrijfskolom staan de boer, de kaasfabriek en de supermarkt: zij werken na elkaar aan het product. Bovenaan staat de boer, die de grondstof (melk) levert. Jij hoort er niet bij: je bent consument, geen bedrijf, en je bewerkt het product niet verder.",
+        "g": [
+         {
+          "t": "boer, kaasfabriek en supermarkt; bovenaan de boer (grondstof)",
+          "p": 1
+         },
+         {
+          "t": "de consument is geen bedrijf en bewerkt het product niet verder",
+          "p": 1
+         }
+        ],
+        "v": "Een boer melkt koeien. Een kaasfabriek maakt van de melk kaas. Een supermarkt verkoopt de kaas. Jij koopt een stuk kaas. Leg uit welke bedrijven in de bedrijfskolom staan en wie bovenaan staat. Leg ook uit waarom jij er niet bij hoort.",
+        "h": [],
+        "nr": "pkolom-3-01-1"
+       }
+      ],
+      "uitw": [
+       "In de bedrijfskolom staan de boer, de kaasfabriek en de supermarkt: zij werken na elkaar aan het product. Bovenaan staat de boer, die de grondstof (melk) levert. Jij hoort er niet bij: je bent consument, geen bedrijf, en je bewerkt het product niet verder."
+      ]
+     }
+    ],
+    "ond": "pkolom"
+   },
+   {
+    "nr": 2,
+    "titel": "Schoenen",
+    "tekst": "Een schoenmaker koopt leer voor €38 per paar. Hij verkoopt de schoenen voor €95 aan een winkel. De winkel verkoopt ze voor €149,95.",
+    "p": 4,
+    "delen": [
+     {
+      "id": "a",
+      "v": "Bereken de toegevoegde waarde van de schoenmaker.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: schoenmaker",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Een schoenmaker koopt leer voor €38 per paar. Hij verkoopt de schoenen voor €95 aan een winkel. De winkel verkoopt ze voor €149,95. Bereken de toegevoegde waarde van de schoenmaker. Schrijf de berekening en het antwoord op.",
+        "model": "95 − 38 = €57,00",
+        "g": [
+         {
+          "t": "het juiste antwoord: €57,00, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "ptoeg-3-01-1"
+       }
+      ],
+      "uitw": [
+       "95 − 38 = €57,00"
+      ]
+     },
+     {
+      "id": "b",
+      "v": "Bereken de toegevoegde waarde van de winkel.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: winkel",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Een schoenmaker koopt leer voor €38 per paar. Hij verkoopt de schoenen voor €95 aan een winkel. De winkel verkoopt ze voor €149,95. Bereken de toegevoegde waarde van de winkel. Schrijf de berekening en het antwoord op.",
+        "model": "149,95 − 95 = €54,95",
+        "g": [
+         {
+          "t": "het juiste antwoord: €54,95, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "ptoeg-3-01-2"
+       }
+      ],
+      "uitw": [
+       "149,95 − 95 = €54,95"
+      ]
+     },
+     {
+      "id": "c",
+      "v": "De toegevoegde waarde bestaat uit de kosten van de bewerking en de winst. De schoenmaker heeft per paar €41 kosten voor loon en energie. Hoeveel winst maakt hij per paar?",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: winst",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Een schoenmaker koopt leer voor €38 per paar. Hij verkoopt de schoenen voor €95 aan een winkel. De winkel verkoopt ze voor €149,95. De toegevoegde waarde bestaat uit de kosten van de bewerking en de winst. De schoenmaker heeft per paar €41 kosten voor loon en energie. Hoeveel winst maakt hij per paar? Schrijf de berekening en het antwoord op.",
+        "model": "57 − 41 = €16,00",
+        "g": [
+         {
+          "t": "het juiste antwoord: €16,00, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "ptoeg-3-01-3"
+       }
+      ],
+      "uitw": [
+       "57 − 41 = €16,00"
+      ]
+     },
+     {
+      "id": "d",
+      "v": "Hoeveel procent van de verkoopprijs in de winkel is de toegevoegde waarde van de winkel? Rond af op één decimaal.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: deel",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Een schoenmaker koopt leer voor €38 per paar. Hij verkoopt de schoenen voor €95 aan een winkel. De winkel verkoopt ze voor €149,95. Hoeveel procent van de verkoopprijs in de winkel is de toegevoegde waarde van de winkel? Rond af op één decimaal. Schrijf de berekening en het antwoord op.",
+        "model": "54,95 : 149,95 × 100 = 36,6%",
+        "g": [
+         {
+          "t": "het juiste antwoord: 36,6%, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "ptoeg-3-01-4"
+       }
+      ],
+      "uitw": [
+       "54,95 : 149,95 × 100 = 36,6%"
+      ]
+     }
+    ],
+    "ond": "ptoeg"
+   },
+   {
+    "nr": 3,
+    "titel": "De fietsenmaker",
+    "tekst": "",
+    "p": 2,
+    "delen": [
+     {
+      "id": "",
+      "v": "Fietsenmaker Ravi heeft een werkplaats, gereedschap en twee monteurs. Hij gebruikt ook water om fietsen schoon te maken. Leg met de drie productiefactoren uit wat Ravi nodig heeft om te produceren. Leg ook uit in welke sector zijn bedrijf hoort.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 2,
+        "label": "Uitleg",
+        "ph": "Typ hier je antwoord",
+        "model": "Natuur: het water. Arbeid: het werk van de twee monteurs (en van Ravi zelf). Kapitaal: de werkplaats en het gereedschap, dat zijn kapitaalgoederen. Ravi repareert fietsen: dat is een dienst, dus zijn bedrijf hoort bij de dienstverlenende sector.",
+        "g": [
+         {
+          "t": "natuur: water; arbeid: de monteurs; kapitaal: werkplaats en gereedschap",
+          "p": 1
+         },
+         {
+          "t": "dienstverlenende sector: hij levert een dienst (repareren)",
+          "p": 1
+         }
+        ],
+        "v": "Fietsenmaker Ravi heeft een werkplaats, gereedschap en twee monteurs. Hij gebruikt ook water om fietsen schoon te maken. Leg met de drie productiefactoren uit wat Ravi nodig heeft om te produceren. Leg ook uit in welke sector zijn bedrijf hoort.",
+        "h": [],
+        "nr": "pfactor-3-01-1"
+       }
+      ],
+      "uitw": [
+       "Natuur: het water. Arbeid: het werk van de twee monteurs (en van Ravi zelf). Kapitaal: de werkplaats en het gereedschap, dat zijn kapitaalgoederen. Ravi repareert fietsen: dat is een dienst, dus zijn bedrijf hoort bij de dienstverlenende sector."
+      ]
+     }
+    ],
+    "ond": "pfactor"
+   },
+   {
+    "nr": 4,
+    "titel": "Kaarsen",
+    "tekst": "Een kaarsenmaker maakt 800 kaarsen per maand. Haar kosten per maand: huur €600, de machine €400 en was en lont €1.400.",
+    "p": 4,
+    "delen": [
+     {
+      "id": "a",
+      "v": "Bereken de totale productiekosten per maand.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: totaal",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Een kaarsenmaker maakt 800 kaarsen per maand. Haar kosten per maand: huur €600, de machine €400 en was en lont €1.400. Bereken de totale productiekosten per maand. Schrijf de berekening en het antwoord op.",
+        "model": "600 + 400 + 1.400 = €2.400,00",
+        "g": [
+         {
+          "t": "het juiste antwoord: €2.400,00, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "pkost-3-01-1"
+       }
+      ],
+      "uitw": [
+       "600 + 400 + 1.400 = €2.400,00"
+      ]
+     },
+     {
+      "id": "b",
+      "v": "Bereken de kostprijs per kaars.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: kostprijs",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Een kaarsenmaker maakt 800 kaarsen per maand. Haar kosten per maand: huur €600, de machine €400 en was en lont €1.400. Bereken de kostprijs per kaars. Schrijf de berekening en het antwoord op.",
+        "model": "2.400 : 800 = €3,00",
+        "g": [
+         {
+          "t": "het juiste antwoord: €3,00, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "pkost-3-01-2"
+       }
+      ],
+      "uitw": [
+       "2.400 : 800 = €3,00"
+      ]
+     },
+     {
+      "id": "c",
+      "v": "De volgende maand maakt ze 1.200 kaarsen. Huur en machine blijven gelijk; was en lont kosten dan €2.000. Bereken de nieuwe kostprijs.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: nieuwe kostprijs",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Een kaarsenmaker maakt 800 kaarsen per maand. Haar kosten per maand: huur €600, de machine €400 en was en lont €1.400. De volgende maand maakt ze 1.200 kaarsen. Huur en machine blijven gelijk; was en lont kosten dan €2.000. Bereken de nieuwe kostprijs. Schrijf de berekening en het antwoord op.",
+        "model": "(600 + 400 + 2.000) : 1.200 = 3.000 : 1.200 = €2,50",
+        "g": [
+         {
+          "t": "het juiste antwoord: €2,50, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "pkost-3-01-3"
+       }
+      ],
+      "uitw": [
+       "(600 + 400 + 2.000) : 1.200 = 3.000 : 1.200 = €2,50"
+      ]
+     },
+     {
+      "id": "d",
+      "v": "Met hoeveel procent is de kostprijs gedaald? Rond af op één decimaal.",
+      "velden": [
+       {
+        "type": "num",
+        "ans": [
+         16.7
+        ],
+        "p": 1,
+        "eenh": "%",
+        "tol": 0.05,
+        "label": "Daling"
+       }
+      ],
+      "uitw": [
+       "(3,00 − 2,50) : 3,00 × 100 = 16,7%"
+      ]
+     }
+    ],
+    "ond": "pkost"
+   },
+   {
+    "nr": 5,
+    "titel": "Na het festival",
+    "tekst": "",
+    "p": 2,
+    "delen": [
+     {
+      "id": "",
+      "v": "Na een festival ligt het strand vol afval. De gemeente laat het opruimen met belastinggeld. Leg uit wat voor kosten dit zijn. Leg ook uit hoe het zou gaan als 'de vervuiler betaalt'.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 2,
+        "label": "Uitleg",
+        "ph": "Typ hier je antwoord",
+        "model": "Het zijn maatschappelijke kosten: een nadeel voor de samenleving, betaald met belastinggeld, dus door ons allemaal. Als de vervuiler betaalt, moet het festival het afval zelf opruimen en de kosten zelf betalen.",
+        "g": [
+         {
+          "t": "maatschappelijke kosten: we betalen samen, met belastinggeld",
+          "p": 1
+         },
+         {
+          "t": "de vervuiler betaalt: het festival ruimt zelf op en betaalt zelf",
+          "p": 1
+         }
+        ],
+        "v": "Na een festival ligt het strand vol afval. De gemeente laat het opruimen met belastinggeld. Leg uit wat voor kosten dit zijn. Leg ook uit hoe het zou gaan als 'de vervuiler betaalt'.",
+        "h": [],
+        "nr": "pmilieu-3-01-1"
+       }
+      ],
+      "uitw": [
+       "Het zijn maatschappelijke kosten: een nadeel voor de samenleving, betaald met belastinggeld, dus door ons allemaal. Als de vervuiler betaalt, moet het festival het afval zelf opruimen en de kosten zelf betalen."
+      ]
+     }
+    ],
+    "ond": "pmilieu"
+   },
+   {
+    "nr": 6,
+    "titel": "Een spijkerbroek",
+    "tekst": "",
+    "p": 2,
+    "delen": [
+     {
+      "id": "",
+      "v": "Een kledingmerk maakt spijkerbroeken. Oude broeken worden nu weggegooid. Het merk wil overstappen op een kringloopeconomie. Leg uit wat het verschil is tussen een lineaire economie en een kringloopeconomie. Noem ook een voordeel van de kringloopeconomie.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 2,
+        "label": "Uitleg",
+        "ph": "Typ hier je antwoord",
+        "model": "Lineaire economie: grondstoffen uit de natuur, een product maken en het na gebruik weggooien. Kringloopeconomie: afval is de grondstof voor nieuwe materialen en producten gaan langer mee, bijvoorbeeld oude broeken innemen en er nieuwe van maken. Voordeel: er hoeven minder grondstoffen uit de natuur gehaald te worden.",
+        "g": [
+         {
+          "t": "lineair: grondstof, product, weggooien; kringloop: afval wordt grondstof",
+          "p": 1
+         },
+         {
+          "t": "voordeel: minder grondstoffen uit de natuur nodig",
+          "p": 1
+         }
+        ],
+        "v": "Een kledingmerk maakt spijkerbroeken. Oude broeken worden nu weggegooid. Het merk wil overstappen op een kringloopeconomie. Leg uit wat het verschil is tussen een lineaire economie en een kringloopeconomie. Noem ook een voordeel van de kringloopeconomie.",
+        "h": [],
+        "nr": "pduur-3-01-1"
+       }
+      ],
+      "uitw": [
+       "Lineaire economie: grondstoffen uit de natuur, een product maken en het na gebruik weggooien. Kringloopeconomie: afval is de grondstof voor nieuwe materialen en producten gaan langer mee, bijvoorbeeld oude broeken innemen en er nieuwe van maken. Voordeel: er hoeven minder grondstoffen uit de natuur gehaald te worden."
+      ]
+     }
+    ],
+    "ond": "pduur"
+   },
+   {
+    "nr": 7,
+    "titel": "De bestelbus",
+    "tekst": "Een hovenier koopt een bestelbus voor €34.600. Hij wil hem 5 jaar gebruiken en denkt hem dan voor €7.100 in te ruilen.",
+    "p": 4,
+    "delen": [
+     {
+      "id": "a",
+      "v": "Bereken de afschrijving per jaar.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: 5 jaar",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Een hovenier koopt een bestelbus voor €34.600. Hij wil hem 5 jaar gebruiken en denkt hem dan voor €7.100 in te ruilen. Bereken de afschrijving per jaar. Schrijf de berekening en het antwoord op.",
+        "model": "(34.600 − 7.100) : 5 = €5.500,00",
+        "g": [
+         {
+          "t": "het juiste antwoord: €5.500,00, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "pinvest-3-01-1"
+       }
+      ],
+      "uitw": [
+       "(34.600 − 7.100) : 5 = €5.500,00"
+      ]
+     },
+     {
+      "id": "b",
+      "v": "Hij gebruikt de bus toch 7 jaar en krijgt dan €3.100. Bereken de afschrijving per jaar.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: 7 jaar",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Een hovenier koopt een bestelbus voor €34.600. Hij wil hem 5 jaar gebruiken en denkt hem dan voor €7.100 in te ruilen. Hij gebruikt de bus toch 7 jaar en krijgt dan €3.100. Bereken de afschrijving per jaar. Schrijf de berekening en het antwoord op.",
+        "model": "(34.600 − 3.100) : 7 = €4.500,00",
+        "g": [
+         {
+          "t": "het juiste antwoord: €4.500,00, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "pinvest-3-01-2"
+       }
+      ],
+      "uitw": [
+       "(34.600 − 3.100) : 7 = €4.500,00"
+      ]
+     },
+     {
+      "id": "c",
+      "v": "Hoeveel euro per jaar is de afschrijving dan lager?",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: lager",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Een hovenier koopt een bestelbus voor €34.600. Hij wil hem 5 jaar gebruiken en denkt hem dan voor €7.100 in te ruilen. Hoeveel euro per jaar is de afschrijving dan lager? Schrijf de berekening en het antwoord op.",
+        "model": "5.500 − 4.500 = €1.000,00",
+        "g": [
+         {
+          "t": "het juiste antwoord: €1.000,00, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "pinvest-3-01-3"
+       }
+      ],
+      "uitw": [
+       "5.500 − 4.500 = €1.000,00"
+      ]
+     },
+     {
+      "id": "d",
+      "v": "Met hoeveel procent is de afschrijving per jaar lager? Rond af op één decimaal.",
+      "velden": [
+       {
+        "type": "num",
+        "ans": [
+         18.2
+        ],
+        "p": 1,
+        "eenh": "%",
+        "tol": 0.05,
+        "label": "Lager"
+       }
+      ],
+      "uitw": [
+       "1.000 : 5.500 × 100 = 18,2%"
+      ]
+     }
+    ],
+    "ond": "pinvest"
+   },
+   {
+    "nr": 8,
+    "titel": "De tomatenkweker",
+    "tekst": "",
+    "p": 2,
+    "delen": [
+     {
+      "id": "",
+      "v": "Een tomatenkweker laat de temperatuur in de kas regelen door een computer. De tomaten worden geplukt door een robot. Leg uit welke twee ontwikkelingen je hier ziet. Noem ook een voordeel en een nadeel voor het bedrijf.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 2,
+        "label": "Uitleg",
+        "ph": "Typ hier je antwoord",
+        "model": "Automatisering: een computer stuurt de productie aan (de temperatuur). Robotisering: een robot doet het werk (plukken); dat is een bijzondere vorm van automatisering. Voordeel: sneller en beter produceren en lagere productiekosten. Nadeel: onderhouds- en afschrijvingskosten van de machines.",
+        "g": [
+         {
+          "t": "automatisering (computer regelt) en robotisering (robot plukt)",
+          "p": 1
+         },
+         {
+          "t": "voordeel: sneller, beter, lagere kosten; nadeel: onderhouds- en afschrijvingskosten",
+          "p": 1
+         }
+        ],
+        "v": "Een tomatenkweker laat de temperatuur in de kas regelen door een computer. De tomaten worden geplukt door een robot. Leg uit welke twee ontwikkelingen je hier ziet. Noem ook een voordeel en een nadeel voor het bedrijf.",
+        "h": [],
+        "nr": "ptech-3-01-1"
+       }
+      ],
+      "uitw": [
+       "Automatisering: een computer stuurt de productie aan (de temperatuur). Robotisering: een robot doet het werk (plukken); dat is een bijzondere vorm van automatisering. Voordeel: sneller en beter produceren en lagere productiekosten. Nadeel: onderhouds- en afschrijvingskosten van de machines."
+      ]
+     }
+    ],
+    "ond": "ptech"
+   },
+   {
+    "nr": 9,
+    "titel": "Een schoenenfabriek",
+    "tekst": "In een schoenenfabriek maken 8 werknemers 4.000 paar schoenen per week. De loonkosten zijn €6.400 per week.",
+    "p": 4,
+    "delen": [
+     {
+      "id": "a",
+      "v": "Bereken de arbeidsproductiviteit.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: per werknemer",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "In een schoenenfabriek maken 8 werknemers 4.000 paar schoenen per week. De loonkosten zijn €6.400 per week. Bereken de arbeidsproductiviteit. Schrijf de berekening en het antwoord op.",
+        "model": "4.000 : 8 = 500 paar per werknemer per week",
+        "g": [
+         {
+          "t": "het juiste antwoord: 500 paar, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "pprod-3-01-1"
+       }
+      ],
+      "uitw": [
+       "4.000 : 8 = 500 paar per werknemer per week"
+      ]
+     },
+     {
+      "id": "b",
+      "v": "Hoeveel loonkosten zitten er in één paar schoenen?",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: loonkosten per paar",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "In een schoenenfabriek maken 8 werknemers 4.000 paar schoenen per week. De loonkosten zijn €6.400 per week. Hoeveel loonkosten zitten er in één paar schoenen? Schrijf de berekening en het antwoord op.",
+        "model": "6.400 : 4.000 = €1,60",
+        "g": [
+         {
+          "t": "het juiste antwoord: €1,60, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "pprod-3-01-2"
+       }
+      ],
+      "uitw": [
+       "6.400 : 4.000 = €1,60"
+      ]
+     },
+     {
+      "id": "c",
+      "v": "Na een cursus maken dezelfde 8 werknemers 4.800 paar voor dezelfde loonkosten. Hoeveel loonkosten zitten er nu in één paar?",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: nu per paar",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "In een schoenenfabriek maken 8 werknemers 4.000 paar schoenen per week. De loonkosten zijn €6.400 per week. Na een cursus maken dezelfde 8 werknemers 4.800 paar voor dezelfde loonkosten. Hoeveel loonkosten zitten er nu in één paar? Schrijf de berekening en het antwoord op.",
+        "model": "6.400 : 4.800 = €1,33: de kostprijs daalt",
+        "g": [
+         {
+          "t": "het juiste antwoord: €1,33, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "pprod-3-01-3"
+       }
+      ],
+      "uitw": [
+       "6.400 : 4.800 = €1,33: de kostprijs daalt"
+      ]
+     },
+     {
+      "id": "d",
+      "v": "Met hoeveel procent is de arbeidsproductiviteit gestegen?",
+      "velden": [
+       {
+        "type": "num",
+        "ans": [
+         20.0
+        ],
+        "p": 1,
+        "eenh": "%",
+        "tol": 0.05,
+        "label": "Stijging"
+       }
+      ],
+      "uitw": [
+       "4.800 : 8 = 600; (600 − 500) : 500 × 100 = 20%"
+      ]
+     }
+    ],
+    "ond": "pprod"
+   },
+   {
+    "nr": 10,
+    "titel": "Twee bakkerijen",
+    "tekst": "",
+    "p": 2,
+    "delen": [
+     {
+      "id": "",
+      "v": "Bakkerij A bakt met tien bakkers alles met de hand. Bakkerij B bakt met twee medewerkers en grote machines die per uur duizenden broden maken. Leg uit welke bakkerij arbeidsintensief en welke kapitaalintensief produceert. Noem ook een nadeel van de machines van bakkerij B.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 2,
+        "label": "Uitleg",
+        "ph": "Typ hier je antwoord",
+        "model": "Bakkerij A is arbeidsintensief: die produceert naar verhouding meer met mensen dan met machines. Bakkerij B is kapitaalintensief: die produceert naar verhouding meer met kapitaalgoederen. Nadeel van de machines: er zijn onderhouds- en afschrijvingskosten.",
+        "g": [
+         {
+          "t": "A arbeidsintensief (meer mensen), B kapitaalintensief (meer kapitaalgoederen)",
+          "p": 1
+         },
+         {
+          "t": "nadeel: onderhouds- en afschrijvingskosten",
+          "p": 1
+         }
+        ],
+        "v": "Bakkerij A bakt met tien bakkers alles met de hand. Bakkerij B bakt met twee medewerkers en grote machines die per uur duizenden broden maken. Leg uit welke bakkerij arbeidsintensief en welke kapitaalintensief produceert. Noem ook een nadeel van de machines van bakkerij B.",
+        "h": [],
+        "nr": "pondern-3-01-1"
+       }
+      ],
+      "uitw": [
+       "Bakkerij A is arbeidsintensief: die produceert naar verhouding meer met mensen dan met machines. Bakkerij B is kapitaalintensief: die produceert naar verhouding meer met kapitaalgoederen. Nadeel van de machines: er zijn onderhouds- en afschrijvingskosten."
+      ]
+     }
+    ],
+    "ond": "pondern"
+   },
+   {
+    "nr": 11,
+    "titel": "Het zwembad",
+    "tekst": "Een zwembad verkoopt in juli 6.400 kaartjes voor €5,50 per stuk. In augustus is de omzet €29.700 bij dezelfde prijs. De kosten zijn elke maand €33.000.",
+    "p": 5,
+    "delen": [
+     {
+      "id": "a",
+      "v": "Bereken de omzet in juli.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: omzet juli",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Een zwembad verkoopt in juli 6.400 kaartjes voor €5,50 per stuk. In augustus is de omzet €29.700 bij dezelfde prijs. De kosten zijn elke maand €33.000. Bereken de omzet in juli. Schrijf de berekening en het antwoord op.",
+        "model": "6.400 × 5,50 = €35.200,00",
+        "g": [
+         {
+          "t": "het juiste antwoord: €35.200,00, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "pwinst-3-01-1"
+       }
+      ],
+      "uitw": [
+       "6.400 × 5,50 = €35.200,00"
+      ]
+     },
+     {
+      "id": "b",
+      "v": "Bereken de winst in juli.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: winst juli",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Een zwembad verkoopt in juli 6.400 kaartjes voor €5,50 per stuk. In augustus is de omzet €29.700 bij dezelfde prijs. De kosten zijn elke maand €33.000. Bereken de winst in juli. Schrijf de berekening en het antwoord op.",
+        "model": "35.200 − 33.000 = €2.200,00",
+        "g": [
+         {
+          "t": "het juiste antwoord: €2.200,00, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "pwinst-3-01-2"
+       }
+      ],
+      "uitw": [
+       "35.200 − 33.000 = €2.200,00"
+      ]
+     },
+     {
+      "id": "c",
+      "v": "Bereken het resultaat in augustus. Typ een min-teken bij verlies.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: augustus",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Een zwembad verkoopt in juli 6.400 kaartjes voor €5,50 per stuk. In augustus is de omzet €29.700 bij dezelfde prijs. De kosten zijn elke maand €33.000. Bereken het resultaat in augustus. Typ een min-teken bij verlies. Schrijf de berekening en het antwoord op.",
+        "model": "29.700 − 33.000 = −€3.300: verlies",
+        "g": [
+         {
+          "t": "het juiste antwoord: €-3.300,00, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "pwinst-3-01-3"
+       }
+      ],
+      "uitw": [
+       "29.700 − 33.000 = −€3.300: verlies"
+      ]
+     },
+     {
+      "id": "d",
+      "v": "Bereken de afzet in augustus.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: afzet augustus",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Een zwembad verkoopt in juli 6.400 kaartjes voor €5,50 per stuk. In augustus is de omzet €29.700 bij dezelfde prijs. De kosten zijn elke maand €33.000. Bereken de afzet in augustus. Schrijf de berekening en het antwoord op.",
+        "model": "afzet = omzet : verkoopprijs = 29.700 : 5,50 = 5.400 kaartjes",
+        "g": [
+         {
+          "t": "het juiste antwoord: 5.400 kaartjes, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "pwinst-3-01-4"
+       }
+      ],
+      "uitw": [
+       "afzet = omzet : verkoopprijs = 29.700 : 5,50 = 5.400 kaartjes"
+      ]
+     },
+     {
+      "id": "e",
+      "v": "Met hoeveel procent is de afzet gedaald? Rond af op één decimaal.",
+      "velden": [
+       {
+        "type": "num",
+        "ans": [
+         15.6
+        ],
+        "p": 1,
+        "eenh": "%",
+        "tol": 0.05,
+        "label": "Daling"
+       }
+      ],
+      "uitw": [
+       "(6.400 − 5.400) : 6.400 × 100 = 15,6%"
+      ]
+     }
+    ],
+    "ond": "pwinst"
+   }
   ]
  },
  "toetsen": {
+  "t2": {
+   "n": 2,
+   "t": "1-ster oefentoets · Basis",
+   "sub": "1 ster · alle onderwerpen van hoofdstuk 4",
+   "ster": 1,
+   "min": 30,
+   "mc": "mc_s1",
+   "open": null,
+   "rek": "rek_s1"
+  },
+  "t3": {
+   "n": 3,
+   "t": "2-ster oefentoets · Toepassen",
+   "sub": "2 sterren · alle onderwerpen van hoofdstuk 4",
+   "ster": 2,
+   "min": 45,
+   "mc": "mc_s2",
+   "open": null,
+   "rek": "rek_s2"
+  },
+  "t4": {
+   "n": 4,
+   "t": "3-ster oefentoets · Uitdaging",
+   "sub": "3 sterren · alle onderwerpen van hoofdstuk 4",
+   "ster": 3,
+   "min": 70,
+   "mc": "mc_s3",
+   "open": null,
+   "rek": "rek_s3"
+  },
   "t1": {
    "n": 1,
    "t": "oefentoets A",
@@ -660,9 +2539,81 @@
  },
  "VERS": [
   {
+   "n": 2,
+   "min": 30,
+   "pts": 26
+  },
+  {
+   "n": 3,
+   "min": 45,
+   "pts": 29
+  },
+  {
+   "n": 4,
+   "min": 70,
+   "pts": 33
+  },
+  {
    "n": 1,
    "min": 45,
    "pts": 40
   }
- ]
+ ],
+ "onderwerpen": {
+  "pkolom": {
+   "t": "Productiefasen en de bedrijfskolom",
+   "par": "4.1",
+   "tip": "Produceren: goederen maken en diensten leveren. Productiefasen: de stappen van grondstof tot eindproduct. De bedrijfskolom: alle bedrijven die na elkaar aan een product werken. Bovenaan het bedrijf dat de grondstof uit de natuur haalt, onderaan de winkel. De consument hoort er niet bij."
+  },
+  "ptoeg": {
+   "t": "Toegevoegde waarde",
+   "par": "4.1",
+   "tip": "Toegevoegde waarde = verkoopprijs − inkoopprijs. Die bestaat uit de kosten van de bewerking en de winst."
+  },
+  "pfactor": {
+   "t": "Productiesectoren en productiefactoren",
+   "par": "4.1",
+   "tip": "Sectoren: agrarisch (landbouw, grondstoffen winnen), industrieel (van grondstoffen producten maken), dienstverlenend (diensten). Productiefactoren: natuur (grondstoffen, zonlicht, water), arbeid (het werk van mensen) en kapitaal (geld voor hulpmiddelen). Kapitaalgoederen: gebouwen, machines, gereedschap, voertuigen."
+  },
+  "pkost": {
+   "t": "Productiekosten en kostprijs",
+   "par": "4.1",
+   "tip": "Productiekosten: alle kosten bij het produceren. Kostprijs per product = totale productiekosten : aantal producten. Een lage kostprijs: goedkoper verkopen of meer winst."
+  },
+  "pmilieu": {
+   "t": "Milieuschade en wie betaalt",
+   "par": "4.2",
+   "tip": "Milieuschade: schade aan onze leefomgeving. Bedrijfskosten betaalt het bedrijf, zoals huur, loon en energie. Maatschappelijke kosten: nadelen voor de samenleving, zoals belastinggeld om zwerfafval op te ruimen. De vervuiler betaalt: wie schade veroorzaakt, lost het op en betaalt. Negatieve externe effecten: nadelige gevolgen voor anderen."
+  },
+  "pduur": {
+   "t": "Duurzaam produceren en kringloopeconomie",
+   "par": "4.2",
+   "tip": "Te veel CO₂ zorgt voor klimaatverandering. Duurzaam produceren: met geen of minder schade voor mens en milieu. Recycling: van afval nieuwe materialen maken. Lineaire economie: grondstof → product → weggooien. Kringloopeconomie: afval is grondstof en producten gaan langer mee; er zijn minder grondstoffen nodig."
+  },
+  "pinvest": {
+   "t": "Investeren en afschrijving",
+   "par": "4.3",
+   "tip": "Investeren: kapitaalgoederen kopen om meer, beter of goedkoper te produceren. Kapitaalgoederen slijten. Afschrijving per jaar = (aanschafprijs − restwaarde) : aantal gebruiksjaren. Restwaarde: wat het na gebruik nog oplevert. Afschrijving is een bedrijfskost."
+  },
+  "ptech": {
+   "t": "Mechanisering, automatisering en robotisering",
+   "par": "4.3",
+   "tip": "Mechanisering: machines nemen zwaar werk over. Automatisering: computers en programma's sturen de productie aan. Robotisering: een bijzondere vorm van automatisering waarbij robots het werk doen. Gevolg: sneller en beter produceren, lagere productiekosten. Nadeel: onderhouds- en afschrijvingskosten."
+  },
+  "pprod": {
+   "t": "Arbeidsproductiviteit",
+   "par": "4.3",
+   "tip": "Arbeidsproductiviteit = totale productie : aantal werknemers. Die stijgt door betere machines, scholing en arbeidsverdeling. Stijgt de arbeidsproductiviteit, dan daalt de kostprijs: de arbeidskosten worden over meer producten verdeeld."
+  },
+  "pondern": {
+   "t": "Ondernemen: arbeidsintensief of kapitaalintensief",
+   "par": "4.4",
+   "tip": "Een ondernemer verdient een inkomen met een eigen bedrijf en heeft geen zeker inkomen. Een werknemer in loondienst krijgt een afgesproken loon. Arbeidsintensief: naar verhouding meer met mensen dan met machines, zoals de zorg. Kapitaalintensief: naar verhouding meer met kapitaalgoederen, zoals een staalfabriek."
+  },
+  "pwinst": {
+   "t": "Afzet, omzet en winst",
+   "par": "4.4",
+   "tip": "Afzet: het aantal verkochte producten. Omzet = afzet × verkoopprijs. Winst = omzet − kosten; zijn de kosten hoger, dan is het verlies. Wie lang verlies lijdt en zijn schulden niet kan betalen, gaat failliet."
+  }
+ }
 }

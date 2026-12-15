@@ -1,3 +1,12 @@
+## 2026-12-15 · 2 mavo H3 en H4: vragenbank, toets op maat en oefentoetsen van 1, 2 en 3 sterren
+
+- **2 mavo H3** `economie/j2h3/vragenbank.json` (149 vragen, 13 onderwerpen die met "h" beginnen), bron `economie/j2h3/bron/vragen.py`: de quizvragen van de lesapp plus nieuwe opgaven over werkgever en werknemer, de arbeidsovereenkomst, de cao, bruto- en nettoloon, soorten banen, sectoren en arbeidsverdeling, diagrammen, het minimum(jeugd)loon, de Arbowet en Arbeidstijdenwet, technologie, ontslag, werkloosheid en de WW. Sterrentoetsen van 30, 35 en 33 punten.
+- **2 mavo H4** `economie/j2h4/vragenbank.json` (134 vragen, 11 onderwerpen die met "p" beginnen), bron `economie/j2h4/bron/vragen.py`: bedrijfskolom, toegevoegde waarde, productiefactoren, kostprijs, milieu en kringloopeconomie, afschrijving, mechanisering tot robotisering, arbeidsproductiviteit, arbeids- en kapitaalintensief, omzet en winst. Sterrentoetsen van 26, 29 en 33 punten.
+- `bron/toetsen.py` van beide hoofdstukken roept nu ook `sterren()` aan; oefentoets A blijft staan. Andere situaties en getallen dan oefentoets A.
+- **Getest**: vragencheck, linkcheck en a11ycheck op 0; in de browser de 2-ster toets van H3 ingeleverd (375 px, donker), de 3-ster toets van H4 ingeleverd en de toets op maat van H4 met het advies na die toets (820 px, licht).
+- **Niet getest**: het nakijken door de AI van de nieuwe uitleg- en rekenvragen.
+- **Docent controleren**: de nieuwe opgaven en modelantwoorden.
+
 ## 2026-12-15 · 2 mavo H1 en H2: vragenbank en toets op maat; H1 ook oefentoetsen van 1, 2 en 3 sterren
 
 - **2 mavo H1** `economie/j2h1/vragenbank.json` (174 vragen, 16 onderwerpen die met "e" beginnen), bron `economie/j2h1/bron/vragen.py`: de 132 quizvragen van de lesapp (zonder 3) plus nieuwe opgaven over schaarste, goederen en diensten, afronden, week- en maandloon, ruil, chartaal en giraal geld, saldo, behoeften, zelfvoorziening, procenten, productinformatie, garantie, de Warenwet en het gewogen gemiddelde. Andere situaties en getallen dan oefentoets versie A en B.
