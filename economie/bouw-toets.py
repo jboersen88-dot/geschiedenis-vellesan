@@ -89,7 +89,7 @@ CONFIG["j3h3"]["bank"] = dict(maps=["j3h3"], terug2=("../h.html?p=jaar-3%2Fmavo%
     "geld": ["ruil", "functies", "soorten"], "saldo": ["saldo", "terug"], "sparen": ["motief", "spaarvorm", "rentehoogte"], "rente": ["enkel", "samen", "inflatie"],
     "lenen": ["lenen", "kosten", "kredpct", "vormen", "hypo"], "bank": ["bank", "verdient", "beleggen", "afweging", "aandeel", "aandpct", "valuta", "provisie"]})
 # oefen-SE's van 4 mavo: één toets over alle hoofdstukken van het SE (se56 = H5 + H6 + H7 van 3 mavo)
-CONFIG["se56"] = dict(titel="Oefen-SE · Economie jaar 4 mavo · SE 2 · H5 en H6", key="eco-se56-toets-v1", bron="se56/bron", data="se56/bron/toetsen.json",
+CONFIG["se56"] = dict(titel="Oefen-SE · Economie jaar 4 mavo · H5, H6 en H7", key="eco-se56-toets-v1", bron="se56/bron", data="se56/bron/toetsen.json",
                       lab="../h.html?p=jaar-4%2Fse-h5-en-h6#oefenen", opg="Opgave", rek="Opgaven", terug=("../h.html?p=jaar-4%2Fse-h5-en-h6", "Terug naar het SE"))
 # SE 2 van 4 mavo (H5 + H6, 12 dec 2026): toets op maat uit de vragenbanken van beide hoofdstukken; per hoofdstuk ook een toets op maat met alleen die bank.
 # De SE-pagina linkt met ?van=se (terugknop naar het SE) en #maat&soort=rek|theorie&s=2&n=1 (de starttoets: alle onderwerpen van één soort, 1 vraag per onderwerp).
