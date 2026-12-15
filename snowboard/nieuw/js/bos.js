@@ -4,8 +4,8 @@
 import {
   BufferGeometry, BufferAttribute, InstancedMesh, MeshStandardMaterial, Matrix4, Quaternion, Vector3, Color,
   DynamicDrawUsage
-} from './motor.js?v=20261215b';
-import { hoogte, midden, breedte, hash2, ruisBos, BROK, zaadRng } from './wereld.js?v=20261215b';
+} from './motor.js?v=20261215c';
+import { hoogte, midden, breedte, hash2, ruisBos, BROK, zaadRng } from './wereld.js?v=20261215c';
 
 const GROEN = [new Color(0x1d3b2a), new Color(0x22442e), new Color(0x1a3526), new Color(0x2a4a32)];
 const STAM = new Color(0x4a3a2e);

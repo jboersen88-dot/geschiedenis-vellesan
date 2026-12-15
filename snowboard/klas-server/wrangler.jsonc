@@ -1,0 +1,12 @@
+// Poederrit klassenrit-server. Wordt vanzelf uitgerold door Cloudflare Workers Builds
+// bij elke wijziging in deze map op main (Worker "poederrit-klas" op het account van de docent).
+{
+  "name": "poederrit-klas",
+  "main": "src/index.js",
+  "compatibility_date": "2025-11-01",
+  "workers_dev": true,
+  "durable_objects": {
+    "bindings": [{ "name": "KLAS", "class_name": "Klas" }]
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Klas"] }]
+}

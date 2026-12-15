@@ -28,6 +28,7 @@ const PAGINAS = [
   "economie/h.html?p=jaar-2/mavo/hoofdstuk-2&par=2.1",
   "economie/j2h2/oefen.html",
   "economie/h.html?p=jaar-4/mavo/se-2",
+  "snowboard/nieuw/klas.html",
 ];
 // Bewust overgeslagen, met reden:
 // .rnav: de menubalk staat boven een foto; axe kan contrast op een foto niet meten en meldt dan onterecht 1:1.

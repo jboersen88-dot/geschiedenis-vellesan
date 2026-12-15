@@ -141,7 +141,7 @@ Alle andere hoofdstukken (jaar 2 H3 tot en met H6, jaar 3 mavo H3 tot en met H8,
 |---|---|---|
 | **Geschiedenis-Racer** | `racer.html` | Race over 5 rijstroken, auto ontwijkt obstakels en raapt munten. Bij elke tankstop een minigame van 5 vragen: quiz, swipen (sorteren), vallende blokken, poorten, koppelen. Goede antwoorden geven benzine. 186 vragen en 10 sorteersets bovenaan het bestand. Geen klok bij meerkeuze, 100 punten per goed antwoord. |
 | **Poederrit** | `snowboard/` | Snowboardgame in 3D: sturen, schansen, draaien, flips, grabs, rails, munten en combo's. Bij elke berghut 3 meerkeuzevragen; goede antwoorden geven energie. 18 opdrachten. Vragen komen uit de racers via `snowboard/bouw.py` (sets g1, g2, e2h1, e2h2; link met `?set=`). Opslag `gv-snowboard-v1`. |
-| **Poederrit 3D (proefversie)** | `snowboard/nieuw/` | Nieuwe versie van Poederrit met echte 3D-graphics (Three.js, besluit 9): open berg met bossen, zon en nevel, sneeuwspoor en poederwolken, schansen, boxen, rails, skilift met kabel om op te grinden, berghutten, verborgen huisjes. Vragen als goed-of-fout-poorten op de piste (door de goede poort: +10 s; fout of gemist komt later terug), een tijdklok met klokjes onderweg (+5 s) en een voortgangscode `PR-…` op het eindscherm (sleutel `gv-poederrit2-code-v1`). Zelfde vragensets, opdrachten en opslag (`gv-snowboard-v1`) als de gewone versie; geluid-instelling in `gv-poederrit2-v1`, beeldkwaliteit in `gv-snowboard-kwaliteit-v1` (gaat vanzelf omlaag als het hapert; `?kwaliteit=laag`). Code in `js/` (spel, wereld, bos, dingen, rijder, sneeuw, geluid, omgeving, poorten, vragenrij, code); `js/motor.js` is de gebundelde Three.js (hoe opnieuw maken: `js/motor-bron.txt`). Nog niet gelinkt voor leerlingen: de gewone versie blijft tot de docent de nieuwe goedkeurt. |
+| **Poederrit 3D (proefversie)** | `snowboard/nieuw/` | Nieuwe versie van Poederrit met echte 3D-graphics (Three.js, besluit 9): open berg met bossen, zon en nevel, sneeuwspoor en poederwolken, schansen, boxen, rails, skilift met kabel om op te grinden, berghutten, verborgen huisjes. Vragen als goed-of-fout-poorten op de piste (door de goede poort: +10 s; fout of gemist komt later terug), een tijdklok met klokjes onderweg (+5 s) en een voortgangscode `PR-…` op het eindscherm (sleutel `gv-poederrit2-code-v1`). Twee ritten: **Vrije rit** (tijdklok) en **Lawine** (`?modus=lawine`; een lawine komt je achterna, goed antwoord of klokje: hij valt terug, fout: hij komt dichterbij; record in meters in `gv-poederrit2-lawine-v1`). **Klassenrit**: de docent opent `snowboard/nieuw/klas.html` op het digibord, kiest set, rit en duur, leerlingen doen mee met code of QR (`index.html?klas=CODE`, bijnaam), live stand en podium op het bord (besluit 10; server in `snowboard/klas-server/`, zie 6.8). Zelfde vragensets, opdrachten en opslag (`gv-snowboard-v1`) als de gewone versie; geluid-instelling en gekozen rit in `gv-poederrit2-v1`, beeldkwaliteit in `gv-snowboard-kwaliteit-v1` (gaat vanzelf omlaag als het hapert; `?kwaliteit=laag`). Code in `js/` (spel, wereld, bos, dingen, rijder, sneeuw, geluid, omgeving, poorten, vragenrij, code, lawine, klas, klasrit, bord, qr); `js/motor.js` is de gebundelde Three.js (hoe opnieuw maken: `js/motor-bron.txt`). Nog niet gelinkt voor leerlingen: de gewone versie blijft tot de docent de nieuwe goedkeurt. |
 | **Edu-Racer Economie** | in `economie/j2h1/oefen.html`, `j2h2/oefen.html`, `j3h3/oefen.html` (los: `j3h3/racer.html`, uit `bouw-racer.py`) en `economie/apps/jaar-4_se-h1-h2-h8_1.html` | Dezelfde racemotor met economievragen (jaar 2 H2: 117 vragen en 16 sorteersets). Op de tegel staat "Vragen nog niet door de docent gecontroleerd" tot de docent ze heeft nagekeken (besluit 4). |
 | **Swipe & Scoor** | Oefenlab, Games | Kaarten naar links of rechts vegen in de goede groep (sorteersets). |
 | **Memory** | Oefenlab, Games | Begrip en omschrijving bij elkaar zoeken. |
@@ -238,12 +238,20 @@ De volledige regels staan bovenin `economie/route.js` en in `changelog.md` (11 n
 - Alles in localStorage, per onderdeel een eigen sleutel (bijvoorbeeld `gs3-…` boekje 1, `gs3-szv-app-v1` boekje 2, `h1-app-v1` en `h2v2-app-v1` Economie jaar 2, `eco-route-<map>-v1` Mijn route, `eco-laatst-<map>`, `deck-…` voor de dia waar je was).
 - **Voortgangscode**: de leerling kopieert een code en levert die in via Teams of Magister. `GS1-…` voor de boekjes, `RT-…` voor Mijn route, `PR-…` voor Poederrit 3D. De docent leest ze met `tools/voortgang-lezen.html` (lokaal).
 - Bestaande sleutels en deep links veranderen nooit, anders is de voortgang van leerlingen weg.
+- Enige uitzondering op "niets centraal": de klassenrit van Poederrit 3D (besluit 10, zie 6.8).
 
 ### 6.7 Gereedschap voor de docent (lokaal, niet gelinkt vanaf de site)
 
 - `tools/vragen-controle.html`: alle meerkeuzevragen met het juiste antwoord, met knoppen Goed, Fout en Twijfel.
 - `tools/voortgang-lezen.html`: voortgangscodes lezen, met een samenvatting per klas.
 - `~/Claude/geschiedenis-controle/`: lijstjes met twijfelplekken in de lesstof, per hoofdstuk.
+
+### 6.8 Klassenrit (Poederrit 3D live in de les)
+
+- **Docent**: opent `snowboard/nieuw/klas.html` op het digibord, kiest een vragenset, de rit (Vrije rit of Lawine) en de duur (3, 5 of 8 minuten). Het bord toont een code van 4 tekens en een QR-code. Wie meedoet, staat er met zijn bijnaam (de docent kan iemand eruit halen). Start: 6 seconden aftellen, daarna een live stand die meeschuift, de klok en het aantal goede antwoorden van de klas. Aan het eind een podium en de hele uitslag; "Nog een ronde" houdt dezelfde leerlingen vast.
+- **Leerling**: Poederrit 3D, knop "Klassenrit", code en bijnaam (of de QR-code scannen: `index.html?klas=CODE`). Iedereen start tegelijk. Is je rit voorbij en loopt de klassenrit nog, dan start na 5 seconden vanzelf een nieuwe rit; de punten tellen op. Herladen of even geen wifi: je komt terug met je stand.
+- **Server**: Cloudflare Worker `poederrit-klas` met een Durable Object per kamer (WebSockets), code in `snowboard/klas-server/` (besluit 10). Alleen de site zelf en localhost mogen verbinden. Hooguit 45 leerlingen per kamer, scheldwoorden in bijnamen worden "Speler", te hoge scores worden afgekapt. Een kamer wordt na 4 uur gewist. Lokaal testen: `cd snowboard/klas-server && npx wrangler dev --port 8787`, dan het spel en het bord openen met `?klasserver=http://localhost:8787`.
+- Opslag in de browser alleen voor deze les (sessionStorage): `gv-poederrit2-klas-v1` (leerling) en `gv-poederrit2-bord-v1` (bord).
 
 ## 7. Wat er gebouwd en verbeterd is
 
@@ -315,7 +323,7 @@ De korte, bindende versie staat in [`CLAUDE.md`](../CLAUDE.md). Hieronder dezelf
 
 - Nooit een API-sleutel, lesstof of leerlinggegevens in de repo.
 - Nooit een naam, klas of leerlingnummer naar de AI.
-- Voortgang alleen op het apparaat, plus de voortgangscode.
+- Voortgang alleen op het apparaat, plus de voortgangscode. Uitzondering: de klassenrit (besluit 10), bijnaam en stand tijdens de les, na 4 uur gewist.
 - De site werkt altijd door als de Worker uit staat.
 
 ### Techniek en werkwijze
@@ -389,5 +397,5 @@ Niet van de website: `app cijfercontrole/`, de drie `n8n …`-mappen, `generals/
 
 - Nooit getest op een echte iPad met camera. Alles is getest in een nagebootste iPad.
 - De lessite heeft geen favicon (de rondleiding wel, sinds 15 december 2026).
-- Automatische controle bij elke push (GitHub Actions) staat nog niet aan.
+- Klassenrit (Poederrit 3D): na de eerste merge van `snowboard/klas-server/` kijken of Cloudflare de Worker heeft gebouwd (Workers Builds) en of hij antwoordt. Nog niet getest met een echte klas op iPads.
 - `docs/OVERDRACHT.md` is op een paar punten verouderd (het noemt nog 250 fouten in de vragencheck, dat is nu 0). Dit overzicht en `CLAUDE.md` zijn leidend.

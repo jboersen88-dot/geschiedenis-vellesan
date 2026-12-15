@@ -133,6 +133,38 @@ export class Geluid {
     r.rail.g.gain.setTargetAtTime(rail ? 0.12 + snel * 0.1 : 0, t, 0.03);
   }
 
+  // ---------------- de lawine: diep gerommel dat harder wordt als hij dichterbij komt
+  lawineStart() {
+    if (!this.effecten) return;
+    const x = this.wakker(); if (!x || this.law) return;
+    const laag = x.createBufferSource(); laag.buffer = this.ruis; laag.loop = true;
+    const f = x.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = 130; f.Q.value = 0.9;
+    const g = x.createGain(); g.gain.value = 0;
+    laag.connect(f); f.connect(g); g.connect(this.fxUit); laag.start(0, Math.random() * 1.5);
+    // een hogere laag, zodat je het ook op een iPad-luidspreker hoort
+    const hoog = x.createBufferSource(); hoog.buffer = this.ruis; hoog.loop = true;
+    const f2 = x.createBiquadFilter(); f2.type = 'bandpass'; f2.frequency.value = 520; f2.Q.value = 0.55;
+    const g2 = x.createGain(); g2.gain.value = 0;
+    hoog.connect(f2); f2.connect(g2); g2.connect(this.fxUit); hoog.start(0, Math.random() * 1.5);
+    this.law = { laag, f, g, hoog, f2, g2 };
+  }
+  lawineZet(nabij) {
+    if (!this.law || !this.ctx) return;
+    const t = this.ctx.currentTime, L = this.law;
+    L.g.gain.setTargetAtTime(0.16 + nabij * 0.6, t, 0.2);
+    L.f.frequency.setTargetAtTime(100 + nabij * 140, t, 0.25);
+    L.g2.gain.setTargetAtTime(0.012 + nabij * nabij * 0.1, t, 0.2);
+  }
+  lawineStop() {
+    if (!this.law || !this.ctx) return;
+    const t = this.ctx.currentTime, L = this.law;
+    L.g.gain.cancelScheduledValues(t); L.g.gain.setTargetAtTime(0, t, 0.25);
+    L.g2.gain.cancelScheduledValues(t); L.g2.gain.setTargetAtTime(0, t, 0.25);
+    try { L.laag.stop(t + 1.2); L.hoog.stop(t + 1.2); } catch (e) { /* */ }
+    this.law = null;
+  }
+  kraak() { this.ruisStoot(0.7, 0.6, 'lowpass', 600, 0.8, 80); this.piep(90, 0.45, 'sawtooth', 0.05, 45); }
+
   // ---------------- muziek
   noot(t, f, duur, soort, vol, filt, glijNaar) {
     const x = this.ctx, o = x.createOscillator(), g = x.createGain();
