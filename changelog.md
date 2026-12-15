@@ -22,6 +22,10 @@ Getest: axecheck op 0 (40 combinaties van pagina, breedte en thema), vragencheck
 
 Voor Joost om te controleren: of het koraal er nog goed uitziet (iets donkerder), en of je de donkere tekst op de koraal knoppen in de donkere modus mooi vindt.
 
+## 2026-12-15 · Economie 4 mavo H3 "We gaan voor winst": eigen fotobeelden uit Gemini
+
+Negen AI-illustraties (Nano Banana 3, vaste promptstijl) in `economie/img/foto/j4h3/`: winst (hero: ondernemer achter de toonbank van een drukke koffiebar), kosten (bakker met rekeningen, map "Kosten"), kostprijs (meubelmaker met label "Verkoopprijs"), omzet (rij in de bakkerij, bordje "Omzet"), productie (één technicus bij een volautomatische lijn), markt (zaterdagmarkt), prijs (bord "Aanbieding" in de supermarkt), macht (klein winkeltje naast een megawinkel) en toezicht (inspecteurs met een rapport "Eerlijke concurrentie"). `foto:1` in RIJK; oefentoets-hero `j4h3/winst`. Getest: hoofdstukpagina en paragraaf 3.4, alle beelden laden.
+
 ## 2026-12-15 · Skills: elke sessie die aan de site bouwt gebruikt de design-skills
 
 Joost: "zorg ervoor dat als er iets gebouwd wordt voor de website, altijd deze skills en de overige skills die ik heb worden gebruikt."
