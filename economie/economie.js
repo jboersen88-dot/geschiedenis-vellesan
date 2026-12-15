@@ -209,7 +209,16 @@ var SE={"jaar-4/se-h1-h2-h8":{nr:1,noem:"H1 en H2",nrKort:"H1-2",naam:"Hoofdstuk
   pta:{vorm:"Schriftelijk",weging:"7,5%",periode:"Periode 2",duur:"50 minuten",herkans:1,stof:["Hoofdstuk 5: Is er werk voor jou?","Hoofdstuk 6: Productie en markt"]},
   intro:"Dit schoolexamen gaat over arbeid en productie: hoofdstuk 5 en 6. Leer eerst per hoofdstuk, oefen daarna en maak als laatste het oefen-SE.",
   delen:["jaar-3/mavo/hoofdstuk-5-werkt-dat-zo","jaar-3/mavo/hoofdstuk-6-productie-en-markt"],
-  toets:["j3se56/toets.html","Oefen-SE","Eén toets over beide hoofdstukken, met klok. Meerkeuze en rekenen kijkt de site na."],
+  toets:["j3se56/toets.html?van=se","Oefen-SE","Eén toets over beide hoofdstukken, met klok. Meerkeuze en rekenen kijkt de site na."],
+  /* keuze in het Oefenlab zoals bij SE 2 van 4 mavo (15 dec 2026): per hoofdstuk de oefentoets en de toets op maat uit de vragenbank, of allebei samen */
+  kies:{sleutel:"eco-j3se56-keuze-v1",bank:"j3se56/toets.html?van=se",
+    start:{rek:"j3se56/toets.html?van=se#maat&soort=rek&s=1&n=1",theorie:"j3se56/toets.html?van=se#maat&soort=theorie&s=1&n=1"},
+    h:[{soort:"Werk en loon",tx:"Loon, ondernemingen, de arbeidsmarkt en werkloosheid. Oefen met kaartjes, quiz, sommen en toetsen.",
+       toets:"Een kant-en-klare oefentoets over hoofdstuk 5. Je ziet daarna wat je nog moet oefenen.",
+       maat:"Kies zelf de onderwerpen van hoofdstuk 5 en het niveau: 1, 2 of 3 sterren."},
+      {soort:"Produceren en markt",tx:"Productie, winst, de markt en de kosten van een bedrijf. Veel sommen: oefen ze met de rekentrainer en de toets op maat.",
+       toets:"Een kant-en-klare oefentoets over hoofdstuk 6. Je ziet daarna wat je nog moet oefenen.",
+       maat:"Kies zelf de onderwerpen van hoofdstuk 6 en het niveau: 1, 2 of 3 sterren."}]},
   extra:[["https://drive.google.com/file/d/1-BKaRXhjs3JvOoLsVkwQLMLEIpU9M3Dz/view","Oefentoets hoofdstuk 5 op papier","De oefentoets uit de les.",""],
     ["https://drive.google.com/file/d/1W6wxtmSujC5hWigu-W7rYzpNB8XZt-0X/view","Nakijkblad oefentoets hoofdstuk 5","Kijk je oefentoets zelf na.",""]],beeld:"Beelden: gemaakt voor deze site"},
   "jaar-3/mavo/se4-h7-h8":{nr:"3.22",naam:"Hoofdstuk 7 en 8",kort:"Ontwikkelingslanden en internationale handel",kop:["SE 3.22: hoofdstuk 7 ","en 8"],hero:"j4h7/handel-h",
@@ -844,7 +853,7 @@ function seKiesStand(k,D){var st={h:D[0].c.map,soort:"rek"};
 /* de drie stappen bij "samen" als genummerde tegels: de links van stap 1 en 2 volgen de keuze rekenen (rek) of theorie */
 function seKiesDrie(s,D,v){var k=s.kies,t=s.toets||[k.bank,"Oefen-SE"],nrs=D.map(function(d){return d.nr;}),wat=v==="theorie"?"Theorie":"Rekenen",
     teg=function(nr,href,chip,cls,kop,tx){return '<a href="'+esc(href)+'"><b>'+nr+'</b><span class="rk-chip'+cls+'">'+chip+'</span><h3>'+kop+'</h3><p>'+tx+'</p><span class="arr" aria-hidden="true">→</span></a>';};
-  return teg(1,k.start[v],wat,'','Starttoets','Eén vraag per onderwerp, ongeveer 35 minuten. Daarna zie je wat je nog moet oefenen.')
+  return teg(1,k.start[v],wat,'','Starttoets','Eén vraag per onderwerp. Daarna zie je wat je nog moet oefenen.')
     +teg(2,k.bank+'#maat&soort='+v,wat,'','Toets op maat','Kies zelf je onderwerpen en het niveau: 1, 2 of 3 sterren.')
     +teg(3,t[0],'Rekenen en theorie',' alle',esc(t[1]),'Een hele toets over hoofdstuk '+nrs.slice(0,-1).join(", ")+' en '+nrs[nrs.length-1]+', met klok.');}
 function seKies(s,D){var k=s.kies,N=D.length,st=seKiesStand(k,D),aan=st.h==="samen"?N:Math.max(0,D.map(function(d){return d.c.map;}).indexOf(st.h)),TEL=["","één","twee","drie","vier","vijf","zes","zeven","acht"],
