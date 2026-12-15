@@ -4,15 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Poederrit 3D · snowboarden en je stof herhalen</title>
-<meta name="description" content="Poederrit 3D: snowboard een echte berg af, doe tricks, pak munten en herhaal je stof: na elke minuut snowboarden een paar vragen.">
+<meta name="description" content="Poederrit 3D: snowboard een echte berg af, doe tricks, pak munten en klokjes en herhaal je stof: rijd onderweg door de poort Goed of Fout.">
 <meta name="theme-color" content="#1f5f4e">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <noscript><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"></noscript>
 <link rel="stylesheet" href="../spel.css?v=20261215a">
-<link rel="stylesheet" href="nieuw.css?v=20261215a">
-<link rel="modulepreload" href="js/motor.js">
+<link rel="stylesheet" href="nieuw.css?v=20261215b">
+<link rel="modulepreload" href="js/motor.js?v=20261215b">
 </head>
 <body>
 
@@ -36,8 +36,11 @@
     <div class="hud-combo" id="hCombo" hidden>combo ×<span id="hComboN">2</span></div>
   </div>
   <div class="hud-midden">
-    <div class="energie" role="progressbar" aria-label="Energie" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100" id="hEnergie"><i id="hEnergieBalk"></i></div>
-    <small><span class="smal-weg">energie · </span><span id="hHut">berghut</span></small>
+    <div class="tijd" id="hTijdDoos" role="timer" aria-label="Tijd over">
+      <svg class="tijd-icoon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="13.5" r="7.6" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M12 13.5V9.2M9.6 2.8h4.8M12 3v2.6M18.2 6.4l1.5-1.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+      <span id="hTijd">1:30</span>
+    </div>
+    <span id="hTijdPlus" class="tijd-plus" aria-hidden="true"></span>
   </div>
   <div class="hud-rechts">
     <div class="hud-munt"><span class="munt-icoon" aria-hidden="true"></span><span id="hMunt">0</span></div>
@@ -46,6 +49,12 @@
     <button type="button" class="rond" id="bPauze" aria-label="Pauze">
       <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="5" y="4" width="5" height="16" rx="1.5" fill="currentColor"/><rect x="14" y="4" width="5" height="16" rx="1.5" fill="currentColor"/></svg>
     </button>
+  </div>
+  <div id="poortKaart" class="poort-kaart" aria-live="polite" hidden>
+    <p class="pk-kop" id="pkKop">Goed of fout?</p>
+    <p class="pk-vraag" id="pkVraag"></p>
+    <p class="pk-antw"><span class="pk-pijl" aria-hidden="true">→</span><span id="pkAntw"></span></p>
+    <p class="pk-hint" id="pkHint">Rijd door de poort <b class="pk-goed">✓ Goed</b> of <b class="pk-fout">✗ Fout</b></p>
   </div>
   <div id="trick" aria-hidden="true"></div>
   <div id="tip" role="status"></div>
@@ -83,7 +92,7 @@
     <a class="terug" href="../../index.html" data-terug data-terug-tx="← Terug naar de les">← Terug naar de lessite</a>
     <p class="boven">Snowboardgame <span class="nieuw-label">3D</span></p>
     <h1>Poederrit</h1>
-    <p class="intro">Rijd een echte berg af. Doe tricks. Na elke minuut krijg je een paar vragen.</p>
+    <p class="intro">Rijd een echte berg af. Doe tricks. Kies onderweg de poort Goed of Fout.</p>
     <h2 class="klein">Kies je stof</h2>
     <div id="stofLijst" class="stoflijst"></div>
     <p id="stofFout" class="melding" hidden></p>
@@ -126,7 +135,8 @@
         <li>Land op een rail, box of de kabel van de skilift en glij. Rijd je recht op een box af, dan spring je er vanzelf op. <b>Links/Rechts</b> wisselt, <b>Indy</b> en <b>Method</b> zijn nose en tail press.</li>
         <li><b>Flip</b> op de grond: butter. Je combo blijft dan staan.</li>
         <li>Land je na een 180, dan rijd je <b>switch</b> (andersom). Tricks tellen dan extra.</li>
-        <li>Je <b>energie</b> loopt leeg. Munten, de berghut en goede antwoorden vullen haar bij. Bomen en rotsen raken kost energie.</li>
+        <li><b>Vragen</b>: onderweg zie je bovenin een vraag met een antwoord. Klopt het antwoord? Rijd door de groene poort <b>Goed</b>. Klopt het niet? Rijd door de rode poort <b>Fout</b>. Een vraag die fout gaat, komt later terug.</li>
+        <li>Je <b>tijd</b> loopt af. Pak de klokjes op de piste: elk klokje geeft extra tijd. Een goed antwoord geeft ook extra tijd. Vallen kost tijd.</li>
       </ul>
     </div>
     <div id="pTricks" role="tabpanel" aria-labelledby="tabTricks" hidden>
@@ -149,7 +159,7 @@
     <div class="schakels">
       <label class="schakel"><input type="checkbox" id="sMuziek"> Muziek</label>
       <label class="schakel"><input type="checkbox" id="sGeluid"> Geluidjes</label>
-      <label class="schakel"><input type="checkbox" id="sVragen"> Vragen na elke minuut</label>
+      <label class="schakel"><input type="checkbox" id="sVragen"> Vragen onderweg</label>
     </div>
     <p class="oud"><a href="../index.html" id="oudStart">Gaat het haperen? Speel de gewone versie</a></p>
   </div>
@@ -193,6 +203,14 @@
     <ul id="eOpdr" class="opdr"></ul>
     <button type="button" class="groot" id="bOpnieuw">Nog een rit<kbd class="toets licht">Enter</kbd></button>
     <button type="button" class="tweede" id="bNaarStart">Terug naar de start</button>
+    <button type="button" class="tweede" id="bCode" aria-expanded="false" aria-controls="codeDoos">Mijn voortgangscode</button>
+    <div id="codeDoos" class="codedoos" hidden>
+      <p>Lever deze code in bij je docent. Er staat geen naam in: alleen hoe lang je vandaag reed en hoeveel vragen goed waren.</p>
+      <label for="codeTekst" class="vh">Jouw voortgangscode</label>
+      <textarea id="codeTekst" rows="2" readonly></textarea>
+      <button type="button" class="groot klein" id="bKopieer">Kopieer de code</button>
+      <p id="codeMelding" class="codemelding" role="status"></p>
+    </div>
     <div id="eFoutBlok" hidden>
       <h2 class="klein">Nog even oefenen</h2>
       <ul id="eFout" class="foutlijst"></ul>
@@ -202,7 +220,7 @@
 
 <noscript><p style="padding:24px;font-family:sans-serif">Dit spel heeft JavaScript nodig.</p></noscript>
 <script src="../vragen/sets.js?v=20261215a"></script>
-<script type="module" src="js/spel.js?v=20261215a"></script>
+<script type="module" src="js/spel.js?v=20261215b"></script>
 <script nomodule>document.getElementById('laden').querySelector('h2').textContent='Deze versie werkt niet in deze browser';document.getElementById('oudLink').hidden=false;</script>
 <script src="../../terug.js"></script>
 </body>

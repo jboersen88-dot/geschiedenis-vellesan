@@ -43,3 +43,49 @@ h1[tabindex="-1"]:focus,h2[tabindex="-1"]:focus{outline:none}
   #tip{top:calc(env(safe-area-inset-top,0px) + 74px);bottom:auto;max-width:86vw}
   #trick{top:27%}
 }
+
+/* tijd: loopt af, klokjes en goede antwoorden geven er tijd bij */
+.tijd{display:inline-flex;align-items:center;gap:7px;padding:6px 14px 6px 11px;border-radius:99px;background:rgba(14,36,32,.5);color:#fff;box-shadow:0 2px 12px rgba(10,30,40,.18);backdrop-filter:blur(10px) saturate(1.3);-webkit-backdrop-filter:blur(10px) saturate(1.3);transition:background-color .3s ease}
+.tijd-icoon{flex:none;color:#8fe6d3}
+#hTijd{font-family:var(--kop);font-weight:900;font-size:24px;line-height:1;font-variant-numeric:tabular-nums;min-width:2.55em;text-align:left}
+.tijd.laag{background:rgba(176,38,46,.8)}
+.tijd.laag .tijd-icoon{color:#fff}
+.tijd.erbij{background:rgba(24,128,96,.86)}
+@media (prefers-reduced-motion:no-preference){.tijd.laag{animation:tik 1s ease-in-out infinite}}
+@keyframes tik{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+.tijd-plus{position:absolute;left:50%;top:100%;margin-top:6px;transform:translateX(-50%);font-weight:800;font-size:17px;color:#fff;text-shadow:0 1px 3px rgba(10,30,40,.7);opacity:0;white-space:nowrap;pointer-events:none}
+.tijd-plus.min{color:#ffd9da}
+.tijd-plus.zie{animation:plus 1.2s ease-out both}
+@keyframes plus{0%{opacity:0;transform:translate(-50%,6px)}15%{opacity:1;transform:translate(-50%,0)}75%{opacity:1}100%{opacity:0;transform:translate(-50%,-10px)}}
+@media (prefers-reduced-motion:reduce){.tijd-plus.zie{animation:plusRustig 1.2s linear both}}
+@keyframes plusRustig{0%,80%{opacity:1}100%{opacity:0}}
+
+/* goed-of-fout: de vraag bovenin, de poorten staan op de piste */
+.poort-kaart{position:absolute;left:50%;top:calc(max(12px,env(safe-area-inset-top)) + 60px);transform:translateX(-50%);width:min(92vw,560px);padding:12px 16px 13px;border-radius:18px;background:rgba(14,36,32,.66);color:#fff;box-shadow:0 8px 30px rgba(10,30,40,.25);backdrop-filter:blur(12px) saturate(1.3);-webkit-backdrop-filter:blur(12px) saturate(1.3);text-align:left;transition:background-color .25s ease}
+.poort-kaart[hidden]{display:none}
+.pk-kop{margin:0 0 4px;font-size:12px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:#8fe6d3}
+.pk-vraag{margin:0;font-size:18px;line-height:1.3;font-weight:700}
+.pk-antw{display:flex;gap:8px;margin:8px 0 0;padding:8px 12px;border-radius:12px;background:rgba(255,255,255,.14);font-size:18px;line-height:1.3;font-weight:600}
+.poort-kaart.doorhaal #pkAntw{text-decoration:line-through;text-decoration-thickness:2px;text-decoration-color:rgba(255,255,255,.85)}
+.pk-pijl{flex:none;color:#8fe6d3;font-weight:800}
+.pk-hint{margin:8px 0 0;font-size:14px;line-height:1.35;color:rgba(255,255,255,.88)}
+.pk-goed{color:#86e8b4}
+.pk-fout{color:#ffb3b7}
+.poort-kaart.goed{background:rgba(22,112,74,.86)}
+.poort-kaart.fout{background:rgba(160,38,46,.84)}
+.poort-kaart.goed .pk-kop,.poort-kaart.fout .pk-kop{color:#fff}
+@media (prefers-reduced-motion:no-preference){.poort-kaart.zie{animation:pkIn .35s cubic-bezier(.2,.8,.2,1) both}}
+@keyframes pkIn{from{opacity:0;transform:translate(-50%,-8px)}to{opacity:1;transform:translate(-50%,0)}}
+#hud.met-vraag #trick{top:47%}
+#hud.met-vraag #tip{opacity:0}
+@media (max-width:600px){.pk-vraag,.pk-antw{font-size:16px}.pk-hint{font-size:13px}.poort-kaart{padding:10px 13px 11px}#hud.met-vraag .hud-combo{visibility:hidden}}
+@media (max-height:520px){.poort-kaart{top:calc(max(8px,env(safe-area-inset-top)) + 52px);padding:8px 12px 9px}.pk-hint{display:none}}
+
+/* voortgangscode op het eindscherm */
+.codedoos{margin-top:10px;padding:14px;border-radius:16px;border:1.5px solid var(--lijn);text-align:left}
+.codedoos p{margin:0 0 10px;font-size:14px;line-height:1.45;color:var(--zacht)}
+.codedoos textarea{display:block;width:100%;font:700 15px/1.4 ui-monospace,Menlo,Consolas,monospace;padding:10px;border-radius:12px;border:1.5px solid var(--lijn);background:var(--vlak);color:var(--tekst);resize:none}
+.groot.klein{min-height:48px;font-size:16px;margin-top:10px}
+.codemelding{margin:8px 0 0!important;font-weight:700;color:var(--goed)!important}
+.codemelding:empty{display:none}
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}

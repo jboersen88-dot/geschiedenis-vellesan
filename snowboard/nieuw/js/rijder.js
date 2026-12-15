@@ -5,7 +5,7 @@
 import {
   Group, Mesh, CapsuleGeometry, SphereGeometry, BoxGeometry, CylinderGeometry, ExtrudeGeometry, Shape,
   MeshStandardMaterial, MeshPhysicalMaterial, CanvasTexture, SRGBColorSpace, Vector3, Quaternion, Color, MathUtils
-} from './motor.js';
+} from './motor.js?v=20261215b';
 
 export const STANDAARD_UITRUSTING = {
   jas: '#ff6f61', jasAccent: '#ffd166', broek: '#24324a', helm: '#f4f6fb', bril: 'oranje', handschoen: '#1d2433',
