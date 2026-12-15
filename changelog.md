@@ -1,3 +1,10 @@
+## 2026-12-15 · 4 mavo H1: vragenbank, toets op maat en oefentoetsen van 1, 2 en 3 sterren
+
+- **Vragenbank** `economie/j4h1/vragenbank.json` (204 vragen, 17 onderwerpen die met "i" beginnen), bron `economie/j4h1/bron/vragen.py` met `bankhulp.py`. Inhoud: de 150 quizvragen van de oefenomgeving (`lesapp.json`) per onderwerp ingedeeld, plus nieuw geschreven opgaven: goed of fout, indelen, uitlegvragen en rekenopgaven (bruto/netto/besteedbaar, groeifactor, Lorenzcurve, BBP per inwoner, procenten, indexcijfers, koopkracht, cpi). Alle getallen rekent het script uit; andere situaties en getallen dan oefentoets A.
+- **Sterrentoetsen** t2, t3 en t4 (33, 36 en 40 punten) naast oefentoets A; toets op maat onder `toets.html#maat`; kaart in de oefenomgeving.
+- **Getest**: vragencheck, linkcheck en a11ycheck op 0; in de browser de 3-ster toets ingeleverd met "Waar sta je?" (820 px, donker) en de toets op maat (375 px), geen horizontaal scrollen. **Niet getest**: het nakijken door de AI van de nieuwe uitleg- en rekenvragen.
+- **Docent controleren**: de nieuwe opgaven en modelantwoorden.
+
 ## 2026-12-15 · 3 mavo H7: oefentoetsen van 1, 2 en 3 sterren uit de vragenbank
 
 - De vragenbank van H7 (jaar 3) die vandaag op main kwam, maakt nu ook `bron/sterren.json` (één regel in `j3h7/bron/vragen.py`: `sterren=`). In `toetsen.py` staan de sterrentoetsen als t2, t3 en t4 (18, 28 en 32 punten) naast oefentoets A (t1). De inhoud van `vragenbank.json` is verder niet veranderd (gecontroleerd: alleen `tk`).
