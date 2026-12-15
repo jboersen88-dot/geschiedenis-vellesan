@@ -6,12 +6,12 @@ window.RONDLEIDING = {
   basisUrl: "https://jboersen88-dot.github.io/geschiedenis-vellesan/rondleiding/",
   qrVerplicht: true,
   titel: "Missie Vellesan",
-  // Startfilm. "staand" voor iPad en telefoon (1080x1920), "breed" (drieluik, 2560x1440) voor laptop en digibord.
+  // Startfilm. "staand" voor telefoon en iPad (1080x1920), "breed" (drieluik, 2560x1440) voor laptop en digibord.
   intro: { clip: "media/start-staand.mp4", poster: "media/start-staand.jpg",
            clipBreed: "media/start-breed.mp4", posterBreed: "media/start-breed.jpg" },
   voiceover: "voiceover/",            // map met <id>.mp3 van de vertelstem (mag leeg zijn)
   kluis: { code: "1926", hint: "Het is het jaar waarin het oude gebouw is gebouwd." },
-  // Pijlen in de radar (heads-up display). De iPad weet waar je bent door de laatst gescande poster
+  // Pijlen in de radar (heads-up display). Het apparaat weet waar je bent door de laatst gescande poster
   // en kijkt met het kompas welke kant je op kijkt. "draai" = de kompasrichting (graden) van "boven"
   // op de plattegrond. Instellen: open de rondleiding met ?ijk=1, ga bij een poster staan, richt op een plek.
   // "assen" = hoe de schuine plattegrond loopt (richting van de lange gang en van de aula, in beeldpunten).
@@ -36,10 +36,10 @@ window.RONDLEIDING = {
     {
       id: "s01", kort: "Receptie", item: ["🪪", "Schoolpas"], code: "ZON", naam: "Ingang en receptie", sub: "Hier begint je missie", etage: 0, x: 35, y: 74,
       clip: "media/s01.mp4", poster: "media/s01.jpg",
-      uitleg: "Je komt binnen door de glazen schuifdeuren. Bij de receptie zitten de conciërges. Ben je ziek of te laat? Dan meld je je hier.",
+      uitleg: "Je komt binnen door de glazen schuifdeuren. Hier zit de administratie.",
       loop: "Start bij de hoofdingang. Loop door de schuifdeuren naar de receptie.",
       opdrachten: [
-        { type: "mc", vraag: "Waar meld je je als je te laat bent?", opties: ["Bij de receptie", "In de aula", "Bij de kluisjes", "In de bibliotheek"], goed: 0, uitleg: "Precies. De conciërges helpen je verder." }
+        { type: "mc", vraag: "Wat zit er bij de ingang?", opties: ["De administratie", "De aula", "De tekenzolder", "De bibliotheek"], goed: 0, uitleg: "Klopt! Bij de ingang zit de administratie." }
       ]
     },
     {
@@ -60,7 +60,7 @@ window.RONDLEIDING = {
         { type: "kluis", vraag: "Kraak het kluisje! Los drie raadsels op. Elk antwoord is één cijfer.",
           raadsels: [
             { v: "Hoeveel etages heeft dit gebouw?", a: 3 },
-            { v: "Hoeveel geheime cijfers zoek je voor de grote kluis?", a: 4 },
+            { v: "Hoeveel cijfers zoek je voor de grote kluis?", a: 4 },
             { v: "Het oude gebouw is van 1926. Wat is het laatste cijfer?", a: 6 }
           ] }
       ]
@@ -68,14 +68,14 @@ window.RONDLEIDING = {
     {
       id: "s04", kort: "Aula", item: ["🎹", "Bladmuziek"], code: "MAAN", naam: "De aula", sub: "Eten, muziek en dans", etage: 0, x: 16, y: 59, cijfer: 1,
       clip: "media/s04.mp4", poster: "media/s04.jpg",
-      uitleg: "In de aula eet en drink je in de pauze. Er staat een gele piano. Ook dans en muziek gebruiken deze ruimte.",
+      uitleg: "In de aula eet en drink je in de pauze. Er staat een piano. Dans en muziek gebruiken deze ruimte ook.",
       loop: "Loop langs de kluisjes naar de grote ruimte met de lange tafels.",
       opdrachten: [
         { type: "piano", vraag: "Speel de melodie na op de piano. Luister goed en tik dezelfde toetsen." }
       ]
     },
     {
-      id: "s05", kort: "Eten en drinken", item: ["🥤", "Drinkfles"], code: "TAART", naam: "Eten en drinken", sub: "Even pauze", etage: 0, x: 33, y: 42,
+      id: "s05", kort: "Eten en drinken", item: ["🥤", "Drinkfles"], code: "TAART", uit: true, naam: "Eten en drinken", sub: "Even pauze", etage: 0, x: 33, y: 42,
       clip: "media/s05.mp4", poster: "media/s05.jpg",
       uitleg: "Hier staan twee automaten: één voor drinken en één voor snacks. Je mag ook je eigen lunch meenemen.",
       loop: "Loop vanuit de aula terug richting de hal. Je komt langs de automaten.",
@@ -99,8 +99,8 @@ window.RONDLEIDING = {
       loop: "Loop vanuit de hal verder het oude gebouw in, naar de rode deuren.",
       opdrachten: [
         { type: "koppel", vraag: "Wie helpt je? Koppel elk probleem aan de goede persoon.",
-          links: ["Je bent ziek en blijft thuis", "Je hebt ruzie in de klas", "Je wilt iets vragen over je klas", "Wie is de baas van de school?"],
-          rechts: ["Receptie", "Leerlingcoördinator", "Mentor", "Rector"] }
+          links: ["Je wilt hulp bij je huiswerk", "Je hebt ruzie in de klas", "Je wilt iets vragen over je klas", "Wie is de baas van de school?"],
+          rechts: ["Huiswerkklas", "Leerlingcoördinator", "Mentor", "Rector"] }
       ]
     },
     {
@@ -129,7 +129,7 @@ window.RONDLEIDING = {
       uitleg: "In B06 en B07 krijg je natuurkunde en scheikunde. Daar doe je zelf proefjes. In de gang staan glazen kasten met spullen om te bekijken.",
       loop: "Loop vanaf de biologie de hoek om, langs de glazen kasten.",
       opdrachten: [
-        { type: "lab", vraag: "Maak je eigen bruisbal! Doe de stoffen in de kolf en schud de iPad." }
+        { type: "lab", vraag: "Maak je eigen bruisbal! Doe de stoffen in de kolf en schud je apparaat." }
       ]
     },
     {
@@ -138,7 +138,7 @@ window.RONDLEIDING = {
       uitleg: "Dit is de begane grond van het nieuwe gebouw. In B08 en B09 krijg je wiskunde. Door de grote ramen kijk je op de binnentuin.",
       loop: "Loop naar het nieuwe gebouw aan de andere kant van de binnentuin.",
       opdrachten: [
-        { type: "getal", vraag: "Wiskunde-uitdaging: raad het geheime getal tussen 1 en 50. Je krijgt hints!" }
+        { type: "getal", vraag: "Wiskunde-uitdaging: raad het getal tussen 1 en 50. Je krijgt hints!" }
       ]
     },
     {
@@ -163,7 +163,7 @@ window.RONDLEIDING = {
       ]
     },
     {
-      id: "s18", kort: "B19 tot B21", item: ["💡", "Lampje"], code: "VONK", naam: "B19, B20 en B21", sub: "Natuurkunde en Nederlands", etage: 1, x: 62, y: 13,
+      id: "s18", kort: "B19 tot B21", item: ["💡", "Lampje"], code: "VONK", uit: true, naam: "B19, B20 en B21", sub: "Natuurkunde en Nederlands", etage: 1, x: 62, y: 13,
       clip: "media/s18.mp4", poster: "media/s18.jpg",
       uitleg: "In B19 krijg je natuurkunde en scheikunde. Daar laat de docent proefjes zien. In B20 en B21 krijg je Nederlands.",
       loop: "Loop op de eerste etage door de gang van het oude gebouw tot het einde.",
@@ -174,7 +174,7 @@ window.RONDLEIDING = {
     {
       id: "s11", kort: "Computerlokaal", item: ["💻", "Laptop"], code: "KAT", naam: "Het computerlokaal", sub: "Toetsen op de computer", etage: 1, x: 32, y: 41,
       clip: "media/s11.mp4", poster: "media/s11.jpg",
-      uitleg: "Hier staan rijen computers met blauwe schotten ertussen. Je gebruikt ze voor lessen en voor toetsen op de computer.",
+      uitleg: "Hier staan rijen computers met blauwe schotten ertussen. Je gebruikt ze voor lessen en voor toetsen op de computer. Hier krijg je ook informatiekunde.",
       loop: "Blijf op de eerste etage en loop naar het computerlokaal.",
       opdrachten: [
         { type: "typen", vraag: "Typ-race! Typ de woorden zo snel als je kunt.", woorden: ["school", "kluisje", "aula", "rooster", "pauze", "mentor", "lokaal", "huiswerk"] }
@@ -224,7 +224,7 @@ window.RONDLEIDING = {
     { type: "goedfout", vraag: "Hoeveel weet jij al van de school?", seconden: 45, aantal: 8, zinnen: [
       ["Elke leerling krijgt een eigen kluisje.", true],
       ["Je jas neem je mee het lokaal in.", false],
-      ["Ben je ziek? Dan meld je je bij de receptie.", true],
+      ["Bij de ingang zit de administratie.", true],
       ["Je blijft de hele dag in hetzelfde lokaal.", false],
       ["In de aula eet en drink je in de pauze.", true],
       ["Bij natuurkunde en scheikunde doe je zelf proefjes.", true],
@@ -245,11 +245,13 @@ window.RONDLEIDING = {
       ["Je bekijkt een echt skelet.", 0], ["Je zegt hallo in het Frans.", 1], ["Je werkt aan een ezel.", 2],
       ["De stoelen lopen omhoog, net als in een theater.", 0], ["Je leert Duitse woorden.", 1], ["Je lokaal ligt onder het dak.", 2]
     ] },
-    { type: "winkel", vraag: "Economie: run je eigen kraampje. Hoeveel vraag jij voor een koek?", seconden: 30, waar: ["🍪", "koek"] }
+    { type: "winkel", vraag: "Economie: run je eigen kraampje. Hoeveel vraag jij voor een koek?", seconden: 30, waar: ["🍪", "koek"] },
+    // Uit stop s18 (die staat uit, de film was dezelfde als s10). Achteraan gezet, zodat de opgeslagen voortgang klopt.
+    { type: "stroom", vraag: "Natuurkunde: maak de stroomkring dicht, zodat het lampje gaat branden." }
   ],
   bonus: [
-    { id: "b1", code: "RAKET", naam: "De grote trap", clip: "media/b1.mp4", poster: "media/b1.jpg", uitleg: "De monumentale trap uit 1926. Let op de koperen leuning en de zwarte stenen treden." },
-    { id: "b2", code: "DONUT", naam: "De toren", clip: "media/b2.mp4", poster: "media/b2.jpg", uitleg: "Het trappenhuis in de toren. Kijk omhoog: het plafond heeft acht kanten." },
-    { id: "b3", code: "BRUG", naam: "Van oud naar nieuw", clip: "media/b3.mp4", poster: "media/b3.jpg", uitleg: "Hier gaat het oude gebouw over in de nieuwbouw. Kijk naar de vloer: eerst tegels, daarna glad en grijs." }
+    { id: "b1", uit: true, code: "RAKET", naam: "De grote trap", clip: "media/b1.mp4", poster: "media/b1.jpg", uitleg: "De monumentale trap uit 1926. Let op de koperen leuning en de zwarte stenen treden." },
+    { id: "b2", uit: true, code: "DONUT", naam: "De toren", clip: "media/b2.mp4", poster: "media/b2.jpg", uitleg: "Het trappenhuis in de toren. Kijk omhoog: het plafond heeft acht kanten." },
+    { id: "b3", uit: true, code: "BRUG", naam: "Van oud naar nieuw", clip: "media/b3.mp4", poster: "media/b3.jpg", uitleg: "Hier gaat het oude gebouw over in de nieuwbouw. Kijk naar de vloer: eerst tegels, daarna glad en grijs." }
   ]
 };

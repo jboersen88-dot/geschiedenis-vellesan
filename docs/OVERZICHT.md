@@ -129,7 +129,7 @@ Alle andere hoofdstukken (jaar 2 H3 tot en met H6, jaar 3 mavo H3 tot en met H8,
 
 ### 4.3 Open dag
 
-`rondleiding/` is "Missie Vellesan", een losse app voor groep 7 en 8 op iPads: 19 stops op een 3D-plattegrond die je met je vingers kunt draaien, kantelen en inzoomen (`js/map3d.js`), per stop een filmpje (met kijk-rond-modus), uitleg en één kort spelletje. De missies gaan open door de QR-poster op die plek te scannen. Daarnaast is er een speelhal met vijf snelle spelletjes die overal werken (waaronder "Het winkeltje" voor economie). Kinderen verzamelen spullen voor hun kluisje; na 8 gespeelde spelletjes (`prijs.aantal`) mogen ze de grote kluis kraken en winnen ze een prijs. Inhoud in `rondleiding/data/stops.js`, kern in `rondleiding/js/quest.js`, games in `rondleiding/js/games-a.js`, `games-b.js` en `games-c.js` (contract `rondleiding/GAMES.md`, uitleg `rondleiding/SCHEMA.md`), posters maken met `rondleiding/tools/maak-qr.js`.
+`rondleiding/` is "Missie Vellesan", een losse app voor groep 7 en 8, op de eigen telefoon van het gezin of een iPad van school. De kinderen zijn "onderzoeker". 17 stops op een 3D-plattegrond die je met je vingers kunt draaien, kantelen en inzoomen (`js/map3d.js`), per stop een filmpje (met kijk-rond-modus), uitleg en één kort spelletje dat pas na het filmpje begint. De missies gaan open door de QR-poster op die plek te scannen; wie meteen een poster scant, kiest eerst wie hij is en gaat dan naar die plek. Een stop of geheim filmpje met `uit: true` doet niet mee (nu s05, s18 en b1 tot b3); het veld `vandaag` toont wat er op de open dag in dat lokaal gebeurt. Daarnaast is er een speelhal met zes snelle spelletjes die overal werken (waaronder "Het winkeltje" voor economie). Kinderen verzamelen spullen voor hun kluisje; na 8 gespeelde spelletjes (`prijs.aantal`) mogen ze de grote kluis kraken en winnen ze een prijs. Inhoud in `rondleiding/data/stops.js`, kern in `rondleiding/js/quest.js`, games in `rondleiding/js/games-a.js`, `games-b.js` en `games-c.js` (contract `rondleiding/GAMES.md`, uitleg `rondleiding/SCHEMA.md`), posters maken met `rondleiding/tools/maak-qr.js`.
 
 ## 5. De games
 
@@ -383,8 +383,7 @@ Niet van de website: `app cijfercontrole/`, de drie `n8n …`-mappen, `generals/
 
 **Techniek**
 
-- `a11ycheck` meldt nu 1 fout: `rondleiding/qr/posters.html` heeft geen viewport-meta. Dat is een printpagina die `maak-qr.js` maakt. Oplossen in dat script.
 - Nooit getest op een echte iPad met camera. Alles is getest in een nagebootste iPad.
-- Er is geen favicon.
+- De lessite heeft geen favicon (de rondleiding wel, sinds 15 december 2026).
 - Automatische controle bij elke push (GitHub Actions) staat nog niet aan.
 - `docs/OVERDRACHT.md` is op een paar punten verouderd (het noemt nog 250 fouten in de vragencheck, dat is nu 0). Dit overzicht en `CLAUDE.md` zijn leidend.

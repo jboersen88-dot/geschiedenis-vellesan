@@ -1,3 +1,25 @@
+## 2026-12-15 · Missie Vellesan: feedback van de werkgroep werving verwerkt
+
+Feedback van de werkgroep werving (via Joost), met het oog op de testronde van dinsdag 2 februari 2027. Gezinnen gebruiken hun eigen telefoon, iPads blijven reserve.
+- **Onderzoeker in plaats van agent**: alle teksten in de app en de pas. In de stem (welkom en prijs) is het woord "agent" eruit geknipt. De opslag is niet veranderd (sleutel `vellesan-missie-v2`, veld `agent`).
+- **Eerst het filmpje, dan het spel**: na het scannen start het spelletje niet meer vanzelf. Eerst "Bekijk eerst het filmpje"; zijn film en stem klaar, dan komt onder de film de knop "Speel het spelletje". Praat de stem langer dan de film, dan blijft het laatste beeld staan ("Luister nog even. Dan mag je spelen.").
+- **Eigen telefoon**: wie meteen een poster scant met de camera, kiest eerst wie hij is en gaat na de korte uitleg direct naar die plek ("Naar de plek!"). "iPad" in teksten is "je apparaat".
+- **Vizier weg**: het kijkerachtige ding uit de uitlegplaat (`img/ai-briefing.webp`) is weggeretoucheerd, het richtkruis in Kijk rond is weg, de scanner is een afgeronde rechthoek. Bij Getal raden ⭐ in plaats van 🎯.
+- **Minder filmpjes (van 21 naar 18: 17 stops en de startfilm)**: met `uit: true` (omkeerbaar) staan uit: s05 (eten en drinken), de drie geheime filmpjes b1 tot b3 en s18 (B19 tot B21). De film van s18 bleek voor het grootste deel dezelfde als die van s10 (filmpjes 13 en 14 in de feedback). Het stroomkring-spel van s18 staat nu achteraan in de speelhal (6 spelletjes). Nieuwe posters: 17 stuks (`qr/posters.pdf`).
+- **Films**: s06 korter einde (18 naar 15 s), s09 zonder de kasten aan het eind (15 naar 12,5 s), s16 zonder de vloer aan het begin (28 naar 16 s), s10 en s18 lichter gemaakt. Nieuwe posterbeelden. Originelen staan niet in de repo (git-geschiedenis).
+- **Stem**: geknipt in de bestaande opnames, er is niets nieuws ingesproken. s01 zonder de conciërges, s04 zonder "knalgele piano", s15 zonder het uitzicht. Ondertitels (`voiceover/*.txt`) aangepast.
+- **Teksten**: s01: bij de ingang zit de administratie (uitleg, meerkeuzevraag en Goed of fout). De piano in het spel is bruin. s11 noemt informatiekunde. Koppelspel s20: "Je bent ziek" is vervangen door "Je wilt hulp bij je huiswerk" (Huiswerkklas).
+- **Nieuw veld `vandaag`** per stop: kaartje "Vandaag hier" boven de uitleg, voor wat er op de open dag in dat lokaal gebeurt. Nog nergens ingevuld; de secties leveren die zinnen aan.
+- **Vormgeving** (met de regels van de plugin frontend-design): rustiger knoppen, film en knop samen in beeld op een telefoon, label "Een gewone schooldag" op de films, melding met knop "Opnieuw" als een film niet laadt (het spelletje blijft dan beschikbaar), favicon, contrast van de leerlingenpas, geen hoofdletter-labels meer, animaties alleen met `transform` en `opacity`.
+- **Links**: `#/stop/N` en `?stop=N` tellen in de volledige lijst, ook met stops die uit staan, zodat oude links naar dezelfde plek gaan. De app linkt zelf met de id (`#/stop/s06`).
+- **Oudere Safari**: geen lookbehind meer in de ondertitel-code (brak Safari ouder dan 16.4), `vh` naast `dvh`, gewone achtergrond naast `color-mix`.
+
+Getest: TESTVERSLAG
+
+Niet getest: op een echte iPhone of Android-telefoon, scannen met een echte camera, trage wifi in het gebouw.
+
+Controleren door de docent: s01 heet in de naam en de looptekst nog "receptie"; klopt dat? Filmpje 2 (scherm aan) en de binnentuin (s19) moeten opnieuw gefilmd worden. Voor informatiekunde (s11) is een zin nodig van de school; de stem zegt het nog niet.
+
 ## 2026-12-15 · Formulekaart: "Reken mee", het voorbeeld bouwt zich stap voor stap op
 
 Joost gaf een YouTube-filmpje over animeren met AI ("I Gave Claude 7 GitHub Repos", Cash Kali). Twee lessen daaruit toegepast:

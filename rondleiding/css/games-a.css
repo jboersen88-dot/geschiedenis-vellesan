@@ -18,9 +18,9 @@
 
 /* ---- piano ---- */
 .piano-body{width:100%;padding:14px 12px 16px;border-radius:22px;
-  background:linear-gradient(160deg,#ffe066,#f5b800 55%,#e29d00);box-shadow:0 14px 30px rgba(0,0,0,.45),inset 0 2px 0 rgba(255,255,255,.55),inset 0 -4px 0 rgba(120,70,0,.35)}
-.piano-brand{font-weight:800;letter-spacing:.28em;font-size:12px;color:rgba(90,50,0,.7);text-align:center;margin-bottom:10px}
-.piano-keys{display:flex;gap:4px;padding:8px 6px 6px;border-radius:12px;background:#2a1d05}
+  background:linear-gradient(160deg,#a9703c,#7d4a23 55%,#5f3619);box-shadow:0 14px 30px rgba(0,0,0,.45),inset 0 2px 0 rgba(255,255,255,.28),inset 0 -4px 0 rgba(30,15,0,.4)}
+.piano-brand{font-weight:800;letter-spacing:.28em;font-size:12px;color:rgba(255,232,200,.8);text-align:center;margin-bottom:10px}
+.piano-keys{display:flex;gap:4px;padding:8px 6px 6px;border-radius:12px;background:#2b1a0d}
 .piano-key{position:relative;flex:1 1 0;min-width:0;height:170px;border:0;border-radius:4px 4px 12px 12px;padding:0;cursor:pointer;
   background:linear-gradient(#fffdf5,#efe6cf);box-shadow:0 5px 0 #b9a77a,0 8px 10px rgba(0,0,0,.35);transition:transform .12s;touch-action:manipulation;overflow:hidden}
 .piano-key:active{transform:translateY(3px);box-shadow:0 2px 0 #b9a77a}
@@ -146,7 +146,7 @@
 .teken-dot{display:block;border-radius:50%;background:#fff}
 .teken-dot.s{width:8px;height:8px}.teken-dot.b{width:22px;height:22px}
 .teken-frame{width:100%;border-radius:16px;overflow:hidden;background:#fffaf0 repeating-linear-gradient(0deg,transparent 0 31px,rgba(0,0,0,.05) 31px 32px);border:3px solid rgba(255,255,255,.3);box-shadow:0 14px 30px rgba(0,0,0,.5)}
-.teken-canvas{display:block;width:100%;touch-action:none;cursor:crosshair}
+.teken-canvas{display:block;width:100%;touch-action:none;cursor:default}
 .is-solved .teken-frame{box-shadow:0 0 0 3px var(--gd),0 0 30px rgba(52,194,107,.5)}
 
 @media (max-width:420px){
