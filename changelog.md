@@ -22,6 +22,19 @@ Getest: axecheck op 0 (40 combinaties van pagina, breedte en thema), vragencheck
 
 Voor Joost om te controleren: of het koraal er nog goed uitziet (iets donkerder), en of je de donkere tekst op de koraal knoppen in de donkere modus mooi vindt.
 
+## 2026-12-15 · Skills: elke sessie die aan de site bouwt gebruikt de design-skills
+
+Joost: "zorg ervoor dat als er iets gebouwd wordt voor de website, altijd deze skills en de overige skills die ik heb worden gebruikt."
+- **`.claude/skills/`**: Claude Code laadt deze map automatisch in elke sessie in deze repo. Erin:
+  - `lessite-ontwerp`: eigen skill met de stijl van de site en een wegwijzer (welke skill wanneer, in welke volgorde, en dat `CLAUDE.md` voorgaat). Idee uit het filmpje van Create With AI: maak van je ontwerp je eigen skill.
+  - Zeven skills van Meng To (MIT): `no-ai-design-slop`, `audit-ai-design-slop`, `optimize-web-animations`, `animation-systems`, `staggered-word-reveal`, `scroll-scrubbed-word-reveal`, `css-alpha-masking`. Alleen de teksten, geen demo's of scripts.
+  - `README.md` met bron, commit en licentie per skill, en wat bewust niet is overgenomen (taste-skill, algorithmic-art, de GSAP/Three.js-skills) en waarom.
+- **`CLAUDE.md`**: nieuw kort stuk "Skills" dat naar de wegwijzer verwijst. **`docs/OVERZICHT.md`**: één regel.
+- De plugins van het account (frontend-design, audit-suite, design-skills, a11y-enforcer, perf-profiler) staan al in elke sessie; de wegwijzer zegt wanneer je ze gebruikt. De skills in `~/.agents/skills` op de Mac van de docent gelden voor sessies op die Mac.
+
+Getest: de skills hebben geldige kop (`name`, `description`); de drie checks op 0. Niet getest: of een nieuwe sessie de skills echt vanzelf oppakt; dat blijkt bij de volgende thread.
+Docent controleren: niets nodig.
+
 ## 2026-12-15 · Jaar 4: SE's heten naar hun hoofdstukken, H7 (jaar 3) weer bij het SE van januari
 
 - **Wat**: de docent vond "SE 2" verwarrend. Voor 4 mavo is het SE van januari hun vierde SE in een toetsweek (SE4), en in jaar 3 heet dezelfde week juist SE1. Hij noemt het liever naar de stof: "SE H5, H6 en H7 (jaar 3)". Daarom heten de SE's van jaar 4 nu naar hun hoofdstukken: SE H1 en H2, SE H5, H6 en H7, SE H3 en H4. Op de kaarten staat groot H1-2, H5-7 en H3-4. Jaar 3 houdt de PTA-codes (SE 3.11 enz.).
