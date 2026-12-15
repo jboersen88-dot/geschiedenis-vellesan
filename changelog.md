@@ -1,3 +1,7 @@
+## 2026-12-15 · Economie 4 mavo H8 "Welvaart wereldwijd": eigen fotobeelden uit Gemini
+
+Negen AI-illustraties (Nano Banana 3, vaste promptstijl) in `economie/img/foto/j4h8/`: welvaart (hero: schoolmeisje op weg naar een nieuwe school), verdeling (luxe flats naast een dichte arme wijk), cirkel (boer met alleen een schoffel op droge grond), monocultuur (eindeloze bananenplantage), ruilvoet (pakhuis vol koffiezakken met één geïmporteerde tractor), noodhulp (hulpgoederen na een overstroming), krediet (kleermaakster met een eigen naaimachine), samen (samen een waterpomp op zonne-energie plaatsen) en fairtrade (cacaoboer krijgt betaald, bordje "Eerlijke prijs"; geen keurmerk in beeld). Mensen waardig in beeld, geen merken of vlaggen. `foto:1` in RIJK; oefentoets-hero `j4h8/welvaart`.
+
 ## 2026-12-15 · Economie 4 mavo H7 "Nederland handelsland": eigen fotobeelden uit Gemini
 
 Negen AI-illustraties (Nano Banana 3, vaste promptstijl) in `economie/img/foto/j4h7/`: handel (hero: havenwerker bij een containerschip bij zonsopkomst), haven (container "Export" gaat van schip naar vrachtwagen), quote (bloemen en tomaten uit de kas op weg naar het buitenland), wereld (bananen en koffie erin, kaas en machines eruit), grens (douane bij een slagboom, bord "Douane"), europa (open grens op de snelweg met een EU-bord), euro (betalen met euromunten op de kaasmarkt), globaal (vrachtluchthaven in de schemering) en verdrag (handdruk boven een "Handelsverdrag"). `foto:1` in RIJK; oefentoets-hero `j4h7/handel`.
