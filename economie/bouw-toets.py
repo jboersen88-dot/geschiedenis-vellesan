@@ -102,6 +102,7 @@ CONFIG["j4h5"]["img"] = "../img/foto/j4h5/overheid"
 CONFIG["j4h6"]["img"] = "../img/foto/j4h6/belasting"
 CONFIG["j4h4"]["img"] = "../img/foto/j4h4/werk"
 CONFIG["j4h3"]["img"] = "../img/foto/j4h3/winst"
+CONFIG["j4h7"]["img"] = "../img/foto/j4h7/handel"
 # se13 (oefen-SE jaar 3 mavo H1 en H3) is op 11 dec 2026 vervallen; se13/toets.html is een doorverwijzing. De sleutel eco-se13-toets-v1 niet opnieuw gebruiken.
 CONFIG["j3se56"] = dict(titel="Oefen-SE · Economie jaar 3 mavo · H5 en H6", key="eco-j3se56-toets-v1", bron="j3se56/bron", data="j3se56/bron/toetsen.json",
                       lab="../h.html?p=jaar-3%2Fmavo%2Fse-3-h5-h6#oefenen", opg="Opgave", rek="Opgaven", terug=("../h.html?p=jaar-3%2Fmavo%2Fse-3-h5-h6", "Terug naar het SE"))

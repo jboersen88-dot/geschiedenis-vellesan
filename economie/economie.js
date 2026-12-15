@@ -113,8 +113,8 @@ var RIJK={"jaar-4/hoofdstuk-0-rekenvaardigheden":{map:"j4h0",soort:"reken",kop:[
   par:"Vier paragrafen over belasting.",beeld:"Beelden: AI-illustraties, gemaakt voor deze site",reken:"Nettoloon, belastbaar inkomen, box 1, box 3, heffingskorting en nivelleren.",games:"Een snelle quiz, Swipe & Scoor en begrippen-memory.",
   kleur:{"6.1":["var(--coral)","var(--berry)"],"6.2":["#7fd4c9","var(--teal)"],"6.3":["#f2c46b","var(--ochre)"],"6.4":["#b9d6cb","var(--green)"]}},
   /* 3 mavo H7: hoort bij het SE H5 + H6 van 4 mavo */
-  "jaar-4/hoofdstuk-7":{map:"j4h7",kop:["Nederland ","handelsland"],hero:"handel-h",kaart:{"7.1":"haven-k","7.2":"wereld-k","7.3":"euro-k","7.4":"globaal-k"},
-  alt:"Illustratie van een containerschip en een wereldbol",
+  "jaar-4/hoofdstuk-7":{map:"j4h7",foto:1,kop:["Nederland ","handelsland"],hero:"handel-h",kaart:{"7.1":"haven-k","7.2":"wereld-k","7.3":"euro-k","7.4":"globaal-k"},
+  alt:"AI-illustratie: een havenwerker in een geel hesje kijkt bij zonsopkomst naar een groot containerschip onder de kranen",
   intro:"Waarom handelt Nederland zo veel met het buitenland, en wie maakt de regels? Vier paragrafen over export en import, vrijhandel, de EU en globalisering.",
   par:"Vier paragrafen over handel met het buitenland.",beeld:"Beelden: gemaakt voor deze site",reken:"Export- en importquote, handelssaldo, invoerrechten en procenten.",games:"Een snelle quiz, Swipe & Scoor en begrippen-memory.",
   kleur:{"7.1":["var(--coral)","var(--berry)"],"7.2":["#7fd4c9","var(--teal)"],"7.3":["#f2c46b","var(--ochre)"],"7.4":["#b9d6cb","var(--green)"]}},
