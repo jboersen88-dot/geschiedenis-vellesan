@@ -50,4 +50,7 @@ rek_a = [
    deel("c", "Noem een nadeel van globalisering voor het milieu.", [open_("5c", "Noem een nadeel van globalisering voor het milieu.", "Globalisering en milieu", "Meer handel en productie is slecht voor het milieu: er worden bossen gekapt en soorten planten en dieren sterven uit.", ["een juist nadeel voor het milieu (bossen kappen, soorten sterven uit)"])], "Bossen verdwijnen en soorten sterven uit."),
   ], tekst="De export van Nederland stijgt in een jaar van €650 miljard naar €676 miljard."),
 ]
-schrijf(__file__, dict(mc_a=mc_a, rek_a=rek_a), dict(t1=dict(n=1, t="oefentoets A", sub="Hoofdstuk 7", min=45, mc="mc_a", open=None, rek="rek_a")))
+# 15 dec 2026: daarnaast de oefentoetsen van 1, 2 en 3 sterren uit de vragenbank (bron/sterren.json, gemaakt door vragen.py)
+BLOK, TOETSEN = dict(mc_a=mc_a, rek_a=rek_a), dict(t1=dict(n=1, t="oefentoets A", sub="Hoofdstuk 7", min=45, mc="mc_a", open=None, rek="rek_a"))
+OND = sterren(__file__, BLOK, TOETSEN, 'hoofdstuk 7')
+schrijf_met_onderwerpen(__file__, BLOK, TOETSEN, OND, eerst=['t2', 't3', 't4', 't1'])

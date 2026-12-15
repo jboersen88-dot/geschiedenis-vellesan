@@ -59,4 +59,7 @@ rek_a = [
    deel("d", "In Zuidland gaan veel kinderen niet naar school. Leg uit hoe dat ervoor zorgt dat het land arm blijft.", [open_("6d", "In Zuidland gaan veel kinderen niet naar school. Leg uit hoe dat ervoor zorgt dat het land arm blijft.", "De vicieuze cirkel", "Zonder onderwijs kunnen mensen alleen ongeschoold werk doen. Daarmee verdienen ze weinig. Door de armoede kunnen hun kinderen ook niet naar school. Zo blijft het doorgaan.", ["zonder onderwijs alleen ongeschoold werk / een laag loon", "door de armoede is er weer geen geld voor onderwijs: het blijft doorgaan (vicieuze cirkel)"])], "Geen onderwijs, laag loon, armoede, weer geen onderwijs."),
   ], tekst="Zuidland heeft een nationaal inkomen van €48 miljard en 12 miljoen inwoners. Westland heeft een nationaal inkomen van €900 miljard en 20 miljoen inwoners."),
 ]
-schrijf(__file__, dict(mc_a=mc_a, rek_a=rek_a), dict(t1=dict(n=1, t="oefentoets A", sub="Hoofdstuk 8", min=50, mc="mc_a", open=None, rek="rek_a")))
+# 15 dec 2026: daarnaast de oefentoetsen van 1, 2 en 3 sterren uit de vragenbank (bron/sterren.json, gemaakt door vragen.py)
+BLOK, TOETSEN = dict(mc_a=mc_a, rek_a=rek_a), dict(t1=dict(n=1, t="oefentoets A", sub="Hoofdstuk 8", min=50, mc="mc_a", open=None, rek="rek_a"))
+OND = sterren(__file__, BLOK, TOETSEN, 'hoofdstuk 8')
+schrijf_met_onderwerpen(__file__, BLOK, TOETSEN, OND, eerst=['t2', 't3', 't4', 't1'])

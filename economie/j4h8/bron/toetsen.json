@@ -555,9 +555,1357 @@
      }
     ]
    }
+  ],
+  "mc_s1": [
+   {
+    "v": "Wat is het inkomen per hoofd van de bevolking?",
+    "o": [
+     "Het loon van een werknemer",
+     "Het gemiddelde inkomen per inwoner",
+     "Het hoogste inkomen van het land",
+     "Het inkomen van de regering"
+    ],
+    "j": 1,
+    "u": "nationaal inkomen : aantal inwoners.",
+    "ond": "wwelvaart"
+   },
+   {
+    "v": "Waarmee zie je in één keer hoe de inkomens verdeeld zijn?",
+    "o": [
+     "Met de wisselkoers",
+     "Met de betalingsbalans",
+     "Met de Lorenzcurve",
+     "Met de ruilvoet"
+    ],
+    "j": 2,
+    "u": "Een grafiek van de inkomensverdeling.",
+    "ond": "wverdeling"
+   },
+   {
+    "v": "Wat is een vicieuze cirkel?",
+    "o": [
+     "Het ene probleem veroorzaakt het andere, steeds opnieuw",
+     "Een afspraak om de prijs van grondstoffen te regelen",
+     "Een groep landen die alleen met elkaar handel drijft",
+     "Een lening die een land nooit hoeft terug te betalen"
+    ],
+    "j": 0,
+    "u": "Daardoor blijft een arm land arm.",
+    "ond": "wcirkel"
+   },
+   {
+    "v": "Welk kenmerk hoort bij een ontwikkelingsland?",
+    "o": [
+     "Een hoog inkomen per inwoner",
+     "Veel analfabetisme",
+     "Een langzame bevolkingsgroei",
+     "Veel technische ontwikkeling"
+    ],
+    "j": 1,
+    "u": "Ook: werkloosheid, ondervoeding en een eenzijdige economie.",
+    "ond": "wkenmerk"
+   },
+   {
+    "v": "Welk land heeft een monocultuur?",
+    "o": [
+     "Een land dat bijna alleen koffie exporteert",
+     "Een land dat honderden producten exporteert",
+     "Een land met heel veel fabrieken",
+     "Een land dat zelf geen koffie drinkt"
+    ],
+    "j": 0,
+    "u": "Monocultuur: afhankelijk van één of enkele exportproducten.",
+    "ond": "wmono"
+   },
+   {
+    "v": "Wat is het gevolg van hoge schulden voor een land?",
+    "o": [
+     "Hoge exportinkomsten",
+     "Hoge rentelasten",
+     "Een betere ruilvoet",
+     "Meer onderwijs"
+    ],
+    "j": 1,
+    "u": "Het geld voor rente kan niet naar scholen of zorg.",
+    "ond": "woorzaak"
+   },
+   {
+    "v": "Wie bepaalt de prijs van grondstoffen?",
+    "o": [
+     "De boeren die de oogst binnenhalen",
+     "De regering van het ontwikkelingsland",
+     "De hulporganisaties in het land",
+     "Vraag en aanbod op de wereldmarkt"
+    ],
+    "j": 3,
+    "u": "Ontwikkelingslanden hebben er weinig invloed op.",
+    "ond": "wruilvoet"
+   },
+   {
+    "v": "Wanneer is noodhulp nodig?",
+    "o": [
+     "Na een natuurramp",
+     "Bij een goede oogst",
+     "Na een verkiezing",
+     "Bij een handelsoverschot"
+    ],
+    "j": 0,
+    "u": "Bijvoorbeeld bij hevige droogte of extreme regenval.",
+    "ond": "wnood"
+   },
+   {
+    "v": "Wat is een gunstige voorwaarde bij een lening?",
+    "o": [
+     "Een hoge boete",
+     "Een hoge rente",
+     "Een korte looptijd",
+     "Een lage rente"
+    ],
+    "j": 3,
+    "u": "Of een langere periode van terugbetalen.",
+    "ond": "wlenen"
+   },
+   {
+    "v": "Wat is een grondstoffenovereenkomst?",
+    "o": [
+     "Een lening om grondstoffen in het buitenland te kopen",
+     "Een afspraak om geen grondstoffen meer te exporteren",
+     "Een verbod op de handel in grondstoffen met rijke landen",
+     "Een afspraak om de prijs van een grondstof stabiel te houden"
+    ],
+    "j": 3,
+    "u": "Tegen grote prijsschommelingen.",
+    "ond": "wgrond"
+   },
+   {
+    "v": "Wat doet een bedrijf dat maatschappelijk verantwoord onderneemt?",
+    "o": [
+     "Het wil helemaal geen winst meer maken",
+     "Het betaalt de laagst mogelijke lonen",
+     "Het verkoopt alleen nog in eigen land",
+     "Het let op arbeidsomstandigheden en milieu"
+    ],
+    "j": 3,
+    "u": "Sommige bedrijven bouwen ook scholen en ziekenhuizen.",
+    "ond": "whandel"
+   }
+  ],
+  "rek_s1": [
+   {
+    "nr": 1,
+    "titel": "Inkomen per hoofd",
+    "tekst": "Het nationaal inkomen van een land is 360 miljard euro. Er wonen 18 miljoen mensen.",
+    "p": 1,
+    "delen": [
+     {
+      "id": "",
+      "v": "Bereken het inkomen per hoofd van de bevolking.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: inkomen per hoofd",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Het nationaal inkomen van een land is 360 miljard euro. Er wonen 18 miljoen mensen. Bereken het inkomen per hoofd van de bevolking. Schrijf de berekening en het antwoord op.",
+        "model": "nationaal inkomen : aantal inwoners = 360.000.000.000 : 18.000.000 = €20.000",
+        "g": [
+         {
+          "t": "het juiste antwoord: €20.000,00, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "whoofd-1-01-1"
+       }
+      ],
+      "uitw": [
+       "nationaal inkomen : aantal inwoners = 360.000.000.000 : 18.000.000 = €20.000"
+      ]
+     }
+    ],
+    "ond": "whoofd"
+   },
+   {
+    "nr": 2,
+    "titel": "De norm van 0,7%",
+    "tekst": "Het nationaal inkomen van een land is 1.050 miljard euro. Het land besteedt 0,7% daarvan aan ontwikkelingssamenwerking.",
+    "p": 1,
+    "delen": [
+     {
+      "id": "",
+      "v": "Bereken hoeveel miljard euro dat is.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: bedrag",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Het nationaal inkomen van een land is 1.050 miljard euro. Het land besteedt 0,7% daarvan aan ontwikkelingssamenwerking. Bereken hoeveel miljard euro dat is. Schrijf de berekening en het antwoord op.",
+        "model": "(percentage : 100) × totaal = (0,7 : 100) × 1.050 = 7,35 miljard euro",
+        "g": [
+         {
+          "t": "het juiste antwoord: 7,35 miljard, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "worg-1-04-1"
+       }
+      ],
+      "uitw": [
+       "(percentage : 100) × totaal = (0,7 : 100) × 1.050 = 7,35 miljard euro"
+      ]
+     }
+    ],
+    "ond": "worg"
+   },
+   {
+    "nr": 3,
+    "titel": "Fairtrade cacao",
+    "tekst": "Een boer verkoopt cacao via Fairtrade. De minimumprijs is €2.300 per ton. De fairtradepremie is €220 per ton.",
+    "p": 1,
+    "delen": [
+     {
+      "id": "",
+      "v": "Bereken hoeveel de boer per ton krijgt.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: per ton",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Een boer verkoopt cacao via Fairtrade. De minimumprijs is €2.300 per ton. De fairtradepremie is €220 per ton. Bereken hoeveel de boer per ton krijgt. Schrijf de berekening en het antwoord op.",
+        "model": "minimumprijs + fairtradepremie = 2.300 + 220 = €2.520",
+        "g": [
+         {
+          "t": "het juiste antwoord: €2.520,00, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "wfair-1-03-1"
+       }
+      ],
+      "uitw": [
+       "minimumprijs + fairtradepremie = 2.300 + 220 = €2.520"
+      ]
+     }
+    ],
+    "ond": "wfair"
+   }
+  ],
+  "mc_s2": [
+   {
+    "v": "Waarom zegt het inkomen per hoofd niet alles over de welvaart?",
+    "o": [
+     "Het wordt maar één keer in de tien jaar gemeten",
+     "Het is in elk land van de wereld precies gelijk",
+     "Het telt alleen de inkomens van de rijken mee",
+     "Het is een gemiddelde: je ziet de verdeling niet"
+    ],
+    "j": 3,
+    "u": "Een kleine groep kan heel veel verdienen.",
+    "ond": "wwelvaart"
+   },
+   {
+    "v": "Wat doorbreekt de cirkel het best op de lange termijn?",
+    "o": [
+     "Meer monocultuur",
+     "Geld voor scholen",
+     "Hogere schulden",
+     "Een slechtere ruilvoet"
+    ],
+    "j": 1,
+    "u": "Met onderwijs vinden kinderen later beter betaald werk.",
+    "ond": "wcirkel"
+   },
+   {
+    "v": "Waarom zijn de exportinkomsten van ontwikkelingslanden laag?",
+    "o": [
+     "De boeren willen hun oogst niet verkopen",
+     "Landbouwproducten mogen niet worden uitgevoerd",
+     "Rijke landen kopen nooit landbouwproducten",
+     "Landbouwproducten hebben weinig toegevoegde waarde"
+    ],
+    "j": 3,
+    "u": "Industriële producten uit rijke landen leveren meer op.",
+    "ond": "wmono"
+   },
+   {
+    "v": "Hoe maken rijke landen het ontwikkelingslanden moeilijk?",
+    "o": [
+     "Met noodhulp",
+     "Met microkredieten",
+     "Met fairtrade",
+     "Met protectiemaatregelen"
+    ],
+    "j": 3,
+    "u": "Protectie gaat ten koste van de export van ontwikkelingslanden.",
+    "ond": "woorzaak"
+   },
+   {
+    "v": "De prijs van cacao daalt. De prijs van machines stijgt. Wat gebeurt er met de ruilvoet van een cacaoland?",
+    "o": [
+     "Die wordt slechter",
+     "Die verdwijnt",
+     "Die blijft gelijk",
+     "Die wordt beter"
+    ],
+    "j": 0,
+    "u": "Het land moet meer cacao exporteren om dezelfde machines te betalen.",
+    "ond": "wruilvoet"
+   },
+   {
+    "v": "Een land krijgt hulpgeld, maar moet daarmee producten kopen in het land dat de hulp geeft. Hoe heet dat?",
+    "o": [
+     "Noodhulp",
+     "Microkrediet",
+     "Gebonden hulp",
+     "Ongebonden hulp"
+    ],
+    "j": 2,
+    "u": "Er zit een voorwaarde aan de hulp.",
+    "ond": "wnood"
+   },
+   {
+    "v": "Waarvoor hebben ontwikkelingslanden geld nodig om vooruit te komen?",
+    "o": [
+     "Voor meer monocultuur in de landbouw",
+     "Voor hogere invoerrechten op import",
+     "Voor een snel groeiende bevolking",
+     "Voor infrastructuur, onderwijs en zorg"
+    ],
+    "j": 3,
+    "u": "Investeren zorgt voor economische vooruitgang.",
+    "ond": "wlenen"
+   },
+   {
+    "v": "Een land besteedt 0,4% van zijn nationaal inkomen aan ontwikkelingssamenwerking. Wat klopt?",
+    "o": [
+     "Het haalt de norm precies",
+     "Het haalt de norm niet",
+     "Er is geen norm",
+     "Het geeft meer dan de norm"
+    ],
+    "j": 1,
+    "u": "De afspraak is ten minste 0,7%. 0,4% is minder.",
+    "ond": "worg"
+   },
+   {
+    "v": "Hoe kun jij als consument bijdragen?",
+    "o": [
+     "Producten kopen met een eerlijke prijs voor de boer",
+     "Altijd het goedkoopste product in de winkel kopen",
+     "Minder belasting betalen aan de overheid",
+     "Alleen producten uit Nederland kopen"
+    ],
+    "j": 0,
+    "u": "Bijvoorbeeld producten van Fairtrade.",
+    "ond": "wfair"
+   }
+  ],
+  "rek_s2": [
+   {
+    "nr": 1,
+    "titel": "Twee landen",
+    "tekst": "Land P heeft een nationaal inkomen van 84 miljard euro en 35 miljoen inwoners. Land Q heeft een nationaal inkomen van 612 miljard euro en 12 miljoen inwoners.",
+    "p": 3,
+    "delen": [
+     {
+      "id": "a",
+      "v": "Bereken het inkomen per hoofd van land P.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: inkomen per hoofd P",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Land P heeft een nationaal inkomen van 84 miljard euro en 35 miljoen inwoners. Land Q heeft een nationaal inkomen van 612 miljard euro en 12 miljoen inwoners. Bereken het inkomen per hoofd van land P. Schrijf de berekening en het antwoord op.",
+        "model": "84.000.000.000 : 35.000.000 = €2.400",
+        "g": [
+         {
+          "t": "het juiste antwoord: €2.400,00, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "whoofd-2-01-1"
+       }
+      ],
+      "uitw": [
+       "84.000.000.000 : 35.000.000 = €2.400"
+      ]
+     },
+     {
+      "id": "b",
+      "v": "Bereken het inkomen per hoofd van land Q.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: inkomen per hoofd Q",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Land P heeft een nationaal inkomen van 84 miljard euro en 35 miljoen inwoners. Land Q heeft een nationaal inkomen van 612 miljard euro en 12 miljoen inwoners. Bereken het inkomen per hoofd van land Q. Schrijf de berekening en het antwoord op.",
+        "model": "612.000.000.000 : 12.000.000 = €51.000",
+        "g": [
+         {
+          "t": "het juiste antwoord: €51.000,00, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "whoofd-2-01-2"
+       }
+      ],
+      "uitw": [
+       "612.000.000.000 : 12.000.000 = €51.000"
+      ]
+     },
+     {
+      "id": "c",
+      "v": "Hoeveel keer zo hoog is het inkomen per hoofd in land Q? Rond af op 1 decimaal.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: keer zo hoog",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Land P heeft een nationaal inkomen van 84 miljard euro en 35 miljoen inwoners. Land Q heeft een nationaal inkomen van 612 miljard euro en 12 miljoen inwoners. Hoeveel keer zo hoog is het inkomen per hoofd in land Q? Rond af op 1 decimaal. Schrijf de berekening en het antwoord op.",
+        "model": "51.000 : 2.400 = 21,25, afgerond 21,3 keer",
+        "g": [
+         {
+          "t": "het juiste antwoord: 21,30 keer, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "whoofd-2-01-3"
+       }
+      ],
+      "uitw": [
+       "51.000 : 2.400 = 21,25, afgerond 21,3 keer"
+      ]
+     }
+    ],
+    "ond": "whoofd"
+   },
+   {
+    "nr": 2,
+    "titel": "Wie verdient wat?",
+    "tekst": "In een land is het inkomen zo verdeeld (opgeteld van arm naar rijk): de armste 20% verdient 4%, de armste 40% samen 11%, de armste 60% samen 22% en de armste 80% samen 41% van het inkomen.",
+    "p": 2,
+    "delen": [
+     {
+      "id": "a",
+      "v": "Hoeveel procent van het inkomen verdient de rijkste 20%?",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: rijkste 20%",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "In een land is het inkomen zo verdeeld (opgeteld van arm naar rijk): de armste 20% verdient 4%, de armste 40% samen 11%, de armste 60% samen 22% en de armste 80% samen 41% van het inkomen. Hoeveel procent van het inkomen verdient de rijkste 20%? Schrijf de berekening en het antwoord op.",
+        "model": "100% − 41% = 59%",
+        "g": [
+         {
+          "t": "het juiste antwoord: 59,0%, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "wverdeling-2-02-1"
+       }
+      ],
+      "uitw": [
+       "100% − 41% = 59%"
+      ]
+     },
+     {
+      "id": "b",
+      "v": "Hoeveel procent van het inkomen verdient de groep tussen 60% en 80%?",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: groep 60-80%",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "In een land is het inkomen zo verdeeld (opgeteld van arm naar rijk): de armste 20% verdient 4%, de armste 40% samen 11%, de armste 60% samen 22% en de armste 80% samen 41% van het inkomen. Hoeveel procent van het inkomen verdient de groep tussen 60% en 80%? Schrijf de berekening en het antwoord op.",
+        "model": "cumulatief % − vorig cumulatief % = 41% − 22% = 19%",
+        "g": [
+         {
+          "t": "het juiste antwoord: 19,0%, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "wverdeling-2-02-2"
+       }
+      ],
+      "uitw": [
+       "cumulatief % − vorig cumulatief % = 41% − 22% = 19%"
+      ]
+     }
+    ],
+    "ond": "wverdeling"
+   },
+   {
+    "nr": 3,
+    "titel": "Arm of rijk land?",
+    "tekst": "",
+    "p": 5,
+    "delen": [
+     {
+      "id": "",
+      "v": "Past het kenmerk bij een ontwikkelingsland of bij een rijk land?",
+      "velden": [
+       {
+        "type": "keuze",
+        "opties": [
+         "Ontwikkelingsland",
+         "Rijk land"
+        ],
+        "j": 0,
+        "p": 1,
+        "label": "Veel mensen kunnen niet lezen en schrijven."
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Ontwikkelingsland",
+         "Rijk land"
+        ],
+        "j": 1,
+        "p": 1,
+        "label": "Een hoog inkomen per inwoner."
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Ontwikkelingsland",
+         "Rijk land"
+        ],
+        "j": 0,
+        "p": 1,
+        "label": "De bevolking groeit heel snel."
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Ontwikkelingsland",
+         "Rijk land"
+        ],
+        "j": 0,
+        "p": 1,
+        "label": "Veel kinderen zijn ondervoed."
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Ontwikkelingsland",
+         "Rijk land"
+        ],
+        "j": 1,
+        "p": 1,
+        "label": "Bijna iedereen gaat naar school."
+       }
+      ],
+      "uitw": [
+       "Kenmerken van ontwikkelingslanden: laag inkomen, analfabetisme, ondervoeding, werkloosheid, snelle bevolkingsgroei."
+      ]
+     }
+    ],
+    "ond": "wkenmerk"
+   },
+   {
+    "nr": 4,
+    "titel": "Opslaan of verkopen?",
+    "tekst": "",
+    "p": 5,
+    "delen": [
+     {
+      "id": "",
+      "v": "Wat gebeurt er met de buffervoorraad?",
+      "velden": [
+       {
+        "type": "keuze",
+        "opties": [
+         "Opslaan in de voorraad",
+         "Verkopen uit de voorraad"
+        ],
+        "j": 0,
+        "p": 1,
+        "label": "De oogst is veel groter dan verwacht."
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Opslaan in de voorraad",
+         "Verkopen uit de voorraad"
+        ],
+        "j": 1,
+        "p": 1,
+        "label": "Door droogte is er een tekort."
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Opslaan in de voorraad",
+         "Verkopen uit de voorraad"
+        ],
+        "j": 0,
+        "p": 1,
+        "label": "De prijs dreigt sterk te dalen."
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Opslaan in de voorraad",
+         "Verkopen uit de voorraad"
+        ],
+        "j": 1,
+        "p": 1,
+        "label": "De vraag is groter dan het aanbod."
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Opslaan in de voorraad",
+         "Verkopen uit de voorraad"
+        ],
+        "j": 0,
+        "p": 1,
+        "label": "Er is een overschot op de wereldmarkt."
+       }
+      ],
+      "uitw": [
+       "Overschot: opslaan, dan daalt de prijs niet te veel. Tekort: verkopen, dan stijgt de prijs niet te veel."
+      ]
+     }
+    ],
+    "ond": "wgrond"
+   },
+   {
+    "nr": 5,
+    "titel": "Verantwoord?",
+    "tekst": "",
+    "p": 5,
+    "delen": [
+     {
+      "id": "",
+      "v": "Onderneemt het bedrijf maatschappelijk verantwoord?",
+      "velden": [
+       {
+        "type": "keuze",
+        "opties": [
+         "Wel mvo",
+         "Geen mvo"
+        ],
+        "j": 0,
+        "p": 1,
+        "label": "Een kledingbedrijf betaalt de naaisters een leefbaar loon."
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Wel mvo",
+         "Geen mvo"
+        ],
+        "j": 1,
+        "p": 1,
+        "label": "Een fabriek loost afvalwater in de rivier."
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Wel mvo",
+         "Geen mvo"
+        ],
+        "j": 0,
+        "p": 1,
+        "label": "Een bedrijf bouwt een school bij zijn fabriek."
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Wel mvo",
+         "Geen mvo"
+        ],
+        "j": 1,
+        "p": 1,
+        "label": "Kinderen werken twaalf uur per dag in de fabriek."
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Wel mvo",
+         "Geen mvo"
+        ],
+        "j": 0,
+        "p": 1,
+        "label": "Een bedrijf controleert de veiligheid in de fabrieken van zijn leveranciers."
+       }
+      ],
+      "uitw": [
+       "Mvo: rekening houden met de arbeidsomstandigheden en het milieu."
+      ]
+     }
+    ],
+    "ond": "whandel"
+   }
+  ],
+  "mc_s3": [
+   {
+    "v": "Een land heeft slechte wegen. Wat is een gevolg voor de boeren?",
+    "o": [
+     "Ze hoeven geen rente meer te betalen",
+     "Ze krijgen een hogere prijs voor hun oogst",
+     "Ze krijgen hun oogst moeilijk naar de markt",
+     "Ze kunnen veel meer exporteren naar rijke landen"
+    ],
+    "j": 2,
+    "u": "Slechte infrastructuur maakt vervoer en handel moeilijk.",
+    "ond": "woorzaak"
+   }
+  ],
+  "rek_s3": [
+   {
+    "nr": 1,
+    "titel": "Hetzelfde inkomen per hoofd",
+    "tekst": "",
+    "p": 2,
+    "delen": [
+     {
+      "id": "",
+      "v": "Land D en land E hebben hetzelfde inkomen per hoofd. Toch is de welvaart in land D hoger. Geef twee mogelijke verklaringen.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 2,
+        "label": "Twee verklaringen",
+        "ph": "Typ hier je antwoord",
+        "model": "Bijvoorbeeld: in land D zijn de prijzen lager, dus je kunt meer kopen (koopkracht). In land D is er meer informele productie die niet wordt geregistreerd. Land D heeft betere collectieve voorzieningen zoals onderwijs en zorg. In land D is het inkomen eerlijker verdeeld.",
+        "g": [
+         {
+          "t": "eerste juiste verklaring (koopkracht, informele productie, collectieve voorzieningen of verdeling)",
+          "p": 1
+         },
+         {
+          "t": "tweede juiste verklaring",
+          "p": 1
+         }
+        ],
+        "v": "Land D en land E hebben hetzelfde inkomen per hoofd. Toch is de welvaart in land D hoger. Geef twee mogelijke verklaringen.",
+        "h": [],
+        "nr": "wwelvaart-3-01-1"
+       }
+      ],
+      "uitw": [
+       "Bijvoorbeeld: in land D zijn de prijzen lager, dus je kunt meer kopen (koopkracht). In land D is er meer informele productie die niet wordt geregistreerd. Land D heeft betere collectieve voorzieningen zoals onderwijs en zorg. In land D is het inkomen eerlijker verdeeld."
+      ]
+     }
+    ],
+    "ond": "wwelvaart"
+   },
+   {
+    "nr": 2,
+    "titel": "Groei per inwoner",
+    "tekst": "Vorig jaar had een land een nationaal inkomen van 48 miljard euro en 16 miljoen inwoners. Dit jaar is het nationaal inkomen 51,15 miljard euro en zijn er 16,5 miljoen inwoners.",
+    "p": 3,
+    "delen": [
+     {
+      "id": "a",
+      "v": "Bereken het inkomen per hoofd van vorig jaar.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: vorig jaar",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Vorig jaar had een land een nationaal inkomen van 48 miljard euro en 16 miljoen inwoners. Dit jaar is het nationaal inkomen 51,15 miljard euro en zijn er 16,5 miljoen inwoners. Bereken het inkomen per hoofd van vorig jaar. Schrijf de berekening en het antwoord op.",
+        "model": "48.000.000.000 : 16.000.000 = €3.000",
+        "g": [
+         {
+          "t": "het juiste antwoord: €3.000,00, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "whoofd-3-01-1"
+       }
+      ],
+      "uitw": [
+       "48.000.000.000 : 16.000.000 = €3.000"
+      ]
+     },
+     {
+      "id": "b",
+      "v": "Bereken het inkomen per hoofd van dit jaar.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: dit jaar",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Vorig jaar had een land een nationaal inkomen van 48 miljard euro en 16 miljoen inwoners. Dit jaar is het nationaal inkomen 51,15 miljard euro en zijn er 16,5 miljoen inwoners. Bereken het inkomen per hoofd van dit jaar. Schrijf de berekening en het antwoord op.",
+        "model": "51.150.000.000 : 16.500.000 = €3.100",
+        "g": [
+         {
+          "t": "het juiste antwoord: €3.100,00, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "whoofd-3-01-2"
+       }
+      ],
+      "uitw": [
+       "51.150.000.000 : 16.500.000 = €3.100"
+      ]
+     },
+     {
+      "id": "c",
+      "v": "Bereken met hoeveel procent het inkomen per hoofd is gestegen. Rond af op 1 decimaal.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: stijging",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Vorig jaar had een land een nationaal inkomen van 48 miljard euro en 16 miljoen inwoners. Dit jaar is het nationaal inkomen 51,15 miljard euro en zijn er 16,5 miljoen inwoners. Bereken met hoeveel procent het inkomen per hoofd is gestegen. Rond af op 1 decimaal. Schrijf de berekening en het antwoord op.",
+        "model": "(nieuw − oud) : oud × 100 = (3.100 − 3.000) : 3.000 × 100 = 3,3%",
+        "g": [
+         {
+          "t": "het juiste antwoord: 3,3%, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "whoofd-3-01-3"
+       }
+      ],
+      "uitw": [
+       "(nieuw − oud) : oud × 100 = (3.100 − 3.000) : 3.000 × 100 = 3,3%"
+      ]
+     }
+    ],
+    "ond": "whoofd"
+   },
+   {
+    "nr": 3,
+    "titel": "Twee landen vergeleken",
+    "tekst": "In land R verdient de armste 40% samen 24% van het inkomen. In land S verdient de armste 40% samen 9% van het inkomen. In beide landen verdient de armste 20% 5%.",
+    "p": 2,
+    "delen": [
+     {
+      "id": "a",
+      "v": "Hoeveel procent verdient de groep tussen 20% en 40% in land R?",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: land R",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "In land R verdient de armste 40% samen 24% van het inkomen. In land S verdient de armste 40% samen 9% van het inkomen. In beide landen verdient de armste 20% 5%. Hoeveel procent verdient de groep tussen 20% en 40% in land R? Schrijf de berekening en het antwoord op.",
+        "model": "24% − 5% = 19%",
+        "g": [
+         {
+          "t": "het juiste antwoord: 19,0%, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "wverdeling-3-01-1"
+       }
+      ],
+      "uitw": [
+       "24% − 5% = 19%"
+      ]
+     },
+     {
+      "id": "b",
+      "v": "Hoeveel procent verdient de groep tussen 20% en 40% in land S?",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: land S",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "In land R verdient de armste 40% samen 24% van het inkomen. In land S verdient de armste 40% samen 9% van het inkomen. In beide landen verdient de armste 20% 5%. Hoeveel procent verdient de groep tussen 20% en 40% in land S? Schrijf de berekening en het antwoord op.",
+        "model": "9% − 5% = 4%",
+        "g": [
+         {
+          "t": "het juiste antwoord: 4,0%, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "wverdeling-3-01-2"
+       }
+      ],
+      "uitw": [
+       "9% − 5% = 4%"
+      ]
+     }
+    ],
+    "ond": "wverdeling"
+   },
+   {
+    "nr": 4,
+    "titel": "Rond en rond",
+    "tekst": "",
+    "p": 3,
+    "delen": [
+     {
+      "id": "",
+      "v": "Leg met een voorbeeld uit hoe een vicieuze cirkel van armoede werkt. Gebruik minstens drie stappen.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 3,
+        "label": "Voorbeeld",
+        "ph": "Typ hier je antwoord",
+        "model": "Bijvoorbeeld: een gezin heeft weinig inkomen, dus de kinderen gaan niet naar school. Zonder onderwijs vinden ze alleen slecht betaald werk. Daardoor hebben ze later zelf weer weinig inkomen. Zo begint de cirkel opnieuw.",
+        "g": [
+         {
+          "t": "een juiste eerste stap (bijv. weinig inkomen, dus geen onderwijs of slechte voeding)",
+          "p": 1
+         },
+         {
+          "t": "een juist gevolg dat weer een oorzaak is",
+          "p": 1
+         },
+         {
+          "t": "de cirkel sluit: het eindigt weer bij armoede",
+          "p": 1
+         }
+        ],
+        "v": "Leg met een voorbeeld uit hoe een vicieuze cirkel van armoede werkt. Gebruik minstens drie stappen.",
+        "h": [],
+        "nr": "wcirkel-3-01-1"
+       }
+      ],
+      "uitw": [
+       "Bijvoorbeeld: een gezin heeft weinig inkomen, dus de kinderen gaan niet naar school. Zonder onderwijs vinden ze alleen slecht betaald werk. Daardoor hebben ze later zelf weer weinig inkomen. Zo begint de cirkel opnieuw."
+      ]
+     }
+    ],
+    "ond": "wcirkel"
+   },
+   {
+    "nr": 5,
+    "titel": "Kenmerken",
+    "tekst": "",
+    "p": 3,
+    "delen": [
+     {
+      "id": "",
+      "v": "Noem drie kenmerken van een ontwikkelingsland.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 3,
+        "label": "Drie kenmerken",
+        "ph": "Typ hier je antwoord",
+        "model": "Bijvoorbeeld: een laag inkomen per inwoner, een ongelijke inkomensverdeling, veel werkloosheid, ondervoeding, analfabetisme, een snelle bevolkingsgroei, een eenzijdige economische structuur.",
+        "g": [
+         {
+          "t": "eerste juiste kenmerk",
+          "p": 1
+         },
+         {
+          "t": "tweede juiste kenmerk",
+          "p": 1
+         },
+         {
+          "t": "derde juiste kenmerk",
+          "p": 1
+         }
+        ],
+        "v": "Noem drie kenmerken van een ontwikkelingsland.",
+        "h": [],
+        "nr": "wkenmerk-3-01-1"
+       }
+      ],
+      "uitw": [
+       "Bijvoorbeeld: een laag inkomen per inwoner, een ongelijke inkomensverdeling, veel werkloosheid, ondervoeding, analfabetisme, een snelle bevolkingsgroei, een eenzijdige economische structuur."
+      ]
+     }
+    ],
+    "ond": "wkenmerk"
+   },
+   {
+    "nr": 6,
+    "titel": "Alles op koffie",
+    "tekst": "",
+    "p": 2,
+    "delen": [
+     {
+      "id": "",
+      "v": "Land K verdient bijna al zijn exportinkomsten met koffie. Leg uit waarom dat riskant is.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 2,
+        "label": "Uitleg",
+        "ph": "Typ hier je antwoord",
+        "model": "Het land is afhankelijk van één product. Daalt de wereldprijs van koffie of mislukt de oogst, dan dalen de exportinkomsten van het hele land sterk.",
+        "g": [
+         {
+          "t": "afhankelijk van één product",
+          "p": 1
+         },
+         {
+          "t": "bij een lage koffieprijs of mislukte oogst dalen de exportinkomsten sterk",
+          "p": 1
+         }
+        ],
+        "v": "Land K verdient bijna al zijn exportinkomsten met koffie. Leg uit waarom dat riskant is.",
+        "h": [],
+        "nr": "wmono-3-01-1"
+       }
+      ],
+      "uitw": [
+       "Het land is afhankelijk van één product. Daalt de wereldprijs van koffie of mislukt de oogst, dan dalen de exportinkomsten van het hele land sterk."
+      ]
+     }
+    ],
+    "ond": "wmono"
+   },
+   {
+    "nr": 7,
+    "titel": "Slechtere ruilvoet",
+    "tekst": "",
+    "p": 2,
+    "delen": [
+     {
+      "id": "",
+      "v": "De prijs van katoen daalt en de prijs van machines stijgt. Leg uit wat dat betekent voor een land dat katoen exporteert en machines importeert.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 2,
+        "label": "Uitleg",
+        "ph": "Typ hier je antwoord",
+        "model": "De ruilvoet wordt slechter: de exportprijzen dalen en de importprijzen stijgen. Het land moet meer katoen exporteren om dezelfde machines te kunnen betalen.",
+        "g": [
+         {
+          "t": "de ruilvoet wordt slechter",
+          "p": 1
+         },
+         {
+          "t": "het land moet meer exporteren voor dezelfde import",
+          "p": 1
+         }
+        ],
+        "v": "De prijs van katoen daalt en de prijs van machines stijgt. Leg uit wat dat betekent voor een land dat katoen exporteert en machines importeert.",
+        "h": [],
+        "nr": "wruilvoet-3-03-1"
+       }
+      ],
+      "uitw": [
+       "De ruilvoet wordt slechter: de exportprijzen dalen en de importprijzen stijgen. Het land moet meer katoen exporteren om dezelfde machines te kunnen betalen."
+      ]
+     }
+    ],
+    "ond": "wruilvoet"
+   },
+   {
+    "nr": 8,
+    "titel": "Niet alleen noodhulp",
+    "tekst": "",
+    "p": 2,
+    "delen": [
+     {
+      "id": "",
+      "v": "Leg uit waarom noodhulp alleen een ontwikkelingsland niet uit de armoede helpt.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 2,
+        "label": "Uitleg",
+        "ph": "Typ hier je antwoord",
+        "model": "Noodhulp zorgt er alleen voor dat mensen na een ramp kunnen overleven. Voor economische groei is structurele hulp nodig, zoals geld voor onderwijs, wegen en werk. Dan wordt het land zelfstandiger.",
+        "g": [
+         {
+          "t": "noodhulp helpt alleen kort (overleven na een ramp)",
+          "p": 1
+         },
+         {
+          "t": "voor groei is structurele hulp nodig (onderwijs, infrastructuur, werk)",
+          "p": 1
+         }
+        ],
+        "v": "Leg uit waarom noodhulp alleen een ontwikkelingsland niet uit de armoede helpt.",
+        "h": [],
+        "nr": "wnood-3-01-1"
+       }
+      ],
+      "uitw": [
+       "Noodhulp zorgt er alleen voor dat mensen na een ramp kunnen overleven. Voor economische groei is structurele hulp nodig, zoals geld voor onderwijs, wegen en werk. Dan wordt het land zelfstandiger."
+      ]
+     }
+    ],
+    "ond": "wnood"
+   },
+   {
+    "nr": 9,
+    "titel": "Een kraam op de markt",
+    "tekst": "",
+    "p": 2,
+    "delen": [
+     {
+      "id": "",
+      "v": "Fatou wil in haar dorp een kraam met groente en fruit beginnen. Ze kan niet lenen bij een grote bank. Leg uit hoe een microkrediet haar kan helpen.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 2,
+        "label": "Uitleg",
+        "ph": "Typ hier je antwoord",
+        "model": "Met een microkrediet krijgt ze een kleine lening, bijvoorbeeld via een hulporganisatie. Daarmee kan ze een kraam en de eerste voorraad kopen en een eigen bedrijfje beginnen. Met haar inkomsten betaalt ze de lening terug.",
+        "g": [
+         {
+          "t": "ze krijgt een kleine lening (via een hulporganisatie)",
+          "p": 1
+         },
+         {
+          "t": "daarmee begint ze een bedrijfje en verdient ze inkomen (en betaalt terug)",
+          "p": 1
+         }
+        ],
+        "v": "Fatou wil in haar dorp een kraam met groente en fruit beginnen. Ze kan niet lenen bij een grote bank. Leg uit hoe een microkrediet haar kan helpen.",
+        "h": [],
+        "nr": "wlenen-3-01-1"
+       }
+      ],
+      "uitw": [
+       "Met een microkrediet krijgt ze een kleine lening, bijvoorbeeld via een hulporganisatie. Daarmee kan ze een kraam en de eerste voorraad kopen en een eigen bedrijfje beginnen. Met haar inkomsten betaalt ze de lening terug."
+      ]
+     }
+    ],
+    "ond": "wlenen"
+   },
+   {
+    "nr": 10,
+    "titel": "De buffervoorraad",
+    "tekst": "",
+    "p": 2,
+    "delen": [
+     {
+      "id": "",
+      "v": "Leg uit hoe een buffervoorraad de prijs van een grondstof stabiel houdt. Leg ook uit waarom dat goed is voor een ontwikkelingsland.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 2,
+        "label": "Uitleg",
+        "ph": "Typ hier je antwoord",
+        "model": "Bij een overschot wordt grondstof opgeslagen, zodat de prijs niet te veel daalt. Bij een tekort wordt uit de voorraad verkocht, zodat de prijs niet te veel stijgt. Zo heeft het land meer zekerheid over zijn exportinkomsten.",
+        "g": [
+         {
+          "t": "overschot opslaan en tekort verkopen: het aanbod past beter bij de vraag",
+          "p": 1
+         },
+         {
+          "t": "meer zekerheid over de exportinkomsten",
+          "p": 1
+         }
+        ],
+        "v": "Leg uit hoe een buffervoorraad de prijs van een grondstof stabiel houdt. Leg ook uit waarom dat goed is voor een ontwikkelingsland.",
+        "h": [],
+        "nr": "wgrond-3-01-1"
+       }
+      ],
+      "uitw": [
+       "Bij een overschot wordt grondstof opgeslagen, zodat de prijs niet te veel daalt. Bij een tekort wordt uit de voorraad verkocht, zodat de prijs niet te veel stijgt. Zo heeft het land meer zekerheid over zijn exportinkomsten."
+      ]
+     }
+    ],
+    "ond": "wgrond"
+   },
+   {
+    "nr": 11,
+    "titel": "Naar de norm",
+    "tekst": "Een land heeft een nationaal inkomen van 980 miljard euro. Het besteedt nu 0,5% aan ontwikkelingssamenwerking en wil naar de norm van 0,7%.",
+    "p": 2,
+    "delen": [
+     {
+      "id": "a",
+      "v": "Bereken hoeveel miljard euro het land nu besteedt.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: nu",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Een land heeft een nationaal inkomen van 980 miljard euro. Het besteedt nu 0,5% aan ontwikkelingssamenwerking en wil naar de norm van 0,7%. Bereken hoeveel miljard euro het land nu besteedt. Schrijf de berekening en het antwoord op.",
+        "model": "(0,5 : 100) × 980 = 4,9 miljard euro",
+        "g": [
+         {
+          "t": "het juiste antwoord: 4,90 miljard, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "worg-3-01-1"
+       }
+      ],
+      "uitw": [
+       "(0,5 : 100) × 980 = 4,9 miljard euro"
+      ]
+     },
+     {
+      "id": "b",
+      "v": "Bereken hoeveel miljard euro er extra nodig is om de norm te halen.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: extra",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Een land heeft een nationaal inkomen van 980 miljard euro. Het besteedt nu 0,5% aan ontwikkelingssamenwerking en wil naar de norm van 0,7%. Bereken hoeveel miljard euro er extra nodig is om de norm te halen. Schrijf de berekening en het antwoord op.",
+        "model": "(0,7 : 100) × 980 = 6,86. 6,86 − 4,9 = 1,96 miljard euro",
+        "g": [
+         {
+          "t": "het juiste antwoord: 1,96 miljard, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "worg-3-01-2"
+       }
+      ],
+      "uitw": [
+       "(0,7 : 100) × 980 = 6,86. 6,86 − 4,9 = 1,96 miljard euro"
+      ]
+     }
+    ],
+    "ond": "worg"
+   },
+   {
+    "nr": 12,
+    "titel": "Goedkope kleding",
+    "tekst": "",
+    "p": 2,
+    "delen": [
+     {
+      "id": "",
+      "v": "Leg uit welke gevolgen de productie van goedkope kleding in een lagelonenland kan hebben voor de mensen daar.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 2,
+        "label": "Uitleg",
+        "ph": "Typ hier je antwoord",
+        "model": "Er is werk, maar vaak voor een laag loon waarvan je niet kunt leven. De arbeidsomstandigheden kunnen slecht zijn (lange dagen, onveilig) en het milieu kan vervuild raken.",
+        "g": [
+         {
+          "t": "werk, maar een laag loon (geen leefbaar loon)",
+          "p": 1
+         },
+         {
+          "t": "slechte arbeidsomstandigheden of milieuvervuiling",
+          "p": 1
+         }
+        ],
+        "v": "Leg uit welke gevolgen de productie van goedkope kleding in een lagelonenland kan hebben voor de mensen daar.",
+        "h": [],
+        "nr": "whandel-3-02-1"
+       }
+      ],
+      "uitw": [
+       "Er is werk, maar vaak voor een laag loon waarvan je niet kunt leven. De arbeidsomstandigheden kunnen slecht zijn (lange dagen, onveilig) en het milieu kan vervuild raken."
+      ]
+     }
+    ],
+    "ond": "whandel"
+   },
+   {
+    "nr": 13,
+    "titel": "Jouw koopgedrag",
+    "tekst": "",
+    "p": 2,
+    "delen": [
+     {
+      "id": "",
+      "v": "Leg uit wat het voor een cacaoboer betekent als jij chocolade met het Fairtrade-keurmerk koopt.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 2,
+        "label": "Uitleg",
+        "ph": "Typ hier je antwoord",
+        "model": "De boer krijgt een gegarandeerde minimumprijs plus een fairtradepremie. Hij heeft meer zekerheid over zijn inkomen en kan beter rondkomen; de coöperatie beslist samen over de premie.",
+        "g": [
+         {
+          "t": "de boer krijgt een gegarandeerde (betere) prijs: minimumprijs plus premie",
+          "p": 1
+         },
+         {
+          "t": "meer zekerheid over zijn inkomen (beter rondkomen)",
+          "p": 1
+         }
+        ],
+        "v": "Leg uit wat het voor een cacaoboer betekent als jij chocolade met het Fairtrade-keurmerk koopt.",
+        "h": [],
+        "nr": "wfair-3-02-1"
+       }
+      ],
+      "uitw": [
+       "De boer krijgt een gegarandeerde minimumprijs plus een fairtradepremie. Hij heeft meer zekerheid over zijn inkomen en kan beter rondkomen; de coöperatie beslist samen over de premie."
+      ]
+     }
+    ],
+    "ond": "wfair"
+   }
   ]
  },
  "toetsen": {
+  "t2": {
+   "n": 2,
+   "t": "1-ster oefentoets · Basis",
+   "sub": "1 ster · alle onderwerpen van hoofdstuk 8",
+   "ster": 1,
+   "min": 30,
+   "mc": "mc_s1",
+   "open": null,
+   "rek": "rek_s1"
+  },
+  "t3": {
+   "n": 3,
+   "t": "2-ster oefentoets · Toepassen",
+   "sub": "2 sterren · alle onderwerpen van hoofdstuk 8",
+   "ster": 2,
+   "min": 40,
+   "mc": "mc_s2",
+   "open": null,
+   "rek": "rek_s2"
+  },
+  "t4": {
+   "n": 4,
+   "t": "3-ster oefentoets · Uitdaging",
+   "sub": "3 sterren · alle onderwerpen van hoofdstuk 8",
+   "ster": 3,
+   "min": 50,
+   "mc": "mc_s3",
+   "open": null,
+   "rek": "rek_s3"
+  },
   "t1": {
    "n": 1,
    "t": "oefentoets A",
@@ -570,9 +1918,96 @@
  },
  "VERS": [
   {
+   "n": 2,
+   "min": 30,
+   "pts": 14
+  },
+  {
+   "n": 3,
+   "min": 40,
+   "pts": 29
+  },
+  {
+   "n": 4,
+   "min": 50,
+   "pts": 30
+  },
+  {
    "n": 1,
    "min": 45,
    "pts": 37
   }
- ]
+ ],
+ "onderwerpen": {
+  "wwelvaart": {
+   "t": "Welvaart en wat meetelt",
+   "par": "8.1",
+   "tip": "Welvaart: in veel behoeften kunnen voorzien. Behalve het inkomen per hoofd tellen ook de prijzen (koopkracht), informele productie en collectieve voorzieningen mee."
+  },
+  "whoofd": {
+   "t": "Rekenen met het inkomen per hoofd",
+   "par": "8.1",
+   "tip": "Inkomen per hoofd = nationaal inkomen : aantal inwoners. Let op: miljard = 1.000.000.000 en miljoen = 1.000.000."
+  },
+  "wverdeling": {
+   "t": "Inkomensverdeling en de Lorenzcurve",
+   "par": "8.1",
+   "tip": "In ontwikkelingslanden verdient een kleine groep vaak een groot deel. Groep = cumulatief % − vorig cumulatief %. Hoe boller de Lorenzcurve, hoe ongelijker."
+  },
+  "wcirkel": {
+   "t": "De vicieuze cirkel van armoede",
+   "par": "8.1",
+   "tip": "De oorzaak van het ene probleem is een gevolg van een ander probleem. Hulp van buitenaf kan de cirkel doorbreken."
+  },
+  "wkenmerk": {
+   "t": "Kenmerken van ontwikkelingslanden",
+   "par": "8.2",
+   "tip": "Laag inkomen per inwoner, ongelijke verdeling, werkloosheid, ondervoeding, analfabetisme, snelle bevolkingsgroei."
+  },
+  "wmono": {
+   "t": "Monocultuur en toegevoegde waarde",
+   "par": "8.2",
+   "tip": "Eenzijdige economische structuur: vooral landbouw. Monocultuur: afhankelijk van één of enkele exportproducten. Landbouwproducten hebben weinig toegevoegde waarde."
+  },
+  "woorzaak": {
+   "t": "Oorzaken van onderontwikkeling",
+   "par": "8.2",
+   "tip": "Hoge schulden en rentelasten, slechte infrastructuur, corruptie, protectie door rijke landen, snelle bevolkingsgroei."
+  },
+  "wruilvoet": {
+   "t": "De ruilvoet",
+   "par": "8.2",
+   "tip": "Ruilvoet: verhouding tussen exportprijzen en importprijzen. Slechter: je moet meer exporteren om dezelfde import te betalen. Procentuele verandering = (nieuw − oud) : oud × 100."
+  },
+  "wnood": {
+   "t": "Noodhulp, structurele hulp en gebonden hulp",
+   "par": "8.3",
+   "tip": "Noodhulp: snel na een ramp. Structurele hulp: het land wordt economisch zelfstandiger. Gebonden hulp: besteden in het gevende land. Ongebonden: zelf bepalen."
+  },
+  "wlenen": {
+   "t": "Wereldbank, IMF en microkrediet",
+   "par": "8.3",
+   "tip": "Bij de Wereldbank en het IMF lenen ontwikkelingslanden tegen gunstige voorwaarden. Microkrediet: een kleine lening voor kleine ondernemers."
+  },
+  "wgrond": {
+   "t": "Grondstoffenovereenkomst en buffervoorraad",
+   "par": "8.3",
+   "tip": "Afspraak om de prijs van een grondstof stabiel te houden. Overschot: opslaan in de buffervoorraad. Tekort: uit de voorraad verkopen."
+  },
+  "worg": {
+   "t": "De VN, goede doelen en de norm van 0,7%",
+   "par": "8.4",
+   "tip": "Landen spraken af ten minste 0,7% van het nationaal inkomen aan ontwikkelingssamenwerking te besteden. Bedrag = (percentage : 100) × nationaal inkomen."
+  },
+  "whandel": {
+   "t": "Hulp en handel, lagelonenlanden en mvo",
+   "par": "8.4",
+   "tip": "Subsidie voor bedrijven die in ontwikkelingslanden investeren. Bedrijven gaan naar lagelonenlanden voor lage kosten. Mvo: letten op arbeidsomstandigheden en milieu."
+  },
+  "wfair": {
+   "t": "Fairtrade en jouw koopgedrag",
+   "par": "8.4",
+   "tip": "Fairtradeprijs = minimumprijs + fairtradepremie. Boeren werken samen in een coöperatie."
+  }
+ }
 }

@@ -734,9 +734,1416 @@
      }
     ]
    }
+  ],
+  "mc_s1": [
+   {
+    "v": "Wat is wederuitvoer?",
+    "o": [
+     "Producten invoeren voor gebruik in eigen land",
+     "Ingevoerde producten bijna onbewerkt weer uitvoeren",
+     "Uitgevoerde producten later weer terugkopen",
+     "Producten uitvoeren die hier zijn gemaakt"
+    ],
+    "j": 1,
+    "u": "Bijvoorbeeld via de haven van Rotterdam.",
+    "ond": "ohandel"
+   },
+   {
+    "v": "Wat staat er op de betalingsbalans?",
+    "o": [
+     "De winst en het verlies van alle bedrijven",
+     "De inkomsten en uitgaven van de rijksoverheid",
+     "Ontvangsten uit en betalingen aan het buitenland",
+     "De spaartegoeden en schulden van gezinnen"
+    ],
+    "j": 2,
+    "u": "Het gaat om geld dat de grens over gaat.",
+    "ond": "obalans"
+   },
+   {
+    "v": "Een Nederlander gaat in Duitsland werken. Welk vrij verkeer is dat?",
+    "o": [
+     "Vrij verkeer van personen",
+     "Vrij verkeer van goederen",
+     "Vrij verkeer van kapitaal",
+     "Vrij verkeer van diensten"
+    ],
+    "j": 0,
+    "u": "Je mag in elk EU-land wonen en werken.",
+    "ond": "oeu"
+   },
+   {
+    "v": "Wat hoort bij noodhulp?",
+    "o": [
+     "Scholen, wegen en fabrieken",
+     "Voedsel, medicijnen en tenten",
+     "Leningen met een lage rente",
+     "Een keurmerk voor koffie"
+    ],
+    "j": 1,
+    "u": "Snelle hulp na een ramp.",
+    "ond": "ohulp"
+   }
+  ],
+  "rek_s1": [
+   {
+    "nr": 1,
+    "titel": "De handel van Land A",
+    "tekst": "Het nationaal inkomen van Land A is 450 miljard euro. De export is 270 miljard euro.",
+    "p": 1,
+    "delen": [
+     {
+      "id": "",
+      "v": "Bereken de exportquote. Rond af op 1 decimaal.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: exportquote",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Het nationaal inkomen van Land A is 450 miljard euro. De export is 270 miljard euro. Bereken de exportquote. Rond af op 1 decimaal. Schrijf de berekening en het antwoord op.",
+        "model": "(export : nationaal inkomen) × 100 = (270 : 450) × 100 = 60%",
+        "g": [
+         {
+          "t": "het juiste antwoord: 60,0%, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "oquote-1-03-1"
+       }
+      ],
+      "uitw": [
+       "(export : nationaal inkomen) × 100 = (270 : 450) × 100 = 60%"
+      ]
+     }
+    ],
+    "ond": "oquote"
+   },
+   {
+    "nr": 2,
+    "titel": "Welke protectiemaatregel?",
+    "tekst": "",
+    "p": 5,
+    "delen": [
+     {
+      "id": "",
+      "v": "Kies bij elk voorbeeld de maatregel.",
+      "velden": [
+       {
+        "type": "keuze",
+        "opties": [
+         "Importheffing",
+         "Contingentering",
+         "Invoerverbod",
+         "Exportsubsidie"
+        ],
+        "j": 0,
+        "p": 1,
+        "label": "Op elke ingevoerde fiets komt 15% extra belasting."
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Importheffing",
+         "Contingentering",
+         "Invoerverbod",
+         "Exportsubsidie"
+        ],
+        "j": 1,
+        "p": 1,
+        "label": "Er mag maximaal 20.000 ton rijst per jaar worden ingevoerd."
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Importheffing",
+         "Contingentering",
+         "Invoerverbod",
+         "Exportsubsidie"
+        ],
+        "j": 2,
+        "p": 1,
+        "label": "Kip uit een bepaald land mag niet meer het land in."
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Importheffing",
+         "Contingentering",
+         "Invoerverbod",
+         "Exportsubsidie"
+        ],
+        "j": 3,
+        "p": 1,
+        "label": "Boeren krijgen geld van de overheid voor elke ton graan die ze uitvoeren."
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Importheffing",
+         "Contingentering",
+         "Invoerverbod",
+         "Exportsubsidie"
+        ],
+        "j": 0,
+        "p": 1,
+        "label": "Op ingevoerde auto's komt 10% heffing."
+       }
+      ],
+      "uitw": [
+       "Importheffing: belasting op import.",
+       "Contingentering: een maximum.",
+       "Invoerverbod: helemaal niet.",
+       "Exportsubsidie: geld voor export."
+      ]
+     }
+    ],
+    "ond": "oprot"
+   },
+   {
+    "nr": 3,
+    "titel": "Invoerrechten",
+    "tekst": "Een importeur koopt een koelkast uit Korea voor €640,00. Daarop komt 10% invoerrecht.",
+    "p": 2,
+    "delen": [
+     {
+      "id": "a",
+      "v": "Bereken het invoerrecht.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: invoerrecht",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Een importeur koopt een koelkast uit Korea voor €640,00. Daarop komt 10% invoerrecht. Bereken het invoerrecht. Schrijf de berekening en het antwoord op.",
+        "model": "(percentage : 100) × totaal = (10 : 100) × 640,00 = €64,00",
+        "g": [
+         {
+          "t": "het juiste antwoord: €64,00, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "oinvoer-1-01-1"
+       }
+      ],
+      "uitw": [
+       "(percentage : 100) × totaal = (10 : 100) × 640,00 = €64,00"
+      ]
+     },
+     {
+      "id": "b",
+      "v": "Bereken de prijs met invoerrecht.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: prijs met invoerrecht",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Een importeur koopt een koelkast uit Korea voor €640,00. Daarop komt 10% invoerrecht. Bereken de prijs met invoerrecht. Schrijf de berekening en het antwoord op.",
+        "model": "€640,00 + €64,00 = €704,00",
+        "g": [
+         {
+          "t": "het juiste antwoord: €704,00, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "oinvoer-1-01-2"
+       }
+      ],
+      "uitw": [
+       "€640,00 + €64,00 = €704,00"
+      ]
+     }
+    ],
+    "ond": "oinvoer"
+   },
+   {
+    "nr": 4,
+    "titel": "Goed of fout?",
+    "tekst": "",
+    "p": 4,
+    "delen": [
+     {
+      "id": "",
+      "v": "Goed of fout?",
+      "velden": [
+       {
+        "type": "keuze",
+        "opties": [
+         "Goed",
+         "Fout"
+        ],
+        "j": 0,
+        "p": 1,
+        "label": "Bij vrijhandel zijn er geen importheffingen."
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Goed",
+         "Fout"
+        ],
+        "j": 1,
+        "p": 1,
+        "label": "De WTO wil meer protectie."
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Goed",
+         "Fout"
+        ],
+        "j": 0,
+        "p": 1,
+        "label": "Bij internationale arbeidsverdeling maakt elk land waar het goed in is."
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Goed",
+         "Fout"
+        ],
+        "j": 1,
+        "p": 1,
+        "label": "Bij globalisering raken landen minder met elkaar verbonden."
+       }
+      ],
+      "uitw": [
+       "De WTO wil vrijhandel.",
+       "Globalisering: landen raken meer met elkaar verbonden."
+      ]
+     }
+    ],
+    "ond": "ovrij"
+   },
+   {
+    "nr": 5,
+    "titel": "Goed of fout?",
+    "tekst": "",
+    "p": 4,
+    "delen": [
+     {
+      "id": "",
+      "v": "Goed of fout?",
+      "velden": [
+       {
+        "type": "keuze",
+        "opties": [
+         "Goed",
+         "Fout"
+        ],
+        "j": 0,
+        "p": 1,
+        "label": "De ECB bepaalt de rente voor de eurolanden."
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Goed",
+         "Fout"
+        ],
+        "j": 1,
+        "p": 1,
+        "label": "Met de euro moet je in Duitsland geld wisselen."
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Goed",
+         "Fout"
+        ],
+        "j": 0,
+        "p": 1,
+        "label": "De EMU bestaat uit de EU-landen die samen de euro hebben."
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Goed",
+         "Fout"
+        ],
+        "j": 1,
+        "p": 1,
+        "label": "De ECB int de belasting in de eurolanden."
+       }
+      ],
+      "uitw": [
+       "Met de euro hoef je in andere eurolanden niet te wisselen.",
+       "De ECB int geen belasting."
+      ]
+     }
+    ],
+    "ond": "oeuro"
+   },
+   {
+    "nr": 6,
+    "titel": "Inkomen per hoofd",
+    "tekst": "Het nationaal inkomen van Land P is 48 miljard euro. Er wonen 12 miljoen mensen.",
+    "p": 1,
+    "delen": [
+     {
+      "id": "",
+      "v": "Bereken het inkomen per hoofd van de bevolking. Rond af op hele euro's.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: inkomen per hoofd",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Het nationaal inkomen van Land P is 48 miljard euro. Er wonen 12 miljoen mensen. Bereken het inkomen per hoofd van de bevolking. Rond af op hele euro's. Schrijf de berekening en het antwoord op.",
+        "model": "nationaal inkomen : aantal inwoners = 48 miljard : 12 miljoen = €4.000",
+        "g": [
+         {
+          "t": "het juiste antwoord: €4.000,00, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "ohoofd-1-02-1"
+       }
+      ],
+      "uitw": [
+       "nationaal inkomen : aantal inwoners = 48 miljard : 12 miljoen = €4.000"
+      ]
+     }
+    ],
+    "ond": "ohoofd"
+   },
+   {
+    "nr": 7,
+    "titel": "Goed of fout?",
+    "tekst": "",
+    "p": 4,
+    "delen": [
+     {
+      "id": "",
+      "v": "Goed of fout?",
+      "velden": [
+       {
+        "type": "keuze",
+        "opties": [
+         "Goed",
+         "Fout"
+        ],
+        "j": 0,
+        "p": 1,
+        "label": "In een ontwikkelingsland is het inkomen per hoofd laag."
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Goed",
+         "Fout"
+        ],
+        "j": 1,
+        "p": 1,
+        "label": "Ontwikkelingslanden exporteren vooral machines."
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Goed",
+         "Fout"
+        ],
+        "j": 0,
+        "p": 1,
+        "label": "Bij een monocultuur is een land afhankelijk van één of enkele producten."
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Goed",
+         "Fout"
+        ],
+        "j": 1,
+        "p": 1,
+        "label": "In ontwikkelingslanden is er overal schoon drinkwater."
+       }
+      ],
+      "uitw": [
+       "Ontwikkelingslanden exporteren vooral grondstoffen en landbouwproducten.",
+       "Schoon drinkwater is er vaak te weinig."
+      ]
+     }
+    ],
+    "ond": "oontw"
+   }
+  ],
+  "mc_s2": [
+   {
+    "v": "Wat is een nadeel van protectie voor de consument?",
+    "o": [
+     "De producten worden goedkoper",
+     "De kwaliteit wordt altijd beter",
+     "De keuze in de winkel wordt groter",
+     "De producten worden duurder"
+    ],
+    "j": 3,
+    "u": "Er is minder concurrentie uit het buitenland.",
+    "ond": "oprot"
+   },
+   {
+    "v": "Hoe kan Nederland zijn internationale concurrentiepositie verbeteren?",
+    "o": [
+     "De lonen elk jaar flink verhogen",
+     "Investeren in kennis en techniek",
+     "Minder geld voor onderwijs",
+     "Hogere belasting voor bedrijven"
+    ],
+    "j": 1,
+    "u": "Met goede kennis en techniek kunnen bedrijven betere of goedkopere producten maken.",
+    "ond": "ovrij"
+   },
+   {
+    "v": "De ECB verlaagt de rente. Wat doen consumenten dan meestal?",
+    "o": [
+     "Niets, de rente telt niet",
+     "Meer sparen en minder kopen",
+     "Minder lenen en meer sparen",
+     "Meer lenen en meer kopen"
+    ],
+    "j": 3,
+    "u": "Lenen wordt goedkoper en sparen levert minder op.",
+    "ond": "oeuro"
+   },
+   {
+    "v": "Hoe leidt slecht onderwijs tot armoede?",
+    "o": [
+     "Mensen verhuizen dan naar rijke landen",
+     "Mensen willen dan niet meer gaan werken",
+     "Mensen betalen dan te veel belasting",
+     "Mensen vinden alleen werk met een laag loon"
+    ],
+    "j": 3,
+    "u": "Zonder opleiding blijft de arbeidsproductiviteit laag.",
+    "ond": "oontw"
+   },
+   {
+    "v": "Je koopt chocola met het Fairtrade-keurmerk. Wat betekent dat voor de cacaoboer?",
+    "o": [
+     "Hij krijgt een eerlijke, vaste prijs",
+     "Hij mag geen cacao meer exporteren",
+     "Hij krijgt elke maand een uitkering",
+     "Hij betaalt geen belasting meer"
+    ],
+    "j": 0,
+    "u": "Fairtrade geeft boeren een eerlijke, gegarandeerde prijs.",
+    "ond": "ohulp"
+   }
+  ],
+  "rek_s2": [
+   {
+    "nr": 1,
+    "titel": "Waarom importeren?",
+    "tekst": "",
+    "p": 5,
+    "delen": [
+     {
+      "id": "",
+      "v": "Kies bij elk product de belangrijkste reden.",
+      "velden": [
+       {
+        "type": "keuze",
+        "opties": [
+         "Klimaat",
+         "Lagere prijs",
+         "Meer keuze"
+        ],
+        "j": 0,
+        "p": 1,
+        "label": "Ananas uit Costa Rica"
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Klimaat",
+         "Lagere prijs",
+         "Meer keuze"
+        ],
+        "j": 1,
+        "p": 1,
+        "label": "T-shirts uit een land met lage lonen"
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Klimaat",
+         "Lagere prijs",
+         "Meer keuze"
+        ],
+        "j": 2,
+        "p": 1,
+        "label": "Een Italiaans automerk naast Duitse en Franse merken"
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Klimaat",
+         "Lagere prijs",
+         "Meer keuze"
+        ],
+        "j": 0,
+        "p": 1,
+        "label": "Thee uit India"
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Klimaat",
+         "Lagere prijs",
+         "Meer keuze"
+        ],
+        "j": 1,
+        "p": 1,
+        "label": "Goedkope speelgoedauto's uit een lagelonenland"
+       }
+      ],
+      "uitw": [
+       "Klimaat: het groeit hier niet.",
+       "Lagere prijs: het is daar goedkoper te maken.",
+       "Meer keuze: meer merken en soorten."
+      ]
+     }
+    ],
+    "ond": "ohandel"
+   },
+   {
+    "nr": 2,
+    "titel": "De handel van Land B",
+    "tekst": "Het nationaal inkomen van Land B is 1.080 miljard euro. De export is 702 miljard euro. De import is 648 miljard euro.",
+    "p": 2,
+    "delen": [
+     {
+      "id": "a",
+      "v": "Bereken de exportquote. Rond af op 1 decimaal.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: exportquote",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Het nationaal inkomen van Land B is 1.080 miljard euro. De export is 702 miljard euro. De import is 648 miljard euro. Bereken de exportquote. Rond af op 1 decimaal. Schrijf de berekening en het antwoord op.",
+        "model": "(export : nationaal inkomen) × 100 = (702 : 1.080) × 100 = 65%",
+        "g": [
+         {
+          "t": "het juiste antwoord: 65,0%, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "oquote-2-01-1"
+       }
+      ],
+      "uitw": [
+       "(export : nationaal inkomen) × 100 = (702 : 1.080) × 100 = 65%"
+      ]
+     },
+     {
+      "id": "b",
+      "v": "Bereken de importquote. Rond af op 1 decimaal.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: importquote",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Het nationaal inkomen van Land B is 1.080 miljard euro. De export is 702 miljard euro. De import is 648 miljard euro. Bereken de importquote. Rond af op 1 decimaal. Schrijf de berekening en het antwoord op.",
+        "model": "(import : nationaal inkomen) × 100 = (648 : 1.080) × 100 = 60%",
+        "g": [
+         {
+          "t": "het juiste antwoord: 60,0%, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "oquote-2-01-2"
+       }
+      ],
+      "uitw": [
+       "(import : nationaal inkomen) × 100 = (648 : 1.080) × 100 = 60%"
+      ]
+     }
+    ],
+    "ond": "oquote"
+   },
+   {
+    "nr": 3,
+    "titel": "Het handelssaldo",
+    "tekst": "Een land exporteert voor 388,6 miljard euro aan goederen en importeert voor 402,9 miljard euro.",
+    "p": 1,
+    "delen": [
+     {
+      "id": "",
+      "v": "Bereken het handelssaldo in miljard euro. Typ een min-teken bij een tekort.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: handelssaldo",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Een land exporteert voor 388,6 miljard euro aan goederen en importeert voor 402,9 miljard euro. Bereken het handelssaldo in miljard euro. Typ een min-teken bij een tekort. Schrijf de berekening en het antwoord op.",
+        "model": "export − import = 388,6 − 402,9 = −14,3 miljard euro (tekort)",
+        "g": [
+         {
+          "t": "het juiste antwoord: -14,30 miljard, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "obalans-2-01-1"
+       }
+      ],
+      "uitw": [
+       "export − import = 388,6 − 402,9 = −14,3 miljard euro (tekort)"
+      ]
+     }
+    ],
+    "ond": "obalans"
+   },
+   {
+    "nr": 4,
+    "titel": "Invoerrechten",
+    "tekst": "Een importeur koopt een partij schoenen uit Vietnam voor €18.450,00. Daarop komt 12,5% invoerrecht.",
+    "p": 2,
+    "delen": [
+     {
+      "id": "a",
+      "v": "Bereken het invoerrecht.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: invoerrecht",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Een importeur koopt een partij schoenen uit Vietnam voor €18.450,00. Daarop komt 12,5% invoerrecht. Bereken het invoerrecht. Schrijf de berekening en het antwoord op.",
+        "model": "(percentage : 100) × totaal = (12,5 : 100) × 18.450,00 = €2.306,25",
+        "g": [
+         {
+          "t": "het juiste antwoord: €2.306,25, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "oinvoer-2-01-1"
+       }
+      ],
+      "uitw": [
+       "(percentage : 100) × totaal = (12,5 : 100) × 18.450,00 = €2.306,25"
+      ]
+     },
+     {
+      "id": "b",
+      "v": "Bereken de prijs met invoerrecht.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: prijs met invoerrecht",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Een importeur koopt een partij schoenen uit Vietnam voor €18.450,00. Daarop komt 12,5% invoerrecht. Bereken de prijs met invoerrecht. Schrijf de berekening en het antwoord op.",
+        "model": "€18.450,00 + €2.306,25 = €20.756,25",
+        "g": [
+         {
+          "t": "het juiste antwoord: €20.756,25, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "oinvoer-2-01-2"
+       }
+      ],
+      "uitw": [
+       "€18.450,00 + €2.306,25 = €20.756,25"
+      ]
+     }
+    ],
+    "ond": "oinvoer"
+   },
+   {
+    "nr": 5,
+    "titel": "Goed of fout?",
+    "tekst": "",
+    "p": 4,
+    "delen": [
+     {
+      "id": "",
+      "v": "Goed of fout?",
+      "velden": [
+       {
+        "type": "keuze",
+        "opties": [
+         "Goed",
+         "Fout"
+        ],
+        "j": 0,
+        "p": 1,
+        "label": "Binnen de EU betaal je geen invoerrechten."
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Goed",
+         "Fout"
+        ],
+        "j": 1,
+        "p": 1,
+        "label": "Alle EU-landen hebben de euro."
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Goed",
+         "Fout"
+        ],
+        "j": 0,
+        "p": 1,
+        "label": "Een Nederlander mag in elk EU-land wonen en werken."
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Goed",
+         "Fout"
+        ],
+        "j": 1,
+        "p": 1,
+        "label": "Bij de interne markt horen hoge grenzen tussen de EU-landen."
+       }
+      ],
+      "uitw": [
+       "Niet alle EU-landen hebben de euro.",
+       "Interne markt: de grenzen spelen voor de handel geen rol."
+      ]
+     }
+    ],
+    "ond": "oeu"
+   },
+   {
+    "nr": 6,
+    "titel": "Inkomen per hoofd",
+    "tekst": "Het nationaal inkomen van Land Q is 1,86 miljard euro. Er wonen 3,1 miljoen mensen.",
+    "p": 1,
+    "delen": [
+     {
+      "id": "",
+      "v": "Bereken het inkomen per hoofd van de bevolking. Rond af op hele euro's.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: inkomen per hoofd",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Het nationaal inkomen van Land Q is 1,86 miljard euro. Er wonen 3,1 miljoen mensen. Bereken het inkomen per hoofd van de bevolking. Rond af op hele euro's. Schrijf de berekening en het antwoord op.",
+        "model": "nationaal inkomen : aantal inwoners = 1,86 miljard : 3,1 miljoen = €600",
+        "g": [
+         {
+          "t": "het juiste antwoord: €600,00, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "ohoofd-2-02-1"
+       }
+      ],
+      "uitw": [
+       "nationaal inkomen : aantal inwoners = 1,86 miljard : 3,1 miljoen = €600"
+      ]
+     }
+    ],
+    "ond": "ohoofd"
+   }
+  ],
+  "mc_s3": [],
+  "rek_s3": [
+   {
+    "nr": 1,
+    "titel": "Wederuitvoer",
+    "tekst": "",
+    "p": 2,
+    "delen": [
+     {
+      "id": "",
+      "v": "Leg uit waarom wederuitvoer voor Nederland minder oplevert dan export van producten die hier gemaakt zijn.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 2,
+        "label": "Uitleg",
+        "ph": "Typ hier je antwoord",
+        "model": "Bij wederuitvoer wordt het product hier bijna niet bewerkt. De toegevoegde waarde in Nederland is dan klein. Bij eigen producten wordt hier veel waarde toegevoegd: meer werk en inkomen.",
+        "g": [
+         {
+          "t": "bij wederuitvoer wordt het product bijna niet bewerkt",
+          "p": 1
+         },
+         {
+          "t": "de toegevoegde waarde (werk, inkomen) in Nederland is daardoor klein",
+          "p": 1
+         }
+        ],
+        "v": "Leg uit waarom wederuitvoer voor Nederland minder oplevert dan export van producten die hier gemaakt zijn.",
+        "h": [],
+        "nr": "ohandel-3-02-1"
+       }
+      ],
+      "uitw": [
+       "Bij wederuitvoer wordt het product hier bijna niet bewerkt. De toegevoegde waarde in Nederland is dan klein. Bij eigen producten wordt hier veel waarde toegevoegd: meer werk en inkomen."
+      ]
+     }
+    ],
+    "ond": "ohandel"
+   },
+   {
+    "nr": 2,
+    "titel": "Terugrekenen",
+    "tekst": "Een land heeft een exportquote van 64%. De export is 512 miljard euro.",
+    "p": 2,
+    "delen": [
+     {
+      "id": "a",
+      "v": "Bereken het nationaal inkomen van dit land.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: nationaal inkomen",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Een land heeft een exportquote van 64%. De export is 512 miljard euro. Bereken het nationaal inkomen van dit land. Schrijf de berekening en het antwoord op.",
+        "model": "Export is 64% van het nationaal inkomen: 512 : 0,64 = 800 miljard euro",
+        "g": [
+         {
+          "t": "het juiste antwoord: 800 miljard, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "oquote-3-01-1"
+       }
+      ],
+      "uitw": [
+       "Export is 64% van het nationaal inkomen: 512 : 0,64 = 800 miljard euro"
+      ]
+     },
+     {
+      "id": "b",
+      "v": "De importquote is 58,5%. Bereken de import.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: import",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Een land heeft een exportquote van 64%. De export is 512 miljard euro. De importquote is 58,5%. Bereken de import. Schrijf de berekening en het antwoord op.",
+        "model": "(58,5 : 100) × 800 = 468 miljard euro",
+        "g": [
+         {
+          "t": "het juiste antwoord: 468 miljard, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "oquote-3-01-2"
+       }
+      ],
+      "uitw": [
+       "(58,5 : 100) × 800 = 468 miljard euro"
+      ]
+     }
+    ],
+    "ond": "oquote"
+   },
+   {
+    "nr": 3,
+    "titel": "Afhankelijk van het buitenland",
+    "tekst": "",
+    "p": 2,
+    "delen": [
+     {
+      "id": "",
+      "v": "Nederland heeft een open economie. Leg uit wat er met de Nederlandse economie gebeurt als het in Duitsland slecht gaat.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 2,
+        "label": "Gevolg",
+        "ph": "Typ hier je antwoord",
+        "model": "Duitsland koopt dan minder uit Nederland. De Nederlandse export daalt, bedrijven verkopen minder en er kan werkloosheid ontstaan.",
+        "g": [
+         {
+          "t": "Duitsland koopt minder: de Nederlandse export daalt",
+          "p": 1
+         },
+         {
+          "t": "minder productie of omzet, banen kunnen verdwijnen",
+          "p": 1
+         }
+        ],
+        "v": "Nederland heeft een open economie. Leg uit wat er met de Nederlandse economie gebeurt als het in Duitsland slecht gaat.",
+        "h": [],
+        "nr": "obalans-3-01-1"
+       }
+      ],
+      "uitw": [
+       "Duitsland koopt dan minder uit Nederland. De Nederlandse export daalt, bedrijven verkopen minder en er kan werkloosheid ontstaan."
+      ]
+     }
+    ],
+    "ond": "obalans"
+   },
+   {
+    "nr": 4,
+    "titel": "Waarom beschermen?",
+    "tekst": "Een land legt een importheffing op fietsen uit het buitenland. Daar zijn fietsen veel goedkoper.",
+    "p": 2,
+    "delen": [
+     {
+      "id": "",
+      "v": "Leg uit waarom de regering de importheffing invoert. Leg ook uit wat het nadeel is voor de consumenten.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 2,
+        "label": "Doel en nadeel",
+        "ph": "Typ hier je antwoord",
+        "model": "De buitenlandse fietsen worden duurder door de heffing. Zo kunnen de eigen fietsenmakers beter concurreren en blijven er banen. Nadeel: de consument betaalt meer voor een fiets en heeft minder keuze.",
+        "g": [
+         {
+          "t": "doel: de eigen bedrijven (en banen) beschermen tegen goedkope buitenlandse fietsen",
+          "p": 1
+         },
+         {
+          "t": "nadeel: de consument betaalt een hogere prijs (of minder keuze)",
+          "p": 1
+         }
+        ],
+        "v": "Een land legt een importheffing op fietsen uit het buitenland. Daar zijn fietsen veel goedkoper. Leg uit waarom de regering de importheffing invoert. Leg ook uit wat het nadeel is voor de consumenten.",
+        "h": [],
+        "nr": "oprot-3-01-1"
+       }
+      ],
+      "uitw": [
+       "De buitenlandse fietsen worden duurder door de heffing. Zo kunnen de eigen fietsenmakers beter concurreren en blijven er banen. Nadeel: de consument betaalt meer voor een fiets en heeft minder keuze."
+      ]
+     }
+    ],
+    "ond": "oprot"
+   },
+   {
+    "nr": 5,
+    "titel": "Duurder door de heffing",
+    "tekst": "Een Nederlands bedrijf verkoopt kaas aan een land buiten de EU voor €8,40 per kilo. Dat land verhoogt het invoerrecht van 5% naar 20%.",
+    "p": 3,
+    "delen": [
+     {
+      "id": "a",
+      "v": "Bereken de prijs per kilo met 5% invoerrecht.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: prijs bij 5%",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Een Nederlands bedrijf verkoopt kaas aan een land buiten de EU voor €8,40 per kilo. Dat land verhoogt het invoerrecht van 5% naar 20%. Bereken de prijs per kilo met 5% invoerrecht. Schrijf de berekening en het antwoord op.",
+        "model": "8,40 + (0,05 × 8,40) = €8,82",
+        "g": [
+         {
+          "t": "het juiste antwoord: €8,82, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "oinvoer-3-01-1"
+       }
+      ],
+      "uitw": [
+       "8,40 + (0,05 × 8,40) = €8,82"
+      ]
+     },
+     {
+      "id": "b",
+      "v": "Bereken de prijs per kilo met 20% invoerrecht.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: prijs bij 20%",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Een Nederlands bedrijf verkoopt kaas aan een land buiten de EU voor €8,40 per kilo. Dat land verhoogt het invoerrecht van 5% naar 20%. Bereken de prijs per kilo met 20% invoerrecht. Schrijf de berekening en het antwoord op.",
+        "model": "8,40 + (0,20 × 8,40) = €10,08",
+        "g": [
+         {
+          "t": "het juiste antwoord: €10,08, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "oinvoer-3-01-2"
+       }
+      ],
+      "uitw": [
+       "8,40 + (0,20 × 8,40) = €10,08"
+      ]
+     },
+     {
+      "id": "c",
+      "v": "Bereken met hoeveel procent de prijs voor de klant stijgt. Rond af op 1 decimaal.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: stijging",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Een Nederlands bedrijf verkoopt kaas aan een land buiten de EU voor €8,40 per kilo. Dat land verhoogt het invoerrecht van 5% naar 20%. Bereken met hoeveel procent de prijs voor de klant stijgt. Rond af op 1 decimaal. Schrijf de berekening en het antwoord op.",
+        "model": "(nieuw − oud) : oud × 100 = (10,08 − 8,82) : 8,82 × 100 = 14,3%",
+        "g": [
+         {
+          "t": "het juiste antwoord: 14,3%, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "oinvoer-3-01-3"
+       }
+      ],
+      "uitw": [
+       "(nieuw − oud) : oud × 100 = (10,08 − 8,82) : 8,82 × 100 = 14,3%"
+      ]
+     }
+    ],
+    "ond": "oinvoer"
+   },
+   {
+    "nr": 6,
+    "titel": "Vrijhandel",
+    "tekst": "",
+    "p": 2,
+    "delen": [
+     {
+      "id": "",
+      "v": "Noem een voordeel van vrijhandel voor consumenten en een nadeel voor bedrijven in een land met hoge lonen.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 2,
+        "label": "Voordeel en nadeel",
+        "ph": "Typ hier je antwoord",
+        "model": "Voordeel: producten worden goedkoper en er is meer keuze. Nadeel: bedrijven krijgen concurrentie van goedkope buitenlandse bedrijven; er kunnen banen verdwijnen naar landen met lage lonen.",
+        "g": [
+         {
+          "t": "voordeel consument: lagere prijzen of meer keuze",
+          "p": 1
+         },
+         {
+          "t": "nadeel: meer concurrentie, banen kunnen verdwijnen",
+          "p": 1
+         }
+        ],
+        "v": "Noem een voordeel van vrijhandel voor consumenten en een nadeel voor bedrijven in een land met hoge lonen.",
+        "h": [],
+        "nr": "ovrij-3-02-1"
+       }
+      ],
+      "uitw": [
+       "Voordeel: producten worden goedkoper en er is meer keuze. Nadeel: bedrijven krijgen concurrentie van goedkope buitenlandse bedrijven; er kunnen banen verdwijnen naar landen met lage lonen."
+      ]
+     }
+    ],
+    "ond": "ovrij"
+   },
+   {
+    "nr": 7,
+    "titel": "Voordeel voor bedrijven",
+    "tekst": "Een Nederlandse fabrikant van fietsen verkoopt in heel Europa.",
+    "p": 2,
+    "delen": [
+     {
+      "id": "",
+      "v": "Leg uit waarom een Nederlandse fabrikant voordeel heeft van de interne markt van de EU. Noem twee voordelen.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 2,
+        "label": "Twee voordelen",
+        "ph": "Typ hier je antwoord",
+        "model": "Hij kan zonder invoerrechten en zonder controles aan de grens verkopen in alle EU-landen: een veel grotere markt met meer klanten. Ook kan hij makkelijk personeel uit andere EU-landen aannemen.",
+        "g": [
+         {
+          "t": "geen invoerrechten of grenscontroles binnen de EU",
+          "p": 1
+         },
+         {
+          "t": "een grotere markt (meer klanten) of makkelijk personeel uit andere EU-landen",
+          "p": 1
+         }
+        ],
+        "v": "Een Nederlandse fabrikant van fietsen verkoopt in heel Europa. Leg uit waarom een Nederlandse fabrikant voordeel heeft van de interne markt van de EU. Noem twee voordelen.",
+        "h": [],
+        "nr": "oeu-3-01-1"
+       }
+      ],
+      "uitw": [
+       "Hij kan zonder invoerrechten en zonder controles aan de grens verkopen in alle EU-landen: een veel grotere markt met meer klanten. Ook kan hij makkelijk personeel uit andere EU-landen aannemen."
+      ]
+     }
+    ],
+    "ond": "oeu"
+   },
+   {
+    "nr": 8,
+    "titel": "Voordelen van de euro",
+    "tekst": "",
+    "p": 2,
+    "delen": [
+     {
+      "id": "",
+      "v": "Noem twee voordelen van de euro voor een Nederlandse webwinkel die ook in België en Frankrijk verkoopt.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 2,
+        "label": "Twee voordelen",
+        "ph": "Typ hier je antwoord",
+        "model": "Geen kosten voor geld wisselen en geen risico dat de wisselkoers verandert. Klanten kunnen prijzen makkelijk vergelijken.",
+        "g": [
+         {
+          "t": "geen wisselkosten (geen geld wisselen)",
+          "p": 1
+         },
+         {
+          "t": "geen wisselkoersrisico of prijzen makkelijk te vergelijken",
+          "p": 1
+         }
+        ],
+        "v": "Noem twee voordelen van de euro voor een Nederlandse webwinkel die ook in België en Frankrijk verkoopt.",
+        "h": [],
+        "nr": "oeuro-3-02-1"
+       }
+      ],
+      "uitw": [
+       "Geen kosten voor geld wisselen en geen risico dat de wisselkoers verandert. Klanten kunnen prijzen makkelijk vergelijken."
+      ]
+     }
+    ],
+    "ond": "oeuro"
+   },
+   {
+    "nr": 9,
+    "titel": "Twee landen vergelijken",
+    "tekst": "Land S: nationaal inkomen 36 miljard euro, 24 miljoen inwoners. Land T: nationaal inkomen 990 miljard euro, 18 miljoen inwoners.",
+    "p": 3,
+    "delen": [
+     {
+      "id": "a",
+      "v": "Bereken het inkomen per hoofd van land S.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: land S",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Land S: nationaal inkomen 36 miljard euro, 24 miljoen inwoners. Land T: nationaal inkomen 990 miljard euro, 18 miljoen inwoners. Bereken het inkomen per hoofd van land S. Schrijf de berekening en het antwoord op.",
+        "model": "36 miljard : 24 miljoen = €1.500",
+        "g": [
+         {
+          "t": "het juiste antwoord: €1.500,00, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "ohoofd-3-01-1"
+       }
+      ],
+      "uitw": [
+       "36 miljard : 24 miljoen = €1.500"
+      ]
+     },
+     {
+      "id": "b",
+      "v": "Bereken het inkomen per hoofd van land T.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: land T",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Land S: nationaal inkomen 36 miljard euro, 24 miljoen inwoners. Land T: nationaal inkomen 990 miljard euro, 18 miljoen inwoners. Bereken het inkomen per hoofd van land T. Schrijf de berekening en het antwoord op.",
+        "model": "990 miljard : 18 miljoen = €55.000",
+        "g": [
+         {
+          "t": "het juiste antwoord: €55.000,00, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "ohoofd-3-01-2"
+       }
+      ],
+      "uitw": [
+       "990 miljard : 18 miljoen = €55.000"
+      ]
+     },
+     {
+      "id": "c",
+      "v": "Bereken hoeveel keer zo hoog het inkomen per hoofd in land T is. Rond af op 1 decimaal.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: keer zo hoog",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Land S: nationaal inkomen 36 miljard euro, 24 miljoen inwoners. Land T: nationaal inkomen 990 miljard euro, 18 miljoen inwoners. Bereken hoeveel keer zo hoog het inkomen per hoofd in land T is. Rond af op 1 decimaal. Schrijf de berekening en het antwoord op.",
+        "model": "55.000 : 1.500 = 36,7 keer",
+        "g": [
+         {
+          "t": "het juiste antwoord: 36,70 keer, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "ohoofd-3-01-3"
+       }
+      ],
+      "uitw": [
+       "55.000 : 1.500 = 36,7 keer"
+      ]
+     }
+    ],
+    "ond": "ohoofd"
+   },
+   {
+    "nr": 10,
+    "titel": "Kenmerken",
+    "tekst": "",
+    "p": 3,
+    "delen": [
+     {
+      "id": "",
+      "v": "Noem drie kenmerken van een ontwikkelingsland.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 3,
+        "label": "Drie kenmerken",
+        "ph": "Typ hier je antwoord",
+        "model": "Bijvoorbeeld: een laag inkomen per hoofd, slechte gezondheidszorg, weinig onderwijs, weinig schoon drinkwater, ondervoeding, een monocultuur, export van vooral grondstoffen.",
+        "g": [
+         {
+          "t": "eerste juiste kenmerk",
+          "p": 1
+         },
+         {
+          "t": "tweede juiste kenmerk",
+          "p": 1
+         },
+         {
+          "t": "derde juiste kenmerk",
+          "p": 1
+         }
+        ],
+        "v": "Noem drie kenmerken van een ontwikkelingsland.",
+        "h": [],
+        "nr": "oontw-3-02-1"
+       }
+      ],
+      "uitw": [
+       "Bijvoorbeeld: een laag inkomen per hoofd, slechte gezondheidszorg, weinig onderwijs, weinig schoon drinkwater, ondervoeding, een monocultuur, export van vooral grondstoffen."
+      ]
+     }
+    ],
+    "ond": "oontw"
+   },
+   {
+    "nr": 11,
+    "titel": "Noodhulp of structurele hulp?",
+    "tekst": "",
+    "p": 2,
+    "delen": [
+     {
+      "id": "",
+      "v": "Leg het verschil uit tussen noodhulp en structurele hulp. Leg ook uit waarom structurele hulp beter helpt om uit de armoede te komen.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 2,
+        "label": "Verschil en uitleg",
+        "ph": "Typ hier je antwoord",
+        "model": "Noodhulp is snelle hulp na een ramp, zodat mensen overleven. Structurele hulp is voor de lange termijn, bijvoorbeeld scholen en wegen. Daarmee kan een land zichzelf later redden en de vicieuze cirkel doorbreken.",
+        "g": [
+         {
+          "t": "noodhulp: snel, na een ramp, om te overleven",
+          "p": 1
+         },
+         {
+          "t": "structurele hulp: voor de lange termijn, zodat het land zichzelf kan redden",
+          "p": 1
+         }
+        ],
+        "v": "Leg het verschil uit tussen noodhulp en structurele hulp. Leg ook uit waarom structurele hulp beter helpt om uit de armoede te komen.",
+        "h": [],
+        "nr": "ohulp-3-01-1"
+       }
+      ],
+      "uitw": [
+       "Noodhulp is snelle hulp na een ramp, zodat mensen overleven. Structurele hulp is voor de lange termijn, bijvoorbeeld scholen en wegen. Daarmee kan een land zichzelf later redden en de vicieuze cirkel doorbreken."
+      ]
+     }
+    ],
+    "ond": "ohulp"
+   }
   ]
  },
  "toetsen": {
+  "t2": {
+   "n": 2,
+   "t": "1-ster oefentoets · Basis",
+   "sub": "1 ster · alle onderwerpen van hoofdstuk 8",
+   "ster": 1,
+   "min": 30,
+   "mc": "mc_s1",
+   "open": null,
+   "rek": "rek_s1"
+  },
+  "t3": {
+   "n": 3,
+   "t": "2-ster oefentoets · Toepassen",
+   "sub": "2 sterren · alle onderwerpen van hoofdstuk 8",
+   "ster": 2,
+   "min": 30,
+   "mc": "mc_s2",
+   "open": null,
+   "rek": "rek_s2"
+  },
+  "t4": {
+   "n": 4,
+   "t": "3-ster oefentoets · Uitdaging",
+   "sub": "3 sterren · alle onderwerpen van hoofdstuk 8",
+   "ster": 3,
+   "min": 45,
+   "mc": "mc_s3",
+   "open": null,
+   "rek": "rek_s3"
+  },
   "t1": {
    "n": 1,
    "t": "oefentoets A",
@@ -749,9 +2156,81 @@
  },
  "VERS": [
   {
+   "n": 2,
+   "min": 30,
+   "pts": 25
+  },
+  {
+   "n": 3,
+   "min": 30,
+   "pts": 20
+  },
+  {
+   "n": 4,
+   "min": 45,
+   "pts": 25
+  },
+  {
    "n": 1,
    "min": 50,
    "pts": 49
   }
- ]
+ ],
+ "onderwerpen": {
+  "ohandel": {
+   "t": "Import, export, wederuitvoer en redenen om te handelen",
+   "par": "8.1",
+   "tip": "Export: verkopen aan het buitenland. Import: kopen uit het buitenland. Wederuitvoer: invoeren en bijna onbewerkt weer uitvoeren. Je importeert om het klimaat, de lagere prijs en meer keuze."
+  },
+  "oquote": {
+   "t": "Exportquote en importquote",
+   "par": "8.1",
+   "tip": "Exportquote = (export : nationaal inkomen) × 100. Importquote = (import : nationaal inkomen) × 100."
+  },
+  "obalans": {
+   "t": "Open economie, betalingsbalans en handelssaldo",
+   "par": "8.1",
+   "tip": "Open economie: veel import en export. Betalingsbalans: alle ontvangsten uit en betalingen aan het buitenland. Handelssaldo = export − import."
+  },
+  "oprot": {
+   "t": "Protectiemaatregelen",
+   "par": "8.2",
+   "tip": "Importheffing, contingentering (maximum), invoerverbod en exportsubsidie. Ze beschermen eigen bedrijven, maar maken producten duurder voor de consument."
+  },
+  "oinvoer": {
+   "t": "Rekenen met invoerrechten",
+   "par": "8.2",
+   "tip": "Invoerrecht = (percentage : 100) × de prijs. De nieuwe prijs is de oude prijs plus het invoerrecht."
+  },
+  "ovrij": {
+   "t": "Concurrentiepositie, vrijhandel en de WTO",
+   "par": "8.2",
+   "tip": "Concurrentiepositie: hoe goed bedrijven concurreren met het buitenland. Vrijhandel: handel zonder protectie. De WTO wil vrijhandel. Internationale arbeidsverdeling: elk land maakt waar het goed in is."
+  },
+  "oeu": {
+   "t": "De EU, de interne markt en vrij verkeer",
+   "par": "8.3",
+   "tip": "Interne markt: binnen de EU spelen grenzen voor de handel geen rol. Vrij verkeer van goederen en diensten, personen en kapitaal."
+  },
+  "oeuro": {
+   "t": "De EMU, de euro en de ECB",
+   "par": "8.3",
+   "tip": "De EMU: EU-landen met de euro. Geen geld wisselen en prijzen makkelijk vergelijken. De ECB bewaakt de waarde van de euro en bepaalt de rente."
+  },
+  "ohoofd": {
+   "t": "Inkomen per hoofd van de bevolking",
+   "par": "8.4",
+   "tip": "Inkomen per hoofd = nationaal inkomen : aantal inwoners. Het is een gemiddelde: je ziet de verdeling niet."
+  },
+  "oontw": {
+   "t": "Ontwikkelingslanden en de vicieuze cirkel",
+   "par": "8.4",
+   "tip": "Kenmerken: laag inkomen per hoofd, slechte zorg en onderwijs, weinig schoon water, monocultuur. Vicieuze cirkel: het ene probleem veroorzaakt het andere."
+  },
+  "ohulp": {
+   "t": "Noodhulp, structurele hulp en Fairtrade",
+   "par": "8.4",
+   "tip": "Noodhulp: snel na een ramp. Structurele hulp: voor de lange termijn. Gebonden hulp: besteden in het land dat geeft. Fairtrade: een eerlijke, vaste prijs voor boeren."
+  }
+ }
 }

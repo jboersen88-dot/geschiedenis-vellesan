@@ -1,0 +1,1472 @@
+{
+"1": [
+{
+"id": "nhandel-1-03",
+"ond": "nhandel",
+"s": 1,
+"soort": "mc",
+"v": "Wat is wederuitvoer?",
+"o": [
+"Ingevoerde goederen bijna onbewerkt weer uitvoeren",
+"Uitgevoerde goederen later weer terugkopen",
+"Goederen uitvoeren die hier zijn gemaakt",
+"Goederen invoeren voor eigen gebruik hier"
+],
+"j": 0,
+"u": "Bijvoorbeeld fruit dat in Rotterdam een andere verpakking krijgt.",
+"h": "f68b31b3",
+"tk": 1
+},
+{
+"id": "nquote-1-02",
+"ond": "nquote",
+"s": 1,
+"soort": "reken",
+"titel": "De handel in cijfers",
+"tekst": "Het nationaal inkomen van een land is 940 miljard euro. De exportwaarde is 780 miljard euro.",
+"delen": [
+{
+"id": "",
+"v": "Bereken de exportquote. Rond af op 1 decimaal.",
+"velden": [
+{
+"type": "open",
+"p": 1,
+"label": "Berekening en antwoord: exportquote",
+"ph": "Schrijf je berekening en je antwoord",
+"v": "Het nationaal inkomen van een land is 940 miljard euro. De exportwaarde is 780 miljard euro. Bereken de exportquote. Rond af op 1 decimaal. Schrijf de berekening en het antwoord op.",
+"model": "(exportwaarde : nationaal inkomen) × 100 = (780 : 940) × 100 = 83%",
+"g": [
+{
+"t": "het juiste antwoord: 83,0%, met een berekening",
+"p": 1
+}
+],
+"h": [],
+"een": 1,
+"nr": "nquote-1-02-1"
+}
+],
+"uitw": [
+"(exportwaarde : nationaal inkomen) × 100 = (780 : 940) × 100 = 83%"
+]
+}
+],
+"p": 1,
+"h": "67caec8c",
+"tk": 1
+},
+{
+"id": "nbalans-1-02",
+"ond": "nbalans",
+"s": 1,
+"soort": "mc",
+"v": "De exportinkomsten zijn hoger dan de uitgaven aan import. Hoe heet dat?",
+"o": [
+"Een handelsoverschot",
+"Een handelstekort",
+"Een begrotingsoverschot",
+"Een begrotingstekort"
+],
+"j": 0,
+"u": "Meer export dan import.",
+"h": "60ee8632",
+"tk": 1
+},
+{
+"id": "nkoers-1-01",
+"ond": "nkoers",
+"s": 1,
+"soort": "mc",
+"v": "Wat is een wisselkoers?",
+"o": [
+"De waarde van een valuta in een andere valuta",
+"De prijs van een aandeel op de beurs",
+"De rente die de bank op spaargeld geeft",
+"De belasting op ingevoerde producten"
+],
+"j": 0,
+"u": "Bijvoorbeeld de waarde van de euro in dollars.",
+"h": "a5303e50",
+"tk": 1
+},
+{
+"id": "narb-1-01",
+"ond": "narb",
+"s": 1,
+"soort": "mc",
+"v": "Wat is internationale arbeidsverdeling?",
+"o": [
+"Landen maken waar ze het best en goedkoopst in zijn",
+"Landen verdelen de werklozen eerlijk over de wereld",
+"Landen maken alle producten die ze nodig hebben zelf",
+"Landen spreken af hoeveel uur mensen mogen werken"
+],
+"j": 0,
+"u": "Landen maken en exporteren waar ze goed in zijn.",
+"h": "52cbe25f",
+"tk": 1
+},
+{
+"id": "nprot-1-07",
+"ond": "nprot",
+"s": 1,
+"soort": "indeel",
+"titel": "Welke maatregel?",
+"tekst": "",
+"delen": [
+{
+"id": "",
+"v": "Kies bij elk voorbeeld de protectiemaatregel.",
+"velden": [
+{
+"type": "keuze",
+"opties": [
+"Invoerrechten",
+"Contingentering",
+"Invoerverbod",
+"Exportsubsidie",
+"Exportverbod"
+],
+"j": 0,
+"p": 1,
+"label": "Op ingevoerde fietsen komt 12% belasting."
+},
+{
+"type": "keuze",
+"opties": [
+"Invoerrechten",
+"Contingentering",
+"Invoerverbod",
+"Exportsubsidie",
+"Exportverbod"
+],
+"j": 1,
+"p": 1,
+"label": "Er mogen hooguit 8.000 ton aardappelen worden ingevoerd."
+},
+{
+"type": "keuze",
+"opties": [
+"Invoerrechten",
+"Contingentering",
+"Invoerverbod",
+"Exportsubsidie",
+"Exportverbod"
+],
+"j": 3,
+"p": 1,
+"label": "Bedrijven krijgen geld voor elke machine die ze uitvoeren."
+},
+{
+"type": "keuze",
+"opties": [
+"Invoerrechten",
+"Contingentering",
+"Invoerverbod",
+"Exportsubsidie",
+"Exportverbod"
+],
+"j": 4,
+"p": 1,
+"label": "Chipmachines mogen niet naar land Z."
+},
+{
+"type": "keuze",
+"opties": [
+"Invoerrechten",
+"Contingentering",
+"Invoerverbod",
+"Exportsubsidie",
+"Exportverbod"
+],
+"j": 2,
+"p": 1,
+"label": "Kipfilet met verboden stoffen mag het land niet in."
+}
+],
+"uitw": [
+"Invoerrechten: belasting. Contingentering: maximum. Invoerverbod: niets erin. Exportsubsidie: geld voor export. Exportverbod: niets eruit."
+]
+}
+],
+"p": 5,
+"h": "36cfb509",
+"tk": 1
+},
+{
+"id": "ninvoer-1-01",
+"ond": "ninvoer",
+"s": 1,
+"soort": "reken",
+"titel": "Invoerrechten",
+"tekst": "Een importeur koopt een e-bike uit China voor €1.450,00. Daarop komt 6% invoerrecht.",
+"delen": [
+{
+"id": "a",
+"v": "Bereken het invoerrecht.",
+"velden": [
+{
+"type": "open",
+"p": 1,
+"label": "Berekening en antwoord: invoerrecht",
+"ph": "Schrijf je berekening en je antwoord",
+"v": "Een importeur koopt een e-bike uit China voor €1.450,00. Daarop komt 6% invoerrecht. Bereken het invoerrecht. Schrijf de berekening en het antwoord op.",
+"model": "(percentage : 100) × totaal = (6 : 100) × 1.450,00 = €87,00",
+"g": [
+{
+"t": "het juiste antwoord: €87,00, met een berekening",
+"p": 1
+}
+],
+"h": [],
+"een": 1,
+"nr": "ninvoer-1-01-1"
+}
+],
+"uitw": [
+"(percentage : 100) × totaal = (6 : 100) × 1.450,00 = €87,00"
+]
+},
+{
+"id": "b",
+"v": "Bereken de prijs met invoerrecht.",
+"velden": [
+{
+"type": "open",
+"p": 1,
+"label": "Berekening en antwoord: prijs met invoerrecht",
+"ph": "Schrijf je berekening en je antwoord",
+"v": "Een importeur koopt een e-bike uit China voor €1.450,00. Daarop komt 6% invoerrecht. Bereken de prijs met invoerrecht. Schrijf de berekening en het antwoord op.",
+"model": "€1.450,00 + €87,00 = €1.537,00",
+"g": [
+{
+"t": "het juiste antwoord: €1.537,00, met een berekening",
+"p": 1
+}
+],
+"h": [],
+"een": 1,
+"nr": "ninvoer-1-01-2"
+}
+],
+"uitw": [
+"€1.450,00 + €87,00 = €1.537,00"
+]
+}
+],
+"p": 2,
+"h": "fd05a875",
+"tk": 1
+},
+{
+"id": "nwto-1-04",
+"ond": "nwto",
+"s": 1,
+"soort": "gf",
+"titel": "Goed of fout?",
+"tekst": "",
+"delen": [
+{
+"id": "",
+"v": "Goed of fout?",
+"velden": [
+{
+"type": "keuze",
+"opties": [
+"Goed",
+"Fout"
+],
+"j": 0,
+"p": 1,
+"label": "Vrijhandel is handel zonder handelsbelemmeringen."
+},
+{
+"type": "keuze",
+"opties": [
+"Goed",
+"Fout"
+],
+"j": 1,
+"p": 1,
+"label": "De WTO wil de handel minder vrij maken."
+},
+{
+"type": "keuze",
+"opties": [
+"Goed",
+"Fout"
+],
+"j": 0,
+"p": 1,
+"label": "Tussen de EU-landen is er vrijhandel."
+},
+{
+"type": "keuze",
+"opties": [
+"Goed",
+"Fout"
+],
+"j": 1,
+"p": 1,
+"label": "De WTO bewaakt de waarde van de euro."
+}
+],
+"uitw": [
+"De WTO wil de handel vrijer en eerlijker maken.",
+"De ECB bewaakt de euro."
+]
+}
+],
+"p": 4,
+"h": "6a4fc372",
+"tk": 1
+},
+{
+"id": "neu-1-05",
+"ond": "neu",
+"s": 1,
+"soort": "mc",
+"v": "Wat is harmonisatie?",
+"o": [
+"Regels en wetten op elkaar afstemmen",
+"De grenzen tussen landen sluiten",
+"De lonen in alle landen verhogen",
+"Nieuwe landen lid laten worden"
+],
+"j": 0,
+"u": "Zodat bedrijven eerlijk met elkaar concurreren.",
+"h": "5a57fbb1",
+"tk": 1
+},
+{
+"id": "neuro-1-05",
+"ond": "neuro",
+"s": 1,
+"soort": "gf",
+"titel": "Goed of fout?",
+"tekst": "",
+"delen": [
+{
+"id": "",
+"v": "Goed of fout?",
+"velden": [
+{
+"type": "keuze",
+"opties": [
+"Goed",
+"Fout"
+],
+"j": 0,
+"p": 1,
+"label": "De ECB bewaakt de waarde van de euro."
+},
+{
+"type": "keuze",
+"opties": [
+"Goed",
+"Fout"
+],
+"j": 1,
+"p": 1,
+"label": "Alle EU-landen hebben de euro."
+},
+{
+"type": "keuze",
+"opties": [
+"Goed",
+"Fout"
+],
+"j": 0,
+"p": 1,
+"label": "Met de euro heb je geen kosten voor geld wisselen in andere eurolanden."
+},
+{
+"type": "keuze",
+"opties": [
+"Goed",
+"Fout"
+],
+"j": 1,
+"p": 1,
+"label": "De ECB streeft naar 10% inflatie per jaar."
+}
+],
+"uitw": [
+"Niet alle EU-landen hebben de euro.",
+"De ECB streeft naar ongeveer 2% inflatie."
+]
+}
+],
+"p": 4,
+"h": "932631fb",
+"tk": 1
+},
+{
+"id": "nglob-1-01",
+"ond": "nglob",
+"s": 1,
+"soort": "mc",
+"v": "Wat is globalisering?",
+"o": [
+"Mensen en bedrijven raken wereldwijd steeds meer verbonden",
+"Landen sluiten hun grenzen voor producten uit andere landen",
+"Bedrijven gaan alleen nog in hun eigen land verkopen",
+"De overheid neemt bedrijven over van particulieren"
+],
+"j": 0,
+"u": "Door meer wereldwijde contacten en handel.",
+"h": "b646a912",
+"tk": 1
+},
+{
+"id": "nconc-1-01",
+"ond": "nconc",
+"s": 1,
+"soort": "mc",
+"v": "Wat is de internationale concurrentiepositie?",
+"o": [
+"Hoe goed een land beter of goedkoper kan produceren",
+"Hoeveel landen lid zijn van de Europese Unie",
+"Hoeveel een land per jaar aan import uitgeeft",
+"Hoe hoog de invoerrechten van een land zijn"
+],
+"j": 0,
+"u": "Vergeleken met andere landen.",
+"h": "f4f611f8",
+"tk": 1
+},
+{
+"id": "npct-1-01",
+"ond": "npct",
+"s": 1,
+"soort": "reken",
+"titel": "Meer of minder handel",
+"tekst": "De export van bloemen ging van 6,2 miljard euro naar 6,82 miljard euro.",
+"delen": [
+{
+"id": "",
+"v": "Bereken met hoeveel procent dat is veranderd. Rond af op 1 decimaal. Typ een min-teken bij een daling.",
+"velden": [
+{
+"type": "open",
+"p": 1,
+"label": "Berekening en antwoord: verandering",
+"ph": "Schrijf je berekening en je antwoord",
+"v": "De export van bloemen ging van 6,2 miljard euro naar 6,82 miljard euro. Bereken met hoeveel procent dat is veranderd. Rond af op 1 decimaal. Typ een min-teken bij een daling. Schrijf de berekening en het antwoord op.",
+"model": "(nieuw − oud) : oud × 100 = (6,82 − 6,2) : 6,2 × 100 = 10%",
+"g": [
+{
+"t": "het juiste antwoord: 10,0%, met een berekening",
+"p": 1
+}
+],
+"h": [],
+"een": 1,
+"nr": "npct-1-01-1"
+}
+],
+"uitw": [
+"(nieuw − oud) : oud × 100 = (6,82 − 6,2) : 6,2 × 100 = 10%"
+]
+}
+],
+"p": 1,
+"h": "63ee7e85",
+"tk": 1
+}
+],
+"2": [
+{
+"id": "nhandel-2-02",
+"ond": "nhandel",
+"s": 2,
+"soort": "indeel",
+"titel": "Export, import of wederuitvoer?",
+"tekst": "",
+"delen": [
+{
+"id": "",
+"v": "Kies bij elk voorbeeld.",
+"velden": [
+{
+"type": "keuze",
+"opties": [
+"Export",
+"Import",
+"Wederuitvoer"
+],
+"j": 0,
+"p": 1,
+"label": "Tomaten uit het Westland gaan naar Zweden."
+},
+{
+"type": "keuze",
+"opties": [
+"Export",
+"Import",
+"Wederuitvoer"
+],
+"j": 1,
+"p": 1,
+"label": "Een fabriek koopt koper uit Chili."
+},
+{
+"type": "keuze",
+"opties": [
+"Export",
+"Import",
+"Wederuitvoer"
+],
+"j": 2,
+"p": 1,
+"label": "Sinaasappels uit Spanje komen in Venlo aan en gaan in nieuwe kratten door naar Polen."
+},
+{
+"type": "keuze",
+"opties": [
+"Export",
+"Import",
+"Wederuitvoer"
+],
+"j": 0,
+"p": 1,
+"label": "Een Nederlands bedrijf verkoopt chipmachines aan Taiwan."
+},
+{
+"type": "keuze",
+"opties": [
+"Export",
+"Import",
+"Wederuitvoer"
+],
+"j": 1,
+"p": 1,
+"label": "Een kledingwinkel koopt jassen uit Turkije."
+}
+],
+"uitw": [
+"Export: verkopen aan het buitenland. Import: kopen uit het buitenland. Wederuitvoer: alleen doorvoeren, bijna niet bewerkt."
+]
+}
+],
+"p": 5,
+"h": "88e5781d",
+"tk": 1
+},
+{
+"id": "nquote-2-01",
+"ond": "nquote",
+"s": 2,
+"soort": "mc",
+"v": "Een land heeft een lage exportquote en een lage importquote. Wat voor economie is dat?",
+"o": [
+"Een gesloten economie",
+"Een open economie",
+"Een planeconomie",
+"Een vrije economie"
+],
+"j": 0,
+"u": "Weinig in- en uitvoer in verhouding tot het nationaal inkomen.",
+"h": "20c85be0",
+"tk": 1
+},
+{
+"id": "nbalans-2-02",
+"ond": "nbalans",
+"s": 2,
+"soort": "reken",
+"titel": "Overschot of tekort?",
+"tekst": "De exportwaarde van een land is 517,3 miljard euro. De importwaarde is 534,8 miljard euro.",
+"delen": [
+{
+"id": "",
+"v": "Bereken het handelssaldo in miljard euro. Typ een min-teken bij een tekort.",
+"velden": [
+{
+"type": "open",
+"p": 1,
+"label": "Berekening en antwoord: handelssaldo",
+"ph": "Schrijf je berekening en je antwoord",
+"v": "De exportwaarde van een land is 517,3 miljard euro. De importwaarde is 534,8 miljard euro. Bereken het handelssaldo in miljard euro. Typ een min-teken bij een tekort. Schrijf de berekening en het antwoord op.",
+"model": "exportwaarde − importwaarde = 517,3 − 534,8 = −17,5 (tekort)",
+"g": [
+{
+"t": "het juiste antwoord: -17,50 miljard, met een berekening",
+"p": 1
+}
+],
+"h": [],
+"een": 1,
+"nr": "nbalans-2-02-1"
+}
+],
+"uitw": [
+"exportwaarde − importwaarde = 517,3 − 534,8 = −17,5 (tekort)"
+]
+}
+],
+"p": 1,
+"h": "7963a43f",
+"tk": 1
+},
+{
+"id": "nkoers-2-01",
+"ond": "nkoers",
+"s": 2,
+"soort": "mc",
+"v": "De koers van de euro daalt ten opzichte van de dollar. Wat gebeurt er?",
+"o": [
+"Onze producten worden goedkoper voor Amerikanen",
+"Onze producten worden duurder voor Amerikanen",
+"Amerikaanse producten worden goedkoper voor ons",
+"Er verandert niets aan de prijzen van producten"
+],
+"j": 0,
+"u": "Amerikanen krijgen meer euro's voor hun dollar.",
+"h": "e67e084b",
+"tk": 1
+},
+{
+"id": "narb-2-01",
+"ond": "narb",
+"s": 2,
+"soort": "mc",
+"v": "Land A maakt goedkoop kleding, land B maakt goede machines. Wat is het slimst?",
+"o": [
+"A kleding en B machines, dan ruilen",
+"A en B maken allebei alles zelf",
+"A en B maken allebei alleen kleding",
+"A maakt machines en B maakt kleding"
+],
+"j": 0,
+"u": "Bij internationale arbeidsverdeling maakt elk land waar het het best en goedkoopst in is, en ruilt het met andere landen.",
+"h": "fd6db9fc",
+"tk": 1
+},
+{
+"id": "nprot-2-01",
+"ond": "nprot",
+"s": 2,
+"soort": "mc",
+"v": "Wat is een nadeel van invoerrechten voor consumenten?",
+"o": [
+"Ingevoerde producten worden duurder",
+"Ingevoerde producten worden slechter",
+"Er komen meer producten in de winkel",
+"De lonen in eigen land gaan omlaag"
+],
+"j": 0,
+"u": "De heffing komt bovenop de prijs.",
+"h": "76f445f8",
+"tk": 1
+},
+{
+"id": "ninvoer-2-01",
+"ond": "ninvoer",
+"s": 2,
+"soort": "reken",
+"titel": "Invoerrechten",
+"tekst": "Een importeur koopt een partij zonnepanelen voor €86.400,00. Daarop komt 14,5% invoerrecht.",
+"delen": [
+{
+"id": "a",
+"v": "Bereken het invoerrecht.",
+"velden": [
+{
+"type": "open",
+"p": 1,
+"label": "Berekening en antwoord: invoerrecht",
+"ph": "Schrijf je berekening en je antwoord",
+"v": "Een importeur koopt een partij zonnepanelen voor €86.400,00. Daarop komt 14,5% invoerrecht. Bereken het invoerrecht. Schrijf de berekening en het antwoord op.",
+"model": "(percentage : 100) × totaal = (14,5 : 100) × 86.400,00 = €12.528,00",
+"g": [
+{
+"t": "het juiste antwoord: €12.528,00, met een berekening",
+"p": 1
+}
+],
+"h": [],
+"een": 1,
+"nr": "ninvoer-2-01-1"
+}
+],
+"uitw": [
+"(percentage : 100) × totaal = (14,5 : 100) × 86.400,00 = €12.528,00"
+]
+},
+{
+"id": "b",
+"v": "Bereken de prijs met invoerrecht.",
+"velden": [
+{
+"type": "open",
+"p": 1,
+"label": "Berekening en antwoord: prijs met invoerrecht",
+"ph": "Schrijf je berekening en je antwoord",
+"v": "Een importeur koopt een partij zonnepanelen voor €86.400,00. Daarop komt 14,5% invoerrecht. Bereken de prijs met invoerrecht. Schrijf de berekening en het antwoord op.",
+"model": "€86.400,00 + €12.528,00 = €98.928,00",
+"g": [
+{
+"t": "het juiste antwoord: €98.928,00, met een berekening",
+"p": 1
+}
+],
+"h": [],
+"een": 1,
+"nr": "ninvoer-2-01-2"
+}
+],
+"uitw": [
+"€86.400,00 + €12.528,00 = €98.928,00"
+]
+}
+],
+"p": 2,
+"h": "58922317",
+"tk": 1
+},
+{
+"id": "nwto-2-01",
+"ond": "nwto",
+"s": 2,
+"soort": "mc",
+"v": "Een land houdt zich niet aan de afspraken over invoerrechten. Welke organisatie controleert dat?",
+"o": [
+"De WTO",
+"De ECB",
+"De EMU",
+"Het CBS"
+],
+"j": 0,
+"u": "De WTO controleert of landen hun afspraken over handel nakomen.",
+"h": "24c42ccb",
+"tk": 1
+},
+{
+"id": "neu-2-03",
+"ond": "neu",
+"s": 2,
+"soort": "mc",
+"v": "In alle EU-landen gelden dezelfde veiligheidseisen voor speelgoed. Wat is het voordeel voor een speelgoedfabriek?",
+"o": [
+"Hij kan overal hetzelfde speelgoed verkopen",
+"Hij hoeft geen belasting te betalen",
+"Hij krijgt subsidie van de EU",
+"Hij heeft geen concurrenten meer"
+],
+"j": 0,
+"u": "Door harmonisatie gelden overal dezelfde regels.",
+"h": "981fe352",
+"tk": 1
+},
+{
+"id": "neuro-2-01",
+"ond": "neuro",
+"s": 2,
+"soort": "mc",
+"v": "Welk probleem hebben sommige EMU-landen?",
+"o": [
+"Een te hoge staatsschuld",
+"Een te lage inflatie",
+"Een te sterke munt",
+"Een te grote export"
+],
+"j": 0,
+"u": "Of een te groot begrotingstekort.",
+"h": "65d714f8",
+"tk": 1
+},
+{
+"id": "nglob-2-03",
+"ond": "nglob",
+"s": 2,
+"soort": "mc",
+"v": "Waardoor neemt de globalisering steeds meer toe?",
+"o": [
+"Internet en goedkoper vervoer",
+"Hogere invoerheffingen overal",
+"Meer controles aan de grens",
+"Minder afspraken over handel"
+],
+"j": 0,
+"u": "Door internet en goedkoop transport raken landen meer met elkaar verbonden.",
+"h": "10d2208f",
+"tk": 1
+},
+{
+"id": "nconc-2-03",
+"ond": "nconc",
+"s": 2,
+"soort": "mc",
+"v": "Wat gebeurt er door globalisering met landen met een slechte concurrentiepositie?",
+"o": [
+"Die raken verder achterop",
+"Die halen de rijke landen in",
+"Die krijgen vanzelf meer export",
+"Die merken er helemaal niets van"
+],
+"j": 0,
+"u": "De welvaart raakt ongelijker verdeeld.",
+"h": "5b35771c",
+"tk": 1
+},
+{
+"id": "npct-2-02",
+"ond": "npct",
+"s": 2,
+"soort": "reken",
+"titel": "Export naar de VS",
+"tekst": "De export van Nederland naar de VS was vorig jaar 38,4 miljard euro. Dit jaar is hij 4,5% gestegen.",
+"delen": [
+{
+"id": "",
+"v": "Bereken de export van dit jaar in miljard euro. Rond af op 1 decimaal.",
+"velden": [
+{
+"type": "open",
+"p": 1,
+"label": "Berekening en antwoord: export dit jaar",
+"ph": "Schrijf je berekening en je antwoord",
+"v": "De export van Nederland naar de VS was vorig jaar 38,4 miljard euro. Dit jaar is hij 4,5% gestegen. Bereken de export van dit jaar in miljard euro. Rond af op 1 decimaal. Schrijf de berekening en het antwoord op.",
+"model": "38,4 + ((4,5 : 100) × 38,4) = 38,4 + 1,728 = 40,1 miljard euro",
+"g": [
+{
+"t": "het juiste antwoord: 40,10 miljard, met een berekening",
+"p": 1
+}
+],
+"h": [],
+"een": 1,
+"nr": "npct-2-02-1"
+}
+],
+"uitw": [
+"38,4 + ((4,5 : 100) × 38,4) = 38,4 + 1,728 = 40,1 miljard euro"
+]
+}
+],
+"p": 1,
+"h": "ef00da51",
+"tk": 1
+}
+],
+"3": [
+{
+"id": "nhandel-3-01",
+"ond": "nhandel",
+"s": 3,
+"soort": "uitleg",
+"titel": "Een kleine thuismarkt",
+"tekst": "",
+"delen": [
+{
+"id": "",
+"v": "Leg uit waarom export voor een Nederlandse fabrikant van baggerschepen zo belangrijk is.",
+"velden": [
+{
+"type": "open",
+"p": 2,
+"label": "Uitleg",
+"ph": "Typ hier je antwoord",
+"model": "De Nederlandse markt is te klein: in Nederland worden maar weinig baggerschepen gekocht. Door export kan de fabrikant veel meer verkopen. Dat levert inkomen en werkgelegenheid op.",
+"g": [
+{
+"t": "de Nederlandse markt is te klein",
+"p": 1
+},
+{
+"t": "door export meer verkopen: inkomen en banen",
+"p": 1
+}
+],
+"v": "Leg uit waarom export voor een Nederlandse fabrikant van baggerschepen zo belangrijk is.",
+"h": [],
+"nr": "nhandel-3-01-1"
+}
+],
+"uitw": [
+"De Nederlandse markt is te klein: in Nederland worden maar weinig baggerschepen gekocht. Door export kan de fabrikant veel meer verkopen. Dat levert inkomen en werkgelegenheid op."
+]
+}
+],
+"p": 2,
+"h": "72bb2dc2",
+"tk": 1
+},
+{
+"id": "nquote-3-01",
+"ond": "nquote",
+"s": 3,
+"soort": "reken",
+"titel": "Open of gesloten?",
+"tekst": "Land K heeft een nationaal inkomen van 2.400 miljard euro en een export van 312 miljard euro. Land L heeft een nationaal inkomen van 95 miljard euro en een export van 71,25 miljard euro.",
+"delen": [
+{
+"id": "a",
+"v": "Bereken de exportquote van land K.",
+"velden": [
+{
+"type": "open",
+"p": 1,
+"label": "Berekening en antwoord: exportquote K",
+"ph": "Schrijf je berekening en je antwoord",
+"v": "Land K heeft een nationaal inkomen van 2.400 miljard euro en een export van 312 miljard euro. Land L heeft een nationaal inkomen van 95 miljard euro en een export van 71,25 miljard euro. Bereken de exportquote van land K. Schrijf de berekening en het antwoord op.",
+"model": "(312 : 2.400) × 100 = 13,0%",
+"g": [
+{
+"t": "het juiste antwoord: 13,0%, met een berekening",
+"p": 1
+}
+],
+"h": [],
+"een": 1,
+"nr": "nquote-3-01-1"
+}
+],
+"uitw": [
+"(312 : 2.400) × 100 = 13,0%"
+]
+},
+{
+"id": "b",
+"v": "Bereken de exportquote van land L.",
+"velden": [
+{
+"type": "open",
+"p": 1,
+"label": "Berekening en antwoord: exportquote L",
+"ph": "Schrijf je berekening en je antwoord",
+"v": "Land K heeft een nationaal inkomen van 2.400 miljard euro en een export van 312 miljard euro. Land L heeft een nationaal inkomen van 95 miljard euro en een export van 71,25 miljard euro. Bereken de exportquote van land L. Schrijf de berekening en het antwoord op.",
+"model": "(71,25 : 95) × 100 = 75,0%",
+"g": [
+{
+"t": "het juiste antwoord: 75,0%, met een berekening",
+"p": 1
+}
+],
+"h": [],
+"een": 1,
+"nr": "nquote-3-01-2"
+}
+],
+"uitw": [
+"(71,25 : 95) × 100 = 75,0%"
+]
+}
+],
+"p": 2,
+"h": "0f337b56",
+"tk": 1
+},
+{
+"id": "nbalans-3-01",
+"ond": "nbalans",
+"s": 3,
+"soort": "uitleg",
+"titel": "De betalingsbalans",
+"tekst": "",
+"delen": [
+{
+"id": "",
+"v": "Leg uit wat een handelsoverschot is en waarom het goed is voor Nederland.",
+"velden": [
+{
+"type": "open",
+"p": 2,
+"label": "Uitleg",
+"ph": "Typ hier je antwoord",
+"model": "Bij een handelsoverschot is de exportwaarde hoger dan de importwaarde: er komt meer geld uit het buitenland binnen dan eruit gaat. Dat zorgt voor inkomen en werkgelegenheid.",
+"g": [
+{
+"t": "exportwaarde hoger dan importwaarde (meer geld binnen dan eruit)",
+"p": 1
+},
+{
+"t": "goed voor inkomen of werkgelegenheid",
+"p": 1
+}
+],
+"v": "Leg uit wat een handelsoverschot is en waarom het goed is voor Nederland.",
+"h": [],
+"nr": "nbalans-3-01-1"
+}
+],
+"uitw": [
+"Bij een handelsoverschot is de exportwaarde hoger dan de importwaarde: er komt meer geld uit het buitenland binnen dan eruit gaat. Dat zorgt voor inkomen en werkgelegenheid."
+]
+}
+],
+"p": 2,
+"h": "00bc1345",
+"tk": 1
+},
+{
+"id": "nkoers-3-01",
+"ond": "nkoers",
+"s": 3,
+"soort": "uitleg",
+"titel": "Een dure euro",
+"tekst": "",
+"delen": [
+{
+"id": "",
+"v": "De euro stijgt in waarde ten opzichte van de dollar. Leg uit wat er gebeurt met de export van Nederlandse bloemen naar de VS.",
+"velden": [
+{
+"type": "open",
+"p": 2,
+"label": "Uitleg",
+"ph": "Typ hier je antwoord",
+"model": "Amerikanen moeten meer dollars betalen voor één euro. Nederlandse bloemen worden voor hen duurder. Ze kopen er minder van: de export daalt.",
+"g": [
+{
+"t": "Nederlandse bloemen worden duurder voor Amerikanen (meer dollars per euro)",
+"p": 1
+},
+{
+"t": "de export naar de VS daalt",
+"p": 1
+}
+],
+"v": "De euro stijgt in waarde ten opzichte van de dollar. Leg uit wat er gebeurt met de export van Nederlandse bloemen naar de VS.",
+"h": [],
+"nr": "nkoers-3-01-1"
+}
+],
+"uitw": [
+"Amerikanen moeten meer dollars betalen voor één euro. Nederlandse bloemen worden voor hen duurder. Ze kopen er minder van: de export daalt."
+]
+}
+],
+"p": 2,
+"h": "691e4265",
+"tk": 1
+},
+{
+"id": "narb-3-01",
+"ond": "narb",
+"s": 3,
+"soort": "uitleg",
+"titel": "Specialiseren",
+"tekst": "",
+"delen": [
+{
+"id": "",
+"v": "Leg uit waarom internationale arbeidsverdeling zorgt voor meer welvaart. Noem ook een nadeel voor een land.",
+"velden": [
+{
+"type": "open",
+"p": 2,
+"label": "Voordeel en nadeel",
+"ph": "Typ hier je antwoord",
+"model": "Elk land maakt waar het het best en goedkoopst in is. Er wordt meer en goedkoper geproduceerd: meer welvaart. Nadeel: een land wordt afhankelijk van andere landen, of er verdwijnen banen in sectoren die het niet meer zelf doet.",
+"g": [
+{
+"t": "meer en goedkoper produceren omdat elk land doet waar het goed in is: meer welvaart",
+"p": 1
+},
+{
+"t": "een nadeel: afhankelijk van andere landen of banen verdwijnen",
+"p": 1
+}
+],
+"v": "Leg uit waarom internationale arbeidsverdeling zorgt voor meer welvaart. Noem ook een nadeel voor een land.",
+"h": [],
+"nr": "narb-3-01-1"
+}
+],
+"uitw": [
+"Elk land maakt waar het het best en goedkoopst in is. Er wordt meer en goedkoper geproduceerd: meer welvaart. Nadeel: een land wordt afhankelijk van andere landen, of er verdwijnen banen in sectoren die het niet meer zelf doet."
+]
+}
+],
+"p": 2,
+"h": "6e9439db",
+"tk": 1
+},
+{
+"id": "nprot-3-02",
+"ond": "nprot",
+"s": 3,
+"soort": "uitleg",
+"titel": "Terugslaan",
+"tekst": "",
+"delen": [
+{
+"id": "",
+"v": "Land X legt invoerrechten op Nederlandse kaas. Nederland (de EU) legt daarna invoerrechten op auto's uit land X. Leg uit waarom zo'n handelsoorlog voor beide landen slecht is.",
+"velden": [
+{
+"type": "open",
+"p": 2,
+"label": "Uitleg",
+"ph": "Typ hier je antwoord",
+"model": "Beide landen verkopen minder aan elkaar: hun export daalt en er kunnen banen verdwijnen. Consumenten in beide landen betalen meer voor ingevoerde producten.",
+"g": [
+{
+"t": "de export van beide landen daalt (banen verdwijnen)",
+"p": 1
+},
+{
+"t": "consumenten betalen meer (minder keuze)",
+"p": 1
+}
+],
+"v": "Land X legt invoerrechten op Nederlandse kaas. Nederland (de EU) legt daarna invoerrechten op auto's uit land X. Leg uit waarom zo'n handelsoorlog voor beide landen slecht is.",
+"h": [],
+"nr": "nprot-3-02-1"
+}
+],
+"uitw": [
+"Beide landen verkopen minder aan elkaar: hun export daalt en er kunnen banen verdwijnen. Consumenten in beide landen betalen meer voor ingevoerde producten."
+]
+}
+],
+"p": 2,
+"h": "adf09f50",
+"tk": 1
+},
+{
+"id": "ninvoer-3-01",
+"ond": "ninvoer",
+"s": 3,
+"soort": "reken",
+"titel": "Concurreren met de heffing",
+"tekst": "Een Chinese fiets kost €380, een Nederlandse fiets €440. De EU legt 18% invoerrecht op Chinese fietsen.",
+"delen": [
+{
+"id": "a",
+"v": "Bereken de prijs van de Chinese fiets met invoerrecht.",
+"velden": [
+{
+"type": "open",
+"p": 1,
+"label": "Berekening en antwoord: prijs Chinese fiets",
+"ph": "Schrijf je berekening en je antwoord",
+"v": "Een Chinese fiets kost €380, een Nederlandse fiets €440. De EU legt 18% invoerrecht op Chinese fietsen. Bereken de prijs van de Chinese fiets met invoerrecht. Schrijf de berekening en het antwoord op.",
+"model": "380 + (0,18 × 380) = 380 + 68,40 = €448,40",
+"g": [
+{
+"t": "het juiste antwoord: €448,40, met een berekening",
+"p": 1
+}
+],
+"h": [],
+"een": 1,
+"nr": "ninvoer-3-01-1"
+}
+],
+"uitw": [
+"380 + (0,18 × 380) = 380 + 68,40 = €448,40"
+]
+},
+{
+"id": "b",
+"v": "Bereken hoeveel procent invoerrecht er minstens nodig is, zodat de Chinese fiets niet goedkoper is dan de Nederlandse. Rond af op 1 decimaal.",
+"velden": [
+{
+"type": "open",
+"p": 1,
+"label": "Berekening en antwoord: minimaal invoerrecht",
+"ph": "Schrijf je berekening en je antwoord",
+"v": "Een Chinese fiets kost €380, een Nederlandse fiets €440. De EU legt 18% invoerrecht op Chinese fietsen. Bereken hoeveel procent invoerrecht er minstens nodig is, zodat de Chinese fiets niet goedkoper is dan de Nederlandse. Rond af op 1 decimaal. Schrijf de berekening en het antwoord op.",
+"model": "Verschil: 440 − 380 = 60. (60 : 380) × 100 = 15,8%",
+"g": [
+{
+"t": "het juiste antwoord: 15,8%, met een berekening",
+"p": 1
+}
+],
+"h": [],
+"een": 1,
+"nr": "ninvoer-3-01-2"
+}
+],
+"uitw": [
+"Verschil: 440 − 380 = 60. (60 : 380) × 100 = 15,8%"
+]
+}
+],
+"p": 2,
+"h": "fc668a52",
+"tk": 1
+},
+{
+"id": "nwto-3-01",
+"ond": "nwto",
+"s": 3,
+"soort": "uitleg",
+"titel": "Waarom vrijhandel?",
+"tekst": "",
+"delen": [
+{
+"id": "",
+"v": "Leg uit waarom vrijhandel goed is voor consumenten. Leg ook uit waarom sommige bedrijven er bang voor zijn.",
+"velden": [
+{
+"type": "open",
+"p": 2,
+"label": "Uitleg",
+"ph": "Typ hier je antwoord",
+"model": "Zonder invoerrechten zijn buitenlandse producten goedkoper en is er meer keuze. Bedrijven die duurder produceren, krijgen meer concurrentie en kunnen klanten en banen verliezen.",
+"g": [
+{
+"t": "consumenten: lagere prijzen of meer keuze",
+"p": 1
+},
+{
+"t": "bedrijven: meer concurrentie, kans op verlies van klanten of banen",
+"p": 1
+}
+],
+"v": "Leg uit waarom vrijhandel goed is voor consumenten. Leg ook uit waarom sommige bedrijven er bang voor zijn.",
+"h": [],
+"nr": "nwto-3-01-1"
+}
+],
+"uitw": [
+"Zonder invoerrechten zijn buitenlandse producten goedkoper en is er meer keuze. Bedrijven die duurder produceren, krijgen meer concurrentie en kunnen klanten en banen verliezen."
+]
+}
+],
+"p": 2,
+"h": "878c6c82",
+"tk": 1
+},
+{
+"id": "neu-3-02",
+"ond": "neu",
+"s": 3,
+"soort": "uitleg",
+"titel": "Harmonisatie",
+"tekst": "",
+"delen": [
+{
+"id": "",
+"v": "Leg uit wat harmonisatie is en waarom het vaak lang duurt.",
+"velden": [
+{
+"type": "open",
+"p": 2,
+"label": "Uitleg",
+"ph": "Typ hier je antwoord",
+"model": "Harmonisatie is het op elkaar afstemmen van wetten en regels in de EU. Het duurt lang, omdat alle lidstaten het eens moeten zijn.",
+"g": [
+{
+"t": "regels en wetten in de EU op elkaar afstemmen",
+"p": 1
+},
+{
+"t": "het duurt lang omdat alle lidstaten het eens moeten zijn",
+"p": 1
+}
+],
+"v": "Leg uit wat harmonisatie is en waarom het vaak lang duurt.",
+"h": [],
+"nr": "neu-3-02-1"
+}
+],
+"uitw": [
+"Harmonisatie is het op elkaar afstemmen van wetten en regels in de EU. Het duurt lang, omdat alle lidstaten het eens moeten zijn."
+]
+}
+],
+"p": 2,
+"h": "6c728085",
+"tk": 1
+},
+{
+"id": "neuro-3-01",
+"ond": "neuro",
+"s": 3,
+"soort": "uitleg",
+"titel": "De rente gaat omlaag",
+"tekst": "",
+"delen": [
+{
+"id": "",
+"v": "De ECB verlaagt de rente. Leg uit wat er gebeurt met het koopgedrag van consumenten. Leg ook uit waarom de rente van ING en Rabobank meegaat.",
+"velden": [
+{
+"type": "open",
+"p": 2,
+"label": "Uitleg",
+"ph": "Typ hier je antwoord",
+"model": "De rente van de banken is afgeleid van de rente van de ECB, dus die daalt ook. Lenen wordt goedkoper en sparen levert minder op. Consumenten lenen meer en kopen meer.",
+"g": [
+{
+"t": "de rente van de banken is afgeleid van de ECB-rente",
+"p": 1
+},
+{
+"t": "lenen goedkoper of sparen levert minder op: consumenten kopen meer",
+"p": 1
+}
+],
+"v": "De ECB verlaagt de rente. Leg uit wat er gebeurt met het koopgedrag van consumenten. Leg ook uit waarom de rente van ING en Rabobank meegaat.",
+"h": [],
+"nr": "neuro-3-01-1"
+}
+],
+"uitw": [
+"De rente van de banken is afgeleid van de rente van de ECB, dus die daalt ook. Lenen wordt goedkoper en sparen levert minder op. Consumenten lenen meer en kopen meer."
+]
+}
+],
+"p": 2,
+"h": "e2be8dd0",
+"tk": 1
+},
+{
+"id": "nglob-3-02",
+"ond": "nglob",
+"s": 3,
+"soort": "mc",
+"v": "Welk voorbeeld laat globalisering zien?",
+"o": [
+"Een broek uit Italië, gemaakt in India, verkocht hier",
+"Een bakker in Utrecht verkoopt brood aan klanten in Utrecht",
+"Een boer in Friesland verkoopt melk aan een Friese zuivelfabriek",
+"Een gemeente bouwt een nieuwe school voor kinderen uit het dorp"
+],
+"j": 0,
+"u": "Bij globalisering zijn mensen en bedrijven over de hele wereld met elkaar verbonden.",
+"h": "8b420f21",
+"tk": 1
+},
+{
+"id": "nconc-3-02",
+"ond": "nconc",
+"s": 3,
+"soort": "uitleg",
+"titel": "Productie verhuist",
+"tekst": "Een Nederlandse schoenenfabriek verhuist zijn productie naar een lagelonenland.",
+"delen": [
+{
+"id": "",
+"v": "Leg uit waarom de fabriek naar een lagelonenland gaat. Leg ook uit wie in Nederland daar vooral last van heeft.",
+"velden": [
+{
+"type": "open",
+"p": 2,
+"label": "Uitleg",
+"ph": "Typ hier je antwoord",
+"model": "In een lagelonenland zijn de lonen lager, dus de productie is goedkoper. Vooral laagopgeleide productiemedewerkers in Nederland verliezen hun baan.",
+"g": [
+{
+"t": "de lonen zijn daar lager: goedkoper produceren",
+"p": 1
+},
+{
+"t": "laagopgeleide productiemedewerkers verliezen hun baan",
+"p": 1
+}
+],
+"v": "Een Nederlandse schoenenfabriek verhuist zijn productie naar een lagelonenland. Leg uit waarom de fabriek naar een lagelonenland gaat. Leg ook uit wie in Nederland daar vooral last van heeft.",
+"h": [],
+"nr": "nconc-3-02-1"
+}
+],
+"uitw": [
+"In een lagelonenland zijn de lonen lager, dus de productie is goedkoper. Vooral laagopgeleide productiemedewerkers in Nederland verliezen hun baan."
+]
+}
+],
+"p": 2,
+"h": "ed4b423e",
+"tk": 1
+},
+{
+"id": "npct-3-01",
+"ond": "npct",
+"s": 3,
+"soort": "reken",
+"titel": "Na het handelsverdrag",
+"tekst": "Voor een handelsverdrag was de export naar land C 12,5 miljard euro en de import uit land C 9,8 miljard euro. Na het verdrag is de export 15,0 miljard en de import 11,27 miljard.",
+"delen": [
+{
+"id": "a",
+"v": "Bereken met hoeveel procent de export is gestegen.",
+"velden": [
+{
+"type": "open",
+"p": 1,
+"label": "Berekening en antwoord: stijging export",
+"ph": "Schrijf je berekening en je antwoord",
+"v": "Voor een handelsverdrag was de export naar land C 12,5 miljard euro en de import uit land C 9,8 miljard euro. Na het verdrag is de export 15,0 miljard en de import 11,27 miljard. Bereken met hoeveel procent de export is gestegen. Schrijf de berekening en het antwoord op.",
+"model": "(15,0 − 12,5) : 12,5 × 100 = 20,0%",
+"g": [
+{
+"t": "het juiste antwoord: 20,0%, met een berekening",
+"p": 1
+}
+],
+"h": [],
+"een": 1,
+"nr": "npct-3-01-1"
+}
+],
+"uitw": [
+"(15,0 − 12,5) : 12,5 × 100 = 20,0%"
+]
+},
+{
+"id": "b",
+"v": "Bereken met hoeveel procent de import is gestegen.",
+"velden": [
+{
+"type": "open",
+"p": 1,
+"label": "Berekening en antwoord: stijging import",
+"ph": "Schrijf je berekening en je antwoord",
+"v": "Voor een handelsverdrag was de export naar land C 12,5 miljard euro en de import uit land C 9,8 miljard euro. Na het verdrag is de export 15,0 miljard en de import 11,27 miljard. Bereken met hoeveel procent de import is gestegen. Schrijf de berekening en het antwoord op.",
+"model": "(11,27 − 9,8) : 9,8 × 100 = 15,0%",
+"g": [
+{
+"t": "het juiste antwoord: 15,0%, met een berekening",
+"p": 1
+}
+],
+"h": [],
+"een": 1,
+"nr": "npct-3-01-2"
+}
+],
+"uitw": [
+"(11,27 − 9,8) : 9,8 × 100 = 15,0%"
+]
+},
+{
+"id": "c",
+"v": "Bereken het handelssaldo met land C na het verdrag.",
+"velden": [
+{
+"type": "open",
+"p": 1,
+"label": "Berekening en antwoord: handelssaldo",
+"ph": "Schrijf je berekening en je antwoord",
+"v": "Voor een handelsverdrag was de export naar land C 12,5 miljard euro en de import uit land C 9,8 miljard euro. Na het verdrag is de export 15,0 miljard en de import 11,27 miljard. Bereken het handelssaldo met land C na het verdrag. Schrijf de berekening en het antwoord op.",
+"model": "15,0 − 11,27 = 3,73 miljard euro (overschot)",
+"g": [
+{
+"t": "het juiste antwoord: 3,73 miljard, met een berekening",
+"p": 1
+}
+],
+"h": [],
+"een": 1,
+"nr": "npct-3-01-3"
+}
+],
+"uitw": [
+"15,0 − 11,27 = 3,73 miljard euro (overschot)"
+]
+}
+],
+"p": 3,
+"h": "2bb6e0b0",
+"tk": 1
+}
+]
+}

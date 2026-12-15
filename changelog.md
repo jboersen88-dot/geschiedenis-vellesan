@@ -1,3 +1,14 @@
+## 2026-12-15 · Vragenbank, toets op maat en oefentoetsen van 1, 2 en 3 sterren: 3 mavo H5, H6, H8 en 4 mavo H7, H8; toets op maat onder oefen-SE 3.21 en 3.22
+
+Vervolg op de sterrentoetsen hieronder, voor de hoofdstukken van de volgende SE's.
+- **Nieuwe vragenbanken** (`<map>/bron/vragen.py`, met de nieuwe hulp `economie/bankhulp.py`): 3 mavo H5 (126 vragen, 14 onderwerpen), H6 (109, 13), H8 (88, 11), 4 mavo H7 (101, 13) en H8 (104, 14). Bron: de begrippen, leerdoelen, quizvragen en rekensoorten van de oefenomgeving van dat hoofdstuk (`lesapp.json`, `reken.js`). De quizvragen staan er letterlijk in; de opgaven en uitlegvragen zijn nieuw geschreven met andere situaties en getallen dan oefentoets A.
+- Per hoofdstuk: drie sterrentoetsen (t2, t3, t4) naast oefentoets A (t1), de toets op maat (`toets.html#maat`) en de kaart in de oefenomgeving.
+- **Oefen-SE**: de toets op maat staat nu ook onder oefen-SE 3.21 (`j3se56`: banken van 3 mavo H5 en H6) en oefen-SE 3.22 (`j3se78`: 4 mavo H7, 4 mavo H8 en 3 mavo H8). Onderwerpen hebben daarom een uniek begin per bank (H8 van 3 mavo "o", 4 mavo H7 "n", 4 mavo H8 "w"; "markt" van 3 mavo H5 heet "amarkt").
+
+Getest: vragencheck (7438 vragen), linkcheck en a11ycheck op 0; in de browser het keuzescherm en de toets op maat van 3 mavo H5 (375 px), een 2-ster toets van 3 mavo H6, de toets op maat onder oefen-SE 3.22 (375 px) en een 3-ster toets van 4 mavo H8 doorgeklikt en ingeleverd met "Waar sta je?" (820 px, donker). Niet getest: het nakijken door de AI (Worker) van de nieuwe uitlegvragen.
+
+Controleren door de docent: de opgaven en uitlegvragen van deze vijf banken zijn nieuw. Kijk vooral de modelantwoorden en de getallen na.
+
 ## 2026-12-15 · Oefentoetsen van 1, 2 en 3 sterren uit de vragenbank; eerst 4 mavo H5 en H6
 
 Joost wil bij elk hoofdstuk drie digitale oefentoetsen met AI-nakijker (1, 2 en 3 sterren) en een toets op maat. Dit is de motor daarvoor, eerst bij de hoofdstukken van SE 2 van 4 mavo (januari).
