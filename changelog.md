@@ -14,13 +14,26 @@ Joost vroeg om diep te zoeken naar plug-ins die de site beter maken, ook van and
   - "Klaar met leren?" op de groene band naar de oefenomgeving (nieuw uit #121): koraal op groen had contrast 3,4. Nu lichter koraal `#ffc2c3` (4,9). Direct gevonden door de nieuwe test.
   - Oefenomgeving op 820 px (iPad): de vier grote tabbladknoppen liepen met een breder lettertype (als Inter niet laadt) buiten beeld. De uitlegregel onder de knoppen verdwijnt nu tot 900 px in plaats van 760 px. Gevonden doordat de test op GitHub andere lettertypes heeft.
   - Het logo "MB" op de telefoon: de naam voor de schermlezer begint nu ook met "MB", zodat spraakbesturing ("tik op MB") werkt.
-- Versie van `economie.js` en `economie.css` op `20261215c` (na samenvoegen met het werk van #121). Alle oefenomgevingen en `boekje-2/app.html` opnieuw gebouwd met de bouwscripts.
+- Versie van `economie.js` en `economie.css` op `20261215d` (na samenvoegen met #121 en #124). Alle oefenomgevingen en `boekje-2/app.html` opnieuw gebouwd met de bouwscripts.
 
 Bewust overgeslagen in de axe-test: de menubalk boven de foto in de hero (axe kan contrast op een foto niet meten en meldt dan onterecht 1:1) en de kaarten "Boekje 3/4 volgt later".
 
 Getest: axecheck op 0 (40 combinaties van pagina, breedte en thema), vragencheck, linkcheck en a11ycheck op 0, schermafbeeldingen van de oefenomgeving (licht en donker) en een leerpagina bekeken. De workflow op GitHub is getest bij het openen van de pull request. Niet getest: echte iPad met Safari, en pagina's buiten de tien in de test (die hebben dezelfde stylesheet, maar kunnen eigen kleuren hebben).
 
 Voor Joost om te controleren: of het koraal er nog goed uitziet (iets donkerder), en of je de donkere tekst op de koraal knoppen in de donkere modus mooi vindt.
+
+## 2026-12-15 · SE-pagina's: lijnenveld en diepte in de hero (uit YouTube-filmpjes over webdesign met AI)
+
+Joost vroeg om filmpjes te zoeken waarin mensen laten zien met welke plugins ze hun site mooier maken. Bekeken: "This Claude Skill Changed Web Design Forever" (Create With AI), "I Built The Ultimate Claude Website Design Skill" (Nate Herk), "Build Cinematic Websites with Claude Code FAST" (Kyle Skelly) en "The Only Claude Code Plugins You Actually Need" (Tech With Tim). Wat past bij de regels van deze site (geen externe bibliotheken, alleen transform en opacity, rustig, iPad):
+- **Lijnenveld** (idee: generatieve kunst met een vast zaadgetal, zoals de skill "algorithmic art"): de hero van elk SE en PO had alleen een groen verloop. Nu stromen er dunne lijnen als een stijgende grafiek naar rechtsboven, in mintgroen met een paar koraal lijnen. Elk SE heeft zijn eigen patroon (zaad = pad van de pagina) en houdt dat. Eén keer getekend op een canvas, daarna drijft het canvas langzaam (40 s heen en weer). Links (achter de tekst) zwakker door een masker; op telefoon en iPad staan er minder lijnen.
+- **Diepte** (idee: lagen die met verschillende snelheid bewegen, uit het filmpje van Kyle Skelly): met de muis schuift het lijnenveld tegen de beweging in en schuiven foto en SE-rondje mee, het rondje het verst. Bij scrollen blijft het veld iets achter. Alleen met een muis (digibord met muis, laptop).
+- Beide staan in `docs/beweging.md` als recept, zodat andere pagina's ze kunnen hergebruiken.
+- **Hoe**: `rVeld` in `economie.js` (canvas, eigen code, geen bibliotheek), aanroep in `rijkGedrag`; CSS `.rveld` en de eigenschap `translate` (werkt naast de bestaande animaties op `transform`). Met "minder beweging" staat het veld stil en schuift er niets. Versie `?v=20261215c`. Geen opslagsleutels of deep links veranderd.
+
+Niet overgenomen: GSAP, Three.js en p5.js (externe bibliotheken), video's achter de hero (geen mp4 in de repo) en 3D bij leesstof ("houd de prijslijst rustig", zei de maker zelf ook).
+
+Getest (Chromium): SE 2 jaar 4 op 1280 px licht, 820 px donker en 375 px; SE 3.13 jaar 3 (ander patroon); met "minder beweging" staat de animatie uit. Geen JS-fouten, geen horizontaal scrollen. De drie checks op 0. Niet getest op een echte iPad (canvas van ongeveer 600 x 1100 pixels, één keer getekend; dat is licht).
+Docent controleren: vind je het lijnenveld mooi genoeg om het ook achter andere heroes te zetten?
 
 ## 2026-12-15 · Site overzichtelijker: hoofdstukpagina in twee tabbladen, "Nu aan de beurt" bij jaar 4, jaarknoppen op de homepage
 
@@ -37,6 +50,11 @@ Getest (Chromium met Playwright, 375 en 820 px, licht en donker): hoofdstuk 2 ja
 Niet getest: op een echte iPad in Safari.
 
 Controleren door de docent: haal `nu` weg bij SE 2 (in `economie.js`) na de SE-week, of zet het bij het volgende SE. Klopt het dat SE 2 in januari is?
+## 2026-12-15 · Economie 4 mavo H4 "Aan het werk": eigen fotobeelden uit Gemini
+
+Negen nieuwe AI-illustraties uit de Gemini-omgeving van de docent (Nano Banana 3), in de vaste promptstijl, in `economie/img/foto/j4h4/`: werk (hero: bouwvakker op een bouwplaats bij zonsopkomst), bescherming ("Arbeidscontract"), cao ("Cao" op de onderhandeltafel), baan (zelfstandige timmerman met een kantoor aan de overkant), vormen ("Eenmanszaak · Vof · Bv · Nv" op een whiteboard), sectoren (landbouw, fabriek en dorp in één beeld), arbeidsmarkt (banenmarkt onder "Vacatures"), zoeken (vacatures bekijken aan de keukentafel) en conjunctuur (stille winkelstraat, werknemer met een doos). Opschriften nagekeken op spelling.
+- `foto:1` in RIJK (`economie.js`): hoofdstukpagina, paragraafkaarten, lesstofbeelden en oefenomgeving tonen nu deze foto's; label "AI-illustraties". Oefentoets: hero `j4h4/werk`.
+- Getest op de hoofdstukpagina, paragraaf 4.4 en `j4h4/oefen.html`: alle beelden laden.
 
 ## 2026-12-15 · Missie Vellesan: verbeteringen uit de plugin-controle
 

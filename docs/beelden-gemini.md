@@ -15,6 +15,7 @@ Gemaakt op 12 december 2026 in de Gemini-omgeving van de docent (Nano Banana 3),
 - `j4h5`: overheid, begroting, belastingen, groei, sectoren, solidair, sturen, systemen, zekerheid, flexwerk, se-overheid-belasting (hero voor de SE over H5 en H6, gemaakt in Flow)
 - `j4h6`: belasting, aangifte, draagkracht, loonstrook, profijt, schijven, verdelen, vergrijzing, heffingskorting, box1, box3, belastbaar-inkomen
 - `j3h3`: bank, betalen, saldo, sparen, rente, lenen, hypotheek, beleggen, valuta, toets
+- `j4h4` (15 dec 2026): werk, bescherming, cao, baan, vormen, sectoren, arbeidsmarkt, zoeken, conjunctuur
 
 De namen zijn gelijk aan de oude icoonplaatjes in `economie/img/<map>/`, zodat omzetten eenvoudig is. Let op: het oude `j4h6/vermogen.jpg` hoorde bij "Heffingskorting"; het nieuwe beeld heet `heffingskorting`.
 
@@ -44,3 +45,7 @@ Zonder opschrift eindigt de prompt op "No text, no logos, no brand names." Mense
 ## Lagen voor een hero met diepte
 
 `economie/img/foto/diepte/`: `kamer.webp` (achtergrond) en `koffertje.webp` (los voorwerp met doorzichtige achtergrond, in Gemini gevraagd als "PNG with a fully transparent background, isolated object only"). Proef: `economie/proef-diepte.html`.
+
+## Ophalen via Claude in Chrome (15 dec 2026)
+
+Elke prompt in een nieuw gesprek op gemini.google.com/app (in een lang gesprek weigert Gemini soms: "ik ben slechts een taalmodel"). Downloaden via "Meer opties" op het beeld, dan "Downloaden": het bestand komt als `Gemini_Generated_Image_*.jpeg` (2688 × 1512) in Downloads. Pak alleen bestanden van de laatste minuten: in Downloads staan ook oudere Gemini-beelden. Verkleinen met Pillow naar de drie formaten hierboven (webp, kwaliteit 78; het vierkant is het midden).
