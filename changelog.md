@@ -1,3 +1,7 @@
+## 2026-12-15 · Economie 4 mavo H7 "Nederland handelsland": eigen fotobeelden uit Gemini
+
+Negen AI-illustraties (Nano Banana 3, vaste promptstijl) in `economie/img/foto/j4h7/`: handel (hero: havenwerker bij een containerschip bij zonsopkomst), haven (container "Export" gaat van schip naar vrachtwagen), quote (bloemen en tomaten uit de kas op weg naar het buitenland), wereld (bananen en koffie erin, kaas en machines eruit), grens (douane bij een slagboom, bord "Douane"), europa (open grens op de snelweg met een EU-bord), euro (betalen met euromunten op de kaasmarkt), globaal (vrachtluchthaven in de schemering) en verdrag (handdruk boven een "Handelsverdrag"). `foto:1` in RIJK; oefentoets-hero `j4h7/handel`.
+
 ## 2026-12-15 · SE 3.22: toets op maat voor 3 mavo H8
 
 - **Wat**: op de oefenpagina van SE 3.22 staat nu een toets op maat voor hoofdstuk 8 uit het boek van 3 mavo. Kies zelf onderwerpen en 1, 2 of 3 sterren.
