@@ -1,3 +1,12 @@
+## 2026-12-15 · Vragenbank H7 (jaar 3) voor het SE H5, H6 en H7
+
+- **Wat**: H7 uit het boek van 3 mavo ("De overheid voor ons allemaal") hoort bij het SE van januari van 4 mavo. Nu heeft H7 ook een toets op maat, en de toets op maat van het SE ("H5 + H6 + H7 alles samen") heeft vragen uit H7.
+- **Vragenbank** `economie/j3h7/bron/vragen.py`, 60 vragen in 11 onderwerpen, elk op 1, 2 en 3 sterren: niveaus van de overheid, regering en Kamers, gedrag sturen, de drie groepen van de sociale zekerheid, de WW berekenen (75% en 70%, 1 maand per gewerkt jaar), Ziektewet/WIA/bijstand, collectieve goederen en sectoren, inkomsten van de gemeente en privatisering, inkomsten van het Rijk, tekort en staatsschuld, draagkracht en profijt. Inhoud alleen uit de begrippen, leerdoelen en modelantwoorden van de leeromgeving en de oefentoetsen van H7; de situaties zijn nieuw (andere namen en voorbeelden dan de kant-en-klare toets). Bedragen in de WW-sommen zijn verzonnen; de script rekent ze uit.
+- **Hoe**: `bouw-toets.py`: de bank van `se56` leest `j4h5`, `j4h6` en `j3h7`; `j3h7/toets.html` krijgt een eigen toets op maat. Onderwerp-id's eindigen op 7 (anders botsen ze met H5). Terugknop heet "Terug naar het SE". Gebouwd: `se56`, `j4h5`, `j4h6`, `j3h7`. Nieuwe sleutel `eco-maat-j3h7-v1` (gemaakt door de bouw); bestaande sleutels niet veranderd.
+- **Getest** (Chromium, 375 en 820 px): toets op maat op `se56` toont de onderwerpen van H5, H6 en H7; op `j3h7` alleen H7; een toets op maat met "De WW berekenen" en "Regering, Tweede en Eerste Kamer" start en toont de vragen; geen consolefouten. vragencheck (7.078 vragen), linkcheck en a11ycheck op 0.
+- **Niet getest**: het nakijken van de open vragen door de AI (Worker niet bereikbaar vanuit de testomgeving).
+- **Controleren door de docent**: kloppen de vragen van H7? Ze staan ook in je beoordelingsplatform als je dat voor H7 wilt.
+
 ## 2026-12-15 · Jaar 4: SE's heten naar hun hoofdstukken, H7 (jaar 3) weer bij het SE van januari
 
 - **Wat**: de docent vond "SE 2" verwarrend. Voor 4 mavo is het SE van januari hun vierde SE in een toetsweek (SE4), en in jaar 3 heet dezelfde week juist SE1. Hij noemt het liever naar de stof: "SE H5, H6 en H7 (jaar 3)". Daarom heten de SE's van jaar 4 nu naar hun hoofdstukken: SE H1 en H2, SE H5, H6 en H7, SE H3 en H4. Op de kaarten staat groot H1-2, H5-7 en H3-4. Jaar 3 houdt de PTA-codes (SE 3.11 enz.).

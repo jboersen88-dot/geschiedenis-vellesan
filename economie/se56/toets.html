@@ -334,7 +334,7 @@ function maatKaart(){return "";}
 function maatLaad(){}
 /* ---------- toets op maat uit de vragenbank (12 dec 2026): de leerling kiest onderwerpen, niveau en het aantal vragen per onderwerp.
    De vragen staan vast in <map>/vragenbank.json (economie/vragenbank.py: gecontroleerd en door de docent te beoordelen). De AI maakt hier geen vragen. ---------- */
-var BKEY="eco-maat-se56-v1",BMAPS=["j4h5", "j4h6"],BKOP={},TERUGL=/[?&]van=se\b/.test(location.search)?["../h.html?p=jaar-4%2Fse-h5-en-h6#oefenen", "Terug naar SE 2"]:["../h.html?p=jaar-4%2Fse-h5-en-h6", "Terug naar het SE"],
+var BKEY="eco-maat-se56-v1",BMAPS=["j4h5", "j4h6", "j3h7"],BKOP={},TERUGL=/[?&]van=se\b/.test(location.search)?["../h.html?p=jaar-4%2Fse-h5-en-h6#oefenen", "Terug naar het SE"]:["../h.html?p=jaar-4%2Fse-h5-en-h6", "Terug naar het SE"],
   BK=null,BKH=0,BKLAAR=0,bz={sel:[],s:1,n:2,soort:"alles",gezien:{},q:null},SNAAM=["","1 ster","2 sterren","3 sterren"],
   /* soort vragen (Joost, 12 dec 2026): gemengd, meerkeuze (ook goed/fout en indelen), open (uitleggen) of rekenen */
   SOORT=[["alles","Gemengd","Van alles wat."],["mc","Meerkeuze","Ook goed of fout en indelen."],["open","Open vragen","Leg het uit in je eigen woorden."],["rek","Rekenen","Berekening en antwoord."]],GEEN={mc:"meerkeuzevragen",open:"open vragen",rek:"rekenvragen"},SOK={alles:0,mc:{mc:1,gf:1,indeel:1},open:{uitleg:1},rek:{reken:1}},
