@@ -1,6 +1,6 @@
 // Poederrit · Klassenrit op het digibord: instellen, meedoen (code + QR), live stand en het podium.
-import { maakKamer, kamerInfo, Verbinding, tijdTekst, REDENEN } from './klas.js?v=20261215c';
-import { qrSvg } from './qr.js?v=20261215c';
+import { maakKamer, kamerInfo, Verbinding, tijdTekst, REDENEN } from './klas.js?v=20261215d';
+import { qrSvg } from './qr.js?v=20261215d';
 
 const $ = (id) => document.getElementById(id);
 const SLEUTEL = 'gv-poederrit2-bord-v1';            // sessionStorage: { code, sleutel } van de kamer op dit bord

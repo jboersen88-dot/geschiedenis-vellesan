@@ -1,3 +1,19 @@
+## 2026-12-15 · Poederrit 3D: slalom met vragen vooraf
+
+Joost (15 dec): "Slalomrace: eerst vragen, hoe meer goed hoe meer seconden voor de slalom", en later: "doe dit als extra.. de leerlingen kunnen dit kiezen! als zij willen." Alleen in de proefversie `snowboard/nieuw/`.
+
+- **Derde rit "Slalom"** naast Vrije rit en Lawine. De ritkeuze op het startscherm is nu drie tegels (icoon en naam) met één regel uitleg eronder die meeverandert. `?modus=slalom` kiest hem voor één keer; de keuze wordt onthouden in `gv-poederrit2-v1`.
+- **Eerst 6 vragen** (meerkeuze, één tegelijk, zelfde scherm als vroeger in de berghut, kop "Slalom · vraag 1 van 6"). Elk goed antwoord: "+5 seconden voor de slalom". Fout: het juiste antwoord en de uitleg, zoals bij alle meerkeuzevragen. De antwoorden tellen mee in de voortgangscode.
+- **Daarna een scherm met je tijd**: "4 van de 6 goed", een groot getal dat optelt (30 seconden + 5 per goed antwoord, dus 30 tot 60) en "Start de slalom" (Enter op de laptop).
+- **De baan** (`js/slalom.js`): 20 poorten, om en om links en rechts van het midden van de piste, ongeveer 38 meter uit elkaar. Een poort is twee vlaggen tussen paaltjes (rood, blauw, rood …) met een gekleurde streep op de sneeuw en een munt in het midden. De volgende poort licht zacht op. Onderaan een teal opblaasboog met een groen FINISH-bord en een geblokte lijn. Op de baan staan geen schansen, rails, rotsen of klokjes; bomen bij de poorten worden weggehaald; een poort komt nooit op een drop.
+- **Punten en tijd**: door een poort +150 punten en een toon die bij elke poort op rij hoger wordt; bij 5, 10, 15 en 20 op rij een melding. Een poort gemist: 2 seconden eraf. Bij de finish +1000 en +50 per seconde die over is, confetti. Bovenin onder de klok staat "⚑ 7 / 20". Is de tijd op voor de finish, dan is de rit klaar met de punten van de poorten. Record per set in de nieuwe sleutel `gv-poederrit2-slalom-v1`. Op het eindscherm: poorten, vragen goed en tijd over.
+- **Afstelling**: een foutloze rit (automatische rijder) duurt ongeveer 42 seconden. Met 6 goed (60 s) haal je de finish ruim, met 3 goed (45 s) als je strak rijdt, met 0 goed (30 s) niet. Instellingen staan bovenin `js/spel.js` (`slalom…`).
+- **Ook verbeterd**: de toetshint "Enter" op de groene knoppen haalt nu contrast 4,5:1 (laptop); op een smalle telefoon staat de score zonder het woord "punten", zodat hij niet onder de klok schuift; de tip "Daar is een schans" komt niet tijdens de slalom.
+- **Techniek**: alle modules en de CSS van `snowboard/nieuw/` hebben versie `?v=20261215d`. `js/dingen.js` kan het midden van de piste vrijhouden (`nieuw(zaad, slalomTot)`).
+- **Getest** (Chromium met swiftshader via Playwright, `?test=1`): de hele slalom met een automatische rijder (20 van 20 poorten, finish, eindscherm, record), een poort missen (−2 s, melding), tijd op voor de finish, pauze en stoppen, "Nog een rit" begint weer met 6 vragen, wisselen tussen de drie ritten op het startscherm (baan erbij en weer weg), de vrije rit en de lawine werken nog. Beelden bekeken van de poorten, de finishboog en alle schermen op 375 px (licht), 820 px (donker) en 1280 px (licht en donker): geen horizontaal scrollen, geen JS-fouten, axe 0 fouten.
+- **Niet getest**: op een echte iPad in Safari (lukt het sturen door de poorten met de vinger?), geluid op een echt apparaat.
+- **Docent controleren**: is de slalom te makkelijk of te moeilijk? Zijn 6 vragen en 5 seconden per goed antwoord goed zo?
+
 ## 2026-12-15 · Poederrit 3D: lawine-rit en klassenrit met live stand op het bord
 
 Joost (15 dec): de lawine "heel vet! doen! maar dan moet je wel echt je best doen met de grafics", en de klassenrit: meerdere leerlingen tegelijk, de docent zet het aan, de stand live op het bord, "DAN KAN IK DIT TIJDENS DE LES DOEN". Alleen in de proefversie `snowboard/nieuw/`; de gewone versie in `snowboard/` blijft zoals hij is.

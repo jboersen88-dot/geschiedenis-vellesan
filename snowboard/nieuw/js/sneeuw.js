@@ -3,9 +3,9 @@
 import {
   BufferGeometry, BufferAttribute, Mesh, MeshStandardMaterial, Points, ShaderMaterial, Color, Vector3,
   DynamicDrawUsage, AdditiveBlending, NormalBlending, UniformsLib, UniformsUtils
-} from './motor.js?v=20261215c';
-import { ZON } from './omgeving.js?v=20261215c';
-import { SNEEUW_TEGEL } from './wereld.js?v=20261215c';
+} from './motor.js?v=20261215d';
+import { ZON } from './omgeving.js?v=20261215d';
+import { SNEEUW_TEGEL } from './wereld.js?v=20261215d';
 
 // ---------------------------------------------------------------- het spoor
 // Een lint van punten op de sneeuw: vijf punten dwars (wal, gleuf, midden, gleuf, wal).

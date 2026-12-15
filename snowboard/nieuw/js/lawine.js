@@ -8,9 +8,9 @@
 import {
   InstancedMesh, PlaneGeometry, ShaderMaterial, InstancedBufferAttribute, DataTexture, LinearFilter,
   LinearMipmapLinearFilter, UniformsLib, UniformsUtils, Color, Vector3, DynamicDrawUsage, NormalBlending, createNoise2D,
-} from './motor.js?v=20261215c';
-import { ZON } from './omgeving.js?v=20261215c';
-import { grond } from './wereld.js?v=20261215c';
+} from './motor.js?v=20261215d';
+import { ZON } from './omgeving.js?v=20261215d';
+import { grond } from './wereld.js?v=20261215d';
 
 const klem = (v, a, b) => (v < a ? a : v > b ? b : v);
 const glad = (a, b, x) => { const t = klem((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };

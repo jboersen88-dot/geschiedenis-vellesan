@@ -6,8 +6,8 @@ import {
   BufferGeometry, BufferAttribute, Mesh, Group, InstancedMesh, MeshStandardMaterial,
   CylinderGeometry, BoxGeometry, IcosahedronGeometry, ConeGeometry, TubeGeometry, CatmullRomCurve3, TorusGeometry,
   Vector3, Matrix4, Quaternion, Color, DynamicDrawUsage, mergeGeometries
-} from './motor.js?v=20261215c';
-import { hoogte, midden, breedte, extraHoogte, zaadRng, plateauInfo, SNEEUW_TEGEL } from './wereld.js?v=20261215c';
+} from './motor.js?v=20261215d';
+import { hoogte, midden, breedte, extraHoogte, zaadRng, plateauInfo, SNEEUW_TEGEL } from './wereld.js?v=20261215d';
 
 export const SEG = 100;                 // meters per vakje (om dingen snel terug te vinden)
 const glad = (t) => (t <= 0 ? 0 : t >= 1 ? 1 : t * t * (3 - 2 * t));
@@ -413,17 +413,19 @@ export class Dingen {
   }
 
   // ---------------- nieuwe rit
-  nieuw(zaad) {
+  // slalomTot: bij de slalom blijft het midden van de piste tot daar leeg (geen schansen, rails, rotsen of klokjes).
+  nieuw(zaad, slalomTot = 0) {
     this.wisAlles();
     this.rnd = zaadRng(zaad >>> 0);
+    this.slalomTot = slalomTot;
     this.sGen = 40;
     this.hutS = 420;
     this.liftS = 520;
     this.zij = { '-1': 160, '1': 330 };
     this.paalS = 0;
-    this.klokS = 230;
+    this.klokS = slalomTot ? slalomTot + 60 : 230;
     this.huisjeKant = this.rnd() < 0.5 ? -1 : 1;
-    this.eerste = true;
+    this.eerste = !slalomTot;
   }
 
   wisAlles() {
@@ -862,6 +864,7 @@ export class Dingen {
     while (this.sGen < tot && veilig++ < 200) {
       const s = this.sGen;
       const m = midden(s);
+      if (s < this.slalomTot) { this.sGen = this.slalomTot + 20; continue; }   // de slalombaan
       if (this.eerste) {
         // rustig begin: een golf munten en een kleine schans
         this.muntRij(s + 10, 10, 6, (ss, i) => midden(ss) + 7 * Math.sin(i * 0.55));
@@ -961,9 +964,9 @@ export class Dingen {
         } else if (k < 0.65) {
           const a = 8 + rnd() * 8;
           this.muntRij(s, 12, 7, (ss, i) => midden(ss) + (x - midden(s)) + a * Math.sin(i * 0.5));
-          // aan het eind van een muntspoor in het bos: een klokje
+          // aan het eind van een muntspoor in het bos: een klokje (niet naast de slalombaan)
           const ks = s + 12 * 7 + 6, kx = midden(ks) + (x - midden(s)) + a * Math.sin(12 * 0.5);
-          this.klok(kx, hoogte(kx, -ks) + this.extra(kx, -ks) + 1.35, -ks);
+          if (ks > this.slalomTot) this.klok(kx, hoogte(kx, -ks) + this.extra(kx, -ks) + 1.35, -ks);
         } else if (k < 0.82) {
           // een schansje met een grote rots erachter: spring eroverheen
           const k2 = this.schans(s, x, 7, 1.5, 2.2);

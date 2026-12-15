@@ -6,7 +6,7 @@ import {
   FogExp2, PMREMGenerator, ShaderChunk, PCFShadowMap, NoToneMapping, HalfFloatType, MathUtils,
   Sky, EffectComposer, RenderPass, EffectPass, BloomEffect, VignetteEffect, ToneMappingEffect,
   ToneMappingMode, HueSaturationEffect, BrightnessContrastEffect
-} from './motor.js?v=20261215c';
+} from './motor.js?v=20261215d';
 
 const SLEUTEL = 'gv-snowboard-kwaliteit-v1';
 
