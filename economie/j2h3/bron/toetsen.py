@@ -66,4 +66,7 @@ rek_a = [
         "Bedrijven bezuinigen bij een crisis en ontslaan personeel."),
   ], tekst="Bram werkte drie jaar bij een meubelzaak. De zaak heeft geen werk meer voor hem. Bram wordt ontslagen. Zijn laatste brutoloon was €2.600 per maand."),
 ]
-schrijf(__file__, dict(mc_a=mc_a, rek_a=rek_a), dict(t1=dict(n=1, t="oefentoets A", sub="Hoofdstuk 3", min=45, mc="mc_a", open=None, rek="rek_a")))
+# 15 dec 2026: daarnaast de oefentoetsen van 1, 2 en 3 sterren uit de vragenbank (bron/sterren.json, gemaakt door vragen.py)
+BLOK, TOETSEN = dict(mc_a=mc_a, rek_a=rek_a), dict(t1=dict(n=1, t="oefentoets A", sub="Hoofdstuk 3", min=45, mc="mc_a", open=None, rek="rek_a"))
+OND = sterren(__file__, BLOK, TOETSEN, 'hoofdstuk 3')
+schrijf_met_onderwerpen(__file__, BLOK, TOETSEN, OND, eerst=['t2', 't3', 't4', 't1'])

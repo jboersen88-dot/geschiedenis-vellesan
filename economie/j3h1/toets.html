@@ -430,7 +430,7 @@ function bankKaart(fout){var a=D.op&&st.op,g=a&&a.done?cijferVan("op"):null,
   if(adv===false)h+='<div class="tbklaar" id="tbklaar"><p><b>Klaargezet:</b> <span class="tbkt">'+esc(bankInfo())+'</span></p><button class="btn" type="button" data-bmaak="1">Maak deze toets <i aria-hidden="true">→</i></button><small>Of pas je keuze hieronder aan.</small></div>';
   h+='<div class="tbstap"><h3><span class="tbn" aria-hidden="true">1</span>Kies je onderwerpen</h3>';
   if(adv===false);else if(!adv)h+='<p class="tbtip">Tip: maak eerst een kant-en-klare oefentoets. Daarna zie je hier welke onderwerpen je nog moet oefenen.</p>';
-  else if(adv.v.ids.length)h+='<div class="tbadvies"><p><b>Uit je '+esc(D[adv.k].t.split(" · ")[0])+':</b> nog oefenen: '+adv.t.map(esc).join(", ")+'.</p>'+bankKnop(adv.v,"Zet een toets klaar")+'</div>';
+  else if(adv.t.length)h+='<div class="tbadvies"><p><b>Uit je '+esc(D[adv.k].t.split(" · ")[0])+':</b> nog oefenen: '+adv.t.map(esc).join(", ")+'.</p>'+(adv.v.ids.length?bankKnop(adv.v,"Zet een toets klaar"):'')+'</div>';
   else if(!adv.leeg)h+='<div class="tbadvies goed"><p><b>Uit je '+esc(D[adv.k].t.split(" · ")[0])+':</b> alles ging goed. Kies hieronder een hoger niveau.</p></div>';
   h+='<div class="tbsnel" role="group" aria-label="Snel kiezen">'+[["alles","Alles"],["rek","Alleen rekenen"],["theorie","Alleen theorie"],["niets","Niets"]].map(function(x){return '<button type="button" data-bq="'+x[0]+'">'+x[1]+'</button>';}).join("")+'</div>';
   BK.kop.forEach(function(k){

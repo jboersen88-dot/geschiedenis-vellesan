@@ -125,6 +125,9 @@ CONFIG["se34"] = dict(titel="Oefen-SE · Economie jaar 4 mavo · H3 en H4", key=
 CONFIG["se34"]["bank"] = dict(maps=["j4h3", "j4h4"], terug2=("../h.html?p=jaar-4%2Fse4#oefenen", "Terug naar het SE"))
 # SE 3.22 van 3 mavo (4 mavo H7 en H8, 3 mavo H8; 15 dec 2026): onder het oefen-SE een toets op maat uit de drie vragenbanken
 CONFIG["j3se78"]["bank"] = dict(maps=["j4h7", "j4h8", "j3h8"], terug2=("../h.html?p=jaar-3%2Fmavo%2Fse4-h7-h8#oefenen", "Terug naar het SE"))
+# 2 mavo H2 (15 dec 2026): de zes Word-oefentoetsen hebben grove onderwerpen; koppel ze aan de fijne onderwerpen van de vragenbank
+CONFIG["j2h2"]["bank"] = dict(maps=["j2h2"], koppel={"inkomen": ["finkomen", "fuitgaven"], "begroting": ["fbegroting", "fomreken"], "procent": ["fpct"],
+    "sparen": ["ffunctie", "fsparen", "frente"], "lenen": ["flenen", "flening"], "verzekeren": ["fverzek", "fsoort", "fbegrip", "fschade"]})
 # 15 dec 2026: elk hoofdstuk met een vragenbank krijgt de toets op maat (zonder koppeling: de sterrentoetsen gebruiken de onderwerpen van de bank zelf)
 for _m in CONFIG:
     if "bank" not in CONFIG[_m] and os.path.exists(os.path.join(ECO, _m, "vragenbank.json")):
@@ -606,7 +609,7 @@ function bankKaart(fout){var a=D.op&&st.op,g=a&&a.done?cijferVan("op"):null,
   if(adv===false)h+='<div class="tbklaar" id="tbklaar"><p><b>Klaargezet:</b> <span class="tbkt">'+esc(bankInfo())+'</span></p><button class="btn" type="button" data-bmaak="1">Maak deze toets <i aria-hidden="true">→</i></button><small>Of pas je keuze hieronder aan.</small></div>';
   h+='<div class="tbstap"><h3><span class="tbn" aria-hidden="true">1</span>Kies je onderwerpen</h3>';
   if(adv===false);else if(!adv)h+='<p class="tbtip">Tip: maak eerst een kant-en-klare oefentoets. Daarna zie je hier welke onderwerpen je nog moet oefenen.</p>';
-  else if(adv.v.ids.length)h+='<div class="tbadvies"><p><b>Uit je '+esc(D[adv.k].t.split(" · ")[0])+':</b> nog oefenen: '+adv.t.map(esc).join(", ")+'.</p>'+bankKnop(adv.v,"Zet een toets klaar")+'</div>';
+  else if(adv.t.length)h+='<div class="tbadvies"><p><b>Uit je '+esc(D[adv.k].t.split(" · ")[0])+':</b> nog oefenen: '+adv.t.map(esc).join(", ")+'.</p>'+(adv.v.ids.length?bankKnop(adv.v,"Zet een toets klaar"):'')+'</div>';
   else if(!adv.leeg)h+='<div class="tbadvies goed"><p><b>Uit je '+esc(D[adv.k].t.split(" · ")[0])+':</b> alles ging goed. Kies hieronder een hoger niveau.</p></div>';
   h+='<div class="tbsnel" role="group" aria-label="Snel kiezen">'+[["alles","Alles"],["rek","Alleen rekenen"],["theorie","Alleen theorie"],["niets","Niets"]].map(function(x){return '<button type="button" data-bq="'+x[0]+'">'+x[1]+'</button>';}).join("")+'</div>';
   BK.kop.forEach(function(k){

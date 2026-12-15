@@ -322,7 +322,7 @@ class Bank:
                 fout.append("%s: juiste antwoord is in %d%% van de meerkeuzevragen het langste" % (ond, round(100 * sum(L) / len(L))))
         return fout
 
-    def _sterren(self, uit, seed=7):
+    def _sterren(self, uit, seed=7, minimum=0):
         """De oefentoetsen van 1, 2 en 3 sterren (15 dec 2026): per onderwerp één vraag van dat niveau, alle onderwerpen.
         De gekozen vragen blijven in de bank met tk=1: de toets op maat geeft ze pas als de leerling de andere vragen al had.
         Rekenonderwerpen krijgen een opgave als die er is; anders afwisselend een opgave en meerkeuze. toetshulp.sterren() zet ze in toetsen.json."""
@@ -341,6 +341,19 @@ class Bank:
                 q = r.choice(pool)
                 lijst.append(q)
                 q["tk"] = 1
+            # minimum: bij een hoofdstuk met weinig onderwerpen een tweede vraag per onderwerp, tot de toets minstens zoveel vragen heeft.
+            while len(lijst) < minimum:
+                erbij = False
+                for i, o in enumerate(self.ond):
+                    rest = [q for q in self.vragen if q["ond"] == o["id"] and q["s"] == s and q not in lijst]
+                    if rest and len(lijst) < minimum:
+                        q = r.choice(rest)
+                        lijst.append(q)
+                        q["tk"] = 1
+                        erbij = True
+                if not erbij:
+                    break
+            lijst.sort(key=lambda q: [o["id"] for o in self.ond].index(q["ond"]))
             uit_d[s] = lijst
         json.dump(uit_d, open(uit, "w", encoding="utf-8"), ensure_ascii=False, indent=0)
         print("sterren: %s (%s)" % (os.path.relpath(uit), ", ".join("%d★ %d vragen" % (s, len(L)) for s, L in uit_d.items())))
@@ -351,7 +364,7 @@ class Bank:
             t.setdefault(q["ond"], {1: 0, 2: 0, 3: 0})[q["s"]] += 1
         return t
 
-    def schrijf(self, uit, sterren=None):
+    def schrijf(self, uit, sterren=None, minimum=0):
         """sterren = pad van bron/sterren.json: dan kiest de bank ook de drie kant-en-klare oefentoetsen (1, 2 en 3 sterren), zie _sterren."""
         fout = self.controleer()
         if fout:
@@ -378,7 +391,7 @@ class Bank:
                         n += 1
                         f["nr"] = "%s-%d" % (q["id"], n)
         if sterren:
-            self._sterren(sterren)
+            self._sterren(sterren, minimum=minimum)
         data = dict(map=self.map, hoofdstuk=self.hoofdstuk, titel=self.titel, pars=self.pars, onderwerpen=self.ond, vragen=self.vragen)
         json.dump(data, open(uit, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
         t = self.telling()

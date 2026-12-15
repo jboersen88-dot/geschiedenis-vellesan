@@ -25,6 +25,36 @@ Joost (15 dec): de 3D-game is "briljant", maar er moet een leerelement in, de le
 - **Niet getest**: op een echte iPad in Safari (snelheid met de bogen en confetti erbij), geluid op een echt apparaat.
 - **Docent controleren**: is 1:30 start en +10 s per goed antwoord goed zo? Zijn de poorten goed te lezen op het digibord en de iPad? Lukt het om in een les codes in te leveren en te lezen?
 
+## 2026-12-15 · 2 mavo H5 en H6: vragenbank, toets op maat en oefentoetsen van 1, 2 en 3 sterren
+
+- **2 mavo H5** `economie/j2h5/vragenbank.json` (104 vragen, 8 onderwerpen die met "m" beginnen), bron `economie/j2h5/bron/vragen.py`: vraag en aanbod, invloed en de vier P's, groothandel en webwinkel, brutowinstopslag, btw, consumentenprijs en terugrekenen, omzet, bruto- en nettowinst. Sterrentoetsen van 19, 32 en 36 punten.
+- **2 mavo H6** `economie/j2h6/vragenbank.json` (78 vragen, 7 onderwerpen die met "o" beginnen), bron `economie/j2h6/bron/vragen.py`: gemeente, provincie en Rijk, collectieve sector, sociale zekerheid, belastingen en subsidie, btw, de rijksbegroting, saldo en miljarden. Sterrentoetsen van 32, 19 en 30 punten.
+- Deze hoofdstukken hebben weinig onderwerpen. Daarom kan `maak(..., minimum=12)` een tweede vraag per onderwerp in een sterrentoets zetten (`vragenbank.py`, `bankhulp.py`). Zonder `minimum` blijft alles zoals het was: de sterrentoetsen van de andere hoofdstukken zijn niet veranderd.
+- 2 mavo H3 en H4: bij rekenvragen met "rond af" is nu alleen het afgeronde antwoord goed, zoals bij H1.
+- **Getest**: vragencheck, linkcheck en a11ycheck op 0; in de browser de 1-ster toets van H5 ingeleverd (375 px, licht), de 2-ster toets van H6 ingeleverd en een toets op maat van H6 gemaakt (820 px, donker).
+- **Niet getest**: het nakijken door de AI van de nieuwe uitleg- en rekenvragen.
+- **Docent controleren**: de nieuwe opgaven en modelantwoorden.
+
+## 2026-12-15 · 2 mavo H3 en H4: vragenbank, toets op maat en oefentoetsen van 1, 2 en 3 sterren
+
+- **2 mavo H3** `economie/j2h3/vragenbank.json` (149 vragen, 13 onderwerpen die met "h" beginnen), bron `economie/j2h3/bron/vragen.py`: de quizvragen van de lesapp plus nieuwe opgaven over werkgever en werknemer, de arbeidsovereenkomst, de cao, bruto- en nettoloon, soorten banen, sectoren en arbeidsverdeling, diagrammen, het minimum(jeugd)loon, de Arbowet en Arbeidstijdenwet, technologie, ontslag, werkloosheid en de WW. Sterrentoetsen van 30, 35 en 33 punten.
+- **2 mavo H4** `economie/j2h4/vragenbank.json` (134 vragen, 11 onderwerpen die met "p" beginnen), bron `economie/j2h4/bron/vragen.py`: bedrijfskolom, toegevoegde waarde, productiefactoren, kostprijs, milieu en kringloopeconomie, afschrijving, mechanisering tot robotisering, arbeidsproductiviteit, arbeids- en kapitaalintensief, omzet en winst. Sterrentoetsen van 26, 29 en 33 punten.
+- `bron/toetsen.py` van beide hoofdstukken roept nu ook `sterren()` aan; oefentoets A blijft staan. Andere situaties en getallen dan oefentoets A.
+- **Getest**: vragencheck, linkcheck en a11ycheck op 0; in de browser de 2-ster toets van H3 ingeleverd (375 px, donker), de 3-ster toets van H4 ingeleverd en de toets op maat van H4 met het advies na die toets (820 px, licht).
+- **Niet getest**: het nakijken door de AI van de nieuwe uitleg- en rekenvragen.
+- **Docent controleren**: de nieuwe opgaven en modelantwoorden.
+
+## 2026-12-15 · 2 mavo H1 en H2: vragenbank en toets op maat; H1 ook oefentoetsen van 1, 2 en 3 sterren
+
+- **2 mavo H1** `economie/j2h1/vragenbank.json` (174 vragen, 16 onderwerpen die met "e" beginnen), bron `economie/j2h1/bron/vragen.py`: de 132 quizvragen van de lesapp (zonder 3) plus nieuwe opgaven over schaarste, goederen en diensten, afronden, week- en maandloon, ruil, chartaal en giraal geld, saldo, behoeften, zelfvoorziening, procenten, productinformatie, garantie, de Warenwet en het gewogen gemiddelde. Andere situaties en getallen dan oefentoets versie A en B.
+- **Nieuw** `economie/j2h1/bron/toetsen.py`: laat versie A en B in `toetsen.json` precies staan (gecontroleerd) en zet de sterrentoetsen t3, t4 en t5 ervoor (25, 51 en 39 punten).
+- **2 mavo H2** `economie/j2h2/vragenbank.json` (152 vragen, 14 onderwerpen die met "f" beginnen), bron `economie/j2h2/bron/vragen.py`. Dit hoofdstuk had de sterrentoetsen al (de Word-toetsen van de docent); er komt alleen de toets op maat bij. De zes grove onderwerpen van die toetsen zijn in `bouw-toets.py` gekoppeld aan de fijne onderwerpen van de bank.
+- **Hersteld** in de toets op maat (alle hoofdstukken): kwam een onderwerp uit een kant-en-klare toets niet in de vragenbank voor, dan stond er "alles ging goed", ook bij 0 punten. Nu staat er wat je nog moet oefenen.
+- `bankhulp.py`: `quiz()` leest ook de quiz van een oude lesapp in `apps/`; nieuw `strikt()` voor afrondvragen (alleen het precies afgeronde antwoord is goed); `maak(..., sterren=False)` voor een hoofdstuk dat al sterrentoetsen heeft.
+- **Getest**: vragencheck, linkcheck en a11ycheck op 0; in de browser de 3-ster toets van 2 mavo H1 ingeleverd (820 px, licht), de toets op maat van H1 (375 px, donker) en van H2 met een toets klaargezet en gestart (375 px licht, 820 px donker), en het advies na een 1-ster toets van H2.
+- **Niet getest**: het nakijken door de AI van de nieuwe uitleg- en rekenvragen.
+- **Docent controleren**: de nieuwe opgaven en modelantwoorden.
+
 ## 2026-12-15 · 3 havo/vwo H2: vragenbank, toets op maat en oefentoetsen van 1, 2 en 3 sterren; indeelvragen zonder één-op-één
 
 - **Vragenbank** `economie/j3vh2/vragenbank.json` (78 vragen, 10 onderwerpen die met "v" beginnen), bron `economie/j3vh2/bron/vragen.py`: de 49 quizvragen plus nieuwe opgaven over ruil, de geschiedenis van het geld, geldfuncties, geldhoeveelheid, intrinsieke waarde, eisen aan geld, inflatie, koopkracht (NIC, PIC, RIC), indexcijfers en reële rente. Andere situaties en getallen dan oefentoets A en B.

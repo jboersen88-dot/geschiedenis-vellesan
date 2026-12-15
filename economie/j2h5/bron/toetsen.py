@@ -64,4 +64,7 @@ rek_a = [
         "Van de brutowinst moeten de bedrijfskosten nog af. Wat overblijft is de nettowinst."),
   ], tekst="Esra verkoopt tassen. Deze maand verkoopt zij 240 tassen voor €40 per stuk (zonder btw). Zij koopt de tassen in voor €18 per stuk. Haar bedrijfskosten: huur €1.400, loon €1.650 en reclame €400."),
 ]
-schrijf(__file__, dict(mc_a=mc_a, rek_a=rek_a), dict(t1=dict(n=1, t="oefentoets A", sub="Hoofdstuk 5", min=45, mc="mc_a", open=None, rek="rek_a")))
+# 15 dec 2026: daarnaast de oefentoetsen van 1, 2 en 3 sterren uit de vragenbank (bron/sterren.json, gemaakt door vragen.py)
+BLOK, TOETSEN = dict(mc_a=mc_a, rek_a=rek_a), dict(t1=dict(n=1, t="oefentoets A", sub="Hoofdstuk 5", min=45, mc="mc_a", open=None, rek="rek_a"))
+OND = sterren(__file__, BLOK, TOETSEN, 'hoofdstuk 5')
+schrijf_met_onderwerpen(__file__, BLOK, TOETSEN, OND, eerst=['t2', 't3', 't4', 't1'])
