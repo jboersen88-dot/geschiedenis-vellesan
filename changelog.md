@@ -11,15 +11,32 @@ Joost vroeg om diep te zoeken naar plug-ins die de site beter maken, ook van and
   - Boekje 2 donker: knoppen `#d9575c` worden `#c94a50` (wit erop 4,6). PowerPoint-icoontje iets donkerder. Nummertjes op de Geschiedenis-startpagina iets donkerder.
   - Begrippenkaarten (flipkaarten): de kaart had de rol knop met een knop erin. Nu rol `group`; tikken en Enter werken zoals eerst.
   - Heldenbeelden zonder beschrijving krijgen `aria-hidden` in plaats van een lege `role="img"`. De fotostrip in de oefenomgeving is met het toetsenbord te bereiken.
+  - "Klaar met leren?" op de groene band naar de oefenomgeving (nieuw uit #121): koraal op groen had contrast 3,4. Nu lichter koraal `#ffc2c3` (4,9). Direct gevonden door de nieuwe test.
   - Oefenomgeving op 820 px (iPad): de vier grote tabbladknoppen liepen met een breder lettertype (als Inter niet laadt) buiten beeld. De uitlegregel onder de knoppen verdwijnt nu tot 900 px in plaats van 760 px. Gevonden doordat de test op GitHub andere lettertypes heeft.
   - Het logo "MB" op de telefoon: de naam voor de schermlezer begint nu ook met "MB", zodat spraakbesturing ("tik op MB") werkt.
-- Versie van `economie.js` en `economie.css` op `20261215b`. Alle oefenomgevingen en `boekje-2/app.html` opnieuw gebouwd met de bouwscripts.
+- Versie van `economie.js` en `economie.css` op `20261215c` (na samenvoegen met het werk van #121). Alle oefenomgevingen en `boekje-2/app.html` opnieuw gebouwd met de bouwscripts.
 
 Bewust overgeslagen in de axe-test: de menubalk boven de foto in de hero (axe kan contrast op een foto niet meten en meldt dan onterecht 1:1) en de kaarten "Boekje 3/4 volgt later".
 
 Getest: axecheck op 0 (40 combinaties van pagina, breedte en thema), vragencheck, linkcheck en a11ycheck op 0, schermafbeeldingen van de oefenomgeving (licht en donker) en een leerpagina bekeken. De workflow op GitHub is getest bij het openen van de pull request. Niet getest: echte iPad met Safari, en pagina's buiten de tien in de test (die hebben dezelfde stylesheet, maar kunnen eigen kleuren hebben).
 
 Voor Joost om te controleren: of het koraal er nog goed uitziet (iets donkerder), en of je de donkere tekst op de koraal knoppen in de donkere modus mooi vindt.
+
+## 2026-12-15 · Site overzichtelijker: hoofdstukpagina in twee tabbladen, "Nu aan de beurt" bij jaar 4, jaarknoppen op de homepage
+
+Vervolg op het overzichtsplan van 12 december (balk, Leren | Oefenen, oefenpagina per onderdeel). Wat nog open stond, is nu gedaan:
+- **Hoofdstukpagina in twee tabbladen**: op elke hoofdstukpagina (`h.html?p=...`) staat nu Leren of Oefenen open, nooit allebei onder elkaar. Zelfde gedrag als de SE-pagina: de balk "1 Leren · 2 Oefenen" wisselt, onderaan Leren staat "Ga naar Oefenen". Het anker bepaalt wat open staat (`#oefenen` of `#oefenstof` opent Oefenen), dus alle oude links werken nog. Op 375 px van 7,5 naar 4,0 schermen (Leren, met de leerdoelen ingeklapt) en 3,1 schermen (Oefenen). `seTabs` is nu `deelTabs(L,O)`, met `hfTabs` voor de hoofdstukpagina.
+- **Leerdoelen dicht**: in het blok "Dit kun je na hoofdstuk ..." staan alle paragrafen ingeklapt (was: de eerste open, ruim een scherm lijst). Eén tik opent ze.
+- **Jaar 4: "Nu aan de beurt"**: SE 2 (H5 en H6, januari) heeft hetzelfde groene label en kader als SE 3.13 in jaar 3. De grote knop bovenaan heet nu "Naar SE 2" en gaat er meteen heen. Nieuw veld `nu` in `SE`; staat het bij geen SE, dan blijft de oude knop "Naar de schoolexamens".
+- **Homepage**: de jaarlabels op de kaart Economie waren geen knoppen. Nu zijn het knoppen die meteen naar het jaar gaan (Jaar 2, Jaar 3 mavo, Jaar 3 havo/vwo, Jaar 4): twee tikken minder. De rest van de kaart blijft tikbaar (Start Economie). Bij Geschiedenis gaat "Jaar 3" naar de geschiedenispagina.
+- **Leesbare kaarten op de telefoon**: op smalle schermen lag de tekst van jaar- en paragraafkaarten over een drukke foto (Jaar 3 mavo was slecht leesbaar). Onder 720 px is het donkere verloop sterker en heeft de tekst een zachte schaduw.
+- Versie `?v=20261215b`. Geen opslagsleutels of deep links veranderd.
+
+Getest (Chromium met Playwright, 375 en 820 px, licht en donker): hoofdstuk 2 jaar 2 opent op Leren, met `#oefenen` op Oefenen, wisselen via de balk; hoofdstuk 3 jaar 2 (zonder oefenomgeving); SE 2 jaar 4 Leren en `#oefenen` werken zoals voorheen; jaar 4 knop "Naar SE 2"; jaarknoppen op de homepage gaan naar het goede jaar en de kaart zelf naar Economie (ook na een vinger-tik); toetsenbord bereikt de jaarknoppen. Geen horizontaal scrollen, geen consolefouten. vragencheck, linkcheck en a11ycheck op 0.
+
+Niet getest: op een echte iPad in Safari.
+
+Controleren door de docent: haal `nu` weg bij SE 2 (in `economie.js`) na de SE-week, of zet het bij het volgende SE. Klopt het dat SE 2 in januari is?
 
 ## 2026-12-15 · Missie Vellesan: verbeteringen uit de plugin-controle
 

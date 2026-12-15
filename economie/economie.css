@@ -198,6 +198,8 @@ html:has(body.rijk){scroll-behavior:smooth}
 .rchap img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transform:scale(1.04);transition:transform .9s var(--ease-out)}
 .rchap:hover img{transform:scale(1.1)}
 .rchap:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,rgba(12,30,25,.92) 0%,rgba(12,30,25,.35) 50%,rgba(12,30,25,.05) 80%)}
+/* op smalle schermen beslaat de tekst meer dan de helft van de kaart: donkerder verloop en een zachte schaduw, zodat de tekst op elke foto leesbaar is (15 dec 2026) */
+@media (max-width:720px){.rchap:after{background:linear-gradient(0deg,rgba(12,30,25,.95) 0%,rgba(12,30,25,.82) 45%,rgba(12,30,25,.4) 72%,rgba(12,30,25,.08) 92%)}.rchap h3,.rchap p{text-shadow:0 1px 10px rgba(8,22,18,.55)}}
 .rchap .glare{position:absolute;inset:0;background:radial-gradient(circle at var(--gx,50%) var(--gy,50%),rgba(255,255,255,.22),transparent 45%);opacity:0;transition:opacity .3s var(--ease-out);pointer-events:none}
 .rchap:hover .glare{opacity:1}
 .rchap .num{position:absolute;top:18px;left:20px;font-family:Fraunces,Georgia,serif;font-weight:900;font-size:78px;line-height:1;color:rgba(255,255,255,.18);transition:color .3s var(--ease-out),transform .5s var(--ease-out)}
@@ -615,7 +617,7 @@ html:has(body.rijk){scroll-behavior:smooth}
 .rse.rptar .rse-tx h3{margin-bottom:2px}
 .rse.rptar .rse-acties{margin-top:12px}
 .rse.rptar .rse-nr b,.rse.kort.rptar .rse-nr b{font-size:clamp(44px,5.4vw,60px);letter-spacing:-.02em}
-.rse.rptar.nu{border-color:var(--teal);box-shadow:0 0 0 2px var(--teal),0 22px 50px -30px rgba(18,58,48,.6)}
+.rse.nu{border-color:var(--teal);box-shadow:0 0 0 2px var(--teal),0 22px 50px -30px rgba(18,58,48,.6)}
 .rnu{align-self:flex-start;padding:5px 12px;border-radius:999px;background:#1f5f4e;color:#fff;font-size:12.5px;font-weight:800;letter-spacing:.04em;margin-bottom:4px}
 .rhero-se.lang{width:clamp(96px,11vw,132px)}
 .rhero-se.lang b{font-size:clamp(28px,3.4vw,40px);letter-spacing:-.02em}
@@ -736,7 +738,7 @@ html:has(body.rijk){scroll-behavior:smooth}
 /* SE-pagina als twee tabbladen (seTabs): de golven rond Oefenen alleen als Oefenen open staat; onderaan Leren de knop naar Oefenen */
 body.se-leren .rwave,body.se-leren .rwave.top{display:none}
 .rnaar-oef{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:34px 0 8px;padding:20px 24px;border-radius:22px;background:#1f5f4e;color:#f6f0e6;text-decoration:none;font:700 clamp(20px,2.6vw,26px)/1.2 Fraunces,Georgia,serif;transition:transform .2s var(--ease-out)}
-.rnaar-oef small{display:block;font:600 14px/1.4 Inter,system-ui,sans-serif;color:var(--coral)}
+.rnaar-oef small{display:block;font:600 14px/1.4 Inter,system-ui,sans-serif;color:#ffc2c3}
 .rnaar-oef .arr{display:grid;place-items:center;flex:none;width:48px;height:48px;border-radius:50%;background:var(--coral);color:#17302a;font-family:Inter,system-ui,sans-serif}
 .rnaar-oef:hover{transform:translateY(-2px)}.rnaar-oef:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
 @media (prefers-reduced-motion:reduce){.rnaar-oef{transition:none}.rnaar-oef:hover{transform:none}}

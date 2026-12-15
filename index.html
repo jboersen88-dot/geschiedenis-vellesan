@@ -63,11 +63,16 @@ header b{color:var(--coral);font-weight:800}
 .door h2{font-family:"Fraunces",Georgia,serif;font-weight:900;font-size:clamp(40px,6vw,86px);line-height:.95;letter-spacing:-.02em;margin:8px 0 10px}
 .door p{margin:0;max-width:40ch;color:rgba(243,239,224,.84);font-size:clamp(15px,1.4vw,17px)}
 .door .yrs{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
-.door .yrs span{font-size:13px;font-weight:700;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.12);backdrop-filter:blur(8px)}
+.door .yrs a{position:relative;z-index:2;font-size:14px;font-weight:700;padding:10px 14px;min-height:44px;display:inline-flex;align-items:center;border-radius:999px;background:rgba(255,255,255,.14);backdrop-filter:blur(8px);color:inherit;text-decoration:none;border:1px solid rgba(255,255,255,.22);transition:background .2s var(--ease-out),transform .2s var(--ease-out)}
+.door .yrs a:hover{background:rgba(255,255,255,.26)}.door .yrs a:active{transform:scale(.97)}
+.door .yrs a:focus-visible{outline:3px solid var(--c);outline-offset:3px}
+/* de Start-knop maakt de hele kaart tikbaar; de jaarknoppen liggen erboven */
+.door .go{text-decoration:none}.door .go:after{content:"";position:absolute;inset:0;z-index:1;border-radius:28px}
+.door .go:focus-visible{outline:none}.door .go:focus-visible:after{outline:3px solid var(--c);outline-offset:4px}
 .door .go{display:inline-flex;align-items:center;gap:10px;margin-top:20px;font-weight:800;font-size:15px;padding:13px 20px;border-radius:999px;background:var(--c);color:#13221d;transition:transform .2s var(--ease-out),gap .25s var(--ease-out)}
 .door:hover .go{gap:16px}
-.door:active .go{transform:scale(.97)}
-.door:focus-visible{outline:3px solid var(--c);outline-offset:4px}
+.door:active .go{opacity:.85}
+
 
 /* scenes per paneel als fijne lijntekening: Economie = vraag en aanbod met bewegend evenwicht, Geschiedenis = tandwielen en tijdliniaal. Alleen transform/opacity. */
 .scene{position:absolute;z-index:-1;pointer-events:none;overflow:visible;opacity:0;animation:fade 1s var(--ease-out) 1.5s forwards;left:0;right:0;top:0;width:100%;height:250px}
@@ -126,7 +131,7 @@ footer{text-align:center;color:var(--mu);font-size:12.5px;padding:0 20px max(16p
   <a class="verder" id="verder" href="#" hidden><span><small>Verder waar je was</small><b id="verder-t"></b><span id="verder-s"></span></span><i aria-hidden="true">→</i></a>
 
   <nav class="choose" aria-label="Kies je vak">
-    <a class="door" href="economie/index.html" style="--c:#f2c46b">
+    <div class="door" style="--c:#f2c46b">
       <img src="economie/img/markt.jpg" alt="" fetchpriority="high">
       <span class="tint"></span>
       <svg class="scene" viewBox="0 0 560 340" preserveAspectRatio="xMidYMin meet" aria-hidden="true" focusable="false">
@@ -148,11 +153,11 @@ footer{text-align:center;color:var(--mu);font-size:12.5px;padding:0 20px max(16p
         <span class="k">Vak 1</span>
         <h2>Economie</h2>
         <p>Geld, werk, de markt en de overheid. Kies je jaar en je niveau, en ga aan de slag met de lesstof, films en lesapps.</p>
-        <span class="yrs"><span>Jaar 2</span><span>Jaar 3</span><span>Jaar 4</span></span>
-        <span class="go">Start Economie <span aria-hidden="true">→</span></span>
+        <span class="yrs" role="group" aria-label="Meteen naar je jaar"><a href="economie/jaar.html?j=jaar-2&amp;n=mavo">Jaar 2</a><a href="economie/jaar.html?j=jaar-3&amp;n=mavo">Jaar 3 mavo</a><a href="economie/jaar.html?j=jaar-3&amp;n=havo-vwo">Jaar 3 havo/vwo</a><a href="economie/jaar.html?j=jaar-4&amp;n=mavo">Jaar 4</a></span>
+        <a class="go" href="economie/index.html">Start Economie <span aria-hidden="true">→</span></a>
       </span>
-    </a>
-    <a class="door" href="geschiedenis.html" style="--c:#ff8d90">
+    </div>
+    <div class="door" style="--c:#ff8d90">
       <img src="img/industriestad.jpg" alt="">
       <span class="tint"></span>
       <svg class="scene" viewBox="0 0 560 340" preserveAspectRatio="xMidYMin meet" aria-hidden="true" focusable="false">
@@ -167,10 +172,10 @@ footer{text-align:center;color:var(--mu);font-size:12.5px;padding:0 20px max(16p
         <span class="k">Vak 2</span>
         <h2>Geschiedenis</h2>
         <p>Van de industriële revolutie tot de verzorgingsstaat. Vier boekjes met hoofdstukken, spotprenten, games en examentraining.</p>
-        <span class="yrs"><span>Jaar 3</span></span>
-        <span class="go">Start Geschiedenis <span aria-hidden="true">→</span></span>
+        <span class="yrs" role="group" aria-label="Meteen naar je jaar"><a href="geschiedenis.html">Jaar 3</a></span>
+        <a class="go" href="geschiedenis.html">Start Geschiedenis <span aria-hidden="true">→</span></a>
       </span>
-    </a>
+    </div>
   </nav>
   <div class="strip" aria-hidden="true"><div><span>vraag</span><span class="y"><em>1778</em>stoommachine</span><span>aanbod</span><span class="y"><em>1874</em>Kinderwetje</span><span>inflatie</span><span class="y"><em>1901</em>Leerplichtwet</span><span>rente</span><span class="y"><em>1919</em>Arbeidswet</span><span>loon</span><span class="y"><em>1947</em>Noodwet Ouderdomsvoorziening</span><span>belasting</span><span class="y"><em>1957</em>AOW</span><span>vraag</span><span class="y"><em>1778</em>stoommachine</span><span>aanbod</span><span class="y"><em>1874</em>Kinderwetje</span><span>inflatie</span><span class="y"><em>1901</em>Leerplichtwet</span><span>rente</span><span class="y"><em>1919</em>Arbeidswet</span><span>loon</span><span class="y"><em>1947</em>Noodwet Ouderdomsvoorziening</span><span>belasting</span><span class="y"><em>1957</em>AOW</span></div></div>
   <footer>Meneer Boersen · Vellesan College · Economie en Geschiedenis</footer>

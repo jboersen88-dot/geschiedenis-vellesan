@@ -44,6 +44,8 @@ De docent is het meest tevreden over Economie jaar 2 mavo hoofdstuk 2. Elk nieuw
 
 **SE-pagina in twee tabbladen** (sinds 12 dec 2026): op een SE-pagina met één tot drie hoofdstukken staat Leren of Oefenen open, nooit allebei (`seTabs` in `economie.js`, volgt het anker). De homepage toont "Verder waar je was" (sleutel `gv-laatst-v1`, gezet door `bewaarLaatst`). De Economie-startpagina heeft één kaart per jaar en niveau.
 
+**Hoofdstukpagina in twee tabbladen** (sinds 15 dec 2026): ook op een hoofdstukpagina staat Leren (`#paragrafen`) of Oefenen (`#oefenen`, of `#oefenstof` zonder oefenomgeving) open, nooit allebei (`deelTabs` via `hfTabs`). Een SE met `nu:"..."` krijgt op de jaarpagina het label "Nu aan de beurt" en de grote knop bovenaan gaat ernaartoe. Op de homepage gaan de jaarknoppen van Economie meteen naar het jaar.
+
 **Eén onderdeel tegelijk** (sinds 12 dec 2026): een SE met `stappen` in `kies` (SE 2 jaar 4) toont de onderdelen als route. Elke knop opent de pagina met `?od=`; `economie/onderdeel.js` zet dan een vaste balk terug naar het Oefenlab, de stappen Uitleg, Oefenen, Toets en "Volgende onderdeel" neer en verbergt de rest van de oefenomgeving. Andere tegels uit het Oefenlab van een SE krijgen `?vse=1` (alleen de terugknop). De route staat in `sessionStorage` (`eco-onderdeel-v1`).
 
 De scheiding is de kernregel: informatie staat in de leeromgeving, verwerken en oefenen in de oefenomgeving. Lesstof en filmpjes staan niet in de oefenomgeving, en begrippen oefenen of quizzen staat niet tussen de lesstof. De twee delen gebruiken dezelfde opslag, dus afvinken in het ene telt mee in het andere.
