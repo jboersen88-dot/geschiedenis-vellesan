@@ -651,9 +651,1828 @@
      }
     ]
    }
+  ],
+  "mc_s1": [
+   {
+    "v": "Wie zorgen voor de vraag naar producten?",
+    "o": [
+     "Fabrikanten",
+     "Consumenten",
+     "Producenten",
+     "Groothandels"
+    ],
+    "j": 1,
+    "u": "Consumenten willen producten kopen.",
+    "ond": "mvraag"
+   },
+   {
+    "v": "Welke markt is een abstracte markt?",
+    "o": [
+     "De rommelmarkt",
+     "De weekmarkt",
+     "De woningmarkt",
+     "De supermarkt"
+    ],
+    "j": 2,
+    "u": "Alle vraag naar en aanbod van huizen samen.",
+    "ond": "mvraag"
+   },
+   {
+    "v": "Wat is het belangrijkste doel van een commercieel bedrijf?",
+    "o": [
+     "Winst maken",
+     "Mensen helpen",
+     "Btw betalen",
+     "Reclame maken"
+    ],
+    "j": 0,
+    "u": "Commerciële bedrijven willen geld verdienen.",
+    "ond": "minvloed"
+   },
+   {
+    "v": "Welke kosten heeft een fysieke winkel vaak meer dan een webwinkel?",
+    "o": [
+     "Verzendkosten",
+     "Huur van een duur pand",
+     "Kosten van retouren",
+     "Kosten van een website"
+    ],
+    "j": 1,
+    "u": "Ook inrichting, verwarming en personeel.",
+    "ond": "mhandel"
+   },
+   {
+    "v": "Wat doet een groothandel?",
+    "o": [
+     "Inkopen bij fabrieken en verkopen aan winkels",
+     "Inkopen bij winkels en verkopen aan klanten",
+     "Btw ophalen en afdragen aan de overheid",
+     "Producten maken en verkopen aan fabrieken"
+    ],
+    "j": 0,
+    "u": "Een groothandel koopt grote hoeveelheden in.",
+    "ond": "mhandel"
+   },
+   {
+    "v": "Waarom is de verkoopprijs hoger dan de inkoopprijs?",
+    "o": [
+     "De winkelier moet de btw zelf houden",
+     "De winkelier moet kosten betalen en wil winst",
+     "De groothandel bepaalt de prijs in de winkel",
+     "De klant betaalt de huur van de winkel apart"
+    ],
+    "j": 1,
+    "u": "Kosten terugverdienen en winst maken.",
+    "ond": "mopslag"
+   },
+   {
+    "v": "Wat is een andere naam voor btw?",
+    "o": [
+     "Winstbelasting",
+     "Loonbelasting",
+     "Inkoopbelasting",
+     "Omzetbelasting"
+    ],
+    "j": 3,
+    "u": "Btw en omzetbelasting zijn hetzelfde.",
+    "ond": "mbtw"
+   }
+  ],
+  "rek_s1": [
+   {
+    "nr": 1,
+    "titel": "Welke invloed?",
+    "tekst": "",
+    "p": 6,
+    "delen": [
+     {
+      "id": "",
+      "v": "Is het sociale of commerciële invloed?",
+      "velden": [
+       {
+        "type": "keuze",
+        "opties": [
+         "Sociale invloed",
+         "Commerciële invloed"
+        ],
+        "j": 0,
+        "p": 1,
+        "label": "Je beste vriendin raadt een boek aan."
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Sociale invloed",
+         "Commerciële invloed"
+        ],
+        "j": 1,
+        "p": 1,
+        "label": "Een reclamespotje op tv"
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Sociale invloed",
+         "Commerciële invloed"
+        ],
+        "j": 0,
+        "p": 1,
+        "label": "Je opa vertelt over een goede fietsenmaker."
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Sociale invloed",
+         "Commerciële invloed"
+        ],
+        "j": 1,
+        "p": 1,
+        "label": "Een influencer krijgt geld om een make-upmerk te laten zien."
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Sociale invloed",
+         "Commerciële invloed"
+        ],
+        "j": 0,
+        "p": 1,
+        "label": "Je klasgenoten vinden een game geweldig."
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Sociale invloed",
+         "Commerciële invloed"
+        ],
+        "j": 1,
+        "p": 1,
+        "label": "Een reclamefolder in de brievenbus"
+       }
+      ],
+      "uitw": [
+       "Sociale invloed komt van mensen die niets aan je willen verdienen. Commerciële invloed komt van bedrijven die er wel aan willen verdienen."
+      ]
+     }
+    ],
+    "ond": "minvloed"
+   },
+   {
+    "nr": 2,
+    "titel": "Een skateboard",
+    "tekst": "Een winkel koopt een skateboard in voor €50. De brutowinstopslag is 70%.",
+    "p": 1,
+    "delen": [
+     {
+      "id": "",
+      "v": "Bereken de verkoopprijs.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: verkoopprijs",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Een winkel koopt een skateboard in voor €50. De brutowinstopslag is 70%. Bereken de verkoopprijs. Schrijf de berekening en het antwoord op.",
+        "model": "opslag: (70 : 100) × 50 = €35; verkoopprijs: 50 + 35 = €85,00",
+        "g": [
+         {
+          "t": "het juiste antwoord: €85,00, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "mopslag-1-05-1"
+       }
+      ],
+      "uitw": [
+       "opslag: (70 : 100) × 50 = €35; verkoopprijs: 50 + 35 = €85,00"
+      ]
+     }
+    ],
+    "ond": "mopslag"
+   },
+   {
+    "nr": 3,
+    "titel": "Een rugzak",
+    "tekst": "Een rugzak kost €60 zonder btw. Het btw-tarief is 21%.",
+    "p": 1,
+    "delen": [
+     {
+      "id": "",
+      "v": "Bereken de consumentenprijs.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: consumentenprijs",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Een rugzak kost €60 zonder btw. Het btw-tarief is 21%. Bereken de consumentenprijs. Schrijf de berekening en het antwoord op.",
+        "model": "btw: (21 : 100) × 60 = €12,60; consumentenprijs: 60 + 12,60 = €72,60",
+        "g": [
+         {
+          "t": "het juiste antwoord: €72,60, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "mcp-1-04-1"
+       }
+      ],
+      "uitw": [
+       "btw: (21 : 100) × 60 = €12,60; consumentenprijs: 60 + 12,60 = €72,60"
+      ]
+     }
+    ],
+    "ond": "mcp"
+   },
+   {
+    "nr": 4,
+    "titel": "Croissants",
+    "tekst": "Een bakker verkoopt op zaterdag 420 croissants voor €1,80 per stuk.",
+    "p": 1,
+    "delen": [
+     {
+      "id": "",
+      "v": "Bereken de omzet.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: omzet",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Een bakker verkoopt op zaterdag 420 croissants voor €1,80 per stuk. Bereken de omzet. Schrijf de berekening en het antwoord op.",
+        "model": "afzet × verkoopprijs = 420 × 1,80 = €756,00",
+        "g": [
+         {
+          "t": "het juiste antwoord: €756,00, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "momzet-1-04-1"
+       }
+      ],
+      "uitw": [
+       "afzet × verkoopprijs = 420 × 1,80 = €756,00"
+      ]
+     }
+    ],
+    "ond": "momzet"
+   },
+   {
+    "nr": 5,
+    "titel": "Goed of fout?",
+    "tekst": "",
+    "p": 3,
+    "delen": [
+     {
+      "id": "",
+      "v": "Goed of fout?",
+      "velden": [
+       {
+        "type": "keuze",
+        "opties": [
+         "Goed",
+         "Fout"
+        ],
+        "j": 0,
+        "p": 1,
+        "label": "De nettowinst is het inkomen van de ondernemer."
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Goed",
+         "Fout"
+        ],
+        "j": 1,
+        "p": 1,
+        "label": "De inkoopwaarde hoort bij de bedrijfskosten."
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Goed",
+         "Fout"
+        ],
+        "j": 0,
+        "p": 1,
+        "label": "Brutowinst = omzet − inkoopwaarde."
+       }
+      ],
+      "uitw": [
+       "De inkoopwaarde is geen bedrijfskost: je hebt je geld geruild voor producten."
+      ]
+     }
+    ],
+    "ond": "mwinst"
+   }
+  ],
+  "mc_s2": [
+   {
+    "v": "Hoort een webshop bij de concrete markten?",
+    "o": [
+     "Nee, internet kun je niet aanraken",
+     "Ja, maar alleen met een winkelpand",
+     "Nee, een webshop heeft geen aanbod",
+     "Ja, je kunt er kopen en verkopen"
+    ],
+    "j": 3,
+    "u": "Winkels, webshops en weekmarkten zijn concrete markten.",
+    "ond": "mvraag"
+   },
+   {
+    "v": "Een fabrikant maakt een mooie verpakking. Welke P is dat?",
+    "o": [
+     "Prijs",
+     "Product",
+     "Plaats",
+     "Promotie"
+    ],
+    "j": 1,
+    "u": "Goede kwaliteit en een aantrekkelijke verpakking.",
+    "ond": "minvloed"
+   },
+   {
+    "v": "Welke kosten heeft een webwinkel wel en een fysieke winkel niet?",
+    "o": [
+     "Verlichting en reclame",
+     "Huur en verwarming",
+     "Loon en inrichting",
+     "Verzendkosten en retouren"
+    ],
+    "j": 3,
+    "u": "Retourzendingen verwerken kost veel geld.",
+    "ond": "mhandel"
+   },
+   {
+    "v": "De inkoopprijs is € 40. De brutowinstopslag is 85%. Wat is de verkoopprijs?",
+    "o": [
+     "€ 125",
+     "€ 34",
+     "€ 85",
+     "€ 74"
+    ],
+    "j": 3,
+    "u": "(85 : 100) × 40 = 34. 40 + 34 = 74.",
+    "ond": "mopslag"
+   }
+  ],
+  "rek_s2": [
+   {
+    "nr": 1,
+    "titel": "Concreet of abstract?",
+    "tekst": "",
+    "p": 6,
+    "delen": [
+     {
+      "id": "",
+      "v": "Is het een concrete of een abstracte markt?",
+      "velden": [
+       {
+        "type": "keuze",
+        "opties": [
+         "Concrete markt",
+         "Abstracte markt"
+        ],
+        "j": 0,
+        "p": 1,
+        "label": "De weekmarkt op zaterdag"
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Concrete markt",
+         "Abstracte markt"
+        ],
+        "j": 1,
+        "p": 1,
+        "label": "De woningmarkt"
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Concrete markt",
+         "Abstracte markt"
+        ],
+        "j": 0,
+        "p": 1,
+        "label": "Een webshop met sneakers"
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Concrete markt",
+         "Abstracte markt"
+        ],
+        "j": 1,
+        "p": 1,
+        "label": "De graanmarkt"
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Concrete markt",
+         "Abstracte markt"
+        ],
+        "j": 0,
+        "p": 1,
+        "label": "Een fietsenwinkel in de stad"
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Concrete markt",
+         "Abstracte markt"
+        ],
+        "j": 1,
+        "p": 1,
+        "label": "Alle vraag naar en aanbod van smartphones in Nederland"
+       }
+      ],
+      "uitw": [
+       "Een concrete markt kun je bezoeken als koper of verkoper. Een abstracte markt is alle vraag en aanbod van een product samen."
+      ]
+     }
+    ],
+    "ond": "mvraag"
+   },
+   {
+    "nr": 2,
+    "titel": "Goed of fout?",
+    "tekst": "",
+    "p": 4,
+    "delen": [
+     {
+      "id": "",
+      "v": "Goed of fout?",
+      "velden": [
+       {
+        "type": "keuze",
+        "opties": [
+         "Goed",
+         "Fout"
+        ],
+        "j": 0,
+        "p": 1,
+        "label": "Korting geven hoort bij de P van prijs."
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Goed",
+         "Fout"
+        ],
+        "j": 1,
+        "p": 1,
+        "label": "Een mooie nieuwe verpakking hoort bij de P van promotie."
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Goed",
+         "Fout"
+        ],
+        "j": 0,
+        "p": 1,
+        "label": "Een winkel in een druk winkelcentrum hoort bij de P van plaats."
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Goed",
+         "Fout"
+        ],
+        "j": 0,
+        "p": 1,
+        "label": "Een reclamefilmpje op sociale media hoort bij de P van promotie."
+       }
+      ],
+      "uitw": [
+       "Een verpakking hoort bij het product zelf: de P van product. Promotie is reclame."
+      ]
+     }
+    ],
+    "ond": "minvloed"
+   },
+   {
+    "nr": 3,
+    "titel": "Welke winkel?",
+    "tekst": "",
+    "p": 6,
+    "delen": [
+     {
+      "id": "",
+      "v": "Bij welke winkel horen deze kosten vooral?",
+      "velden": [
+       {
+        "type": "keuze",
+        "opties": [
+         "Fysieke winkel",
+         "Webwinkel"
+        ],
+        "j": 0,
+        "p": 1,
+        "label": "Hoge huur in de winkelstraat"
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Fysieke winkel",
+         "Webwinkel"
+        ],
+        "j": 1,
+        "p": 1,
+        "label": "Verzendkosten"
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Fysieke winkel",
+         "Webwinkel"
+        ],
+        "j": 0,
+        "p": 1,
+        "label": "De inrichting van de winkel"
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Fysieke winkel",
+         "Webwinkel"
+        ],
+        "j": 1,
+        "p": 1,
+        "label": "Retouren"
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Fysieke winkel",
+         "Webwinkel"
+        ],
+        "j": 0,
+        "p": 1,
+        "label": "Verwarming van de winkel"
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Fysieke winkel",
+         "Webwinkel"
+        ],
+        "j": 1,
+        "p": 1,
+        "label": "Een goedkoop pand op een bedrijventerrein"
+       }
+      ],
+      "uitw": [
+       "Een fysieke winkel heeft hoge kosten voor huur, inrichting, verwarming en personeel. Een webwinkel heeft minder kosten, maar wel verzendkosten en retouren."
+      ]
+     }
+    ],
+    "ond": "mhandel"
+   },
+   {
+    "nr": 4,
+    "titel": "Een koptelefoon",
+    "tekst": "Een winkel koopt een koptelefoon in voor €64. De brutowinstopslag is 45% van de inkoopprijs.",
+    "p": 2,
+    "delen": [
+     {
+      "id": "a",
+      "v": "Bereken de brutowinstopslag in euro's.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: opslag",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Een winkel koopt een koptelefoon in voor €64. De brutowinstopslag is 45% van de inkoopprijs. Bereken de brutowinstopslag in euro's. Schrijf de berekening en het antwoord op.",
+        "model": "(45 : 100) × 64 = €28,80",
+        "g": [
+         {
+          "t": "het juiste antwoord: €28,80, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "mopslag-2-05-1"
+       }
+      ],
+      "uitw": [
+       "(45 : 100) × 64 = €28,80"
+      ]
+     },
+     {
+      "id": "b",
+      "v": "Bereken de verkoopprijs.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: verkoopprijs",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Een winkel koopt een koptelefoon in voor €64. De brutowinstopslag is 45% van de inkoopprijs. Bereken de verkoopprijs. Schrijf de berekening en het antwoord op.",
+        "model": "64 + 28,80 = €92,80",
+        "g": [
+         {
+          "t": "het juiste antwoord: €92,80, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "mopslag-2-05-2"
+       }
+      ],
+      "uitw": [
+       "64 + 28,80 = €92,80"
+      ]
+     }
+    ],
+    "ond": "mopslag"
+   },
+   {
+    "nr": 5,
+    "titel": "Goed of fout?",
+    "tekst": "",
+    "p": 4,
+    "delen": [
+     {
+      "id": "",
+      "v": "Goed of fout?",
+      "velden": [
+       {
+        "type": "keuze",
+        "opties": [
+         "Goed",
+         "Fout"
+        ],
+        "j": 0,
+        "p": 1,
+        "label": "Btw is een indirecte belasting: je betaalt haar via de verkoper."
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Goed",
+         "Fout"
+        ],
+        "j": 1,
+        "p": 1,
+        "label": "De winkelier mag de btw zelf houden."
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Goed",
+         "Fout"
+        ],
+        "j": 0,
+        "p": 1,
+        "label": "Op alcohol, tabak en benzine zit ook accijns."
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Goed",
+         "Fout"
+        ],
+        "j": 0,
+        "p": 1,
+        "label": "Een andere naam voor btw is omzetbelasting."
+       }
+      ],
+      "uitw": [
+       "De winkelier draagt de btw af aan de Belastingdienst en verdient er niets aan."
+      ]
+     }
+    ],
+    "ond": "mbtw"
+   },
+   {
+    "nr": 6,
+    "titel": "Taart en lamp",
+    "tekst": "Een taart kost €18 zonder btw (9%). Een lamp kost in de winkel €90,75, inclusief 21% btw.",
+    "p": 2,
+    "delen": [
+     {
+      "id": "a",
+      "v": "Bereken de consumentenprijs van de taart.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: taart",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Een taart kost €18 zonder btw (9%). Een lamp kost in de winkel €90,75, inclusief 21% btw. Bereken de consumentenprijs van de taart. Schrijf de berekening en het antwoord op.",
+        "model": "(9 : 100) × 18 = €1,62; 18 + 1,62 = €19,62",
+        "g": [
+         {
+          "t": "het juiste antwoord: €19,62, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "mcp-2-06-1"
+       }
+      ],
+      "uitw": [
+       "(9 : 100) × 18 = €1,62; 18 + 1,62 = €19,62"
+      ]
+     },
+     {
+      "id": "b",
+      "v": "Bereken de verkoopprijs (zonder btw) van de lamp.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: lamp",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Een taart kost €18 zonder btw (9%). Een lamp kost in de winkel €90,75, inclusief 21% btw. Bereken de verkoopprijs (zonder btw) van de lamp. Schrijf de berekening en het antwoord op.",
+        "model": "(90,75 : 121) × 100 = €75,00",
+        "g": [
+         {
+          "t": "het juiste antwoord: €75,00, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "mcp-2-06-2"
+       }
+      ],
+      "uitw": [
+       "(90,75 : 121) × 100 = €75,00"
+      ]
+     }
+    ],
+    "ond": "mcp"
+   },
+   {
+    "nr": 7,
+    "titel": "Telefoonhoesjes",
+    "tekst": "Een webwinkel verkoopt in maart 85 telefoonhoesjes voor €12,50 per stuk. In april is de omzet €1.400 bij dezelfde prijs.",
+    "p": 2,
+    "delen": [
+     {
+      "id": "a",
+      "v": "Bereken de omzet in maart.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: omzet maart",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Een webwinkel verkoopt in maart 85 telefoonhoesjes voor €12,50 per stuk. In april is de omzet €1.400 bij dezelfde prijs. Bereken de omzet in maart. Schrijf de berekening en het antwoord op.",
+        "model": "85 × 12,50 = €1.062,50",
+        "g": [
+         {
+          "t": "het juiste antwoord: €1.062,50, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "momzet-2-03-1"
+       }
+      ],
+      "uitw": [
+       "85 × 12,50 = €1.062,50"
+      ]
+     },
+     {
+      "id": "b",
+      "v": "Bereken de afzet in april.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: afzet april",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Een webwinkel verkoopt in maart 85 telefoonhoesjes voor €12,50 per stuk. In april is de omzet €1.400 bij dezelfde prijs. Bereken de afzet in april. Schrijf de berekening en het antwoord op.",
+        "model": "omzet : verkoopprijs = 1.400 : 12,50 = 112 hoesjes",
+        "g": [
+         {
+          "t": "het juiste antwoord: 112 hoesjes, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "momzet-2-03-2"
+       }
+      ],
+      "uitw": [
+       "omzet : verkoopprijs = 1.400 : 12,50 = 112 hoesjes"
+      ]
+     }
+    ],
+    "ond": "momzet"
+   },
+   {
+    "nr": 8,
+    "titel": "De fietsenwinkel",
+    "tekst": "Een fietsenwinkel heeft in een kwartaal een omzet van €42.000. De inkoopwaarde is €16.800 en de bedrijfskosten zijn €19.300.",
+    "p": 2,
+    "delen": [
+     {
+      "id": "a",
+      "v": "Bereken de brutowinst.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: brutowinst",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Een fietsenwinkel heeft in een kwartaal een omzet van €42.000. De inkoopwaarde is €16.800 en de bedrijfskosten zijn €19.300. Bereken de brutowinst. Schrijf de berekening en het antwoord op.",
+        "model": "42.000 − 16.800 = €25.200,00",
+        "g": [
+         {
+          "t": "het juiste antwoord: €25.200,00, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "mwinst-2-08-1"
+       }
+      ],
+      "uitw": [
+       "42.000 − 16.800 = €25.200,00"
+      ]
+     },
+     {
+      "id": "b",
+      "v": "Bereken de nettowinst.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: nettowinst",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Een fietsenwinkel heeft in een kwartaal een omzet van €42.000. De inkoopwaarde is €16.800 en de bedrijfskosten zijn €19.300. Bereken de nettowinst. Schrijf de berekening en het antwoord op.",
+        "model": "25.200 − 19.300 = €5.900,00",
+        "g": [
+         {
+          "t": "het juiste antwoord: €5.900,00, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "mwinst-2-08-2"
+       }
+      ],
+      "uitw": [
+       "25.200 − 19.300 = €5.900,00"
+      ]
+     }
+    ],
+    "ond": "mwinst"
+   }
+  ],
+  "mc_s3": [],
+  "rek_s3": [
+   {
+    "nr": 1,
+    "titel": "Concertkaartjes",
+    "tekst": "",
+    "p": 2,
+    "delen": [
+     {
+      "id": "",
+      "v": "Een bekende zangeres geeft één concert. Er zijn 5.000 kaartjes, maar 40.000 mensen willen er een. Leg uit of er een tekort of een overschot is en wat er met de prijs gebeurt. Leg ook uit wat marktwerking is.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 2,
+        "label": "Uitleg",
+        "ph": "Typ hier je antwoord",
+        "model": "Er is een tekort: de vraag (40.000) is veel groter dan het aanbod (5.000). Daardoor stijgt de prijs. Marktwerking betekent dat vraag en aanbod samen de prijs bepalen.",
+        "g": [
+         {
+          "t": "tekort: de vraag is groter dan het aanbod, dus de prijs stijgt",
+          "p": 1
+         },
+         {
+          "t": "marktwerking: vraag en aanbod bepalen samen de prijs",
+          "p": 1
+         }
+        ],
+        "v": "Een bekende zangeres geeft één concert. Er zijn 5.000 kaartjes, maar 40.000 mensen willen er een. Leg uit of er een tekort of een overschot is en wat er met de prijs gebeurt. Leg ook uit wat marktwerking is.",
+        "h": [],
+        "nr": "mvraag-3-01-1"
+       }
+      ],
+      "uitw": [
+       "Er is een tekort: de vraag (40.000) is veel groter dan het aanbod (5.000). Daardoor stijgt de prijs. Marktwerking betekent dat vraag en aanbod samen de prijs bepalen."
+      ]
+     }
+    ],
+    "ond": "mvraag"
+   },
+   {
+    "nr": 2,
+    "titel": "Een nieuw sportdrankje",
+    "tekst": "",
+    "p": 2,
+    "delen": [
+     {
+      "id": "",
+      "v": "Een bedrijf brengt een nieuw sportdrankje op de markt en wil er veel van verkopen. Leg uit wat marketing is. Noem de vier P's en geef bij twee P's een voorbeeld voor dit drankje.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 2,
+        "label": "Uitleg",
+        "ph": "Typ hier je antwoord",
+        "model": "Marketing is alles wat een bedrijf doet om meer te verkopen. De vier P's zijn prijs, product, plaats en promotie. Voorbeelden: prijs: een introductiekorting; product: een opvallende fles; plaats: verkopen in sportscholen; promotie: reclame op sociale media.",
+        "g": [
+         {
+          "t": "marketing: alles wat bedrijven doen om meer te verkopen",
+          "p": 1
+         },
+         {
+          "t": "prijs, product, plaats en promotie, met twee passende voorbeelden",
+          "p": 1
+         }
+        ],
+        "v": "Een bedrijf brengt een nieuw sportdrankje op de markt en wil er veel van verkopen. Leg uit wat marketing is. Noem de vier P's en geef bij twee P's een voorbeeld voor dit drankje.",
+        "h": [],
+        "nr": "minvloed-3-01-1"
+       }
+      ],
+      "uitw": [
+       "Marketing is alles wat een bedrijf doet om meer te verkopen. De vier P's zijn prijs, product, plaats en promotie. Voorbeelden: prijs: een introductiekorting; product: een opvallende fles; plaats: verkopen in sportscholen; promotie: reclame op sociale media."
+      ]
+     }
+    ],
+    "ond": "minvloed"
+   },
+   {
+    "nr": 3,
+    "titel": "Een nieuwe game",
+    "tekst": "",
+    "p": 2,
+    "delen": [
+     {
+      "id": "",
+      "v": "Een gamebedrijf betaalt influencers om een nieuwe game te spelen in hun video's. Jouw vrienden zijn ook enthousiast over de game. Leg uit welke twee soorten invloed je hier ziet. Leg ook uit wat het verschil tussen die twee is.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 2,
+        "label": "Uitleg",
+        "ph": "Typ hier je antwoord",
+        "model": "De influencers zijn commerciële invloed: zij krijgen geld van het bedrijf, dat aan de game wil verdienen. Je vrienden zijn sociale invloed: zij willen niets aan je verdienen.",
+        "g": [
+         {
+          "t": "influencers: commerciële invloed; vrienden: sociale invloed",
+          "p": 1
+         },
+         {
+          "t": "commercieel: wil eraan verdienen; sociaal: wil niets aan je verdienen",
+          "p": 1
+         }
+        ],
+        "v": "Een gamebedrijf betaalt influencers om een nieuwe game te spelen in hun video's. Jouw vrienden zijn ook enthousiast over de game. Leg uit welke twee soorten invloed je hier ziet. Leg ook uit wat het verschil tussen die twee is.",
+        "h": [],
+        "nr": "minvloed-3-02-1"
+       }
+      ],
+      "uitw": [
+       "De influencers zijn commerciële invloed: zij krijgen geld van het bedrijf, dat aan de game wil verdienen. Je vrienden zijn sociale invloed: zij willen niets aan je verdienen."
+      ]
+     }
+    ],
+    "ond": "minvloed"
+   },
+   {
+    "nr": 4,
+    "titel": "Van fabriek naar klant",
+    "tekst": "",
+    "p": 2,
+    "delen": [
+     {
+      "id": "",
+      "v": "Een fabriek maakt 10.000 rugzakken. Een groothandel koopt ze allemaal en verkoopt ze in kleinere aantallen aan sportwinkels en webwinkels. Leg uit wat het verschil is tussen de groothandel en de detailhandel. Leg ook uit waarom een webwinkel de rugzak vaak goedkoper kan verkopen dan een fysieke winkel.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 2,
+        "label": "Uitleg",
+        "ph": "Typ hier je antwoord",
+        "model": "De groothandel koopt grote hoeveelheden bij de fabriek en verkoopt aan winkels. De detailhandel (de winkels) verkoopt per klant een klein aantal aan consumenten. Een webwinkel heeft lagere kosten, bijvoorbeeld geen dure huur in een winkelstraat, dus de brutowinstopslag kan lager.",
+        "g": [
+         {
+          "t": "groothandel: inkopen bij de fabriek, verkopen aan winkels; detailhandel: verkopen aan consumenten",
+          "p": 1
+         },
+         {
+          "t": "webwinkel: lagere kosten, dus een lagere opslag",
+          "p": 1
+         }
+        ],
+        "v": "Een fabriek maakt 10.000 rugzakken. Een groothandel koopt ze allemaal en verkoopt ze in kleinere aantallen aan sportwinkels en webwinkels. Leg uit wat het verschil is tussen de groothandel en de detailhandel. Leg ook uit waarom een webwinkel de rugzak vaak goedkoper kan verkopen dan een fysieke winkel.",
+        "h": [],
+        "nr": "mhandel-3-01-1"
+       }
+      ],
+      "uitw": [
+       "De groothandel koopt grote hoeveelheden bij de fabriek en verkoopt aan winkels. De detailhandel (de winkels) verkoopt per klant een klein aantal aan consumenten. Een webwinkel heeft lagere kosten, bijvoorbeeld geen dure huur in een winkelstraat, dus de brutowinstopslag kan lager."
+      ]
+     }
+    ],
+    "ond": "mhandel"
+   },
+   {
+    "nr": 5,
+    "titel": "Twee sportwinkels",
+    "tekst": "Twee sportwinkels kopen hetzelfde tennisracket in voor €72. Winkel A rekent een brutowinstopslag van 80%. Winkel B verkoopt het racket voor €118,80 (zonder btw).",
+    "p": 4,
+    "delen": [
+     {
+      "id": "a",
+      "v": "Bereken de brutowinstopslag van winkel A in euro's.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: opslag A",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Twee sportwinkels kopen hetzelfde tennisracket in voor €72. Winkel A rekent een brutowinstopslag van 80%. Winkel B verkoopt het racket voor €118,80 (zonder btw). Bereken de brutowinstopslag van winkel A in euro's. Schrijf de berekening en het antwoord op.",
+        "model": "(80 : 100) × 72 = €57,60",
+        "g": [
+         {
+          "t": "het juiste antwoord: €57,60, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "mopslag-3-01-1"
+       }
+      ],
+      "uitw": [
+       "(80 : 100) × 72 = €57,60"
+      ]
+     },
+     {
+      "id": "b",
+      "v": "Bereken de verkoopprijs van winkel A.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: verkoopprijs A",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Twee sportwinkels kopen hetzelfde tennisracket in voor €72. Winkel A rekent een brutowinstopslag van 80%. Winkel B verkoopt het racket voor €118,80 (zonder btw). Bereken de verkoopprijs van winkel A. Schrijf de berekening en het antwoord op.",
+        "model": "72 + 57,60 = €129,60",
+        "g": [
+         {
+          "t": "het juiste antwoord: €129,60, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "mopslag-3-01-2"
+       }
+      ],
+      "uitw": [
+       "72 + 57,60 = €129,60"
+      ]
+     },
+     {
+      "id": "c",
+      "v": "Hoeveel procent van de inkoopprijs is de verkoopprijs van winkel A?",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: verkoopprijs A",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Twee sportwinkels kopen hetzelfde tennisracket in voor €72. Winkel A rekent een brutowinstopslag van 80%. Winkel B verkoopt het racket voor €118,80 (zonder btw). Hoeveel procent van de inkoopprijs is de verkoopprijs van winkel A? Schrijf de berekening en het antwoord op.",
+        "model": "100% + 80% = 180%",
+        "g": [
+         {
+          "t": "het juiste antwoord: 180,0%, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "mopslag-3-01-3"
+       }
+      ],
+      "uitw": [
+       "100% + 80% = 180%"
+      ]
+     },
+     {
+      "id": "d",
+      "v": "Hoeveel procent brutowinstopslag rekent winkel B?",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: opslag B",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Twee sportwinkels kopen hetzelfde tennisracket in voor €72. Winkel A rekent een brutowinstopslag van 80%. Winkel B verkoopt het racket voor €118,80 (zonder btw). Hoeveel procent brutowinstopslag rekent winkel B? Schrijf de berekening en het antwoord op.",
+        "model": "118,80 − 72 = €46,80; 46,80 : 72 × 100 = 65%",
+        "g": [
+         {
+          "t": "het juiste antwoord: 65,0%, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "mopslag-3-01-4"
+       }
+      ],
+      "uitw": [
+       "118,80 − 72 = €46,80; 46,80 : 72 × 100 = 65%"
+      ]
+     }
+    ],
+    "ond": "mopslag"
+   },
+   {
+    "nr": 6,
+    "titel": "De jas",
+    "tekst": "Een kledingwinkel koopt een jas in voor €70 en verkoopt hem voor €126 (zonder btw).",
+    "p": 3,
+    "delen": [
+     {
+      "id": "a",
+      "v": "Bereken de brutowinstopslag in euro's.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: opslag",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Een kledingwinkel koopt een jas in voor €70 en verkoopt hem voor €126 (zonder btw). Bereken de brutowinstopslag in euro's. Schrijf de berekening en het antwoord op.",
+        "model": "126 − 70 = €56,00",
+        "g": [
+         {
+          "t": "het juiste antwoord: €56,00, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "mopslag-3-02-1"
+       }
+      ],
+      "uitw": [
+       "126 − 70 = €56,00"
+      ]
+     },
+     {
+      "id": "b",
+      "v": "Hoeveel procent van de inkoopprijs is de brutowinstopslag?",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: opslag",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Een kledingwinkel koopt een jas in voor €70 en verkoopt hem voor €126 (zonder btw). Hoeveel procent van de inkoopprijs is de brutowinstopslag? Schrijf de berekening en het antwoord op.",
+        "model": "56 : 70 × 100 = 80%",
+        "g": [
+         {
+          "t": "het juiste antwoord: 80,0%, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "mopslag-3-02-2"
+       }
+      ],
+      "uitw": [
+       "56 : 70 × 100 = 80%"
+      ]
+     },
+     {
+      "id": "c",
+      "v": "De winkelier wil voortaan 95% opslag rekenen. Bereken de nieuwe verkoopprijs.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: nieuwe verkoopprijs",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Een kledingwinkel koopt een jas in voor €70 en verkoopt hem voor €126 (zonder btw). De winkelier wil voortaan 95% opslag rekenen. Bereken de nieuwe verkoopprijs. Schrijf de berekening en het antwoord op.",
+        "model": "(95 : 100) × 70 = €66,50; 70 + 66,50 = €136,50",
+        "g": [
+         {
+          "t": "het juiste antwoord: €136,50, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "mopslag-3-02-3"
+       }
+      ],
+      "uitw": [
+       "(95 : 100) × 70 = €66,50; 70 + 66,50 = €136,50"
+      ]
+     }
+    ],
+    "ond": "mopslag"
+   },
+   {
+    "nr": 7,
+    "titel": "De kassabon",
+    "tekst": "",
+    "p": 2,
+    "delen": [
+     {
+      "id": "",
+      "v": "Op een kassabon staat: totaal €48,40, waarvan btw €8,40. Leg uit voor wie die €8,40 is en wat de winkelier ermee doet. Leg ook uit waarom btw een indirecte belasting is.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 2,
+        "label": "Uitleg",
+        "ph": "Typ hier je antwoord",
+        "model": "De btw is voor de overheid. De winkelier draagt de €8,40 af aan de Belastingdienst; hij verdient er zelf niets aan. Btw is een indirecte belasting: je betaalt haar niet zelf aan de overheid, maar via de verkoper.",
+        "g": [
+         {
+          "t": "de btw is voor de overheid: de winkelier draagt haar af aan de Belastingdienst",
+          "p": 1
+         },
+         {
+          "t": "indirect: je betaalt de belasting via de verkoper",
+          "p": 1
+         }
+        ],
+        "v": "Op een kassabon staat: totaal €48,40, waarvan btw €8,40. Leg uit voor wie die €8,40 is en wat de winkelier ermee doet. Leg ook uit waarom btw een indirecte belasting is.",
+        "h": [],
+        "nr": "mbtw-3-01-1"
+       }
+      ],
+      "uitw": [
+       "De btw is voor de overheid. De winkelier draagt de €8,40 af aan de Belastingdienst; hij verdient er zelf niets aan. Btw is een indirecte belasting: je betaalt haar niet zelf aan de overheid, maar via de verkoper."
+      ]
+     }
+    ],
+    "ond": "mbtw"
+   },
+   {
+    "nr": 8,
+    "titel": "Winkel of webwinkel?",
+    "tekst": "Winkel A verkoopt een koptelefoon voor €145,20, inclusief 21% btw. Webwinkel B verkoopt dezelfde koptelefoon voor €118 zonder btw.",
+    "p": 3,
+    "delen": [
+     {
+      "id": "a",
+      "v": "Bereken de verkoopprijs (zonder btw) bij winkel A.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: winkel A",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Winkel A verkoopt een koptelefoon voor €145,20, inclusief 21% btw. Webwinkel B verkoopt dezelfde koptelefoon voor €118 zonder btw. Bereken de verkoopprijs (zonder btw) bij winkel A. Schrijf de berekening en het antwoord op.",
+        "model": "(145,20 : 121) × 100 = €120,00",
+        "g": [
+         {
+          "t": "het juiste antwoord: €120,00, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "mcp-3-02-1"
+       }
+      ],
+      "uitw": [
+       "(145,20 : 121) × 100 = €120,00"
+      ]
+     },
+     {
+      "id": "b",
+      "v": "Bereken de consumentenprijs bij webwinkel B.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: webwinkel B",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Winkel A verkoopt een koptelefoon voor €145,20, inclusief 21% btw. Webwinkel B verkoopt dezelfde koptelefoon voor €118 zonder btw. Bereken de consumentenprijs bij webwinkel B. Schrijf de berekening en het antwoord op.",
+        "model": "(21 : 100) × 118 = €24,78; 118 + 24,78 = €142,78",
+        "g": [
+         {
+          "t": "het juiste antwoord: €142,78, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "mcp-3-02-2"
+       }
+      ],
+      "uitw": [
+       "(21 : 100) × 118 = €24,78; 118 + 24,78 = €142,78"
+      ]
+     },
+     {
+      "id": "c",
+      "v": "Hoeveel euro is de koptelefoon voor de consument goedkoper bij webwinkel B?",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: verschil",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Winkel A verkoopt een koptelefoon voor €145,20, inclusief 21% btw. Webwinkel B verkoopt dezelfde koptelefoon voor €118 zonder btw. Hoeveel euro is de koptelefoon voor de consument goedkoper bij webwinkel B? Schrijf de berekening en het antwoord op.",
+        "model": "145,20 − 142,78 = €2,42",
+        "g": [
+         {
+          "t": "het juiste antwoord: €2,42, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "mcp-3-02-3"
+       }
+      ],
+      "uitw": [
+       "145,20 − 142,78 = €2,42"
+      ]
+     }
+    ],
+    "ond": "mcp"
+   },
+   {
+    "nr": 9,
+    "titel": "Terugrekenen",
+    "tekst": "Een spelcomputer kost in de winkel €544,50, inclusief 21% btw. Een stripboek kost €16,35, inclusief 9% btw.",
+    "p": 4,
+    "delen": [
+     {
+      "id": "a",
+      "v": "Bereken de verkoopprijs van de spelcomputer.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: spelcomputer",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Een spelcomputer kost in de winkel €544,50, inclusief 21% btw. Een stripboek kost €16,35, inclusief 9% btw. Bereken de verkoopprijs van de spelcomputer. Schrijf de berekening en het antwoord op.",
+        "model": "(544,50 : 121) × 100 = €450,00",
+        "g": [
+         {
+          "t": "het juiste antwoord: €450,00, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "mcp-3-01-1"
+       }
+      ],
+      "uitw": [
+       "(544,50 : 121) × 100 = €450,00"
+      ]
+     },
+     {
+      "id": "b",
+      "v": "Hoeveel btw zit er in de prijs van de spelcomputer?",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: btw spelcomputer",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Een spelcomputer kost in de winkel €544,50, inclusief 21% btw. Een stripboek kost €16,35, inclusief 9% btw. Hoeveel btw zit er in de prijs van de spelcomputer? Schrijf de berekening en het antwoord op.",
+        "model": "544,50 − 450 = €94,50",
+        "g": [
+         {
+          "t": "het juiste antwoord: €94,50, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "mcp-3-01-2"
+       }
+      ],
+      "uitw": [
+       "544,50 − 450 = €94,50"
+      ]
+     },
+     {
+      "id": "c",
+      "v": "Bereken de verkoopprijs van het stripboek.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: stripboek",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Een spelcomputer kost in de winkel €544,50, inclusief 21% btw. Een stripboek kost €16,35, inclusief 9% btw. Bereken de verkoopprijs van het stripboek. Schrijf de berekening en het antwoord op.",
+        "model": "(16,35 : 109) × 100 = €15,00",
+        "g": [
+         {
+          "t": "het juiste antwoord: €15,00, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "mcp-3-01-3"
+       }
+      ],
+      "uitw": [
+       "(16,35 : 109) × 100 = €15,00"
+      ]
+     },
+     {
+      "id": "d",
+      "v": "Hoeveel btw zit er in de prijs van het stripboek?",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: btw stripboek",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Een spelcomputer kost in de winkel €544,50, inclusief 21% btw. Een stripboek kost €16,35, inclusief 9% btw. Hoeveel btw zit er in de prijs van het stripboek? Schrijf de berekening en het antwoord op.",
+        "model": "16,35 − 15 = €1,35",
+        "g": [
+         {
+          "t": "het juiste antwoord: €1,35, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "mcp-3-01-4"
+       }
+      ],
+      "uitw": [
+       "16,35 − 15 = €1,35"
+      ]
+     }
+    ],
+    "ond": "mcp"
+   },
+   {
+    "nr": 10,
+    "titel": "De bloemenkraam",
+    "tekst": "Femke verkoopt op zaterdag 150 bossen tulpen voor €4,50 per bos en 60 bossen rozen voor €7,50 per bos. Een week later is de omzet van de tulpen €810, bij dezelfde prijs.",
+    "p": 5,
+    "delen": [
+     {
+      "id": "a",
+      "v": "Bereken de omzet van de tulpen.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: tulpen",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Femke verkoopt op zaterdag 150 bossen tulpen voor €4,50 per bos en 60 bossen rozen voor €7,50 per bos. Een week later is de omzet van de tulpen €810, bij dezelfde prijs. Bereken de omzet van de tulpen. Schrijf de berekening en het antwoord op.",
+        "model": "150 × 4,50 = €675,00",
+        "g": [
+         {
+          "t": "het juiste antwoord: €675,00, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "momzet-3-01-1"
+       }
+      ],
+      "uitw": [
+       "150 × 4,50 = €675,00"
+      ]
+     },
+     {
+      "id": "b",
+      "v": "Bereken de omzet van de rozen.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: rozen",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Femke verkoopt op zaterdag 150 bossen tulpen voor €4,50 per bos en 60 bossen rozen voor €7,50 per bos. Een week later is de omzet van de tulpen €810, bij dezelfde prijs. Bereken de omzet van de rozen. Schrijf de berekening en het antwoord op.",
+        "model": "60 × 7,50 = €450,00",
+        "g": [
+         {
+          "t": "het juiste antwoord: €450,00, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "momzet-3-01-2"
+       }
+      ],
+      "uitw": [
+       "60 × 7,50 = €450,00"
+      ]
+     },
+     {
+      "id": "c",
+      "v": "Bereken de totale omzet.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: totaal",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Femke verkoopt op zaterdag 150 bossen tulpen voor €4,50 per bos en 60 bossen rozen voor €7,50 per bos. Een week later is de omzet van de tulpen €810, bij dezelfde prijs. Bereken de totale omzet. Schrijf de berekening en het antwoord op.",
+        "model": "675 + 450 = €1.125,00",
+        "g": [
+         {
+          "t": "het juiste antwoord: €1.125,00, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "momzet-3-01-3"
+       }
+      ],
+      "uitw": [
+       "675 + 450 = €1.125,00"
+      ]
+     },
+     {
+      "id": "d",
+      "v": "Bereken de afzet van de tulpen een week later.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: afzet",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Femke verkoopt op zaterdag 150 bossen tulpen voor €4,50 per bos en 60 bossen rozen voor €7,50 per bos. Een week later is de omzet van de tulpen €810, bij dezelfde prijs. Bereken de afzet van de tulpen een week later. Schrijf de berekening en het antwoord op.",
+        "model": "810 : 4,50 = 180 bossen",
+        "g": [
+         {
+          "t": "het juiste antwoord: 180 bossen, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "momzet-3-01-4"
+       }
+      ],
+      "uitw": [
+       "810 : 4,50 = 180 bossen"
+      ]
+     },
+     {
+      "id": "e",
+      "v": "Met hoeveel procent is de afzet van de tulpen gestegen?",
+      "velden": [
+       {
+        "type": "num",
+        "ans": [
+         20.0
+        ],
+        "p": 1,
+        "eenh": "%",
+        "tol": 0.05,
+        "label": "Stijging"
+       }
+      ],
+      "uitw": [
+       "(180 − 150) : 150 × 100 = 20%"
+      ]
+     }
+    ],
+    "ond": "momzet"
+   },
+   {
+    "nr": 11,
+    "titel": "De schoenenwinkel",
+    "tekst": "Daan verkoopt in een maand 380 paar schoenen voor €95 per paar (zonder btw). Hij koopt ze in voor €45 per paar. Zijn bedrijfskosten: huur €2.400, loon €6.800, energie €650 en reclame €1.150.",
+    "p": 5,
+    "delen": [
+     {
+      "id": "a",
+      "v": "Bereken de omzet.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: omzet",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Daan verkoopt in een maand 380 paar schoenen voor €95 per paar (zonder btw). Hij koopt ze in voor €45 per paar. Zijn bedrijfskosten: huur €2.400, loon €6.800, energie €650 en reclame €1.150. Bereken de omzet. Schrijf de berekening en het antwoord op.",
+        "model": "380 × 95 = €36.100,00",
+        "g": [
+         {
+          "t": "het juiste antwoord: €36.100,00, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "mwinst-3-01-1"
+       }
+      ],
+      "uitw": [
+       "380 × 95 = €36.100,00"
+      ]
+     },
+     {
+      "id": "b",
+      "v": "Bereken de inkoopwaarde.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: inkoopwaarde",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Daan verkoopt in een maand 380 paar schoenen voor €95 per paar (zonder btw). Hij koopt ze in voor €45 per paar. Zijn bedrijfskosten: huur €2.400, loon €6.800, energie €650 en reclame €1.150. Bereken de inkoopwaarde. Schrijf de berekening en het antwoord op.",
+        "model": "380 × 45 = €17.100,00",
+        "g": [
+         {
+          "t": "het juiste antwoord: €17.100,00, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "mwinst-3-01-2"
+       }
+      ],
+      "uitw": [
+       "380 × 45 = €17.100,00"
+      ]
+     },
+     {
+      "id": "c",
+      "v": "Bereken de brutowinst.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: brutowinst",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Daan verkoopt in een maand 380 paar schoenen voor €95 per paar (zonder btw). Hij koopt ze in voor €45 per paar. Zijn bedrijfskosten: huur €2.400, loon €6.800, energie €650 en reclame €1.150. Bereken de brutowinst. Schrijf de berekening en het antwoord op.",
+        "model": "36.100 − 17.100 = €19.000,00",
+        "g": [
+         {
+          "t": "het juiste antwoord: €19.000,00, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "mwinst-3-01-3"
+       }
+      ],
+      "uitw": [
+       "36.100 − 17.100 = €19.000,00"
+      ]
+     },
+     {
+      "id": "d",
+      "v": "Bereken de bedrijfskosten.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: bedrijfskosten",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Daan verkoopt in een maand 380 paar schoenen voor €95 per paar (zonder btw). Hij koopt ze in voor €45 per paar. Zijn bedrijfskosten: huur €2.400, loon €6.800, energie €650 en reclame €1.150. Bereken de bedrijfskosten. Schrijf de berekening en het antwoord op.",
+        "model": "2.400 + 6.800 + 650 + 1.150 = €11.000,00",
+        "g": [
+         {
+          "t": "het juiste antwoord: €11.000,00, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "mwinst-3-01-4"
+       }
+      ],
+      "uitw": [
+       "2.400 + 6.800 + 650 + 1.150 = €11.000,00"
+      ]
+     },
+     {
+      "id": "e",
+      "v": "Bereken de nettowinst.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: nettowinst",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Daan verkoopt in een maand 380 paar schoenen voor €95 per paar (zonder btw). Hij koopt ze in voor €45 per paar. Zijn bedrijfskosten: huur €2.400, loon €6.800, energie €650 en reclame €1.150. Bereken de nettowinst. Schrijf de berekening en het antwoord op.",
+        "model": "19.000 − 11.000 = €8.000,00",
+        "g": [
+         {
+          "t": "het juiste antwoord: €8.000,00, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "mwinst-3-01-5"
+       }
+      ],
+      "uitw": [
+       "19.000 − 11.000 = €8.000,00"
+      ]
+     }
+    ],
+    "ond": "mwinst"
+   },
+   {
+    "nr": 12,
+    "titel": "Dure winkelstraat",
+    "tekst": "",
+    "p": 2,
+    "delen": [
+     {
+      "id": "",
+      "v": "Een kledingwinkel in een dure winkelstraat had vorig jaar €31.000 brutowinst, maar maar €2.500 nettowinst. Leg uit hoe het kan dat de nettowinst zo laag is. Noem ook een manier om de nettowinst hoger te maken.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 2,
+        "label": "Uitleg",
+        "ph": "Typ hier je antwoord",
+        "model": "Van de brutowinst moeten nog alle bedrijfskosten af, zoals huur, loon en energie. In een dure winkelstraat is de huur hoog, dus de bedrijfskosten zijn hoog (hier €28.500). De winkelier kan de nettowinst hoger maken door de bedrijfskosten te verlagen.",
+        "g": [
+         {
+          "t": "nettowinst = brutowinst − bedrijfskosten; de bedrijfskosten (huur) zijn hoog",
+          "p": 1
+         },
+         {
+          "t": "de bedrijfskosten verlagen",
+          "p": 1
+         }
+        ],
+        "v": "Een kledingwinkel in een dure winkelstraat had vorig jaar €31.000 brutowinst, maar maar €2.500 nettowinst. Leg uit hoe het kan dat de nettowinst zo laag is. Noem ook een manier om de nettowinst hoger te maken.",
+        "h": [],
+        "nr": "mwinst-3-02-1"
+       }
+      ],
+      "uitw": [
+       "Van de brutowinst moeten nog alle bedrijfskosten af, zoals huur, loon en energie. In een dure winkelstraat is de huur hoog, dus de bedrijfskosten zijn hoog (hier €28.500). De winkelier kan de nettowinst hoger maken door de bedrijfskosten te verlagen."
+      ]
+     }
+    ],
+    "ond": "mwinst"
+   }
   ]
  },
  "toetsen": {
+  "t2": {
+   "n": 2,
+   "t": "1-ster oefentoets · Basis",
+   "sub": "1 ster · alle onderwerpen van hoofdstuk 5",
+   "ster": 1,
+   "min": 25,
+   "mc": "mc_s1",
+   "open": null,
+   "rek": "rek_s1"
+  },
+  "t3": {
+   "n": 3,
+   "t": "2-ster oefentoets · Toepassen",
+   "sub": "2 sterren · alle onderwerpen van hoofdstuk 5",
+   "ster": 2,
+   "min": 40,
+   "mc": "mc_s2",
+   "open": null,
+   "rek": "rek_s2"
+  },
+  "t4": {
+   "n": 4,
+   "t": "3-ster oefentoets · Uitdaging",
+   "sub": "3 sterren · alle onderwerpen van hoofdstuk 5",
+   "ster": 3,
+   "min": 70,
+   "mc": "mc_s3",
+   "open": null,
+   "rek": "rek_s3"
+  },
   "t1": {
    "n": 1,
    "t": "oefentoets A",
@@ -666,9 +2485,66 @@
  },
  "VERS": [
   {
+   "n": 2,
+   "min": 25,
+   "pts": 19
+  },
+  {
+   "n": 3,
+   "min": 40,
+   "pts": 32
+  },
+  {
+   "n": 4,
+   "min": 70,
+   "pts": 36
+  },
+  {
    "n": 1,
    "min": 45,
    "pts": 44
   }
- ]
+ ],
+ "onderwerpen": {
+  "mvraag": {
+   "t": "Vraag, aanbod en markten",
+   "par": "5.1",
+   "tip": "Vraag: alles wat mensen willen kopen. Aanbod: alles wat producenten te koop aanbieden. Een concrete markt kun je bezoeken (winkel, webshop, weekmarkt); een abstracte markt is alle vraag en aanbod van een product samen (de woningmarkt). Tekort: de vraag stijgt meer dan het aanbod, de prijs stijgt. Overschot: het aanbod stijgt meer dan de vraag, de prijs daalt. Marktwerking: vraag en aanbod bepalen samen de prijs."
+  },
+  "minvloed": {
+   "t": "Invloed en marketing",
+   "par": "5.1",
+   "tip": "Sociale invloed: vrienden, familie en bekenden; zij willen niets aan je verdienen. Commerciële invloed: fabrikanten en winkeliers; zij willen eraan verdienen. Marketing: alles wat bedrijven doen om meer te verkopen. De vier P's: prijs, product, plaats en promotie."
+  },
+  "mhandel": {
+   "t": "Groothandel, detailhandel en webwinkel",
+   "par": "5.2",
+   "tip": "Een groothandel koopt grote hoeveelheden in bij fabrieken en verkoopt door aan winkels. De detailhandel verkoopt aan consumenten; een detaillist heet ook retailer. Concurrenten bieden dezelfde soort producten aan. Een fysieke winkel heeft hoge kosten (huur, inrichting, verwarming, personeel). Een webwinkel heeft minder kosten, wel verzendkosten en retouren, en is altijd open."
+  },
+  "mopslag": {
+   "t": "Brutowinstopslag en verkoopprijs",
+   "par": "5.2",
+   "tip": "Brutowinstopslag = (percentage : 100) × inkoopprijs. Verkoopprijs = inkoopprijs + brutowinstopslag (zonder btw). Met de opslag betaalt de winkelier zijn kosten en maakt hij winst."
+  },
+  "mbtw": {
+   "t": "Btw en accijns",
+   "par": "5.3",
+   "tip": "Btw: belasting over de toegevoegde waarde, ook omzetbelasting. 21% voor de meeste producten, 9% voor eten en drinken, boeken en medicijnen. De btw is voor de overheid: de winkelier draagt haar af aan de Belastingdienst. Btw is een indirecte belasting: je betaalt haar via de verkoper. Accijns: extra belasting op alcohol, tabak en benzine."
+  },
+  "mcp": {
+   "t": "Consumentenprijs en terugrekenen",
+   "par": "5.3",
+   "tip": "Btw = (percentage : 100) × verkoopprijs. Consumentenprijs = verkoopprijs + btw. Terugrekenen: verkoopprijs = (consumentenprijs : 121) × 100, of : 109 bij 9% btw."
+  },
+  "momzet": {
+   "t": "Afzet en omzet",
+   "par": "5.4",
+   "tip": "Afzet: het aantal verkochte producten. Omzet = afzet × verkoopprijs. Afzet = omzet : verkoopprijs."
+  },
+  "mwinst": {
+   "t": "Brutowinst en nettowinst",
+   "par": "5.4",
+   "tip": "Inkoopwaarde: het totale bedrag van de inkoop. Brutowinst = omzet − inkoopwaarde. Bedrijfskosten: alle overige kosten, zoals huur, loon, verzekering, energie en reclame. Nettowinst = brutowinst − bedrijfskosten: het inkomen van de ondernemer."
+  }
+ }
 }

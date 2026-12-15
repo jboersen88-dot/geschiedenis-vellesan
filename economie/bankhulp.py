@@ -41,10 +41,10 @@ def keuzes(b, ond, s, titel, opdracht, cats, sits, uitleg, tekst="", waarom=None
     return b.indeel(ond, s, titel, opdracht, cats, sits, uitleg, tekst=tekst, waarom=waarom)
 
 
-def maak(map_, hoofdstuk, titel, pars, onderwerpen, vul, sterren=True):
+def maak(map_, hoofdstuk, titel, pars, onderwerpen, vul, sterren=True, minimum=0):
     """Bouwt <map>/vragenbank.json en <map>/bron/sterren.json (sterren=False: alleen de vragenbank, het hoofdstuk heeft al sterrentoetsen)."""
     b = Bank(map_, hoofdstuk, titel, pars, onderwerpen)
     vul(b)
     hier = os.path.join(ECO, map_)
-    b.schrijf(os.path.join(hier, "vragenbank.json"), sterren=os.path.join(hier, "bron", "sterren.json") if sterren else None)
+    b.schrijf(os.path.join(hier, "vragenbank.json"), sterren=os.path.join(hier, "bron", "sterren.json") if sterren else None, minimum=minimum)
     return b

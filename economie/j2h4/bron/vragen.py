@@ -58,7 +58,7 @@ def p41(b):
     reken(b, "ptoeg", 2, "Een brood", "Per brood: de boer verkoopt tarwe voor €0,30 aan een meelfabriek. De meelfabriek verkoopt het meel voor €0,85 aan de bakker. De bakker verkoopt het brood voor €3,10.",
           [("Bereken de toegevoegde waarde van de meelfabriek.", D("0.55"), "Meelfabriek", "€", "0,85 − 0,30 = €0,55"),
            ("Bereken de toegevoegde waarde van de bakker.", D("2.25"), "Bakker", "€", "3,10 − 0,85 = €2,25")])
-    reken(b, "ptoeg", 3, "Schoenen", "Een schoenmaker koopt leer voor €38 per paar. Hij verkoopt de schoenen voor €95 aan een winkel. De winkel verkoopt ze voor €149,95.",
+    strikt(b, "ptoeg", 3, "Schoenen", "Een schoenmaker koopt leer voor €38 per paar. Hij verkoopt de schoenen voor €95 aan een winkel. De winkel verkoopt ze voor €149,95.",
           [("Bereken de toegevoegde waarde van de schoenmaker.", D(57), "Schoenmaker", "€", "95 − 38 = €57,00"),
            ("Bereken de toegevoegde waarde van de winkel.", D("54.95"), "Winkel", "€", "149,95 − 95 = €54,95"),
            ("De toegevoegde waarde bestaat uit de kosten van de bewerking en de winst. De schoenmaker heeft per paar €41 kosten voor loon en energie. Hoeveel winst maakt hij per paar?", D(16), "Winst", "€", "57 − 41 = €16,00"),
@@ -80,7 +80,7 @@ def p41(b):
     reken(b, "pkost", 2, "Posters", "Een drukkerij maakt 2.500 posters. De kosten: papier €450, inkt €320, loon €980 en energie €250.",
           [("Bereken de totale productiekosten.", D(2000), "Totaal", "€", "450 + 320 + 980 + 250 = €2.000,00"),
            ("Bereken de kostprijs per poster.", D("0.80"), "Kostprijs", "€", "2.000 : 2.500 = €0,80")])
-    reken(b, "pkost", 3, "Kaarsen", "Een kaarsenmaker maakt 800 kaarsen per maand. Haar kosten per maand: huur €600, de machine €400 en was en lont €1.400.",
+    strikt(b, "pkost", 3, "Kaarsen", "Een kaarsenmaker maakt 800 kaarsen per maand. Haar kosten per maand: huur €600, de machine €400 en was en lont €1.400.",
           [("Bereken de totale productiekosten per maand.", D(2400), "Totaal", "€", "600 + 400 + 1.400 = €2.400,00"),
            ("Bereken de kostprijs per kaars.", D(3), "Kostprijs", "€", "2.400 : 800 = €3,00"),
            ("De volgende maand maakt ze 1.200 kaarsen. Huur en machine blijven gelijk; was en lont kosten dan €2.000. Bereken de nieuwe kostprijs.", D("2.50"), "Nieuwe kostprijs", "€", "(600 + 400 + 2.000) : 1.200 = 3.000 : 1.200 = €2,50"),
@@ -118,7 +118,7 @@ def p43(b):
     reken(b, "pinvest", 2, "Nieuwe stoelen", "Een kapper koopt kappersstoelen voor €4.800. Ze gaan 6 jaar mee en zijn daarna niets meer waard.",
           [("Bereken de afschrijving per jaar.", D(800), "Afschrijving", "€", "(4.800 − 0) : 6 = €800,00"),
            ("Hoeveel zijn de stoelen na 3 jaar nog waard?", D(2400), "Na 3 jaar", "€", "4.800 − 3 × 800 = €2.400,00")])
-    reken(b, "pinvest", 3, "De bestelbus", "Een hovenier koopt een bestelbus voor €34.600. Hij wil hem 5 jaar gebruiken en denkt hem dan voor €7.100 in te ruilen.",
+    strikt(b, "pinvest", 3, "De bestelbus", "Een hovenier koopt een bestelbus voor €34.600. Hij wil hem 5 jaar gebruiken en denkt hem dan voor €7.100 in te ruilen.",
           [("Bereken de afschrijving per jaar.", D(5500), "5 jaar", "€", "(34.600 − 7.100) : 5 = €5.500,00"),
            ("Hij gebruikt de bus toch 7 jaar en krijgt dan €3.100. Bereken de afschrijving per jaar.", D(4500), "7 jaar", "€", "(34.600 − 3.100) : 7 = €4.500,00"),
            ("Hoeveel euro per jaar is de afschrijving dan lager?", D(1000), "Lager", "€", "5.500 − 4.500 = €1.000,00"),
@@ -165,7 +165,7 @@ def p44(b):
           [("Bereken de omzet.", D(2720), "Omzet", "€", "850 × 3,20 = €2.720,00"),
            ("Bereken de totale kosten.", D(2440), "Kosten", "€", "780 + 1.050 + 400 + 210 = €2.440,00"),
            ("Bereken de winst.", D(280), "Winst", "€", "2.720 − 2.440 = €280,00")])
-    reken(b, "pwinst", 3, "Het zwembad", "Een zwembad verkoopt in juli 6.400 kaartjes voor €5,50 per stuk. In augustus is de omzet €29.700 bij dezelfde prijs. De kosten zijn elke maand €33.000.",
+    strikt(b, "pwinst", 3, "Het zwembad", "Een zwembad verkoopt in juli 6.400 kaartjes voor €5,50 per stuk. In augustus is de omzet €29.700 bij dezelfde prijs. De kosten zijn elke maand €33.000.",
           [("Bereken de omzet in juli.", D(35200), "Omzet juli", "€", "6.400 × 5,50 = €35.200,00"),
            ("Bereken de winst in juli.", D(2200), "Winst juli", "€", "35.200 − 33.000 = €2.200,00"),
            ("Bereken het resultaat in augustus. Typ een min-teken bij verlies.", D(-3300), "Augustus", "€", "29.700 − 33.000 = −€3.300: verlies"),
