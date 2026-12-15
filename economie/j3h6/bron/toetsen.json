@@ -867,9 +867,2627 @@
      }
     ]
    }
+  ],
+  "mc_s1": [
+   {
+    "v": "Wat is ondernemerschap?",
+    "o": [
+     "Machines en gebouwen waarmee een bedrijf produceert",
+     "De productiefactoren goed inzetten en risico nemen",
+     "Het werk van mensen met hun hoofd of met hun handen",
+     "Alles wat de natuur levert om mee te produceren"
+    ],
+    "j": 1,
+    "u": "De ondernemer beslist wat er wordt gemaakt, zet de productiefactoren in en neemt risico. De beloning is winst.",
+    "ond": "factoren"
+   },
+   {
+    "v": "Wat is een bedrijfskolom?",
+    "o": [
+     "Alle afdelingen die er binnen één groot bedrijf zijn",
+     "Alle bedrijven die in dezelfde straat of wijk zitten",
+     "Alle bedrijven na elkaar die samen een product maken",
+     "Alle winkels die precies hetzelfde product verkopen"
+    ],
+    "j": 2,
+    "u": "Een bedrijfskolom: alle bedrijven na elkaar die een product maken, van grondstof tot eindproduct.",
+    "ond": "kolom"
+   },
+   {
+    "v": "De vraag naar een product is groter dan het aanbod. Wat gebeurt er met de prijs?",
+    "o": [
+     "De prijs stijgt",
+     "De prijs blijft gelijk",
+     "De prijs daalt",
+     "De prijs wordt nul"
+    ],
+    "j": 0,
+    "u": "Kopers willen meer betalen om het product te krijgen. De prijs stijgt.",
+    "ond": "prijs"
+   },
+   {
+    "v": "Welke kosten zijn vaste kosten?",
+    "o": [
+     "De grondstoffen",
+     "De huur van het pand",
+     "De energie voor de machines",
+     "Het verpakkingsmateriaal"
+    ],
+    "j": 1,
+    "u": "Vaste kosten blijven gelijk als je meer of minder maakt, zoals de huur.",
+    "ond": "kosten"
+   },
+   {
+    "v": "Wat is de productiecapaciteit?",
+    "o": [
+     "Wat een bedrijf maximaal kan maken",
+     "Wat een bedrijf echt heeft verkocht",
+     "Wat een bedrijf per werknemer maakt",
+     "Het aantal werknemers van een bedrijf"
+    ],
+    "j": 0,
+    "u": "De productiecapaciteit is de hoeveelheid die een bedrijf maximaal kan maken.",
+    "ond": "capaciteit"
+   },
+   {
+    "v": "Wat zijn maatschappelijke kosten?",
+    "o": [
+     "De kosten die een bedrijf zelf moet betalen",
+     "Nadelen van de productie voor de samenleving",
+     "De belasting die een bedrijf aan de overheid betaalt",
+     "De lonen van alle werknemers van een bedrijf"
+    ],
+    "j": 1,
+    "u": "Maatschappelijke kosten zijn nadelen voor de samenleving, zoals milieuvervuiling, geluidsoverlast en stank.",
+    "ond": "maatsch"
+   }
+  ],
+  "rek_s1": [
+   {
+    "nr": 1,
+    "titel": "Toegevoegde waarde",
+    "tekst": "Een meubelmaker koopt voor €315 hout en ander materiaal in. Hij verkoopt de tafel die hij ervan maakt voor €585.",
+    "p": 1,
+    "delen": [
+     {
+      "id": "",
+      "v": "Bereken de toegevoegde waarde van de meubelmaker per tafel.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: toegevoegde waarde",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Een meubelmaker koopt voor €315 hout en ander materiaal in. Hij verkoopt de tafel die hij ervan maakt voor €585. Bereken de toegevoegde waarde van de meubelmaker per tafel. Schrijf de berekening en het antwoord op.",
+        "model": "Toegevoegde waarde = verkoopwaarde − inkoopwaarde €585 − €315 = €270",
+        "g": [
+         {
+          "t": "het juiste antwoord: €270,00, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "toegev-1-04-1"
+       }
+      ],
+      "uitw": [
+       "Toegevoegde waarde = verkoopwaarde − inkoopwaarde",
+       "€585 − €315 = €270"
+      ]
+     }
+    ],
+    "ond": "toegev"
+   },
+   {
+    "nr": 2,
+    "titel": "Arbeidsintensief of kapitaalintensief?",
+    "tekst": "",
+    "p": 5,
+    "delen": [
+     {
+      "id": "",
+      "v": "Kies bij elk bedrijf.",
+      "velden": [
+       {
+        "type": "keuze",
+        "opties": [
+         "Arbeidsintensief",
+         "Kapitaalintensief"
+        ],
+        "j": 0,
+        "p": 1,
+        "label": "Een verzorgingshuis"
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Arbeidsintensief",
+         "Kapitaalintensief"
+        ],
+        "j": 1,
+        "p": 1,
+        "label": "Een autofabriek met robots"
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Arbeidsintensief",
+         "Kapitaalintensief"
+        ],
+        "j": 0,
+        "p": 1,
+        "label": "Een school"
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Arbeidsintensief",
+         "Kapitaalintensief"
+        ],
+        "j": 1,
+        "p": 1,
+        "label": "Een volautomatische flessenfabriek"
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Arbeidsintensief",
+         "Kapitaalintensief"
+        ],
+        "j": 0,
+        "p": 1,
+        "label": "Een kapsalon"
+       }
+      ],
+      "uitw": [
+       "Arbeidsintensief: de productie hangt vooral af van mensen.",
+       "Kapitaalintensief: de productie hangt vooral af van machines."
+      ]
+     }
+    ],
+    "ond": "intensief"
+   },
+   {
+    "nr": 3,
+    "titel": "Afschrijving op een graafmachine",
+    "tekst": "Een bedrijf koopt een graafmachine voor €18.800. Het bedrijf gebruikt de graafmachine 7 jaar. Daarna is hij nog €2.700 waard.",
+    "p": 1,
+    "delen": [
+     {
+      "id": "",
+      "v": "Bereken de afschrijving per jaar.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: afschrijving per jaar",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Een bedrijf koopt een graafmachine voor €18.800. Het bedrijf gebruikt de graafmachine 7 jaar. Daarna is hij nog €2.700 waard. Bereken de afschrijving per jaar. Schrijf de berekening en het antwoord op.",
+        "model": "Afschrijving per jaar = (aanschafprijs − restwaarde) : aantal gebruiksjaren (18.800 − 2.700) : 7 = €2.300",
+        "g": [
+         {
+          "t": "het juiste antwoord: €2.300,00, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "afschr-1-01-1"
+       }
+      ],
+      "uitw": [
+       "Afschrijving per jaar = (aanschafprijs − restwaarde) : aantal gebruiksjaren",
+       "(18.800 − 2.700) : 7 = €2.300"
+      ]
+     }
+    ],
+    "ond": "afschr"
+   },
+   {
+    "nr": 4,
+    "titel": "Omzet en brutowinst van een fietsenwinkel",
+    "tekst": "Een fietsenwinkel verkoopt in een maand 1.240 fietslampen. De verkoopprijs is €20,00 per stuk, de inkoopprijs €13,30.",
+    "p": 3,
+    "delen": [
+     {
+      "id": "a",
+      "v": "Bereken de omzet.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: omzet",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Een fietsenwinkel verkoopt in een maand 1.240 fietslampen. De verkoopprijs is €20,00 per stuk, de inkoopprijs €13,30. Bereken de omzet. Schrijf de berekening en het antwoord op.",
+        "model": "Omzet = afzet × verkoopprijs = 1.240 × €20,00 = €24.800,00",
+        "g": [
+         {
+          "t": "het juiste antwoord: €24.800,00, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "omzet-1-05-1"
+       }
+      ],
+      "uitw": [
+       "Omzet = afzet × verkoopprijs = 1.240 × €20,00 = €24.800,00"
+      ]
+     },
+     {
+      "id": "b",
+      "v": "Bereken de inkoopwaarde.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: inkoopwaarde",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Een fietsenwinkel verkoopt in een maand 1.240 fietslampen. De verkoopprijs is €20,00 per stuk, de inkoopprijs €13,30. Bereken de inkoopwaarde. Schrijf de berekening en het antwoord op.",
+        "model": "Inkoopwaarde = afzet × inkoopprijs = 1.240 × €13,30 = €16.492,00",
+        "g": [
+         {
+          "t": "het juiste antwoord: €16.492,00, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "omzet-1-05-2"
+       }
+      ],
+      "uitw": [
+       "Inkoopwaarde = afzet × inkoopprijs = 1.240 × €13,30 = €16.492,00"
+      ]
+     },
+     {
+      "id": "c",
+      "v": "Bereken de brutowinst.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: brutowinst",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Een fietsenwinkel verkoopt in een maand 1.240 fietslampen. De verkoopprijs is €20,00 per stuk, de inkoopprijs €13,30. Bereken de brutowinst. Schrijf de berekening en het antwoord op.",
+        "model": "Brutowinst = omzet − inkoopwaarde = €24.800,00 − €16.492,00 = €8.308,00",
+        "g": [
+         {
+          "t": "het juiste antwoord: €8.308,00, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "omzet-1-05-3"
+       }
+      ],
+      "uitw": [
+       "Brutowinst = omzet − inkoopwaarde = €24.800,00 − €16.492,00 = €8.308,00"
+      ]
+     }
+    ],
+    "ond": "omzet"
+   },
+   {
+    "nr": 5,
+    "titel": "Het nettoresultaat van een elektronicazaak",
+    "tekst": "Een elektronicazaak heeft in een maand een omzet van €63.600. De inkoopwaarde is €28.600. De bedrijfskosten zijn: lonen €8.100, huur €3.500, energie €1.400 en afschrijvingen €1.200.",
+    "p": 4,
+    "delen": [
+     {
+      "id": "a",
+      "v": "Bereken de brutowinst.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: brutowinst",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Een elektronicazaak heeft in een maand een omzet van €63.600. De inkoopwaarde is €28.600. De bedrijfskosten zijn: lonen €8.100, huur €3.500, energie €1.400 en afschrijvingen €1.200. Bereken de brutowinst. Schrijf de berekening en het antwoord op.",
+        "model": "€63.600 − €28.600 = €35.000",
+        "g": [
+         {
+          "t": "het juiste antwoord: €35.000,00, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "nettores-1-01-1"
+       }
+      ],
+      "uitw": [
+       "€63.600 − €28.600 = €35.000"
+      ]
+     },
+     {
+      "id": "b",
+      "v": "Bereken de bedrijfskosten.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: bedrijfskosten",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Een elektronicazaak heeft in een maand een omzet van €63.600. De inkoopwaarde is €28.600. De bedrijfskosten zijn: lonen €8.100, huur €3.500, energie €1.400 en afschrijvingen €1.200. Bereken de bedrijfskosten. Schrijf de berekening en het antwoord op.",
+        "model": "€8.100 + €3.500 + €1.400 + €1.200 = €14.200",
+        "g": [
+         {
+          "t": "het juiste antwoord: €14.200,00, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "nettores-1-01-2"
+       }
+      ],
+      "uitw": [
+       "€8.100 + €3.500 + €1.400 + €1.200 = €14.200"
+      ]
+     },
+     {
+      "id": "c",
+      "v": "Bereken het nettoresultaat. Vul het bedrag in zonder minteken.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: nettoresultaat",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Een elektronicazaak heeft in een maand een omzet van €63.600. De inkoopwaarde is €28.600. De bedrijfskosten zijn: lonen €8.100, huur €3.500, energie €1.400 en afschrijvingen €1.200. Bereken het nettoresultaat. Vul het bedrag in zonder minteken. Schrijf de berekening en het antwoord op.",
+        "model": "Nettoresultaat = brutowinst − bedrijfskosten = €35.000 − €14.200 = €20.800",
+        "g": [
+         {
+          "t": "het juiste antwoord: €20.800,00 (met of zonder minteken), met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "nettores-1-01-3"
+       }
+      ],
+      "uitw": [
+       "Nettoresultaat = brutowinst − bedrijfskosten = €35.000 − €14.200 = €20.800"
+      ]
+     },
+     {
+      "id": "d",
+      "v": "Maakt de elektronicazaak winst of verlies?",
+      "velden": [
+       {
+        "type": "keuze",
+        "opties": [
+         "Winst",
+         "Verlies"
+        ],
+        "j": 0,
+        "p": 1,
+        "label": "Het bedrijf maakt"
+       }
+      ],
+      "uitw": [
+       "Het nettoresultaat is positief: winst."
+      ]
+     }
+    ],
+    "ond": "nettores"
+   },
+   {
+    "nr": 6,
+    "titel": "De verkoopprijs met de brutowinstopslag",
+    "tekst": "Een schoenenwinkel koopt sneakers in voor €45,70 per stuk. De winkel rekent een brutowinstopslag van 50% van de inkoopprijs.",
+    "p": 2,
+    "delen": [
+     {
+      "id": "a",
+      "v": "Bereken de brutowinstopslag in euro's.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: brutowinstopslag",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Een schoenenwinkel koopt sneakers in voor €45,70 per stuk. De winkel rekent een brutowinstopslag van 50% van de inkoopprijs. Bereken de brutowinstopslag in euro's. Schrijf de berekening en het antwoord op.",
+        "model": "(50 : 100) × 45,70 = €22,85",
+        "g": [
+         {
+          "t": "het juiste antwoord: €22,85, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "opslag-1-03-1"
+       }
+      ],
+      "uitw": [
+       "(50 : 100) × 45,70 = €22,85"
+      ]
+     },
+     {
+      "id": "b",
+      "v": "Bereken de verkoopprijs.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: verkoopprijs",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Een schoenenwinkel koopt sneakers in voor €45,70 per stuk. De winkel rekent een brutowinstopslag van 50% van de inkoopprijs. Bereken de verkoopprijs. Schrijf de berekening en het antwoord op.",
+        "model": "Verkoopprijs = inkoopprijs + brutowinstopslag = €45,70 + €22,85 = €68,55",
+        "g": [
+         {
+          "t": "het juiste antwoord: €68,55, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "opslag-1-03-2"
+       }
+      ],
+      "uitw": [
+       "Verkoopprijs = inkoopprijs + brutowinstopslag = €45,70 + €22,85 = €68,55"
+      ]
+     }
+    ],
+    "ond": "opslag"
+   },
+   {
+    "nr": 7,
+    "titel": "De consumentenprijs",
+    "tekst": "Een fietsenwinkel verkoopt fietslampen voor €84,05 per stuk, zonder btw. Het btw-tarief is 9%.",
+    "p": 2,
+    "delen": [
+     {
+      "id": "a",
+      "v": "Bereken de btw per stuk.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: btw",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Een fietsenwinkel verkoopt fietslampen voor €84,05 per stuk, zonder btw. Het btw-tarief is 9%. Bereken de btw per stuk. Schrijf de berekening en het antwoord op.",
+        "model": "(9 : 100) × 84,05 = €7,56",
+        "g": [
+         {
+          "t": "het juiste antwoord: €7,56, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "btw-1-05-1"
+       }
+      ],
+      "uitw": [
+       "(9 : 100) × 84,05 = €7,56"
+      ]
+     },
+     {
+      "id": "b",
+      "v": "Bereken de consumentenprijs.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: consumentenprijs",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Een fietsenwinkel verkoopt fietslampen voor €84,05 per stuk, zonder btw. Het btw-tarief is 9%. Bereken de consumentenprijs. Schrijf de berekening en het antwoord op.",
+        "model": "Consumentenprijs = verkoopprijs + btw = €84,05 + €7,56 = €91,61",
+        "g": [
+         {
+          "t": "het juiste antwoord: €91,61, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "btw-1-05-2"
+       }
+      ],
+      "uitw": [
+       "Consumentenprijs = verkoopprijs + btw = €84,05 + €7,56 = €91,61"
+      ]
+     }
+    ],
+    "ond": "btw"
+   },
+   {
+    "nr": 8,
+    "titel": "Concreet of abstract?",
+    "tekst": "",
+    "p": 5,
+    "delen": [
+     {
+      "id": "",
+      "v": "Kies bij elke markt: concrete markt of abstracte markt.",
+      "velden": [
+       {
+        "type": "keuze",
+        "opties": [
+         "Concrete markt",
+         "Abstracte markt"
+        ],
+        "j": 0,
+        "p": 1,
+        "label": "De weekmarkt op zaterdag"
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Concrete markt",
+         "Abstracte markt"
+        ],
+        "j": 1,
+        "p": 1,
+        "label": "De markt voor telefoons in Nederland"
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Concrete markt",
+         "Abstracte markt"
+        ],
+        "j": 0,
+        "p": 1,
+        "label": "Een rommelmarkt op Koningsdag"
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Concrete markt",
+         "Abstracte markt"
+        ],
+        "j": 1,
+        "p": 1,
+        "label": "De fietsenmarkt"
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Concrete markt",
+         "Abstracte markt"
+        ],
+        "j": 1,
+        "p": 1,
+        "label": "De markt voor energiedrankjes"
+       }
+      ],
+      "uitw": [
+       "Concreet: een plek die je kunt zien.",
+       "Abstract: alle vraag en aanbod van een product bij elkaar, geen plek."
+      ]
+     }
+    ],
+    "ond": "markt"
+   },
+   {
+    "nr": 9,
+    "titel": "Marktaandeel",
+    "tekst": "Een fietsenmerk verkocht vorig jaar 28.400 stuks. Op de hele markt werden 129.000 stuks verkocht.",
+    "p": 1,
+    "delen": [
+     {
+      "id": "",
+      "v": "Bereken het marktaandeel. Rond af op 1 decimaal.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: marktaandeel",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Een fietsenmerk verkocht vorig jaar 28.400 stuks. Op de hele markt werden 129.000 stuks verkocht. Bereken het marktaandeel. Rond af op 1 decimaal. Schrijf de berekening en het antwoord op.",
+        "model": "Marktaandeel = (afzet van het bedrijf : totale afzet) × 100 (28.400 : 129.000) × 100 = 22,0%",
+        "g": [
+         {
+          "t": "het juiste antwoord: 22,0%, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "aandeel-1-01-1"
+       }
+      ],
+      "uitw": [
+       "Marktaandeel = (afzet van het bedrijf : totale afzet) × 100",
+       "(28.400 : 129.000) × 100 = 22,0%"
+      ]
+     }
+    ],
+    "ond": "aandeel"
+   },
+   {
+    "nr": 10,
+    "titel": "De kostprijs van taarten",
+    "tekst": "Een bedrijf maakt in een maand 2.850 taarten. De vaste kosten zijn €127.398 en de variabele kosten €108.525,00.",
+    "p": 1,
+    "delen": [
+     {
+      "id": "",
+      "v": "Bereken de kostprijs per stuk.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: kostprijs",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Een bedrijf maakt in een maand 2.850 taarten. De vaste kosten zijn €127.398 en de variabele kosten €108.525,00. Bereken de kostprijs per stuk. Schrijf de berekening en het antwoord op.",
+        "model": "Kostprijs = (vaste kosten + variabele kosten) : productie (127.398 + 108.525,00) : 2.850 = €82,78",
+        "g": [
+         {
+          "t": "het juiste antwoord: €82,78, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "kostprijs-1-04-1"
+       }
+      ],
+      "uitw": [
+       "Kostprijs = (vaste kosten + variabele kosten) : productie",
+       "(127.398 + 108.525,00) : 2.850 = €82,78"
+      ]
+     }
+    ],
+    "ond": "kostprijs"
+   },
+   {
+    "nr": 11,
+    "titel": "Arbeidsproductiviteit",
+    "tekst": "Een bedrijf maakt met 22 werknemers 2.090 dozen per dag.",
+    "p": 1,
+    "delen": [
+     {
+      "id": "",
+      "v": "Bereken de arbeidsproductiviteit per werknemer per dag.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: arbeidsproductiviteit",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Een bedrijf maakt met 22 werknemers 2.090 dozen per dag. Bereken de arbeidsproductiviteit per werknemer per dag. Schrijf de berekening en het antwoord op.",
+        "model": "Arbeidsproductiviteit = productie : aantal werknemers 2.090 : 22 = 95 dozen",
+        "g": [
+         {
+          "t": "het juiste antwoord: 95 dozen, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "product-1-01-1"
+       }
+      ],
+      "uitw": [
+       "Arbeidsproductiviteit = productie : aantal werknemers",
+       "2.090 : 22 = 95 dozen"
+      ]
+     }
+    ],
+    "ond": "product"
+   }
+  ],
+  "mc_s2": [
+   {
+    "v": "In de bedrijfskolom van melk: boer, zuivelfabriek, supermarkt. Welk bedrijf staat het dichtst bij de consument?",
+    "o": [
+     "De boer",
+     "De vrachtwagen",
+     "De zuivelfabriek",
+     "De supermarkt"
+    ],
+    "j": 3,
+    "u": "De supermarkt verkoopt het eindproduct aan de consument.",
+    "ond": "kolom"
+   },
+   {
+    "v": "Wat is een voordeel van een kapitaalintensief bedrijf?",
+    "o": [
+     "Meer werknemers, dus meer werkgelegenheid",
+     "Minder arbeidskosten, dus een lagere kostprijs",
+     "Geen afschrijvingen, dus lagere kosten",
+     "Geen machines nodig, dus minder investeren"
+    ],
+    "j": 1,
+    "u": "Machines kunnen veel produceren met weinig mensen. De arbeidskosten zijn laag en de kostprijs daalt.",
+    "ond": "intensief"
+   },
+   {
+    "v": "Van wie komt het aanbod op de telefoonmarkt?",
+    "o": [
+     "Van de banken",
+     "Van de kopers",
+     "Van de overheid",
+     "Van de producenten"
+    ],
+    "j": 3,
+    "u": "Het aanbod komt van de producenten, de vraag van de kopers.",
+    "ond": "markt"
+   }
+  ],
+  "rek_s2": [
+   {
+    "nr": 1,
+    "titel": "Welke beloning?",
+    "tekst": "",
+    "p": 5,
+    "delen": [
+     {
+      "id": "",
+      "v": "Kies bij elke situatie de beloning die erbij hoort.",
+      "velden": [
+       {
+        "type": "keuze",
+        "opties": [
+         "Pacht",
+         "Loon",
+         "Huur of rente",
+         "Winst"
+        ],
+        "j": 0,
+        "p": 1,
+        "label": "Een boer gebruikt de grond van een ander en betaalt daarvoor."
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Pacht",
+         "Loon",
+         "Huur of rente",
+         "Winst"
+        ],
+        "j": 1,
+        "p": 1,
+        "label": "Een bakker krijgt elke maand geld voor zijn werk."
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Pacht",
+         "Loon",
+         "Huur of rente",
+         "Winst"
+        ],
+        "j": 2,
+        "p": 1,
+        "label": "Een bedrijf betaalt de bank voor een lening voor een nieuwe machine."
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Pacht",
+         "Loon",
+         "Huur of rente",
+         "Winst"
+        ],
+        "j": 3,
+        "p": 1,
+        "label": "De eigenaar houdt aan het eind van het jaar geld over."
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Pacht",
+         "Loon",
+         "Huur of rente",
+         "Winst"
+        ],
+        "j": 2,
+        "p": 1,
+        "label": "Een bedrijf betaalt elke maand voor het pand waarin het zit."
+       }
+      ],
+      "uitw": [
+       "Natuur: pacht.",
+       "Arbeid: loon.",
+       "Kapitaal: huur of rente.",
+       "Ondernemerschap: winst."
+      ]
+     }
+    ],
+    "ond": "factoren"
+   },
+   {
+    "nr": 2,
+    "titel": "Een bedrijfskolom van gitaren",
+    "tekst": "Een houthandel verkoopt hout voor 10 gitaren aan een gitarenfabriek voor €1.160. De houthandel kocht het hout zelf in voor €340. De fabriek verkoopt de 10 gitaren voor €1.730 aan een muziekwinkel. De winkel verkoopt ze samen voor €2.200.",
+    "p": 2,
+    "delen": [
+     {
+      "id": "a",
+      "v": "Bereken de toegevoegde waarde van de gitarenfabriek.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: toegevoegde waarde fabriek",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Een houthandel verkoopt hout voor 10 gitaren aan een gitarenfabriek voor €1.160. De houthandel kocht het hout zelf in voor €340. De fabriek verkoopt de 10 gitaren voor €1.730 aan een muziekwinkel. De winkel verkoopt ze samen voor €2.200. Bereken de toegevoegde waarde van de gitarenfabriek. Schrijf de berekening en het antwoord op.",
+        "model": "€1.730 − €1.160 = €570",
+        "g": [
+         {
+          "t": "het juiste antwoord: €570,00, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "toegev-2-01-1"
+       }
+      ],
+      "uitw": [
+       "€1.730 − €1.160 = €570"
+      ]
+     },
+     {
+      "id": "b",
+      "v": "Bereken de toegevoegde waarde van de muziekwinkel.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: toegevoegde waarde winkel",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Een houthandel verkoopt hout voor 10 gitaren aan een gitarenfabriek voor €1.160. De houthandel kocht het hout zelf in voor €340. De fabriek verkoopt de 10 gitaren voor €1.730 aan een muziekwinkel. De winkel verkoopt ze samen voor €2.200. Bereken de toegevoegde waarde van de muziekwinkel. Schrijf de berekening en het antwoord op.",
+        "model": "€2.200 − €1.730 = €470",
+        "g": [
+         {
+          "t": "het juiste antwoord: €470,00, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "toegev-2-01-2"
+       }
+      ],
+      "uitw": [
+       "€2.200 − €1.730 = €470"
+      ]
+     }
+    ],
+    "ond": "toegev"
+   },
+   {
+    "nr": 3,
+    "titel": "Wat is de printer nog waard?",
+    "tekst": "Een bedrijf koopt een printer voor €18.800. Na 4 jaar gebruik is de restwaarde €4.800.",
+    "p": 2,
+    "delen": [
+     {
+      "id": "a",
+      "v": "Bereken de afschrijving per jaar.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: afschrijving per jaar",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Een bedrijf koopt een printer voor €18.800. Na 4 jaar gebruik is de restwaarde €4.800. Bereken de afschrijving per jaar. Schrijf de berekening en het antwoord op.",
+        "model": "(18.800 − 4.800) : 4 = €3.500",
+        "g": [
+         {
+          "t": "het juiste antwoord: €3.500,00, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "afschr-2-02-1"
+       }
+      ],
+      "uitw": [
+       "(18.800 − 4.800) : 4 = €3.500"
+      ]
+     },
+     {
+      "id": "b",
+      "v": "Bereken wat de printer na 2 jaar nog waard is.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: waarde na 2 jaar",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Een bedrijf koopt een printer voor €18.800. Na 4 jaar gebruik is de restwaarde €4.800. Bereken wat de printer na 2 jaar nog waard is. Schrijf de berekening en het antwoord op.",
+        "model": "2 × €3.500 = €7.000 afgeschreven €18.800 − €7.000 = €11.800",
+        "g": [
+         {
+          "t": "het juiste antwoord: €11.800,00, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "afschr-2-02-2"
+       }
+      ],
+      "uitw": [
+       "2 × €3.500 = €7.000 afgeschreven",
+       "€18.800 − €7.000 = €11.800"
+      ]
+     }
+    ],
+    "ond": "afschr"
+   },
+   {
+    "nr": 4,
+    "titel": "Goed of fout?",
+    "tekst": "",
+    "p": 4,
+    "delen": [
+     {
+      "id": "",
+      "v": "Goed of fout?",
+      "velden": [
+       {
+        "type": "keuze",
+        "opties": [
+         "Goed",
+         "Fout"
+        ],
+        "j": 0,
+        "p": 1,
+        "label": "De omzet is een bedrag, de afzet is een aantal."
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Goed",
+         "Fout"
+        ],
+        "j": 0,
+        "p": 1,
+        "label": "Brutowinst = omzet − inkoopwaarde."
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Goed",
+         "Fout"
+        ],
+        "j": 1,
+        "p": 1,
+        "label": "Inkoopwaarde = afzet × verkoopprijs."
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Goed",
+         "Fout"
+        ],
+        "j": 1,
+        "p": 1,
+        "label": "De brutowinst laat zien wat er echt overblijft voor de eigenaar."
+       }
+      ],
+      "uitw": [
+       "Inkoopwaarde = afzet × inkoopprijs.",
+       "Van de brutowinst gaan nog de bedrijfskosten af. Pas het nettoresultaat laat zien wat er overblijft."
+      ]
+     }
+    ],
+    "ond": "omzet"
+   },
+   {
+    "nr": 5,
+    "titel": "Het nettoresultaat van een webshop",
+    "tekst": "Een webshop heeft in een maand een omzet van €46.000. De inkoopwaarde is €25.800. De bedrijfskosten zijn: lonen €10.200, huur €1.900, energie €1.400 en afschrijvingen €1.100.",
+    "p": 4,
+    "delen": [
+     {
+      "id": "a",
+      "v": "Bereken de brutowinst.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: brutowinst",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Een webshop heeft in een maand een omzet van €46.000. De inkoopwaarde is €25.800. De bedrijfskosten zijn: lonen €10.200, huur €1.900, energie €1.400 en afschrijvingen €1.100. Bereken de brutowinst. Schrijf de berekening en het antwoord op.",
+        "model": "€46.000 − €25.800 = €20.200",
+        "g": [
+         {
+          "t": "het juiste antwoord: €20.200,00, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "nettores-2-03-1"
+       }
+      ],
+      "uitw": [
+       "€46.000 − €25.800 = €20.200"
+      ]
+     },
+     {
+      "id": "b",
+      "v": "Bereken de bedrijfskosten.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: bedrijfskosten",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Een webshop heeft in een maand een omzet van €46.000. De inkoopwaarde is €25.800. De bedrijfskosten zijn: lonen €10.200, huur €1.900, energie €1.400 en afschrijvingen €1.100. Bereken de bedrijfskosten. Schrijf de berekening en het antwoord op.",
+        "model": "€10.200 + €1.900 + €1.400 + €1.100 = €14.600",
+        "g": [
+         {
+          "t": "het juiste antwoord: €14.600,00, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "nettores-2-03-2"
+       }
+      ],
+      "uitw": [
+       "€10.200 + €1.900 + €1.400 + €1.100 = €14.600"
+      ]
+     },
+     {
+      "id": "c",
+      "v": "Bereken het nettoresultaat. Vul het bedrag in zonder minteken.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: nettoresultaat",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Een webshop heeft in een maand een omzet van €46.000. De inkoopwaarde is €25.800. De bedrijfskosten zijn: lonen €10.200, huur €1.900, energie €1.400 en afschrijvingen €1.100. Bereken het nettoresultaat. Vul het bedrag in zonder minteken. Schrijf de berekening en het antwoord op.",
+        "model": "Nettoresultaat = brutowinst − bedrijfskosten = €20.200 − €14.600 = €5.600",
+        "g": [
+         {
+          "t": "het juiste antwoord: €5.600,00 (met of zonder minteken), met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "nettores-2-03-3"
+       }
+      ],
+      "uitw": [
+       "Nettoresultaat = brutowinst − bedrijfskosten = €20.200 − €14.600 = €5.600"
+      ]
+     },
+     {
+      "id": "d",
+      "v": "Maakt de webshop winst of verlies?",
+      "velden": [
+       {
+        "type": "keuze",
+        "opties": [
+         "Winst",
+         "Verlies"
+        ],
+        "j": 0,
+        "p": 1,
+        "label": "Het bedrijf maakt"
+       }
+      ],
+      "uitw": [
+       "Het nettoresultaat is positief: winst."
+      ]
+     }
+    ],
+    "ond": "nettores"
+   },
+   {
+    "nr": 6,
+    "titel": "Hoeveel procent opslag?",
+    "tekst": "Een bloemenzaak koopt bossen bloemen in voor €11,50 per stuk en verkoopt ze voor €18,40 per stuk (zonder btw).",
+    "p": 2,
+    "delen": [
+     {
+      "id": "a",
+      "v": "Bereken de brutowinstopslag in euro's.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: brutowinstopslag",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Een bloemenzaak koopt bossen bloemen in voor €11,50 per stuk en verkoopt ze voor €18,40 per stuk (zonder btw). Bereken de brutowinstopslag in euro's. Schrijf de berekening en het antwoord op.",
+        "model": "€18,40 − €11,50 = €6,90",
+        "g": [
+         {
+          "t": "het juiste antwoord: €6,90, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "opslag-2-05-1"
+       }
+      ],
+      "uitw": [
+       "€18,40 − €11,50 = €6,90"
+      ]
+     },
+     {
+      "id": "b",
+      "v": "Bereken de brutowinstopslag in procenten van de inkoopprijs. Rond af op 1 decimaal.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: opslag",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Een bloemenzaak koopt bossen bloemen in voor €11,50 per stuk en verkoopt ze voor €18,40 per stuk (zonder btw). Bereken de brutowinstopslag in procenten van de inkoopprijs. Rond af op 1 decimaal. Schrijf de berekening en het antwoord op.",
+        "model": "(deel : geheel) × 100 (6,90 : 11,50) × 100 = 60,0%",
+        "g": [
+         {
+          "t": "het juiste antwoord: 60,0%, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "opslag-2-05-2"
+       }
+      ],
+      "uitw": [
+       "(deel : geheel) × 100",
+       "(6,90 : 11,50) × 100 = 60,0%"
+      ]
+     }
+    ],
+    "ond": "opslag"
+   },
+   {
+    "nr": 7,
+    "titel": "Van inkoopprijs naar consumentenprijs",
+    "tekst": "Een bouwmarkt koopt potten verf in voor €32,90 per stuk. De brutowinstopslag is 100% van de inkoopprijs. Het btw-tarief is 21%.",
+    "p": 2,
+    "delen": [
+     {
+      "id": "a",
+      "v": "Bereken de verkoopprijs.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: verkoopprijs",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Een bouwmarkt koopt potten verf in voor €32,90 per stuk. De brutowinstopslag is 100% van de inkoopprijs. Het btw-tarief is 21%. Bereken de verkoopprijs. Schrijf de berekening en het antwoord op.",
+        "model": "€32,90 + ((100 : 100) × 32,90) = €65,80",
+        "g": [
+         {
+          "t": "het juiste antwoord: €65,80, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "btw-2-01-1"
+       }
+      ],
+      "uitw": [
+       "€32,90 + ((100 : 100) × 32,90) = €65,80"
+      ]
+     },
+     {
+      "id": "b",
+      "v": "Bereken de consumentenprijs.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: consumentenprijs",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Een bouwmarkt koopt potten verf in voor €32,90 per stuk. De brutowinstopslag is 100% van de inkoopprijs. Het btw-tarief is 21%. Bereken de consumentenprijs. Schrijf de berekening en het antwoord op.",
+        "model": "Btw: (21 : 100) × 65,80 = €13,82 €65,80 + €13,82 = €79,62",
+        "g": [
+         {
+          "t": "het juiste antwoord: €79,62, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "btw-2-01-2"
+       }
+      ],
+      "uitw": [
+       "Btw: (21 : 100) × 65,80 = €13,82",
+       "€65,80 + €13,82 = €79,62"
+      ]
+     }
+    ],
+    "ond": "btw"
+   },
+   {
+    "nr": 8,
+    "titel": "Wat gebeurt er met de prijs?",
+    "tekst": "",
+    "p": 5,
+    "delen": [
+     {
+      "id": "",
+      "v": "Kies bij elke situatie of de prijs stijgt of daalt.",
+      "velden": [
+       {
+        "type": "keuze",
+        "opties": [
+         "De prijs stijgt",
+         "De prijs daalt"
+        ],
+        "j": 0,
+        "p": 1,
+        "label": "Na een slechte oogst zijn er minder aardbeien."
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "De prijs stijgt",
+         "De prijs daalt"
+        ],
+        "j": 0,
+        "p": 1,
+        "label": "Een nieuwe sneaker is een hype en iedereen wil hem."
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "De prijs stijgt",
+         "De prijs daalt"
+        ],
+        "j": 1,
+        "p": 1,
+        "label": "Er komen veel nieuwe merken elektrische fietsen op de markt."
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "De prijs stijgt",
+         "De prijs daalt"
+        ],
+        "j": 1,
+        "p": 1,
+        "label": "Na de zomer wil bijna niemand nog een zwembadje kopen."
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "De prijs stijgt",
+         "De prijs daalt"
+        ],
+        "j": 0,
+        "p": 1,
+        "label": "Door een storing in een fabriek zijn er weinig spelcomputers."
+       }
+      ],
+      "uitw": [
+       "Minder aanbod of meer vraag: de prijs stijgt.",
+       "Meer aanbod of minder vraag: de prijs daalt."
+      ]
+     }
+    ],
+    "ond": "prijs"
+   },
+   {
+    "nr": 9,
+    "titel": "Van marktaandeel naar afzet",
+    "tekst": "Op een markt worden in een jaar 385.000 stuks verkocht. Een koffiemerk heeft een marktaandeel van 22,2%.",
+    "p": 1,
+    "delen": [
+     {
+      "id": "",
+      "v": "Bereken hoeveel stuks dit bedrijf verkocht.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: afzet",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Op een markt worden in een jaar 385.000 stuks verkocht. Een koffiemerk heeft een marktaandeel van 22,2%. Bereken hoeveel stuks dit bedrijf verkocht. Schrijf de berekening en het antwoord op.",
+        "model": "Afzet = (marktaandeel : 100) × totale afzet (22,2 : 100) × 385.000 = 85.470",
+        "g": [
+         {
+          "t": "het juiste antwoord: 85.470 stuks, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "aandeel-2-02-1"
+       }
+      ],
+      "uitw": [
+       "Afzet = (marktaandeel : 100) × totale afzet",
+       "(22,2 : 100) × 385.000 = 85.470"
+      ]
+     }
+    ],
+    "ond": "aandeel"
+   },
+   {
+    "nr": 10,
+    "titel": "Een fietsenfabriek",
+    "tekst": "",
+    "p": 6,
+    "delen": [
+     {
+      "id": "",
+      "v": "Kies bij elke kostenpost: vaste kosten of variabele kosten.",
+      "velden": [
+       {
+        "type": "keuze",
+        "opties": [
+         "Vaste kosten",
+         "Variabele kosten"
+        ],
+        "j": 1,
+        "p": 1,
+        "label": "Banden voor de fietsen"
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Vaste kosten",
+         "Variabele kosten"
+        ],
+        "j": 0,
+        "p": 1,
+        "label": "De huur van de fabriekshal"
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Vaste kosten",
+         "Variabele kosten"
+        ],
+        "j": 1,
+        "p": 1,
+        "label": "Staal voor de frames"
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Vaste kosten",
+         "Variabele kosten"
+        ],
+        "j": 0,
+        "p": 1,
+        "label": "De afschrijving van de lasrobot"
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Vaste kosten",
+         "Variabele kosten"
+        ],
+        "j": 1,
+        "p": 1,
+        "label": "Stroom voor de machines"
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Vaste kosten",
+         "Variabele kosten"
+        ],
+        "j": 0,
+        "p": 1,
+        "label": "Het salaris van de directeur"
+       }
+      ],
+      "uitw": [
+       "Vast: blijft gelijk bij meer of minder productie.",
+       "Variabel: stijgt als je meer maakt, zoals materialen en energie."
+      ]
+     }
+    ],
+    "ond": "kosten"
+   },
+   {
+    "nr": 11,
+    "titel": "Meer maken, lagere kostprijs",
+    "tekst": "Een bedrijf maakt fietsen. De vaste kosten zijn €5.500 per maand. De variabele kosten zijn €28,35 per stuk.",
+    "p": 2,
+    "delen": [
+     {
+      "id": "a",
+      "v": "Bereken de kostprijs per stuk bij 1.000 stuks. Rond af op 2 decimalen.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: kostprijs bij 1.000",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Een bedrijf maakt fietsen. De vaste kosten zijn €5.500 per maand. De variabele kosten zijn €28,35 per stuk. Bereken de kostprijs per stuk bij 1.000 stuks. Rond af op 2 decimalen. Schrijf de berekening en het antwoord op.",
+        "model": "Variabele kosten: 1.000 × €28,35 = €28.350,00 (€5.500 + €28.350,00) : 1.000 = €33,85",
+        "g": [
+         {
+          "t": "het juiste antwoord: €33,85 (een paar cent verschil door afronden is ook goed), met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "kostprijs-2-05-1"
+       }
+      ],
+      "uitw": [
+       "Variabele kosten: 1.000 × €28,35 = €28.350,00",
+       "(€5.500 + €28.350,00) : 1.000 = €33,85"
+      ]
+     },
+     {
+      "id": "b",
+      "v": "Bereken de kostprijs per stuk bij 2.000 stuks. Rond af op 2 decimalen.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: kostprijs bij 2.000",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Een bedrijf maakt fietsen. De vaste kosten zijn €5.500 per maand. De variabele kosten zijn €28,35 per stuk. Bereken de kostprijs per stuk bij 2.000 stuks. Rond af op 2 decimalen. Schrijf de berekening en het antwoord op.",
+        "model": "Variabele kosten: 2.000 × €28,35 = €56.700,00 (€5.500 + €56.700,00) : 2.000 = €31,10",
+        "g": [
+         {
+          "t": "het juiste antwoord: €31,10 (een paar cent verschil door afronden is ook goed), met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "kostprijs-2-05-2"
+       }
+      ],
+      "uitw": [
+       "Variabele kosten: 2.000 × €28,35 = €56.700,00",
+       "(€5.500 + €56.700,00) : 2.000 = €31,10"
+      ]
+     }
+    ],
+    "ond": "kostprijs"
+   },
+   {
+    "nr": 12,
+    "titel": "Onder- of overbezetting?",
+    "tekst": "",
+    "p": 5,
+    "delen": [
+     {
+      "id": "",
+      "v": "Kies bij elke situatie: onderbezetting of overbezetting.",
+      "velden": [
+       {
+        "type": "keuze",
+        "opties": [
+         "Onderbezetting",
+         "Overbezetting"
+        ],
+        "j": 0,
+        "p": 1,
+        "label": "Een restaurant heeft op maandag halflege tafels."
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Onderbezetting",
+         "Overbezetting"
+        ],
+        "j": 1,
+        "p": 1,
+        "label": "Een bakker krijgt meer bestellingen dan hij kan bakken."
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Onderbezetting",
+         "Overbezetting"
+        ],
+        "j": 0,
+        "p": 1,
+        "label": "Een fabriek gebruikt de helft van de machines niet."
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Onderbezetting",
+         "Overbezetting"
+        ],
+        "j": 1,
+        "p": 1,
+        "label": "Klanten moeten maanden wachten op een nieuwe keuken."
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Onderbezetting",
+         "Overbezetting"
+        ],
+        "j": 0,
+        "p": 1,
+        "label": "Een kapper zit de hele middag zonder klanten."
+       }
+      ],
+      "uitw": [
+       "Onderbezetting: het bedrijf maakt minder dan het kan.",
+       "Overbezetting: er is meer vraag dan het bedrijf kan maken."
+      ]
+     }
+    ],
+    "ond": "capaciteit"
+   },
+   {
+    "nr": 13,
+    "titel": "Een nieuwe machine",
+    "tekst": "Een bedrijf met 14 werknemers maakt 2.660 dozen per dag. Na de komst van een nieuwe machine maken dezelfde werknemers 2.730 dozen per dag.",
+    "p": 3,
+    "delen": [
+     {
+      "id": "a",
+      "v": "Bereken de arbeidsproductiviteit voor en na de nieuwe machine.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 2,
+        "label": "Berekening en antwoord: voor en na",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Een bedrijf met 14 werknemers maakt 2.660 dozen per dag. Na de komst van een nieuwe machine maken dezelfde werknemers 2.730 dozen per dag. Bereken de arbeidsproductiviteit voor en na de nieuwe machine. Schrijf de berekening en het antwoord op.",
+        "model": "Voor: 2.660 : 14 = 190 Na: 2.730 : 14 = 195",
+        "g": [
+         {
+          "t": "het juiste antwoord voor voor: 190 dozen, met een berekening",
+          "p": 1
+         },
+         {
+          "t": "het juiste antwoord voor na: 195 dozen, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "product-2-03-1"
+       }
+      ],
+      "uitw": [
+       "Voor: 2.660 : 14 = 190",
+       "Na: 2.730 : 14 = 195"
+      ]
+     },
+     {
+      "id": "b",
+      "v": "Met hoeveel procent is de arbeidsproductiviteit gestegen? Rond af op 1 decimaal.",
+      "velden": [
+       {
+        "type": "num",
+        "ans": [
+         2.6
+        ],
+        "p": 1,
+        "eenh": "%",
+        "tol": 0.05,
+        "label": "Stijging"
+       }
+      ],
+      "uitw": [
+       "(nieuw − oud) : oud × 100",
+       "(195 − 190) : 190 × 100 = 2,6%"
+      ]
+     }
+    ],
+    "ond": "product"
+   },
+   {
+    "nr": 14,
+    "titel": "Goed of fout?",
+    "tekst": "",
+    "p": 3,
+    "delen": [
+     {
+      "id": "",
+      "v": "Goed of fout?",
+      "velden": [
+       {
+        "type": "keuze",
+        "opties": [
+         "Goed",
+         "Fout"
+        ],
+        "j": 0,
+        "p": 1,
+        "label": "Werkgelegenheid is een maatschappelijke opbrengst."
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Goed",
+         "Fout"
+        ],
+        "j": 1,
+        "p": 1,
+        "label": "Geluidsoverlast is een maatschappelijke opbrengst."
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Goed",
+         "Fout"
+        ],
+        "j": 0,
+        "p": 1,
+        "label": "Bij mvo let een bedrijf op mens en milieu."
+       }
+      ],
+      "uitw": [
+       "Opbrengst: voordeel voor de samenleving, zoals banen. Kosten: nadelen, zoals lawaai.",
+       "Mvo: oog voor mens en milieu."
+      ]
+     }
+    ],
+    "ond": "maatsch"
+   }
+  ],
+  "mc_s3": [
+   {
+    "v": "Een ondernemer maakt dit jaar verlies. Welke beloning krijgt hij dan voor zijn ondernemerschap?",
+    "o": [
+     "Pacht, want hij heeft grond gebruikt",
+     "Loon, want hij heeft gewerkt",
+     "Geen, want er is geen winst",
+     "Rente, want hij heeft geld geleend"
+    ],
+    "j": 2,
+    "u": "De beloning voor ondernemerschap is winst. Is er verlies, dan krijgt de ondernemer niets. Dat is het risico van ondernemen.",
+    "ond": "factoren"
+   }
+  ],
+  "rek_s3": [
+   {
+    "nr": 1,
+    "titel": "Van boom tot tafel",
+    "tekst": "Deze bedrijven maken samen een houten tafel: een meubelwinkel, een bosbouwer, een meubelfabriek en een houthandel die planken zaagt.",
+    "p": 2,
+    "delen": [
+     {
+      "id": "",
+      "v": "Zet de bedrijven in de goede volgorde van de bedrijfskolom. Leg uit waarom de houthandel na de bosbouwer komt.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 2,
+        "label": "Volgorde en uitleg",
+        "ph": "Typ hier je antwoord",
+        "model": "Bosbouwer, houthandel, meubelfabriek, meubelwinkel. De houthandel koopt de bomen van de bosbouwer en maakt er planken van. Zonder grondstof kan de houthandel niets maken.",
+        "g": [
+         {
+          "t": "de volgorde bosbouwer, houthandel, meubelfabriek, meubelwinkel",
+          "p": 1
+         },
+         {
+          "t": "de houthandel gebruikt de bomen van de bosbouwer als grondstof",
+          "p": 1
+         }
+        ],
+        "v": "Deze bedrijven maken samen een houten tafel: een meubelwinkel, een bosbouwer, een meubelfabriek en een houthandel die planken zaagt. Zet de bedrijven in de goede volgorde van de bedrijfskolom. Leg uit waarom de houthandel na de bosbouwer komt.",
+        "h": [],
+        "nr": "kolom-3-01-1"
+       }
+      ],
+      "uitw": [
+       "Bosbouwer, houthandel, meubelfabriek, meubelwinkel. De houthandel koopt de bomen van de bosbouwer en maakt er planken van. Zonder grondstof kan de houthandel niets maken."
+      ]
+     }
+    ],
+    "ond": "kolom"
+   },
+   {
+    "nr": 2,
+    "titel": "Alle toegevoegde waarde bij elkaar",
+    "tekst": "De graanboer heeft geen inkoop en verkoopt graan voor €210 aan de meelfabriek. De meelfabriek verkoopt het meel voor €1.060 aan de bakkerij. De bakkerij verkoopt het brood voor €1.690 aan de supermarkt. De supermarkt verkoopt het brood voor €1.970 aan de consumenten.",
+    "p": 3,
+    "delen": [
+     {
+      "id": "a",
+      "v": "Bereken de toegevoegde waarde van de bakkerij.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: toegevoegde waarde bakkerij",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "De graanboer heeft geen inkoop en verkoopt graan voor €210 aan de meelfabriek. De meelfabriek verkoopt het meel voor €1.060 aan de bakkerij. De bakkerij verkoopt het brood voor €1.690 aan de supermarkt. De supermarkt verkoopt het brood voor €1.970 aan de consumenten. Bereken de toegevoegde waarde van de bakkerij. Schrijf de berekening en het antwoord op.",
+        "model": "€1.690 − €1.060 = €630",
+        "g": [
+         {
+          "t": "het juiste antwoord: €630,00, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "toegev-3-03-1"
+       }
+      ],
+      "uitw": [
+       "€1.690 − €1.060 = €630"
+      ]
+     },
+     {
+      "id": "b",
+      "v": "Bereken de toegevoegde waarde van de hele bedrijfskolom bij elkaar.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: totale toegevoegde waarde",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "De graanboer heeft geen inkoop en verkoopt graan voor €210 aan de meelfabriek. De meelfabriek verkoopt het meel voor €1.060 aan de bakkerij. De bakkerij verkoopt het brood voor €1.690 aan de supermarkt. De supermarkt verkoopt het brood voor €1.970 aan de consumenten. Bereken de toegevoegde waarde van de hele bedrijfskolom bij elkaar. Schrijf de berekening en het antwoord op.",
+        "model": "€210 + €850 + €630 + €280 = €1.970 Dat is precies de prijs die de consumenten samen betalen: €1.970.",
+        "g": [
+         {
+          "t": "het juiste antwoord: €1.970,00, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "toegev-3-03-2"
+       }
+      ],
+      "uitw": [
+       "€210 + €850 + €630 + €280 = €1.970",
+       "Dat is precies de prijs die de consumenten samen betalen: €1.970."
+      ]
+     },
+     {
+      "id": "c",
+      "v": "Klopt het dat de totale toegevoegde waarde gelijk is aan wat de consumenten samen betalen?",
+      "velden": [
+       {
+        "type": "keuze",
+        "opties": [
+         "Ja",
+         "Nee"
+        ],
+        "j": 0,
+        "p": 1,
+        "label": "Dat klopt"
+       }
+      ],
+      "uitw": [
+       "Ja. Elk bedrijf voegt een stukje waarde toe. Opgeteld is dat de verkoopwaarde van het eindproduct."
+      ]
+     }
+    ],
+    "ond": "toegev"
+   },
+   {
+    "nr": 3,
+    "titel": "Robots in de fabriek",
+    "tekst": "Een fietsenfabriek koopt lasrobots. Daardoor zijn er 20 lassers minder nodig. De fabriek kan ook meer fietsen per dag maken.",
+    "p": 2,
+    "delen": [
+     {
+      "id": "",
+      "v": "Wordt het bedrijf meer arbeidsintensief of meer kapitaalintensief? Leg uit wat er met de kostprijs van een fiets gebeurt.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 2,
+        "label": "Uitleg",
+        "ph": "Typ hier je antwoord",
+        "model": "Het bedrijf wordt meer kapitaalintensief: de productie hangt meer af van machines. De arbeidskosten dalen en er kan meer worden gemaakt. De kostprijs per fiets daalt.",
+        "g": [
+         {
+          "t": "meer kapitaalintensief, want machines doen meer van het werk",
+          "p": 1
+         },
+         {
+          "t": "de kostprijs daalt, want er zijn minder arbeidskosten en er wordt meer gemaakt",
+          "p": 1
+         }
+        ],
+        "v": "Een fietsenfabriek koopt lasrobots. Daardoor zijn er 20 lassers minder nodig. De fabriek kan ook meer fietsen per dag maken. Wordt het bedrijf meer arbeidsintensief of meer kapitaalintensief? Leg uit wat er met de kostprijs van een fiets gebeurt.",
+        "h": [],
+        "nr": "intensief-3-01-1"
+       }
+      ],
+      "uitw": [
+       "Het bedrijf wordt meer kapitaalintensief: de productie hangt meer af van machines. De arbeidskosten dalen en er kan meer worden gemaakt. De kostprijs per fiets daalt."
+      ]
+     }
+    ],
+    "ond": "intensief"
+   },
+   {
+    "nr": 4,
+    "titel": "Terugrekenen naar de aanschafprijs",
+    "tekst": "Een bedrijf schrijft op een vrachtwagen elk jaar €1.700 af. Het bedrijf gebruikt de vrachtwagen 6 jaar. De restwaarde is dan €3.200.",
+    "p": 1,
+    "delen": [
+     {
+      "id": "",
+      "v": "Bereken de aanschafprijs van de vrachtwagen.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: aanschafprijs",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Een bedrijf schrijft op een vrachtwagen elk jaar €1.700 af. Het bedrijf gebruikt de vrachtwagen 6 jaar. De restwaarde is dan €3.200. Bereken de aanschafprijs van de vrachtwagen. Schrijf de berekening en het antwoord op.",
+        "model": "Totale afschrijving = 6 × €1.700 = €10.200 Aanschafprijs = totale afschrijving + restwaarde = €10.200 + €3.200 = €13.400",
+        "g": [
+         {
+          "t": "het juiste antwoord: €13.400,00, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "afschr-3-01-1"
+       }
+      ],
+      "uitw": [
+       "Totale afschrijving = 6 × €1.700 = €10.200",
+       "Aanschafprijs = totale afschrijving + restwaarde = €10.200 + €3.200 = €13.400"
+      ]
+     }
+    ],
+    "ond": "afschr"
+   },
+   {
+    "nr": 5,
+    "titel": "Brutowinst per stuk",
+    "tekst": "Een elektronicazaak koopt spelcomputers in voor €230,80 per stuk en verkoopt ze voor €452,40. In een maand is de brutowinst €243.760,00.",
+    "p": 2,
+    "delen": [
+     {
+      "id": "a",
+      "v": "Bereken de brutowinst per stuk.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: brutowinst per stuk",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Een elektronicazaak koopt spelcomputers in voor €230,80 per stuk en verkoopt ze voor €452,40. In een maand is de brutowinst €243.760,00. Bereken de brutowinst per stuk. Schrijf de berekening en het antwoord op.",
+        "model": "€452,40 − €230,80 = €221,60",
+        "g": [
+         {
+          "t": "het juiste antwoord: €221,60, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "omzet-3-02-1"
+       }
+      ],
+      "uitw": [
+       "€452,40 − €230,80 = €221,60"
+      ]
+     },
+     {
+      "id": "b",
+      "v": "Bereken hoeveel spelcomputers de elektronicazaak heeft verkocht.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: afzet",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Een elektronicazaak koopt spelcomputers in voor €230,80 per stuk en verkoopt ze voor €452,40. In een maand is de brutowinst €243.760,00. Bereken hoeveel spelcomputers de elektronicazaak heeft verkocht. Schrijf de berekening en het antwoord op.",
+        "model": "Afzet = brutowinst : brutowinst per stuk = €243.760,00 : €221,60 = 1.100",
+        "g": [
+         {
+          "t": "het juiste antwoord: 1.100 stuks, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "omzet-3-02-2"
+       }
+      ],
+      "uitw": [
+       "Afzet = brutowinst : brutowinst per stuk = €243.760,00 : €221,60 = 1.100"
+      ]
+     }
+    ],
+    "ond": "omzet"
+   },
+   {
+    "nr": 6,
+    "titel": "Van afzet tot nettoresultaat",
+    "tekst": "Een webshop verkoopt in een maand 1.100 koptelefoons voor €148,70 per stuk. De inkoopprijs is €74,00 per stuk. De bedrijfskosten zijn €51.770.",
+    "p": 3,
+    "delen": [
+     {
+      "id": "a",
+      "v": "Bereken de brutowinst.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: brutowinst",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Een webshop verkoopt in een maand 1.100 koptelefoons voor €148,70 per stuk. De inkoopprijs is €74,00 per stuk. De bedrijfskosten zijn €51.770. Bereken de brutowinst. Schrijf de berekening en het antwoord op.",
+        "model": "Omzet = 1.100 × €148,70 = €163.570,00 Inkoopwaarde = 1.100 × €74,00 = €81.400,00 Brutowinst = €82.170,00",
+        "g": [
+         {
+          "t": "het juiste antwoord: €82.170,00, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "nettores-3-03-1"
+       }
+      ],
+      "uitw": [
+       "Omzet = 1.100 × €148,70 = €163.570,00",
+       "Inkoopwaarde = 1.100 × €74,00 = €81.400,00",
+       "Brutowinst = €82.170,00"
+      ]
+     },
+     {
+      "id": "b",
+      "v": "Bereken het nettoresultaat. Vul het bedrag in zonder minteken.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: nettoresultaat",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Een webshop verkoopt in een maand 1.100 koptelefoons voor €148,70 per stuk. De inkoopprijs is €74,00 per stuk. De bedrijfskosten zijn €51.770. Bereken het nettoresultaat. Vul het bedrag in zonder minteken. Schrijf de berekening en het antwoord op.",
+        "model": "€82.170,00 − €51.770 = €30.400,00",
+        "g": [
+         {
+          "t": "het juiste antwoord: €30.400,00 (met of zonder minteken), met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "nettores-3-03-2"
+       }
+      ],
+      "uitw": [
+       "€82.170,00 − €51.770 = €30.400,00"
+      ]
+     },
+     {
+      "id": "c",
+      "v": "Maakt de webshop winst of verlies?",
+      "velden": [
+       {
+        "type": "keuze",
+        "opties": [
+         "Winst",
+         "Verlies"
+        ],
+        "j": 0,
+        "p": 1,
+        "label": "Het bedrijf maakt"
+       }
+      ],
+      "uitw": [
+       "Het nettoresultaat is positief: winst."
+      ]
+     }
+    ],
+    "ond": "nettores"
+   },
+   {
+    "nr": 7,
+    "titel": "Hogere opslag",
+    "tekst": "Een schoenenwinkel koopt sneakers in voor €51,20 per stuk. De opslag is nu 50% van de inkoopprijs. De eigenaar wil een opslag van 90%.",
+    "p": 3,
+    "delen": [
+     {
+      "id": "a",
+      "v": "Bereken de verkoopprijs nu en de nieuwe verkoopprijs.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 2,
+        "label": "Berekening en antwoord: verkoopprijs nu en nieuwe verkoopprijs",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Een schoenenwinkel koopt sneakers in voor €51,20 per stuk. De opslag is nu 50% van de inkoopprijs. De eigenaar wil een opslag van 90%. Bereken de verkoopprijs nu en de nieuwe verkoopprijs. Schrijf de berekening en het antwoord op.",
+        "model": "Nu: €51,20 + ((50 : 100) × 51,20) = €76,80 Nieuw: €51,20 + ((90 : 100) × 51,20) = €97,28",
+        "g": [
+         {
+          "t": "het juiste antwoord voor verkoopprijs nu: €76,80, met een berekening",
+          "p": 1
+         },
+         {
+          "t": "het juiste antwoord voor nieuwe verkoopprijs: €97,28, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "opslag-3-01-1"
+       }
+      ],
+      "uitw": [
+       "Nu: €51,20 + ((50 : 100) × 51,20) = €76,80",
+       "Nieuw: €51,20 + ((90 : 100) × 51,20) = €97,28"
+      ]
+     },
+     {
+      "id": "b",
+      "v": "Met hoeveel procent stijgt de verkoopprijs? Rond af op 1 decimaal.",
+      "velden": [
+       {
+        "type": "num",
+        "ans": [
+         26.7
+        ],
+        "p": 1,
+        "eenh": "%",
+        "tol": 0.05,
+        "label": "Stijging"
+       }
+      ],
+      "uitw": [
+       "(nieuw − oud) : oud × 100",
+       "(97,28 − 76,80) : 76,80 × 100 = 26,7%"
+      ]
+     }
+    ],
+    "ond": "opslag"
+   },
+   {
+    "nr": 8,
+    "titel": "Een bon met twee btw-tarieven",
+    "tekst": "Een cadeauwinkel verkoopt een taart voor €39,25 en een kaars voor €25,40. Dit zijn de prijzen zonder btw. Op eten is de btw 9%, op de andere producten 21%.",
+    "p": 3,
+    "delen": [
+     {
+      "id": "a",
+      "v": "Bereken de btw op een taart en de btw op een kaars.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 2,
+        "label": "Berekening en antwoord: btw op een taart en btw op een kaars",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Een cadeauwinkel verkoopt een taart voor €39,25 en een kaars voor €25,40. Dit zijn de prijzen zonder btw. Op eten is de btw 9%, op de andere producten 21%. Bereken de btw op een taart en de btw op een kaars. Schrijf de berekening en het antwoord op.",
+        "model": "een taart: (9 : 100) × 39,25 = €3,53 een kaars: (21 : 100) × 25,40 = €5,33",
+        "g": [
+         {
+          "t": "het juiste antwoord voor btw op een taart: €3,53, met een berekening",
+          "p": 1
+         },
+         {
+          "t": "het juiste antwoord voor btw op een kaars: €5,33, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "btw-3-01-1"
+       }
+      ],
+      "uitw": [
+       "een taart: (9 : 100) × 39,25 = €3,53",
+       "een kaars: (21 : 100) × 25,40 = €5,33"
+      ]
+     },
+     {
+      "id": "b",
+      "v": "Bereken wat de klant in totaal betaalt.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: totaal",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Een cadeauwinkel verkoopt een taart voor €39,25 en een kaars voor €25,40. Dit zijn de prijzen zonder btw. Op eten is de btw 9%, op de andere producten 21%. Bereken wat de klant in totaal betaalt. Schrijf de berekening en het antwoord op.",
+        "model": "€39,25 + €3,53 + €25,40 + €5,33 = €73,51",
+        "g": [
+         {
+          "t": "het juiste antwoord: €73,51, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "btw-3-01-2"
+       }
+      ],
+      "uitw": [
+       "€39,25 + €3,53 + €25,40 + €5,33 = €73,51"
+      ]
+     }
+    ],
+    "ond": "btw"
+   },
+   {
+    "nr": 9,
+    "titel": "Twee soorten markt",
+    "tekst": "In Gouda is in de zomer een kaasmarkt op het plein. Kaas wordt ook verkocht in supermarkten en webshops.",
+    "p": 2,
+    "delen": [
+     {
+      "id": "",
+      "v": "Leg uit waarom de kaasmarkt in Gouda een concrete markt is. Leg ook uit wat de abstracte markt voor kaas is.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 2,
+        "label": "Concreet en abstract",
+        "ph": "Typ hier je antwoord",
+        "model": "De kaasmarkt in Gouda is een plek die je kunt zien, waar kopers en verkopers samenkomen: concreet. De abstracte markt voor kaas is alle vraag naar en aanbod van kaas bij elkaar, ook in winkels en online.",
+        "g": [
+         {
+          "t": "de kaasmarkt is een plek waar kopers en verkopers samenkomen (concreet)",
+          "p": 1
+         },
+         {
+          "t": "de abstracte kaasmarkt is alle vraag naar en aanbod van kaas bij elkaar, geen plek",
+          "p": 1
+         }
+        ],
+        "v": "In Gouda is in de zomer een kaasmarkt op het plein. Kaas wordt ook verkocht in supermarkten en webshops. Leg uit waarom de kaasmarkt in Gouda een concrete markt is. Leg ook uit wat de abstracte markt voor kaas is.",
+        "h": [],
+        "nr": "markt-3-01-1"
+       }
+      ],
+      "uitw": [
+       "De kaasmarkt in Gouda is een plek die je kunt zien, waar kopers en verkopers samenkomen: concreet. De abstracte markt voor kaas is alle vraag naar en aanbod van kaas bij elkaar, ook in winkels en online."
+      ]
+     }
+    ],
+    "ond": "markt"
+   },
+   {
+    "nr": 10,
+    "titel": "Vraag en aanbod van appels",
+    "tekst": "In de tabel zie je de vraag naar en het aanbod van appels op een markt, bij verschillende prijzen.",
+    "p": 4,
+    "delen": [
+     {
+      "id": "a",
+      "v": "Wat is de evenwichtsprijs?",
+      "velden": [
+       {
+        "type": "keuze",
+        "opties": [
+         "€1,00",
+         "€1,50",
+         "€2,00",
+         "€2,50",
+         "€3,00"
+        ],
+        "j": 3,
+        "p": 1,
+        "label": "Evenwichtsprijs"
+       }
+      ],
+      "uitw": [
+       "Bij €2,50 zijn vraag en aanbod allebei 35.000 kg."
+      ]
+     },
+     {
+      "id": "b",
+      "v": "Wat is de evenwichtshoeveelheid in kg?",
+      "velden": [
+       {
+        "type": "num",
+        "ans": [
+         35000.0
+        ],
+        "p": 1,
+        "eenh": "kg",
+        "tol": 0,
+        "label": "Evenwichtshoeveelheid"
+       }
+      ],
+      "uitw": [
+       "35.000 kg"
+      ]
+     },
+     {
+      "id": "c",
+      "v": "De prijs is €2,00. Is de vraag dan groter of kleiner dan het aanbod? En wat gebeurt er dan met de prijs?",
+      "velden": [
+       {
+        "type": "keuze",
+        "opties": [
+         "groter dan het aanbod",
+         "kleiner dan het aanbod"
+        ],
+        "j": 0,
+        "p": 1,
+        "label": "De vraag is"
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "stijgt",
+         "daalt"
+        ],
+        "j": 0,
+        "p": 1,
+        "label": "De prijs"
+       }
+      ],
+      "uitw": [
+       "Vraag 44.000 kg, aanbod 26.000 kg. De vraag is groter dan het aanbod. Kopers willen meer betalen: de prijs stijgt."
+      ]
+     }
+    ],
+    "ond": "prijs",
+    "tabel": [
+     [
+      "Prijs per kg",
+      "Vraag (kg)",
+      "Aanbod (kg)"
+     ],
+     [
+      "€1,00",
+      "62.000",
+      "8.000"
+     ],
+     [
+      "€1,50",
+      "53.000",
+      "17.000"
+     ],
+     [
+      "€2,00",
+      "44.000",
+      "26.000"
+     ],
+     [
+      "€2,50",
+      "35.000",
+      "35.000"
+     ],
+     [
+      "€3,00",
+      "26.000",
+      "44.000"
+     ]
+    ]
+   },
+   {
+    "nr": 11,
+    "titel": "Meer verkocht, groter marktaandeel?",
+    "tekst": "Een merk scooters verkocht in jaar 1 74.300 scooters. Op de hele markt waren dat er 297.000. In jaar 2 verkocht het merk 88.300 scooters, op de hele markt 320.000.",
+    "p": 3,
+    "delen": [
+     {
+      "id": "a",
+      "v": "Bereken het marktaandeel in jaar 1 en in jaar 2. Rond af op 1 decimaal.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 2,
+        "label": "Berekening en antwoord: marktaandeel jaar 1 en marktaandeel jaar 2",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Een merk scooters verkocht in jaar 1 74.300 scooters. Op de hele markt waren dat er 297.000. In jaar 2 verkocht het merk 88.300 scooters, op de hele markt 320.000. Bereken het marktaandeel in jaar 1 en in jaar 2. Rond af op 1 decimaal. Schrijf de berekening en het antwoord op.",
+        "model": "Jaar 1: (74.300 : 297.000) × 100 = 25,0% Jaar 2: (88.300 : 320.000) × 100 = 27,6%",
+        "g": [
+         {
+          "t": "het juiste antwoord voor marktaandeel jaar 1: 25,0%, met een berekening",
+          "p": 1
+         },
+         {
+          "t": "het juiste antwoord voor marktaandeel jaar 2: 27,6%, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "aandeel-3-02-1"
+       }
+      ],
+      "uitw": [
+       "Jaar 1: (74.300 : 297.000) × 100 = 25,0%",
+       "Jaar 2: (88.300 : 320.000) × 100 = 27,6%"
+      ]
+     },
+     {
+      "id": "b",
+      "v": "Is het marktaandeel gestegen of gedaald?",
+      "velden": [
+       {
+        "type": "keuze",
+        "opties": [
+         "gestegen",
+         "gedaald"
+        ],
+        "j": 0,
+        "p": 1,
+        "label": "Het marktaandeel is"
+       }
+      ],
+      "uitw": [
+       "Het bedrijf groeide harder dan de hele markt."
+      ]
+     }
+    ],
+    "ond": "aandeel"
+   },
+   {
+    "nr": 12,
+    "titel": "Dubbel zoveel productie",
+    "tekst": "Een fabriek maakt deze maand twee keer zoveel stoelen als vorige maand.",
+    "p": 2,
+    "delen": [
+     {
+      "id": "",
+      "v": "Worden de totale kosten ook twee keer zo hoog? Leg uit waarom niet, met de woorden vaste kosten en variabele kosten.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 2,
+        "label": "Uitleg",
+        "ph": "Typ hier je antwoord",
+        "model": "Nee. De variabele kosten worden ongeveer twee keer zo hoog, want er is meer materiaal nodig. De vaste kosten, zoals de huur, blijven gelijk. Daarom worden de totale kosten minder dan twee keer zo hoog.",
+        "g": [
+         {
+          "t": "nee, de vaste kosten blijven gelijk",
+          "p": 1
+         },
+         {
+          "t": "alleen de variabele kosten stijgen mee met de productie",
+          "p": 1
+         }
+        ],
+        "v": "Een fabriek maakt deze maand twee keer zoveel stoelen als vorige maand. Worden de totale kosten ook twee keer zo hoog? Leg uit waarom niet, met de woorden vaste kosten en variabele kosten.",
+        "h": [],
+        "nr": "kosten-3-01-1"
+       }
+      ],
+      "uitw": [
+       "Nee. De variabele kosten worden ongeveer twee keer zo hoog, want er is meer materiaal nodig. De vaste kosten, zoals de huur, blijven gelijk. Daarom worden de totale kosten minder dan twee keer zo hoog."
+      ]
+     }
+    ],
+    "ond": "kosten"
+   },
+   {
+    "nr": 13,
+    "titel": "Winst per stuk",
+    "tekst": "Een bedrijf maakt en verkoopt in een maand 450 tassen voor €33,40 per stuk. De vaste kosten zijn €8.000 en de variabele kosten €6,60 per stuk.",
+    "p": 2,
+    "delen": [
+     {
+      "id": "a",
+      "v": "Bereken de kostprijs per stuk. Rond af op 2 decimalen.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: kostprijs",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Een bedrijf maakt en verkoopt in een maand 450 tassen voor €33,40 per stuk. De vaste kosten zijn €8.000 en de variabele kosten €6,60 per stuk. Bereken de kostprijs per stuk. Rond af op 2 decimalen. Schrijf de berekening en het antwoord op.",
+        "model": "(€8.000 + (450 × €6,60)) : 450 = €24,38",
+        "g": [
+         {
+          "t": "het juiste antwoord: €24,38 (een paar cent verschil door afronden is ook goed), met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "kostprijs-3-04-1"
+       }
+      ],
+      "uitw": [
+       "(€8.000 + (450 × €6,60)) : 450 = €24,38"
+      ]
+     },
+     {
+      "id": "b",
+      "v": "Bereken de winst op alle tassen samen. Rond af op 2 decimalen.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: winst",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Een bedrijf maakt en verkoopt in een maand 450 tassen voor €33,40 per stuk. De vaste kosten zijn €8.000 en de variabele kosten €6,60 per stuk. Bereken de winst op alle tassen samen. Rond af op 2 decimalen. Schrijf de berekening en het antwoord op.",
+        "model": "Winst per stuk: €33,40 − €24,38 = €9,02 €9,02 × 450 = €4.059,00",
+        "g": [
+         {
+          "t": "het juiste antwoord: €4.059,00 (een paar cent verschil door afronden is ook goed), met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "kostprijs-3-04-2"
+       }
+      ],
+      "uitw": [
+       "Winst per stuk: €33,40 − €24,38 = €9,02",
+       "€9,02 × 450 = €4.059,00"
+      ]
+     }
+    ],
+    "ond": "kostprijs"
+   },
+   {
+    "nr": 14,
+    "titel": "Hoe druk is de fabriek?",
+    "tekst": "Een fabriek kan per week 8.000 scooters maken. Deze week zijn er 8.300 scooters besteld.",
+    "p": 2,
+    "delen": [
+     {
+      "id": "a",
+      "v": "Bereken hoeveel procent van de productiecapaciteit nodig is. Rond af op 1 decimaal.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: bezetting",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Een fabriek kan per week 8.000 scooters maken. Deze week zijn er 8.300 scooters besteld. Bereken hoeveel procent van de productiecapaciteit nodig is. Rond af op 1 decimaal. Schrijf de berekening en het antwoord op.",
+        "model": "(deel : geheel) × 100 (8.300 : 8.000) × 100 = 103,8%",
+        "g": [
+         {
+          "t": "het juiste antwoord: 103,8%, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "capaciteit-3-02-1"
+       }
+      ],
+      "uitw": [
+       "(deel : geheel) × 100",
+       "(8.300 : 8.000) × 100 = 103,8%"
+      ]
+     },
+     {
+      "id": "b",
+      "v": "Is er onderbezetting of overbezetting?",
+      "velden": [
+       {
+        "type": "keuze",
+        "opties": [
+         "Onderbezetting",
+         "Overbezetting"
+        ],
+        "j": 1,
+        "p": 1,
+        "label": "Er is"
+       }
+      ],
+      "uitw": [
+       "Meer dan 100%: de vraag is groter dan wat de fabriek kan maken. Overbezetting."
+      ]
+     }
+    ],
+    "ond": "capaciteit"
+   },
+   {
+    "nr": 15,
+    "titel": "Waarom daalt de kostprijs?",
+    "tekst": "Een broodfabriek krijgt een nieuwe machine. Met hetzelfde aantal werknemers maakt de fabriek nu meer broodjes per dag.",
+    "p": 2,
+    "delen": [
+     {
+      "id": "",
+      "v": "Leg uit waarom de kostprijs per broodje daalt als de arbeidsproductiviteit stijgt.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 2,
+        "label": "Uitleg",
+        "ph": "Typ hier je antwoord",
+        "model": "Dezelfde werknemers maken meer broodjes. De loonkosten worden dan over meer broodjes verdeeld. Daardoor daalt de kostprijs per broodje.",
+        "g": [
+         {
+          "t": "dezelfde werknemers maken meer broodjes",
+          "p": 1
+         },
+         {
+          "t": "de loonkosten worden over meer broodjes verdeeld, dus de kostprijs daalt",
+          "p": 1
+         }
+        ],
+        "v": "Een broodfabriek krijgt een nieuwe machine. Met hetzelfde aantal werknemers maakt de fabriek nu meer broodjes per dag. Leg uit waarom de kostprijs per broodje daalt als de arbeidsproductiviteit stijgt.",
+        "h": [],
+        "nr": "product-3-01-1"
+       }
+      ],
+      "uitw": [
+       "Dezelfde werknemers maken meer broodjes. De loonkosten worden dan over meer broodjes verdeeld. Daardoor daalt de kostprijs per broodje."
+      ]
+     }
+    ],
+    "ond": "product"
+   },
+   {
+    "nr": 16,
+    "titel": "Een nieuw distributiecentrum",
+    "tekst": "Aan de rand van een dorp komt een groot distributiecentrum van een webwinkel. Er komen 300 banen bij. Elke dag rijden er 150 vrachtwagens af en aan.",
+    "p": 3,
+    "delen": [
+     {
+      "id": "",
+      "v": "Noem een maatschappelijke opbrengst en een maatschappelijke kost van het distributiecentrum. Noem ook een manier waarop het bedrijf maatschappelijk verantwoord kan ondernemen.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 3,
+        "label": "Opbrengst, kost en mvo",
+        "ph": "Typ hier je antwoord",
+        "model": "Opbrengst: er komen 300 banen bij. Kost: veel vrachtwagens, dus lawaai en luchtvervuiling. Mvo: bijvoorbeeld elektrische vrachtwagens gebruiken of minder verpakking.",
+        "g": [
+         {
+          "t": "opbrengst: werkgelegenheid (300 banen)",
+          "p": 1
+         },
+         {
+          "t": "kost: bijvoorbeeld lawaai of luchtvervuiling door de vrachtwagens",
+          "p": 1
+         },
+         {
+          "t": "mvo: een passende maatregel voor mens of milieu, zoals elektrische vrachtwagens of minder verpakking",
+          "p": 1
+         }
+        ],
+        "v": "Aan de rand van een dorp komt een groot distributiecentrum van een webwinkel. Er komen 300 banen bij. Elke dag rijden er 150 vrachtwagens af en aan. Noem een maatschappelijke opbrengst en een maatschappelijke kost van het distributiecentrum. Noem ook een manier waarop het bedrijf maatschappelijk verantwoord kan ondernemen.",
+        "h": [],
+        "nr": "maatsch-3-01-1"
+       }
+      ],
+      "uitw": [
+       "Opbrengst: er komen 300 banen bij. Kost: veel vrachtwagens, dus lawaai en luchtvervuiling. Mvo: bijvoorbeeld elektrische vrachtwagens gebruiken of minder verpakking."
+      ]
+     }
+    ],
+    "ond": "maatsch"
+   }
   ]
  },
  "toetsen": {
+  "t2": {
+   "n": 2,
+   "t": "1-ster oefentoets · Basis",
+   "sub": "1 ster · alle onderwerpen van hoofdstuk 6",
+   "ster": 1,
+   "min": 60,
+   "mc": "mc_s1",
+   "open": null,
+   "rek": "rek_s1"
+  },
+  "t3": {
+   "n": 3,
+   "t": "2-ster oefentoets · Toepassen",
+   "sub": "2 sterren · alle onderwerpen van hoofdstuk 6",
+   "ster": 2,
+   "min": 65,
+   "mc": "mc_s2",
+   "open": null,
+   "rek": "rek_s2"
+  },
+  "t4": {
+   "n": 4,
+   "t": "3-ster oefentoets · Uitdaging",
+   "sub": "3 sterren · alle onderwerpen van hoofdstuk 6",
+   "ster": 3,
+   "min": 65,
+   "mc": "mc_s3",
+   "open": null,
+   "rek": "rek_s3"
+  },
   "t1": {
    "n": 1,
    "t": "oefentoets A",
@@ -882,9 +3500,111 @@
  },
  "VERS": [
   {
+   "n": 2,
+   "min": 60,
+   "pts": 32
+  },
+  {
+   "n": 3,
+   "min": 65,
+   "pts": 49
+  },
+  {
+   "n": 4,
+   "min": 65,
+   "pts": 40
+  },
+  {
    "n": 1,
    "min": 60,
    "pts": 52
   }
- ]
+ ],
+ "onderwerpen": {
+  "factoren": {
+   "t": "Productiefactoren en hun beloning",
+   "par": "6.1",
+   "tip": "Natuur: pacht. Arbeid: loon. Kapitaal: huur of rente. Ondernemerschap: winst."
+  },
+  "kolom": {
+   "t": "De bedrijfskolom",
+   "par": "6.1",
+   "tip": "Alle bedrijven na elkaar die een product maken, van grondstof tot eindproduct."
+  },
+  "toegev": {
+   "t": "Toegevoegde waarde berekenen",
+   "par": "6.1",
+   "tip": "Toegevoegde waarde = verkoopwaarde − inkoopwaarde."
+  },
+  "intensief": {
+   "t": "Arbeids- en kapitaalintensief",
+   "par": "6.1",
+   "tip": "Arbeidsintensief: vooral mensen. Kapitaalintensief: vooral machines, minder arbeidskosten, lagere kostprijs."
+  },
+  "afschr": {
+   "t": "Afschrijving berekenen",
+   "par": "6.1",
+   "tip": "Afschrijving per jaar = (aanschafprijs − restwaarde) : aantal gebruiksjaren."
+  },
+  "omzet": {
+   "t": "Afzet, omzet en brutowinst",
+   "par": "6.2",
+   "tip": "Omzet = afzet × verkoopprijs. Inkoopwaarde = afzet × inkoopprijs. Brutowinst = omzet − inkoopwaarde."
+  },
+  "nettores": {
+   "t": "Bedrijfskosten en nettoresultaat",
+   "par": "6.2",
+   "tip": "Nettoresultaat = brutowinst − bedrijfskosten. Negatief: verlies."
+  },
+  "opslag": {
+   "t": "Brutowinstopslag en verkoopprijs",
+   "par": "6.2",
+   "tip": "Verkoopprijs = inkoopprijs + ((opslagpercentage : 100) × inkoopprijs)."
+  },
+  "btw": {
+   "t": "Btw en consumentenprijs",
+   "par": "6.2",
+   "tip": "Consumentenprijs = verkoopprijs + ((btw-percentage : 100) × verkoopprijs). Btw is 21% of 9%."
+  },
+  "markt": {
+   "t": "Concrete en abstracte markt",
+   "par": "6.3",
+   "tip": "Concreet: een plek die je kunt zien. Abstract: alle vraag en aanbod van een product bij elkaar."
+  },
+  "prijs": {
+   "t": "Vraag, aanbod en de evenwichtsprijs",
+   "par": "6.3",
+   "tip": "Meer vraag of minder aanbod: de prijs stijgt. Evenwichtsprijs: vraag en aanbod even groot."
+  },
+  "aandeel": {
+   "t": "Marktaandeel berekenen",
+   "par": "6.3",
+   "tip": "Marktaandeel = (afzet van het bedrijf : totale afzet) × 100."
+  },
+  "kosten": {
+   "t": "Vaste en variabele kosten",
+   "par": "6.4",
+   "tip": "Vaste kosten blijven gelijk, zoals huur. Variabele kosten stijgen als je meer maakt, zoals grondstoffen."
+  },
+  "kostprijs": {
+   "t": "Kostprijs berekenen",
+   "par": "6.4",
+   "tip": "Kostprijs = (vaste kosten + variabele kosten) : productie."
+  },
+  "capaciteit": {
+   "t": "Productiecapaciteit en bezetting",
+   "par": "6.4",
+   "tip": "Capaciteit: wat je maximaal kunt maken. Onderbezetting: minder maken dan je kunt. Overbezetting: meer vraag dan je kunt maken."
+  },
+  "product": {
+   "t": "Arbeidsproductiviteit",
+   "par": "6.4",
+   "tip": "Arbeidsproductiviteit = productie : aantal werknemers. Hoger door scholing, mechanisatie, arbeidsverdeling en prestatieloon."
+  },
+  "maatsch": {
+   "t": "Maatschappelijke kosten en mvo",
+   "par": "6.4",
+   "tip": "Maatschappelijke kosten: nadelen voor de samenleving. Opbrengsten: voordelen, zoals banen. Mvo: oog voor mens en milieu."
+  }
+ }
 }

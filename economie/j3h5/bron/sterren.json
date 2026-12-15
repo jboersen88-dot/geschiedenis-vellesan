@@ -1,0 +1,2860 @@
+{
+"1": [
+{
+"id": "motief-1-02",
+"ond": "motief",
+"s": 1,
+"soort": "mc",
+"v": "Welk werk is geschoold werk?",
+"o": [
+"Elektricien",
+"Vakken vullen",
+"Folders bezorgen",
+"Glazen ophalen"
+],
+"j": 0,
+"u": "Voor geschoold werk heb je een beroepsopleiding nodig. Een elektricien heeft een opleiding gedaan.",
+"h": "b8b4957c",
+"tk": 1
+},
+{
+"id": "cao-1-03",
+"ond": "cao",
+"s": 1,
+"soort": "gf",
+"titel": "Goed of fout?",
+"tekst": "",
+"delen": [
+{
+"id": "",
+"v": "Goed of fout?",
+"velden": [
+{
+"type": "keuze",
+"opties": [
+"Goed",
+"Fout"
+],
+"j": 0,
+"p": 1,
+"label": "Een cao geldt voor iedereen in een bedrijfstak."
+},
+{
+"type": "keuze",
+"opties": [
+"Goed",
+"Fout"
+],
+"j": 1,
+"p": 1,
+"label": "Een vakbond komt op voor de werkgevers."
+},
+{
+"type": "keuze",
+"opties": [
+"Goed",
+"Fout"
+],
+"j": 0,
+"p": 1,
+"label": "In een cao staan afspraken over loon en werk."
+}
+],
+"uitw": [
+"Een cao: afspraken over loon en werk voor iedereen in een bedrijfstak.",
+"De vakbond komt op voor de werknemers."
+]
+}
+],
+"p": 3,
+"h": "48fde752",
+"tk": 1
+},
+{
+"id": "netto-1-04",
+"ond": "netto",
+"s": 1,
+"soort": "reken",
+"titel": "Het nettoloon van Umut",
+"tekst": "Umut werkt als verkoper. Het brutoloon is €2.030 per maand. De werkgever houdt €507,50 loonbelasting in en €162,40 premies.",
+"delen": [
+{
+"id": "a",
+"v": "Bereken hoeveel er in totaal wordt ingehouden.",
+"velden": [
+{
+"type": "open",
+"p": 1,
+"label": "Berekening en antwoord: inhoudingen",
+"ph": "Schrijf je berekening en je antwoord",
+"v": "Umut werkt als verkoper. Het brutoloon is €2.030 per maand. De werkgever houdt €507,50 loonbelasting in en €162,40 premies. Bereken hoeveel er in totaal wordt ingehouden. Schrijf de berekening en het antwoord op.",
+"model": "€507,50 + €162,40 = €669,90",
+"g": [
+{
+"t": "het juiste antwoord: €669,90, met een berekening",
+"p": 1
+}
+],
+"h": [],
+"een": 1,
+"nr": "netto-1-04-1"
+}
+],
+"uitw": [
+"€507,50 + €162,40 = €669,90"
+]
+},
+{
+"id": "b",
+"v": "Bereken het nettoloon per maand.",
+"velden": [
+{
+"type": "open",
+"p": 1,
+"label": "Berekening en antwoord: nettoloon",
+"ph": "Schrijf je berekening en je antwoord",
+"v": "Umut werkt als verkoper. Het brutoloon is €2.030 per maand. De werkgever houdt €507,50 loonbelasting in en €162,40 premies. Bereken het nettoloon per maand. Schrijf de berekening en het antwoord op.",
+"model": "Nettoloon = brutoloon − (loonbelasting + premies) €2.030,00 − €669,90 = €1.360,10",
+"g": [
+{
+"t": "het juiste antwoord: €1.360,10, met een berekening",
+"p": 1
+}
+],
+"h": [],
+"een": 1,
+"nr": "netto-1-04-2"
+}
+],
+"uitw": [
+"Nettoloon = brutoloon − (loonbelasting + premies)",
+"€2.030,00 − €669,90 = €1.360,10"
+]
+}
+],
+"p": 2,
+"h": "6ac7a860",
+"tk": 1
+},
+{
+"id": "wgz-1-03",
+"ond": "wgz",
+"s": 1,
+"soort": "indeel",
+"titel": "Wit, grijs of zwart?",
+"tekst": "",
+"delen": [
+{
+"id": "",
+"v": "Kies bij elke situatie: wit werk, grijs werk of zwart werk.",
+"velden": [
+{
+"type": "keuze",
+"opties": [
+"Wit werk",
+"Grijs werk",
+"Zwart werk"
+],
+"j": 0,
+"p": 1,
+"label": "Je werkt met een contract bij de bakker."
+},
+{
+"type": "keuze",
+"opties": [
+"Wit werk",
+"Grijs werk",
+"Zwart werk"
+],
+"j": 1,
+"p": 1,
+"label": "Je helpt thuis met de afwas."
+},
+{
+"type": "keuze",
+"opties": [
+"Wit werk",
+"Grijs werk",
+"Zwart werk"
+],
+"j": 2,
+"p": 1,
+"label": "Een schilder krijgt €300 contant en geeft het niet op."
+},
+{
+"type": "keuze",
+"opties": [
+"Wit werk",
+"Grijs werk",
+"Zwart werk"
+],
+"j": 1,
+"p": 1,
+"label": "Je bent vrijwilliger bij de dierenopvang."
+},
+{
+"type": "keuze",
+"opties": [
+"Wit werk",
+"Grijs werk",
+"Zwart werk"
+],
+"j": 0,
+"p": 1,
+"label": "Een verkoper krijgt elke maand loon met een loonstrook."
+}
+],
+"uitw": [
+"Wit: betaald en geregistreerd.",
+"Grijs: onbetaald, mag wel.",
+"Zwart: betaald zonder belasting en premies, verboden."
+]
+}
+],
+"p": 5,
+"h": "b79e7ee5",
+"tk": 1
+},
+{
+"id": "omreken-1-01",
+"ond": "omreken",
+"s": 1,
+"soort": "reken",
+"titel": "Het weekloon van Lieke",
+"tekst": "Lieke verdient €2.866,00 per maand.",
+"delen": [
+{
+"id": "a",
+"v": "Bereken het jaarloon.",
+"velden": [
+{
+"type": "open",
+"p": 1,
+"label": "Berekening en antwoord: jaarloon",
+"ph": "Schrijf je berekening en je antwoord",
+"v": "Lieke verdient €2.866,00 per maand. Bereken het jaarloon. Schrijf de berekening en het antwoord op.",
+"model": "Jaarloon = maandloon × 12 = €2.866,00 × 12 = €34.392,00",
+"g": [
+{
+"t": "het juiste antwoord: €34.392,00, met een berekening",
+"p": 1
+}
+],
+"h": [],
+"een": 1,
+"nr": "omreken-1-01-1"
+}
+],
+"uitw": [
+"Jaarloon = maandloon × 12 = €2.866,00 × 12 = €34.392,00"
+]
+},
+{
+"id": "b",
+"v": "Bereken het weekloon. Rond af op 2 decimalen.",
+"velden": [
+{
+"type": "open",
+"p": 1,
+"label": "Berekening en antwoord: weekloon",
+"ph": "Schrijf je berekening en je antwoord",
+"v": "Lieke verdient €2.866,00 per maand. Bereken het weekloon. Rond af op 2 decimalen. Schrijf de berekening en het antwoord op.",
+"model": "Weekloon = (maandloon × 12) : 52 €34.392,00 : 52 = €661,38",
+"g": [
+{
+"t": "het juiste antwoord: €661,38, met een berekening",
+"p": 1
+}
+],
+"h": [],
+"een": 1,
+"nr": "omreken-1-01-2"
+}
+],
+"uitw": [
+"Weekloon = (maandloon × 12) : 52",
+"€34.392,00 : 52 = €661,38"
+]
+}
+],
+"p": 2,
+"h": "a6d4bdce",
+"tk": 1
+},
+{
+"id": "deeltijd-1-08",
+"ond": "deeltijd",
+"s": 1,
+"soort": "gf",
+"titel": "Goed of fout?",
+"tekst": "",
+"delen": [
+{
+"id": "",
+"v": "Goed of fout?",
+"velden": [
+{
+"type": "keuze",
+"opties": [
+"Goed",
+"Fout"
+],
+"j": 0,
+"p": 1,
+"label": "Het minimumloon beschermt werknemers tegen een veel te laag loon."
+},
+{
+"type": "keuze",
+"opties": [
+"Goed",
+"Fout"
+],
+"j": 1,
+"p": 1,
+"label": "Een werknemer van 17 krijgt minstens het volledige minimumloon."
+},
+{
+"type": "keuze",
+"opties": [
+"Goed",
+"Fout"
+],
+"j": 0,
+"p": 1,
+"label": "Werk je minder uren, dan krijg je ook minder loon."
+}
+],
+"uitw": [
+"Vanaf 21 jaar krijg je minstens het minimumloon. Jonger: het lagere minimumjeugdloon.",
+"Bij deeltijd krijg je loon voor de uren die je werkt."
+]
+}
+],
+"p": 3,
+"h": "475d02f9",
+"tk": 1
+},
+{
+"id": "sectoren-1-01",
+"ond": "sectoren",
+"s": 1,
+"soort": "mc",
+"v": "Welk bedrijf hoort bij de primaire sector?",
+"o": [
+"Een melkveehouder",
+"Een meubelfabriek",
+"Een kledingwinkel",
+"Een basisschool"
+],
+"j": 0,
+"u": "De primaire sector: landbouw, visserij en het winnen van delfstoffen.",
+"h": "3d777ff3",
+"tk": 1
+},
+{
+"id": "verdeling-1-03",
+"ond": "verdeling",
+"s": 1,
+"soort": "indeel",
+"titel": "Leidinggevend of uitvoerend?",
+"tekst": "",
+"delen": [
+{
+"id": "",
+"v": "Kies bij elk beroep: leidinggevend werk of uitvoerend werk.",
+"velden": [
+{
+"type": "keuze",
+"opties": [
+"Leidinggevend werk",
+"Uitvoerend werk"
+],
+"j": 0,
+"p": 1,
+"label": "Directeur van een school"
+},
+{
+"type": "keuze",
+"opties": [
+"Leidinggevend werk",
+"Uitvoerend werk"
+],
+"j": 1,
+"p": 1,
+"label": "Monteur in een garage"
+},
+{
+"type": "keuze",
+"opties": [
+"Leidinggevend werk",
+"Uitvoerend werk"
+],
+"j": 0,
+"p": 1,
+"label": "Teamleider in een supermarkt"
+},
+{
+"type": "keuze",
+"opties": [
+"Leidinggevend werk",
+"Uitvoerend werk"
+],
+"j": 1,
+"p": 1,
+"label": "Buschauffeur"
+},
+{
+"type": "keuze",
+"opties": [
+"Leidinggevend werk",
+"Uitvoerend werk"
+],
+"j": 1,
+"p": 1,
+"label": "Postbezorger"
+}
+],
+"uitw": [
+"Leidinggevend: je bepaalt wat anderen doen.",
+"Uitvoerend: je doet het werk dat een ander heeft verdeeld."
+]
+}
+],
+"p": 5,
+"h": "5bcdc8b0",
+"tk": 1
+},
+{
+"id": "zelfst-1-01",
+"ond": "zelfst",
+"s": 1,
+"soort": "mc",
+"v": "Wat is een zzp'er?",
+"o": [
+"Een zelfstandige zonder personeel",
+"Een werknemer met een vast contract",
+"Een leidinggevende in een fabriek",
+"Een zelfstandige met veel personeel"
+],
+"j": 0,
+"u": "Zzp'er betekent zelfstandige zonder personeel.",
+"h": "adc59dad",
+"tk": 1
+},
+{
+"id": "vormen-1-03",
+"ond": "vormen",
+"s": 1,
+"soort": "indeel",
+"titel": "Welke ondernemingsvorm?",
+"tekst": "",
+"delen": [
+{
+"id": "",
+"v": "Kies bij elke beschrijving de juiste ondernemingsvorm.",
+"velden": [
+{
+"type": "keuze",
+"opties": [
+"Eenmanszaak",
+"Vof",
+"Bv",
+"Nv"
+],
+"j": 0,
+"p": 1,
+"label": "Eén eigenaar, die met privégeld aansprakelijk is."
+},
+{
+"type": "keuze",
+"opties": [
+"Eenmanszaak",
+"Vof",
+"Bv",
+"Nv"
+],
+"j": 1,
+"p": 1,
+"label": "Twee of meer vennoten, die met privégeld aansprakelijk zijn."
+},
+{
+"type": "keuze",
+"opties": [
+"Eenmanszaak",
+"Vof",
+"Bv",
+"Nv"
+],
+"j": 2,
+"p": 1,
+"label": "Aandeelhouders, de aandelen zijn niet vrij te koop."
+},
+{
+"type": "keuze",
+"opties": [
+"Eenmanszaak",
+"Vof",
+"Bv",
+"Nv"
+],
+"j": 3,
+"p": 1,
+"label": "Iedereen kan aandelen kopen op de beurs."
+},
+{
+"type": "keuze",
+"opties": [
+"Eenmanszaak",
+"Vof",
+"Bv",
+"Nv"
+],
+"j": 0,
+"p": 1,
+"label": "Een kapper zonder compagnon met een eigen zaak."
+}
+],
+"uitw": [
+"Eenmanszaak: één eigenaar.",
+"Vof: twee of meer vennoten.",
+"Bv: aandelen niet vrij te koop.",
+"Nv: aandelen op de beurs."
+]
+}
+],
+"p": 5,
+"h": "417f3963",
+"tk": 1
+},
+{
+"id": "arbmarkt-1-01",
+"ond": "arbmarkt",
+"s": 1,
+"soort": "mc",
+"v": "Wie zorgen voor de vraag naar arbeid?",
+"o": [
+"De werkgevers",
+"De werknemers",
+"De vakbonden",
+"Het UWV"
+],
+"j": 0,
+"u": "Werkgevers, zoals bedrijven en de overheid, hebben mensen nodig. Zij vragen arbeid.",
+"h": "3b8aacf9",
+"tk": 1
+},
+{
+"id": "bbev-1-02",
+"ond": "bbev",
+"s": 1,
+"soort": "indeel",
+"titel": "Hoort hij of zij erbij?",
+"tekst": "",
+"delen": [
+{
+"id": "",
+"v": "Kies bij elke persoon of die bij de beroepsbevolking hoort.",
+"velden": [
+{
+"type": "keuze",
+"opties": [
+"Hoort bij de beroepsbevolking",
+"Hoort er niet bij"
+],
+"j": 0,
+"p": 1,
+"label": "Kai (16) heeft een bijbaan bij de bakker."
+},
+{
+"type": "keuze",
+"opties": [
+"Hoort bij de beroepsbevolking",
+"Hoort er niet bij"
+],
+"j": 0,
+"p": 1,
+"label": "Maud (45) werkt als lerares."
+},
+{
+"type": "keuze",
+"opties": [
+"Hoort bij de beroepsbevolking",
+"Hoort er niet bij"
+],
+"j": 1,
+"p": 1,
+"label": "Opa Henk (75) is met pensioen."
+},
+{
+"type": "keuze",
+"opties": [
+"Hoort bij de beroepsbevolking",
+"Hoort er niet bij"
+],
+"j": 1,
+"p": 1,
+"label": "Isa (13) gaat naar school en zoekt geen werk."
+},
+{
+"type": "keuze",
+"opties": [
+"Hoort bij de beroepsbevolking",
+"Hoort er niet bij"
+],
+"j": 0,
+"p": 1,
+"label": "Wout (38) is werkloos en solliciteert elke week."
+}
+],
+"uitw": [
+"Erbij: 15 jaar tot de pensioenleeftijd, en je werkt of zoekt werk.",
+"Niet: jonger dan 15, met pensioen, of je werkt niet en zoekt geen werk."
+]
+}
+],
+"p": 5,
+"h": "b2371412",
+"tk": 1
+},
+{
+"id": "gelijk-1-01",
+"ond": "gelijk",
+"s": 1,
+"soort": "mc",
+"v": "Wat verbiedt de Algemene wet gelijke behandeling?",
+"o": [
+"Onderscheid maken, zoals op afkomst",
+"Werken zonder een geldig contract",
+"Werken als je jonger bent dan 15",
+"Een loon dat lager is dan in de cao"
+],
+"j": 0,
+"u": "De wet verbiedt onderscheid maken, bijvoorbeeld op geslacht, afkomst of leeftijd.",
+"h": "b1632f48",
+"tk": 1
+},
+{
+"id": "flex-1-01",
+"ond": "flex",
+"s": 1,
+"soort": "mc",
+"v": "Wat is een flexibele baan?",
+"o": [
+"Een baan zonder vaste uren of vast contract",
+"Een baan met een vast contract en vaste uren",
+"Een baan bij de overheid met pensioen",
+"Een eigen bedrijf zonder personeel"
+],
+"j": 0,
+"u": "Bij een flexibele baan heb je geen vast contract of geen vaste uren.",
+"h": "a21a5d04",
+"tk": 1
+},
+{
+"id": "part-1-01",
+"ond": "part",
+"s": 1,
+"soort": "reken",
+"titel": "Arbeidsparticipatie in een gemeente",
+"tekst": "In een gemeente wonen 52.000 mensen van 15 jaar tot de pensioenleeftijd. De beroepsbevolking is 39.500 mensen.",
+"delen": [
+{
+"id": "",
+"v": "Bereken de arbeidsparticipatie. Rond af op 1 decimaal.",
+"velden": [
+{
+"type": "open",
+"p": 1,
+"label": "Berekening en antwoord: arbeidsparticipatie",
+"ph": "Schrijf je berekening en je antwoord",
+"v": "In een gemeente wonen 52.000 mensen van 15 jaar tot de pensioenleeftijd. De beroepsbevolking is 39.500 mensen. Bereken de arbeidsparticipatie. Rond af op 1 decimaal. Schrijf de berekening en het antwoord op.",
+"model": "Arbeidsparticipatie = (beroepsbevolking : bevolking van 15 jaar tot pensioenleeftijd) × 100 (39.500 : 52.000) × 100 = 76,0%",
+"g": [
+{
+"t": "het juiste antwoord: 76,0%, met een berekening",
+"p": 1
+}
+],
+"h": [],
+"een": 1,
+"nr": "part-1-01-1"
+}
+],
+"uitw": [
+"Arbeidsparticipatie = (beroepsbevolking : bevolking van 15 jaar tot pensioenleeftijd) × 100",
+"(39.500 : 52.000) × 100 = 76,0%"
+]
+}
+],
+"p": 1,
+"h": "63b88273",
+"tk": 1
+},
+{
+"id": "werkloos-1-03",
+"ond": "werkloos",
+"s": 1,
+"soort": "gf",
+"titel": "Goed of fout?",
+"tekst": "",
+"delen": [
+{
+"id": "",
+"v": "Goed of fout?",
+"velden": [
+{
+"type": "keuze",
+"opties": [
+"Goed",
+"Fout"
+],
+"j": 0,
+"p": 1,
+"label": "Bij werkloosheid is het aanbod van arbeid groter dan de vraag."
+},
+{
+"type": "keuze",
+"opties": [
+"Goed",
+"Fout"
+],
+"j": 1,
+"p": 1,
+"label": "Een WW-uitkering krijg je je hele leven."
+},
+{
+"type": "keuze",
+"opties": [
+"Goed",
+"Fout"
+],
+"j": 0,
+"p": 1,
+"label": "Het UWV is een instelling van de overheid."
+}
+],
+"uitw": [
+"Werkloosheid: niet iedereen die wil werken, heeft werk. Het aanbod is groter dan de vraag.",
+"De WW is tijdelijk."
+]
+}
+],
+"p": 3,
+"h": "b595589d",
+"tk": 1
+},
+{
+"id": "soorten-1-01",
+"ond": "soorten",
+"s": 1,
+"soort": "mc",
+"v": "Een strandtent is in de winter dicht. De medewerkers hebben dan geen werk. Welke soort werkloosheid is dit?",
+"o": [
+"Seizoenswerkloosheid",
+"Frictiewerkloosheid",
+"Structurele werkloosheid",
+"Regionale werkloosheid"
+],
+"j": 0,
+"u": "Het werk kan maar in een deel van het jaar: seizoenswerkloosheid.",
+"h": "5da19953",
+"tk": 1
+},
+{
+"id": "wloos-1-05",
+"ond": "wloos",
+"s": 1,
+"soort": "reken",
+"titel": "Werkloosheid in procenten",
+"tekst": "De beroepsbevolking van een provincie is 354.000 mensen. Daarvan zijn 29.700 mensen werkloos.",
+"delen": [
+{
+"id": "",
+"v": "Bereken het werkloosheidspercentage. Rond af op 1 decimaal.",
+"velden": [
+{
+"type": "open",
+"p": 1,
+"label": "Berekening en antwoord: werkloosheid",
+"ph": "Schrijf je berekening en je antwoord",
+"v": "De beroepsbevolking van een provincie is 354.000 mensen. Daarvan zijn 29.700 mensen werkloos. Bereken het werkloosheidspercentage. Rond af op 1 decimaal. Schrijf de berekening en het antwoord op.",
+"model": "Werkloosheid = (werklozen : beroepsbevolking) × 100 (29.700 : 354.000) × 100 = 8,4%",
+"g": [
+{
+"t": "het juiste antwoord: 8,4%, met een berekening",
+"p": 1
+}
+],
+"h": [],
+"een": 1,
+"nr": "wloos-1-05-1"
+}
+],
+"uitw": [
+"Werkloosheid = (werklozen : beroepsbevolking) × 100",
+"(29.700 : 354.000) × 100 = 8,4%"
+]
+}
+],
+"p": 1,
+"h": "8d801eef",
+"tk": 1
+},
+{
+"id": "ww-1-04",
+"ond": "ww",
+"s": 1,
+"soort": "reken",
+"titel": "De WW-uitkering van Rosa",
+"tekst": "Rosa wordt werkloos. Het laatste loon was €2.880,10 per maand. De WW-uitkering is de eerste twee maanden 75% van het laatste loon. Daarna is het 70%.",
+"delen": [
+{
+"id": "",
+"v": "Bereken de uitkering in de eerste maand.",
+"velden": [
+{
+"type": "open",
+"p": 1,
+"label": "Berekening en antwoord: uitkering eerste maand",
+"ph": "Schrijf je berekening en je antwoord",
+"v": "Rosa wordt werkloos. Het laatste loon was €2.880,10 per maand. De WW-uitkering is de eerste twee maanden 75% van het laatste loon. Daarna is het 70%. Bereken de uitkering in de eerste maand. Schrijf de berekening en het antwoord op.",
+"model": "Uitkering = (percentage : 100) × laatste loon (75 : 100) × 2.880,10 = €2.160,08",
+"g": [
+{
+"t": "het juiste antwoord: €2.160,08, met een berekening",
+"p": 1
+}
+],
+"h": [],
+"een": 1,
+"nr": "ww-1-04-1"
+}
+],
+"uitw": [
+"Uitkering = (percentage : 100) × laatste loon",
+"(75 : 100) × 2.880,10 = €2.160,08"
+]
+}
+],
+"p": 1,
+"h": "061d9411",
+"tk": 1
+}
+],
+"2": [
+{
+"id": "motief-2-01",
+"ond": "motief",
+"s": 2,
+"soort": "indeel",
+"titel": "Geschoold of ongeschoold?",
+"tekst": "",
+"delen": [
+{
+"id": "",
+"v": "Kies bij elk beroep: geschoold werk of ongeschoold werk.",
+"velden": [
+{
+"type": "keuze",
+"opties": [
+"Geschoold werk",
+"Ongeschoold werk"
+],
+"j": 0,
+"p": 1,
+"label": "Tandarts"
+},
+{
+"type": "keuze",
+"opties": [
+"Geschoold werk",
+"Ongeschoold werk"
+],
+"j": 1,
+"p": 1,
+"label": "Folders rondbrengen"
+},
+{
+"type": "keuze",
+"opties": [
+"Geschoold werk",
+"Ongeschoold werk"
+],
+"j": 0,
+"p": 1,
+"label": "Loodgieter"
+},
+{
+"type": "keuze",
+"opties": [
+"Geschoold werk",
+"Ongeschoold werk"
+],
+"j": 1,
+"p": 1,
+"label": "Winkelwagentjes terugzetten"
+},
+{
+"type": "keuze",
+"opties": [
+"Geschoold werk",
+"Ongeschoold werk"
+],
+"j": 0,
+"p": 1,
+"label": "Leraar"
+},
+{
+"type": "keuze",
+"opties": [
+"Geschoold werk",
+"Ongeschoold werk"
+],
+"j": 1,
+"p": 1,
+"label": "Glazen ophalen in een café"
+}
+],
+"uitw": [
+"Voor geschoold werk heb je een beroepsopleiding nodig.",
+"Voor ongeschoold werk heb je geen opleiding nodig."
+]
+}
+],
+"p": 6,
+"h": "0ec705f9",
+"tk": 1
+},
+{
+"id": "cao-2-01",
+"ond": "cao",
+"s": 2,
+"soort": "mc",
+"v": "Er komt een nieuwe cao voor de zorg. Voor wie gelden de afspraken?",
+"o": [
+"Voor alle werknemers in de zorg",
+"Alleen voor leden van de vakbond",
+"Alleen voor werknemers met een opleiding",
+"Voor alle werknemers in Nederland"
+],
+"j": 0,
+"u": "Een cao geldt voor iedereen in een bedrijfstak, hier dus voor de hele zorg.",
+"h": "8efd491b",
+"tk": 1
+},
+{
+"id": "netto-2-02",
+"ond": "netto",
+"s": 2,
+"soort": "reken",
+"titel": "Inhoudingen in procenten",
+"tekst": "Pim verdient €2.160 bruto per maand. Aan loonbelasting en premies wordt samen 32,4% van het brutoloon ingehouden.",
+"delen": [
+{
+"id": "a",
+"v": "Bereken hoeveel euro er per maand wordt ingehouden.",
+"velden": [
+{
+"type": "open",
+"p": 1,
+"label": "Berekening en antwoord: inhoudingen",
+"ph": "Schrijf je berekening en je antwoord",
+"v": "Pim verdient €2.160 bruto per maand. Aan loonbelasting en premies wordt samen 32,4% van het brutoloon ingehouden. Bereken hoeveel euro er per maand wordt ingehouden. Schrijf de berekening en het antwoord op.",
+"model": "Inhoudingen = (percentage : 100) × brutoloon (32,4 : 100) × 2.160 = €699,84",
+"g": [
+{
+"t": "het juiste antwoord: €699,84, met een berekening",
+"p": 1
+}
+],
+"h": [],
+"een": 1,
+"nr": "netto-2-02-1"
+}
+],
+"uitw": [
+"Inhoudingen = (percentage : 100) × brutoloon",
+"(32,4 : 100) × 2.160 = €699,84"
+]
+},
+{
+"id": "b",
+"v": "Bereken het nettoloon per maand.",
+"velden": [
+{
+"type": "open",
+"p": 1,
+"label": "Berekening en antwoord: nettoloon",
+"ph": "Schrijf je berekening en je antwoord",
+"v": "Pim verdient €2.160 bruto per maand. Aan loonbelasting en premies wordt samen 32,4% van het brutoloon ingehouden. Bereken het nettoloon per maand. Schrijf de berekening en het antwoord op.",
+"model": "€2.160,00 − €699,84 = €1.460,16",
+"g": [
+{
+"t": "het juiste antwoord: €1.460,16, met een berekening",
+"p": 1
+}
+],
+"h": [],
+"een": 1,
+"nr": "netto-2-02-2"
+}
+],
+"uitw": [
+"€2.160,00 − €699,84 = €1.460,16"
+]
+}
+],
+"p": 2,
+"h": "7ea11287",
+"tk": 1
+},
+{
+"id": "wgz-2-01",
+"ond": "wgz",
+"s": 2,
+"soort": "indeel",
+"titel": "Werk in de buurt",
+"tekst": "",
+"delen": [
+{
+"id": "",
+"v": "Kies bij elke situatie: wit werk, grijs werk of zwart werk.",
+"velden": [
+{
+"type": "keuze",
+"opties": [
+"Wit werk",
+"Grijs werk",
+"Zwart werk"
+],
+"j": 1,
+"p": 1,
+"label": "Opa past elke woensdag op zijn kleinkinderen."
+},
+{
+"type": "keuze",
+"opties": [
+"Wit werk",
+"Grijs werk",
+"Zwart werk"
+],
+"j": 2,
+"p": 1,
+"label": "Een klusjesman bouwt een schuur en zegt: “Contant is goedkoper, dan geef ik het niet op.”"
+},
+{
+"type": "keuze",
+"opties": [
+"Wit werk",
+"Grijs werk",
+"Zwart werk"
+],
+"j": 0,
+"p": 1,
+"label": "Lieke heeft een bijbaan in de supermarkt en krijgt een loonstrook."
+},
+{
+"type": "keuze",
+"opties": [
+"Wit werk",
+"Grijs werk",
+"Zwart werk"
+],
+"j": 1,
+"p": 1,
+"label": "Een buurvrouw leest gratis voor in de bibliotheek."
+},
+{
+"type": "keuze",
+"opties": [
+"Wit werk",
+"Grijs werk",
+"Zwart werk"
+],
+"j": 2,
+"p": 1,
+"label": "Een kapper knipt thuis tegen betaling en verzwijgt dat voor de Belastingdienst."
+},
+{
+"type": "keuze",
+"opties": [
+"Wit werk",
+"Grijs werk",
+"Zwart werk"
+],
+"j": 0,
+"p": 1,
+"label": "Een timmerman in loondienst bouwt een keuken."
+}
+],
+"uitw": [
+"Wit: betaald en geregistreerd.",
+"Grijs: onbetaald, mag wel.",
+"Zwart: betaald, maar geen belasting en premies betaald. Dat is verboden."
+]
+}
+],
+"p": 6,
+"h": "eb0b0670",
+"tk": 1
+},
+{
+"id": "omreken-2-05",
+"ond": "omreken",
+"s": 2,
+"soort": "reken",
+"titel": "Het uurloon van Hira",
+"tekst": "Hira verdient €2.930,00 per maand en werkt 32 uur per week.",
+"delen": [
+{
+"id": "a",
+"v": "Bereken het weekloon. Rond af op 2 decimalen.",
+"velden": [
+{
+"type": "open",
+"p": 1,
+"label": "Berekening en antwoord: weekloon",
+"ph": "Schrijf je berekening en je antwoord",
+"v": "Hira verdient €2.930,00 per maand en werkt 32 uur per week. Bereken het weekloon. Rond af op 2 decimalen. Schrijf de berekening en het antwoord op.",
+"model": "(2.930,00 × 12) : 52 = €676,15",
+"g": [
+{
+"t": "het juiste antwoord: €676,15, met een berekening",
+"p": 1
+}
+],
+"h": [],
+"een": 1,
+"nr": "omreken-2-05-1"
+}
+],
+"uitw": [
+"(2.930,00 × 12) : 52 = €676,15"
+]
+},
+{
+"id": "b",
+"v": "Bereken het uurloon. Rond af op 2 decimalen.",
+"velden": [
+{
+"type": "open",
+"p": 1,
+"label": "Berekening en antwoord: uurloon",
+"ph": "Schrijf je berekening en je antwoord",
+"v": "Hira verdient €2.930,00 per maand en werkt 32 uur per week. Bereken het uurloon. Rond af op 2 decimalen. Schrijf de berekening en het antwoord op.",
+"model": "Uurloon = weekloon : aantal uren per week €676,15 : 32 = €21,13",
+"g": [
+{
+"t": "het juiste antwoord: €21,13 (een paar cent verschil door afronden is ook goed), met een berekening",
+"p": 1
+}
+],
+"h": [],
+"een": 1,
+"nr": "omreken-2-05-2"
+}
+],
+"uitw": [
+"Uurloon = weekloon : aantal uren per week",
+"€676,15 : 32 = €21,13"
+]
+}
+],
+"p": 2,
+"h": "83acc1c9",
+"tk": 1
+},
+{
+"id": "deeltijd-2-05",
+"ond": "deeltijd",
+"s": 2,
+"soort": "reken",
+"titel": "Meer uren werken",
+"tekst": "In een bedrijf is het loon voor een volle werkweek van 36 uur €2.187,70 per maand. Teun werkt daar 32 uur per week.",
+"delen": [
+{
+"id": "a",
+"v": "Bereken het loon van Teun per maand nu. Rond af op 2 decimalen.",
+"velden": [
+{
+"type": "open",
+"p": 1,
+"label": "Berekening en antwoord: loon nu",
+"ph": "Schrijf je berekening en je antwoord",
+"v": "In een bedrijf is het loon voor een volle werkweek van 36 uur €2.187,70 per maand. Teun werkt daar 32 uur per week. Bereken het loon van Teun per maand nu. Rond af op 2 decimalen. Schrijf de berekening en het antwoord op.",
+"model": "(2.187,70 : 36) × 32 = €1.944,62",
+"g": [
+{
+"t": "het juiste antwoord: €1.944,62 (een paar cent verschil door afronden is ook goed), met een berekening",
+"p": 1
+}
+],
+"h": [],
+"een": 1,
+"nr": "deeltijd-2-05-1"
+}
+],
+"uitw": [
+"(2.187,70 : 36) × 32 = €1.944,62"
+]
+},
+{
+"id": "b",
+"v": "Bereken hoeveel euro Teun per maand meer verdient als hij 8 uur extra gaat werken. Rond af op 2 decimalen.",
+"velden": [
+{
+"type": "open",
+"p": 1,
+"label": "Berekening en antwoord: meer per maand",
+"ph": "Schrijf je berekening en je antwoord",
+"v": "In een bedrijf is het loon voor een volle werkweek van 36 uur €2.187,70 per maand. Teun werkt daar 32 uur per week. Bereken hoeveel euro Teun per maand meer verdient als hij 8 uur extra gaat werken. Rond af op 2 decimalen. Schrijf de berekening en het antwoord op.",
+"model": "Straks: (2.187,70 : 36) × 40 = €2.430,78 Verschil: €2.430,78 − €1.944,62 = €486,16",
+"g": [
+{
+"t": "het juiste antwoord: €486,16 (een paar cent verschil door afronden is ook goed), met een berekening",
+"p": 1
+}
+],
+"h": [],
+"een": 1,
+"nr": "deeltijd-2-05-2"
+}
+],
+"uitw": [
+"Straks: (2.187,70 : 36) × 40 = €2.430,78",
+"Verschil: €2.430,78 − €1.944,62 = €486,16"
+]
+}
+],
+"p": 2,
+"h": "788a1823",
+"tk": 1
+},
+{
+"id": "sectoren-2-03",
+"ond": "sectoren",
+"s": 2,
+"soort": "gf",
+"titel": "Goed of fout?",
+"tekst": "",
+"delen": [
+{
+"id": "",
+"v": "Goed of fout?",
+"velden": [
+{
+"type": "keuze",
+"opties": [
+"Goed",
+"Fout"
+],
+"j": 0,
+"p": 1,
+"label": "Een kledingwinkel hoort bij de tertiaire sector."
+},
+{
+"type": "keuze",
+"opties": [
+"Goed",
+"Fout"
+],
+"j": 1,
+"p": 1,
+"label": "Een school wil winst maken."
+},
+{
+"type": "keuze",
+"opties": [
+"Goed",
+"Fout"
+],
+"j": 0,
+"p": 1,
+"label": "Een meubelmaker hoort bij de secundaire sector."
+},
+{
+"type": "keuze",
+"opties": [
+"Goed",
+"Fout"
+],
+"j": 1,
+"p": 1,
+"label": "De politie hoort bij de tertiaire sector."
+}
+],
+"uitw": [
+"Tertiair: diensten met winstdoel, zoals een winkel.",
+"Quartair: diensten zonder winstdoel, zoals een school en de politie.",
+"Secundair: maakt producten."
+]
+}
+],
+"p": 4,
+"h": "adbc6cbc",
+"tk": 1
+},
+{
+"id": "verdeling-2-01",
+"ond": "verdeling",
+"s": 2,
+"soort": "mc",
+"v": "In een garage wisselt Aziz alleen banden. Hij doet dat steeds sneller. Hoe heet dit?",
+"o": [
+"Specialisatie",
+"Ondernemerschap",
+"Uitvoerend werk",
+"Deeltijdwerk"
+],
+"j": 0,
+"u": "Aziz doet één taak en wordt er steeds beter en sneller in: specialisatie.",
+"h": "f413c68c",
+"tk": 1
+},
+{
+"id": "zelfst-2-01",
+"ond": "zelfst",
+"s": 2,
+"soort": "mc",
+"v": "Elif begint een eigen bakkerij. Wat moet zij doen?",
+"o": [
+"Het bedrijf inschrijven bij de Kamer van Koophandel",
+"Zich inschrijven als werkzoekende bij het UWV",
+"Een nieuwe cao afsluiten met de vakbond",
+"Een bijstandsuitkering aanvragen bij de gemeente"
+],
+"j": 0,
+"u": "Wie een eigen bedrijf begint, schrijft het in bij de Kamer van Koophandel en kiest een ondernemingsvorm.",
+"h": "e1d4ca6a",
+"tk": 1
+},
+{
+"id": "vormen-2-01",
+"ond": "vormen",
+"s": 2,
+"soort": "mc",
+"v": "Wat is het belangrijkste verschil tussen een bv en een nv?",
+"o": [
+"Aandelen van een nv kan iedereen kopen",
+"Een bv heeft maar één eigenaar",
+"Een nv betaalt geen dividend uit",
+"Aandelen van een bv staan op de beurs"
+],
+"j": 0,
+"u": "Bij een nv kan iedereen aandelen kopen op de beurs. Bij een bv zijn de aandelen niet vrij te koop.",
+"h": "97189d37",
+"tk": 1
+},
+{
+"id": "arbmarkt-2-03",
+"ond": "arbmarkt",
+"s": 2,
+"soort": "gf",
+"titel": "Goed of fout?",
+"tekst": "",
+"delen": [
+{
+"id": "",
+"v": "Goed of fout?",
+"velden": [
+{
+"type": "keuze",
+"opties": [
+"Goed",
+"Fout"
+],
+"j": 0,
+"p": 1,
+"label": "Verkopen bedrijven meer, dan komen er vaak banen bij."
+},
+{
+"type": "keuze",
+"opties": [
+"Goed",
+"Fout"
+],
+"j": 1,
+"p": 1,
+"label": "Bij een krappe arbeidsmarkt zijn er weinig vacatures."
+},
+{
+"type": "keuze",
+"opties": [
+"Goed",
+"Fout"
+],
+"j": 0,
+"p": 1,
+"label": "Werknemers zorgen voor het aanbod van arbeid."
+},
+{
+"type": "keuze",
+"opties": [
+"Goed",
+"Fout"
+],
+"j": 1,
+"p": 1,
+"label": "De werkgelegenheid is het aanbod van arbeid."
+}
+],
+"uitw": [
+"Werkgelegenheid is de vraag naar arbeid. Werknemers bieden arbeid aan.",
+"Krap: meer vraag dan aanbod, dus veel vacatures."
+]
+}
+],
+"p": 4,
+"h": "3579bd9f",
+"tk": 1
+},
+{
+"id": "bbev-2-01",
+"ond": "bbev",
+"s": 2,
+"soort": "indeel",
+"titel": "Wie telt mee?",
+"tekst": "",
+"delen": [
+{
+"id": "",
+"v": "Kies bij elke persoon of die bij de beroepsbevolking hoort.",
+"velden": [
+{
+"type": "keuze",
+"opties": [
+"Hoort bij de beroepsbevolking",
+"Hoort er niet bij"
+],
+"j": 1,
+"p": 1,
+"label": "Amira (17) zit op school en heeft geen bijbaan. Ze zoekt ook geen werk."
+},
+{
+"type": "keuze",
+"opties": [
+"Hoort bij de beroepsbevolking",
+"Hoort er niet bij"
+],
+"j": 0,
+"p": 1,
+"label": "Owen (22) is net klaar met zijn opleiding en zoekt een baan."
+},
+{
+"type": "keuze",
+"opties": [
+"Hoort bij de beroepsbevolking",
+"Hoort er niet bij"
+],
+"j": 1,
+"p": 1,
+"label": "Zara (40) zorgt thuis voor haar kinderen en zoekt geen werk."
+},
+{
+"type": "keuze",
+"opties": [
+"Hoort bij de beroepsbevolking",
+"Hoort er niet bij"
+],
+"j": 0,
+"p": 1,
+"label": "Emre (15) vult twee avonden per week vakken."
+},
+{
+"type": "keuze",
+"opties": [
+"Hoort bij de beroepsbevolking",
+"Hoort er niet bij"
+],
+"j": 0,
+"p": 1,
+"label": "Teun (59) werkt fulltime als buschauffeur."
+},
+{
+"type": "keuze",
+"opties": [
+"Hoort bij de beroepsbevolking",
+"Hoort er niet bij"
+],
+"j": 1,
+"p": 1,
+"label": "Vera (14) bezorgt folders."
+}
+],
+"uitw": [
+"Erbij: 15 jaar tot de pensioenleeftijd, en je werkt of zoekt werk.",
+"Vera is 14: te jong. Amira en Zara zoeken geen werk."
+]
+}
+],
+"p": 6,
+"h": "de0f1962",
+"tk": 1
+},
+{
+"id": "gelijk-2-01",
+"ond": "gelijk",
+"s": 2,
+"soort": "gf",
+"titel": "Goed of fout?",
+"tekst": "",
+"delen": [
+{
+"id": "",
+"v": "Goed of fout?",
+"velden": [
+{
+"type": "keuze",
+"opties": [
+"Goed",
+"Fout"
+],
+"j": 0,
+"p": 1,
+"label": "Een werkgever wijst iemand af om zijn afkomst. Dat mag niet."
+},
+{
+"type": "keuze",
+"opties": [
+"Goed",
+"Fout"
+],
+"j": 1,
+"p": 1,
+"label": "Een vrouw krijgt minder loon dan een man voor hetzelfde werk. Dat mag."
+},
+{
+"type": "keuze",
+"opties": [
+"Goed",
+"Fout"
+],
+"j": 0,
+"p": 1,
+"label": "Een sollicitant wordt afgewezen omdat hij het diploma mist dat voor de baan nodig is. Dat mag."
+},
+{
+"type": "keuze",
+"opties": [
+"Goed",
+"Fout"
+],
+"j": 1,
+"p": 1,
+"label": "Een bedrijf neemt bewust niemand boven de 50 aan. Dat mag."
+}
+],
+"uitw": [
+"Onderscheid maken op geslacht, afkomst of leeftijd mag niet.",
+"Iemand afwijzen omdat een nodig diploma ontbreekt, is geen onderscheid op afkomst, geslacht of leeftijd."
+]
+}
+],
+"p": 4,
+"h": "b1c0ad3e",
+"tk": 1
+},
+{
+"id": "flex-2-01",
+"ond": "flex",
+"s": 2,
+"soort": "mc",
+"v": "Lisa is oproepkracht bij een evenementenbedrijf. In de winter is het rustig. Wat betekent dit voor haar?",
+"o": [
+"Ze verdient in die maanden minder",
+"Ze krijgt dan een hoger uurloon",
+"Ze krijgt dan een WW-uitkering",
+"Ze verdient dan precies hetzelfde"
+],
+"j": 0,
+"u": "Een oproepkracht werkt alleen als het druk is. Is het rustig, dan word je niet opgeroepen en verdien je minder.",
+"h": "2aeab6ff",
+"tk": 1
+},
+{
+"id": "part-2-05",
+"ond": "part",
+"s": 2,
+"soort": "reken",
+"titel": "Werkenden en werklozen",
+"tekst": "In een stad wonen 94.000 mensen van 15 jaar tot de pensioenleeftijd. Daarvan werken er 59.400. Nog eens 4.500 mensen zijn werkloos en zoeken werk.",
+"delen": [
+{
+"id": "a",
+"v": "Bereken de beroepsbevolking.",
+"velden": [
+{
+"type": "open",
+"p": 1,
+"label": "Berekening en antwoord: beroepsbevolking",
+"ph": "Schrijf je berekening en je antwoord",
+"v": "In een stad wonen 94.000 mensen van 15 jaar tot de pensioenleeftijd. Daarvan werken er 59.400. Nog eens 4.500 mensen zijn werkloos en zoeken werk. Bereken de beroepsbevolking. Schrijf de berekening en het antwoord op.",
+"model": "Beroepsbevolking = werkenden + werklozen = 59.400 + 4.500 = 63.900",
+"g": [
+{
+"t": "het juiste antwoord: 63.900 mensen, met een berekening",
+"p": 1
+}
+],
+"h": [],
+"een": 1,
+"nr": "part-2-05-1"
+}
+],
+"uitw": [
+"Beroepsbevolking = werkenden + werklozen = 59.400 + 4.500 = 63.900"
+]
+},
+{
+"id": "b",
+"v": "Bereken de arbeidsparticipatie. Rond af op 1 decimaal.",
+"velden": [
+{
+"type": "open",
+"p": 1,
+"label": "Berekening en antwoord: arbeidsparticipatie",
+"ph": "Schrijf je berekening en je antwoord",
+"v": "In een stad wonen 94.000 mensen van 15 jaar tot de pensioenleeftijd. Daarvan werken er 59.400. Nog eens 4.500 mensen zijn werkloos en zoeken werk. Bereken de arbeidsparticipatie. Rond af op 1 decimaal. Schrijf de berekening en het antwoord op.",
+"model": "(63.900 : 94.000) × 100 = 68,0%",
+"g": [
+{
+"t": "het juiste antwoord: 68,0%, met een berekening",
+"p": 1
+}
+],
+"h": [],
+"een": 1,
+"nr": "part-2-05-2"
+}
+],
+"uitw": [
+"(63.900 : 94.000) × 100 = 68,0%"
+]
+}
+],
+"p": 2,
+"h": "6b632e47",
+"tk": 1
+},
+{
+"id": "werkloos-2-01",
+"ond": "werkloos",
+"s": 2,
+"soort": "mc",
+"v": "Wat is verborgen werkloosheid?",
+"o": [
+"Je hebt geen baan, maar staat niet ingeschreven als werkzoekende",
+"Je hebt een baan, maar je werkt minder uren dan je zou willen",
+"Je werkt zwart en je geeft dat niet op bij de Belastingdienst",
+"Je zoekt een nieuwe baan via een uitzendbureau in de buurt"
+],
+"j": 0,
+"u": "Bij verborgen werkloosheid sta je niet ingeschreven als werkzoekende. Je telt niet mee en krijgt geen uitkering.",
+"h": "c7969da1",
+"tk": 1
+},
+{
+"id": "soorten-2-03",
+"ond": "soorten",
+"s": 2,
+"soort": "gf",
+"titel": "Goed of fout?",
+"tekst": "",
+"delen": [
+{
+"id": "",
+"v": "Goed of fout?",
+"velden": [
+{
+"type": "keuze",
+"opties": [
+"Goed",
+"Fout"
+],
+"j": 0,
+"p": 1,
+"label": "Bij conjuncturele werkloosheid komen de banen terug als het beter gaat."
+},
+{
+"type": "keuze",
+"opties": [
+"Goed",
+"Fout"
+],
+"j": 1,
+"p": 1,
+"label": "Bij structurele werkloosheid komen de banen terug na de crisis."
+},
+{
+"type": "keuze",
+"opties": [
+"Goed",
+"Fout"
+],
+"j": 0,
+"p": 1,
+"label": "Als robots het werk overnemen, is dat structurele werkloosheid."
+},
+{
+"type": "keuze",
+"opties": [
+"Goed",
+"Fout"
+],
+"j": 1,
+"p": 1,
+"label": "Frictiewerkloosheid duurt meestal heel lang."
+}
+],
+"uitw": [
+"Conjunctureel is tijdelijk. Structureel is blijvend: het werk verdwijnt of verandert.",
+"Frictiewerkloosheid is kort."
+]
+}
+],
+"p": 4,
+"h": "b3b65b2d",
+"tk": 1
+},
+{
+"id": "wloos-2-05",
+"ond": "wloos",
+"s": 2,
+"soort": "reken",
+"titel": "Vraag en aanbod van arbeid",
+"tekst": "In een provincie is het aanbod van arbeid (de beroepsbevolking) 264.000 mensen. De vraag naar arbeid (de werkgelegenheid) is 241.800 banen.",
+"delen": [
+{
+"id": "a",
+"v": "Bereken het aantal werklozen.",
+"velden": [
+{
+"type": "open",
+"p": 1,
+"label": "Berekening en antwoord: werklozen",
+"ph": "Schrijf je berekening en je antwoord",
+"v": "In een provincie is het aanbod van arbeid (de beroepsbevolking) 264.000 mensen. De vraag naar arbeid (de werkgelegenheid) is 241.800 banen. Bereken het aantal werklozen. Schrijf de berekening en het antwoord op.",
+"model": "Werklozen = aanbod van arbeid − vraag naar arbeid = 264.000 − 241.800 = 22.200",
+"g": [
+{
+"t": "het juiste antwoord: 22.200 mensen, met een berekening",
+"p": 1
+}
+],
+"h": [],
+"een": 1,
+"nr": "wloos-2-05-1"
+}
+],
+"uitw": [
+"Werklozen = aanbod van arbeid − vraag naar arbeid = 264.000 − 241.800 = 22.200"
+]
+},
+{
+"id": "b",
+"v": "Bereken het werkloosheidspercentage. Rond af op 1 decimaal.",
+"velden": [
+{
+"type": "open",
+"p": 1,
+"label": "Berekening en antwoord: werkloosheid",
+"ph": "Schrijf je berekening en je antwoord",
+"v": "In een provincie is het aanbod van arbeid (de beroepsbevolking) 264.000 mensen. De vraag naar arbeid (de werkgelegenheid) is 241.800 banen. Bereken het werkloosheidspercentage. Rond af op 1 decimaal. Schrijf de berekening en het antwoord op.",
+"model": "(22.200 : 264.000) × 100 = 8,4%",
+"g": [
+{
+"t": "het juiste antwoord: 8,4%, met een berekening",
+"p": 1
+}
+],
+"h": [],
+"een": 1,
+"nr": "wloos-2-05-2"
+}
+],
+"uitw": [
+"(22.200 : 264.000) × 100 = 8,4%"
+]
+}
+],
+"p": 2,
+"h": "014da5a8",
+"tk": 1
+},
+{
+"id": "ww-2-02",
+"ond": "ww",
+"s": 2,
+"soort": "reken",
+"titel": "Na twee maanden minder",
+"tekst": "Puck wordt werkloos. Het laatste loon was €2.796,00 per maand. De WW-uitkering is de eerste twee maanden 75% van het laatste loon. Daarna is het 70%.",
+"delen": [
+{
+"id": "a",
+"v": "Bereken de uitkering in de vierde maand.",
+"velden": [
+{
+"type": "open",
+"p": 1,
+"label": "Berekening en antwoord: uitkering vierde maand",
+"ph": "Schrijf je berekening en je antwoord",
+"v": "Puck wordt werkloos. Het laatste loon was €2.796,00 per maand. De WW-uitkering is de eerste twee maanden 75% van het laatste loon. Daarna is het 70%. Bereken de uitkering in de vierde maand. Schrijf de berekening en het antwoord op.",
+"model": "De vierde maand valt na de eerste twee maanden: 70%. (70 : 100) × 2.796,00 = €1.957,20",
+"g": [
+{
+"t": "het juiste antwoord: €1.957,20, met een berekening",
+"p": 1
+}
+],
+"h": [],
+"een": 1,
+"nr": "ww-2-02-1"
+}
+],
+"uitw": [
+"De vierde maand valt na de eerste twee maanden: 70%.",
+"(70 : 100) × 2.796,00 = €1.957,20"
+]
+},
+{
+"id": "b",
+"v": "Bereken hoeveel euro de uitkering per maand omlaag gaat na twee maanden.",
+"velden": [
+{
+"type": "open",
+"p": 1,
+"label": "Berekening en antwoord: verschil per maand",
+"ph": "Schrijf je berekening en je antwoord",
+"v": "Puck wordt werkloos. Het laatste loon was €2.796,00 per maand. De WW-uitkering is de eerste twee maanden 75% van het laatste loon. Daarna is het 70%. Bereken hoeveel euro de uitkering per maand omlaag gaat na twee maanden. Schrijf de berekening en het antwoord op.",
+"model": "Eerst: (75 : 100) × 2.796,00 = €2.097,00 €2.097,00 − €1.957,20 = €139,80",
+"g": [
+{
+"t": "het juiste antwoord: €139,80, met een berekening",
+"p": 1
+}
+],
+"h": [],
+"een": 1,
+"nr": "ww-2-02-2"
+}
+],
+"uitw": [
+"Eerst: (75 : 100) × 2.796,00 = €2.097,00",
+"€2.097,00 − €1.957,20 = €139,80"
+]
+}
+],
+"p": 2,
+"h": "c8e60fa4",
+"tk": 1
+}
+],
+"3": [
+{
+"id": "motief-3-03",
+"ond": "motief",
+"s": 3,
+"soort": "mc",
+"v": "Lara werkt als schoonmaker en wordt verpleegkundige. Ze blijft even veel uren werken. Wat gebeurt er waarschijnlijk met haar loon, en waarom?",
+"o": [
+"Het stijgt, want het werk is nu geschoold",
+"Het daalt, want ze heeft minder ervaring",
+"Het blijft gelijk, want ze werkt even veel uren",
+"Het stijgt, want ze gaat minder premie betalen"
+],
+"j": 0,
+"u": "Voor verpleegkundige heb je een beroepsopleiding nodig: geschoold werk. Daarvoor krijg je meestal meer loon.",
+"h": "68ac7bb1",
+"tk": 1
+},
+{
+"id": "cao-3-01",
+"ond": "cao",
+"s": 3,
+"soort": "uitleg",
+"titel": "Onderhandelen over loon",
+"tekst": "De vakbond van de supermarkten wil 6% meer loon. De werkgevers bieden 2%. Er is nog geen nieuwe cao.",
+"delen": [
+{
+"id": "",
+"v": "Leg uit wie hier met elkaar praten en waarom ze het niet meteen eens zijn.",
+"velden": [
+{
+"type": "open",
+"p": 2,
+"label": "Wie praten er en waarom",
+"ph": "Typ hier je antwoord",
+"model": "De vakbond praat namens de werknemers met de werkgevers. De vakbond wil meer loon voor de werknemers. De werkgevers willen minder betalen, want loon is voor hen een kostenpost.",
+"g": [
+{
+"t": "de vakbond (voor de werknemers) en de werkgevers praten met elkaar",
+"p": 1
+},
+{
+"t": "de vakbond wil meer loon, de werkgevers willen niet te veel betalen",
+"p": 1
+}
+],
+"v": "De vakbond van de supermarkten wil 6% meer loon. De werkgevers bieden 2%. Er is nog geen nieuwe cao. Leg uit wie hier met elkaar praten en waarom ze het niet meteen eens zijn.",
+"h": [],
+"nr": "cao-3-01-1"
+}
+],
+"uitw": [
+"De vakbond praat namens de werknemers met de werkgevers. De vakbond wil meer loon voor de werknemers. De werkgevers willen minder betalen, want loon is voor hen een kostenpost."
+]
+}
+],
+"p": 2,
+"h": "e28722c1",
+"tk": 1
+},
+{
+"id": "netto-3-03",
+"ond": "netto",
+"s": 3,
+"soort": "reken",
+"titel": "Terugrekenen naar de inhoudingen",
+"tekst": "Op de loonstrook van Anouk staat: brutoloon €3.710,00, nettoloon €2.559,90. Er is €890,40 loonbelasting ingehouden. De rest van de inhoudingen zijn premies.",
+"delen": [
+{
+"id": "a",
+"v": "Bereken hoeveel premies Anouk per maand betaalt.",
+"velden": [
+{
+"type": "open",
+"p": 1,
+"label": "Berekening en antwoord: premies",
+"ph": "Schrijf je berekening en je antwoord",
+"v": "Op de loonstrook van Anouk staat: brutoloon €3.710,00, nettoloon €2.559,90. Er is €890,40 loonbelasting ingehouden. De rest van de inhoudingen zijn premies. Bereken hoeveel premies Anouk per maand betaalt. Schrijf de berekening en het antwoord op.",
+"model": "Inhoudingen = brutoloon − nettoloon = €3.710,00 − €2.559,90 = €1.150,10 Premies = €1.150,10 − €890,40 = €259,70",
+"g": [
+{
+"t": "het juiste antwoord: €259,70, met een berekening",
+"p": 1
+}
+],
+"h": [],
+"een": 1,
+"nr": "netto-3-03-1"
+}
+],
+"uitw": [
+"Inhoudingen = brutoloon − nettoloon = €3.710,00 − €2.559,90 = €1.150,10",
+"Premies = €1.150,10 − €890,40 = €259,70"
+]
+},
+{
+"id": "b",
+"v": "Bereken hoeveel procent van het brutoloon er in totaal wordt ingehouden. Rond af op 1 decimaal.",
+"velden": [
+{
+"type": "open",
+"p": 1,
+"label": "Berekening en antwoord: ingehouden",
+"ph": "Schrijf je berekening en je antwoord",
+"v": "Op de loonstrook van Anouk staat: brutoloon €3.710,00, nettoloon €2.559,90. Er is €890,40 loonbelasting ingehouden. De rest van de inhoudingen zijn premies. Bereken hoeveel procent van het brutoloon er in totaal wordt ingehouden. Rond af op 1 decimaal. Schrijf de berekening en het antwoord op.",
+"model": "(deel : geheel) × 100 (1.150,10 : 3.710,00) × 100 = 31,0%",
+"g": [
+{
+"t": "het juiste antwoord: 31,0%, met een berekening",
+"p": 1
+}
+],
+"h": [],
+"een": 1,
+"nr": "netto-3-03-2"
+}
+],
+"uitw": [
+"(deel : geheel) × 100",
+"(1.150,10 : 3.710,00) × 100 = 31,0%"
+]
+}
+],
+"p": 2,
+"h": "e59bbbe2",
+"tk": 1
+},
+{
+"id": "wgz-3-01",
+"ond": "wgz",
+"s": 3,
+"soort": "uitleg",
+"titel": "Waarom is zwart werk verboden?",
+"tekst": "Een tuinman doet klussen voor €25 per uur. Hij vraagt zijn klanten om contant te betalen en geeft dat geld niet op.",
+"delen": [
+{
+"id": "",
+"v": "Leg uit waarom de overheid zwart werk verbiedt. Gebruik in je antwoord de woorden belasting en premies.",
+"velden": [
+{
+"type": "open",
+"p": 2,
+"label": "Uitleg",
+"ph": "Typ hier je antwoord",
+"model": "Bij zwart werk worden geen belasting en premies betaald. Dan heeft de overheid minder geld voor uitkeringen en andere uitgaven. Ook betalen eerlijke werkers dan meer.",
+"g": [
+{
+"t": "over zwart werk worden geen belasting en premies betaald",
+"p": 1
+},
+{
+"t": "de overheid mist dat geld, bijvoorbeeld voor uitkeringen",
+"p": 1
+}
+],
+"v": "Een tuinman doet klussen voor €25 per uur. Hij vraagt zijn klanten om contant te betalen en geeft dat geld niet op. Leg uit waarom de overheid zwart werk verbiedt. Gebruik in je antwoord de woorden belasting en premies.",
+"h": [],
+"nr": "wgz-3-01-1"
+}
+],
+"uitw": [
+"Bij zwart werk worden geen belasting en premies betaald. Dan heeft de overheid minder geld voor uitkeringen en andere uitgaven. Ook betalen eerlijke werkers dan meer."
+]
+}
+],
+"p": 2,
+"h": "ed24466e",
+"tk": 1
+},
+{
+"id": "omreken-3-05",
+"ond": "omreken",
+"s": 3,
+"soort": "reken",
+"titel": "Wie verdient per uur het meest?",
+"tekst": "Cas verdient €17,75 per uur en werkt 38 uur per week. Bilal verdient €2.998,00 per maand en werkt 38 uur per week.",
+"delen": [
+{
+"id": "a",
+"v": "Bereken het maandloon van Cas. Rond af op 2 decimalen.",
+"velden": [
+{
+"type": "open",
+"p": 1,
+"label": "Berekening en antwoord: maandloon Cas",
+"ph": "Schrijf je berekening en je antwoord",
+"v": "Cas verdient €17,75 per uur en werkt 38 uur per week. Bilal verdient €2.998,00 per maand en werkt 38 uur per week. Bereken het maandloon van Cas. Rond af op 2 decimalen. Schrijf de berekening en het antwoord op.",
+"model": "Weekloon = €17,75 × 38 = €674,50 Maandloon = (weekloon × 52) : 12 = (674,50 × 52) : 12 = €2.922,83",
+"g": [
+{
+"t": "het juiste antwoord: €2.922,83 (een paar cent verschil door afronden is ook goed), met een berekening",
+"p": 1
+}
+],
+"h": [],
+"een": 1,
+"nr": "omreken-3-05-1"
+}
+],
+"uitw": [
+"Weekloon = €17,75 × 38 = €674,50",
+"Maandloon = (weekloon × 52) : 12 = (674,50 × 52) : 12 = €2.922,83"
+]
+},
+{
+"id": "b",
+"v": "Bereken het uurloon van Bilal. Rond af op 2 decimalen.",
+"velden": [
+{
+"type": "open",
+"p": 1,
+"label": "Berekening en antwoord: uurloon Bilal",
+"ph": "Schrijf je berekening en je antwoord",
+"v": "Cas verdient €17,75 per uur en werkt 38 uur per week. Bilal verdient €2.998,00 per maand en werkt 38 uur per week. Bereken het uurloon van Bilal. Rond af op 2 decimalen. Schrijf de berekening en het antwoord op.",
+"model": "Weekloon = (2.998,00 × 12) : 52 = €691,85 Uurloon = €691,85 : 38 = €18,21",
+"g": [
+{
+"t": "het juiste antwoord: €18,21 (een paar cent verschil door afronden is ook goed), met een berekening",
+"p": 1
+}
+],
+"h": [],
+"een": 1,
+"nr": "omreken-3-05-2"
+}
+],
+"uitw": [
+"Weekloon = (2.998,00 × 12) : 52 = €691,85",
+"Uurloon = €691,85 : 38 = €18,21"
+]
+},
+{
+"id": "c",
+"v": "Wie verdient per uur het meest?",
+"velden": [
+{
+"type": "keuze",
+"opties": [
+"Cas",
+"Bilal"
+],
+"j": 1,
+"p": 1,
+"label": "Per uur verdient het meest"
+}
+],
+"uitw": [
+"Cas verdient €17,75 per uur, Bilal verdient €18,21 per uur."
+]
+}
+],
+"p": 3,
+"h": "01226d2f",
+"tk": 1
+},
+{
+"id": "deeltijd-3-01",
+"ond": "deeltijd",
+"s": 3,
+"soort": "reken",
+"titel": "Hoeveel uur moet Vera werken?",
+"tekst": "Bij een volle werkweek van 40 uur is het loon €2.447,10 per maand. Vera wil minstens €1.726 per maand verdienen.",
+"delen": [
+{
+"id": "a",
+"v": "Bereken het loon per maand voor één uur per week. Rond af op 2 decimalen.",
+"velden": [
+{
+"type": "open",
+"p": 1,
+"label": "Berekening en antwoord: loon voor 1 uur per week",
+"ph": "Schrijf je berekening en je antwoord",
+"v": "Bij een volle werkweek van 40 uur is het loon €2.447,10 per maand. Vera wil minstens €1.726 per maand verdienen. Bereken het loon per maand voor één uur per week. Rond af op 2 decimalen. Schrijf de berekening en het antwoord op.",
+"model": "€2.447,10 : 40 = €61,18",
+"g": [
+{
+"t": "het juiste antwoord: €61,18 (een paar cent verschil door afronden is ook goed), met een berekening",
+"p": 1
+}
+],
+"h": [],
+"een": 1,
+"nr": "deeltijd-3-01-1"
+}
+],
+"uitw": [
+"€2.447,10 : 40 = €61,18"
+]
+},
+{
+"id": "b",
+"v": "Hoeveel hele uren per week moet Vera minstens werken om €1.726 per maand te verdienen?",
+"velden": [
+{
+"type": "open",
+"p": 1,
+"label": "Berekening en antwoord: aantal uren",
+"ph": "Schrijf je berekening en je antwoord",
+"v": "Bij een volle werkweek van 40 uur is het loon €2.447,10 per maand. Vera wil minstens €1.726 per maand verdienen. Hoeveel hele uren per week moet Vera minstens werken om €1.726 per maand te verdienen? Schrijf de berekening en het antwoord op.",
+"model": "€1.726 : 61,1775 = 28,21 Naar boven afronden: 29 uur per week. Met 28 uur verdien je €1.712,97, met 29 uur €1.774,15.",
+"g": [
+{
+"t": "het juiste antwoord: 29 uur, met een berekening",
+"p": 1
+}
+],
+"h": [],
+"een": 1,
+"nr": "deeltijd-3-01-2"
+}
+],
+"uitw": [
+"€1.726 : 61,1775 = 28,21",
+"Naar boven afronden: 29 uur per week. Met 28 uur verdien je €1.712,97, met 29 uur €1.774,15."
+]
+}
+],
+"p": 2,
+"h": "46658b81",
+"tk": 1
+},
+{
+"id": "sectoren-3-01",
+"ond": "sectoren",
+"s": 3,
+"soort": "indeel",
+"titel": "Van boom tot kast",
+"tekst": "Een kast gaat door veel handen voordat hij bij jou thuis staat.",
+"delen": [
+{
+"id": "a",
+"v": "Kies bij elke stap de juiste productiesector.",
+"velden": [
+{
+"type": "keuze",
+"opties": [
+"Primaire sector",
+"Secundaire sector",
+"Tertiaire sector",
+"Quartaire sector"
+],
+"j": 0,
+"p": 1,
+"label": "Een bosbouwer kapt bomen."
+},
+{
+"type": "keuze",
+"opties": [
+"Primaire sector",
+"Secundaire sector",
+"Tertiaire sector",
+"Quartaire sector"
+],
+"j": 1,
+"p": 1,
+"label": "Een zagerij maakt planken van de bomen."
+},
+{
+"type": "keuze",
+"opties": [
+"Primaire sector",
+"Secundaire sector",
+"Tertiaire sector",
+"Quartaire sector"
+],
+"j": 1,
+"p": 1,
+"label": "Een fabriek maakt kasten van de planken."
+},
+{
+"type": "keuze",
+"opties": [
+"Primaire sector",
+"Secundaire sector",
+"Tertiaire sector",
+"Quartaire sector"
+],
+"j": 2,
+"p": 1,
+"label": "Een woonwinkel verkoopt de kasten."
+},
+{
+"type": "keuze",
+"opties": [
+"Primaire sector",
+"Secundaire sector",
+"Tertiaire sector",
+"Quartaire sector"
+],
+"j": 2,
+"p": 1,
+"label": "Een transportbedrijf brengt de kasten naar de winkel."
+}
+],
+"uitw": [
+"Primair: de natuur levert de grondstof.",
+"Secundair: van grondstof een product maken.",
+"Tertiair: diensten met winstdoel, zoals vervoeren en verkopen."
+]
+},
+{
+"id": "b",
+"v": "Leg uit waarom de woonwinkel bij de tertiaire sector hoort en niet bij de secundaire sector.",
+"velden": [
+{
+"type": "open",
+"p": 2,
+"label": "Uitleg",
+"ph": "Typ hier je antwoord",
+"model": "De woonwinkel maakt zelf geen producten. Hij levert een dienst: verkopen. Dat doet hij om winst te maken. Daarom tertiair.",
+"g": [
+{
+"t": "de winkel maakt zelf geen producten, hij levert een dienst",
+"p": 1
+},
+{
+"t": "de winkel wil winst maken, dus tertiair",
+"p": 1
+}
+],
+"v": "Een kast gaat door veel handen voordat hij bij jou thuis staat. Leg uit waarom de woonwinkel bij de tertiaire sector hoort en niet bij de secundaire sector.",
+"h": [],
+"nr": "sectoren-3-01-1"
+}
+],
+"uitw": [
+"De woonwinkel maakt zelf geen producten. Hij levert een dienst: verkopen. Dat doet hij om winst te maken. Daarom tertiair."
+]
+}
+],
+"p": 7,
+"h": "7895209c",
+"tk": 1
+},
+{
+"id": "verdeling-3-01",
+"ond": "verdeling",
+"s": 3,
+"soort": "uitleg",
+"titel": "Een restaurant verdeelt het werk",
+"tekst": "In een druk restaurant kookt de kok, de bediening loopt met de borden en een afwasser doet alleen de vaat.",
+"delen": [
+{
+"id": "",
+"v": "Leg uit hoe arbeidsverdeling in dit restaurant leidt tot specialisatie.",
+"velden": [
+{
+"type": "open",
+"p": 2,
+"label": "Uitleg",
+"ph": "Typ hier je antwoord",
+"model": "Het werk is verdeeld in taken: koken, bedienen en afwassen. Iedereen doet één taak en wordt daar steeds beter en sneller in. Dat is specialisatie.",
+"g": [
+{
+"t": "het werk is verdeeld in taken (arbeidsverdeling)",
+"p": 1
+},
+{
+"t": "iedereen doet één taak en wordt daar beter en sneller in (specialisatie)",
+"p": 1
+}
+],
+"v": "In een druk restaurant kookt de kok, de bediening loopt met de borden en een afwasser doet alleen de vaat. Leg uit hoe arbeidsverdeling in dit restaurant leidt tot specialisatie.",
+"h": [],
+"nr": "verdeling-3-01-1"
+}
+],
+"uitw": [
+"Het werk is verdeeld in taken: koken, bedienen en afwassen. Iedereen doet één taak en wordt daar steeds beter en sneller in. Dat is specialisatie."
+]
+}
+],
+"p": 2,
+"h": "a2ab0e52",
+"tk": 1
+},
+{
+"id": "zelfst-3-02",
+"ond": "zelfst",
+"s": 3,
+"soort": "mc",
+"v": "Een zzp'er heeft in juni veel klussen en in december bijna geen. Wat betekent dit?",
+"o": [
+"Zijn inkomen verschilt per maand",
+"Hij krijgt in december een WW-uitkering",
+"Hij moet in december personeel ontslaan",
+"Zijn cao zorgt voor een vast loon"
+],
+"j": 0,
+"u": "Een zzp'er heeft geen vast loon. Zijn inkomen hangt af van de winst. Weinig klussen betekent weinig inkomen.",
+"h": "8958b6f4",
+"tk": 1
+},
+{
+"id": "vormen-3-02",
+"ond": "vormen",
+"s": 3,
+"soort": "indeel",
+"titel": "Vier bedrijven",
+"tekst": "",
+"delen": [
+{
+"id": "a",
+"v": "Kies bij elk bedrijf de juiste ondernemingsvorm.",
+"velden": [
+{
+"type": "keuze",
+"opties": [
+"Eenmanszaak",
+"Vof",
+"Bv",
+"Nv"
+],
+"j": 2,
+"p": 1,
+"label": "Een familiebedrijf met aandeelhouders. Alleen de familie mag aandelen hebben."
+},
+{
+"type": "keuze",
+"opties": [
+"Eenmanszaak",
+"Vof",
+"Bv",
+"Nv"
+],
+"j": 3,
+"p": 1,
+"label": "Een supermarktketen waarvan je aandelen kunt kopen op de beurs."
+},
+{
+"type": "keuze",
+"opties": [
+"Eenmanszaak",
+"Vof",
+"Bv",
+"Nv"
+],
+"j": 1,
+"p": 1,
+"label": "Drie broers hebben samen een bouwbedrijf en betalen schulden met hun eigen geld."
+},
+{
+"type": "keuze",
+"opties": [
+"Eenmanszaak",
+"Vof",
+"Bv",
+"Nv"
+],
+"j": 0,
+"p": 1,
+"label": "Een webshop met één eigenaar en vijf mensen in dienst."
+},
+{
+"type": "keuze",
+"opties": [
+"Eenmanszaak",
+"Vof",
+"Bv",
+"Nv"
+],
+"j": 3,
+"p": 1,
+"label": "Een grote bank waarvan de aandelen op de beurs worden verhandeld."
+}
+],
+"uitw": [
+"Eenmanszaak: één eigenaar, mag personeel hebben.",
+"Vof: twee of meer vennoten.",
+"Bv: aandelen niet vrij te koop.",
+"Nv: aandelen op de beurs."
+]
+},
+{
+"id": "b",
+"v": "Leg uit waarom de webshop met vijf mensen in dienst toch een eenmanszaak kan zijn.",
+"velden": [
+{
+"type": "open",
+"p": 2,
+"label": "Uitleg",
+"ph": "Typ hier je antwoord",
+"model": "Een eenmanszaak heeft één eigenaar. De eigenaar mag wel personeel hebben. Het personeel is geen eigenaar.",
+"g": [
+{
+"t": "een eenmanszaak heeft één eigenaar",
+"p": 1
+},
+{
+"t": "de eigenaar mag personeel hebben; de werknemers zijn geen eigenaar",
+"p": 1
+}
+],
+"v": "Leg uit waarom de webshop met vijf mensen in dienst toch een eenmanszaak kan zijn.",
+"h": [],
+"nr": "vormen-3-02-1"
+}
+],
+"uitw": [
+"Een eenmanszaak heeft één eigenaar. De eigenaar mag wel personeel hebben. Het personeel is geen eigenaar."
+]
+}
+],
+"p": 7,
+"h": "a1150d14",
+"tk": 1
+},
+{
+"id": "arbmarkt-3-02",
+"ond": "arbmarkt",
+"s": 3,
+"soort": "mc",
+"v": "Een fabriek sluit en 400 mensen zoeken werk in dezelfde stad. Er komen geen banen bij. Wat gebeurt er met de arbeidsmarkt in die stad?",
+"o": [
+"Het aanbod van arbeid wordt groter dan de vraag",
+"De vraag naar arbeid wordt groter dan het aanbod",
+"De arbeidsmarkt in de stad wordt krapper",
+"De werkgelegenheid in de stad stijgt met 400 banen"
+],
+"j": 0,
+"u": "Er zijn meer mensen die werk zoeken (aanbod) dan er banen zijn (vraag).",
+"h": "3fb7d53f",
+"tk": 1
+},
+{
+"id": "bbev-3-01",
+"ond": "bbev",
+"s": 3,
+"soort": "uitleg",
+"titel": "Werkloos, maar telt ze mee?",
+"tekst": "Nadia (27) is werkloos en solliciteert elke week. Haar zus (24) werkt niet en wil een jaar reizen. Ze zoekt geen werk.",
+"delen": [
+{
+"id": "",
+"v": "Hoort Nadia bij de beroepsbevolking? En haar zus? Leg bij allebei uit waarom.",
+"velden": [
+{
+"type": "open",
+"p": 2,
+"label": "Twee personen, met uitleg",
+"ph": "Typ hier je antwoord",
+"model": "Nadia hoort erbij: ze is tussen 15 en de pensioenleeftijd en zoekt werk. Haar zus hoort er niet bij: ze werkt niet en zoekt ook geen werk.",
+"g": [
+{
+"t": "Nadia hoort erbij, want ze zoekt werk (en is 15 jaar of ouder)",
+"p": 1
+},
+{
+"t": "de zus hoort er niet bij, want ze werkt niet en zoekt geen werk",
+"p": 1
+}
+],
+"v": "Nadia (27) is werkloos en solliciteert elke week. Haar zus (24) werkt niet en wil een jaar reizen. Ze zoekt geen werk. Hoort Nadia bij de beroepsbevolking? En haar zus? Leg bij allebei uit waarom.",
+"h": [],
+"nr": "bbev-3-01-1"
+}
+],
+"uitw": [
+"Nadia hoort erbij: ze is tussen 15 en de pensioenleeftijd en zoekt werk. Haar zus hoort er niet bij: ze werkt niet en zoekt ook geen werk."
+]
+}
+],
+"p": 2,
+"h": "3993ae0b",
+"tk": 1
+},
+{
+"id": "gelijk-3-01",
+"ond": "gelijk",
+"s": 3,
+"soort": "uitleg",
+"titel": "Een vacature",
+"tekst": "In een vacature voor magazijnmedewerker staat: “Wij zoeken een man.”",
+"delen": [
+{
+"id": "",
+"v": "Overtreedt deze werkgever de Algemene wet gelijke behandeling? Leg uit waarom.",
+"velden": [
+{
+"type": "open",
+"p": 2,
+"label": "Ja of nee, met uitleg",
+"ph": "Typ hier je antwoord",
+"model": "Ja. De werkgever maakt onderscheid op geslacht: hij wil alleen mannen. Dat verbiedt de Algemene wet gelijke behandeling.",
+"g": [
+{
+"t": "ja, de wet wordt overtreden",
+"p": 1
+},
+{
+"t": "er wordt onderscheid gemaakt op geslacht",
+"p": 1
+}
+],
+"v": "In een vacature voor magazijnmedewerker staat: “Wij zoeken een man.” Overtreedt deze werkgever de Algemene wet gelijke behandeling? Leg uit waarom.",
+"h": [],
+"nr": "gelijk-3-01-1"
+}
+],
+"uitw": [
+"Ja. De werkgever maakt onderscheid op geslacht: hij wil alleen mannen. Dat verbiedt de Algemene wet gelijke behandeling."
+]
+}
+],
+"p": 2,
+"h": "da8707bf",
+"tk": 1
+},
+{
+"id": "flex-3-01",
+"ond": "flex",
+"s": 3,
+"soort": "uitleg",
+"titel": "Flexibel werken",
+"tekst": "Een pakketbezorger werkt via een uitzendbureau. Rond de feestdagen werkt hij 50 uur per week, in januari soms maar 8.",
+"delen": [
+{
+"id": "",
+"v": "Leg uit waarom een flexibele baan voor een werknemer onzeker is. Leg ook uit waarom een werkgever wel flexibele krachten wil.",
+"velden": [
+{
+"type": "open",
+"p": 2,
+"label": "Werknemer en werkgever",
+"ph": "Typ hier je antwoord",
+"model": "Voor de werknemer is het onzeker: hij weet niet hoeveel uur hij werkt en dus niet hoeveel hij verdient. De werkgever wil flexibele krachten, zodat hij alleen mensen inzet en betaalt als het druk is.",
+"g": [
+{
+"t": "werknemer: geen vaste uren, dus hij weet niet zeker hoeveel hij verdient",
+"p": 1
+},
+{
+"t": "werkgever: hij zet alleen mensen in (en betaalt ze) als het druk is",
+"p": 1
+}
+],
+"v": "Een pakketbezorger werkt via een uitzendbureau. Rond de feestdagen werkt hij 50 uur per week, in januari soms maar 8. Leg uit waarom een flexibele baan voor een werknemer onzeker is. Leg ook uit waarom een werkgever wel flexibele krachten wil.",
+"h": [],
+"nr": "flex-3-01-1"
+}
+],
+"uitw": [
+"Voor de werknemer is het onzeker: hij weet niet hoeveel uur hij werkt en dus niet hoeveel hij verdient. De werkgever wil flexibele krachten, zodat hij alleen mensen inzet en betaalt als het druk is."
+]
+}
+],
+"p": 2,
+"h": "1dc2ba87",
+"tk": 1
+},
+{
+"id": "part-3-03",
+"ond": "part",
+"s": 3,
+"soort": "reken",
+"titel": "Twee gemeenten vergelijken",
+"tekst": "Oostdam heeft 79.000 inwoners van 15 jaar tot de pensioenleeftijd, met een beroepsbevolking van 56.900. Westveen heeft 47.000 inwoners van 15 jaar tot de pensioenleeftijd, met een beroepsbevolking van 32.900. (Oostdam en Westveen zijn verzonnen.)",
+"delen": [
+{
+"id": "a",
+"v": "Bereken de arbeidsparticipatie in Oostdam en in Westveen. Rond af op 1 decimaal.",
+"velden": [
+{
+"type": "open",
+"p": 2,
+"label": "Berekening en antwoord: arbeidsparticipatie Oostdam en arbeidsparticipatie Westveen",
+"ph": "Schrijf je berekening en je antwoord",
+"v": "Oostdam heeft 79.000 inwoners van 15 jaar tot de pensioenleeftijd, met een beroepsbevolking van 56.900. Westveen heeft 47.000 inwoners van 15 jaar tot de pensioenleeftijd, met een beroepsbevolking van 32.900. (Oostdam en Westveen zijn verzonnen.) Bereken de arbeidsparticipatie in Oostdam en in Westveen. Rond af op 1 decimaal. Schrijf de berekening en het antwoord op.",
+"model": "Oostdam: (56.900 : 79.000) × 100 = 72,0% Westveen: (32.900 : 47.000) × 100 = 70,0%",
+"g": [
+{
+"t": "het juiste antwoord voor arbeidsparticipatie Oostdam: 72,0%, met een berekening",
+"p": 1
+},
+{
+"t": "het juiste antwoord voor arbeidsparticipatie Westveen: 70,0%, met een berekening",
+"p": 1
+}
+],
+"h": [],
+"een": 1,
+"nr": "part-3-03-1"
+}
+],
+"uitw": [
+"Oostdam: (56.900 : 79.000) × 100 = 72,0%",
+"Westveen: (32.900 : 47.000) × 100 = 70,0%"
+]
+},
+{
+"id": "b",
+"v": "In welke gemeente is de arbeidsparticipatie het hoogst?",
+"velden": [
+{
+"type": "keuze",
+"opties": [
+"Oostdam",
+"Westveen"
+],
+"j": 0,
+"p": 1,
+"label": "Het hoogst in"
+}
+],
+"uitw": [
+"De gemeente met de grootste beroepsbevolking hoeft niet de hoogste arbeidsparticipatie te hebben. Je moet het percentage vergelijken."
+]
+}
+],
+"p": 3,
+"h": "11548249",
+"tk": 1
+},
+{
+"id": "werkloos-3-01",
+"ond": "werkloos",
+"s": 3,
+"soort": "uitleg",
+"titel": "Telt Rosa mee?",
+"tekst": "Rosa (35) wil graag werken en kijkt soms naar vacatures. Ze heeft zich niet ingeschreven bij het UWV.",
+"delen": [
+{
+"id": "",
+"v": "Is Rosa werkloos? Leg uit waarom het verborgen werkloosheid is en wat dat voor haar uitkering betekent.",
+"velden": [
+{
+"type": "open",
+"p": 2,
+"label": "Uitleg",
+"ph": "Typ hier je antwoord",
+"model": "Ja, ze heeft geen baan en wil werken. Ze staat niet ingeschreven als werkzoekende bij het UWV. Dat is verborgen werkloosheid. Daardoor krijgt ze geen uitkering.",
+"g": [
+{
+"t": "ze heeft geen baan en wil wel werken",
+"p": 1
+},
+{
+"t": "ze staat niet ingeschreven, dus verborgen werkloosheid en geen uitkering",
+"p": 1
+}
+],
+"v": "Rosa (35) wil graag werken en kijkt soms naar vacatures. Ze heeft zich niet ingeschreven bij het UWV. Is Rosa werkloos? Leg uit waarom het verborgen werkloosheid is en wat dat voor haar uitkering betekent.",
+"h": [],
+"nr": "werkloos-3-01-1"
+}
+],
+"uitw": [
+"Ja, ze heeft geen baan en wil werken. Ze staat niet ingeschreven als werkzoekende bij het UWV. Dat is verborgen werkloosheid. Daardoor krijgt ze geen uitkering."
+]
+}
+],
+"p": 2,
+"h": "6a56284e",
+"tk": 1
+},
+{
+"id": "soorten-3-03",
+"ond": "soorten",
+"s": 3,
+"soort": "mc",
+"v": "Wat kan iemand doen tegen structurele werkloosheid in zijn beroep?",
+"o": [
+"Een nieuwe opleiding volgen",
+"Wachten tot de crisis voorbij is",
+"Wachten tot het weer zomer is",
+"Een paar weken extra solliciteren"
+],
+"j": 0,
+"u": "Bij structurele werkloosheid komt het werk niet terug. Een nieuwe opleiding helpt om ander werk te vinden.",
+"h": "0daa269f",
+"tk": 1
+},
+{
+"id": "wloos-3-02",
+"ond": "wloos",
+"s": 3,
+"soort": "reken",
+"titel": "Een fabriek sluit",
+"tekst": "In een regio is de beroepsbevolking 136.000 mensen. De werkloosheid is 6,3%. Dan sluit een grote fabriek: 5.100 mensen worden werkloos. De beroepsbevolking blijft even groot.",
+"delen": [
+{
+"id": "a",
+"v": "Bereken hoeveel mensen er eerst werkloos waren.",
+"velden": [
+{
+"type": "open",
+"p": 1,
+"label": "Berekening en antwoord: werklozen eerst",
+"ph": "Schrijf je berekening en je antwoord",
+"v": "In een regio is de beroepsbevolking 136.000 mensen. De werkloosheid is 6,3%. Dan sluit een grote fabriek: 5.100 mensen worden werkloos. De beroepsbevolking blijft even groot. Bereken hoeveel mensen er eerst werkloos waren. Schrijf de berekening en het antwoord op.",
+"model": "Werklozen = (percentage : 100) × beroepsbevolking (6,3 : 100) × 136.000 = 8.568",
+"g": [
+{
+"t": "het juiste antwoord: 8.568 mensen, met een berekening",
+"p": 1
+}
+],
+"h": [],
+"een": 1,
+"nr": "wloos-3-02-1"
+}
+],
+"uitw": [
+"Werklozen = (percentage : 100) × beroepsbevolking",
+"(6,3 : 100) × 136.000 = 8.568"
+]
+},
+{
+"id": "b",
+"v": "Bereken het nieuwe werkloosheidspercentage. Rond af op 1 decimaal.",
+"velden": [
+{
+"type": "open",
+"p": 1,
+"label": "Berekening en antwoord: nieuwe werkloosheid",
+"ph": "Schrijf je berekening en je antwoord",
+"v": "In een regio is de beroepsbevolking 136.000 mensen. De werkloosheid is 6,3%. Dan sluit een grote fabriek: 5.100 mensen worden werkloos. De beroepsbevolking blijft even groot. Bereken het nieuwe werkloosheidspercentage. Rond af op 1 decimaal. Schrijf de berekening en het antwoord op.",
+"model": "Werklozen nu: 8.568 + 5.100 = 13.668 (13.668 : 136.000) × 100 = 10,1%",
+"g": [
+{
+"t": "het juiste antwoord: 10,1%, met een berekening",
+"p": 1
+}
+],
+"h": [],
+"een": 1,
+"nr": "wloos-3-02-2"
+}
+],
+"uitw": [
+"Werklozen nu: 8.568 + 5.100 = 13.668",
+"(13.668 : 136.000) × 100 = 10,1%"
+]
+}
+],
+"p": 2,
+"h": "45daee25",
+"tk": 1
+},
+{
+"id": "ww-3-01",
+"ond": "ww",
+"s": 3,
+"soort": "reken",
+"titel": "Een half jaar zonder werk",
+"tekst": "Anouk wordt werkloos en vindt na 8 maanden een nieuwe baan. Het laatste loon was €1.809,50 per maand. De WW-uitkering is de eerste twee maanden 75% van het laatste loon. Daarna is het 70%.",
+"delen": [
+{
+"id": "a",
+"v": "Bereken hoeveel WW-uitkering Anouk in totaal krijgt in deze 8 maanden.",
+"velden": [
+{
+"type": "open",
+"p": 1,
+"label": "Berekening en antwoord: totaal WW",
+"ph": "Schrijf je berekening en je antwoord",
+"v": "Anouk wordt werkloos en vindt na 8 maanden een nieuwe baan. Het laatste loon was €1.809,50 per maand. De WW-uitkering is de eerste twee maanden 75% van het laatste loon. Daarna is het 70%. Bereken hoeveel WW-uitkering Anouk in totaal krijgt in deze 8 maanden. Schrijf de berekening en het antwoord op.",
+"model": "2 maanden × €1.357,13 = €2.714,26 6 maanden × €1.266,65 = €7.599,90 Samen: €10.314,16",
+"g": [
+{
+"t": "het juiste antwoord: €10.314,16 (een paar cent verschil door afronden is ook goed), met een berekening",
+"p": 1
+}
+],
+"h": [],
+"een": 1,
+"nr": "ww-3-01-1"
+}
+],
+"uitw": [
+"2 maanden × €1.357,13 = €2.714,26",
+"6 maanden × €1.266,65 = €7.599,90",
+"Samen: €10.314,16"
+]
+},
+{
+"id": "b",
+"v": "Bereken hoeveel euro Anouk in deze 8 maanden minder krijgt dan zij met haar loon had gekregen.",
+"velden": [
+{
+"type": "open",
+"p": 1,
+"label": "Berekening en antwoord: minder dan loon",
+"ph": "Schrijf je berekening en je antwoord",
+"v": "Anouk wordt werkloos en vindt na 8 maanden een nieuwe baan. Het laatste loon was €1.809,50 per maand. De WW-uitkering is de eerste twee maanden 75% van het laatste loon. Daarna is het 70%. Bereken hoeveel euro Anouk in deze 8 maanden minder krijgt dan zij met haar loon had gekregen. Schrijf de berekening en het antwoord op.",
+"model": "Loon: 8 × €1.809,50 = €14.476,00 €14.476,00 − €10.314,16 = €4.161,84",
+"g": [
+{
+"t": "het juiste antwoord: €4.161,84 (een paar cent verschil door afronden is ook goed), met een berekening",
+"p": 1
+}
+],
+"h": [],
+"een": 1,
+"nr": "ww-3-01-2"
+}
+],
+"uitw": [
+"Loon: 8 × €1.809,50 = €14.476,00",
+"€14.476,00 − €10.314,16 = €4.161,84"
+]
+}
+],
+"p": 2,
+"h": "ffd0bebb",
+"tk": 1
+}
+]
+}

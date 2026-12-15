@@ -1,5 +1,5 @@
 # Hulp voor de vragenbanken die op 15 dec 2026 bij de overige hoofdstukken kwamen (toets op maat en de oefentoetsen van 1, 2 en 3 sterren).
-# Een hoofdstuk schrijft <map>/bron/vragen.py met onderwerpen en vragen en roept maak() aan. Zie j3h5/bron/vragen.py.
+# Een hoofdstuk schrijft <map>/bron/vragen.py met onderwerpen en vragen en roept maak() aan. Zie j4h7/bron/vragen.py.
 import json, os, sys
 from decimal import Decimal as D
 from vragenbank import Bank, num, keuze, deel, open_, g, eu, ek, pc, rnd, dec
