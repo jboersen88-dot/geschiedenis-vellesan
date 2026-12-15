@@ -58,4 +58,4 @@ rek_a = [
 ]
 import vragenbank as _vb  # één vak voor berekening en antwoord, geen formulevak (Joost, 12 dec 2026)
 _vb.een_vak_opgaven(rek_a)
-schrijf(__file__, dict(mc_a=mc_a, rek_a=rek_a), dict(t1=dict(n=1, t="oefen-SE", sub="H5 en H6", min=60, mc="mc_a", open=None, rek="rek_a")))
+schrijf(__file__, dict(mc_a=mc_a, rek_a=rek_a), dict(t1=dict(n=1, t="oefen-SE", sub="H5, H6 en H7 (jaar 3)", min=60, mc="mc_a", open=None, rek="rek_a")))
