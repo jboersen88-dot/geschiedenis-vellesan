@@ -8,19 +8,50 @@ import {
 } from './motor.js?v=20261215d';
 
 export const STANDAARD_UITRUSTING = {
-  jas: '#ff6f61', jasAccent: '#ffd166', broek: '#24324a', helm: '#f4f6fb', bril: 'oranje', handschoen: '#1d2433',
+  jas: '#ff6f61', jasAccent: '#ffd166', broek: '#24324a', helm: '#f4f6fb', helmMotief: '', bril: 'oranje', handschoen: '#1d2433',
   board: 'golf',
 };
+const BRIL = { oranje: 0xff8a2a, blauw: 0x3aa0ff, groen: 0x29d39a, paars: 0xb06bff, regenboog: 0xe9edf5 };
+const BOARD = {
+  golf: ['#0f6b63', '#2f8f86', '#ff8d90', '#f6f0e6'],
+  nacht: ['#141b2d', '#283a63', '#7cc6ff', '#e6f2ff'],
+  zon: ['#ff7a3d', '#ffb347', '#ffe08a', '#3b1f0e'],
+  bos: ['#123d2f', '#1f5f4e', '#7fd8be', '#f6f0e6'],
+  goud: ['#8f6a17', '#f0cf6a', '#fff4c4', '#5e450c'],
+};
+
+// Vlammen rondom de helm: geel aan de rand, via oranje naar rood, op mat zwart.
+function vlamTextuur() {
+  const c = document.createElement('canvas');
+  c.width = 512; c.height = 256;
+  const g = c.getContext('2d');
+  g.fillStyle = '#16181d'; g.fillRect(0, 0, 512, 256);
+  const grad = g.createLinearGradient(0, 256, 0, 40);
+  grad.addColorStop(0, '#ffe066'); grad.addColorStop(0.35, '#ff9f1c'); grad.addColorStop(0.75, '#e8432e'); grad.addColorStop(1, '#a3161f');
+  g.fillStyle = grad;
+  const n = 9, w = 512 / n;
+  g.beginPath();
+  g.moveTo(0, 256);
+  for (let i = 0; i < n; i++) {
+    const x0 = i * w, top = 70 + (i % 3) * 26;            // tongen van verschillende hoogte
+    g.bezierCurveTo(x0 + w * 0.15, 200, x0 + w * 0.05, top + 60, x0 + w * 0.42, top);
+    g.bezierCurveTo(x0 + w * 0.48, top + 55, x0 + w * 0.7, top + 70, x0 + w * 0.62, 150);
+    g.bezierCurveTo(x0 + w * 0.8, 175, x0 + w * 0.9, 205, x0 + w, 226);
+  }
+  g.lineTo(512, 256); g.closePath(); g.fill();
+  // een dunne lichte rand langs de vlammen
+  g.strokeStyle = 'rgba(255,240,180,.55)'; g.lineWidth = 3; g.stroke();
+  const t = new CanvasTexture(c);
+  t.colorSpace = SRGBColorSpace;
+  t.anisotropy = 4;
+  return t;
+}
 
 function boardTextuur(stijl) {
   const c = document.createElement('canvas');
   c.width = 512; c.height = 96;
   const g = c.getContext('2d');
-  const kleuren = {
-    golf: ['#0f6b63', '#2f8f86', '#ff8d90', '#f6f0e6'],
-    nacht: ['#141b2d', '#283a63', '#7cc6ff', '#e6f2ff'],
-    zon: ['#ff7a3d', '#ffb347', '#ffe08a', '#3b1f0e'],
-  }[stijl] || ['#0f6b63', '#2f8f86', '#ff8d90', '#f6f0e6'];
+  const kleuren = BOARD[stijl] || BOARD.golf;
   const grad = g.createLinearGradient(0, 0, 512, 0);
   grad.addColorStop(0, kleuren[0]); grad.addColorStop(0.5, kleuren[1]); grad.addColorStop(1, kleuren[0]);
   g.fillStyle = grad; g.fillRect(0, 0, 512, 96);
@@ -130,12 +161,11 @@ export class Rijder {
     const schoen = new MeshStandardMaterial({ color: 0x23262e, roughness: 0.6 });
     const binding = new MeshStandardMaterial({ color: 0x111317, roughness: 0.4, metalness: 0.3 });
     const helm = new MeshPhysicalMaterial({ color: u.helm, roughness: 0.32, clearcoat: 1, clearcoatRoughness: 0.12 });
-    const brilKleur = { oranje: 0xff8a2a, blauw: 0x3aa0ff, groen: 0x29d39a, paars: 0xb06bff }[u.bril] || 0xff8a2a;
-    const bril = new MeshPhysicalMaterial({ color: brilKleur, metalness: 0.9, roughness: 0.08, clearcoat: 1, iridescence: 0.6 });
+    const bril = new MeshPhysicalMaterial({ color: BRIL.oranje, metalness: 0.9, roughness: 0.08, clearcoat: 1, iridescence: 0.6 });
     const brilBand = new MeshStandardMaterial({ color: 0x1b1f27, roughness: 0.7 });
     const huid = new MeshStandardMaterial({ color: 0xd9a27f, roughness: 0.7 });
     const nek = new MeshStandardMaterial({ color: u.jasAccent, roughness: 0.85 });
-    this.materialen = { jas, jasAccent, broek, handschoen, helm, bril };
+    this.materialen = { jas, jasAccent, broek, handschoen, helm, bril, nek };
 
     const L = this.lijf;
     const schaduw = (m) => { m.castShadow = true; m.receiveShadow = true; return m; };
@@ -210,6 +240,7 @@ export class Rijder {
     glas.position.set(0.035, 0.005, 0);
     this.hoofd.add(glas);
     this.glas = glas;
+    this.zetKleuren(u);
 
     // armen
     this.lArm = 0.3; this.lOnderArm = 0.29;
@@ -290,15 +321,37 @@ export class Rijder {
     }
   }
 
+  // De uitrusting aanpassen (winkel). Alleen wat in u staat, verandert.
   zetKleuren(u) {
     Object.assign(this.u, u);
     const m = this.materialen;
     if (u.jas) m.jas.color.set(u.jas);
-    if (u.jasAccent) m.jasAccent.color.set(u.jasAccent);
+    if (u.jasAccent) { m.jasAccent.color.set(u.jasAccent); m.nek.color.set(u.jasAccent); }
     if (u.broek) m.broek.color.set(u.broek);
-    if (u.helm) m.helm.color.set(u.helm);
     if (u.handschoen) m.handschoen.color.set(u.handschoen);
-    if (u.bril) m.bril.color.set({ oranje: 0xff8a2a, blauw: 0x3aa0ff, groen: 0x29d39a, paars: 0xb06bff }[u.bril] || 0xff8a2a);
-    if (u.board) { this.boardTop.map.dispose(); this.boardTop.map = boardTextuur(u.board); this.boardTop.needsUpdate = true; }
+    if (u.helm || u.helmMotief !== undefined) {
+      const motief = this.u.helmMotief || '';
+      if (m.helm.map) { m.helm.map.dispose(); m.helm.map = null; }
+      if (motief === 'vlam') { m.helm.map = vlamTextuur(); m.helm.color.set('#ffffff'); m.helm.metalness = 0; m.helm.roughness = 0.3; }
+      else if (motief === 'goud') { m.helm.color.set('#e2b84a'); m.helm.metalness = 1; m.helm.roughness = 0.24; }
+      else { m.helm.color.set(this.u.helm); m.helm.metalness = 0; m.helm.roughness = 0.32; }
+      m.helm.needsUpdate = true;
+    }
+    if (u.bril) {
+      m.bril.color.set(BRIL[u.bril] || BRIL.oranje);
+      const regenboog = u.bril === 'regenboog';
+      m.bril.iridescence = regenboog ? 1 : 0.6;
+      m.bril.iridescenceIOR = regenboog ? 2.1 : 1.3;
+      m.bril.iridescenceThicknessMinimum = regenboog ? 250 : 100;
+      m.bril.iridescenceThicknessMaximum = regenboog ? 900 : 400;
+    }
+    if (u.board) {
+      if (this.boardTop.map) this.boardTop.map.dispose();
+      this.boardTop.map = boardTextuur(u.board);
+      const goud = u.board === 'goud';
+      this.boardTop.metalness = goud ? 0.85 : 0.05;
+      this.boardTop.roughness = goud ? 0.28 : 0.35;
+      this.boardTop.needsUpdate = true;
+    }
   }
 }

@@ -17,6 +17,7 @@ import { telOp, maakCode } from './code.js?v=20261215d';
 import { Lawine } from './lawine.js?v=20261215d';
 import { Slalom } from './slalom.js?v=20261215d';
 import { KlasRit } from './klasrit.js?v=20261215d';
+import * as W from './winkel.js?v=20261215d';
 
 const $ = (id) => document.getElementById(id);
 const klem = (v, a, b) => (v < a ? a : v > b ? b : v);
@@ -117,6 +118,8 @@ function lawineRecordZet(id, m) { try { const r = lawineRecords(); r[id] = m; lo
 const SLEUTEL_SLALOM = 'gv-poederrit2-slalom-v1';
 function slalomRecords() { try { const r = JSON.parse(localStorage.getItem(SLEUTEL_SLALOM) || 'null'); return r && typeof r === 'object' ? r : {}; } catch (e) { return {}; } }
 function slalomRecordZet(id, p) { try { const r = slalomRecords(); r[id] = p; localStorage.setItem(SLEUTEL_SLALOM, JSON.stringify(r)); } catch (e) { /* */ } }
+// De winkel: munten, gekochte spullen, wat je draagt en welke hoofdstukken je beheerst (winkel.js, eigen sleutel).
+const winkel = W.laad();
 function bewaar2() { try { localStorage.setItem(SLEUTEL2, JSON.stringify(data2)); } catch (e) { /* */ } }
 
 // ---------------------------------------------------------------- opdrachten (zelfde als de eerste Poederrit)
@@ -172,7 +175,7 @@ async function bouwWereld(voortgang) {
   terrein = new Terrein(om.scene, matSneeuw, niveau);
   ver = new VerTerrein(om.scene, matSneeuw);
   bos = new Bos(om.scene, niveau);
-  rijder = new Rijder();
+  rijder = new Rijder(W.uitrusting(winkel.aan));
   om.scene.add(rijder.groep);
   spoor = new Spoor(om.scene, 2600, maakSneeuwMateriaal(tex, om.zonKleur, { geenRots: true, normaal: 0.45 }));
   poeder = new Poeder(om.scene, niveau);
@@ -763,6 +766,7 @@ function cameraSpel(dt) {
 
 function cameraMenu(dt) {
   const cam = om.camera;
+  if (cam.view && cam.view.enabled) cam.clearViewOffset();
   if (!minderBeweging) menuT += dt;
   const a = R.h + 0.55 + Math.sin(menuT * 0.16) * 0.5;
   const r = 6.4;
@@ -802,7 +806,8 @@ function sneeuwBeeld(dt) {
 function beeld(dt) {
   rijderBeeld(dt);
   // bij de slalom (vragen vooraf en klaar voor de start) kijk je al van achter de rijder de baan af
-  if (staat === 'spel' || staat === 'vraag' || staat === 'pauze' || staat === 'slalomKlaar') cameraSpel(staat === 'spel' ? dt : 0);
+  if (staat === 'winkel') cameraWinkel(dt);
+  else if (staat === 'spel' || staat === 'vraag' || staat === 'pauze' || staat === 'slalomKlaar') cameraSpel(staat === 'spel' ? dt : 0);
   else cameraMenu(dt);
 }
 
@@ -1319,6 +1324,141 @@ function slalomFlits(soort) {
   el.classList.remove('goed', 'mis'); void el.offsetWidth; el.classList.add(soort);
 }
 
+// ---------------------------------------------------------------- de winkel (winkel.js)
+// Je ziet je snowboarder naast of boven de winkel. Tik op iets: hij draagt het meteen (voorbeeld).
+// Kopen of aanzetten met de knop eronder. Wat je niet koopt, gaat weer uit als je de winkel verlaat.
+const WK = { soort: 'jas', keuze: '', voorbeeld: null, hoek: 0 };
+function winkelOpen() {
+  if (!SET || !rijder) return;
+  staat = 'winkel'; losAlles();
+  // vanaf het eindscherm: terug naar de top, zodat hij rechtop op de piste staat en niet in een boom ligt
+  if (Math.abs(R.z + 10) > 1 || R.val > 0) ritNieuw();
+  if (W.werkKennisBij(winkel, SET, setData(SET.id)).length) W.bewaar(winkel);
+  WK.voorbeeld = { ...winkel.aan }; WK.keuze = winkel.aan[WK.soort]; WK.hoek = 0;
+  winkelTeken();
+  toon('schermWinkel'); $('wKop').focus();
+}
+function winkelDicht() {
+  rijder.zetKleuren(W.uitrusting(winkel.aan));
+  if (om) om.camera.clearViewOffset();
+  startScherm();
+}
+function staalStijl(el, s) {
+  el.className = 'staal ' + s.soort + (s.u.helmMotief === 'vlam' ? ' vlam' : '') + (s.u.board === 'goud' ? ' goud' : '') + (s.u.bril === 'regenboog' ? ' regenboog' : '');
+  el.style.setProperty('--a', s.staal[0]); el.style.setProperty('--b', s.staal[1]);
+}
+function winkelTeken() {
+  $('wMunten').textContent = winkel.munten;
+  document.querySelectorAll('.winkel-tabs [role="tab"]').forEach((t) => {
+    const aan = t.dataset.soort === WK.soort;
+    t.setAttribute('aria-selected', aan ? 'true' : 'false'); t.tabIndex = aan ? 0 : -1;
+    if (aan) $('wLijst').setAttribute('aria-labelledby', t.id);
+  });
+  const lijst = $('wLijst'); lijst.textContent = '';
+  W.SPULLEN.filter((s) => s.soort === WK.soort).forEach((s) => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'spul'; b.dataset.id = s.id;
+    const heeft = winkel.gekocht.indexOf(s.id) >= 0, op = !heeft && !W.vrij(winkel, s);
+    if (op) b.classList.add('op-slot');
+    b.setAttribute('aria-pressed', s.id === WK.keuze ? 'true' : 'false');
+    const st = document.createElement('span'); staalStijl(st, s); st.setAttribute('aria-hidden', 'true');
+    const n = document.createElement('b'); n.textContent = s.naam;
+    const p = document.createElement('span'); p.className = 'spul-prijs';
+    if (winkel.aan[s.soort] === s.id) { p.textContent = 'Aan'; p.classList.add('aan'); }
+    else if (heeft) p.textContent = 'Van jou';
+    else if (s.kennis) { p.textContent = op ? s.kennis + (s.kennis === 1 ? ' hoofdstuk' : ' hoofdstukken') : 'Vrij!'; p.classList.add('kennis'); }
+    else { const m = document.createElement('span'); m.className = 'munt-icoon'; m.setAttribute('aria-hidden', 'true'); p.appendChild(m); p.appendChild(document.createTextNode(s.prijs + ' munten')); }
+    b.appendChild(st); b.appendChild(n); b.appendChild(p);
+    b.addEventListener('click', () => { WK.keuze = s.id; WK.voorbeeld[s.soort] = s.id; rijder.zetKleuren(W.uitrusting(WK.voorbeeld)); winkelTeken(); });
+    lijst.appendChild(b);
+  });
+  winkelActie();
+  // kennis: hoe ver ben je per hoofdstuk van deze set?
+  const kl = $('wKennis'); kl.textContent = '';
+  for (const k of W.kennisPerHoofdstuk(SET, setData(SET.id))) {
+    const li = document.createElement('li');
+    const naam = document.createElement('b'); naam.textContent = k.h === 'Alles' ? SET.titel : k.h;
+    const balk = document.createElement('span'); balk.className = 'kb'; balk.setAttribute('aria-hidden', 'true');
+    const vul = document.createElement('i'); vul.style.transform = 'scaleX(' + Math.min(1, k.goed / k.nodig).toFixed(3) + ')'; balk.appendChild(vul);
+    const t = document.createElement('span'); t.className = 'kt';
+    const beheerst = k.klaar || winkel.beheerst[SET.id + '|' + k.h];
+    t.textContent = beheerst ? 'Beheerst' : k.goed + ' van ' + k.nodig;
+    if (beheerst) li.className = 'klaar';
+    li.appendChild(naam); li.appendChild(balk); li.appendChild(t); kl.appendChild(li);
+  }
+  const nb = W.aantalBeheerst(winkel);
+  $('wBeheerst').textContent = nb ? 'Je beheerst nu ' + nb + (nb === 1 ? ' hoofdstuk' : ' hoofdstukken') + ' (alle vakken samen).' : '';
+}
+function winkelActie() {
+  const s = W.spul(WK.keuze), knop = $('wActie'), tekst = $('wKeuze');
+  if (!s) { knop.hidden = true; tekst.textContent = ''; return; }
+  knop.hidden = false; knop.disabled = false;
+  const heeft = winkel.gekocht.indexOf(s.id) >= 0;
+  if (winkel.aan[s.soort] === s.id) { tekst.textContent = s.naam + ': je draagt dit.'; knop.textContent = 'Je draagt dit'; knop.disabled = true; }
+  else if (heeft) { tekst.textContent = s.naam + ' is van jou.'; knop.textContent = 'Zet aan'; }
+  else if (s.kennis) {
+    if (W.vrij(winkel, s)) { tekst.textContent = s.naam + ': verdiend met kennis!'; knop.textContent = 'Pak hem'; }
+    else {
+      const nog = s.kennis - W.aantalBeheerst(winkel);
+      tekst.textContent = s.naam + ': beheers nog ' + nog + (nog === 1 ? ' hoofdstuk.' : ' hoofdstukken.');
+      knop.textContent = 'Op slot'; knop.disabled = true;
+    }
+  } else if (winkel.munten >= s.prijs) { tekst.textContent = s.naam + ' kost ' + s.prijs + ' munten.'; knop.textContent = 'Koop voor ' + s.prijs + ' munten'; }
+  else { tekst.textContent = s.naam + ' kost ' + s.prijs + ' munten. Je hebt er nog ' + (s.prijs - winkel.munten) + ' nodig.'; knop.textContent = 'Te weinig munten'; knop.disabled = true; }
+}
+$('wActie').addEventListener('click', () => {
+  const s = W.spul(WK.keuze); if (!s) return;
+  const heeft = winkel.gekocht.indexOf(s.id) >= 0;
+  if (!heeft) {
+    if (s.kennis ? !W.vrij(winkel, s) : winkel.munten < s.prijs) return;
+    if (!s.kennis) winkel.munten -= s.prijs;
+    winkel.gekocht.push(s.id);
+    geluid.wakker(); piep(660, 0.1, 'sine', 0.06, 990); piep(990, 0.16, 'sine', 0.05, 1320);
+  } else piep(520, 0.08, 'sine', 0.05, 780);
+  winkel.aan[s.soort] = s.id; WK.voorbeeld[s.soort] = s.id;
+  W.bewaar(winkel);
+  rijder.zetKleuren(W.uitrusting(WK.voorbeeld));
+  winkelTeken();
+  $('wKeuze').textContent = (heeft ? 'Aangezet: ' : s.kennis ? 'Verdiend met kennis: ' : 'Gekocht: ') + s.naam + '.';
+});
+$('bWinkel').addEventListener('click', () => { geluid.wakker(); winkelOpen(); });
+$('bNaarWinkel').addEventListener('click', winkelOpen);
+$('bWinkelTerug').addEventListener('click', winkelDicht);
+document.querySelectorAll('.winkel-tabs [role="tab"]').forEach((t, i, alle) => {
+  t.addEventListener('click', () => { WK.soort = t.dataset.soort; WK.keuze = WK.voorbeeld[WK.soort]; winkelTeken(); });
+  t.addEventListener('keydown', (e) => {
+    if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+    e.preventDefault();
+    const n = alle[(i + (e.key === 'ArrowRight' ? 1 : alle.length - 1)) % alle.length];
+    n.click(); n.focus();
+  });
+});
+// De camera in de winkel: voor de rijder, die draait langzaam heen en weer. Hij staat midden in het vrije deel
+// van het scherm (links naast de winkel op een breed scherm, erboven op een staand scherm) en past daar helemaal in:
+// hoe kleiner dat deel, hoe verder de camera weg staat. Met een verschuiving van het beeld komt hij op die plek.
+const _wp = new Vector3(), _wk = new Vector3();
+function cameraWinkel(dt) {
+  const cam = om.camera, B = innerWidth, H = innerHeight;
+  const r0 = document.querySelector('#schermWinkel .winkel-paneel').getBoundingClientRect();
+  const naast = r0.left > B * 0.35;                       // winkel rechts: vrij deel links ervan
+  const vw = naast ? r0.left : B, vh = naast ? H : Math.max(120, r0.top);
+  const cx = vw / 2, cy = vh / 2;
+  // pixels per meter zodat de rijder (2 m hoog, 1,7 m breed met board) er ruim in past
+  const k = Math.min(vh * 0.78 / 2, vw * 0.9 / 1.7);
+  const fov = 42, r = MathUtils.clamp(H / (2 * k * Math.tan(MathUtils.degToRad(fov / 2))), 2.6, 12);
+  if (!minderBeweging) WK.hoek += dt * 0.35;
+  const a = 0.15 + 0.55 * Math.sin(WK.hoek);
+  rijder.groep.updateMatrixWorld();
+  _wp.set(Math.cos(a) * r, 0.92 + 0.1 * r, -Math.sin(a) * r); rijder.groep.localToWorld(_wp);
+  _wp.y = Math.max(_wp.y, grond(_wp.x, _wp.z) + 0.6);
+  _wk.set(0, 0.92, 0); rijder.groep.localToWorld(_wk);
+  cam.position.copy(_wp); cam.lookAt(_wk);
+  if (Math.abs(cam.fov - fov) > 0.05) cam.fov = fov;
+  cam.setViewOffset(B, H, Math.round(B / 2 - cx), Math.round(H / 2 - cy), B, H);
+  cam.updateProjectionMatrix();
+  fovNu = cam.fov; camKlaar = false;
+}
+
 // ---------------------------------------------------------------- vragen (meerkeuze, voor de slalom)
 const hut = { lijst: [], i: 0, fout: 0, slalom: false };
 function schud4(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); const t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
@@ -1328,7 +1468,7 @@ function kiesVragen(n) {
   return uit;
 }
 function toon(id) {
-  ['laden', 'schermStof', 'schermKlas', 'schermStart', 'schermVraag', 'schermSlalom', 'schermPauze', 'schermEind'].forEach((s) => { const el = $(s); if (el) el.hidden = s !== id; });
+  ['laden', 'schermStof', 'schermKlas', 'schermStart', 'schermVraag', 'schermSlalom', 'schermWinkel', 'schermPauze', 'schermEind'].forEach((s) => { const el = $(s); if (el) el.hidden = s !== id; });
   $('hud').hidden = !(staat === 'spel' || (staat === 'vraag' && !hut.slalom) || staat === 'pauze');
 }
 function vragenStart() {
@@ -1388,6 +1528,7 @@ function startScherm() {
   $('sVak').textContent = SET.vak; $('sTitel').textContent = SET.titel; $('sCheck').hidden = !!SET.gecontroleerd;
   $('sRecord').textContent = sd.best; $('sRitten').textContent = sd.ritten; $('sOpdr').textContent = aantalOpdrKlaar() + '/' + OPDRACHTEN.length;
   $('sNiveau').textContent = niveauNu(); lijstOpdr($('sOpdrLijst'), opdrachtenNu());
+  $('sMunten').textContent = winkel.munten;
   const fs = $('sHoofdstukken'), hs = [];
   SET.vragen.forEach((v) => { if (v.h && hs.indexOf(v.h) < 0) hs.push(v.h); });
   while (fs.children.length > 1) fs.removeChild(fs.lastChild);
@@ -1453,6 +1594,14 @@ function einde(reden) {
     b.textContent = v.vraag; s.textContent = 'Juiste antwoord: ' + v.goed; li.appendChild(b); li.appendChild(s); fl.appendChild(li);
   });
   $('eFoutBlok').hidden = !(rij && rij.fouten.length);
+  // munten naar de winkel: opgepakte munten plus munten voor elk goed antwoord; en nieuw beheerste hoofdstukken
+  const goedNu = rij ? rij.goed : 0, erbij = ST.munten + W.MUNTEN_PER_GOED * goedNu;
+  winkel.munten += erbij;
+  const oudB = W.aantalBeheerst(winkel), nieuwH = W.werkKennisBij(winkel, SET, setData(SET.id)), vrijNu = W.nieuwVrij(oudB, W.aantalBeheerst(winkel));
+  W.bewaar(winkel);
+  $('eMunten').textContent = '+' + erbij + ' munten: ' + ST.munten + ' opgepakt' + (goedNu === 1 ? ' en ' + W.MUNTEN_PER_GOED + ' voor je goede antwoord' : goedNu ? ' en ' + W.MUNTEN_PER_GOED + ' voor elk van je ' + goedNu + ' goede antwoorden' : '') + '. Je hebt er nu ' + winkel.munten + '.';
+  $('eKennis').hidden = !nieuwH.length;
+  if (nieuwH.length) $('eKennisTekst').textContent = 'Je beheerst nu ' + nieuwH.join(' en ') + '!' + (vrijNu.length ? ' Nieuw voor jou in de winkel: ' + vrijNu.map((s) => s.naam).join(', ') + '.' : '');
   if (!klas.ritKlaar({ punten: score, goed: rij ? rij.goed : 0, gesteld: rij ? rij.gesteld : 0 })) klas.eindGewoon();
   toon('schermEind'); $('eScore').focus();
 }
@@ -1670,7 +1819,7 @@ function frame(dt) {
       hud(); kompasZet();
     }
   }
-  if (staat === 'start' || staat === 'stof' || staat === 'eind' || staat === 'klas' || staat === 'slalomKlaar') {
+  if (staat === 'start' || staat === 'stof' || staat === 'eind' || staat === 'klas' || staat === 'slalomKlaar' || staat === 'winkel') {
     // de rijder staat klaar bovenaan
     rijder.houding.hurk = 0.12 + Math.sin(menuT * 1.3) * 0.03;
   }
@@ -1705,7 +1854,7 @@ function geenWebGL() {
 function metVragen() { return data.vragen || klas.bezig(); }
 const klas = new KlasRit({
   $, sets: () => window.SNOW_SETS || [],
-  toon: (id) => { if (id === 'schermKlas') { if (staat === 'spel' || staat === 'vraag' || staat === 'pauze' || staat === 'slalomKlaar') return; staat = 'klas'; losAlles(); } toon(id); },
+  toon: (id) => { if (id === 'schermKlas') { if (staat === 'spel' || staat === 'vraag' || staat === 'pauze' || staat === 'slalomKlaar') return; if (staat === 'winkel') { rijder.zetKleuren(W.uitrusting(winkel.aan)); om.camera.clearViewOffset(); } staat = 'klas'; losAlles(); } toon(id); },
   laadSet: (id, klaar) => laadSet(id, false, klaar),
   start: (rit) => { if (!SET) return; modus = rit === 'lawine' ? 'lawine' : 'vrij'; HOOFDSTUK = ''; start(); },
   stop: (reden) => { if (staat === 'spel' || staat === 'vraag' || staat === 'pauze') einde(reden); },
@@ -1747,7 +1896,7 @@ window.__poederrit = {
   dingen: () => dingen, om: () => om, rijder: () => rijder, terrein: () => terrein, bos: () => bos, poeder: () => poeder,
   poorten: () => poorten, VR, rij: () => rij, tijdErbij, maakCode: () => maakCode(SET),
   lawine: () => lawine, LAW, lawineMaak, zetModus: (m) => { modus = m; }, klas: () => klas,
-  slalom: () => slalom, SLA, slalomGo, slalomVragen,
+  slalom: () => slalom, SLA, slalomGo, slalomVragen, winkel: () => winkel, sd: () => setData(SET.id),
   zet: (x, z, h, v) => {
     R.x = x; R.z = z; R.y = grond(x, z); R.h = h; R.ref = h; R.hoek = 0; R.hoekV = 0; R.v = v; R.grond = true; R.vy = 0; R.rail = null;
     helling(x, z, grad); R.vyG = (grad.x * Math.sin(h) - grad.y * Math.cos(h)) * v; camKlaar = false; spoor.breek();

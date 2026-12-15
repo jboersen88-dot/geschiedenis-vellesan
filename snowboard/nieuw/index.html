@@ -166,6 +166,11 @@
       <p class="rit-uitleg" id="sRitUitleg" aria-live="polite"></p>
     </fieldset>
     <button type="button" class="groot" id="bStart">Start de rit<kbd class="toets licht">Enter</kbd></button>
+    <button type="button" class="winkel-knop" id="bWinkel">
+      <span class="wk-icoon" aria-hidden="true"><svg viewBox="0 0 32 32" width="30" height="30"><path d="M6.5 11.5h19l-1.6 15.2a2 2 0 0 1-2 1.8H10.1a2 2 0 0 1-2-1.8z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M11.5 14V9.5a4.5 4.5 0 0 1 9 0V14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></span>
+      <span class="wk-tekst"><b>Winkel</b><small>Een nieuwe jas, helm, bril of board</small></span>
+      <span class="wk-munten"><span class="munt-icoon" aria-hidden="true"></span><b id="sMunten">0</b><span class="vh"> munten</span></span>
+    </button>
     <div class="tabs" role="tablist" aria-label="Meer">
       <button type="button" role="tab" id="tabOpdr" aria-controls="pOpdr" aria-selected="true">Opdrachten</button>
       <button type="button" role="tab" id="tabUitleg" aria-controls="pUitleg" aria-selected="false">Zo speel je</button>
@@ -231,6 +236,34 @@
   </div>
 </div>
 
+<!-- Winkel: munten omruilen voor uitrusting, de mooiste spullen alleen met kennis -->
+<main id="schermWinkel" class="scherm" hidden>
+  <div class="paneel winkel-paneel">
+    <div class="winkel-boven">
+      <button type="button" class="terug" id="bWinkelTerug">← Terug</button>
+      <p class="beurs"><span class="munt-icoon" aria-hidden="true"></span><b id="wMunten">0</b><span class="vh"> munten</span></p>
+    </div>
+    <p class="boven">Winkel</p>
+    <h1 id="wKop" tabindex="-1">Kies je uitrusting</h1>
+    <div class="winkel-tabs" role="tablist" aria-label="Soort spullen">
+      <button type="button" role="tab" id="wtJas" data-soort="jas" aria-controls="wLijst" aria-selected="true">Jas</button>
+      <button type="button" role="tab" id="wtHelm" data-soort="helm" aria-controls="wLijst" aria-selected="false" tabindex="-1">Helm</button>
+      <button type="button" role="tab" id="wtBril" data-soort="bril" aria-controls="wLijst" aria-selected="false" tabindex="-1">Bril</button>
+      <button type="button" role="tab" id="wtBoard" data-soort="board" aria-controls="wLijst" aria-selected="false" tabindex="-1">Board</button>
+    </div>
+    <div id="wLijst" class="winkel-lijst" role="tabpanel" aria-labelledby="wtJas"></div>
+    <div class="winkel-actie">
+      <p id="wKeuze" class="wa-tekst" aria-live="polite"></p>
+      <button type="button" class="groot klein" id="wActie">Zet aan</button>
+    </div>
+    <section class="kennis" aria-labelledby="wKennisKop">
+      <h2 class="klein" id="wKennisKop">Kennisbeloning</h2>
+      <p class="kennis-uitleg">De spullen met een slot koop je niet. Die krijg je als je hoofdstukken beheerst: 8 van de 10 vragen goed (de laatste keer). <span id="wBeheerst"></span></p>
+      <ul id="wKennis" class="kennis-lijst"></ul>
+    </section>
+  </div>
+</main>
+
 <!-- Slalom: zoveel tijd heb je verdiend met de vragen -->
 <div id="schermSlalom" class="scherm laag" role="dialog" aria-modal="true" aria-labelledby="slGoed" hidden>
   <div class="paneel smal midden">
@@ -276,7 +309,15 @@
       <div><b id="eVragen">0</b><span>vragen goed</span></div>
       <div><b id="eSprong">0</b><span id="eSprongLabel">beste sprong</span></div>
     </div>
+    <div class="eind-kennis" id="eKennis" role="status" hidden>
+      <svg viewBox="0 0 32 32" width="34" height="34" aria-hidden="true"><path d="M16 3.5l3.6 7.4 8.1 1.2-5.9 5.7 1.4 8.1L16 22.1l-7.2 3.8 1.4-8.1-5.9-5.7 8.1-1.2z" fill="currentColor"/></svg>
+      <p id="eKennisTekst"></p>
+    </div>
     <ul id="eOpdr" class="opdr"></ul>
+    <div class="eind-munten">
+      <p id="eMunten"></p>
+      <button type="button" class="tekstknop" id="bNaarWinkel">Naar de winkel</button>
+    </div>
     <button type="button" class="groot" id="bOpnieuw">Nog een rit<kbd class="toets licht">Enter</kbd></button>
     <button type="button" class="tweede" id="bNaarStart">Terug naar de start</button>
     <button type="button" class="tweede" id="bCode" aria-expanded="false" aria-controls="codeDoos">Mijn voortgangscode</button>

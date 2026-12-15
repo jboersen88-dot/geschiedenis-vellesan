@@ -196,3 +196,84 @@ h1[tabindex="-1"]:focus,h2[tabindex="-1"]:focus{outline:none}
 @media (prefers-color-scheme:dark){.boven,.ke-kop,.stof i{color:#7fd8be}}
 /* grote knoppen in donker: iets donkerder teal, zodat witte tekst van 18 px 4,5:1 haalt */
 @media (prefers-color-scheme:dark){.groot,.chips input:checked+span{background:#24766e}.chips input:checked+span{border-color:#24766e}}
+
+/* ---------------------------------------------------------------- winkel */
+.winkel-knop{display:flex;align-items:center;gap:14px;width:100%;min-height:68px;margin-top:10px;padding:10px 14px 10px 12px;text-align:left;background:transparent;border:1.5px solid var(--lijn);border-radius:16px;transition:transform .15s ease,border-color .15s ease}
+.winkel-knop:hover{border-color:var(--teal);transform:translateY(-1px)}
+.wk-icoon{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:rgba(242,184,75,.16);color:#9a6512}
+.wk-tekst{flex:1;min-width:0}
+.wk-tekst b{display:block;font-size:16px}
+.wk-tekst small{display:block;margin-top:2px;font-size:13.5px;line-height:1.35;color:var(--zacht)}
+.wk-munten{flex:none;display:inline-flex;align-items:center;gap:6px;padding:6px 11px;border-radius:99px;background:rgba(242,184,75,.16);font-variant-numeric:tabular-nums}
+.wk-munten b{font-size:16px}
+@media (prefers-color-scheme:dark){.wk-icoon{background:rgba(242,184,75,.14);color:#f2c46b}.wk-munten{background:rgba(242,184,75,.14)}}
+
+/* het scherm zelf is doorzichtig: je ziet je snowboarder. Staand: de winkel onderin; breed: rechts. */
+#schermWinkel{background:none;align-items:flex-end;padding:0;overflow:hidden}
+.winkel-paneel{position:relative;max-width:640px;max-height:min(60vh,620px);margin:0 auto;padding:16px 20px 0;overflow-y:auto;overscroll-behavior:contain;border-radius:26px 26px 0 0;box-shadow:0 -10px 40px rgba(10,30,40,.22)}
+@media (min-width:900px) and (min-aspect-ratio:1/1){
+  #schermWinkel{align-items:stretch;justify-content:flex-end;padding:max(16px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(16px,env(safe-area-inset-bottom)) 16px}
+  .winkel-paneel{max-width:440px;max-height:none;height:100%;margin:0;border-radius:26px;box-shadow:var(--schaduw)}
+}
+.winkel-boven{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.winkel-boven .terug{margin:0 0 0 -4px}
+.beurs{display:inline-flex;align-items:center;gap:7px;margin:0;padding:6px 13px 6px 10px;border-radius:99px;background:rgba(242,184,75,.18);font-variant-numeric:tabular-nums}
+.beurs b{font-size:18px}
+.beurs .munt-icoon,.wk-munten .munt-icoon{width:16px;height:16px}
+.winkel-paneel h1{font-size:clamp(28px,6vw,36px);margin-bottom:12px}
+.winkel-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding:4px;margin-bottom:12px;border-radius:14px;background:rgba(47,143,134,.1)}
+.winkel-tabs button{min-height:40px;border:0;border-radius:10px;background:none;font-size:14.5px;font-weight:700;color:var(--zacht)}
+.winkel-tabs button[aria-selected=true]{background:var(--vlak);color:var(--tekst);box-shadow:0 1px 4px rgba(23,51,44,.12)}
+.winkel-lijst{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+@media (max-width:380px){.winkel-lijst{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.spul{position:relative;display:flex;flex-direction:column;align-items:center;gap:5px;min-height:112px;padding:12px 6px 10px;border:1.5px solid var(--lijn);border-radius:16px;background:transparent;text-align:center;transition:border-color .15s ease,background-color .15s ease}
+.spul:hover{border-color:var(--teal)}
+.spul[aria-pressed=true]{border-color:var(--groen);background:rgba(31,95,78,.07);box-shadow:inset 0 0 0 1.5px var(--groen)}
+.spul b{font-size:14px;line-height:1.2}
+.spul-prijs{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;font-weight:700;color:var(--zacht);font-variant-numeric:tabular-nums}
+.spul-prijs .munt-icoon{width:12px;height:12px}
+.spul-prijs.aan{color:var(--goed)}
+.spul-prijs.kennis{color:#8a5a00}
+.spul.op-slot .staal{filter:saturate(.35);opacity:.6}
+.spul.op-slot .staal::after{content:"";position:absolute;inset:0;margin:auto;width:18px;height:18px;background:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='4.5' y='10.5' width='15' height='10' rx='2.2' fill='%2317332c'/%3E%3Cpath d='M8 10.5V8a4 4 0 0 1 8 0v2.5' fill='none' stroke='%2317332c' stroke-width='2.2'/%3E%3C/svg%3E")}
+@media (prefers-color-scheme:dark){
+  .spul[aria-pressed=true]{background:rgba(127,216,190,.08);border-color:#7fd8be;box-shadow:inset 0 0 0 1.5px #7fd8be}
+  .spul-prijs.kennis{color:#f2c46b}.spul-prijs.aan{color:#7fd8be}
+  .winkel-tabs{background:rgba(127,216,190,.08)}
+}
+/* stalen: een rondje dat lijkt op het ding zelf */
+.staal{position:relative;display:block;width:46px;height:46px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.12)}
+.staal.jas{background:linear-gradient(170deg,var(--a) 0 58%,var(--b) 58% 72%,var(--a) 72%)}
+.staal.helm{background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.75),rgba(255,255,255,0) 32%),linear-gradient(160deg,var(--a),var(--b))}
+.staal.bril{border-radius:16px;height:28px;margin:9px 0;width:52px;background:linear-gradient(100deg,var(--a),var(--b) 70%,var(--a))}
+.staal.board{border-radius:99px;width:64px;height:20px;margin:13px 0;background:linear-gradient(90deg,var(--a),var(--b) 50%,var(--a))}
+.staal.vlam{background:radial-gradient(circle at 35% 25%,rgba(255,255,255,.35),rgba(255,255,255,0) 30%),linear-gradient(0deg,#ffe066 0%,#ff9f1c 30%,#e8432e 52%,#16181d 76%)}
+.staal.goud{background:linear-gradient(100deg,#8f6a17,#f0cf6a 40%,#fff4c4 52%,#d4a72c 64%,#8f6a17)}
+.staal.regenboog{background:linear-gradient(100deg,#7cc6ff,#b06bff 30%,#ff8d90 55%,#ffd166 78%,#7fd8be)}
+/* de knop onderin blijft staan als je door de spullen scrolt */
+.winkel-actie{position:sticky;bottom:0;z-index:1;display:flex;align-items:center;gap:12px;margin:12px -20px 0;padding:12px 20px max(14px,env(safe-area-inset-bottom));background:var(--vlak);border-top:1px solid var(--lijn)}
+.wa-tekst{flex:1;min-width:0;margin:0;font-size:14px;line-height:1.35;font-weight:600}
+.winkel-actie .groot.klein{flex:none;width:auto;margin:0;padding:0 18px;min-height:48px;font-size:15.5px}
+.winkel-actie .groot:disabled{background:var(--lijn);color:var(--zacht);cursor:default}
+@media (max-width:420px){.winkel-actie{flex-direction:column;align-items:stretch;gap:8px}.winkel-actie .groot.klein{width:100%}}
+.kennis{padding:4px 0 22px}
+.kennis h2.klein{margin-top:18px}
+.kennis-uitleg{margin:0 0 10px;font-size:14px;line-height:1.45;color:var(--zacht)}
+.kennis-lijst{list-style:none;margin:0;padding:0}
+.kennis-lijst li{display:grid;grid-template-columns:minmax(0,5.5em) 1fr auto;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--lijn);font-size:14px}
+.kennis-lijst b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.kb{display:block;height:8px;border-radius:99px;background:rgba(47,143,134,.15);overflow:hidden}
+.kb i{display:block;height:100%;border-radius:inherit;background:var(--teal);transform-origin:left center}
+.kt{font-weight:700;font-variant-numeric:tabular-nums;color:var(--zacht);white-space:nowrap}
+.kennis-lijst li.klaar .kb i{background:#d4a72c}
+.kennis-lijst li.klaar .kt{color:#8a5a00}
+@media (prefers-color-scheme:dark){.kennis-lijst li.klaar .kt{color:#f2c46b}}
+
+/* eindscherm: munten erbij en een nieuw beheerst hoofdstuk */
+.eind-munten{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 12px;margin:14px 0 12px;padding:12px 14px;border-radius:14px;background:rgba(242,184,75,.14)}
+.eind-munten p{margin:0;flex:1 1 220px;font-size:14.5px;line-height:1.4;font-weight:600}
+.tekstknop{min-height:44px;padding:0 4px;border:0;background:none;font-weight:800;font-size:15px;color:var(--groen);text-decoration:underline;text-underline-offset:3px}
+@media (prefers-color-scheme:dark){.tekstknop{color:#7fd8be}.eind-munten{background:rgba(242,184,75,.1)}}
+.eind-kennis{display:flex;align-items:center;gap:12px;margin:14px 0 4px;padding:14px 16px;border-radius:16px;background:linear-gradient(120deg,rgba(212,167,44,.2),rgba(242,184,75,.08));border:1.5px solid rgba(212,167,44,.55)}
+.eind-kennis svg{flex:none;color:#c8961f}
+.eind-kennis p{margin:0;font-weight:700;line-height:1.4}
