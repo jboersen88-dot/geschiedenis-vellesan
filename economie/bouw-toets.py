@@ -91,12 +91,13 @@ CONFIG["j3h3"]["bank"] = dict(maps=["j3h3"], terug2=("../h.html?p=jaar-3%2Fmavo%
 # oefen-SE's van 4 mavo: één toets over alle hoofdstukken van het SE (se56 = H5 + H6 + H7 van 3 mavo)
 CONFIG["se56"] = dict(titel="Oefen-SE · Economie jaar 4 mavo · H5, H6 en H7", key="eco-se56-toets-v1", bron="se56/bron", data="se56/bron/toetsen.json",
                       lab="../h.html?p=jaar-4%2Fse-h5-en-h6#oefenen", opg="Opgave", rek="Opgaven", terug=("../h.html?p=jaar-4%2Fse-h5-en-h6", "Terug naar het SE"))
-# SE 2 van 4 mavo (H5 + H6, 12 dec 2026): toets op maat uit de vragenbanken van beide hoofdstukken; per hoofdstuk ook een toets op maat met alleen die bank.
+# SE H5, H6 en H7 van 4 mavo (12 dec 2026, H7 erbij op 15 dec): toets op maat uit de vragenbanken van beide hoofdstukken; per hoofdstuk ook een toets op maat met alleen die bank.
 # De SE-pagina linkt met ?van=se (terugknop naar het SE) en #maat&soort=rek|theorie&s=2&n=1 (de starttoets: alle onderwerpen van één soort, 1 vraag per onderwerp).
 CONFIG["se56"]["img"] = "../img/foto/j4h5/se-overheid-belasting"
-CONFIG["se56"]["bank"] = dict(maps=["j4h5", "j4h6"], terug2=("../h.html?p=jaar-4%2Fse-h5-en-h6#oefenen", "Terug naar SE 2"))
-for _m in ("j4h5", "j4h6"):
-    CONFIG[_m]["bank"] = dict(maps=[_m], terug2=("../h.html?p=jaar-4%2Fse-h5-en-h6#oefenen", "Terug naar SE 2"))
+# 15 dec 2026: H7 uit het boek van 3 mavo (j3h7) hoort ook bij dit SE (Joost); de SE heet nu "SE H5, H6 en H7".
+CONFIG["se56"]["bank"] = dict(maps=["j4h5", "j4h6", "j3h7"], terug2=("../h.html?p=jaar-4%2Fse-h5-en-h6#oefenen", "Terug naar het SE"))
+for _m in ("j4h5", "j4h6", "j3h7"):
+    CONFIG[_m]["bank"] = dict(maps=[_m], terug2=("../h.html?p=jaar-4%2Fse-h5-en-h6#oefenen", "Terug naar het SE"))
 CONFIG["j4h5"]["img"] = "../img/foto/j4h5/overheid"
 CONFIG["j4h6"]["img"] = "../img/foto/j4h6/belasting"
 CONFIG["j4h4"]["img"] = "../img/foto/j4h4/werk"
