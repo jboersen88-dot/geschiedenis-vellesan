@@ -11,6 +11,7 @@ Joost vroeg om diep te zoeken naar plug-ins die de site beter maken, ook van and
   - Boekje 2 donker: knoppen `#d9575c` worden `#c94a50` (wit erop 4,6). PowerPoint-icoontje iets donkerder. Nummertjes op de Geschiedenis-startpagina iets donkerder.
   - Begrippenkaarten (flipkaarten): de kaart had de rol knop met een knop erin. Nu rol `group`; tikken en Enter werken zoals eerst.
   - Heldenbeelden zonder beschrijving krijgen `aria-hidden` in plaats van een lege `role="img"`. De fotostrip in de oefenomgeving is met het toetsenbord te bereiken.
+  - Oefenomgeving op 820 px (iPad): de vier grote tabbladknoppen liepen met een breder lettertype (als Inter niet laadt) buiten beeld. De uitlegregel onder de knoppen verdwijnt nu tot 900 px in plaats van 760 px. Gevonden doordat de test op GitHub andere lettertypes heeft.
   - Het logo "MB" op de telefoon: de naam voor de schermlezer begint nu ook met "MB", zodat spraakbesturing ("tik op MB") werkt.
 - Versie van `economie.js` en `economie.css` op `20261215b`. Alle oefenomgevingen en `boekje-2/app.html` opnieuw gebouwd met de bouwscripts.
 
