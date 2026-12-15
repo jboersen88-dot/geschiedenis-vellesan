@@ -1,0 +1,2640 @@
+{
+"1": [
+{
+"id": "iink-1-03",
+"ond": "iink",
+"s": 1,
+"soort": "mc",
+"v": "Wat is een overdrachtsinkomen?",
+"o": [
+"Inkomen zonder directe tegenprestatie",
+"Loon dat je krijgt voor overwerk",
+"Rente die je krijgt over je spaargeld",
+"Winst die je met een bedrijf maakt"
+],
+"j": 0,
+"u": "Bijvoorbeeld zakgeld, kinderbijslag of een uitkering: je hoeft er niet direct iets voor te doen.",
+"h": "c565adcd",
+"tk": 1
+},
+{
+"id": "ibest-1-02",
+"ond": "ibest",
+"s": 1,
+"soort": "mc",
+"v": "Wat is een doelgroep?",
+"o": [
+"De groep consumenten waar een bedrijf zich op richt",
+"Alle mensen die in een winkel van het bedrijf werken",
+"De klanten die al eerder iets bij het bedrijf kochten",
+"Een groep bedrijven die samen een product maken"
+],
+"j": 0,
+"u": "Een bedrijf kiest een doelgroep op basis van bijvoorbeeld leeftijd, budget of interesses.",
+"h": "6fbd51ac",
+"tk": 1
+},
+{
+"id": "imark-1-04",
+"ond": "imark",
+"s": 1,
+"soort": "mc",
+"v": "Een winkel kiest bewust voor deskundig, goed opgeleid personeel. Welke P is dit?",
+"o": [
+"Personeel",
+"Presentatie",
+"Product",
+"Prijs"
+],
+"j": 0,
+"u": "Personeel: hoog of laag opgeleid, deskundig of niet.",
+"h": "a5e1d4c2",
+"tk": 1
+},
+{
+"id": "iduur-1-06",
+"ond": "iduur",
+"s": 1,
+"soort": "gf",
+"titel": "Goed of fout?",
+"tekst": "",
+"delen": [
+{
+"id": "",
+"v": "Goed of fout?",
+"velden": [
+{
+"type": "keuze",
+"opties": [
+"Goed",
+"Fout"
+],
+"j": 0,
+"p": 1,
+"label": "Fairtrade koffie kopen is een voorbeeld van duurzaam consumeren."
+},
+{
+"type": "keuze",
+"opties": [
+"Goed",
+"Fout"
+],
+"j": 1,
+"p": 1,
+"label": "Maatschappelijke kosten zitten altijd in de prijs van een product."
+},
+{
+"type": "keuze",
+"opties": [
+"Goed",
+"Fout"
+],
+"j": 0,
+"p": 1,
+"label": "Een tweedehands fiets kopen spaart grondstoffen."
+},
+{
+"type": "keuze",
+"opties": [
+"Goed",
+"Fout"
+],
+"j": 1,
+"p": 1,
+"label": "Bij duurzaam consumeren let je alleen op de prijs."
+}
+],
+"uitw": [
+"Maatschappelijke kosten zitten juist niet in de prijs: de samenleving betaalt ze.",
+"Bij duurzaam consumeren let je op mens, dier en milieu."
+]
+}
+],
+"p": 4,
+"h": "25102e58",
+"tk": 1
+},
+{
+"id": "ibruto-1-01",
+"ond": "ibruto",
+"s": 1,
+"soort": "mc",
+"v": "Wat is het brutoloon?",
+"o": [
+"Je loon vóór aftrek van belastingen en premies",
+"Je loon na aftrek van belastingen en premies",
+"Het loon dat uiteindelijk op je rekening komt",
+"Je loon plus het vakantiegeld in mei"
+],
+"j": 0,
+"u": "Bruto = alles erin. Netto = wat je overhoudt.",
+"h": "0b0a7848",
+"tk": 1
+},
+{
+"id": "igroei-1-08",
+"ond": "igroei",
+"s": 1,
+"soort": "reken",
+"titel": "Loonsverhoging",
+"tekst": "Jesse verdient €1.850 per maand. Hij krijgt 4% loonsverhoging.",
+"delen": [
+{
+"id": "",
+"v": "Bereken met de groeifactor zijn nieuwe loon.",
+"velden": [
+{
+"type": "open",
+"p": 1,
+"label": "Berekening en antwoord: nieuw loon",
+"ph": "Schrijf je berekening en je antwoord",
+"v": "Jesse verdient €1.850 per maand. Hij krijgt 4% loonsverhoging. Bereken met de groeifactor zijn nieuwe loon. Schrijf de berekening en het antwoord op.",
+"model": "groeifactor = 1 + (4 : 100) = 1,04. 1.850 × 1,04 = €1.924,00",
+"g": [
+{
+"t": "het juiste antwoord: €1.924,00, met een berekening",
+"p": 1
+}
+],
+"h": [],
+"een": 1,
+"nr": "igroei-1-08-1"
+}
+],
+"uitw": [
+"groeifactor = 1 + (4 : 100) = 1,04. 1.850 × 1,04 = €1.924,00"
+]
+}
+],
+"p": 1,
+"h": "3fcb8fed",
+"tk": 1
+},
+{
+"id": "iversch-1-03",
+"ond": "iversch",
+"s": 1,
+"soort": "mc",
+"v": "Wat is het sociaal minimum?",
+"o": [
+"Het minimale inkomen dat je volgens de overheid nodig hebt om rond te komen",
+"Het laagste loon dat een topsporter in Nederland per jaar mag verdienen",
+"Het inkomen dat een modale werknemer elk jaar verdient met zijn werk",
+"Het bedrag dat je volgens de bank elke maand minimaal moet sparen"
+],
+"j": 0,
+"u": "Bijvoorbeeld de bijstandsuitkering is op het sociaal minimum gebaseerd.",
+"h": "0c59379f",
+"tk": 1
+},
+{
+"id": "ilorenz-1-06",
+"ond": "ilorenz",
+"s": 1,
+"soort": "reken",
+"titel": "Wie verdient wat?",
+"tekst": "De tabel laat zien welk deel van het totale inkomen de bevolking van land Y verdient, opgeteld van arm naar rijk.",
+"delen": [
+{
+"id": "a",
+"v": "Hoeveel procent van het inkomen verdient de rijkste 20%?",
+"velden": [
+{
+"type": "open",
+"p": 1,
+"label": "Berekening en antwoord: rijkste 20%",
+"ph": "Schrijf je berekening en je antwoord",
+"v": "De tabel laat zien welk deel van het totale inkomen de bevolking van land Y verdient, opgeteld van arm naar rijk. Hoeveel procent van het inkomen verdient de rijkste 20%? Schrijf de berekening en het antwoord op.",
+"model": "100% − 50% = 50%",
+"g": [
+{
+"t": "het juiste antwoord: 50,0%, met een berekening",
+"p": 1
+}
+],
+"h": [],
+"een": 1,
+"nr": "ilorenz-1-06-1"
+}
+],
+"uitw": [
+"100% − 50% = 50%"
+]
+},
+{
+"id": "b",
+"v": "Hoeveel procent verdient de groep van 20% tot 40%?",
+"velden": [
+{
+"type": "open",
+"p": 1,
+"label": "Berekening en antwoord: tweede groep",
+"ph": "Schrijf je berekening en je antwoord",
+"v": "De tabel laat zien welk deel van het totale inkomen de bevolking van land Y verdient, opgeteld van arm naar rijk. Hoeveel procent verdient de groep van 20% tot 40%? Schrijf de berekening en het antwoord op.",
+"model": "cumulatief − vorig cumulatief = 14% − 5% = 9%",
+"g": [
+{
+"t": "het juiste antwoord: 9,0%, met een berekening",
+"p": 1
+}
+],
+"h": [],
+"een": 1,
+"nr": "ilorenz-1-06-2"
+}
+],
+"uitw": [
+"cumulatief − vorig cumulatief = 14% − 5% = 9%"
+]
+}
+],
+"tabel": [
+[
+"Bevolking",
+"Cumulatief % van het inkomen"
+],
+[
+"armste 20%",
+"5%"
+],
+[
+"armste 40%",
+"14%"
+],
+[
+"armste 60%",
+"28%"
+],
+[
+"armste 80%",
+"50%"
+],
+[
+"alle 100%",
+"100%"
+]
+],
+"p": 2,
+"h": "446a5dbf",
+"tk": 1
+},
+{
+"id": "ischaars-1-05",
+"ond": "ischaars",
+"s": 1,
+"soort": "mc",
+"v": "Welke goederen zijn vrije goederen?",
+"o": [
+"Zonlicht, regenwater en wind",
+"Brood, melk en kaas",
+"Kleding en schoenen",
+"Een telefoon en een tablet"
+],
+"j": 0,
+"u": "Vrije goederen komen vanzelf voor en kosten niets.",
+"h": "3b60d2f0",
+"tk": 1
+},
+{
+"id": "iwelv-1-05",
+"ond": "iwelv",
+"s": 1,
+"soort": "indeel",
+"titel": "Welvaart of welzijn?",
+"tekst": "",
+"delen": [
+{
+"id": "",
+"v": "Hoort het vooral bij welvaart of bij welzijn?",
+"velden": [
+{
+"type": "keuze",
+"opties": [
+"Welvaart",
+"Welzijn"
+],
+"j": 0,
+"p": 1,
+"label": "Een hoger loon"
+},
+{
+"type": "keuze",
+"opties": [
+"Welvaart",
+"Welzijn"
+],
+"j": 1,
+"p": 1,
+"label": "Goede vrienden hebben"
+},
+{
+"type": "keuze",
+"opties": [
+"Welvaart",
+"Welzijn"
+],
+"j": 0,
+"p": 1,
+"label": "Een nieuwe auto kopen"
+},
+{
+"type": "keuze",
+"opties": [
+"Welvaart",
+"Welzijn"
+],
+"j": 1,
+"p": 1,
+"label": "Je gezond voelen"
+},
+{
+"type": "keuze",
+"opties": [
+"Welvaart",
+"Welzijn"
+],
+"j": 0,
+"p": 1,
+"label": "Een groter huis"
+},
+{
+"type": "keuze",
+"opties": [
+"Welvaart",
+"Welzijn"
+],
+"j": 1,
+"p": 1,
+"label": "In vrijheid je mening mogen geven"
+}
+],
+"uitw": [
+"Welvaart: wat je met je middelen kunt kopen. Welzijn: de brede kwaliteit van je leven."
+]
+}
+],
+"p": 6,
+"h": "4ada2161",
+"tk": 1
+},
+{
+"id": "ibbp-1-04",
+"ond": "ibbp",
+"s": 1,
+"soort": "reken",
+"titel": "BBP per inwoner",
+"tekst": "Land K heeft een BBP van €264 miljard en 6 miljoen inwoners.",
+"delen": [
+{
+"id": "",
+"v": "Bereken het BBP per inwoner.",
+"velden": [
+{
+"type": "open",
+"p": 1,
+"label": "Berekening en antwoord: bBP per inwoner",
+"ph": "Schrijf je berekening en je antwoord",
+"v": "Land K heeft een BBP van €264 miljard en 6 miljoen inwoners. Bereken het BBP per inwoner. Schrijf de berekening en het antwoord op.",
+"model": "BBP : aantal inwoners = 264.000.000.000 : 6.000.000 = €44.000",
+"g": [
+{
+"t": "het juiste antwoord: €44.000,00, met een berekening",
+"p": 1
+}
+],
+"h": [],
+"een": 1,
+"nr": "ibbp-1-04-1"
+}
+],
+"uitw": [
+"BBP : aantal inwoners = 264.000.000.000 : 6.000.000 = €44.000"
+]
+}
+],
+"p": 1,
+"h": "2655ca5e",
+"tk": 1
+},
+{
+"id": "iproc-1-03",
+"ond": "iproc",
+"s": 1,
+"soort": "reken",
+"titel": "Meer leerlingen",
+"tekst": "Een school had 1.250 leerlingen. Nu zijn het er 1.400.",
+"delen": [
+{
+"id": "",
+"v": "Bereken met hoeveel procent het aantal leerlingen is gestegen.",
+"velden": [
+{
+"type": "open",
+"p": 1,
+"label": "Berekening en antwoord: stijging",
+"ph": "Schrijf je berekening en je antwoord",
+"v": "Een school had 1.250 leerlingen. Nu zijn het er 1.400. Bereken met hoeveel procent het aantal leerlingen is gestegen. Schrijf de berekening en het antwoord op.",
+"model": "(nieuw − oud) : oud × 100 = (1.400 − 1.250) : 1.250 × 100 = 12%",
+"g": [
+{
+"t": "het juiste antwoord: 12,0%, met een berekening",
+"p": 1
+}
+],
+"h": [],
+"een": 1,
+"nr": "iproc-1-03-1"
+}
+],
+"uitw": [
+"(nieuw − oud) : oud × 100 = (1.400 − 1.250) : 1.250 × 100 = 12%"
+]
+}
+],
+"p": 1,
+"h": "952fcfbe",
+"tk": 1
+},
+{
+"id": "iindex-1-07",
+"ond": "iindex",
+"s": 1,
+"soort": "reken",
+"titel": "Naar de bioscoop",
+"tekst": "Een bioscoopkaartje kostte in het basisjaar €10,50. Nu kost het €12,60.",
+"delen": [
+{
+"id": "a",
+"v": "Bereken het indexcijfer van nu.",
+"velden": [
+{
+"type": "open",
+"p": 1,
+"label": "Berekening en antwoord: indexcijfer",
+"ph": "Schrijf je berekening en je antwoord",
+"v": "Een bioscoopkaartje kostte in het basisjaar €10,50. Nu kost het €12,60. Bereken het indexcijfer van nu. Schrijf de berekening en het antwoord op.",
+"model": "(nieuw getal : getal basisjaar) × 100 = (12,60 : 10,50) × 100 = 120",
+"g": [
+{
+"t": "het juiste antwoord: 120, met een berekening",
+"p": 1
+}
+],
+"h": [],
+"een": 1,
+"nr": "iindex-1-07-1"
+}
+],
+"uitw": [
+"(nieuw getal : getal basisjaar) × 100 = (12,60 : 10,50) × 100 = 120"
+]
+},
+{
+"id": "b",
+"v": "Met hoeveel procent is de prijs gestegen sinds het basisjaar?",
+"velden": [
+{
+"type": "num",
+"ans": [
+20.0
+],
+"p": 1,
+"eenh": "%",
+"tol": 0.05,
+"label": "Stijging"
+}
+],
+"uitw": [
+"120 − 100 = 20%"
+]
+}
+],
+"p": 2,
+"h": "c97db1bb",
+"tk": 1
+},
+{
+"id": "iinfl-1-06",
+"ond": "iinfl",
+"s": 1,
+"soort": "gf",
+"titel": "Goed of fout?",
+"tekst": "",
+"delen": [
+{
+"id": "",
+"v": "Goed of fout?",
+"velden": [
+{
+"type": "keuze",
+"opties": [
+"Goed",
+"Fout"
+],
+"j": 0,
+"p": 1,
+"label": "Bij inflatie stijgt het algemeen prijspeil."
+},
+{
+"type": "keuze",
+"opties": [
+"Goed",
+"Fout"
+],
+"j": 0,
+"p": 1,
+"label": "Bij deflatie stellen mensen grote aankopen vaak uit."
+},
+{
+"type": "keuze",
+"opties": [
+"Goed",
+"Fout"
+],
+"j": 1,
+"p": 1,
+"label": "Een lagere btw zorgt voor inflatie."
+},
+{
+"type": "keuze",
+"opties": [
+"Goed",
+"Fout"
+],
+"j": 0,
+"p": 1,
+"label": "Hogere olieprijzen kunnen inflatie veroorzaken."
+}
+],
+"uitw": [
+"Een hogere btw maakt producten duurder en kan inflatie veroorzaken; een lagere btw niet."
+]
+}
+],
+"p": 4,
+"h": "a788f4c8",
+"tk": 1
+},
+{
+"id": "ikoop-1-06",
+"ond": "ikoop",
+"s": 1,
+"soort": "reken",
+"titel": "Meer loon",
+"tekst": "Je loon stijgt met 3,5%. De inflatie is 2%.",
+"delen": [
+{
+"id": "",
+"v": "Bereken met hoeveel procent je koopkracht verandert.",
+"velden": [
+{
+"type": "open",
+"p": 1,
+"label": "Berekening en antwoord: koopkracht",
+"ph": "Schrijf je berekening en je antwoord",
+"v": "Je loon stijgt met 3,5%. De inflatie is 2%. Bereken met hoeveel procent je koopkracht verandert. Schrijf de berekening en het antwoord op.",
+"model": "nominale verandering − inflatie = 3,5% − 2% = 1,5%",
+"g": [
+{
+"t": "het juiste antwoord: 1,5%, met een berekening",
+"p": 1
+}
+],
+"h": [],
+"een": 1,
+"nr": "ikoop-1-06-1"
+}
+],
+"uitw": [
+"nominale verandering − inflatie = 3,5% − 2% = 1,5%"
+]
+}
+],
+"p": 1,
+"h": "15bb53ca",
+"tk": 1
+},
+{
+"id": "ispir-1-06",
+"ond": "ispir",
+"s": 1,
+"soort": "gf",
+"titel": "Goed of fout?",
+"tekst": "",
+"delen": [
+{
+"id": "",
+"v": "Goed of fout?",
+"velden": [
+{
+"type": "keuze",
+"opties": [
+"Goed",
+"Fout"
+],
+"j": 0,
+"p": 1,
+"label": "Prijscompensatie houdt de koopkracht ongeveer gelijk."
+},
+{
+"type": "keuze",
+"opties": [
+"Goed",
+"Fout"
+],
+"j": 0,
+"p": 1,
+"label": "De vakbond onderhandelt over de lonen in de cao."
+},
+{
+"type": "keuze",
+"opties": [
+"Goed",
+"Fout"
+],
+"j": 1,
+"p": 1,
+"label": "Bij een loon-prijsspiraal dalen de prijzen steeds verder."
+},
+{
+"type": "keuze",
+"opties": [
+"Goed",
+"Fout"
+],
+"j": 1,
+"p": 1,
+"label": "Prijscompensatie betekent korting op producten."
+}
+],
+"uitw": [
+"Bij een loon-prijsspiraal stijgen lonen en prijzen steeds verder.",
+"Prijscompensatie is een loonsverhoging om de inflatie goed te maken."
+]
+}
+],
+"p": 4,
+"h": "f499d78d",
+"tk": 1
+},
+{
+"id": "icpi-1-05",
+"ond": "icpi",
+"s": 1,
+"soort": "reken",
+"titel": "Een klein mandje",
+"tekst": "Een mandje heeft twee productgroepen: voeding (weging 40, indexcijfer 105) en wonen (weging 60, indexcijfer 110).",
+"delen": [
+{
+"id": "",
+"v": "Bereken het cpi.",
+"velden": [
+{
+"type": "open",
+"p": 1,
+"label": "Berekening en antwoord: cpi",
+"ph": "Schrijf je berekening en je antwoord",
+"v": "Een mandje heeft twee productgroepen: voeding (weging 40, indexcijfer 105) en wonen (weging 60, indexcijfer 110). Bereken het cpi. Schrijf de berekening en het antwoord op.",
+"model": "(40 × 105 + 60 × 110) : 100 = (4.200 + 6.600) : 100 = 108",
+"g": [
+{
+"t": "het juiste antwoord: 108, met een berekening",
+"p": 1
+}
+],
+"h": [],
+"een": 1,
+"nr": "icpi-1-05-1"
+}
+],
+"uitw": [
+"(40 × 105 + 60 × 110) : 100 = (4.200 + 6.600) : 100 = 108"
+]
+}
+],
+"p": 1,
+"h": "de72f619",
+"tk": 1
+}
+],
+"2": [
+{
+"id": "iink-2-04",
+"ond": "iink",
+"s": 2,
+"soort": "gf",
+"titel": "Goed of fout?",
+"tekst": "",
+"delen": [
+{
+"id": "",
+"v": "Goed of fout?",
+"velden": [
+{
+"type": "keuze",
+"opties": [
+"Goed",
+"Fout"
+],
+"j": 0,
+"p": 1,
+"label": "Huur die je ontvangt voor een kamer is inkomen uit bezit."
+},
+{
+"type": "keuze",
+"opties": [
+"Goed",
+"Fout"
+],
+"j": 1,
+"p": 1,
+"label": "Een WW-uitkering is een primair inkomen."
+},
+{
+"type": "keuze",
+"opties": [
+"Goed",
+"Fout"
+],
+"j": 0,
+"p": 1,
+"label": "Een primair inkomen verdien je door mee te doen aan de productie."
+},
+{
+"type": "keuze",
+"opties": [
+"Goed",
+"Fout"
+],
+"j": 1,
+"p": 1,
+"label": "Rente op je spaargeld is inkomen uit arbeid."
+}
+],
+"uitw": [
+"Een uitkering is een overdrachtsinkomen, geen primair inkomen.",
+"Rente krijg je omdat je geld bezit: inkomen uit bezit."
+]
+}
+],
+"p": 4,
+"h": "059dbf78",
+"tk": 1
+},
+{
+"id": "ibest-2-01",
+"ond": "ibest",
+"s": 2,
+"soort": "mc",
+"v": "Waarom zijn jongeren voor veel bedrijven een interessante doelgroep?",
+"o": [
+"Ze zijn makkelijk te beïnvloeden en blijven een merk vaak trouw",
+"Ze hebben nooit geld, dus ze moeten voor alles eerst lenen",
+"Ze kopen alleen tweedehands spullen en nooit iets nieuws",
+"Ze kijken nooit naar reclame en zijn dus moeilijk te bereiken"
+],
+"j": 0,
+"u": "Jongeren hebben vaak geld te besteden, willen steeds iets nieuws en bouwen een band op met merken.",
+"h": "44635de0",
+"tk": 1
+},
+{
+"id": "imark-2-04",
+"ond": "imark",
+"s": 2,
+"soort": "indeel",
+"titel": "Welke P?",
+"tekst": "",
+"delen": [
+{
+"id": "",
+"v": "Bij welke P van de marketingmix hoort het?",
+"velden": [
+{
+"type": "keuze",
+"opties": [
+"Product",
+"Prijs",
+"Plaats",
+"Promotie",
+"Personeel",
+"Presentatie"
+],
+"j": 1,
+"p": 1,
+"label": "Een supermarkt geeft 25% korting op alle frisdrank."
+},
+{
+"type": "keuze",
+"opties": [
+"Product",
+"Prijs",
+"Plaats",
+"Promotie",
+"Personeel",
+"Presentatie"
+],
+"j": 2,
+"p": 1,
+"label": "Een telefoonmerk verkoopt zijn toestel alleen in eigen winkels en de eigen webshop."
+},
+{
+"type": "keuze",
+"opties": [
+"Product",
+"Prijs",
+"Plaats",
+"Promotie",
+"Personeel",
+"Presentatie"
+],
+"j": 5,
+"p": 1,
+"label": "Een kledingzaak zet de nieuwe collectie mooi uitgelicht in de etalage."
+},
+{
+"type": "keuze",
+"opties": [
+"Product",
+"Prijs",
+"Plaats",
+"Promotie",
+"Personeel",
+"Presentatie"
+],
+"j": 4,
+"p": 1,
+"label": "Een fietsenwinkel laat alleen ervaren monteurs de klanten adviseren."
+},
+{
+"type": "keuze",
+"opties": [
+"Product",
+"Prijs",
+"Plaats",
+"Promotie",
+"Personeel",
+"Presentatie"
+],
+"j": 0,
+"p": 1,
+"label": "Een chipsmerk brengt een nieuwe smaak uit in een nieuwe verpakking."
+},
+{
+"type": "keuze",
+"opties": [
+"Product",
+"Prijs",
+"Plaats",
+"Promotie",
+"Personeel",
+"Presentatie"
+],
+"j": 3,
+"p": 1,
+"label": "Een schoenenmerk betaalt een influencer om de schoenen te dragen."
+}
+],
+"uitw": [
+"Product: wat je verkoopt. Prijs: wat het kost. Plaats: waar je het verkoopt. Promotie: reclame en sponsoring. Personeel: wie de klanten helpt. Presentatie: hoe de producten in de winkel staan."
+]
+}
+],
+"p": 6,
+"h": "32bf5f5b",
+"tk": 1
+},
+{
+"id": "iduur-2-01",
+"ond": "iduur",
+"s": 2,
+"soort": "mc",
+"v": "Rundersteak veroorzaakt per kilo veel meer CO₂-uitstoot dan noten. Wat kun je hieruit leren over duurzaam consumeren?",
+"o": [
+"Je kunt je CO₂-uitstoot verlagen door andere producten te kiezen",
+"Het maakt voor het milieu helemaal niet uit wat je elke dag eet",
+"Vlees is altijd goedkoper dan noten, dus dat is de beste keuze",
+"Noten zijn schaars, dus je kunt beter alleen vlees blijven eten"
+],
+"j": 0,
+"u": "Met je keuze voor producten verklein je de maatschappelijke kosten, zoals CO₂-uitstoot.",
+"h": "b0250a84",
+"tk": 1
+},
+{
+"id": "ibruto-2-04",
+"ond": "ibruto",
+"s": 2,
+"soort": "reken",
+"titel": "Wat kan Ruben uitgeven?",
+"tekst": "Ruben verdient €3.100 bruto per maand en betaalt €682 aan loonbelasting en premies. Hij betaalt €148 voor zijn zorgverzekering en €42 aan gemeentelijke heffingen.",
+"delen": [
+{
+"id": "a",
+"v": "Bereken zijn nettoloon.",
+"velden": [
+{
+"type": "open",
+"p": 1,
+"label": "Berekening en antwoord: nettoloon",
+"ph": "Schrijf je berekening en je antwoord",
+"v": "Ruben verdient €3.100 bruto per maand en betaalt €682 aan loonbelasting en premies. Hij betaalt €148 voor zijn zorgverzekering en €42 aan gemeentelijke heffingen. Bereken zijn nettoloon. Schrijf de berekening en het antwoord op.",
+"model": "€3.100 − €682 = €2.418,00",
+"g": [
+{
+"t": "het juiste antwoord: €2.418,00, met een berekening",
+"p": 1
+}
+],
+"h": [],
+"een": 1,
+"nr": "ibruto-2-04-1"
+}
+],
+"uitw": [
+"€3.100 − €682 = €2.418,00"
+]
+},
+{
+"id": "b",
+"v": "Bereken zijn besteedbaar inkomen.",
+"velden": [
+{
+"type": "open",
+"p": 1,
+"label": "Berekening en antwoord: besteedbaar inkomen",
+"ph": "Schrijf je berekening en je antwoord",
+"v": "Ruben verdient €3.100 bruto per maand en betaalt €682 aan loonbelasting en premies. Hij betaalt €148 voor zijn zorgverzekering en €42 aan gemeentelijke heffingen. Bereken zijn besteedbaar inkomen. Schrijf de berekening en het antwoord op.",
+"model": "€2.418 − €148 − €42 = €2.228,00",
+"g": [
+{
+"t": "het juiste antwoord: €2.228,00, met een berekening",
+"p": 1
+}
+],
+"h": [],
+"een": 1,
+"nr": "ibruto-2-04-2"
+}
+],
+"uitw": [
+"€2.418 − €148 − €42 = €2.228,00"
+]
+}
+],
+"p": 2,
+"h": "068f4189",
+"tk": 1
+},
+{
+"id": "igroei-2-06",
+"ond": "igroei",
+"s": 2,
+"soort": "reken",
+"titel": "Uitverkoop",
+"tekst": "Een spelcomputer kost €460. In de uitverkoop gaat er 15% af. Bij de kassa krijg je daarna nog eens 10% korting op de nieuwe prijs.",
+"delen": [
+{
+"id": "a",
+"v": "Bereken de prijs na 15% korting.",
+"velden": [
+{
+"type": "open",
+"p": 1,
+"label": "Berekening en antwoord: prijs na 15%",
+"ph": "Schrijf je berekening en je antwoord",
+"v": "Een spelcomputer kost €460. In de uitverkoop gaat er 15% af. Bij de kassa krijg je daarna nog eens 10% korting op de nieuwe prijs. Bereken de prijs na 15% korting. Schrijf de berekening en het antwoord op.",
+"model": "groeifactor = 1 − (15 : 100) = 0,85. 460 × 0,85 = €391,00",
+"g": [
+{
+"t": "het juiste antwoord: €391,00, met een berekening",
+"p": 1
+}
+],
+"h": [],
+"een": 1,
+"nr": "igroei-2-06-1"
+}
+],
+"uitw": [
+"groeifactor = 1 − (15 : 100) = 0,85. 460 × 0,85 = €391,00"
+]
+},
+{
+"id": "b",
+"v": "Bereken de prijs die je bij de kassa betaalt.",
+"velden": [
+{
+"type": "open",
+"p": 1,
+"label": "Berekening en antwoord: prijs bij de kassa",
+"ph": "Schrijf je berekening en je antwoord",
+"v": "Een spelcomputer kost €460. In de uitverkoop gaat er 15% af. Bij de kassa krijg je daarna nog eens 10% korting op de nieuwe prijs. Bereken de prijs die je bij de kassa betaalt. Schrijf de berekening en het antwoord op.",
+"model": "groeifactor = 0,9. 391 × 0,9 = €351,90",
+"g": [
+{
+"t": "het juiste antwoord: €351,90, met een berekening",
+"p": 1
+}
+],
+"h": [],
+"een": 1,
+"nr": "igroei-2-06-2"
+}
+],
+"uitw": [
+"groeifactor = 0,9. 391 × 0,9 = €351,90"
+]
+}
+],
+"p": 2,
+"h": "04fc492e",
+"tk": 1
+},
+{
+"id": "iversch-2-01",
+"ond": "iversch",
+"s": 2,
+"soort": "mc",
+"v": "Waarom is het modaal inkomen een betere maatstaf dan het gemiddelde inkomen?",
+"o": [
+"Extreem hoge inkomens trekken het gemiddelde omhoog",
+"Het modaal inkomen is altijd hoger dan het gemiddelde",
+"Het gemiddelde inkomen bestaat eigenlijk helemaal niet",
+"Het modaal inkomen is hetzelfde als het sociaal minimum"
+],
+"j": 0,
+"u": "Het modaal inkomen laat zien wat de meeste mensen verdienen.",
+"h": "93468521",
+"tk": 1
+},
+{
+"id": "ilorenz-2-05",
+"ond": "ilorenz",
+"s": 2,
+"soort": "reken",
+"titel": "Van groep naar curve",
+"tekst": "De tabel laat per groep van 20% zien welk deel van het inkomen die groep verdient, van arm (1e) naar rijk (5e). Voor de Lorenzcurve tel je op.",
+"delen": [
+{
+"id": "a",
+"v": "Bereken het cumulatieve percentage van de armste 60%.",
+"velden": [
+{
+"type": "open",
+"p": 1,
+"label": "Berekening en antwoord: armste 60%",
+"ph": "Schrijf je berekening en je antwoord",
+"v": "De tabel laat per groep van 20% zien welk deel van het inkomen die groep verdient, van arm (1e) naar rijk (5e). Voor de Lorenzcurve tel je op. Bereken het cumulatieve percentage van de armste 60%. Schrijf de berekening en het antwoord op.",
+"model": "7% + 12% + 17% = 36%",
+"g": [
+{
+"t": "het juiste antwoord: 36,0%, met een berekening",
+"p": 1
+}
+],
+"h": [],
+"een": 1,
+"nr": "ilorenz-2-05-1"
+}
+],
+"uitw": [
+"7% + 12% + 17% = 36%"
+]
+},
+{
+"id": "b",
+"v": "Bereken het cumulatieve percentage van de armste 80%.",
+"velden": [
+{
+"type": "open",
+"p": 1,
+"label": "Berekening en antwoord: armste 80%",
+"ph": "Schrijf je berekening en je antwoord",
+"v": "De tabel laat per groep van 20% zien welk deel van het inkomen die groep verdient, van arm (1e) naar rijk (5e). Voor de Lorenzcurve tel je op. Bereken het cumulatieve percentage van de armste 80%. Schrijf de berekening en het antwoord op.",
+"model": "36% + 23% = 59%",
+"g": [
+{
+"t": "het juiste antwoord: 59,0%, met een berekening",
+"p": 1
+}
+],
+"h": [],
+"een": 1,
+"nr": "ilorenz-2-05-2"
+}
+],
+"uitw": [
+"36% + 23% = 59%"
+]
+}
+],
+"tabel": [
+[
+"Groep",
+"% van het inkomen"
+],
+[
+"1e 20%",
+"7%"
+],
+[
+"2e 20%",
+"12%"
+],
+[
+"3e 20%",
+"17%"
+],
+[
+"4e 20%",
+"23%"
+],
+[
+"5e 20%",
+"41%"
+]
+],
+"p": 2,
+"h": "ee0a3c4f",
+"tk": 1
+},
+{
+"id": "ischaars-2-05",
+"ond": "ischaars",
+"s": 2,
+"soort": "gf",
+"titel": "Goed of fout?",
+"tekst": "",
+"delen": [
+{
+"id": "",
+"v": "Goed of fout?",
+"velden": [
+{
+"type": "keuze",
+"opties": [
+"Goed",
+"Fout"
+],
+"j": 0,
+"p": 1,
+"label": "Tijd is een schaars middel."
+},
+{
+"type": "keuze",
+"opties": [
+"Goed",
+"Fout"
+],
+"j": 1,
+"p": 1,
+"label": "Een goed dat gratis is, is altijd een vrij goed."
+},
+{
+"type": "keuze",
+"opties": [
+"Goed",
+"Fout"
+],
+"j": 0,
+"p": 1,
+"label": "De drie productiemiddelen zijn arbeid, kapitaal en natuur."
+},
+{
+"type": "keuze",
+"opties": [
+"Goed",
+"Fout"
+],
+"j": 0,
+"p": 1,
+"label": "Omdat je middelen beperkt zijn, moet je prioriteiten stellen."
+}
+],
+"uitw": [
+"Ook een gratis goed is schaars als er productiemiddelen nodig zijn om het te maken."
+]
+}
+],
+"p": 4,
+"h": "f667899e",
+"tk": 1
+},
+{
+"id": "iwelv-2-03",
+"ond": "iwelv",
+"s": 2,
+"soort": "mc",
+"v": "Een land heeft een hoog BBP per inwoner, maar veel mensen voelen zich onveilig en ongezond. Wat zegt dit over welvaart en welzijn?",
+"o": [
+"Hoge welvaart, maar een laag welzijn",
+"Lage welvaart en een hoog welzijn",
+"Hoge welvaart en een hoog welzijn",
+"Lage welvaart en een laag welzijn"
+],
+"j": 0,
+"u": "Het BBP zegt iets over welvaart (middelen). Gezondheid en veiligheid horen bij welzijn.",
+"h": "a1e8d5e9",
+"tk": 1
+},
+{
+"id": "ibbp-2-03",
+"ond": "ibbp",
+"s": 2,
+"soort": "reken",
+"titel": "Twee landen",
+"tekst": "Land R heeft een BBP van €1.200 miljard en 48 miljoen inwoners. Land S heeft een BBP van €390 miljard en 13 miljoen inwoners.",
+"delen": [
+{
+"id": "a",
+"v": "Bereken het BBP per inwoner van land R.",
+"velden": [
+{
+"type": "open",
+"p": 1,
+"label": "Berekening en antwoord: land R",
+"ph": "Schrijf je berekening en je antwoord",
+"v": "Land R heeft een BBP van €1.200 miljard en 48 miljoen inwoners. Land S heeft een BBP van €390 miljard en 13 miljoen inwoners. Bereken het BBP per inwoner van land R. Schrijf de berekening en het antwoord op.",
+"model": "1.200.000.000.000 : 48.000.000 = €25.000",
+"g": [
+{
+"t": "het juiste antwoord: €25.000,00, met een berekening",
+"p": 1
+}
+],
+"h": [],
+"een": 1,
+"nr": "ibbp-2-03-1"
+}
+],
+"uitw": [
+"1.200.000.000.000 : 48.000.000 = €25.000"
+]
+},
+{
+"id": "b",
+"v": "Bereken het BBP per inwoner van land S.",
+"velden": [
+{
+"type": "open",
+"p": 1,
+"label": "Berekening en antwoord: land S",
+"ph": "Schrijf je berekening en je antwoord",
+"v": "Land R heeft een BBP van €1.200 miljard en 48 miljoen inwoners. Land S heeft een BBP van €390 miljard en 13 miljoen inwoners. Bereken het BBP per inwoner van land S. Schrijf de berekening en het antwoord op.",
+"model": "390.000.000.000 : 13.000.000 = €30.000",
+"g": [
+{
+"t": "het juiste antwoord: €30.000,00, met een berekening",
+"p": 1
+}
+],
+"h": [],
+"een": 1,
+"nr": "ibbp-2-03-2"
+}
+],
+"uitw": [
+"390.000.000.000 : 13.000.000 = €30.000"
+]
+}
+],
+"p": 2,
+"h": "70071757",
+"tk": 1
+},
+{
+"id": "iproc-2-04",
+"ond": "iproc",
+"s": 2,
+"soort": "reken",
+"titel": "Met de fiets",
+"tekst": "Van de 640 leerlingen komen er 208 met de fiets naar school. Vorig jaar waren dat er 260.",
+"delen": [
+{
+"id": "a",
+"v": "Bereken hoeveel procent van de leerlingen met de fiets komt.",
+"velden": [
+{
+"type": "open",
+"p": 1,
+"label": "Berekening en antwoord: met de fiets",
+"ph": "Schrijf je berekening en je antwoord",
+"v": "Van de 640 leerlingen komen er 208 met de fiets naar school. Vorig jaar waren dat er 260. Bereken hoeveel procent van de leerlingen met de fiets komt. Schrijf de berekening en het antwoord op.",
+"model": "(deel : geheel) × 100 = (208 : 640) × 100 = 32,5%",
+"g": [
+{
+"t": "het juiste antwoord: 32,5%, met een berekening",
+"p": 1
+}
+],
+"h": [],
+"een": 1,
+"nr": "iproc-2-04-1"
+}
+],
+"uitw": [
+"(deel : geheel) × 100 = (208 : 640) × 100 = 32,5%"
+]
+},
+{
+"id": "b",
+"v": "Met hoeveel procent is het aantal fietsers veranderd? Typ een min-teken bij een daling.",
+"velden": [
+{
+"type": "num",
+"ans": [
+-20.0
+],
+"p": 1,
+"eenh": "%",
+"tol": 0.05,
+"label": "Verandering"
+}
+],
+"uitw": [
+"(208 − 260) : 260 × 100 = −20%"
+]
+}
+],
+"p": 2,
+"h": "08852085",
+"tk": 1
+},
+{
+"id": "iindex-2-08",
+"ond": "iindex",
+"s": 2,
+"soort": "reken",
+"titel": "De fiets",
+"tekst": "Een fiets kost nu €864. Het indexcijfer is 108 (basisjaar = 100).",
+"delen": [
+{
+"id": "a",
+"v": "Bereken de prijs van de fiets in het basisjaar.",
+"velden": [
+{
+"type": "open",
+"p": 1,
+"label": "Berekening en antwoord: basisjaar",
+"ph": "Schrijf je berekening en je antwoord",
+"v": "Een fiets kost nu €864. Het indexcijfer is 108 (basisjaar = 100). Bereken de prijs van de fiets in het basisjaar. Schrijf de berekening en het antwoord op.",
+"model": "(prijs : indexcijfer) × 100 = (864 : 108) × 100 = €800,00",
+"g": [
+{
+"t": "het juiste antwoord: €800,00, met een berekening",
+"p": 1
+}
+],
+"h": [],
+"een": 1,
+"nr": "iindex-2-08-1"
+}
+],
+"uitw": [
+"(prijs : indexcijfer) × 100 = (864 : 108) × 100 = €800,00"
+]
+},
+{
+"id": "b",
+"v": "Een jaar later is het indexcijfer 112,5. Bereken de prijs van de fiets dan.",
+"velden": [
+{
+"type": "open",
+"p": 1,
+"label": "Berekening en antwoord: een jaar later",
+"ph": "Schrijf je berekening en je antwoord",
+"v": "Een fiets kost nu €864. Het indexcijfer is 108 (basisjaar = 100). Een jaar later is het indexcijfer 112,5. Bereken de prijs van de fiets dan. Schrijf de berekening en het antwoord op.",
+"model": "(prijs basisjaar × indexcijfer) : 100 = (800 × 112,5) : 100 = €900,00",
+"g": [
+{
+"t": "het juiste antwoord: €900,00, met een berekening",
+"p": 1
+}
+],
+"h": [],
+"een": 1,
+"nr": "iindex-2-08-2"
+}
+],
+"uitw": [
+"(prijs basisjaar × indexcijfer) : 100 = (800 × 112,5) : 100 = €900,00"
+]
+}
+],
+"p": 2,
+"h": "86cb5d4b",
+"tk": 1
+},
+{
+"id": "iinfl-2-02",
+"ond": "iinfl",
+"s": 2,
+"soort": "mc",
+"v": "Hoe kan een hogere btw voor inflatie zorgen?",
+"o": [
+"Producten worden direct duurder in de winkel",
+"De lonen van werknemers gaan direct omlaag",
+"De rente op spaargeld en leningen daalt",
+"Er komt minder geld in omloop in de economie"
+],
+"j": 0,
+"u": "De btw zit in de prijs, dus een hogere btw maakt alles meteen duurder.",
+"h": "53df1785",
+"tk": 1
+},
+{
+"id": "ikoop-2-06",
+"ond": "ikoop",
+"s": 2,
+"soort": "reken",
+"titel": "Het loon van Kees",
+"tekst": "Het loon van Kees stijgt van €2.500 naar €2.575. De inflatie is 4,5%.",
+"delen": [
+{
+"id": "a",
+"v": "Bereken met hoeveel procent zijn loon stijgt.",
+"velden": [
+{
+"type": "open",
+"p": 1,
+"label": "Berekening en antwoord: nominaal",
+"ph": "Schrijf je berekening en je antwoord",
+"v": "Het loon van Kees stijgt van €2.500 naar €2.575. De inflatie is 4,5%. Bereken met hoeveel procent zijn loon stijgt. Schrijf de berekening en het antwoord op.",
+"model": "(2.575 − 2.500) : 2.500 × 100 = 3%",
+"g": [
+{
+"t": "het juiste antwoord: 3,0%, met een berekening",
+"p": 1
+}
+],
+"h": [],
+"een": 1,
+"nr": "ikoop-2-06-1"
+}
+],
+"uitw": [
+"(2.575 − 2.500) : 2.500 × 100 = 3%"
+]
+},
+{
+"id": "b",
+"v": "Bereken de reële verandering van zijn loon. Typ een min-teken bij een daling.",
+"velden": [
+{
+"type": "open",
+"p": 1,
+"label": "Berekening en antwoord: reëel",
+"ph": "Schrijf je berekening en je antwoord",
+"v": "Het loon van Kees stijgt van €2.500 naar €2.575. De inflatie is 4,5%. Bereken de reële verandering van zijn loon. Typ een min-teken bij een daling. Schrijf de berekening en het antwoord op.",
+"model": "3% − 4,5% = −1,5%. Zijn koopkracht daalt.",
+"g": [
+{
+"t": "het juiste antwoord: -1,5%, met een berekening",
+"p": 1
+}
+],
+"h": [],
+"een": 1,
+"nr": "ikoop-2-06-2"
+}
+],
+"uitw": [
+"3% − 4,5% = −1,5%. Zijn koopkracht daalt."
+]
+}
+],
+"p": 2,
+"h": "3e1e422f",
+"tk": 1
+},
+{
+"id": "ispir-2-02",
+"ond": "ispir",
+"s": 2,
+"soort": "mc",
+"v": "Waarom kan prijscompensatie voor iedereen inflatie juist aanjagen?",
+"o": [
+"Hogere lonen maken producten duurder, waardoor er nieuwe looneisen komen",
+"Hogere lonen maken producten goedkoper, waardoor de vraag weer stijgt",
+"Hogere lonen zorgen dat de rente daalt, waardoor iedereen gaat lenen",
+"Hogere lonen zorgen voor deflatie, waardoor de prijzen weer stijgen"
+],
+"j": 0,
+"u": "Dit is een loon-prijsspiraal: lonen en prijzen jagen elkaar op.",
+"h": "5721716b",
+"tk": 1
+},
+{
+"id": "icpi-2-05",
+"ond": "icpi",
+"s": 2,
+"soort": "reken",
+"titel": "Drie productgroepen",
+"tekst": "De tabel geeft de wegingen en de prijsindexcijfers van drie productgroepen (basisjaar = 100).",
+"delen": [
+{
+"id": "a",
+"v": "Bereken het cpi.",
+"velden": [
+{
+"type": "open",
+"p": 1,
+"label": "Berekening en antwoord: cpi",
+"ph": "Schrijf je berekening en je antwoord",
+"v": "De tabel geeft de wegingen en de prijsindexcijfers van drie productgroepen (basisjaar = 100). Bereken het cpi. Schrijf de berekening en het antwoord op.",
+"model": "(25 × 106 + 45 × 104 + 30 × 110) : 100 = (2.650 + 4.680 + 3.300) : 100 = 106,3",
+"g": [
+{
+"t": "het juiste antwoord: 106,30, met een berekening",
+"p": 1
+}
+],
+"h": [],
+"een": 1,
+"nr": "icpi-2-05-1"
+}
+],
+"uitw": [
+"(25 × 106 + 45 × 104 + 30 × 110) : 100 = (2.650 + 4.680 + 3.300) : 100 = 106,3"
+]
+},
+{
+"id": "b",
+"v": "Met hoeveel procent zijn de prijzen gemiddeld gestegen sinds het basisjaar?",
+"velden": [
+{
+"type": "num",
+"ans": [
+6.3
+],
+"p": 1,
+"eenh": "%",
+"tol": 0.05,
+"label": "Stijging"
+}
+],
+"uitw": [
+"106,3 − 100 = 6,3%"
+]
+}
+],
+"tabel": [
+[
+"Productgroep",
+"Weging",
+"Indexcijfer"
+],
+[
+"Voeding",
+"25",
+"106"
+],
+[
+"Wonen",
+"45",
+"104"
+],
+[
+"Vervoer",
+"30",
+"110"
+]
+],
+"p": 2,
+"h": "64f479e7",
+"tk": 1
+}
+],
+"3": [
+{
+"id": "iink-3-01",
+"ond": "iink",
+"s": 3,
+"soort": "uitleg",
+"titel": "Primair of overdracht",
+"tekst": "",
+"delen": [
+{
+"id": "",
+"v": "Leg uit wat het verschil is tussen een primair inkomen en een overdrachtsinkomen. Geef bij allebei een voorbeeld.",
+"velden": [
+{
+"type": "open",
+"p": 2,
+"label": "Uitleg",
+"ph": "Typ hier je antwoord",
+"model": "Een primair inkomen verdien je door mee te doen aan de productie, met arbeid of bezit, bijvoorbeeld loon, winst, huur of rente. Een overdrachtsinkomen krijg je zonder directe tegenprestatie, bijvoorbeeld kinderbijslag, zakgeld of een uitkering.",
+"g": [
+{
+"t": "primair: verdiend met arbeid of bezit, met een juist voorbeeld",
+"p": 1
+},
+{
+"t": "overdrachtsinkomen: zonder directe tegenprestatie, met een juist voorbeeld",
+"p": 1
+}
+],
+"v": "Leg uit wat het verschil is tussen een primair inkomen en een overdrachtsinkomen. Geef bij allebei een voorbeeld.",
+"h": [],
+"nr": "iink-3-01-1"
+}
+],
+"uitw": [
+"Een primair inkomen verdien je door mee te doen aan de productie, met arbeid of bezit, bijvoorbeeld loon, winst, huur of rente. Een overdrachtsinkomen krijg je zonder directe tegenprestatie, bijvoorbeeld kinderbijslag, zakgeld of een uitkering."
+]
+}
+],
+"p": 2,
+"h": "875d98cd",
+"tk": 1
+},
+{
+"id": "ibest-3-01",
+"ond": "ibest",
+"s": 3,
+"soort": "uitleg",
+"titel": "Een nieuwe streamingdienst",
+"tekst": "",
+"delen": [
+{
+"id": "",
+"v": "Een bedrijf begint een streamingdienst met series voor tieners. Leg uit wie de doelgroep is en via welk medium het bedrijf die doelgroep het best bereikt.",
+"velden": [
+{
+"type": "open",
+"p": 2,
+"label": "Uitleg",
+"ph": "Typ hier je antwoord",
+"model": "De doelgroep is jongeren (tieners). Het bedrijf bereikt hen het best via sociale media zoals TikTok of Instagram, want daar zitten veel jongeren. Jongeren zijn ook makkelijk te beïnvloeden en blijven een merk vaak trouw.",
+"g": [
+{
+"t": "doelgroep: jongeren of tieners",
+"p": 1
+},
+{
+"t": "medium: sociale media zoals TikTok of Instagram, omdat de doelgroep daar zit",
+"p": 1
+}
+],
+"v": "Een bedrijf begint een streamingdienst met series voor tieners. Leg uit wie de doelgroep is en via welk medium het bedrijf die doelgroep het best bereikt.",
+"h": [],
+"nr": "ibest-3-01-1"
+}
+],
+"uitw": [
+"De doelgroep is jongeren (tieners). Het bedrijf bereikt hen het best via sociale media zoals TikTok of Instagram, want daar zitten veel jongeren. Jongeren zijn ook makkelijk te beïnvloeden en blijven een merk vaak trouw."
+]
+}
+],
+"p": 2,
+"h": "b9727b62",
+"tk": 1
+},
+{
+"id": "imark-3-01",
+"ond": "imark",
+"s": 3,
+"soort": "uitleg",
+"titel": "Gratis sneakers",
+"tekst": "",
+"delen": [
+{
+"id": "",
+"v": "Een sneakermerk stuurt gratis schoenen naar een bekende influencer met veel jonge volgers. Leg uit waarom het merk dit doet en bij welke P het hoort.",
+"velden": [
+{
+"type": "open",
+"p": 2,
+"label": "Uitleg",
+"ph": "Typ hier je antwoord",
+"model": "Het merk wil jongeren bereiken, de doelgroep. De volgers zien de schoenen bij iemand die ze bewonderen en willen ze dan ook hebben. Zo probeert het merk hun koopgedrag te beïnvloeden. Het hoort bij promotie.",
+"g": [
+{
+"t": "de influencer bereikt veel jongeren (de doelgroep) en beïnvloedt wat zij kopen",
+"p": 1
+},
+{
+"t": "het hoort bij de P van promotie",
+"p": 1
+}
+],
+"v": "Een sneakermerk stuurt gratis schoenen naar een bekende influencer met veel jonge volgers. Leg uit waarom het merk dit doet en bij welke P het hoort.",
+"h": [],
+"nr": "imark-3-01-1"
+}
+],
+"uitw": [
+"Het merk wil jongeren bereiken, de doelgroep. De volgers zien de schoenen bij iemand die ze bewonderen en willen ze dan ook hebben. Zo probeert het merk hun koopgedrag te beïnvloeden. Het hoort bij promotie."
+]
+}
+],
+"p": 2,
+"h": "08353e8b",
+"tk": 1
+},
+{
+"id": "iduur-3-01",
+"ond": "iduur",
+"s": 3,
+"soort": "uitleg",
+"titel": "Pakketjes",
+"tekst": "",
+"delen": [
+{
+"id": "",
+"v": "Een pakketdienst bezorgt elke dag duizenden pakketjes met busjes op diesel. Leg uit wat maatschappelijke kosten zijn en noem twee maatschappelijke kosten van deze bezorging.",
+"velden": [
+{
+"type": "open",
+"p": 2,
+"label": "Uitleg",
+"ph": "Typ hier je antwoord",
+"model": "Maatschappelijke kosten zijn kosten voor de samenleving die niet in de prijs van het product zitten. Hier bijvoorbeeld luchtvervuiling en CO₂-uitstoot door de dieselbusjes, en drukte en lawaai in woonwijken.",
+"g": [
+{
+"t": "maatschappelijke kosten: kosten voor de samenleving die niet in de prijs zitten",
+"p": 1
+},
+{
+"t": "twee passende voorbeelden (luchtvervuiling, CO₂-uitstoot, lawaai, drukte)",
+"p": 1
+}
+],
+"v": "Een pakketdienst bezorgt elke dag duizenden pakketjes met busjes op diesel. Leg uit wat maatschappelijke kosten zijn en noem twee maatschappelijke kosten van deze bezorging.",
+"h": [],
+"nr": "iduur-3-01-1"
+}
+],
+"uitw": [
+"Maatschappelijke kosten zijn kosten voor de samenleving die niet in de prijs van het product zitten. Hier bijvoorbeeld luchtvervuiling en CO₂-uitstoot door de dieselbusjes, en drukte en lawaai in woonwijken."
+]
+}
+],
+"p": 2,
+"h": "64dd440e",
+"tk": 1
+},
+{
+"id": "ibruto-3-01",
+"ond": "ibruto",
+"s": 3,
+"soort": "reken",
+"titel": "Een procent van je loon",
+"tekst": "Esra verdient €2.800 bruto per maand. Ze betaalt 21% van haar brutoloon aan loonbelasting en premies. Haar zorgverzekering en gemeentelijke heffingen zijn samen €185 per maand.",
+"delen": [
+{
+"id": "a",
+"v": "Bereken hoeveel ze aan loonbelasting en premies betaalt.",
+"velden": [
+{
+"type": "open",
+"p": 1,
+"label": "Berekening en antwoord: belasting en premies",
+"ph": "Schrijf je berekening en je antwoord",
+"v": "Esra verdient €2.800 bruto per maand. Ze betaalt 21% van haar brutoloon aan loonbelasting en premies. Haar zorgverzekering en gemeentelijke heffingen zijn samen €185 per maand. Bereken hoeveel ze aan loonbelasting en premies betaalt. Schrijf de berekening en het antwoord op.",
+"model": "(percentage : 100) × totaal = (21 : 100) × 2.800 = €588,00",
+"g": [
+{
+"t": "het juiste antwoord: €588,00, met een berekening",
+"p": 1
+}
+],
+"h": [],
+"een": 1,
+"nr": "ibruto-3-01-1"
+}
+],
+"uitw": [
+"(percentage : 100) × totaal = (21 : 100) × 2.800 = €588,00"
+]
+},
+{
+"id": "b",
+"v": "Bereken haar nettoloon.",
+"velden": [
+{
+"type": "open",
+"p": 1,
+"label": "Berekening en antwoord: nettoloon",
+"ph": "Schrijf je berekening en je antwoord",
+"v": "Esra verdient €2.800 bruto per maand. Ze betaalt 21% van haar brutoloon aan loonbelasting en premies. Haar zorgverzekering en gemeentelijke heffingen zijn samen €185 per maand. Bereken haar nettoloon. Schrijf de berekening en het antwoord op.",
+"model": "€2.800 − €588 = €2.212,00",
+"g": [
+{
+"t": "het juiste antwoord: €2.212,00, met een berekening",
+"p": 1
+}
+],
+"h": [],
+"een": 1,
+"nr": "ibruto-3-01-2"
+}
+],
+"uitw": [
+"€2.800 − €588 = €2.212,00"
+]
+},
+{
+"id": "c",
+"v": "Bereken haar besteedbaar inkomen.",
+"velden": [
+{
+"type": "open",
+"p": 1,
+"label": "Berekening en antwoord: besteedbaar inkomen",
+"ph": "Schrijf je berekening en je antwoord",
+"v": "Esra verdient €2.800 bruto per maand. Ze betaalt 21% van haar brutoloon aan loonbelasting en premies. Haar zorgverzekering en gemeentelijke heffingen zijn samen €185 per maand. Bereken haar besteedbaar inkomen. Schrijf de berekening en het antwoord op.",
+"model": "€2.212 − €185 = €2.027,00",
+"g": [
+{
+"t": "het juiste antwoord: €2.027,00, met een berekening",
+"p": 1
+}
+],
+"h": [],
+"een": 1,
+"nr": "ibruto-3-01-3"
+}
+],
+"uitw": [
+"€2.212 − €185 = €2.027,00"
+]
+}
+],
+"p": 3,
+"h": "353aae8a",
+"tk": 1
+},
+{
+"id": "igroei-3-02",
+"ond": "igroei",
+"s": 3,
+"soort": "reken",
+"titel": "Twee jaar meer loon",
+"tekst": "Mirte verdient €2.250 per maand. In het eerste jaar stijgt haar loon met 3%, in het tweede jaar met 2%.",
+"delen": [
+{
+"id": "a",
+"v": "Bereken haar loon na het eerste jaar.",
+"velden": [
+{
+"type": "open",
+"p": 1,
+"label": "Berekening en antwoord: na jaar 1",
+"ph": "Schrijf je berekening en je antwoord",
+"v": "Mirte verdient €2.250 per maand. In het eerste jaar stijgt haar loon met 3%, in het tweede jaar met 2%. Bereken haar loon na het eerste jaar. Schrijf de berekening en het antwoord op.",
+"model": "2.250 × 1,03 = €2.317,50",
+"g": [
+{
+"t": "het juiste antwoord: €2.317,50, met een berekening",
+"p": 1
+}
+],
+"h": [],
+"een": 1,
+"nr": "igroei-3-02-1"
+}
+],
+"uitw": [
+"2.250 × 1,03 = €2.317,50"
+]
+},
+{
+"id": "b",
+"v": "Bereken haar loon na het tweede jaar.",
+"velden": [
+{
+"type": "open",
+"p": 1,
+"label": "Berekening en antwoord: na jaar 2",
+"ph": "Schrijf je berekening en je antwoord",
+"v": "Mirte verdient €2.250 per maand. In het eerste jaar stijgt haar loon met 3%, in het tweede jaar met 2%. Bereken haar loon na het tweede jaar. Schrijf de berekening en het antwoord op.",
+"model": "2.317,5 × 1,02 = €2.363,85",
+"g": [
+{
+"t": "het juiste antwoord: €2.363,85, met een berekening",
+"p": 1
+}
+],
+"h": [],
+"een": 1,
+"nr": "igroei-3-02-2"
+}
+],
+"uitw": [
+"2.317,5 × 1,02 = €2.363,85"
+]
+},
+{
+"id": "c",
+"v": "Met hoeveel procent is haar loon in twee jaar gestegen? Rond af op 1 decimaal.",
+"velden": [
+{
+"type": "num",
+"ans": [
+5.1
+],
+"p": 1,
+"eenh": "%",
+"tol": 0.05,
+"label": "Stijging"
+}
+],
+"uitw": [
+"(nieuw − oud) : oud × 100 = (2.363,85 − 2.250) : 2.250 × 100 = 5,1%. Dus niet 3 + 2 = 5%."
+]
+}
+],
+"p": 3,
+"h": "32e91f7c",
+"tk": 1
+},
+{
+"id": "iversch-3-01",
+"ond": "iversch",
+"s": 3,
+"soort": "uitleg",
+"titel": "Kleinere verschillen",
+"tekst": "",
+"delen": [
+{
+"id": "",
+"v": "De overheid wil de inkomensverschillen kleiner maken. Leg uit hoe belastingen en uitkeringen daarvoor zorgen. Zeg ook wat er dan met de Lorenzcurve gebeurt.",
+"velden": [
+{
+"type": "open",
+"p": 2,
+"label": "Uitleg",
+"ph": "Typ hier je antwoord",
+"model": "Mensen met een hoog inkomen betalen meer belasting, mensen met een laag inkomen krijgen een uitkering of toeslag. Daardoor zijn de inkomens daarna gelijker verdeeld en komt de Lorenzcurve dichter bij de diagonaal.",
+"g": [
+{
+"t": "hoge inkomens betalen meer belasting, lage inkomens krijgen een uitkering of toeslag",
+"p": 1
+},
+{
+"t": "de Lorenzcurve komt dichter bij de diagonaal",
+"p": 1
+}
+],
+"v": "De overheid wil de inkomensverschillen kleiner maken. Leg uit hoe belastingen en uitkeringen daarvoor zorgen. Zeg ook wat er dan met de Lorenzcurve gebeurt.",
+"h": [],
+"nr": "iversch-3-01-1"
+}
+],
+"uitw": [
+"Mensen met een hoog inkomen betalen meer belasting, mensen met een laag inkomen krijgen een uitkering of toeslag. Daardoor zijn de inkomens daarna gelijker verdeeld en komt de Lorenzcurve dichter bij de diagonaal."
+]
+}
+],
+"p": 2,
+"h": "8a441687",
+"tk": 1
+},
+{
+"id": "ilorenz-3-02",
+"ond": "ilorenz",
+"s": 3,
+"soort": "uitleg",
+"titel": "Twee landen",
+"tekst": "",
+"delen": [
+{
+"id": "",
+"v": "In land P verdient de armste 40% samen 22% van het inkomen. In land Q verdient de armste 40% samen 10%. Leg uit van welk land de Lorenzcurve het verst van de diagonaal ligt en wat dat zegt.",
+"velden": [
+{
+"type": "open",
+"p": 2,
+"label": "Uitleg",
+"ph": "Typ hier je antwoord",
+"model": "Van land Q: de armste 40% heeft daar een veel kleiner deel van het inkomen. De curve ligt dus verder van de diagonaal (de gelijkheidslijn): de inkomens zijn in land Q ongelijker verdeeld.",
+"g": [
+{
+"t": "land Q ligt het verst van de diagonaal",
+"p": 1
+},
+{
+"t": "de inkomens zijn in land Q ongelijker verdeeld",
+"p": 1
+}
+],
+"v": "In land P verdient de armste 40% samen 22% van het inkomen. In land Q verdient de armste 40% samen 10%. Leg uit van welk land de Lorenzcurve het verst van de diagonaal ligt en wat dat zegt.",
+"h": [],
+"nr": "ilorenz-3-02-1"
+}
+],
+"uitw": [
+"Van land Q: de armste 40% heeft daar een veel kleiner deel van het inkomen. De curve ligt dus verder van de diagonaal (de gelijkheidslijn): de inkomens zijn in land Q ongelijker verdeeld."
+]
+}
+],
+"p": 2,
+"h": "a957fa62",
+"tk": 1
+},
+{
+"id": "ischaars-3-01",
+"ond": "ischaars",
+"s": 3,
+"soort": "uitleg",
+"titel": "Schaars is niet duur",
+"tekst": "",
+"delen": [
+{
+"id": "",
+"v": "Lisa zegt: 'Kauwgom van €1 is niet schaars, want het is goedkoop.' Leg uit waarom Lisa ongelijk heeft.",
+"velden": [
+{
+"type": "open",
+"p": 2,
+"label": "Uitleg",
+"ph": "Typ hier je antwoord",
+"model": "Een goed is schaars als er productiemiddelen (arbeid, kapitaal of natuur) nodig zijn om het te maken. Dat geldt ook voor kauwgom, hoe goedkoop ook. Schaars betekent dus niet duur.",
+"g": [
+{
+"t": "schaars: er zijn productiemiddelen nodig om het te maken",
+"p": 1
+},
+{
+"t": "dus ook een goedkoop goed is schaars; schaars is niet hetzelfde als duur",
+"p": 1
+}
+],
+"v": "Lisa zegt: 'Kauwgom van €1 is niet schaars, want het is goedkoop.' Leg uit waarom Lisa ongelijk heeft.",
+"h": [],
+"nr": "ischaars-3-01-1"
+}
+],
+"uitw": [
+"Een goed is schaars als er productiemiddelen (arbeid, kapitaal of natuur) nodig zijn om het te maken. Dat geldt ook voor kauwgom, hoe goedkoop ook. Schaars betekent dus niet duur."
+]
+}
+],
+"p": 2,
+"h": "c927aa45",
+"tk": 1
+},
+{
+"id": "iwelv-3-01",
+"ond": "iwelv",
+"s": 3,
+"soort": "uitleg",
+"titel": "Rijk, maar niet gelukkig",
+"tekst": "",
+"delen": [
+{
+"id": "",
+"v": "Land A heeft een hoger BBP per inwoner dan land B. Toch zeggen veel mensen dat ze in land B prettiger leven. Leg uit hoe dat kan. Gebruik de begrippen welvaart en welzijn.",
+"velden": [
+{
+"type": "open",
+"p": 2,
+"label": "Uitleg",
+"ph": "Typ hier je antwoord",
+"model": "Het BBP per inwoner zegt iets over de welvaart: hoeveel goederen en diensten er zijn. Het zegt niets over het welzijn, zoals gezondheid, veiligheid, vrijheid en vrienden. In land B kan het welzijn hoger zijn, ook al is de welvaart lager.",
+"g": [
+{
+"t": "het BBP per inwoner meet de welvaart (goederen, diensten, geld)",
+"p": 1
+},
+{
+"t": "het welzijn (gezondheid, veiligheid, vrijheid) kan in land B hoger zijn",
+"p": 1
+}
+],
+"v": "Land A heeft een hoger BBP per inwoner dan land B. Toch zeggen veel mensen dat ze in land B prettiger leven. Leg uit hoe dat kan. Gebruik de begrippen welvaart en welzijn.",
+"h": [],
+"nr": "iwelv-3-01-1"
+}
+],
+"uitw": [
+"Het BBP per inwoner zegt iets over de welvaart: hoeveel goederen en diensten er zijn. Het zegt niets over het welzijn, zoals gezondheid, veiligheid, vrijheid en vrienden. In land B kan het welzijn hoger zijn, ook al is de welvaart lager."
+]
+}
+],
+"p": 2,
+"h": "7834687f",
+"tk": 1
+},
+{
+"id": "ibbp-3-01",
+"ond": "ibbp",
+"s": 3,
+"soort": "reken",
+"titel": "Meer BBP, meer inwoners",
+"tekst": "Een land heeft een BBP van €510 miljard en 17 miljoen inwoners. Volgend jaar stijgt het BBP met 2% en het aantal inwoners met 1%.",
+"delen": [
+{
+"id": "a",
+"v": "Bereken het BBP per inwoner van nu.",
+"velden": [
+{
+"type": "open",
+"p": 1,
+"label": "Berekening en antwoord: nu",
+"ph": "Schrijf je berekening en je antwoord",
+"v": "Een land heeft een BBP van €510 miljard en 17 miljoen inwoners. Volgend jaar stijgt het BBP met 2% en het aantal inwoners met 1%. Bereken het BBP per inwoner van nu. Schrijf de berekening en het antwoord op.",
+"model": "510.000.000.000 : 17.000.000 = €30.000",
+"g": [
+{
+"t": "het juiste antwoord: €30.000,00, met een berekening",
+"p": 1
+}
+],
+"h": [],
+"een": 1,
+"nr": "ibbp-3-01-1"
+}
+],
+"uitw": [
+"510.000.000.000 : 17.000.000 = €30.000"
+]
+},
+{
+"id": "b",
+"v": "Bereken het BBP van volgend jaar in miljarden euro's.",
+"velden": [
+{
+"type": "open",
+"p": 1,
+"label": "Berekening en antwoord: het BBP volgend jaar",
+"ph": "Schrijf je berekening en je antwoord",
+"v": "Een land heeft een BBP van €510 miljard en 17 miljoen inwoners. Volgend jaar stijgt het BBP met 2% en het aantal inwoners met 1%. Bereken het BBP van volgend jaar in miljarden euro's. Schrijf de berekening en het antwoord op.",
+"model": "510 × 1,02 = 520,2 miljard",
+"g": [
+{
+"t": "het juiste antwoord: 520,20 miljard euro, met een berekening",
+"p": 1
+}
+],
+"h": [],
+"een": 1,
+"nr": "ibbp-3-01-2"
+}
+],
+"uitw": [
+"510 × 1,02 = 520,2 miljard"
+]
+},
+{
+"id": "c",
+"v": "Bereken het BBP per inwoner van volgend jaar. Rond af op hele euro's.",
+"velden": [
+{
+"type": "open",
+"p": 1,
+"label": "Berekening en antwoord: volgend jaar",
+"ph": "Schrijf je berekening en je antwoord",
+"v": "Een land heeft een BBP van €510 miljard en 17 miljoen inwoners. Volgend jaar stijgt het BBP met 2% en het aantal inwoners met 1%. Bereken het BBP per inwoner van volgend jaar. Rond af op hele euro's. Schrijf de berekening en het antwoord op.",
+"model": "aantal inwoners = 17 miljoen × 1,01 = 17,17 miljoen. 520,2 miljard : 17,17 miljoen = €30.297",
+"g": [
+{
+"t": "het juiste antwoord: €30.297,00, met een berekening",
+"p": 1
+}
+],
+"h": [],
+"een": 1,
+"nr": "ibbp-3-01-3"
+}
+],
+"uitw": [
+"aantal inwoners = 17 miljoen × 1,01 = 17,17 miljoen. 520,2 miljard : 17,17 miljoen = €30.297"
+]
+}
+],
+"p": 3,
+"h": "826ad9c1",
+"tk": 1
+},
+{
+"id": "iproc-3-01",
+"ond": "iproc",
+"s": 3,
+"soort": "reken",
+"titel": "Het concertkaartje",
+"tekst": "De tabel laat de prijs van een concertkaartje zien.",
+"delen": [
+{
+"id": "a",
+"v": "Met hoeveel procent steeg de prijs van 2022 naar 2024?",
+"velden": [
+{
+"type": "num",
+"ans": [
+20.0
+],
+"p": 1,
+"eenh": "%",
+"tol": 0.05,
+"label": "2022 naar 2024"
+}
+],
+"uitw": [
+"(57,60 − 48) : 48 × 100 = 20%"
+]
+},
+{
+"id": "b",
+"v": "Met hoeveel procent veranderde de prijs van 2024 naar 2025? Typ een min-teken bij een daling.",
+"velden": [
+{
+"type": "num",
+"ans": [
+-5.0
+],
+"p": 1,
+"eenh": "%",
+"tol": 0.05,
+"label": "2024 naar 2025"
+}
+],
+"uitw": [
+"(54,72 − 57,60) : 57,60 × 100 = −5%"
+]
+},
+{
+"id": "c",
+"v": "Met hoeveel procent is de prijs van 2025 hoger dan in 2022?",
+"velden": [
+{
+"type": "num",
+"ans": [
+14.0
+],
+"p": 1,
+"eenh": "%",
+"tol": 0.05,
+"label": "2022 naar 2025"
+}
+],
+"uitw": [
+"(54,72 − 48) : 48 × 100 = 14%. Dus niet 20 − 5 = 15%."
+]
+}
+],
+"tabel": [
+[
+"Jaar",
+"Prijs kaartje"
+],
+[
+"2022",
+"€48,00"
+],
+[
+"2024",
+"€57,60"
+],
+[
+"2025",
+"€54,72"
+]
+],
+"p": 3,
+"h": "bd265872",
+"tk": 1
+},
+{
+"id": "iindex-3-01",
+"ond": "iindex",
+"s": 3,
+"soort": "reken",
+"titel": "De sportschool",
+"tekst": "De tabel geeft de prijs van een abonnement op de sportschool. 2020 is het basisjaar.",
+"delen": [
+{
+"id": "a",
+"v": "Bereken het indexcijfer van 2022.",
+"velden": [
+{
+"type": "open",
+"p": 1,
+"label": "Berekening en antwoord: index 2022",
+"ph": "Schrijf je berekening en je antwoord",
+"v": "De tabel geeft de prijs van een abonnement op de sportschool. 2020 is het basisjaar. Bereken het indexcijfer van 2022. Schrijf de berekening en het antwoord op.",
+"model": "(33,60 : 30) × 100 = 112",
+"g": [
+{
+"t": "het juiste antwoord: 112, met een berekening",
+"p": 1
+}
+],
+"h": [],
+"een": 1,
+"nr": "iindex-3-01-1"
+}
+],
+"uitw": [
+"(33,60 : 30) × 100 = 112"
+]
+},
+{
+"id": "b",
+"v": "Bereken het indexcijfer van 2023.",
+"velden": [
+{
+"type": "open",
+"p": 1,
+"label": "Berekening en antwoord: index 2023",
+"ph": "Schrijf je berekening en je antwoord",
+"v": "De tabel geeft de prijs van een abonnement op de sportschool. 2020 is het basisjaar. Bereken het indexcijfer van 2023. Schrijf de berekening en het antwoord op.",
+"model": "(36 : 30) × 100 = 120",
+"g": [
+{
+"t": "het juiste antwoord: 120, met een berekening",
+"p": 1
+}
+],
+"h": [],
+"een": 1,
+"nr": "iindex-3-01-2"
+}
+],
+"uitw": [
+"(36 : 30) × 100 = 120"
+]
+},
+{
+"id": "c",
+"v": "Met hoeveel procent steeg de prijs van 2022 naar 2023? Rond af op 1 decimaal.",
+"velden": [
+{
+"type": "num",
+"ans": [
+7.1
+],
+"p": 1,
+"eenh": "%",
+"tol": 0.05,
+"label": "2022 naar 2023"
+}
+],
+"uitw": [
+"(36 − 33,60) : 33,60 × 100 = 7,1%. Dat is minder dan 120 − 112 = 8 punten, want je deelt door de prijs van 2022."
+]
+}
+],
+"tabel": [
+[
+"Jaar",
+"Prijs per maand"
+],
+[
+"2020",
+"€30,00"
+],
+[
+"2021",
+"€31,50"
+],
+[
+"2022",
+"€33,60"
+],
+[
+"2023",
+"€36,00"
+]
+],
+"p": 3,
+"h": "38cf7adb",
+"tk": 1
+},
+{
+"id": "iinfl-3-02",
+"ond": "iinfl",
+"s": 3,
+"soort": "uitleg",
+"titel": "Waarom alles duurder wordt",
+"tekst": "",
+"delen": [
+{
+"id": "",
+"v": "Noem twee oorzaken van inflatie. Leg bij één oorzaak uit hoe de prijzen daardoor stijgen.",
+"velden": [
+{
+"type": "open",
+"p": 2,
+"label": "Uitleg",
+"ph": "Typ hier je antwoord",
+"model": "Bijvoorbeeld hogere grondstofprijzen (zoals olie), een hogere btw of hogere lonen. Als de olie duurder wordt, worden vervoer en productie duurder. Bedrijven rekenen die hogere kosten door in hun prijzen.",
+"g": [
+{
+"t": "twee juiste oorzaken (hogere grondstofprijzen, hogere btw, hogere lonen)",
+"p": 1
+},
+{
+"t": "uitleg: hogere kosten of belasting worden doorberekend in de prijzen",
+"p": 1
+}
+],
+"v": "Noem twee oorzaken van inflatie. Leg bij één oorzaak uit hoe de prijzen daardoor stijgen.",
+"h": [],
+"nr": "iinfl-3-02-1"
+}
+],
+"uitw": [
+"Bijvoorbeeld hogere grondstofprijzen (zoals olie), een hogere btw of hogere lonen. Als de olie duurder wordt, worden vervoer en productie duurder. Bedrijven rekenen die hogere kosten door in hun prijzen."
+]
+}
+],
+"p": 2,
+"h": "9446a055",
+"tk": 1
+},
+{
+"id": "ikoop-3-04",
+"ond": "ikoop",
+"s": 3,
+"soort": "reken",
+"titel": "Werken of pensioen",
+"tekst": "Een werknemer krijgt 4,2% loonsverhoging. Een gepensioneerde krijgt 1,5% meer pensioen. De inflatie is 3,4%.",
+"delen": [
+{
+"id": "a",
+"v": "Bereken de verandering van de koopkracht van de werknemer.",
+"velden": [
+{
+"type": "open",
+"p": 1,
+"label": "Berekening en antwoord: werknemer",
+"ph": "Schrijf je berekening en je antwoord",
+"v": "Een werknemer krijgt 4,2% loonsverhoging. Een gepensioneerde krijgt 1,5% meer pensioen. De inflatie is 3,4%. Bereken de verandering van de koopkracht van de werknemer. Schrijf de berekening en het antwoord op.",
+"model": "4,2% − 3,4% = 0,8%",
+"g": [
+{
+"t": "het juiste antwoord: 0,8%, met een berekening",
+"p": 1
+}
+],
+"h": [],
+"een": 1,
+"nr": "ikoop-3-04-1"
+}
+],
+"uitw": [
+"4,2% − 3,4% = 0,8%"
+]
+},
+{
+"id": "b",
+"v": "Bereken de verandering van de koopkracht van de gepensioneerde. Typ een min-teken bij een daling.",
+"velden": [
+{
+"type": "open",
+"p": 1,
+"label": "Berekening en antwoord: gepensioneerde",
+"ph": "Schrijf je berekening en je antwoord",
+"v": "Een werknemer krijgt 4,2% loonsverhoging. Een gepensioneerde krijgt 1,5% meer pensioen. De inflatie is 3,4%. Bereken de verandering van de koopkracht van de gepensioneerde. Typ een min-teken bij een daling. Schrijf de berekening en het antwoord op.",
+"model": "1,5% − 3,4% = −1,9%",
+"g": [
+{
+"t": "het juiste antwoord: -1,9%, met een berekening",
+"p": 1
+}
+],
+"h": [],
+"een": 1,
+"nr": "ikoop-3-04-2"
+}
+],
+"uitw": [
+"1,5% − 3,4% = −1,9%"
+]
+},
+{
+"id": "c",
+"v": "Met hoeveel procent had het pensioen minstens moeten stijgen om de koopkracht gelijk te houden?",
+"velden": [
+{
+"type": "num",
+"ans": [
+3.4
+],
+"p": 1,
+"eenh": "%",
+"tol": 0.05,
+"label": "Nodig"
+}
+],
+"uitw": [
+"Evenveel als de inflatie: 3,4%"
+]
+}
+],
+"p": 3,
+"h": "547ba526",
+"tk": 1
+},
+{
+"id": "ispir-3-02",
+"ond": "ispir",
+"s": 3,
+"soort": "uitleg",
+"titel": "De spiraal doorbreken",
+"tekst": "",
+"delen": [
+{
+"id": "",
+"v": "Leg uit hoe een lagere loonbelasting kan helpen om een loon-prijsspiraal te voorkomen.",
+"velden": [
+{
+"type": "open",
+"p": 2,
+"label": "Uitleg",
+"ph": "Typ hier je antwoord",
+"model": "Als de loonbelasting omlaag gaat, houden werknemers netto meer over. Dan eisen ze minder snel een hoger brutoloon. De kosten van bedrijven stijgen daardoor minder, dus hoeven ze hun prijzen minder te verhogen.",
+"g": [
+{
+"t": "werknemers houden netto meer over, dus minder hoge looneisen",
+"p": 1
+},
+{
+"t": "de kosten van bedrijven stijgen minder, dus de prijzen stijgen minder",
+"p": 1
+}
+],
+"v": "Leg uit hoe een lagere loonbelasting kan helpen om een loon-prijsspiraal te voorkomen.",
+"h": [],
+"nr": "ispir-3-02-1"
+}
+],
+"uitw": [
+"Als de loonbelasting omlaag gaat, houden werknemers netto meer over. Dan eisen ze minder snel een hoger brutoloon. De kosten van bedrijven stijgen daardoor minder, dus hoeven ze hun prijzen minder te verhogen."
+]
+}
+],
+"p": 2,
+"h": "49b5ba18",
+"tk": 1
+},
+{
+"id": "icpi-3-03",
+"ond": "icpi",
+"s": 3,
+"soort": "reken",
+"titel": "Inflatie uit het cpi",
+"tekst": "Het cpi was in 2023 125,0 en in 2024 131,25 (basisjaar = 100). Het loon van Iris steeg in 2024 met 3,5%.",
+"delen": [
+{
+"id": "a",
+"v": "Bereken de inflatie in 2024.",
+"velden": [
+{
+"type": "open",
+"p": 1,
+"label": "Berekening en antwoord: inflatie",
+"ph": "Schrijf je berekening en je antwoord",
+"v": "Het cpi was in 2023 125,0 en in 2024 131,25 (basisjaar = 100). Het loon van Iris steeg in 2024 met 3,5%. Bereken de inflatie in 2024. Schrijf de berekening en het antwoord op.",
+"model": "(131,25 − 125) : 125 × 100 = 5%. Niet 131,25 − 125 = 6,25.",
+"g": [
+{
+"t": "het juiste antwoord: 5,0%, met een berekening",
+"p": 1
+}
+],
+"h": [],
+"een": 1,
+"nr": "icpi-3-03-1"
+}
+],
+"uitw": [
+"(131,25 − 125) : 125 × 100 = 5%. Niet 131,25 − 125 = 6,25."
+]
+},
+{
+"id": "b",
+"v": "Bereken de verandering van de koopkracht van Iris. Typ een min-teken bij een daling.",
+"velden": [
+{
+"type": "open",
+"p": 1,
+"label": "Berekening en antwoord: koopkracht",
+"ph": "Schrijf je berekening en je antwoord",
+"v": "Het cpi was in 2023 125,0 en in 2024 131,25 (basisjaar = 100). Het loon van Iris steeg in 2024 met 3,5%. Bereken de verandering van de koopkracht van Iris. Typ een min-teken bij een daling. Schrijf de berekening en het antwoord op.",
+"model": "3,5% − 5% = −1,5%",
+"g": [
+{
+"t": "het juiste antwoord: -1,5%, met een berekening",
+"p": 1
+}
+],
+"h": [],
+"een": 1,
+"nr": "icpi-3-03-2"
+}
+],
+"uitw": [
+"3,5% − 5% = −1,5%"
+]
+}
+],
+"p": 2,
+"h": "593bbb6a",
+"tk": 1
+}
+]
+}

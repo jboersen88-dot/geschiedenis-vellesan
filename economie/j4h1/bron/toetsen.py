@@ -50,4 +50,7 @@ rek_a = [
    deel("c", "Leg uit hoe hogere lonen kunnen zorgen voor nog hogere prijzen. Gebruik het woord kosten.", [open_("5c", "Leg uit hoe hogere lonen kunnen zorgen voor nog hogere prijzen. Gebruik het woord kosten.", "Loon-prijsspiraal", "Door hogere lonen stijgen de kosten van bedrijven. Bedrijven rekenen die kosten door in hogere prijzen. Daarna vragen werknemers weer meer loon: de loon-prijsspiraal.", ["hogere lonen betekenen hogere kosten voor bedrijven", "bedrijven verhogen daardoor hun prijzen"])], "Lonen omhoog, kosten omhoog, prijzen omhoog."),
   ], tekst="De lonen stijgen dit jaar met 2,5%. De inflatie is 4%."),
 ]
-schrijf(__file__, dict(mc_a=mc_a, rek_a=rek_a), dict(t1=dict(n=1, t="oefentoets A", sub="Hoofdstuk 1", min=45, mc="mc_a", open=None, rek="rek_a")))
+# 15 dec 2026: daarnaast de oefentoetsen van 1, 2 en 3 sterren uit de vragenbank (bron/sterren.json, gemaakt door vragen.py)
+BLOK, TOETSEN = dict(mc_a=mc_a, rek_a=rek_a), dict(t1=dict(n=1, t="oefentoets A", sub="Hoofdstuk 1", min=45, mc="mc_a", open=None, rek="rek_a"))
+OND = sterren(__file__, BLOK, TOETSEN, 'hoofdstuk 1')
+schrijf_met_onderwerpen(__file__, BLOK, TOETSEN, OND, eerst=['t2', 't3', 't4', 't1'])

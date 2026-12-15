@@ -9,6 +9,13 @@ Acht AI-illustraties (Nano Banana 3, vaste promptstijl) in `economie/img/foto/j4
 ## 2026-12-15 · Economie 4 mavo H8 "Welvaart wereldwijd": eigen fotobeelden uit Gemini
 
 Negen AI-illustraties (Nano Banana 3, vaste promptstijl) in `economie/img/foto/j4h8/`: welvaart (hero: schoolmeisje op weg naar een nieuwe school), verdeling (luxe flats naast een dichte arme wijk), cirkel (boer met alleen een schoffel op droge grond), monocultuur (eindeloze bananenplantage), ruilvoet (pakhuis vol koffiezakken met één geïmporteerde tractor), noodhulp (hulpgoederen na een overstroming), krediet (kleermaakster met een eigen naaimachine), samen (samen een waterpomp op zonne-energie plaatsen) en fairtrade (cacaoboer krijgt betaald, bordje "Eerlijke prijs"; geen keurmerk in beeld). Mensen waardig in beeld, geen merken of vlaggen. `foto:1` in RIJK; oefentoets-hero `j4h8/welvaart`.
+## 2026-12-15 · 4 mavo H1 en H2: vragenbank, toets op maat en oefentoetsen van 1, 2 en 3 sterren
+
+- **Vragenbank** `economie/j4h1/vragenbank.json` (204 vragen, 17 onderwerpen die met "i" beginnen), bron `economie/j4h1/bron/vragen.py` met `bankhulp.py`. Inhoud: de 150 quizvragen van de oefenomgeving (`lesapp.json`) per onderwerp ingedeeld, plus nieuw geschreven opgaven: goed of fout, indelen, uitlegvragen en rekenopgaven (bruto/netto/besteedbaar, groeifactor, Lorenzcurve, BBP per inwoner, procenten, indexcijfers, koopkracht, cpi). Alle getallen rekent het script uit; andere situaties en getallen dan oefentoets A.
+- **H2** `economie/j4h2/vragenbank.json` (203 vragen, 18 onderwerpen die met "g" beginnen), bron `economie/j4h2/bron/vragen.py`: de 155 quizvragen plus nieuwe opgaven over uitgaven, budgetplan, week en maand, reserveren, enkelvoudige en samengestelde rente, reële rente, rendement, kredietkosten, kredietvormen, hypotheek, geldfuncties, saldo, banken en de ECB.
+- **Sterrentoetsen** t2, t3 en t4 naast oefentoets A (H1: 33, 36 en 40 punten; H2: 22, 42 en 45 punten); toets op maat onder `toets.html#maat`; kaart in de oefenomgeving. Het oefen-SE H1 en H2 (`se3`) heeft al een eigen toets op maat en is niet veranderd.
+- **Getest**: vragencheck, linkcheck en a11ycheck op 0; in de browser bij H2 de 2-ster toets ingeleverd (375 px, licht), bij H1 de 3-ster toets ingeleverd met "Waar sta je?" (820 px, donker) en de toets op maat (375 px), geen horizontaal scrollen. **Niet getest**: het nakijken door de AI van de nieuwe uitleg- en rekenvragen.
+- **Docent controleren**: de nieuwe opgaven en modelantwoorden.
 
 ## 2026-12-15 · 3 mavo H7: oefentoetsen van 1, 2 en 3 sterren uit de vragenbank
 
