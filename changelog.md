@@ -1,3 +1,7 @@
+## 2026-12-15 · Economie 4 mavo H2 "Geld moet rollen": eigen fotobeelden uit Gemini
+
+Negen AI-illustraties (Nano Banana 3, vaste promptstijl) in `economie/img/foto/j4h2/`: geld (hero: drukke winkelstraat op zaterdag), budget (budgetplan met "Inkomsten" en "Uitgaven"), uitgeven (boodschappen, vaste lasten en een nieuwe fiets in de gang), sparen (munten in een pot onder een foto van een scooter), beleggen (koersgrafiek op een groot scherm), lenen (autolening, klembord "Lening"), hypotheek (stel met de sleutels, bord "Verkocht"), betalen (contant en met de telefoon op de markt) en kringloop (fabrieksarbeider loopt na het werk de bakker in). `foto:1` in RIJK; oefentoets-hero `j4h2/geld`.
+
 ## 2026-12-15 · Economie 4 mavo H1 "Verdien je genoeg?": eigen fotobeelden uit Gemini
 
 Acht AI-illustraties (Nano Banana 3, vaste promptstijl) in `economie/img/foto/j4h1/`, in plaats van de Unsplash-foto's: inkomen (hero: loonstrook en bank-app aan de keukentafel), besteden (twee vrienden kiezen kleding), munten (sociale huurwoning, rijtjeshuis en villa naast elkaar), loonstrook (rekenen met een "Loonstrook"), welvaart (Amsterdamse grachten), samen (samen eten in de tuin), prijzen (klant kijkt fronsend naar een prijskaartje) en boodschappen (volle mand op de band). `foto:1` in RIJK; oefentoets-hero en de hero van SE 1 (`foto:"j4h1/inkomen"`) gebruiken het nieuwe beeld.
