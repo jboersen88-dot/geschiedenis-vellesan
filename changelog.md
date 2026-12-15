@@ -1,3 +1,14 @@
+## 2026-12-15 · 2 mavo H1 en H2: vragenbank en toets op maat; H1 ook oefentoetsen van 1, 2 en 3 sterren
+
+- **2 mavo H1** `economie/j2h1/vragenbank.json` (174 vragen, 16 onderwerpen die met "e" beginnen), bron `economie/j2h1/bron/vragen.py`: de 132 quizvragen van de lesapp (zonder 3) plus nieuwe opgaven over schaarste, goederen en diensten, afronden, week- en maandloon, ruil, chartaal en giraal geld, saldo, behoeften, zelfvoorziening, procenten, productinformatie, garantie, de Warenwet en het gewogen gemiddelde. Andere situaties en getallen dan oefentoets versie A en B.
+- **Nieuw** `economie/j2h1/bron/toetsen.py`: laat versie A en B in `toetsen.json` precies staan (gecontroleerd) en zet de sterrentoetsen t3, t4 en t5 ervoor (25, 51 en 39 punten).
+- **2 mavo H2** `economie/j2h2/vragenbank.json` (152 vragen, 14 onderwerpen die met "f" beginnen), bron `economie/j2h2/bron/vragen.py`. Dit hoofdstuk had de sterrentoetsen al (de Word-toetsen van de docent); er komt alleen de toets op maat bij. De zes grove onderwerpen van die toetsen zijn in `bouw-toets.py` gekoppeld aan de fijne onderwerpen van de bank.
+- **Hersteld** in de toets op maat (alle hoofdstukken): kwam een onderwerp uit een kant-en-klare toets niet in de vragenbank voor, dan stond er "alles ging goed", ook bij 0 punten. Nu staat er wat je nog moet oefenen.
+- `bankhulp.py`: `quiz()` leest ook de quiz van een oude lesapp in `apps/`; nieuw `strikt()` voor afrondvragen (alleen het precies afgeronde antwoord is goed); `maak(..., sterren=False)` voor een hoofdstuk dat al sterrentoetsen heeft.
+- **Getest**: vragencheck, linkcheck en a11ycheck op 0; in de browser de 3-ster toets van 2 mavo H1 ingeleverd (820 px, licht), de toets op maat van H1 (375 px, donker) en van H2 met een toets klaargezet en gestart (375 px licht, 820 px donker), en het advies na een 1-ster toets van H2.
+- **Niet getest**: het nakijken door de AI van de nieuwe uitleg- en rekenvragen.
+- **Docent controleren**: de nieuwe opgaven en modelantwoorden.
+
 ## 2026-12-15 · 3 havo/vwo H2: vragenbank, toets op maat en oefentoetsen van 1, 2 en 3 sterren; indeelvragen zonder één-op-één
 
 - **Vragenbank** `economie/j3vh2/vragenbank.json` (78 vragen, 10 onderwerpen die met "v" beginnen), bron `economie/j3vh2/bron/vragen.py`: de 49 quizvragen plus nieuwe opgaven over ruil, de geschiedenis van het geld, geldfuncties, geldhoeveelheid, intrinsieke waarde, eisen aan geld, inflatie, koopkracht (NIC, PIC, RIC), indexcijfers en reële rente. Andere situaties en getallen dan oefentoets A en B.

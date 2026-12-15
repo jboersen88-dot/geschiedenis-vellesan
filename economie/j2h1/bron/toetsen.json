@@ -1508,9 +1508,2285 @@
     ],
     "p": 4
    }
+  ],
+  "mc_s1": [
+   {
+    "v": "Waardoor moeten mensen keuzes maken?",
+    "o": [
+     "Door de NVWA",
+     "Door schaarste",
+     "Door reclame",
+     "Door de Consumentenbond"
+    ],
+    "j": 1,
+    "u": "Omdat geld en tijd schaars zijn, kun je niet alles kopen of doen.",
+    "ond": "ekeuze"
+   },
+   {
+    "v": "Wat gebeurt er als het goed gaat met de economie?",
+    "o": [
+     "Veel winkels moeten hun deuren sluiten",
+     "Er komen steeds meer mensen zonder werk",
+     "Bedrijven verkopen meer en er is meer werk",
+     "Bijna iedereen heeft minder geld te besteden"
+    ],
+    "j": 2,
+    "u": "Als het goed gaat, kopen mensen meer en hebben bedrijven meer werknemers nodig.",
+    "ond": "econj"
+   },
+   {
+    "v": "Welke is een gebruiksgoed?",
+    "o": [
+     "Een mobiele telefoon",
+     "Een boterham met kaas",
+     "Een fles shampoo",
+     "Een nieuwe batterij"
+    ],
+    "j": 0,
+    "u": "Een telefoon gebruik je lang. Shampoo, een boterham en een batterij raken op.",
+    "ond": "egoed"
+   },
+   {
+    "v": "Wat is een nadeel van digitaal betalen?",
+    "o": [
+     "Je portemonnee wordt zwaar van alle munten en biljetten",
+     "Je verliest makkelijker het overzicht over wat je uitgeeft",
+     "Je moet bij elke betaling zelf het wisselgeld natellen",
+     "Het is altijd duurder dan contant betalen in de winkel"
+    ],
+    "j": 1,
+    "u": "Omdat je het geld niet ziet, geef je soms meer uit dan je denkt.",
+    "ond": "egeld"
+   },
+   {
+    "v": "Wat is een materiële behoefte?",
+    "o": [
+     "Iets wat je kunt vastpakken of zien",
+     "Iets wat je niet kunt zien of vastpakken",
+     "Een gevoel, zoals vriendschap of liefde",
+     "Alleen geld, verder niets anders"
+    ],
+    "j": 0,
+    "u": "Materieel = je kunt het vastpakken, zoals een jas.",
+    "ond": "ebeh"
+   },
+   {
+    "v": "Waardoor kunnen de behoeften van mensen verschillen?",
+    "o": [
+     "Door de kleur van hun ogen",
+     "Door hun leeftijd",
+     "Door het weer van vandaag",
+     "Door hun huisnummer"
+    ],
+    "j": 1,
+    "u": "Leeftijd, budget, hobby's en vrienden zorgen voor verschillende behoeften.",
+    "ond": "everschil"
+   },
+   {
+    "v": "Wat is zelfvoorziening?",
+    "o": [
+     "Iets wat kapot is laten repareren door een vakman",
+     "Alles wat je nodig hebt online laten bezorgen",
+     "Geld lenen bij de bank om iets te kunnen kopen",
+     "Zelf iets maken of doen in plaats van het te kopen"
+    ],
+    "j": 3,
+    "u": "Bijvoorbeeld zelf je band plakken of groente kweken.",
+    "ond": "ezelf"
+   },
+   {
+    "v": "Waarom is de informatie van de Consumentenbond eerlijk?",
+    "o": [
+     "Ze worden niet betaald door de merken",
+     "Ze horen zelf bij de fabrikant van het product",
+     "Ze krijgen korting van winkels voor elke test",
+     "Ze verkopen de geteste producten zelf"
+    ],
+    "j": 0,
+    "u": "Omdat ze onafhankelijk zijn, kunnen ze eerlijk testen.",
+    "ond": "einfo"
+   },
+   {
+    "v": "Wat regelt de Warenwet?",
+    "o": [
+     "Hoeveel zakgeld kinderen moeten krijgen",
+     "Hoeveel salaris je minstens krijgt",
+     "Hoeveel korting winkels mogen geven",
+     "Dat producten, zoals eten, veilig zijn"
+    ],
+    "j": 3,
+    "u": "De Warenwet beschermt je tegen onveilige producten.",
+    "ond": "ewet"
+   }
+  ],
+  "rek_s1": [
+   {
+    "nr": 1,
+    "titel": "Afronden",
+    "tekst": "Je rekenmachine geeft deze uitkomsten. Rond af zoals je geleerd hebt.",
+    "p": 2,
+    "delen": [
+     {
+      "id": "a",
+      "v": "Een bedrag: €8,4372. Hoe noteer je dit bedrag?",
+      "velden": [
+       {
+        "type": "num",
+        "ans": [
+         8.44
+        ],
+        "p": 1,
+        "eenh": "€",
+        "tol": 0.0001,
+        "label": "Bedrag"
+       }
+      ],
+      "uitw": [
+       "Twee cijfers achter de komma. Het 3e cijfer is een 7, dus omhoog: €8,44"
+      ]
+     },
+     {
+      "id": "b",
+      "v": "Een percentage: 23,46%. Hoe noteer je dit percentage?",
+      "velden": [
+       {
+        "type": "num",
+        "ans": [
+         23.5
+        ],
+        "p": 1,
+        "eenh": "%",
+        "tol": 0.0001,
+        "label": "Percentage"
+       }
+      ],
+      "uitw": [
+       "Eén cijfer achter de komma. Het 2e cijfer is een 6, dus omhoog: 23,5%"
+      ]
+     }
+    ],
+    "ond": "eafrond"
+   },
+   {
+    "nr": 2,
+    "titel": "Per maand",
+    "tekst": "Je verdient met een bijbaan €85 per week.",
+    "p": 1,
+    "delen": [
+     {
+      "id": "",
+      "v": "Hoeveel verdien je per maand?",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: per maand",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Je verdient met een bijbaan €85 per week. Hoeveel verdien je per maand? Schrijf de berekening en het antwoord op.",
+        "model": "85 × 52 : 12 = €368,33",
+        "g": [
+         {
+          "t": "het juiste antwoord: €368,33, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "eloon-1-02-1"
+       }
+      ],
+      "uitw": [
+       "85 × 52 : 12 = €368,33"
+      ]
+     }
+    ],
+    "ond": "eloon"
+   },
+   {
+    "nr": 3,
+    "titel": "Direct of indirect?",
+    "tekst": "",
+    "p": 6,
+    "delen": [
+     {
+      "id": "",
+      "v": "Is het directe of indirecte ruil?",
+      "velden": [
+       {
+        "type": "keuze",
+        "opties": [
+         "Directe ruil",
+         "Indirecte ruil"
+        ],
+        "j": 0,
+        "p": 1,
+        "label": "Je ruilt je voetbalplaatjes tegen een stripboek."
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Directe ruil",
+         "Indirecte ruil"
+        ],
+        "j": 1,
+        "p": 1,
+        "label": "Je koopt een kaartje voor het zwembad."
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Directe ruil",
+         "Indirecte ruil"
+        ],
+        "j": 0,
+        "p": 1,
+        "label": "Twee boeren ruilen een koe tegen tien schapen."
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Directe ruil",
+         "Indirecte ruil"
+        ],
+        "j": 1,
+        "p": 1,
+        "label": "Je verkoopt je oude fiets en koopt van het geld een skateboard."
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Directe ruil",
+         "Indirecte ruil"
+        ],
+        "j": 0,
+        "p": 1,
+        "label": "Je helpt de buurman in de tuin en krijgt daarvoor een taart."
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Directe ruil",
+         "Indirecte ruil"
+        ],
+        "j": 1,
+        "p": 1,
+        "label": "Je betaalt de fietsenmaker voor een nieuwe band."
+       }
+      ],
+      "uitw": [
+       "Directe ruil: zonder geld. Indirecte ruil: met geld."
+      ]
+     }
+    ],
+    "ond": "eruil"
+   },
+   {
+    "nr": 4,
+    "titel": "Nieuw saldo",
+    "tekst": "Op je rekening staat €135,20. Er komt €40 bij en er gaat €58,75 af.",
+    "p": 1,
+    "delen": [
+     {
+      "id": "",
+      "v": "Bereken je nieuwe saldo.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: nieuw saldo",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Op je rekening staat €135,20. Er komt €40 bij en er gaat €58,75 af. Bereken je nieuwe saldo. Schrijf de berekening en het antwoord op.",
+        "model": "oud saldo + bij − af = 135,20 + 40 − 58,75 = €116,45",
+        "g": [
+         {
+          "t": "het juiste antwoord: €116,45, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "esaldo-1-07-1"
+       }
+      ],
+      "uitw": [
+       "oud saldo + bij − af = 135,20 + 40 − 58,75 = €116,45"
+      ]
+     }
+    ],
+    "ond": "esaldo"
+   },
+   {
+    "nr": 5,
+    "titel": "Korting",
+    "tekst": "Op een skateboard van €75 krijg je 20% korting.",
+    "p": 2,
+    "delen": [
+     {
+      "id": "a",
+      "v": "Hoeveel euro korting krijg je?",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: korting",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Op een skateboard van €75 krijg je 20% korting. Hoeveel euro korting krijg je? Schrijf de berekening en het antwoord op.",
+        "model": "(20 : 100) × 75 = €15,00",
+        "g": [
+         {
+          "t": "het juiste antwoord: €15,00, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "eproc-1-03-1"
+       }
+      ],
+      "uitw": [
+       "(20 : 100) × 75 = €15,00"
+      ]
+     },
+     {
+      "id": "b",
+      "v": "Wat is de nieuwe prijs?",
+      "velden": [
+       {
+        "type": "num",
+        "ans": [
+         60.0
+        ],
+        "p": 1,
+        "eenh": "€",
+        "tol": 0.005,
+        "label": "Nieuwe prijs"
+       }
+      ],
+      "uitw": [
+       "75 − 15 = €60,00"
+      ]
+     }
+    ],
+    "ond": "eproc"
+   },
+   {
+    "nr": 6,
+    "titel": "Goed of fout?",
+    "tekst": "",
+    "p": 3,
+    "delen": [
+     {
+      "id": "",
+      "v": "Goed of fout?",
+      "velden": [
+       {
+        "type": "keuze",
+        "opties": [
+         "Goed",
+         "Fout"
+        ],
+        "j": 0,
+        "p": 1,
+        "label": "In de EU heb je minstens 2 jaar garantie op elektronica."
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Goed",
+         "Fout"
+        ],
+        "j": 0,
+        "p": 1,
+        "label": "Fabrieksgarantie is extra garantie die het merk zelf geeft."
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Goed",
+         "Fout"
+        ],
+        "j": 1,
+        "p": 1,
+        "label": "Als je een product laat vallen, heb je altijd recht op een nieuw product."
+       }
+      ],
+      "uitw": [
+       "Laten vallen is geen normaal gebruik: dan heb je geen recht op een nieuw product."
+      ]
+     }
+    ],
+    "ond": "egarantie"
+   },
+   {
+    "nr": 7,
+    "titel": "Gym",
+    "tekst": "Je cijfers voor gym zijn 6, 8, 7 en 9.",
+    "p": 1,
+    "delen": [
+     {
+      "id": "",
+      "v": "Bereken je gemiddelde.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: gemiddelde",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Je cijfers voor gym zijn 6, 8, 7 en 9. Bereken je gemiddelde. Schrijf de berekening en het antwoord op.",
+        "model": "(6 + 8 + 7 + 9) : 4 = 30 : 4 = 7,5",
+        "g": [
+         {
+          "t": "het juiste antwoord: 7,50, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "egem-1-04-1"
+       }
+      ],
+      "uitw": [
+       "(6 + 8 + 7 + 9) : 4 = 30 : 4 = 7,5"
+      ]
+     }
+    ],
+    "ond": "egem"
+   }
+  ],
+  "mc_s2": [
+   {
+    "v": "Wat kwam ná de gouden en zilveren munten?",
+    "o": [
+     "Ruilhandel",
+     "Niets",
+     "Directe ruil",
+     "Papiergeld"
+    ],
+    "j": 3,
+    "u": "De volgorde is: ruilhandel → gouden en zilveren munten → papiergeld → giraal geld.",
+    "ond": "eruil"
+   },
+   {
+    "v": "Een opa van 72 en zijn kleinzoon van 13 willen heel andere dingen. Waardoor komt dat vooral?",
+    "o": [
+     "Door het weer",
+     "Door hun leeftijd",
+     "Door hun schoenmaat",
+     "Door de Warenwet"
+    ],
+    "j": 1,
+    "u": "Op elke leeftijd heb je andere behoeften.",
+    "ond": "everschil"
+   },
+   {
+    "v": "Je laat je telefoon in het water vallen. Heb je recht op een nieuwe?",
+    "o": [
+     "Ja, als het binnen een jaar gebeurt",
+     "Ja, je hebt altijd recht op een nieuwe",
+     "Ja, maar alleen als hij heel duur was",
+     "Nee, dat is geen normaal gebruik"
+    ],
+    "j": 3,
+    "u": "Garantie geldt alleen bij normaal gebruik.",
+    "ond": "egarantie"
+   }
+  ],
+  "rek_s2": [
+   {
+    "nr": 1,
+    "titel": "Goed of fout?",
+    "tekst": "",
+    "p": 3,
+    "delen": [
+     {
+      "id": "",
+      "v": "Goed of fout?",
+      "velden": [
+       {
+        "type": "keuze",
+        "opties": [
+         "Goed",
+         "Fout"
+        ],
+        "j": 0,
+        "p": 1,
+        "label": "Schaarste betekent dat je te weinig geld, tijd of spullen hebt voor al je behoeften."
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Goed",
+         "Fout"
+        ],
+        "j": 1,
+        "p": 1,
+        "label": "Alleen mensen met weinig geld hebben met schaarste te maken."
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Goed",
+         "Fout"
+        ],
+        "j": 0,
+        "p": 1,
+        "label": "Ook bedrijven moeten keuzes maken."
+       }
+      ],
+      "uitw": [
+       "Geld en tijd zijn voor bijna iedereen schaars, ook voor mensen met veel geld."
+      ]
+     }
+    ],
+    "ond": "ekeuze"
+   },
+   {
+    "nr": 2,
+    "titel": "Producent of consument?",
+    "tekst": "",
+    "p": 6,
+    "delen": [
+     {
+      "id": "",
+      "v": "Is het een producent of een consument?",
+      "velden": [
+       {
+        "type": "keuze",
+        "opties": [
+         "Producent",
+         "Consument"
+        ],
+        "j": 0,
+        "p": 1,
+        "label": "Een garage repareert auto's."
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Producent",
+         "Consument"
+        ],
+        "j": 1,
+        "p": 1,
+        "label": "Je koopt een ijsje en eet het op."
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Producent",
+         "Consument"
+        ],
+        "j": 0,
+        "p": 1,
+        "label": "Een boer verkoopt aardappelen aan de supermarkt."
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Producent",
+         "Consument"
+        ],
+        "j": 1,
+        "p": 1,
+        "label": "Je ouders kopen een nieuwe bank voor in de kamer."
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Producent",
+         "Consument"
+        ],
+        "j": 0,
+        "p": 1,
+        "label": "Een fabriek maakt fietsen."
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Producent",
+         "Consument"
+        ],
+        "j": 1,
+        "p": 1,
+        "label": "Je betaalt een kaartje voor een pretpark."
+       }
+      ],
+      "uitw": [
+       "Producenten maken goederen en diensten. Een consument koopt goederen of diensten voor zichzelf."
+      ]
+     }
+    ],
+    "ond": "econj"
+   },
+   {
+    "nr": 3,
+    "titel": "Gebruiken of verbruiken?",
+    "tekst": "",
+    "p": 6,
+    "delen": [
+     {
+      "id": "",
+      "v": "Is het een gebruiksgoed of een verbruiksgoed?",
+      "velden": [
+       {
+        "type": "keuze",
+        "opties": [
+         "Gebruiksgoed",
+         "Verbruiksgoed"
+        ],
+        "j": 0,
+        "p": 1,
+        "label": "Een koelkast"
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Gebruiksgoed",
+         "Verbruiksgoed"
+        ],
+        "j": 1,
+        "p": 1,
+        "label": "Een pak hagelslag"
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Gebruiksgoed",
+         "Verbruiksgoed"
+        ],
+        "j": 0,
+        "p": 1,
+        "label": "Een bureaustoel"
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Gebruiksgoed",
+         "Verbruiksgoed"
+        ],
+        "j": 1,
+        "p": 1,
+        "label": "Een tube tandpasta"
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Gebruiksgoed",
+         "Verbruiksgoed"
+        ],
+        "j": 0,
+        "p": 1,
+        "label": "Een televisie"
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Gebruiksgoed",
+         "Verbruiksgoed"
+        ],
+        "j": 1,
+        "p": 1,
+        "label": "Een zak chips"
+       }
+      ],
+      "uitw": [
+       "Een gebruiksgoed gaat lang mee. Een verbruiksgoed raakt op."
+      ]
+     }
+    ],
+    "ond": "egoed"
+   },
+   {
+    "nr": 4,
+    "titel": "Delen en afronden",
+    "tekst": "Rond af zoals je geleerd hebt.",
+    "p": 2,
+    "delen": [
+     {
+      "id": "a",
+      "v": "Drie vrienden delen een rekening van €47,50 eerlijk. Hoeveel betaalt ieder?",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: ieder",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Rond af zoals je geleerd hebt. Drie vrienden delen een rekening van €47,50 eerlijk. Hoeveel betaalt ieder? Schrijf de berekening en het antwoord op.",
+        "model": "47,50 : 3 = 15,8333… Het 3e cijfer is een 3, dus niet omhoog: €15,83",
+        "g": [
+         {
+          "t": "het juiste antwoord: €15,83, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "eafrond-2-06-1"
+       }
+      ],
+      "uitw": [
+       "47,50 : 3 = 15,8333… Het 3e cijfer is een 3, dus niet omhoog: €15,83"
+      ]
+     },
+     {
+      "id": "b",
+      "v": "Je haalt 7 van de 9 vragen goed. Hoeveel procent is dat?",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: goed",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Rond af zoals je geleerd hebt. Je haalt 7 van de 9 vragen goed. Hoeveel procent is dat? Schrijf de berekening en het antwoord op.",
+        "model": "(7 : 9) × 100 = 77,777…% Afgerond: 77,8%",
+        "g": [
+         {
+          "t": "het juiste antwoord: 77,8%, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "eafrond-2-06-2"
+       }
+      ],
+      "uitw": [
+       "(7 : 9) × 100 = 77,777…% Afgerond: 77,8%"
+      ]
+     }
+    ],
+    "ond": "eafrond"
+   },
+   {
+    "nr": 5,
+    "titel": "Twee bijbanen",
+    "tekst": "Bij de supermarkt verdien je €62,40 per week. Bij de bakker krijg je €265 per maand.",
+    "p": 2,
+    "delen": [
+     {
+      "id": "a",
+      "v": "Hoeveel verdien je bij de supermarkt per maand?",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: supermarkt",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Bij de supermarkt verdien je €62,40 per week. Bij de bakker krijg je €265 per maand. Hoeveel verdien je bij de supermarkt per maand? Schrijf de berekening en het antwoord op.",
+        "model": "62,40 × 52 : 12 = €270,40",
+        "g": [
+         {
+          "t": "het juiste antwoord: €270,40, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "eloon-2-02-1"
+       }
+      ],
+      "uitw": [
+       "62,40 × 52 : 12 = €270,40"
+      ]
+     },
+     {
+      "id": "b",
+      "v": "Hoeveel verdien je bij de supermarkt per maand meer dan bij de bakker?",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: verschil",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Bij de supermarkt verdien je €62,40 per week. Bij de bakker krijg je €265 per maand. Hoeveel verdien je bij de supermarkt per maand meer dan bij de bakker? Schrijf de berekening en het antwoord op.",
+        "model": "270,40 − 265 = €5,40",
+        "g": [
+         {
+          "t": "het juiste antwoord: €5,40, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "eloon-2-02-2"
+       }
+      ],
+      "uitw": [
+       "270,40 − 265 = €5,40"
+      ]
+     }
+    ],
+    "ond": "eloon"
+   },
+   {
+    "nr": 6,
+    "titel": "Goed of fout?",
+    "tekst": "",
+    "p": 4,
+    "delen": [
+     {
+      "id": "",
+      "v": "Goed of fout?",
+      "velden": [
+       {
+        "type": "keuze",
+        "opties": [
+         "Goed",
+         "Fout"
+        ],
+        "j": 0,
+        "p": 1,
+        "label": "Als je geld pint bij een geldautomaat, wordt giraal geld chartaal geld."
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Goed",
+         "Fout"
+        ],
+        "j": 1,
+        "p": 1,
+        "label": "Ongeveer de helft van al het geld is chartaal geld."
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Goed",
+         "Fout"
+        ],
+        "j": 0,
+        "p": 1,
+        "label": "Een nadeel van digitaal betalen is dat je makkelijker het overzicht verliest."
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Goed",
+         "Fout"
+        ],
+        "j": 0,
+        "p": 1,
+        "label": "Bij contant betalen mag een winkel het bedrag afronden op 5 cent."
+       }
+      ],
+      "uitw": [
+       "Maar 10 tot 15% van al het geld is chartaal geld."
+      ]
+     }
+    ],
+    "ond": "egeld"
+   },
+   {
+    "nr": 7,
+    "titel": "Terugrekenen",
+    "tekst": "Het nieuwe saldo van Yara is €72,30. Deze maand kwam er €150 bij en ging er €96,85 af.",
+    "p": 2,
+    "delen": [
+     {
+      "id": "a",
+      "v": "Bereken het oude saldo van Yara.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: oud saldo",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Het nieuwe saldo van Yara is €72,30. Deze maand kwam er €150 bij en ging er €96,85 af. Bereken het oude saldo van Yara. Schrijf de berekening en het antwoord op.",
+        "model": "oud saldo = nieuw saldo + af − bij = 72,30 + 96,85 − 150 = €19,15",
+        "g": [
+         {
+          "t": "het juiste antwoord: €19,15, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "esaldo-2-04-1"
+       }
+      ],
+      "uitw": [
+       "oud saldo = nieuw saldo + af − bij = 72,30 + 96,85 − 150 = €19,15"
+      ]
+     },
+     {
+      "id": "b",
+      "v": "Daarna betaalt ze nog een concertkaartje van €89,50. Bereken haar saldo. Typ een min-teken als het saldo negatief is.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: saldo",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Het nieuwe saldo van Yara is €72,30. Deze maand kwam er €150 bij en ging er €96,85 af. Daarna betaalt ze nog een concertkaartje van €89,50. Bereken haar saldo. Typ een min-teken als het saldo negatief is. Schrijf de berekening en het antwoord op.",
+        "model": "72,30 − 89,50 = −€17,20: ze staat rood.",
+        "g": [
+         {
+          "t": "het juiste antwoord: €-17,20, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "esaldo-2-04-2"
+       }
+      ],
+      "uitw": [
+       "72,30 − 89,50 = −€17,20: ze staat rood."
+      ]
+     }
+    ],
+    "ond": "esaldo"
+   },
+   {
+    "nr": 8,
+    "titel": "Materieel of immaterieel?",
+    "tekst": "",
+    "p": 6,
+    "delen": [
+     {
+      "id": "",
+      "v": "Is het een materiële of een immateriële behoefte?",
+      "velden": [
+       {
+        "type": "keuze",
+        "opties": [
+         "Materiële behoefte",
+         "Immateriële behoefte"
+        ],
+        "j": 0,
+        "p": 1,
+        "label": "Een nieuwe fiets"
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Materiële behoefte",
+         "Immateriële behoefte"
+        ],
+        "j": 1,
+        "p": 1,
+        "label": "Je veilig voelen op straat"
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Materiële behoefte",
+         "Immateriële behoefte"
+        ],
+        "j": 1,
+        "p": 1,
+        "label": "Respect van je klasgenoten"
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Materiële behoefte",
+         "Immateriële behoefte"
+        ],
+        "j": 0,
+        "p": 1,
+        "label": "Een horloge"
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Materiële behoefte",
+         "Immateriële behoefte"
+        ],
+        "j": 0,
+        "p": 1,
+        "label": "Nieuwe meubels voor je kamer"
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Materiële behoefte",
+         "Immateriële behoefte"
+        ],
+        "j": 1,
+        "p": 1,
+        "label": "Erbij horen in je vriendengroep"
+       }
+      ],
+      "uitw": [
+       "Materieel: kun je vastpakken of zien. Immaterieel: niet zichtbaar, maar je hebt er wel behoefte aan."
+      ]
+     }
+    ],
+    "ond": "ebeh"
+   },
+   {
+    "nr": 9,
+    "titel": "Zelf doen of kopen?",
+    "tekst": "",
+    "p": 6,
+    "delen": [
+     {
+      "id": "",
+      "v": "Is het zelfvoorziening of koop je een goed of dienst?",
+      "velden": [
+       {
+        "type": "keuze",
+        "opties": [
+         "Zelfvoorziening",
+         "Je koopt een goed of dienst"
+        ],
+        "j": 1,
+        "p": 1,
+        "label": "Je laat je fiets maken bij de fietsenmaker."
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Zelfvoorziening",
+         "Je koopt een goed of dienst"
+        ],
+        "j": 0,
+        "p": 1,
+        "label": "Je verft zelf je kamer."
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Zelfvoorziening",
+         "Je koopt een goed of dienst"
+        ],
+        "j": 1,
+        "p": 1,
+        "label": "Je bestelt een pizza."
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Zelfvoorziening",
+         "Je koopt een goed of dienst"
+        ],
+        "j": 0,
+        "p": 1,
+        "label": "Je naait zelf een knoop aan je jas."
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Zelfvoorziening",
+         "Je koopt een goed of dienst"
+        ],
+        "j": 1,
+        "p": 1,
+        "label": "Je laat je nagels doen in een salon."
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Zelfvoorziening",
+         "Je koopt een goed of dienst"
+        ],
+        "j": 0,
+        "p": 1,
+        "label": "Je wast de auto zelf in plaats van naar de wasstraat te gaan."
+       }
+      ],
+      "uitw": [
+       "Zelfvoorziening: zelf iets maken of doen in plaats van het te kopen."
+      ]
+     }
+    ],
+    "ond": "ezelf"
+   },
+   {
+    "nr": 10,
+    "titel": "Procenten",
+    "tekst": "Schrijf bij elke vraag je berekening op.",
+    "p": 2,
+    "delen": [
+     {
+      "id": "a",
+      "v": "Van de 32 leerlingen in de bus zitten er 12 in klas 2. Hoeveel procent is dat?",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: klas 2",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Schrijf bij elke vraag je berekening op. Van de 32 leerlingen in de bus zitten er 12 in klas 2. Hoeveel procent is dat? Schrijf de berekening en het antwoord op.",
+        "model": "(12 : 32) × 100 = 37,5%",
+        "g": [
+         {
+          "t": "het juiste antwoord: 37,5%, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "eproc-2-06-1"
+       }
+      ],
+      "uitw": [
+       "(12 : 32) × 100 = 37,5%"
+      ]
+     },
+     {
+      "id": "b",
+      "v": "Een spelcomputer kostte €320 en kost nu €272. Met hoeveel procent is de prijs gedaald?",
+      "velden": [
+       {
+        "type": "num",
+        "ans": [
+         15.0
+        ],
+        "p": 1,
+        "eenh": "%",
+        "tol": 0.05,
+        "label": "Daling"
+       }
+      ],
+      "uitw": [
+       "(320 − 272) : 320 × 100 = 15%"
+      ]
+     }
+    ],
+    "ond": "eproc"
+   },
+   {
+    "nr": 11,
+    "titel": "Goed of fout?",
+    "tekst": "",
+    "p": 4,
+    "delen": [
+     {
+      "id": "",
+      "v": "Goed of fout?",
+      "velden": [
+       {
+        "type": "keuze",
+        "opties": [
+         "Goed",
+         "Fout"
+        ],
+        "j": 0,
+        "p": 1,
+        "label": "'Beste koop' betekent: goede kwaliteit voor een lage prijs."
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Goed",
+         "Fout"
+        ],
+        "j": 1,
+        "p": 1,
+        "label": "'Beste uit de test' betekent: het goedkoopste product."
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Goed",
+         "Fout"
+        ],
+        "j": 1,
+        "p": 1,
+        "label": "De Consumentenbond wordt betaald door de merken die ze testen."
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Goed",
+         "Fout"
+        ],
+        "j": 0,
+        "p": 1,
+        "label": "Bij een vergelijkend warenonderzoek testen deskundigen producten van verschillende merken."
+       }
+      ],
+      "uitw": [
+       "'Beste uit de test': het product scoorde het hoogst in de test.",
+       "De Consumentenbond wordt niet betaald door de merken; daarom is de informatie eerlijk."
+      ]
+     }
+    ],
+    "ond": "einfo"
+   },
+   {
+    "nr": 12,
+    "titel": "Goed of fout?",
+    "tekst": "",
+    "p": 3,
+    "delen": [
+     {
+      "id": "",
+      "v": "Goed of fout?",
+      "velden": [
+       {
+        "type": "keuze",
+        "opties": [
+         "Goed",
+         "Fout"
+        ],
+        "j": 0,
+        "p": 1,
+        "label": "Een houdbaarheidsdatum laat zien tot wanneer eten veilig en goed is."
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Goed",
+         "Fout"
+        ],
+        "j": 0,
+        "p": 1,
+        "label": "De NVWA controleert de hygiëne in restaurants."
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Goed",
+         "Fout"
+        ],
+        "j": 1,
+        "p": 1,
+        "label": "De Warenwet regelt hoeveel garantie je op een telefoon krijgt."
+       }
+      ],
+      "uitw": [
+       "De Warenwet gaat over veilige producten, zoals eten."
+      ]
+     }
+    ],
+    "ond": "ewet"
+   },
+   {
+    "nr": 13,
+    "titel": "Twee toetsen",
+    "tekst": "Je haalt een 4,5 voor een toets die 1 keer meetelt en een 7,5 voor een toets die 2 keer meetelt.",
+    "p": 2,
+    "delen": [
+     {
+      "id": "a",
+      "v": "Bereken je gewogen gemiddelde.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: gewogen",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Je haalt een 4,5 voor een toets die 1 keer meetelt en een 7,5 voor een toets die 2 keer meetelt. Bereken je gewogen gemiddelde. Schrijf de berekening en het antwoord op.",
+        "model": "(1 × 4,5 + 2 × 7,5) : 3 = 19,5 : 3 = 6,5",
+        "g": [
+         {
+          "t": "het juiste antwoord: 6,50, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "egem-2-03-1"
+       }
+      ],
+      "uitw": [
+       "(1 × 4,5 + 2 × 7,5) : 3 = 19,5 : 3 = 6,5"
+      ]
+     },
+     {
+      "id": "b",
+      "v": "Wat was je gemiddelde als beide toetsen 1 keer meetelden?",
+      "velden": [
+       {
+        "type": "num",
+        "ans": [
+         6.0
+        ],
+        "p": 1,
+        "eenh": "",
+        "tol": 0.5,
+        "label": "Gewoon"
+       }
+      ],
+      "uitw": [
+       "(4,5 + 7,5) : 2 = 6,0"
+      ]
+     }
+    ],
+    "ond": "egem"
+   }
+  ],
+  "mc_s3": [],
+  "rek_s3": [
+   {
+    "nr": 1,
+    "titel": "Een vrije zaterdag",
+    "tekst": "",
+    "p": 2,
+    "delen": [
+     {
+      "id": "",
+      "v": "Noor heeft zaterdag €25 en 4 uur vrij. Ze wil naar de bioscoop (€12, 3 uur), gaan zwemmen (€6, 2 uur) en een hoodie kopen (€30). Leg uit wat schaarste is en waarom Noor moet kiezen.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 2,
+        "label": "Uitleg",
+        "ph": "Typ hier je antwoord",
+        "model": "Schaarste: je hebt te weinig geld, tijd of spullen om al je behoeften te vervullen. Alles samen kost €48 en 5 uur, maar Noor heeft maar €25 en 4 uur. Daarom moet ze kiezen.",
+        "g": [
+         {
+          "t": "schaarste: te weinig geld of tijd om al je behoeften te vervullen",
+          "p": 1
+         },
+         {
+          "t": "toegepast: alles samen kost meer geld en tijd dan Noor heeft, dus ze moet kiezen",
+          "p": 1
+         }
+        ],
+        "v": "Noor heeft zaterdag €25 en 4 uur vrij. Ze wil naar de bioscoop (€12, 3 uur), gaan zwemmen (€6, 2 uur) en een hoodie kopen (€30). Leg uit wat schaarste is en waarom Noor moet kiezen.",
+        "h": [],
+        "nr": "ekeuze-3-01-1"
+       }
+      ],
+      "uitw": [
+       "Schaarste: je hebt te weinig geld, tijd of spullen om al je behoeften te vervullen. Alles samen kost €48 en 5 uur, maar Noor heeft maar €25 en 4 uur. Daarom moet ze kiezen."
+      ]
+     }
+    ],
+    "ond": "ekeuze"
+   },
+   {
+    "nr": 2,
+    "titel": "Het gaat goed",
+    "tekst": "",
+    "p": 2,
+    "delen": [
+     {
+      "id": "",
+      "v": "Het gaat goed met de economie. Leg uit wat een fietsenwinkel daarvan merkt en wat dat betekent voor de mensen die er werken.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 2,
+        "label": "Uitleg",
+        "ph": "Typ hier je antwoord",
+        "model": "Als het goed gaat met de economie, verkopen bedrijven meer. De fietsenwinkel verkoopt meer fietsen. Er is dan meer werk: de medewerkers kunnen meer uren werken of de winkel neemt mensen erbij.",
+        "g": [
+         {
+          "t": "de winkel verkoopt meer fietsen",
+          "p": 1
+         },
+         {
+          "t": "er is meer werk: meer uren of nieuwe medewerkers",
+          "p": 1
+         }
+        ],
+        "v": "Het gaat goed met de economie. Leg uit wat een fietsenwinkel daarvan merkt en wat dat betekent voor de mensen die er werken.",
+        "h": [],
+        "nr": "econj-3-01-1"
+       }
+      ],
+      "uitw": [
+       "Als het goed gaat met de economie, verkopen bedrijven meer. De fietsenwinkel verkoopt meer fietsen. Er is dan meer werk: de medewerkers kunnen meer uren werken of de winkel neemt mensen erbij."
+      ]
+     }
+    ],
+    "ond": "econj"
+   },
+   {
+    "nr": 3,
+    "titel": "Een feest",
+    "tekst": "",
+    "p": 2,
+    "delen": [
+     {
+      "id": "",
+      "v": "Mo koopt voor zijn verjaardag een speaker en drie zakken chips. Hij betaalt ook een dj die een avond muziek draait. Leg uit wat goederen en wat diensten zijn. Zeg ook welk goed een gebruiksgoed is en welk goed een verbruiksgoed.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 2,
+        "label": "Uitleg",
+        "ph": "Typ hier je antwoord",
+        "model": "De speaker en de chips zijn goederen: die kun je vastpakken. De dj levert een dienst: hij doet iets voor Mo en Mo betaalt daarvoor. De speaker is een gebruiksgoed, want die gaat lang mee. De chips zijn een verbruiksgoed, want die raken op.",
+        "g": [
+         {
+          "t": "goederen (speaker, chips) kun je vastpakken; de dj levert een dienst",
+          "p": 1
+         },
+         {
+          "t": "speaker: gebruiksgoed (gaat lang mee); chips: verbruiksgoed (raakt op)",
+          "p": 1
+         }
+        ],
+        "v": "Mo koopt voor zijn verjaardag een speaker en drie zakken chips. Hij betaalt ook een dj die een avond muziek draait. Leg uit wat goederen en wat diensten zijn. Zeg ook welk goed een gebruiksgoed is en welk goed een verbruiksgoed.",
+        "h": [],
+        "nr": "egoed-3-01-1"
+       }
+      ],
+      "uitw": [
+       "De speaker en de chips zijn goederen: die kun je vastpakken. De dj levert een dienst: hij doet iets voor Mo en Mo betaalt daarvoor. De speaker is een gebruiksgoed, want die gaat lang mee. De chips zijn een verbruiksgoed, want die raken op."
+      ]
+     }
+    ],
+    "ond": "egoed"
+   },
+   {
+    "nr": 4,
+    "titel": "Bowlen",
+    "tekst": "Vier vrienden huren een bowlingbaan voor €58,90. Ze kopen ook 3 pizza's van €11,95 per stuk. Ze delen alles eerlijk.",
+    "p": 3,
+    "delen": [
+     {
+      "id": "a",
+      "v": "Hoeveel kost alles samen?",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: samen",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Vier vrienden huren een bowlingbaan voor €58,90. Ze kopen ook 3 pizza's van €11,95 per stuk. Ze delen alles eerlijk. Hoeveel kost alles samen? Schrijf de berekening en het antwoord op.",
+        "model": "58,90 + 3 × 11,95 = €94,75",
+        "g": [
+         {
+          "t": "het juiste antwoord: €94,75, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "eafrond-3-01-1"
+       }
+      ],
+      "uitw": [
+       "58,90 + 3 × 11,95 = €94,75"
+      ]
+     },
+     {
+      "id": "b",
+      "v": "Hoeveel betaalt ieder?",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: ieder",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Vier vrienden huren een bowlingbaan voor €58,90. Ze kopen ook 3 pizza's van €11,95 per stuk. Ze delen alles eerlijk. Hoeveel betaalt ieder? Schrijf de berekening en het antwoord op.",
+        "model": "94,75 : 4 = 23,6875. Het 3e cijfer is een 7, dus omhoog: €23,69",
+        "g": [
+         {
+          "t": "het juiste antwoord: €23,69, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "eafrond-3-01-2"
+       }
+      ],
+      "uitw": [
+       "94,75 : 4 = 23,6875. Het 3e cijfer is een 7, dus omhoog: €23,69"
+      ]
+     },
+     {
+      "id": "c",
+      "v": "Hoeveel procent van het totaal is de bowlingbaan?",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: bowlingbaan",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Vier vrienden huren een bowlingbaan voor €58,90. Ze kopen ook 3 pizza's van €11,95 per stuk. Ze delen alles eerlijk. Hoeveel procent van het totaal is de bowlingbaan? Schrijf de berekening en het antwoord op.",
+        "model": "(58,90 : 94,75) × 100 = 62,16…% Afgerond: 62,2%",
+        "g": [
+         {
+          "t": "het juiste antwoord: 62,2%, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "eafrond-3-01-3"
+       }
+      ],
+      "uitw": [
+       "(58,90 : 94,75) × 100 = 62,16…% Afgerond: 62,2%"
+      ]
+     }
+    ],
+    "ond": "eafrond"
+   },
+   {
+    "nr": 5,
+    "titel": "Een zomerbaan",
+    "tekst": "Sara werkt in de zomer 6 weken op een camping en verdient €96,50 per week. Daarna krijgt ze een vaste bijbaan in een kledingwinkel voor €410 per maand.",
+    "p": 3,
+    "delen": [
+     {
+      "id": "a",
+      "v": "Hoeveel verdient ze in de 6 weken op de camping?",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: camping",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Sara werkt in de zomer 6 weken op een camping en verdient €96,50 per week. Daarna krijgt ze een vaste bijbaan in een kledingwinkel voor €410 per maand. Hoeveel verdient ze in de 6 weken op de camping? Schrijf de berekening en het antwoord op.",
+        "model": "6 × 96,50 = €579,00",
+        "g": [
+         {
+          "t": "het juiste antwoord: €579,00, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "eloon-3-01-1"
+       }
+      ],
+      "uitw": [
+       "6 × 96,50 = €579,00"
+      ]
+     },
+     {
+      "id": "b",
+      "v": "Hoeveel verdient ze in de kledingwinkel per jaar?",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: per jaar",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Sara werkt in de zomer 6 weken op een camping en verdient €96,50 per week. Daarna krijgt ze een vaste bijbaan in een kledingwinkel voor €410 per maand. Hoeveel verdient ze in de kledingwinkel per jaar? Schrijf de berekening en het antwoord op.",
+        "model": "12 × 410 = €4.920,00",
+        "g": [
+         {
+          "t": "het juiste antwoord: €4.920,00, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "eloon-3-01-2"
+       }
+      ],
+      "uitw": [
+       "12 × 410 = €4.920,00"
+      ]
+     },
+     {
+      "id": "c",
+      "v": "Hoeveel verdient ze in de kledingwinkel per week?",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: per week",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Sara werkt in de zomer 6 weken op een camping en verdient €96,50 per week. Daarna krijgt ze een vaste bijbaan in een kledingwinkel voor €410 per maand. Hoeveel verdient ze in de kledingwinkel per week? Schrijf de berekening en het antwoord op.",
+        "model": "4.920 : 52 = €94,62. Op de camping verdiende ze per week dus meer.",
+        "g": [
+         {
+          "t": "het juiste antwoord: €94,62, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "eloon-3-01-3"
+       }
+      ],
+      "uitw": [
+       "4.920 : 52 = €94,62. Op de camping verdiende ze per week dus meer."
+      ]
+     }
+    ],
+    "ond": "eloon"
+   },
+   {
+    "nr": 6,
+    "titel": "Ruilen op een eiland",
+    "tekst": "",
+    "p": 2,
+    "delen": [
+     {
+      "id": "",
+      "v": "Op een eiland ruilen mensen zonder geld. Visser Ravi wil brood, maar de bakker wil geen vis: hij wil melk. Leg uit welk probleem Ravi heeft en hoe geld dat probleem oplost.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 2,
+        "label": "Uitleg",
+        "ph": "Typ hier je antwoord",
+        "model": "Bij ruilhandel (directe ruil) moet je iemand vinden die precies wil wat jij aanbiedt. De bakker wil geen vis, dus Ravi krijgt geen brood. Met geld kan Ravi zijn vis verkopen aan iemand die vis wil en met dat geld brood kopen bij de bakker (indirecte ruil).",
+        "g": [
+         {
+          "t": "probleem: je moet iemand vinden die precies wil wat jij aanbiedt",
+          "p": 1
+         },
+         {
+          "t": "met geld: vis verkopen voor geld en met dat geld brood kopen (indirecte ruil)",
+          "p": 1
+         }
+        ],
+        "v": "Op een eiland ruilen mensen zonder geld. Visser Ravi wil brood, maar de bakker wil geen vis: hij wil melk. Leg uit welk probleem Ravi heeft en hoe geld dat probleem oplost.",
+        "h": [],
+        "nr": "eruil-3-01-1"
+       }
+      ],
+      "uitw": [
+       "Bij ruilhandel (directe ruil) moet je iemand vinden die precies wil wat jij aanbiedt. De bakker wil geen vis, dus Ravi krijgt geen brood. Met geld kan Ravi zijn vis verkopen aan iemand die vis wil en met dat geld brood kopen bij de bakker (indirecte ruil)."
+      ]
+     }
+    ],
+    "ond": "eruil"
+   },
+   {
+    "nr": 7,
+    "titel": "Contant of digitaal?",
+    "tekst": "",
+    "p": 2,
+    "delen": [
+     {
+      "id": "",
+      "v": "Opa betaalt alles contant. Zijn kleindochter betaalt alles met haar telefoon. Leg uit welk soort geld ze allebei gebruiken. Noem ook een voordeel van contant betalen en een voordeel van digitaal betalen.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 2,
+        "label": "Uitleg",
+        "ph": "Typ hier je antwoord",
+        "model": "Opa gebruikt chartaal geld: munten en biljetten. Zijn kleindochter gebruikt giraal geld: geld op haar bankrekening. Voordeel van contant betalen: je ziet precies hoeveel geld je nog hebt. Voordeel van digitaal betalen: je hoeft geen contant geld bij je te hebben.",
+        "g": [
+         {
+          "t": "opa: chartaal geld; kleindochter: giraal geld",
+          "p": 1
+         },
+         {
+          "t": "voordeel contant: je ziet hoeveel je nog hebt; voordeel digitaal: geen contant geld bij je nodig",
+          "p": 1
+         }
+        ],
+        "v": "Opa betaalt alles contant. Zijn kleindochter betaalt alles met haar telefoon. Leg uit welk soort geld ze allebei gebruiken. Noem ook een voordeel van contant betalen en een voordeel van digitaal betalen.",
+        "h": [],
+        "nr": "egeld-3-01-1"
+       }
+      ],
+      "uitw": [
+       "Opa gebruikt chartaal geld: munten en biljetten. Zijn kleindochter gebruikt giraal geld: geld op haar bankrekening. Voordeel van contant betalen: je ziet precies hoeveel geld je nog hebt. Voordeel van digitaal betalen: je hoeft geen contant geld bij je te hebben."
+      ]
+     }
+    ],
+    "ond": "egeld"
+   },
+   {
+    "nr": 8,
+    "titel": "Een week op de rekening",
+    "tekst": "Aan het begin van de week staat er €48,60 op de rekening van Mila. De tabel laat zien wat er die week bij kwam en af ging.",
+    "p": 4,
+    "delen": [
+     {
+      "id": "a",
+      "v": "Hoeveel kwam er in totaal bij?",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: bij",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Aan het begin van de week staat er €48,60 op de rekening van Mila. De tabel laat zien wat er die week bij kwam en af ging. Hoeveel kwam er in totaal bij? Schrijf de berekening en het antwoord op.",
+        "model": "30,00 + 22,50 = €52,50",
+        "g": [
+         {
+          "t": "het juiste antwoord: €52,50, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "esaldo-3-01-1"
+       }
+      ],
+      "uitw": [
+       "30,00 + 22,50 = €52,50"
+      ]
+     },
+     {
+      "id": "b",
+      "v": "Hoeveel ging er in totaal af?",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: af",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Aan het begin van de week staat er €48,60 op de rekening van Mila. De tabel laat zien wat er die week bij kwam en af ging. Hoeveel ging er in totaal af? Schrijf de berekening en het antwoord op.",
+        "model": "19,95 + 54,99 + 3,40 = €78,34",
+        "g": [
+         {
+          "t": "het juiste antwoord: €78,34, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "esaldo-3-01-2"
+       }
+      ],
+      "uitw": [
+       "19,95 + 54,99 + 3,40 = €78,34"
+      ]
+     },
+     {
+      "id": "c",
+      "v": "Bereken het saldo aan het eind van de week.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: saldo",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Aan het begin van de week staat er €48,60 op de rekening van Mila. De tabel laat zien wat er die week bij kwam en af ging. Bereken het saldo aan het eind van de week. Schrijf de berekening en het antwoord op.",
+        "model": "48,60 + 52,50 − 78,34 = €22,76",
+        "g": [
+         {
+          "t": "het juiste antwoord: €22,76, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "esaldo-3-01-3"
+       }
+      ],
+      "uitw": [
+       "48,60 + 52,50 − 78,34 = €22,76"
+      ]
+     },
+     {
+      "id": "d",
+      "v": "Daarna koopt Mila met haar pinpas een game van €34,99. Bereken haar saldo. Typ een min-teken als het saldo negatief is.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: na de game",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Aan het begin van de week staat er €48,60 op de rekening van Mila. De tabel laat zien wat er die week bij kwam en af ging. Daarna koopt Mila met haar pinpas een game van €34,99. Bereken haar saldo. Typ een min-teken als het saldo negatief is. Schrijf de berekening en het antwoord op.",
+        "model": "22,76 − 34,99 = −€12,23: ze staat rood.",
+        "g": [
+         {
+          "t": "het juiste antwoord: €-12,23, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "esaldo-3-01-4"
+       }
+      ],
+      "uitw": [
+       "22,76 − 34,99 = −€12,23: ze staat rood."
+      ]
+     }
+    ],
+    "ond": "esaldo",
+    "tabel": [
+     [
+      "Wat",
+      "Bij",
+      "Af"
+     ],
+     [
+      "Zakgeld",
+      "€30,00",
+      ""
+     ],
+     [
+      "Oppasgeld",
+      "€22,50",
+      ""
+     ],
+     [
+      "Sportschool",
+      "",
+      "€19,95"
+     ],
+     [
+      "Kleding",
+      "",
+      "€54,99"
+     ],
+     [
+      "Snack",
+      "",
+      "€3,40"
+     ]
+    ]
+   },
+   {
+    "nr": 9,
+    "titel": "Het lijstje van Lucas",
+    "tekst": "",
+    "p": 2,
+    "delen": [
+     {
+      "id": "",
+      "v": "Lucas (15) heeft €80. Op zijn lijstje staan: lunch voor school, een winterjas omdat zijn oude te klein is, een hoesje voor zijn telefoon en een kaartje voor een festival. Hij kan niet alles kopen. Leg uit welke twee dingen primaire behoeften zijn en waarom hij die eerst koopt.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 2,
+        "label": "Uitleg",
+        "ph": "Typ hier je antwoord",
+        "model": "De lunch (eten) en de winterjas (kleding) zijn primaire behoeften: die heb je echt nodig om te leven. Het hoesje en het festival zijn secundaire behoeften: die maken je leven leuker. Lucas heeft te weinig geld voor alles, dus koopt hij eerst wat hij echt nodig heeft.",
+        "g": [
+         {
+          "t": "lunch en winterjas zijn primaire behoeften: nodig om te leven",
+          "p": 1
+         },
+         {
+          "t": "hoesje en festival zijn secundair; met te weinig geld koop je eerst wat je echt nodig hebt",
+          "p": 1
+         }
+        ],
+        "v": "Lucas (15) heeft €80. Op zijn lijstje staan: lunch voor school, een winterjas omdat zijn oude te klein is, een hoesje voor zijn telefoon en een kaartje voor een festival. Hij kan niet alles kopen. Leg uit welke twee dingen primaire behoeften zijn en waarom hij die eerst koopt.",
+        "h": [],
+        "nr": "ebeh-3-01-1"
+       }
+      ],
+      "uitw": [
+       "De lunch (eten) en de winterjas (kleding) zijn primaire behoeften: die heb je echt nodig om te leven. Het hoesje en het festival zijn secundaire behoeften: die maken je leven leuker. Lucas heeft te weinig geld voor alles, dus koopt hij eerst wat hij echt nodig heeft."
+      ]
+     }
+    ],
+    "ond": "ebeh"
+   },
+   {
+    "nr": 10,
+    "titel": "Twee broers",
+    "tekst": "",
+    "p": 2,
+    "delen": [
+     {
+      "id": "",
+      "v": "Tim (8) en zijn broer Jesse (17) krijgen allebei €50. Tim koopt LEGO. Jesse spaart voor een scooter, want al zijn vrienden hebben er een. Leg met twee oorzaken uit waarom hun behoeften verschillen.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 2,
+        "label": "Uitleg",
+        "ph": "Typ hier je antwoord",
+        "model": "Leeftijd: een kind van 8 wil andere dingen dan iemand van 17. Vrienden: Jesse wil een scooter omdat zijn vrienden er een hebben.",
+        "g": [
+         {
+          "t": "leeftijd: Tim is 8 en Jesse 17, zij willen andere dingen",
+          "p": 1
+         },
+         {
+          "t": "vrienden: Jesse wil een scooter omdat zijn vrienden er een hebben",
+          "p": 1
+         }
+        ],
+        "v": "Tim (8) en zijn broer Jesse (17) krijgen allebei €50. Tim koopt LEGO. Jesse spaart voor een scooter, want al zijn vrienden hebben er een. Leg met twee oorzaken uit waarom hun behoeften verschillen.",
+        "h": [],
+        "nr": "everschil-3-01-1"
+       }
+      ],
+      "uitw": [
+       "Leeftijd: een kind van 8 wil andere dingen dan iemand van 17. Vrienden: Jesse wil een scooter omdat zijn vrienden er een hebben."
+      ]
+     }
+    ],
+    "ond": "everschil"
+   },
+   {
+    "nr": 11,
+    "titel": "Een moestuin",
+    "tekst": "",
+    "p": 2,
+    "delen": [
+     {
+      "id": "",
+      "v": "De familie Janssen eet in de zomer groente uit hun eigen moestuin. In de winter kopen ze groente in de supermarkt. Leg uit wanneer ze aan zelfvoorziening doen en wanneer ze consument zijn. Noem ook een voordeel van de moestuin.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 2,
+        "label": "Uitleg",
+        "ph": "Typ hier je antwoord",
+        "model": "In de zomer doen ze aan zelfvoorziening: ze maken de groente zelf in plaats van die te kopen. In de winter zijn ze consument: ze kopen goederen voor zichzelf. Een voordeel van de moestuin: het kost minder geld.",
+        "g": [
+         {
+          "t": "zomer: zelfvoorziening (zelf maken in plaats van kopen); winter: consument (groente kopen)",
+          "p": 1
+         },
+         {
+          "t": "voordeel: het kost minder geld",
+          "p": 1
+         }
+        ],
+        "v": "De familie Janssen eet in de zomer groente uit hun eigen moestuin. In de winter kopen ze groente in de supermarkt. Leg uit wanneer ze aan zelfvoorziening doen en wanneer ze consument zijn. Noem ook een voordeel van de moestuin.",
+        "h": [],
+        "nr": "ezelf-3-01-1"
+       }
+      ],
+      "uitw": [
+       "In de zomer doen ze aan zelfvoorziening: ze maken de groente zelf in plaats van die te kopen. In de winter zijn ze consument: ze kopen goederen voor zichzelf. Een voordeel van de moestuin: het kost minder geld."
+      ]
+     }
+    ],
+    "ond": "ezelf"
+   },
+   {
+    "nr": 12,
+    "titel": "Uitverkoop",
+    "tekst": "Een jas kost €129,95. In de uitverkoop krijg je 35% korting. Bij de kassa krijg je over de nieuwe prijs nog eens 10% extra korting.",
+    "p": 4,
+    "delen": [
+     {
+      "id": "a",
+      "v": "Hoeveel euro is de korting van 35%?",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: korting",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Een jas kost €129,95. In de uitverkoop krijg je 35% korting. Bij de kassa krijg je over de nieuwe prijs nog eens 10% extra korting. Hoeveel euro is de korting van 35%? Schrijf de berekening en het antwoord op.",
+        "model": "(35 : 100) × 129,95 = €45,48",
+        "g": [
+         {
+          "t": "het juiste antwoord: €45,48, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "eproc-3-01-1"
+       }
+      ],
+      "uitw": [
+       "(35 : 100) × 129,95 = €45,48"
+      ]
+     },
+     {
+      "id": "b",
+      "v": "Wat is de prijs na de korting van 35%?",
+      "velden": [
+       {
+        "type": "num",
+        "ans": [
+         84.47
+        ],
+        "p": 1,
+        "eenh": "€",
+        "tol": 0.005,
+        "label": "Na 35%"
+       }
+      ],
+      "uitw": [
+       "129,95 − 45,48 = €84,47"
+      ]
+     },
+     {
+      "id": "c",
+      "v": "Wat betaal je na de extra korting van 10%?",
+      "velden": [
+       {
+        "type": "num",
+        "ans": [
+         76.02
+        ],
+        "p": 1,
+        "eenh": "€",
+        "tol": 0.005,
+        "label": "Na 10% extra"
+       }
+      ],
+      "uitw": [
+       "84,47 − (10 : 100) × 84,47 = 84,47 − 8,45 = €76,02"
+      ]
+     },
+     {
+      "id": "d",
+      "v": "Hoeveel procent korting heb je in totaal gekregen? Rond af op één decimaal.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: totaal",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Een jas kost €129,95. In de uitverkoop krijg je 35% korting. Bij de kassa krijg je over de nieuwe prijs nog eens 10% extra korting. Hoeveel procent korting heb je in totaal gekregen? Rond af op één decimaal. Schrijf de berekening en het antwoord op.",
+        "model": "(129,95 − 76,02) : 129,95 × 100 = 41,5%. Dus niet 35 + 10 = 45%.",
+        "g": [
+         {
+          "t": "het juiste antwoord: 41,5%, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "eproc-3-01-2"
+       }
+      ],
+      "uitw": [
+       "(129,95 − 76,02) : 129,95 × 100 = 41,5%. Dus niet 35 + 10 = 45%."
+      ]
+     }
+    ],
+    "ond": "eproc"
+   },
+   {
+    "nr": 13,
+    "titel": "Twee keurmerken",
+    "tekst": "",
+    "p": 2,
+    "delen": [
+     {
+      "id": "",
+      "v": "Bij een test van tien stofzuigers krijgt stofzuiger A het keurmerk 'Beste uit de test' en stofzuiger B het keurmerk 'Beste koop'. Lars heeft niet veel geld. Leg uit wat de twee keurmerken betekenen en welke stofzuiger het best bij Lars past.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 2,
+        "label": "Uitleg",
+        "ph": "Typ hier je antwoord",
+        "model": "'Beste uit de test': A scoorde het hoogst in de test. 'Beste koop': B heeft goede kwaliteit voor een lage prijs. Lars heeft niet veel geld, dus B past het best bij hem.",
+        "g": [
+         {
+          "t": "'Beste uit de test': hoogste score; 'Beste koop': goede kwaliteit voor een lage prijs",
+          "p": 1
+         },
+         {
+          "t": "Lars kiest B, want hij heeft niet veel geld",
+          "p": 1
+         }
+        ],
+        "v": "Bij een test van tien stofzuigers krijgt stofzuiger A het keurmerk 'Beste uit de test' en stofzuiger B het keurmerk 'Beste koop'. Lars heeft niet veel geld. Leg uit wat de twee keurmerken betekenen en welke stofzuiger het best bij Lars past.",
+        "h": [],
+        "nr": "einfo-3-01-1"
+       }
+      ],
+      "uitw": [
+       "'Beste uit de test': A scoorde het hoogst in de test. 'Beste koop': B heeft goede kwaliteit voor een lage prijs. Lars heeft niet veel geld, dus B past het best bij hem."
+      ]
+     }
+    ],
+    "ond": "einfo"
+   },
+   {
+    "nr": 14,
+    "titel": "Een kapotte speaker",
+    "tekst": "",
+    "p": 2,
+    "delen": [
+     {
+      "id": "",
+      "v": "Lieke koopt in een winkel een speaker. Na 10 maanden doet hij het niet meer, terwijl ze hem normaal gebruikte. De winkel zegt: 'Daarvoor moet je bij het merk zijn.' Leg uit of de winkel gelijk heeft en waar Lieke recht op heeft.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 2,
+        "label": "Uitleg",
+        "ph": "Typ hier je antwoord",
+        "model": "De winkel heeft geen gelijk. Een product moet deugdelijk zijn: bij normaal gebruik een redelijke tijd meegaan. Lieke haalt haar recht bij de winkel waar ze de speaker kocht. Ze heeft recht op reparatie, een nieuwe speaker of haar geld terug.",
+        "g": [
+         {
+          "t": "geen gelijk: je haalt je recht bij de winkel waar je het kocht",
+          "p": 1
+         },
+         {
+          "t": "recht op reparatie, een nieuw product of je geld terug",
+          "p": 1
+         }
+        ],
+        "v": "Lieke koopt in een winkel een speaker. Na 10 maanden doet hij het niet meer, terwijl ze hem normaal gebruikte. De winkel zegt: 'Daarvoor moet je bij het merk zijn.' Leg uit of de winkel gelijk heeft en waar Lieke recht op heeft.",
+        "h": [],
+        "nr": "egarantie-3-01-1"
+       }
+      ],
+      "uitw": [
+       "De winkel heeft geen gelijk. Een product moet deugdelijk zijn: bij normaal gebruik een redelijke tijd meegaan. Lieke haalt haar recht bij de winkel waar ze de speaker kocht. Ze heeft recht op reparatie, een nieuwe speaker of haar geld terug."
+      ]
+     }
+    ],
+    "ond": "egarantie"
+   },
+   {
+    "nr": 15,
+    "titel": "Controle",
+    "tekst": "",
+    "p": 2,
+    "delen": [
+     {
+      "id": "",
+      "v": "Een inspecteur controleert de keuken van een restaurant op hygiëne. Een andere inspecteur kijkt of eten in een supermarkt veilig is. Welke organisatie doet deze controles en welke wet hoort daarbij? Leg uit waarom dat belangrijk is voor consumenten.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 2,
+        "label": "Uitleg",
+        "ph": "Typ hier je antwoord",
+        "model": "De NVWA (Nederlandse Voedsel- en Warenautoriteit) doet de controles. Zij controleert of de Warenwet wordt nageleefd. Die wet zorgt dat producten, zoals eten, veilig zijn. Zo beschermt de overheid consumenten met wetten en controles.",
+        "g": [
+         {
+          "t": "de NVWA controleert of de Warenwet wordt nageleefd",
+          "p": 1
+         },
+         {
+          "t": "de Warenwet zorgt dat producten veilig zijn: zo worden consumenten beschermd",
+          "p": 1
+         }
+        ],
+        "v": "Een inspecteur controleert de keuken van een restaurant op hygiëne. Een andere inspecteur kijkt of eten in een supermarkt veilig is. Welke organisatie doet deze controles en welke wet hoort daarbij? Leg uit waarom dat belangrijk is voor consumenten.",
+        "h": [],
+        "nr": "ewet-3-01-1"
+       }
+      ],
+      "uitw": [
+       "De NVWA (Nederlandse Voedsel- en Warenautoriteit) doet de controles. Zij controleert of de Warenwet wordt nageleefd. Die wet zorgt dat producten, zoals eten, veilig zijn. Zo beschermt de overheid consumenten met wetten en controles."
+      ]
+     }
+    ],
+    "ond": "ewet"
+   },
+   {
+    "nr": 16,
+    "titel": "Twee koptelefoons",
+    "tekst": "Bij een test krijgen twee koptelefoons cijfers. Het geluid telt 3 keer, de accu 2 keer en de prijs 1 keer. Rond af op één decimaal.",
+    "p": 3,
+    "delen": [
+     {
+      "id": "a",
+      "v": "Bereken het gewogen gemiddelde van koptelefoon A.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: a",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Bij een test krijgen twee koptelefoons cijfers. Het geluid telt 3 keer, de accu 2 keer en de prijs 1 keer. Rond af op één decimaal. Bereken het gewogen gemiddelde van koptelefoon A. Schrijf de berekening en het antwoord op.",
+        "model": "(3 × 8 + 2 × 6 + 1 × 7) : 6 = 43 : 6 = 7,2",
+        "g": [
+         {
+          "t": "het juiste antwoord: 7,20, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "egem-3-01-1"
+       }
+      ],
+      "uitw": [
+       "(3 × 8 + 2 × 6 + 1 × 7) : 6 = 43 : 6 = 7,2"
+      ]
+     },
+     {
+      "id": "b",
+      "v": "Bereken het gewogen gemiddelde van koptelefoon B.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: b",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Bij een test krijgen twee koptelefoons cijfers. Het geluid telt 3 keer, de accu 2 keer en de prijs 1 keer. Rond af op één decimaal. Bereken het gewogen gemiddelde van koptelefoon B. Schrijf de berekening en het antwoord op.",
+        "model": "(3 × 7 + 2 × 9 + 1 × 5) : 6 = 44 : 6 = 7,3",
+        "g": [
+         {
+          "t": "het juiste antwoord: 7,30, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "egem-3-01-2"
+       }
+      ],
+      "uitw": [
+       "(3 × 7 + 2 × 9 + 1 × 5) : 6 = 44 : 6 = 7,3"
+      ]
+     },
+     {
+      "id": "c",
+      "v": "Bereken het gewone gemiddelde van koptelefoon A.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: a gewoon",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Bij een test krijgen twee koptelefoons cijfers. Het geluid telt 3 keer, de accu 2 keer en de prijs 1 keer. Rond af op één decimaal. Bereken het gewone gemiddelde van koptelefoon A. Schrijf de berekening en het antwoord op.",
+        "model": "(8 + 6 + 7) : 3 = 7,0. Gewogen scoort B hoger, maar gewoon gemiddeld scoren ze allebei 7,0.",
+        "g": [
+         {
+          "t": "het juiste antwoord: 7, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "egem-3-01-3"
+       }
+      ],
+      "uitw": [
+       "(8 + 6 + 7) : 3 = 7,0. Gewogen scoort B hoger, maar gewoon gemiddeld scoren ze allebei 7,0."
+      ]
+     }
+    ],
+    "ond": "egem",
+    "tabel": [
+     [
+      "",
+      "Geluid (telt 3×)",
+      "Accu (telt 2×)",
+      "Prijs (telt 1×)"
+     ],
+     [
+      "Koptelefoon A",
+      "8",
+      "6",
+      "7"
+     ],
+     [
+      "Koptelefoon B",
+      "7",
+      "9",
+      "5"
+     ]
+    ]
+   }
   ]
  },
  "toetsen": {
+  "t3": {
+   "n": 3,
+   "t": "1-ster oefentoets · Basis",
+   "sub": "1 ster · alle onderwerpen van hoofdstuk 1",
+   "ster": 1,
+   "min": 35,
+   "mc": "mc_s1",
+   "open": null,
+   "rek": "rek_s1"
+  },
+  "t4": {
+   "n": 4,
+   "t": "2-ster oefentoets · Toepassen",
+   "sub": "2 sterren · alle onderwerpen van hoofdstuk 1",
+   "ster": 2,
+   "min": 50,
+   "mc": "mc_s2",
+   "open": null,
+   "rek": "rek_s2"
+  },
+  "t5": {
+   "n": 5,
+   "t": "3-ster oefentoets · Uitdaging",
+   "sub": "3 sterren · alle onderwerpen van hoofdstuk 1",
+   "ster": 3,
+   "min": 70,
+   "mc": "mc_s3",
+   "open": null,
+   "rek": "rek_s3"
+  },
   "t1": {
    "n": 1,
    "t": "oefentoets versie A",
@@ -1532,6 +3808,21 @@
  },
  "VERS": [
   {
+   "n": 3,
+   "min": 35,
+   "pts": 25
+  },
+  {
+   "n": 4,
+   "min": 50,
+   "pts": 51
+  },
+  {
+   "n": 5,
+   "min": 70,
+   "pts": 39
+  },
+  {
    "n": 1,
    "min": 40,
    "pts": 45
@@ -1541,5 +3832,87 @@
    "min": 40,
    "pts": 45
   }
- ]
+ ],
+ "onderwerpen": {
+  "ekeuze": {
+   "t": "Schaarste en keuzes",
+   "par": "1.1",
+   "tip": "Economie gaat over keuzes maken. Schaarste: er is te weinig geld, tijd of spullen om al je behoeften te vervullen. Daardoor moet je kiezen. Ook bedrijven moeten keuzes maken."
+  },
+  "econj": {
+   "t": "Producenten, consumenten en de economie",
+   "par": "1.1",
+   "tip": "Producenten maken goederen en diensten. Een consument koopt goederen of diensten voor zichzelf; consumeren is kopen en gebruiken. Gaat het goed met de economie, dan verkopen bedrijven meer en is er meer werk. In een crisis verkopen bedrijven minder en kunnen mensen hun baan verliezen."
+  },
+  "egoed": {
+   "t": "Goederen en diensten",
+   "par": "1.1",
+   "tip": "Goederen kun je vastpakken. Bij een dienst doet iemand iets voor jou en jij betaalt daarvoor. Een gebruiksgoed gaat lang mee en raakt niet op. Een verbruiksgoed raakt op en moet je dan vervangen."
+  },
+  "eafrond": {
+   "t": "Geldbedragen en procenten afronden",
+   "par": "1.1",
+   "tip": "Een geldbedrag: twee cijfers achter de komma. Kijk naar het 3e cijfer: 5 of hoger, dan omhoog. Een percentage: één cijfer achter de komma. Op je rekenmachine is een punt een komma."
+  },
+  "eloon": {
+   "t": "Weekloon en maandloon",
+   "par": "1.1",
+   "tip": "Een weekloon reken je om naar een maandloon: keer 52 (weken in een jaar), gedeeld door 12 (maanden)."
+  },
+  "eruil": {
+   "t": "Ruilen en het ontstaan van geld",
+   "par": "1.2",
+   "tip": "Directe ruil (ruilhandel): ruilen zonder geld. Indirecte ruil: ruilen met geld. Bij ruilhandel moet je iemand vinden die precies wil wat jij aanbiedt; daarom is geld ontstaan. Eerst gouden en zilveren munten, daarna papiergeld en nu ook giraal geld."
+  },
+  "egeld": {
+   "t": "Chartaal en giraal geld",
+   "par": "1.2",
+   "tip": "Chartaal geld: munten en bankbiljetten, maar 10 tot 15% van al het geld. Giraal geld: geld op je bankrekening; dat kun je niet vastpakken. Pinnen bij een geldautomaat: giraal wordt chartaal. Contant betalen: je ziet hoeveel je nog hebt. Digitaal betalen: je hebt geen contant geld nodig, maar verliest makkelijker het overzicht."
+  },
+  "esaldo": {
+   "t": "Je saldo uitrekenen",
+   "par": "1.2",
+   "tip": "Nieuw saldo = oud saldo + bij − af. Terugrekenen: oud saldo = nieuw saldo + af − bij. Een negatief saldo: je staat rood."
+  },
+  "ebeh": {
+   "t": "Soorten behoeften",
+   "par": "1.3",
+   "tip": "Primaire behoeften heb je echt nodig om te leven: eten, drinken, kleding, onderdak. Secundaire behoeften maken je leven leuker (luxe). Materiële behoeften kun je vastpakken of zien; immateriële niet, zoals vriendschap, veiligheid en respect."
+  },
+  "everschil": {
+   "t": "Waarom behoeften verschillen",
+   "par": "1.3",
+   "tip": "Behoeften verschillen door leeftijd, budget, hobby's en interesses en wat je vrienden doen. Je budget is het geld dat je kunt uitgeven."
+  },
+  "ezelf": {
+   "t": "Zelfvoorziening",
+   "par": "1.3",
+   "tip": "Zelfvoorziening: zelf iets maken of doen in plaats van het te kopen, zoals je band plakken of groente uit je moestuin. Een voordeel: het kost minder geld."
+  },
+  "eproc": {
+   "t": "Rekenen met procenten en korting",
+   "par": "1.3",
+   "tip": "Percentage = (deel : geheel) × 100. Korting in euro's = (percentage : 100) × prijs. Verandering in procenten = (nieuw − oud) : oud × 100."
+  },
+  "einfo": {
+   "t": "Informatie over producten",
+   "par": "1.4",
+   "tip": "De Consumentenbond geeft onafhankelijke informatie: de merken betalen hen niet. Bij een vergelijkend warenonderzoek testen deskundigen producten van verschillende merken. 'Beste uit de test': hoogste score. 'Beste koop': goede kwaliteit voor een lage prijs. Niet elke review is eerlijk."
+  },
+  "egarantie": {
+   "t": "Deugdelijk product en garantie",
+   "par": "1.4",
+   "tip": "Een product moet deugdelijk zijn: bij normaal gebruik een redelijke tijd meegaan. Is het dat niet, dan heb je recht op reparatie, een nieuw product of je geld terug. Je haalt je recht bij de winkel. In de EU minstens 2 jaar op elektronica. Fabrieksgarantie is extra garantie van het merk."
+  },
+  "ewet": {
+   "t": "De Warenwet en de NVWA",
+   "par": "1.4",
+   "tip": "De Warenwet zorgt dat producten, zoals eten, veilig zijn. De NVWA (Nederlandse Voedsel- en Warenautoriteit) controleert of de Warenwet wordt nageleefd, bijvoorbeeld in restaurants en supermarkten."
+  },
+  "egem": {
+   "t": "Gemiddelde en gewogen gemiddelde",
+   "par": "1.4",
+   "tip": "Gemiddelde: tel alle getallen op en deel door het aantal. Gewogen gemiddelde: sommige cijfers tellen zwaarder mee. Vermenigvuldig elk cijfer met hoe vaak het meetelt, tel op en deel door het totaal aantal keren."
+  }
+ }
 }
