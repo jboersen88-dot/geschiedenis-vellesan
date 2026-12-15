@@ -300,7 +300,7 @@
         if (n === secret) {
           finished = true;
           chip(n, 0);
-          arrow.textContent = "🎯"; arrow.className = "getal-arrow is-right";
+          arrow.textContent = "⭐"; arrow.className = "getal-arrow is-right";
           word.textContent = "Gevonden!"; word.className = "getal-word is-good";
           disp.textContent = String(n);
           fill.className = "getal-fill is-hot"; fill.style.transform = "scaleX(1)";

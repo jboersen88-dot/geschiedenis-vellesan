@@ -1,3 +1,42 @@
+## 2026-12-15 · Missie Vellesan: verbeteringen uit de plugin-controle
+
+Een aparte controle met de plugins A11y Enforcer, Perf Profiler, design-skills en audit-suite gaf 19 punten. Verwerkt:
+- **Sneller starten**: de QR-lezer (`lib/jsQR.js`, 257 kB) laadt pas als de scanner opengaat. De meeste gezinnen scannen met de camera-app van hun telefoon en hebben hem nooit nodig. Laadt hij niet, dan een melding; de volgende keer probeert de app het opnieuw. De startfilm laadt eerst alleen de eerste gegevens (`preload="metadata"`); met databesparing aan blijft hij stil op de poster staan.
+- **Schermlezer en toetsenbord**: de titel van het tabblad volgt het scherm ("Hal 1 · Missie Vellesan · Open dag") en de focus gaat naar het nieuwe scherm. De etageknoppen zijn gewone knoppen met `aria-pressed` (geen tabbladrol zonder pijltoetsen). De 3D-kaart heeft de rol `group` in plaats van `application`. De kluiscode leest de cijfers voor. Het typvak in het typspel heeft een zichtbare focusrand.
+- **Teksten**: "Missie-uitleg" wordt "Zo werkt het", "Missies" wordt "Spelletjes", "Volgende missie" wordt "Volgende plek". Duidelijkere meldingen als de film niet start, de camera niet mag of de scanner niet laadt, steeds met de tip om de camera-app te gebruiken. "Helaas." wordt "Nog niet goed."
+- **Kaart**: de ring toont "3/17 plekken" in plaats van een percentage. De etagenamen op de 3D-kaart zijn kleiner en zonder hoofdletters, zodat ze pin 1 niet meer raken.
+- **Leesbaarheid**: tekst kleiner dan 12 px is groter gemaakt, zonder hoofdletters en letterafstand. Open pins zijn donkerder teal (`#23766e`, wit erop 5,4:1). Koppen breken evenwichtig af (`text-wrap: balance`) en cijfers in tellers zijn even breed.
+- **Niet gedaan, met reden**: "Kraak de kluis" en "Radar" blijven (de stem zegt "kraken" en het past bij een spel). De hoekjes van het scankader blijven (zo ziet elke QR-scanner eruit). De stem laadt vooraf, anders loopt hij niet gelijk met de film. Het lichte thema en kleinere films zijn een keuze voor Joost (zie hieronder).
+
+Getest (Chromium met Playwright, 375 en 820 px, licht en donker; de rondleiding is altijd donker): jsQR niet geladen bij de start en één keer bij het openen van de scanner; na een laadfout werkt de tweede poging; melding bij een geweigerde camera (nagebootst); titel en focus bij elke schermwissel; ring "1/17 plekken"; etageknoppen passen; geen consolefouten en geen horizontaal scrollen. De eerdere controles opnieuw: kleurkiezers 44 px, radar zonder overlap, kluis 1926 opent de pas. vragencheck, linkcheck en a11ycheck op 0.
+
+Niet getest: op een echte iPhone of Android-telefoon (camera, VoiceOver), met databesparing aan.
+
+Controleren door de docent: het lichte thema van de rondleiding wordt nooit gebruikt; weghalen of een schakelaar maken? De films zijn 221 MB; met dezelfde HD-resolutie en iets meer compressie kan dat ongeveer de helft worden. Wel of niet doen?
+
+## 2026-12-15 · Missie Vellesan: feedback van de werkgroep werving verwerkt
+
+Feedback van de werkgroep werving (via Joost), met het oog op de testronde van dinsdag 2 februari 2027. Gezinnen gebruiken hun eigen telefoon, iPads blijven reserve.
+- **Onderzoeker in plaats van agent**: alle teksten in de app en de pas. In de stem (welkom en prijs) is het woord "agent" eruit geknipt. De opslag is niet veranderd (sleutel `vellesan-missie-v2`, veld `agent`).
+- **Eerst het filmpje, dan het spel**: na het scannen start het spelletje niet meer vanzelf. Eerst "Bekijk eerst het filmpje"; zijn film en stem klaar, dan komt onder de film de knop "Speel het spelletje". Praat de stem langer dan de film, dan blijft het laatste beeld staan ("Luister nog even. Dan mag je spelen.").
+- **Eigen telefoon**: wie meteen een poster scant met de camera, kiest eerst wie hij is en gaat na de korte uitleg direct naar die plek ("Naar de plek!"). "iPad" in teksten is "je apparaat".
+- **Vizier weg**: het kijkerachtige ding uit de uitlegplaat (`img/ai-briefing.webp`) is weggeretoucheerd, het richtkruis in Kijk rond is weg, de scanner is een afgeronde rechthoek. Bij Getal raden ⭐ in plaats van 🎯.
+- **Minder filmpjes (van 21 naar 18: 17 stops en de startfilm)**: met `uit: true` (omkeerbaar) staan uit: s05 (eten en drinken), de drie geheime filmpjes b1 tot b3 en s18 (B19 tot B21). De film van s18 bleek voor het grootste deel dezelfde als die van s10 (filmpjes 13 en 14 in de feedback). Het stroomkring-spel van s18 staat nu achteraan in de speelhal (6 spelletjes). Nieuwe posters: 17 stuks (`qr/posters.pdf`).
+- **Films**: s06 korter einde (18 naar 15 s), s09 zonder de kasten aan het eind (15 naar 12,5 s), s16 zonder de vloer aan het begin (28 naar 16 s), s10 en s18 lichter gemaakt. Nieuwe posterbeelden. Originelen staan niet in de repo (git-geschiedenis).
+- **Stem**: geknipt in de bestaande opnames, er is niets nieuws ingesproken. s01 zonder de conciërges, s04 zonder "knalgele piano", s15 zonder het uitzicht. Ondertitels (`voiceover/*.txt`) aangepast.
+- **Teksten**: s01: bij de ingang zit de administratie (uitleg, meerkeuzevraag en Goed of fout). De piano in het spel is bruin. s11 noemt informatiekunde. Koppelspel s20: "Je bent ziek" is vervangen door "Je wilt hulp bij je huiswerk" (Huiswerkklas).
+- **Nieuw veld `vandaag`** per stop: kaartje "Vandaag hier" boven de uitleg, voor wat er op de open dag in dat lokaal gebeurt. Nog nergens ingevuld; de secties leveren die zinnen aan.
+- **Vormgeving** (met de regels van de plugin frontend-design): rustiger knoppen, film en knop samen in beeld op een telefoon, label "Een gewone schooldag" op de films, melding met knop "Opnieuw" als een film niet laadt (het spelletje blijft dan beschikbaar), favicon, contrast van de leerlingenpas, geen hoofdletter-labels meer, animaties alleen met `transform` en `opacity`.
+- **Links**: `#/stop/N` en `?stop=N` tellen in de volledige lijst, ook met stops die uit staan, zodat oude links naar dezelfde plek gaan. De app linkt zelf met de id (`#/stop/s06`).
+- **Oudere Safari**: geen lookbehind meer in de ondertitel-code (brak Safari ouder dan 16.4), `vh` naast `dvh`, gewone achtergrond naast `color-mix`. De app vraagt wel minstens iOS 15 (`aspect-ratio`, `inset`).
+- **Na de controle**: de kluisdeur op het eindscherm had een ring met een kruis (leek ook op een vizier); nu een draaiwiel met drie spaken. In de radar vielen de regels "Trap op" over de tekst onderaan; die schuiven nu mee en de zin is korter. Lange namen in de radar lopen door op een tweede regel. Kleurkiezers 44 px. De etagetabs van de kaart passen op 375 px. De knop "Speel het spelletje" blijft staan als een kind de film nog een keer bekijkt.
+
+Getest (Chromium met Playwright, een code-review en een aparte test-agent): alle feedbackpunten één voor één. Verse scan zonder onderzoeker, eerst film dan spel bij alle 17 stops, film, poster, stem en ondertitel bij alle 17 stops, de stops die uit staan (codes en oude links geven een melding), oude opslag met s05 en s18 (telt niet mee), speelhal met 6 spelletjes, alle 23 spelletjes openen, kluis 1926 opent de pas, filmfout en "Opnieuw", stem langer dan de film. Op 375, 820 en 1280 px, met en zonder beperkte beweging: geen consolefouten, geen horizontaal scrollen. Lighthouse (telefoon): toegankelijkheid, best practices en SEO 100; startpagina laadt op snel 4G in 1,4 s. vragencheck, linkcheck en a11ycheck op 0.
+
+Niet getest: op een echte iPhone of Android-telefoon, scannen met een echte camera, trage wifi in het gebouw.
+
+Controleren door de docent: s01 heet in de naam en de looptekst nog "receptie"; klopt dat? Filmpje 2 (scherm aan) en de binnentuin (s19) moeten opnieuw gefilmd worden. Voor informatiekunde (s11) is een zin nodig van de school; de stem zegt het nog niet.
+
 ## 2026-12-15 · Poederrit 3D: proefversie met echte 3D-graphics
 
 - **Wat**: de docent vond de snowboardgame "basic" en de graphics "alsof het een game is uit de jaren 80". Hij koos (tien keuzevragen): strak low-poly met mooi licht, zo echt mogelijk; stralende zon en blauwe lucht; grote poederwolken en een spoor achter het board; één open berg met bomen; camera laag achter je; geen slow-motion, het moet snel. Hij gaf toestemming voor bibliotheken van anderen (besluit 9).
@@ -8,6 +47,7 @@
 - **Getest** (Chromium met software-WebGL, dus traag; Playwright): laden, startscherm, rijden, sturen, schans met cork 360 en indy (punten en opdracht), box met 50-50, liftkabel bij 17, 22 en 27 m/s, vragenronde met goed en fout antwoord, pauze, eindscherm, op 1280, 820 (aanraak) en 375 px (aanraak), licht en donker; geen horizontaal scrollen, geen consolefouten. vragencheck, linkcheck en a11ycheck op 0.
 - **Niet getest**: op een echte iPad in Safari (snelheid, geluid, vegen). De beeldsnelheid op een iPad is dus nog onbekend; de automatische terugval moet dat opvangen.
 - **De docent moet controleren**: of het spel op zijn iPad vloeiend loopt en of hij de stijl mooi vindt. Daarna volgen zijn andere wensen: halfpipe en snowpark, dorpje met daksprongen, lawine, slalom met vragen vooraf en de winkel voor jas, helm en board.
+
 
 ## 2026-12-15 · Formulekaart: "Reken mee", het voorbeeld bouwt zich stap voor stap op
 

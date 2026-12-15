@@ -14,6 +14,9 @@ const root = path.join(__dirname, "..");
 const sandbox = { window: {} };
 vm.runInNewContext(fs.readFileSync(path.join(root, "data", "stops.js"), "utf8"), sandbox);
 const D = sandbox.window.RONDLEIDING;
+// stops en bonus-stops met uit: true doen niet mee: geen poster en geen nummer (zie SCHEMA.md)
+D.stops = (D.stops || []).filter(x => !x.uit);
+D.bonus = (D.bonus || []).filter(x => !x.uit);
 let base = process.argv[2] || D.basisUrl;
 if (!base) { console.error("Geen basisUrl."); process.exit(1); }
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -95,19 +98,19 @@ let html = `<!doctype html><html lang="nl"><head><meta charset="utf-8"><meta nam
 
 const etage = i => (D.etages[i] || {}).naam || "";
 html += `<section class="page overview"><h1>QR-posters rondleiding</h1>
-<p>Vellesan College, open dag. Print alle pagina's na dit overzicht op A4 (staand, 100%, geen verkleining) en hang elke poster bij de juiste plek. De drie geheime posters hang je op een verrassende plek in het gebouw, niet op de kaart.</p>
+<p>Vellesan College, open dag. Print alle pagina's na dit overzicht op A4 (staand, 100%, geen verkleining) en hang elke poster bij de juiste plek.${D.bonus.length ? " De geheime posters hang je op een verrassende plek in het gebouw, niet op de kaart." : ""}</p>
 <table><thead><tr><th>Stop</th><th>Naam</th><th>Etage</th><th>Codewoord</th></tr></thead><tbody>`;
 D.stops.forEach((s, i) => { html += `<tr><td>${i + 1}</td><td>${esc(s.naam)}</td><td>${esc(etage(s.etage))}</td><td class="code">${esc(s.code)}</td></tr>`; });
 D.bonus.forEach((b, i) => { html += `<tr><td>Geheim ${i + 1}</td><td>${esc(b.naam)} (bonusclip)</td><td>nog te kiezen</td><td class="code">${esc(b.code)}</td></tr>`; });
 html += `</tbody></table>
 <p class="note" style="margin-top:6mm"><strong>Let op:</strong> de QR-codes bevatten het webadres <strong>${esc(base)}</strong>. Verandert dit adres, dan moeten alle posters opnieuw worden gemaakt en geprint (<code>node tools/maak-qr.js NIEUW-ADRES</code>).</p>
-<p class="small">Een kind kan de code ook typen als scannen niet lukt. Het scannen werkt met de Camera-app van de iPad of met de knop in de app.</p></section>`;
+<p class="small">Een kind kan de code ook typen als scannen niet lukt. Scannen werkt met de gewone camera-app van een telefoon of iPad, of met de knop in de app.</p></section>`;
 
 D.stops.forEach((s, i) => {
   html += `<section class="page"><div class="frame">${band}
 <div class="head">${itemHtml(s)}<div><div class="kicker">Stop ${pad(i + 1)} van ${D.stops.length}</div><div class="name">${esc(s.naam)}</div><div class="floor">${esc(etage(s.etage))} · scan en open je missie</div></div></div>
 <div class="qrwrap">${corners}${svg(urlFor(s.code))}</div>
-<div class="scan">Scan mij met de iPad<small>Tik in de app op Radar of Scan</small></div>
+<div class="scan">Scan mij met je telefoon<small>Open de camera en richt hem op de code</small></div>
 <div class="code"><p>Lukt scannen niet? Typ deze code:</p>${letters(s.code)}</div>
 </div></section>`;
 });
@@ -115,7 +118,7 @@ D.bonus.forEach((b, i) => {
   html += `<section class="page secret"><div class="frame">${band}
 <div class="head"><div class="item"><span class="emo">🔒</span></div><div><div class="kicker">Geheime code ${i + 1} van ${D.bonus.length}</div><div class="name">Je vond een geheim filmpje!</div><div class="floor">Scan en bekijk de bonus</div></div></div>
 <div class="qrwrap">${corners}${svg(urlFor(b.code))}</div>
-<div class="scan">Scan mij met de iPad<small>Tik in de app op Radar of Scan</small></div>
+<div class="scan">Scan mij met je telefoon<small>Open de camera en richt hem op de code</small></div>
 <div class="code"><p>Lukt scannen niet? Typ deze code:</p>${letters(b.code)}</div>
 </div></section>`;
 });

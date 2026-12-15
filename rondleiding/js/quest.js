@@ -4,10 +4,16 @@
   "use strict";
   var KEY = "vellesan-missie-v2";          // nieuwe sleutel; v1 (oude rondleiding) blijft onaangeroerd
   var D = window.RONDLEIDING || {};
-  var etages = D.etages || [], stops = D.stops || [], bonus = D.bonus || [];
+  /* stops en bonus-stops met uit: true doen niet mee (zie SCHEMA.md). De id's blijven bestaan voor de opslag. */
+  function aan(x) { return !(x && x.uit); }
+  var etages = D.etages || [], stops = (D.stops || []).filter(aan), bonus = (D.bonus || []).filter(aan);
+  var uitCodes = {}, uitIds = {};
+  (D.stops || []).concat(D.bonus || []).forEach(function (x) { if (x && x.uit) { uitIds[x.id] = true; if (x.code) uitCodes[String(x.code).toUpperCase()] = true; } });
+  var UIT_MSG = "Deze plek doet dit jaar niet mee. Ga verder met je missie.";
   var QR = !!D.qrVerplicht;
   var reduced = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
   var root = document.getElementById("main");
+  var BASETITLE = document.title;
 
   /* ================= opslag ================= */
   function fresh() { return { agent: null, briefed: false, found: {}, secrets: {}, opd: {}, sterren: {}, done: {}, ans: {}, kluis: false, geluid: true, laatst: null }; }
@@ -18,6 +24,7 @@
   } catch (e) {}
   function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
   var photoURLs = {};
+  var pendingScan = null;                  // gescande code van een kind dat nog geen onderzoeker heeft gekozen
 
   /* ================= helpers ================= */
   function el(tag, attrs) {
@@ -60,6 +67,8 @@
     star: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z" fill="currentColor" stroke="none"/></svg>',
     check: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>',
     close: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>',
+    flag: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 21V4M6 5h12l-2.5 4L18 13H6"/></svg>',
+    alert: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9a14 14 0 0 1 20 0M5 12.5a9.5 9.5 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0M12 19.5h.01"/><path d="M4 4l16 16"/></svg>',
     film: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 5v14M17 5v14M3 9h4M3 15h4M17 9h4M17 15h4"/></svg>'
   };
   function icon(name, cls) { return el("span", { class: "ic " + (cls || ""), html: SVG[name] }); }
@@ -193,7 +202,7 @@
     setTimeout(function () { t.classList.remove("in"); setTimeout(function () { t.remove(); }, 500); }, 3200);
   }
 
-  /* beweging (iPad kantelen/schudden). iOS vraagt toestemming; moet vanuit een tik worden aangeroepen. */
+  /* beweging (apparaat kantelen/schudden). iOS vraagt toestemming; moet vanuit een tik worden aangeroepen. */
   function askMotion() {
     var reqs = [];
     if (window.DeviceOrientationEvent && typeof DeviceOrientationEvent.requestPermission === "function") reqs.push(DeviceOrientationEvent.requestPermission());
@@ -214,17 +223,19 @@
   }
 
   /* ================= berekeningen ================= */
+  /* sleutel "s05:0" telt alleen mee als de stop (of de speelhal) aanstaat */
+  function actief(key) { var id = String(key).split(":")[0]; return id === "hal" || stops.some(function (s) { return s.id === id; }); }
   function isOpen(s) { return !QR || !!state.found[s.id] || !!state.done[s.id]; }
   function isDone(s) { return !!state.done[s.id]; }
   function doneCount() { return stops.filter(isDone).length; }
   function nextIdx() { for (var i = 0; i < stops.length; i++) if (!isDone(stops[i])) return i; return -1; }
-  function totalStars() { var n = 0; for (var k in state.sterren) n += state.sterren[k] || 0; for (var b in state.secrets) if (state.secrets[b]) n += 2; return n; }
+  function totalStars() { var n = 0; for (var k in state.sterren) if (actief(k)) n += state.sterren[k] || 0; bonus.forEach(function (b) { if (state.secrets[b.id]) n += 2; }); return n; }
   function maxStars() { var n = 0; stops.forEach(function (s) { n += 3 * (s.opdrachten || []).length; }); return n + bonus.length * 2; }
   /* prijs: na een aantal gespeelde spelletjes (stops en speelhal samen) */
   var hal = D.speelhal || [];
   var HAL = { id: "hal", naam: "Speelhal", opdrachten: hal, arcade: true };
   function prizeGoal() { var n = (D.prijs && D.prijs.aantal) || 8; var max = hal.length; stops.forEach(function (s) { max += (s.opdrachten || []).length; }); return Math.max(1, Math.min(n, max)); }
-  function playedCount() { var n = 0; for (var k in state.opd) if (state.opd[k]) n++; return n; }
+  function playedCount() { var n = 0; for (var k in state.opd) if (state.opd[k] && actief(k)) n++; return n; }
   function prizeLeft() { return Math.max(0, prizeGoal() - playedCount()); }
   function prizeWon() { return prizeLeft() === 0; }
   /* korte stemfragmenten (ElevenLabs) en AI-illustraties; staan in stops.js onder stemmen en beelden */
@@ -245,12 +256,17 @@
     return el("figure", { class: "ai-art " + (cls || "") }, el("img", { src: f, alt: "", loading: "lazy", decoding: "async" }), el("figcaption", { text: "AI-illustratie" }));
   }
   function digits() { return stops.filter(function (s) { return s.cijfer != null; }); }
+  /* #/stop/N en ?stop=N: N telt in de volledige lijst in stops.js, ook de stops die uit staan.
+     Zo gaan oude links naar dezelfde plek als vroeger. Links in de app gebruiken de id (#/stop/s06). */
+  function stopByNr(q) { return /^\d+$/.test(q) ? (D.stops || [])[parseInt(q, 10) - 1] || null : null; }
   function findStop(q) {
     if (!q) return -1;
-    if (/^\d+$/.test(q)) { var n = parseInt(q, 10) - 1; return n >= 0 && n < stops.length ? n : -1; }
+    if (/^\d+$/.test(q)) { var o = stopByNr(q); return o ? stops.indexOf(o) : -1; }
     for (var i = 0; i < stops.length; i++) if (stops[i].id === q) return i;
     return -1;
   }
+  function isUit(q) { var o = stopByNr(q); return !!(uitIds[q] || (o && o.uit)); }
+  function stopLink(i) { return "#/stop/" + stops[i].id; }
   function stopNr(i) { return pad(i + 1); }
 
   /* ================= achtergrond ================= */
@@ -292,6 +308,10 @@
       if (!sbg) { sbg = el("div", { class: "setup-bg", "aria-hidden": "true", style: { backgroundImage: "url(" + D.intro.poster + ")" } }); document.body.insertBefore(sbg, root); }
     } else if (sbg) sbg.parentNode.removeChild(sbg);
     window.scrollTo(0, 0);
+    /* schermlezers: de titel volgt het scherm, en de focus gaat naar het nieuwe scherm (niet bij het eerste laden) */
+    var kop = v.querySelector("h1, h2"), kt = kop ? (kop.getAttribute("aria-label") || kop.textContent || "").trim() : "";
+    document.title = kt && kt !== (D.titel || "Missie Vellesan") ? kt + " · " + BASETITLE : BASETITLE;
+    if (dir) { try { root.focus({ preventScroll: true }); } catch (e) {} }
     requestAnimationFrame(function () { v.classList.add("in"); });
     return v;
   }
@@ -300,7 +320,7 @@
     return el("header", { class: "hud" },
       el("button", { type: "button", class: "hud-agent", onclick: function () { go("#/kluisje"); }, "aria-label": "Mijn kluisje bekijken" },
         el("span", { class: "avatar", style: { "--c": a.kleur || "#f39200" }, text: a.icoon || "🦊" }),
-        el("span", { class: "hud-name" }, el("small", { text: "Agent" }), el("strong", { text: a.naam || "Nieuwkomer" }))),
+        el("span", { class: "hud-name" }, el("small", { text: "Onderzoeker" }), el("strong", { text: a.naam || "Nieuwkomer" }))),
       extra || null,
       el("div", { class: "hud-stats" },
         el("button", { type: "button", class: "pill btnpill prize-pill" + (prizeWon() ? " won" : ""), onclick: function () { go("#/speelhal"); }, "aria-label": prizeWon() ? "Prijs vrijgespeeld. Naar de speelhal" : Math.min(playedCount(), prizeGoal()) + " van " + prizeGoal() + " spelletjes voor je prijs. Naar de speelhal" },
@@ -321,11 +341,11 @@
     var h = location.hash.replace(/^#\/?/, ""), m;
     try {
       if (!state.agent && !/^(stop|bonus)/.test(h)) return renderIntro();
-      if ((m = /^stop[=\/](.+)$/.exec(h))) { var i = findStop(decodeURIComponent(m[1])); if (i < 0) return go("#/kaart"); return renderStop(i); }
+      if ((m = /^stop[=\/](.+)$/.exec(h))) { var q = decodeURIComponent(m[1]), i = findStop(q); if (i < 0) { if (isUit(q)) toast(UIT_MSG); return go("#/kaart"); } return renderStop(i); }
       if (h === "kaart") return renderMap();
       if (h === "kluisje") return renderLocker();
       if (h === "finale") return renderFinale();
-      if (h === "bonus") return renderBonus();
+      if (h === "bonus") { if (!bonus.length) { toast(UIT_MSG); return go("#/kaart"); } return renderBonus(); }
       if (h === "speelhal") return renderHall();
       if (h === "briefing") return renderBriefing();
       return renderIntro();
@@ -339,19 +359,20 @@
   /* ================= intro ================= */
   var AVATARS = ["🦊", "🐼", "🦉", "🐯", "🐙", "🦄", "🐸", "🦁", "🐧", "🐺", "🐲", "🐝"];
   var KLEUREN = ["#f39200", "#2f8f86", "#ff8d90", "#7c6cf0", "#3b82f6", "#22c55e"];
-  var NAAM1 = ["Snelle", "Slimme", "Stille", "Dappere", "Vrolijke", "Gouden", "Geheime", "Supersonische", "Razende", "Sterke"];
+  var NAAM1 = ["Snelle", "Slimme", "Stille", "Dappere", "Vrolijke", "Gouden", "Nieuwsgierige", "Supersonische", "Razende", "Sterke"];
   var NAAM2 = ["Vos", "Panda", "Uil", "Tijger", "Octopus", "Eenhoorn", "Kikker", "Leeuw", "Pinguïn", "Wolf", "Draak", "Bij"];
   function renderIntro() {
     ambient();
-    var hasAgent = !!state.agent;
+    var heeftOnderzoeker = !!state.agent;
     var vid = null;
     if (D.intro && D.intro.clip) {
       /* breed scherm: drieluik van drie staande films, zodat niets uitvergroot hoeft te worden */
       var breed = D.intro.clipBreed && window.matchMedia && window.matchMedia("(min-aspect-ratio: 5/4)").matches;
-      vid = el("video", { class: "intro-bg", src: breed ? D.intro.clipBreed : D.intro.clip, poster: breed ? D.intro.posterBreed : D.intro.poster, muted: true, autoplay: true, loop: true, playsinline: true, "aria-hidden": "true", preload: "auto" });
+      vid = el("video", { class: "intro-bg", src: breed ? D.intro.clipBreed : D.intro.clip, poster: breed ? D.intro.posterBreed : D.intro.poster, muted: true, autoplay: true, loop: true, playsinline: true, "aria-hidden": "true", preload: "metadata" });
       vid.muted = true; vid.setAttribute("webkit-playsinline", "");
-      if (reduced) vid.removeAttribute("autoplay");
-      var pp = vid.play && !reduced ? vid.play() : null; if (pp && pp.catch) pp.catch(function () {});
+      var zuinig = !!(navigator.connection && navigator.connection.saveData);   // databesparing aan: alleen de poster
+      if (reduced || zuinig) vid.removeAttribute("autoplay");
+      var pp = vid.play && !reduced && !zuinig ? vid.play() : null; if (pp && pp.catch) pp.catch(function () {});
     }
     var letters = el("h1", { class: "intro-title", "aria-label": D.titel || "Missie Vellesan" });
     (D.titel || "Missie Vellesan").split(" ").forEach(function (w, wi) {
@@ -364,34 +385,35 @@
       el("div", { class: "intro-wrap" },
         el("div", { class: "intro-badge" }, el("span", { class: "dot" }), "Open dag · Vellesan College"),
         letters,
-        el("p", { class: "intro-lead", text: "Ontdek de school als een echte geheim agent. Speel " + prizeGoal() + " korte spelletjes en win een prijs!" }),
+        el("p", { class: "intro-lead", text: "Ontdek de school als een echte onderzoeker. Speel " + prizeGoal() + " korte spelletjes en win een prijs!" }),
         el("div", { class: "intro-stats" },
           el("div", null, el("strong", { text: String(stops.length) }), el("span", { text: "plekken" })),
           el("div", null, el("strong", { text: "3" }), el("span", { text: "etages" })),
           el("div", null, el("strong", { text: String(stops.reduce(function (n, s) { return n + (s.opdrachten || []).length; }, hal.length)) }), el("span", { text: "spelletjes" }))),
-        hasAgent
+        heeftOnderzoeker
           ? el("div", { class: "intro-cta" }, btn(["Verder met je missie", icon("next")], "big glow", function () { sfx("whoosh"); go("#/kaart"); }),
               btn("Opnieuw beginnen", "ghost", function () { confirmReset(); }))
-          : el("div", { class: "intro-cta" }, btn(["Start de missie", icon("next")], "big glow", function () { sfx("whoosh"); renderAgent(); }))
+          : el("div", { class: "intro-cta" }, btn(["Start de missie", icon("next")], "big glow", function () { sfx("whoosh"); pendingScan = null; renderAgent(); }))
       )
     ], "intro");
     return view;
   }
   function confirmReset() {
     modal(function (close) {
-      return [el("h2", { text: "Opnieuw beginnen?" }), el("p", { text: "Alles wat je hebt gevonden op deze iPad wordt gewist. Doe dit alleen als een nieuw kind gaat beginnen." }),
+      return [el("h2", { text: "Opnieuw beginnen?" }), el("p", { text: "Alles wat je hebt gevonden op dit apparaat wordt gewist. Doe dit alleen als een nieuw kind gaat beginnen." }),
         el("div", { class: "g-row end" }, btn("Nee", "ghost", close), btn("Ja, wis alles", "", function () {
-          state = fresh(); save(); photoURLs = {}; close(); go("#/"); route();
+          state = fresh(); save(); photoURLs = {}; pendingScan = null; close(); go("#/"); route();
         }))];
     });
   }
   function renderAgent() {
+    ambient();
     var pick = { icoon: AVATARS[Math.floor(Math.random() * AVATARS.length)], kleur: KLEUREN[0], naam: "" };
     function roll() { pick.naam = NAAM1[Math.floor(Math.random() * NAAM1.length)] + " " + NAAM2[AVATARS.indexOf(pick.icoon) % NAAM2.length]; }
     roll();
     var big = el("div", { class: "agent-big" }), nameEl = el("div", { class: "agent-name", "aria-live": "polite" });
     function paint() {
-      big.textContent = pick.icoon; big.style.setProperty("--c", pick.kleur); nameEl.textContent = "Agent " + pick.naam;
+      big.textContent = pick.icoon; big.style.setProperty("--c", pick.kleur); nameEl.textContent = "Onderzoeker " + pick.naam;
       big.classList.remove("pop"); void big.offsetWidth; big.classList.add("pop");
     }
     var grid = el("div", { class: "agent-grid", role: "group", "aria-label": "Kies je dier" });
@@ -404,31 +426,41 @@
     });
     show(el("div", { class: "agent panel glass" },
       el("p", { class: "eyebrow", text: "Stap 1 van 2" }),
-      el("h2", { text: "Wie ben jij, agent?" }),
+      el("h2", { text: "Wie ben jij, onderzoeker?" }),
+      pendingScan ? el("p", { class: "lead", role: "status", text: "Je hebt een poster gescand! Kies eerst wie je bent. Dan ga je meteen naar die plek." }) : null,
       el("div", { class: "agent-card" }, big, nameEl,
         btn("🎲 Andere naam", "ghost small", function () { roll(); sfx("tap"); paint(); })),
       grid, kl,
-      el("p", { class: "fine", text: "Je echte naam hebben we niet nodig. Alles blijft op deze iPad." }),
+      el("p", { class: "fine", text: "Je echte naam hebben we niet nodig. Alles blijft op dit apparaat." }),
       btn(["Dit ben ik!", icon("next")], "big glow block", function () {
         state.agent = { icoon: pick.icoon, kleur: pick.kleur, naam: pick.naam }; save(); sfx("unlock"); burst(big, 30); setTimeout(function () { go("#/briefing"); }, reduced ? 0 : 450);
       })), "setup");
     paint();
   }
+  /* na het kiezen van een onderzoeker: naar de plek die het kind al scande, anders naar de kaart */
+  function afterSetup() {
+    if (pendingScan) {
+      var t = pendingScan; pendingScan = null;
+      try { history.replaceState(null, "", location.pathname); } catch (e) {}
+      if (applyCode(t, false)) return;
+    }
+    go("#/kaart");
+  }
   function renderBriefing() {
     var steps = [
       { ic: "film", t: "Kijk en loop", p: "Bij elke plek zie je een filmpje. Zo weet je waar je heen moet." },
-      { ic: "scan", t: "Scan de poster", p: "Op elke plek hangt een poster met een QR-code. Scan hem en je missie gaat open." },
+      { ic: "scan", t: "Scan de poster", p: "Op elke plek hangt een poster met een QR-code. Scan hem. Dan gaat het spelletje open." },
       { ic: "locker", t: "Speel en verzamel", p: "Bij elke plek speel je een kort spelletje. Je wint iets voor je kluisje." },
       { ic: "lock", t: "Win de prijs", p: "Je hoeft niet alles te doen. Speel " + prizeGoal() + " spelletjes, waar je maar wilt. Dan mag je de grote kluis kraken en win je een prijs!" }
     ];
     var i = 0, box = el("div", { class: "brief-card", "aria-live": "polite" }), dots = el("div", { class: "dots", "aria-hidden": "true" });
     steps.forEach(function () { dots.appendChild(el("i")); });
-    var nextB = btn("Volgende", "big glow block", function () { if (i === 0) stem("welkom"); if (i < steps.length - 1) { i++; sfx("whoosh"); paint(); } else { state.briefed = true; save(); sfx("unlock"); go("#/kaart"); } });
+    var nextB = btn("Volgende", "big glow block", function () { if (i === 0) stem("welkom"); if (i < steps.length - 1) { i++; sfx("whoosh"); paint(); } else { state.briefed = true; save(); sfx("unlock"); afterSetup(); } });
     function paint() {
       var s = steps[i]; box.textContent = "";
-      box.appendChild(el("div", { class: "brief-in" }, el("div", { class: "brief-ic" }, icon(s.ic)), el("p", { class: "eyebrow", text: "Missie-uitleg " + (i + 1) + "/" + steps.length }), el("h2", { text: s.t }), el("p", { class: "lead", text: s.p })));
+      box.appendChild(el("div", { class: "brief-in" }, el("div", { class: "brief-ic" }, icon(s.ic)), el("p", { class: "eyebrow", text: "Zo werkt het " + (i + 1) + "/" + steps.length }), el("h2", { text: s.t }), el("p", { class: "lead", text: s.p })));
       Array.prototype.forEach.call(dots.children, function (d, k) { d.className = k === i ? "on" : ""; });
-      nextB.textContent = i < steps.length - 1 ? "Volgende" : "Naar de kaart!";
+      nextB.textContent = i < steps.length - 1 ? "Volgende" : (pendingScan ? "Naar de plek!" : "Naar de kaart!");
     }
     show(el("div", { class: "brief panel glass" }, aiBeeld("briefing", "brief-art"), box, dots, nextB), "setup");
     onLeave(stemStop);
@@ -442,7 +474,7 @@
     var cur = lastFloor != null ? lastFloor : (ni >= 0 ? stops[ni].etage : 0);
     /* de plattegrond als echt 3D-model (js/map3d.js); zonder dat bestand de oude gestapelde kaart */
     var m3 = null, stage, tabBtns, mode = "stack", floors = [];
-    var tabs = el("div", { class: "floor-tabs", role: "tablist", "aria-label": "Etages" });
+    var tabs = el("div", { class: "floor-tabs", role: "group", "aria-label": "Etages" });
     function pinInfo(s, si) {
       var st = isDone(s) ? "done" : si === ni ? "next" : isOpen(s) ? "open" : "todo";
       return { cls: st, dot: isDone(s) ? "✓" : String(si + 1), label: s.naam, aria: "Stop " + (si + 1) + ": " + s.naam + (isDone(s) ? ", klaar" : "") };
@@ -453,7 +485,7 @@
         pins: stops.map(function (s, si) {
           var t = etages[s.etage].p3, inf = pinInfo(s, si);
           inf.fi = s.etage; inf.x = t[0] * s.x + t[1] * s.y + t[2]; inf.y = t[3] * s.x + t[4] * s.y + t[5];
-          inf.onPick = function () { sfx("tap"); go("#/stop/" + (si + 1)); };
+          inf.onPick = function () { sfx("tap"); go(stopLink(si)); };
           return inf;
         }) });
       stage = m3.el; onLeave(m3.destroy); cur = null;
@@ -469,7 +501,7 @@
           if (s.etage !== fi) return;
           var inf = pinInfo(s, si);
           f.appendChild(el("button", { type: "button", class: "pin " + inf.cls, style: { left: s.x + "%", top: s.y + "%" }, "aria-label": inf.aria,
-            onclick: function (ev) { ev.stopPropagation(); if (mode === "stack") { setFloor(fi); return; } sfx("tap"); go("#/stop/" + (si + 1)); } },
+            onclick: function (ev) { ev.stopPropagation(); if (mode === "stack") { setFloor(fi); return; } sfx("tap"); go(stopLink(si)); } },
             el("span", { class: "pin-dot", text: inf.dot }), el("span", { class: "pin-label", text: inf.label })));
         });
         f.addEventListener("click", function () { if (mode === "stack") setFloor(fi); });
@@ -478,8 +510,8 @@
       tabBtns = [btn("3D", "tab", function () { setStack(); }, "Alle etages in 3D")];
       etages.forEach(function (e, fi) { tabBtns.push(btn(e.naam, "tab", function () { setFloor(fi); })); });
     }
-    tabBtns.forEach(function (b) { b.setAttribute("role", "tab"); tabs.appendChild(b); });
-    function paintTabs() { tabBtns.forEach(function (b, k) { var on = m3 ? (k === 0 ? cur == null : k - 1 === cur) : ((k === 0 && mode === "stack") || (mode === "flat" && k - 1 === cur)); b.classList.toggle("on", on); b.setAttribute("aria-selected", on ? "true" : "false"); }); }
+    tabBtns.forEach(function (b) { tabs.appendChild(b); });
+    function paintTabs() { tabBtns.forEach(function (b, k) { var on = m3 ? (k === 0 ? cur == null : k - 1 === cur) : ((k === 0 && mode === "stack") || (mode === "flat" && k - 1 === cur)); b.classList.toggle("on", on); b.setAttribute("aria-pressed", on ? "true" : "false"); }); }
     function setStack() { mode = "stack"; stage.className = "map-stage stack"; floors.forEach(function (f) { f.classList.remove("active", "away"); }); paintTabs(); sfx("whoosh"); }
     function setFloor(fi) {
       cur = fi; lastFloor = fi; mode = "flat"; stage.className = "map-stage flat";
@@ -492,26 +524,26 @@
       var s = stops[ni];
       next = el("div", { class: "next-card glass" },
         el("div", { class: "next-thumb", style: { "background-image": "url(" + s.poster + ")" } }, el("span", { text: stopNr(ni) })),
-        el("div", { class: "next-txt" }, el("p", { class: "eyebrow", text: "Volgende missie · " + etages[s.etage].naam }), el("h3", { text: s.naam }), el("p", { class: "muted", text: s.loop })),
+        el("div", { class: "next-txt" }, el("p", { class: "eyebrow", text: "Volgende plek · " + etages[s.etage].naam }), el("h3", { text: s.naam }), el("p", { class: "muted", text: s.loop })),
         el("div", { class: "next-btns" },
-          btn(["Ga", icon("next")], "glow", function () { sfx("tap"); go("#/stop/" + (ni + 1)); }, "Ga naar stop " + (ni + 1)),
+          btn(["Ga", icon("next")], "glow", function () { sfx("tap"); go(stopLink(ni)); }, "Ga naar stop " + (ni + 1)),
           btn([icon("scan"), "Radar"], "ghost", function () { openScanner(); }, "Radar aan: zoek een QR-poster")));
     } else {
-      next = el("div", { class: "next-card glass done" }, el("div", { class: "next-txt" }, el("p", { class: "eyebrow", text: "Alle missies klaar" }), el("h3", { text: "Tijd voor de grote kluis!" })),
+      next = el("div", { class: "next-card glass done" }, el("div", { class: "next-txt" }, el("p", { class: "eyebrow", text: "Alle plekken gedaan" }), el("h3", { text: "Tijd voor de grote kluis!" })),
         btn(["Kraak de kluis", icon("next")], "glow", function () { go("#/finale"); }));
     }
-    var prog = doneCount() / stops.length;
+    var nDone = doneCount(), prog = nDone / stops.length;
     show([
       hud(),
       el("div", { class: "map-head" },
         el("div", null, el("p", { class: "eyebrow", text: "Plattegrond" }), el("h1", { class: "h-display", text: "Vellesan, Briniostraat" })),
-        el("div", { class: "ring", style: { "--p": prog }, role: "img", "aria-label": Math.round(prog * 100) + " procent klaar" }, el("span", { text: Math.round(prog * 100) + "%" }))),
+        el("div", { class: "ring", style: { "--p": prog }, role: "img", "aria-label": nDone + " van " + stops.length + " plekken gedaan" }, el("span", null, el("b", { text: nDone + "/" + stops.length }), el("small", { text: "plekken" })))),
       tabs, stage,
       el("p", { class: "fine center", text: m3 ? "Draai de school met je vinger. Tik op een bolletje voor de plek." : "Tik op een etage om in te zoomen. Tik op een bolletje voor de plek." }),
       next, prizeBar(),
       el("div", { class: "map-actions" },
         btn([icon("locker"), "Mijn kluisje"], "ghost", function () { go("#/kluisje"); }),
-        btn([icon("star"), "Geheime filmpjes"], "ghost", function () { go("#/bonus"); })),
+        bonus.length ? btn([icon("star"), "Geheime filmpjes"], "ghost", function () { go("#/bonus"); }) : null),
       ni >= 0 ? null : scanFab()
     ], "map");
     if (m3) { paintTabs(); return; }
@@ -536,56 +568,115 @@
     var s = stops[idx], open = isOpen(s);
     var banner = pendingBanner; pendingBanner = "";
     // film
-    var media = el("div", { class: "cine" + (s.clip ? "" : " noclip") });
+    var scanned = pendingGame; pendingGame = false;       // net gescand: eerst het filmpje, dan het spelletje
+    var media = el("div", { class: "cine" + (s.clip ? "" : " noclip") + (scanned ? " scanned" : "") });
     media.appendChild(el("div", { class: "cine-blur", style: { "background-image": "url(" + s.poster + ")" }, "aria-hidden": "true" }));
     var vid = null, vo = null, playing = false;
+    var voEnded = true, vidEnded = false, ctaDone = false, left = false;
+    onLeave(function () { left = true; });
+    var ctaBox = el("div", { class: "cine-next", "aria-live": "polite" });
     var frame = el("div", { class: "cine-frame" });
     media.appendChild(frame);
+    media.appendChild(ctaBox);
+    /* grote knop onder de film: het eerste spelletje dat nog niet gespeeld is */
+    function showGameCta() {
+      if (left || ctaDone || !scanned) return;
+      var first = -1; (s.opdrachten || []).forEach(function (o, k) { if (first < 0 && !state.opd[s.id + ":" + k]) first = k; });
+      if (first < 0) return;
+      ctaDone = true; ctaBox.textContent = "";
+      var b = btn([icon("play"), "Speel het spelletje"], "big glow block", function () { ctaBox.textContent = ""; openGame(s, idx, first); });
+      ctaBox.appendChild(b); sfx("pop");
+      setTimeout(function () { try { b.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "nearest" }); } catch (e) {} }, 250);
+    }
     if (s.clip) {
       vid = el("video", { src: s.clip, poster: s.poster, playsinline: true, preload: "metadata", "aria-label": "Filmpje: " + s.naam });
       vid.setAttribute("webkit-playsinline", "");
       frame.appendChild(vid);
       var cap = el("div", { class: "cine-cap", "aria-live": "off" }), lines = [], total = 0;
       if (D.voiceover) {
-        vo = new Audio(); vo.preload = "auto"; vo.src = D.voiceover + s.id + ".mp3";
-        vo.addEventListener("error", function () { vo = null; cap.textContent = ""; if (!vid.paused) vid.muted = false; });
+        vo = new Audio(); vo.preload = "auto"; vo.src = D.voiceover + s.id + ".mp3"; voEnded = false;
+        vo.addEventListener("error", function () { if (left) return; vo = null; voEnded = true; cap.textContent = ""; if (!vid.paused) vid.muted = false; if (vidEnded) finish(); });
         // ondertitels: zinnen uit voiceover/<id>.txt, verdeeld naar lengte over de duur van de stem
         if (window.fetch) fetch(D.voiceover + s.id + ".txt").then(function (r) { return r.ok ? r.text() : ""; }).then(function (t) {
-          lines = (t || "").replace(/\s+/g, " ").trim().split(/(?<=[.!?])\s+/).filter(Boolean);
+          lines = (t || "").replace(/\s+/g, " ").trim().replace(/([.!?])\s+/g, "$1\n").split("\n").filter(Boolean); // geen lookbehind: die breekt Safari ouder dan 16.4
           total = lines.reduce(function (n, l) { return n + l.length + 8; }, 0);
         }).catch(function () {});
         vo.addEventListener("timeupdate", function () {
+          if (vidEnded && vo.duration) bar.firstChild.style.transform = "scaleX(" + Math.min(1, vo.currentTime / vo.duration) + ")";   // na de film toont de balk de stem
           if (!lines.length || !vo.duration) return;
           var pos = vo.currentTime / vo.duration * total, acc = 0, cur = "";
           for (var i = 0; i < lines.length; i++) { acc += lines[i].length + 8; if (pos <= acc) { cur = lines[i]; break; } }
           if (cap.textContent !== cur) { cap.textContent = ""; if (cur) cap.appendChild(el("span", { text: cur })); cap.classList.remove("in"); void cap.offsetWidth; if (cur) cap.classList.add("in"); }
         });
-        vo.addEventListener("ended", function () { cap.textContent = ""; });
+        vo.addEventListener("ended", function () { voEnded = true; cap.textContent = ""; if (vidEnded) finish(); });
       }
-      var bigPlay = el("button", { type: "button", class: "cine-play", "aria-label": "Speel het filmpje af" }, icon("play"));
+      var bigPlay = el("button", { type: "button", class: "cine-play" + (scanned ? " wide" : ""), "aria-label": scanned ? "Bekijk eerst het filmpje" : "Speel het filmpje af" },
+        icon("play"), scanned ? el("span", { text: "Bekijk eerst het filmpje" }) : null);
       var bar = el("div", { class: "cine-bar", "aria-hidden": "true" }, el("i"));
-      frame.appendChild(cap); frame.appendChild(bigPlay); frame.appendChild(bar);
+      var failBtn = btn("Probeer opnieuw", "small", function () { retry(); });
+      var fail = el("div", { class: "cine-fail", role: "alert" }, icon("alert"), el("strong", { text: "Het filmpje start niet." }), el("span", { text: "Kijk of je wifi aan staat en probeer het opnieuw. Of lees de tekst hieronder." }), failBtn);
+      frame.appendChild(cap); frame.appendChild(bigPlay); frame.appendChild(bar); frame.appendChild(fail);
+      frame.appendChild(el("div", { class: "cine-tag" }, icon("film"), el("span", { text: "Een gewone schooldag" })));
+      /* laadt de film niet (slechte wifi), dan een vriendelijke melding en het spelletje gewoon beschikbaar */
+      var stall = 0;
+      function stallStop() { if (stall) { clearTimeout(stall); stall = 0; } }
+      function stallStart() { stallStop(); stall = setTimeout(function () { if (!vid.paused && vid.readyState < 3) fail_(); }, 12000); }
+      function fail_() {
+        stallStop();
+        try { vid.pause(); } catch (e) {}
+        if (vo) { try { vo.pause(); } catch (e) {} voEnded = true; }
+        cap.textContent = ""; vidEnded = true; playing = false;
+        media.classList.remove("playing"); media.classList.add("failed");
+        if (!ctaDone) ctaBox.textContent = "";
+        showGameCta();
+      }
+      function retry() {
+        media.classList.remove("failed"); vidEnded = false; ctaDone = false;
+        ctaBox.textContent = "";
+        if (vo) { voEnded = false; try { vo.currentTime = 0; } catch (e) {} }
+        try { vid.load(); } catch (e) {}
+        toggle();
+      }
+      vid.addEventListener("error", function () { if (vid.getAttribute("src")) fail_(); });
+      vid.addEventListener("waiting", function () { if (!vid.paused) stallStart(); });
+      vid.addEventListener("playing", stallStop);
+      onLeave(stallStop);
+      /* film en stem zijn allebei klaar: nu mag het spelletje */
+      function finish() { if (left) return; stallStop(); bar.firstChild.style.transform = "scaleX(1)"; if (!ctaDone) ctaBox.textContent = ""; media.classList.remove("playing"); media.classList.add("ended"); bigPlay.setAttribute("aria-label", "Speel het filmpje opnieuw af"); showGameCta(); }
+      /* de film is af maar de stem praat nog: laatste beeld blijft staan, stem en ondertitels lopen door */
+      function voiceTail() { return vidEnded && vo && !voEnded; }
       var toggle = function () {
+        if (voiceTail()) {                                   // tik tijdens het staartje: stem pauzeren of hervatten
+          if (vo.paused) { var pr = vo.play(); if (pr && pr.catch) pr.catch(function () {}); media.classList.add("playing"); bigPlay.setAttribute("aria-label", "Pauzeer het filmpje"); }
+          else { vo.pause(); media.classList.remove("playing"); bigPlay.setAttribute("aria-label", "Ga verder met het filmpje"); }
+          return;
+        }
         if (vid.paused) {
-          if (vid.ended || (vid.duration && vid.currentTime >= vid.duration - 0.2)) { vid.currentTime = 0; if (vo) try { vo.currentTime = 0; } catch (e) {} }
+          if (vid.ended || (vid.duration && vid.currentTime >= vid.duration - 0.2)) { vid.currentTime = 0; if (vo) try { vo.currentTime = 0; } catch (e) {} vidEnded = false; if (vo) voEnded = false; }
           if (vo) {
             vid.muted = true;
             try { if (vid.currentTime < 0.3) vo.currentTime = 0; } catch (e) {}
             if (!vo.duration || vo.currentTime < vo.duration - 0.1) { var pa = vo.play(); if (pa && pa.catch) pa.catch(function () {}); }
           } else vid.muted = false;
-          var pv = vid.play(); if (pv && pv.catch) pv.catch(function () {});
+          var pv = vid.play(); if (pv && pv.catch) pv.catch(function () {}); stallStart();
         } else { vid.pause(); if (vo) vo.pause(); }
       };
       bigPlay.addEventListener("click", toggle);
       vid.addEventListener("click", toggle);
-      vid.addEventListener("play", function () { media.classList.add("playing"); media.classList.remove("ended"); playing = true; bigPlay.setAttribute("aria-label", "Pauzeer het filmpje"); });
-      vid.addEventListener("pause", function () { media.classList.remove("playing"); playing = false; bigPlay.setAttribute("aria-label", "Speel het filmpje af"); });
-      vid.addEventListener("ended", function () { media.classList.remove("playing"); media.classList.add("ended"); if (vo) vo.pause(); cap.textContent = ""; });
-      vid.addEventListener("timeupdate", function () { if (vid.duration) bar.firstChild.style.transform = "scaleX(" + (vid.currentTime / vid.duration) + ")"; });
+      vid.addEventListener("play", function () { media.classList.add("playing"); media.classList.remove("ended"); playing = true; vidEnded = false; bigPlay.classList.remove("wide"); var t = bigPlay.querySelector("span:not(.ic)"); if (t) t.remove(); bigPlay.setAttribute("aria-label", "Pauzeer het filmpje"); });
+      vid.addEventListener("pause", function () { if (vid.ended) return; media.classList.remove("playing"); playing = false; bigPlay.setAttribute("aria-label", "Speel het filmpje af"); });
+      vid.addEventListener("ended", function () {
+        vidEnded = true; playing = false;
+        bar.firstChild.style.transform = "scaleX(1)";
+        if (voiceTail()) { media.classList.add("playing"); if (scanned && !ctaDone) { ctaBox.textContent = ""; ctaBox.appendChild(el("p", { class: "cine-wait", text: "Luister nog even. Dan mag je spelen." })); } if (vo.paused) { var pr2 = vo.play(); if (pr2 && pr2.catch) pr2.catch(function () { voEnded = true; finish(); }); } }   // stem loopt door; lukt afspelen niet, dan is het klaar
+        else finish();
+      });
+      vid.addEventListener("timeupdate", function () { if (vid.duration && !vidEnded) bar.firstChild.style.transform = "scaleX(" + (vid.currentTime / vid.duration) + ")"; });
       onLeave(function () { try { vid.pause(); vid.removeAttribute("src"); vid.load(); } catch (e) {} if (vo) { vo.pause(); vo.src = ""; } });
     } else {
       frame.appendChild(el("img", { src: s.poster, alt: "", class: "cine-still" }));
       frame.appendChild(el("div", { class: "cine-soon" }, icon("film"), el("strong", { text: "Film volgt" }), el("span", { text: "Meneer Boersen filmt deze plek binnenkort." })));
+      setTimeout(showGameCta, 600);
     }
     frame.appendChild(el("div", { class: "cine-title", "aria-hidden": "true" },
       el("span", { class: "cine-nr", text: "STOP " + stopNr(idx) }), el("strong", { text: s.naam }), el("span", { class: "cine-sub", text: s.sub || etages[s.etage].naam })));
@@ -596,12 +687,12 @@
     var mission = el("section", { class: "missions", "aria-labelledby": "mtitle" });
     function paintMissions() {
       mission.textContent = "";
-      mission.appendChild(el("div", { class: "sec-head" }, el("h2", { id: "mtitle", text: "Missies" }),
+      mission.appendChild(el("div", { class: "sec-head" }, el("h2", { id: "mtitle", text: "Spelletjes" }),
         el("span", { class: "pill", text: ops.filter(function (o, i) { return state.opd[s.id + ":" + i]; }).length + "/" + ops.length })));
       if (!isOpen(s)) {
         mission.appendChild(el("div", { class: "locked glass" },
           el("div", { class: "lock-ic" }, icon("lock")),
-          el("h3", { text: "Missies op slot" }),
+          el("h3", { text: "Spelletjes op slot" }),
           el("p", { text: "Loop naar deze plek en scan de QR-poster die daar hangt." }),
           btn([icon("scan"), "Scan de QR-code"], "big glow block", function () { openScanner(); }),
           btn("Of typ de code van de poster", "ghost small", function () { typeCode(); })));
@@ -623,8 +714,8 @@
       }
     }
     paintMissions();
-    var prev = idx > 0 ? btn(icon("back"), "ghost round", function () { go("#/stop/" + idx); }, "Vorige stop") : el("span");
-    var nextB = idx < stops.length - 1 ? btn(icon("next"), "ghost round", function () { go("#/stop/" + (idx + 2)); }, "Volgende stop") : el("span");
+    var prev = idx > 0 ? btn(icon("back"), "ghost round", function () { go(stopLink(idx - 1)); }, "Vorige stop") : el("span");
+    var nextB = idx < stops.length - 1 ? btn(icon("next"), "ghost round", function () { go(stopLink(idx + 1)); }, "Volgende stop") : el("span");
     show([
       el("div", { class: "stop-top" },
         btn([icon("map"), "Kaart"], "ghost small", function () { go("#/kaart"); }),
@@ -636,6 +727,7 @@
         el("div", { class: "stop-info" },
           el("p", { class: "eyebrow", text: etages[s.etage].naam + (s.sub ? " · " + s.sub : "") }),
           el("h1", { class: "h-display", text: s.naam }),
+          String(s.vandaag || "").trim() ? el("div", { class: "vandaag" }, el("span", { class: "vandaag-ic", "aria-hidden": "true" }, icon("flag")), el("h2", { class: "vandaag-k", text: "Vandaag hier" }), el("p", { text: String(s.vandaag).trim() })) : null,
           el("p", { class: "lead", text: s.uitleg }),
           el("div", { class: "route glass" }, icon("walk"), el("div", null, el("strong", { text: "Zo loop je hierheen" }), el("p", { text: s.loop }))),
           el("div", { class: "g-row" }, s.clip ? lookBtn : null),
@@ -643,28 +735,22 @@
           el("nav", { class: "stop-nav", "aria-label": "Stops" }, prev, btn([el("span", { "aria-hidden": "true", text: "🕹️" }), "Speelhal"], "ghost", function () { go("#/speelhal"); }), nextB)))
     ], "stop");
     if (banner) { sfx("unlock"); setTimeout(function () { burst(document.querySelector(".banner"), 40); }, 150); }
-    // na het scannen meteen het spelletje starten
-    if (pendingGame) {
-      pendingGame = false;
-      var first = -1; ops.forEach(function (o, k) { if (first < 0 && !state.opd[s.id + ":" + k]) first = k; });
-      if (first >= 0) setTimeout(function () { if (location.hash === "#/stop/" + (idx + 1)) openGame(s, idx, first); }, reduced ? 300 : 1600);
-    }
     renderStop.repaint = paintMissions;
   }
   function scanMini() { return btn([icon("scan"), "Scan"], "ghost small", function () { openScanner(); }, "Scan een QR-code"); }
 
-  /* Kijk rond: film schermvullend, beweegt mee als je de iPad draait (of sleept). */
+  /* Kijk rond: film schermvullend, beweegt mee als je het apparaat draait (of sleept). */
   function lookAround(s, vid) {
     var src = vid ? vid.currentSrc || s.clip : null;
     var v = el("video", { src: src, muted: true, playsinline: true, loop: true, autoplay: true, class: "vr-media", "aria-hidden": "true" });
     v.muted = true; v.setAttribute("webkit-playsinline", "");
     if (vid) { try { v.currentTime = vid.currentTime; } catch (e) {} vid.pause(); }
     var layer = el("div", { class: "vr-layer" }, v);
-    var hint = el("p", { class: "vr-hint", text: "Draai rustig met de iPad om rond te kijken. Of sleep met je vinger." });
+    var hint = el("p", { class: "vr-hint", text: "Draai je apparaat rustig om rond te kijken. Of sleep met je vinger." });
     var ov = el("div", { class: "vr", role: "dialog", "aria-modal": "true", "aria-label": "Kijk rond: " + s.naam },
       layer, el("div", { class: "vr-vignette", "aria-hidden": "true" }),
       el("div", { class: "vr-hud" }, el("span", { class: "rec" }, el("i"), "LIVE · " + s.naam), btn(icon("close"), "ghost round", function () { close(); }, "Sluiten")),
-      el("div", { class: "vr-cross", "aria-hidden": "true" }), hint);
+      hint);
     document.body.appendChild(ov);
     var p = v.play(); if (p && p.catch) p.catch(function () {});
     var tx = 0, ty = 0, gx = 0, gy = 0, raf = 0, base = null;
@@ -768,7 +854,7 @@
           reward.textContent = "";
           var starsEl = el("div", { class: "rw-stars" }, [0, 1, 2].map(function (k) { return el("i", { class: k < n ? "on" : "", style: { "--d": (0.15 + k * 0.18) + "s" }, html: SVG.star }); }));
           reward.appendChild(el("div", { class: "rw glass" }, starsEl,
-            el("strong", { text: n === 3 ? "Perfect, agent!" : n === 2 ? "Goed gedaan!" : "Gelukt!" }),
+            el("strong", { text: n === 3 ? "Perfect, onderzoeker!" : n === 2 ? "Goed gedaan!" : "Gelukt!" }),
             el("p", { class: "rw-prize" + (prizeWon() ? " won" : "") }, el("span", { "aria-hidden": "true", text: prizeWon() ? "🏆 " : "🎁 " }),
               prizeWon() ? (wasWon ? "Je prijs heb je al. Spelen mag altijd!" : "Prijs vrijgespeeld! De grote kluis mag open.") : Math.min(playedCount(), prizeGoal()) + " van " + prizeGoal() + " spelletjes. Nog " + prizeLeft() + " tot je prijs!"),
             el("div", { class: "g-row center" }, btn(stopNew ? "Bekijk je beloning" : "Verder", "glow", function () { close(); var h0 = document.querySelector(".view .hud"); if (h0) h0.replaceWith(hud()); if (s.arcade) { if (renderHall.repaint) renderHall.repaint(); } else if (renderStop.repaint) renderStop.repaint(); if (stopNew) setTimeout(function () { stopReward(s, idx); }, reduced ? 0 : 280); }))));
@@ -778,7 +864,7 @@
       };
       var head = el("div", { class: "g-head" },
         el("span", { class: "g-ic", "aria-hidden": "true", text: o.icoon || (g && g.icoon) || "★" }),
-        el("div", null, el("p", { class: "eyebrow", text: (s.arcade ? "" : "Missie · ") + s.naam }), el("h2", { text: o.titel || (g && g.titel) || "Opdracht" })),
+        el("div", null, el("p", { class: "eyebrow", text: s.naam }), el("h2", { text: o.titel || (g && g.titel) || "Opdracht" })),
         btn(icon("close"), "ghost round", close, "Sluiten"));
       var q = el("p", { class: "g-q", text: o.vraag });
       if (alreadyDone) q.appendChild(el("span", { class: "g-again", text: " Je hebt deze al gedaan. Nog een keer mag!" }));
@@ -796,14 +882,17 @@
       var out = [el("p", { class: "eyebrow center", text: "Stop " + (idx + 1) + " voltooid" }), item,
         el("h2", { class: "center", text: s.item ? s.item[1] : "Beloning" }),
         el("p", { class: "center", text: "Dit gaat in je kluisje." }), D.itemBeelden ? el("p", { class: "ai-note", text: "AI-illustratie" }) : null];
-      if (s.cijfer != null) out.push(el("div", { class: "digit-found" }, el("span", { text: "Geheim cijfer gevonden" }), el("strong", { text: String(s.cijfer) }), el("small", { text: "Onthoud hem voor de grote kluis!" })));
+      if (s.cijfer != null) out.push(el("div", { class: "digit-found" }, el("span", { text: "Cijfer gevonden" }), el("strong", { text: String(s.cijfer) }), el("small", { text: "Onthoud hem voor de grote kluis!" })));
       var ni = nextIdx();
       out.push(el("div", { class: "g-row center" },
         btn("Mijn kluisje", "ghost", function () { close(); go("#/kluisje"); }),
-        ni >= 0 ? btn(["Volgende stop", icon("next")], "glow", function () { close(); go("#/stop/" + (ni + 1)); }) : btn(["Naar de grote kluis", icon("next")], "glow", function () { close(); go("#/finale"); })));
+        ni >= 0 ? btn(["Volgende stop", icon("next")], "glow", function () { close(); go(stopLink(ni)); }) : btn(["Naar de grote kluis", icon("next")], "glow", function () { close(); go("#/finale"); })));
       return out;
     }, "reward");
   }
+
+  /* draaiwiel op de kluisdeur: drie spaken met knoppen (bewust geen ring met kruis, dat leek op een vizier) */
+  function vaultHandle() { return el("div", { class: "vault-handle", "aria-hidden": "true" }, el("i"), el("i"), el("i")); }
 
   /* ================= kluisje ================= */
   function renderLocker() {
@@ -812,17 +901,17 @@
     var grid = el("div", { class: "locker-grid" });
     stops.forEach(function (s, i) {
       var have = isDone(s);
-      grid.appendChild(el("button", { type: "button", class: "slot" + (have ? " have" : ""), style: { "--d": (i * 0.03) + "s" }, onclick: function () { go("#/stop/" + (i + 1)); }, "aria-label": have ? s.item[1] + ", van " + s.naam : "Nog leeg: " + s.naam },
+      grid.appendChild(el("button", { type: "button", class: "slot" + (have ? " have" : ""), style: { "--d": (i * 0.03) + "s" }, onclick: function () { go(stopLink(i)); }, "aria-label": have ? s.item[1] + ", van " + s.naam : "Nog leeg: " + s.naam },
         have ? itemArt(s, "slot-ic") : el("span", { class: "slot-ic", text: "?" }), el("span", { class: "slot-t", text: have ? s.item[1] : s.naam })));
     });
-    var code = el("div", { class: "code-row", role: "img", "aria-label": "Geheime cijfers" });
+    var code = el("div", { class: "code-row", role: "img", "aria-label": "Cijfers voor de grote kluis: " + digits().map(function (s) { return isDone(s) ? String(s.cijfer) : "nog onbekend"; }).join(", ") });
     digits().forEach(function (s) { code.appendChild(el("span", { class: "code-d" + (isDone(s) ? " on" : ""), text: isDone(s) ? String(s.cijfer) : "?" })); });
     show([hud(),
-      el("div", { class: "locker-head" }, el("p", { class: "eyebrow", text: "Agent " + ((state.agent && state.agent.naam) || "") }), el("h1", { class: "h-display", text: "Mijn kluisje" }),
+      el("div", { class: "locker-head" }, el("p", { class: "eyebrow", text: "Onderzoeker " + ((state.agent && state.agent.naam) || "") }), el("h1", { class: "h-display", text: "Mijn kluisje" }),
         el("p", { class: "lead", text: got + " van " + stops.length + " spullen verzameld." })),
       el("div", { class: "locker-door glass" }, grid),
       D.itemBeelden ? el("p", { class: "ai-note", text: "De plaatjes van de spullen zijn AI-illustraties." }) : null,
-      el("section", { class: "panel glass" }, el("h2", { text: "Geheime cijfers" }), el("p", { class: "muted", text: "Bij vier stops vind je een cijfer. Samen openen ze de grote kluis." }), code),
+      el("section", { class: "panel glass" }, el("h2", { text: "Cijfers voor de kluis" }), el("p", { class: "muted", text: "Bij vier stops vind je een cijfer. Samen openen ze de grote kluis." }), code),
       el("div", { class: "g-row center" }, btn([icon("map"), "Naar de kaart"], "glow", function () { go("#/kaart"); }), btn([icon("lock"), "De grote kluis"], "ghost", function () { go("#/finale"); }))
     ], "locker");
   }
@@ -835,7 +924,7 @@
       show([hud(),
         el("div", { class: "center finale-head" }, el("p", { class: "eyebrow", text: "De laatste missie" }), el("h1", { class: "h-display", text: "De grote kluis zit nog op slot" }),
           el("p", { class: "lead", text: "Speel nog " + left + (left === 1 ? " spelletje" : " spelletjes") + ". Dan mag je de kluis kraken en win je een prijs." })),
-        aiBeeld("kluis", "vault-art") || el("div", { class: "vault locked-vault", "aria-hidden": "true" }, el("div", { class: "vault-door" }, el("div", { class: "vault-handle" }), el("div", { class: "vault-bolts" }))),
+        aiBeeld("kluis", "vault-art") || el("div", { class: "vault locked-vault", "aria-hidden": "true" }, el("div", { class: "vault-door" }, vaultHandle(), el("div", { class: "vault-bolts" }))),
         prizeBar(true),
         el("div", { class: "g-row center" }, btn([el("span", { "aria-hidden": "true", text: "🕹️" }), "Naar de speelhal"], "glow", function () { go("#/speelhal"); }), btn([icon("map"), "Naar de kaart"], "ghost", function () { go("#/kaart"); }))
       ], "finale");
@@ -854,10 +943,10 @@
       wheels.appendChild(w);
     });
     var known = digits().map(function (s) { return isDone(s) ? String(s.cijfer) : "?"; }).join(" ");
-    var door = el("div", { class: "vault" }, el("div", { class: "vault-door" }, el("div", { class: "vault-handle", "aria-hidden": "true" }), el("div", { class: "vault-bolts", "aria-hidden": "true" })), el("div", { class: "vault-inside", "aria-hidden": "true" }, el("span", { text: "🏆" })));
+    var door = el("div", { class: "vault" }, el("div", { class: "vault-door" }, vaultHandle(), el("div", { class: "vault-bolts", "aria-hidden": "true" })), el("div", { class: "vault-inside", "aria-hidden": "true" }, el("span", { text: "🏆" })));
     show([hud(),
       el("div", { class: "center finale-head" }, el("p", { class: "eyebrow", text: "De laatste missie" }), el("h1", { class: "h-display", text: "Kraak de grote kluis" }),
-        el("p", { class: "lead", text: "Zet de vier geheime cijfers in de goede volgorde." })),
+        el("p", { class: "lead", text: "Zet de vier cijfers in de goede volgorde." })),
       door,
       el("div", { class: "panel glass vault-panel" },
         el("p", { class: "muted center", text: "Jouw cijfers: " + known }),
@@ -883,11 +972,11 @@
       el("div", { class: "pass-shine", "aria-hidden": "true" }),
       el("div", { class: "pass-top" }, el("span", { class: "pass-logo", text: "V" }), el("div", null, el("strong", { text: "Vellesan College" }), el("small", { text: "Leerlingenpas · Open dag" }))),
       el("div", { class: "pass-mid" }, el("span", { class: "avatar xl", style: { "--c": a.kleur || "#f39200" }, text: a.icoon || "🦊" }),
-        el("div", null, el("small", { text: "Agent" }), el("strong", { class: "pass-name", text: a.naam || "" }), el("small", { text: date }))),
+        el("div", null, el("small", { text: "Onderzoeker" }), el("strong", { class: "pass-name", text: a.naam || "" }), el("small", { text: date }))),
       el("div", { class: "pass-stats" },
         el("div", null, el("strong", { text: String(playedCount()) }), el("span", { text: "spelletjes" })),
         el("div", null, el("strong", { text: String(totalStars()) }), el("span", { text: "sterren" })),
-        el("div", null, el("strong", { text: Object.keys(state.secrets).length + "/" + bonus.length }), el("span", { text: "geheimen" }))),
+        bonus.length ? el("div", null, el("strong", { text: bonus.filter(function (b) { return state.secrets[b.id]; }).length + "/" + bonus.length }), el("span", { text: "geheimen" })) : null),
       el("div", { class: "pass-foot" },
         el("div", { class: "pass-items", "aria-label": "Verzamelde spullen" }, stops.filter(isDone).map(function (s) { return itemArt(s, "pi"); })),
         prizeWon() ? el("div", { class: "pass-stamp", role: "img", "aria-label": "Prijs gewonnen" }, el("span", { text: "Prijs" }), el("strong", { text: "gewonnen" })) : null));
@@ -896,7 +985,7 @@
         el("p", { class: "lead", text: "Je hebt de kluis gekraakt. Dit is jouw leerlingenpas." }),
         prizeWon() ? el("p", { class: "prize-claim", text: "🏆 " + ((D.prijs && D.prijs.tekst) || "Laat je pas zien aan iemand van de school!") }) : null),
       card, D.itemBeelden ? el("p", { class: "ai-note", text: "Plaatjes van de spullen: AI-illustraties." }) : null,
-      el("div", { class: "g-row center" }, btn([icon("map"), "Kaart"], "ghost", function () { go("#/kaart"); }), btn([icon("star"), "Geheime filmpjes"], "ghost", function () { go("#/bonus"); }))
+      el("div", { class: "g-row center" }, btn([icon("map"), "Kaart"], "ghost", function () { go("#/kaart"); }), bonus.length ? btn([icon("star"), "Geheime filmpjes"], "ghost", function () { go("#/bonus"); }) : null)
     ], "pass-view");
     confetti(5000);
     if (!reduced) {
@@ -917,8 +1006,8 @@
       list.appendChild(el("div", { class: "bonus-card glass" }, v, el("h3", { text: b.naam }), el("p", { text: b.uitleg })));
     });
     var banner = pendingBanner; pendingBanner = "";
-    show([hud(), banner ? el("div", { class: "banner", role: "status" }, el("span", { text: "🕵️" }), banner) : null,
-      el("div", { class: "locker-head" }, el("p", { class: "eyebrow", text: Object.keys(state.secrets).length + " van " + bonus.length + " gevonden" }), el("h1", { class: "h-display", text: "Geheime filmpjes" }),
+    show([hud(), banner ? el("div", { class: "banner", role: "status" }, el("span", { text: "🎬" }), banner) : null,
+      el("div", { class: "locker-head" }, el("p", { class: "eyebrow", text: bonus.filter(function (b) { return state.secrets[b.id]; }).length + " van " + bonus.length + " gevonden" }), el("h1", { class: "h-display", text: "Geheime filmpjes" }),
         el("p", { class: "lead", text: "Elke geheime QR-code is 2 sterren waard." })),
       list, el("div", { class: "g-row center" }, btn([icon("map"), "Naar de kaart"], "glow", function () { go("#/kaart"); })), scanFab()], "bonus");
     if (banner) { sfx("unlock"); confetti(2000); }
@@ -937,6 +1026,7 @@
     var c = extractCode(text); if (!c) return null;
     for (var i = 0; i < stops.length; i++) if (String(stops[i].code || "").toUpperCase() === c) return { kind: "stop", idx: i, item: stops[i] };
     for (var j = 0; j < bonus.length; j++) if (String(bonus[j].code || "").toUpperCase() === c) return { kind: "bonus", idx: j, item: bonus[j] };
+    if (uitCodes[c]) return { kind: "uit" };
     return null;
   }
   function navigate(h, replace) {
@@ -946,11 +1036,12 @@
   function applyCode(text, replace) {
     var r = lookupCode(text); if (!r) return null;
     if (!state.agent) { var a = AVATARS[Math.floor(Math.random() * AVATARS.length)]; state.agent = { icoon: a, kleur: KLEUREN[0], naam: NAAM1[0] + " " + NAAM2[AVATARS.indexOf(a)] }; }
+    if (r.kind === "uit") { toast(UIT_MSG); navigate("#/kaart", replace); return r; }
     if (r.kind === "stop") {
       var first = !state.found[r.item.id];
       state.found[r.item.id] = true; state.laatst = r.item.id; save(); pendingGame = true;
-      pendingBanner = first ? "Gevonden! De missies van " + r.item.naam + " zijn open." : "Je bent bij " + r.item.naam + ".";
-      navigate("#/stop/" + (r.idx + 1), replace);
+      pendingBanner = first ? ((r.item.opdrachten || []).length > 1 ? "Gevonden! De spelletjes van " + r.item.naam + " zijn open." : "Gevonden! Het spelletje van " + r.item.naam + " is open.") : "Je bent bij " + r.item.naam + ".";
+      navigate(stopLink(r.idx), replace);
     } else {
       var f2 = !state.secrets[r.item.id];
       state.secrets[r.item.id] = true; save();
@@ -960,6 +1051,8 @@
     return r;
   }
   function handleScanned(text, fromUrl) {
+    /* nieuw kind zonder onderzoeker: eerst kiezen, dan vanzelf door naar de gescande plek */
+    if (!state.agent && lookupCode(text)) { pendingScan = text; renderAgent(); return; }
     if (fromUrl) { try { history.replaceState(null, "", location.pathname); } catch (e) {} }
     if (!applyCode(text, fromUrl)) { toast("Deze QR-code ken ik niet. Probeer een poster van de rondleiding.", "bad"); navigate("#/kaart", fromUrl); }
   }
@@ -981,7 +1074,7 @@
   }
   /* ================= heads-up display: pijlen in de radar =================
      Waar ben je? De laatst gescande poster (of de stop die open staat).
-     Welke kant kijk je op? Het kompas van de iPad (webkitCompassHeading), anders de draaisensor,
+     Welke kant kijk je op? Het kompas van het apparaat (webkitCompassHeading), anders de draaisensor,
      anders slepen met de vinger. De plattegrond is schuin getekend; "assen" zet hem terug naar recht. */
   var HUDC = D.hud || {}, IJKKEY = "vellesan-hud-draai";
   function hudDraai() { try { var v = localStorage.getItem(IJKKEY); if (v != null && v !== "") return +v; } catch (e) {} return +HUDC.draai || 0; }
@@ -1025,9 +1118,9 @@
     var maxD = pickd.reduce(function (m, s) { return Math.max(m, mapDist(here, s)); }, 1);
     pickd.forEach(function (s, k) {
       var isNext = s === nextStop, done = isDone(s);
-      var t = el("button", { type: "button", class: "hud-tag" + (isNext ? " next" : "") + (done ? " done" : ""), "aria-label": (isNext ? "Volgende missie: " : "") + (s.kort || s.naam), onclick: function () { stopAll(); go("#/stop/" + (stops.indexOf(s) + 1)); } },
+      var t = el("button", { type: "button", class: "hud-tag" + (isNext ? " next" : "") + (done ? " done" : ""), "aria-label": (isNext ? "Volgende plek: " : "") + (s.kort || s.naam), onclick: function () { stopAll(); go("#/stop/" + s.id); } },
         el("span", { class: "hud-arrow", "aria-hidden": "true" }),
-        el("span", { class: "hud-label" }, isNext ? el("small", { text: "Volgende missie" }) : null, el("strong", { text: (s.kort || s.naam) + (done ? " ✓" : "") })));
+        el("span", { class: "hud-label" }, isNext ? el("small", { text: "Volgende plek" }) : null, el("strong", { text: (s.kort || s.naam) + (done ? " ✓" : "") })));
       t._b = mapBearing(here, s); t._d = mapDist(here, s) / maxD; t._row = k % 3;
       tags.push(t); layer.appendChild(t);
     });
@@ -1077,7 +1170,7 @@
     // docent: richting instellen met ?ijk=1
     if (/[?&]ijk=1/.test(location.search)) {
       var sel = el("select", { class: "hud-ijk-sel", "aria-label": "Plek waar je op richt" }, pickd.map(function (s, k) { return el("option", { value: String(k), text: s.kort || s.naam }); }));
-      var out = el("span", { role: "status", text: "Richt de iPad recht op een plek en tik op Instellen." });
+      var out = el("span", { role: "status", text: "Richt het apparaat recht op een plek en tik op Instellen." });
       layer.appendChild(el("div", { class: "hud-ijk" }, el("strong", { text: "Richting instellen" }), sel,
         btn("Instellen", "small", function () {
           if (heading == null) { out.textContent = "Nog geen kompas."; return; }
@@ -1093,18 +1186,22 @@
     var stream = null, raf = 0, closed = false, lastTick = 0;
     var video = el("video", { class: "scan-video", playsinline: true, muted: true, autoplay: true, "aria-label": "Camerabeeld" });
     video.muted = true; video.setAttribute("webkit-playsinline", "");
-    var msg = el("p", { class: "scan-msg", role: "status", "aria-live": "polite", text: "Kijk rond: de pijlen wijzen de weg. Zie je een QR-poster? Richt de iPad erop." });
-    var readout = el("div", { class: "scan-readout", "aria-hidden": "true" }, el("span", { text: "AGENT-RADAR" }), el("span", { class: "blink", text: "● ZOEKEN" }));
+    var msg = el("p", { class: "scan-msg", role: "status", "aria-live": "polite", text: "Volg de pijlen. Zie je een QR-poster? Richt je camera erop." });
+    var readout = el("div", { class: "scan-readout", "aria-hidden": "true" }, el("span", { text: "RADAR" }), el("span", { class: "blink", text: "● ZOEKEN" }));
     var ov = el("div", { class: "scanner", role: "dialog", "aria-modal": "true", "aria-label": "QR-code scannen" },
       video,
       el("div", { class: "scan-hud", "aria-hidden": "true" }, el("div", { class: "scan-box" }, el("i", { class: "c1" }), el("i", { class: "c2" }), el("i", { class: "c3" }), el("i", { class: "c4" }), el("b", { class: "scan-line" }))),
       el("div", { class: "scan-top" }, readout, btn(icon("close"), "ghost round", function () { stop(); }, "Sluiten")),
       el("div", { class: "scan-bottom" }, msg, btn("Typ de code", "ghost", function () { stop(); typeCode(); })));
+    /* de regels "Trap op" staan altijd boven het vak onderaan, ook als de tekst daar langer wordt */
+    var bottomEl = ov.querySelector(".scan-bottom"), ro = null;
+    function fitBottom() { ov.style.setProperty("--sb", bottomEl.offsetHeight + "px"); }
+    if (window.ResizeObserver) { ro = new ResizeObserver(fitBottom); ro.observe(bottomEl); }
     var prevFocus = document.activeElement;
     function onKey(e) { if (e.key === "Escape") stop(); }
     function stop() {
       if (closed) return; closed = true;
-      cancelAnimationFrame(raf); document.removeEventListener("keydown", onKey); hudA.stop();
+      cancelAnimationFrame(raf); document.removeEventListener("keydown", onKey); hudA.stop(); if (ro) ro.disconnect();
       if (stream) { stream.getTracks().forEach(function (t) { try { t.stop(); } catch (e) {} }); stream = null; }
       try { video.srcObject = null; } catch (e) {}
       ov.remove();
@@ -1113,11 +1210,11 @@
     var hudA = hudArrows(ov);
     ov.insertBefore(hudA.el, ov.querySelector(".scan-top"));
     document.addEventListener("keydown", onKey);
-    document.body.appendChild(ov);
+    document.body.appendChild(ov); fitBottom();
     ov.querySelector(".scan-top button").focus();
     sfx("whoosh");
     var md = navigator.mediaDevices;
-    if (!md || !md.getUserMedia || typeof window.jsQR !== "function") { msg.textContent = "De camera werkt hier niet. Typ de code van de poster."; return; }
+    if (!md || !md.getUserMedia) { msg.textContent = "De camera werkt hier niet. Scan de poster met de camera-app van je telefoon, of typ de code."; return; }
     var canvas = document.createElement("canvas"), ctx = canvas.getContext("2d", { willReadFrequently: true });
     function tick(ts) {
       if (closed) return;
@@ -1145,15 +1242,31 @@
         else msg.textContent = "Deze QR-code hoort niet bij de rondleiding.";
       }
     }
-    md.getUserMedia({ video: { facingMode: { ideal: "environment" } }, audio: false }).then(function (s) {
-      if (closed) { s.getTracks().forEach(function (t) { t.stop(); }); return; }
-      stream = s; video.srcObject = s;
-      var p = video.play(); if (p && p.catch) p.catch(function () {});
-      raf = requestAnimationFrame(tick);
-    }).catch(function (err) {
-      var denied = err && (err.name === "NotAllowedError" || err.name === "SecurityError");
-      msg.textContent = denied ? "De camera mag niet worden gebruikt. Typ de code van de poster." : "Geen camera gevonden. Typ de code van de poster.";
+    /* de QR-lezer (jsQR, 257 kB) laden we pas als de scanner opengaat: de meeste gezinnen scannen met hun camera-app */
+    loadQR(function (ok) {
+      if (closed) return;
+      if (!ok) { msg.textContent = "De scanner laadt niet. Scan de poster met de camera-app van je telefoon, of typ de code."; return; }
+      md.getUserMedia({ video: { facingMode: { ideal: "environment" } }, audio: false }).then(function (s) {
+        if (closed) { s.getTracks().forEach(function (t) { t.stop(); }); return; }
+        stream = s; video.srcObject = s;
+        var p = video.play(); if (p && p.catch) p.catch(function () {});
+        raf = requestAnimationFrame(tick);
+      }).catch(function (err) {
+        var denied = err && (err.name === "NotAllowedError" || err.name === "SecurityError");
+        msg.textContent = denied ? "De camera mag hier niet aan. Scan de poster met de camera-app van je telefoon, of typ de code." : "Geen camera gevonden. Scan de poster met de camera-app van je telefoon, of typ de code.";
+      });
     });
+  }
+  var qrLaden = null;
+  function loadQR(cb) {
+    if (typeof window.jsQR === "function") return cb(true);
+    if (!qrLaden) {
+      qrLaden = [];
+      var sc = document.createElement("script"); sc.src = "lib/jsQR.js"; sc.async = true;
+      sc.onload = sc.onerror = function () { var ok = typeof window.jsQR === "function", l = qrLaden; if (!ok) { qrLaden = null; sc.remove(); } l.forEach(function (f) { f(ok); }); };
+      document.head.appendChild(sc);
+    }
+    qrLaden.push(cb);
   }
 
   /* ================= ingebouwde opdrachten ================= */
@@ -1171,7 +1284,7 @@
           b.classList.add("good"); api.sfx("good"); api.burst(b, 20); msg.textContent = o.uitleg || "Goed!";
           Array.prototype.forEach.call(box.children, function (c) { c.disabled = true; });
           api.done(3 - Math.min(2, wrong));
-        } else { wrong++; b.classList.add("bad"); b.disabled = true; api.sfx("bad"); msg.textContent = "Helaas. Probeer het nog eens!"; }
+        } else { wrong++; b.classList.add("bad"); b.disabled = true; api.sfx("bad"); msg.textContent = "Nog niet goed. Probeer het nog eens!"; }
       } }, el("span", { class: "mc-l", text: "ABCD"[n] }), el("span", { text: o.opties[k] })));
     });
     host.appendChild(box); host.appendChild(msg);
@@ -1205,7 +1318,7 @@
       prev.classList.add("flash"); api.sfx("pop"); api.done(3);
     });
     host.appendChild(el("div", { class: "foto" }, prev, el("label", { for: inp.id, class: "btn big glow" }, "📷 Maak een foto"), inp,
-      el("p", { class: "fine", text: "De foto blijft alleen op deze iPad." }),
+      el("p", { class: "fine", text: "De foto blijft alleen op dit apparaat." }),
       btn("Lukt niet? Sla over", "ghost small", function () { api.done(1); })));
   } });
   Quest.game("koppel", { titel: "Koppel ze", icoon: "🔗", render: function (host, o, api) {
@@ -1269,6 +1382,6 @@
     if (qm) { try { history.replaceState(null, "", location.pathname + "#/stop/" + qm[1]); } catch (e) { location.hash = "#/stop/" + qm[1]; } }
     route();
   });
-  // eerste tik ontgrendelt geluid op iPad
+  // eerste tik ontgrendelt geluid op iOS
   document.addEventListener("pointerdown", function un() { audio(); document.removeEventListener("pointerdown", un); });
 })();

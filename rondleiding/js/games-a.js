@@ -639,7 +639,7 @@
         ingRow.classList.add("is-done");
         meterBox.hidden = false;
         wrap.classList.add("is-shaking");
-        msg.textContent = "Schud de iPad! Of tik snel op de knop.";
+        msg.textContent = "Schud je apparaat! Of tik snel op de knop.";
         api.sfx("tick");
       }
       function bubble() {

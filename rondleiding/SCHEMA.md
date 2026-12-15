@@ -1,6 +1,6 @@
 # Missie Vellesan: hoe het werkt
 
-Digitale rondleiding voor de open dag (groep 7 en 8, iPads). Gewone HTML, CSS en JavaScript, geen build-stap.
+Digitale rondleiding voor de open dag (groep 7 en 8). Gezinnen gebruiken vooral hun eigen telefoon, iPads zijn reserve. Gewone HTML, CSS en JavaScript, geen build-stap.
 
 ## Bestanden
 
@@ -8,7 +8,7 @@ Digitale rondleiding voor de open dag (groep 7 en 8, iPads). Gewone HTML, CSS en
 |---|---|
 | `index.html` | Laadt alles. Standaard donker thema (`data-theme="dark"`). |
 | `data/stops.js` | Alle inhoud: stops, opdrachten, bonusfilmpjes, kluiscode. |
-| `js/quest.js` | Kern: router, opslag, intro, agent kiezen, 3D-kaart, stopscherm, kijk-rond, scanner, kluisje, finale, leerlingenpas, geluid en effecten. Ook de opdrachten `mc`, `zoek`, `tel`, `open`, `foto`, `koppel`, `kluis`. |
+| `js/quest.js` | Kern: router, opslag, intro, onderzoeker kiezen, 3D-kaart, stopscherm, kijk-rond, scanner, kluisje, finale, leerlingenpas, geluid en effecten. Ook de opdrachten `mc`, `zoek`, `tel`, `open`, `foto`, `koppel`, `kluis`. |
 | `js/games-a.js` | Mini-games `piano`, `lift`, `schuif`, `tegels`, `skelet`, `lab`, `teken`. |
 | `js/games-b.js` | Mini-games `scherm`, `automaat`, `getal`, `vang`, `stroom`, `typen`, `sorteer`, `woord`. |
 | `js/map3d.js`, `css/map3d.css` | De 3D-plattegrond: etages als platen met glazen buitenmuren; draaien, kantelen, schuiven en zoomen met vingers of muis. Gebruikt per etage `plan`, `p3` en `muur` uit `data/stops.js`; maken met `tools/maak-3d-kaart.py`. Zonder dit bestand valt de kaart terug op de oude gestapelde plaatjes. |
@@ -36,14 +36,21 @@ Digitale rondleiding voor de open dag (groep 7 en 8, iPads). Gewone HTML, CSS en
 }
 ```
 
+Optionele velden:
+
+- `uit: true`: de stop (of bonus-stop) doet niet mee. Hij staat niet op de kaart of 3D-kaart, telt niet mee in "plekken" en "spelletjes", heeft geen poster en geen nummer; de nummering van de rest loopt vanzelf door. De app filtert zulke stops bij het laden weg (`quest.js`), `tools/maak-qr.js` slaat ze over. Het id blijft bestaan, want de opslag gaat per id. Scant iemand toch de oude poster, dan staat er: "Deze plek doet dit jaar niet mee. Ga verder met je missie." Staan alle bonus-stops uit, dan verdwijnt alles van de geheime filmpjes uit de app (knoppen, pas, teller) en geeft `#/bonus` dezelfde melding. Weer aanzetten: haal `uit: true` weg en maak de posters opnieuw.
+- `vandaag: "..."`: één zin over wat er op de open dag in dit lokaal te doen is. Staat er iets, dan komt er een kaartje "Vandaag hier" boven de uitleg. Leeg of weg: niets te zien.
+
 Een filmpje toevoegen bij een stop zonder film: zet `media/<id>.mp4` (staand, 480 x 854) en `media/<id>.jpg` neer en vul `clip` en `poster` in.
 
 ## Volgorde en adressen
 
-- De volgorde van `stops` is de looproute. Het stopnummer is de plek in de lijst.
+- De volgorde van `stops` is de looproute. Het stopnummer op het scherm en op de poster is de plek in de lijst, zonder de stops die uit staan.
 - QR-poster: `basisUrl + "?qr=" + code`. Ook `#qr=CODE` en typen werken.
-- `?stop=N` en `#/stop/N` openen stop N. Andere schermen: `#/kaart`, `#/kluisje`, `#/finale`, `#/bonus`, `#/speelhal`.
+- `?stop=N` en `#/stop/N` openen de N-de stop in de lijst in `stops.js`. Stops die uit staan tellen mee, zodat oude links naar dezelfde plek blijven gaan (een stop die uit staat geeft een melding). `#/stop/<id>` (bijvoorbeeld `#/stop/s06`) werkt ook; de app gebruikt zelf die vorm. Andere schermen: `#/kaart`, `#/kluisje`, `#/finale`, `#/bonus`, `#/speelhal`.
 - Met `qrVerplicht: true` zijn film en uitleg altijd te zien, maar gaan de missies pas open na het scannen.
+- Scannen werkt met de gewone camera-app: de poster bevat de link `basisUrl?qr=CODE`. Heeft het kind nog geen onderzoeker gekozen, dan kiest het eerst een onderzoeker (en ziet de korte uitleg) en gaat daarna vanzelf naar de gescande plek.
+- Na het scannen toont de plek eerst het filmpje ("Bekijk eerst het filmpje"; een tik is nodig om film en stem te starten). Zijn film en stem allebei klaar, dan verschijnt onder de film een grote knop "Speel het spelletje" (eerste nog niet gespeelde spelletje). De spelletjes blijven ook gewoon los te kiezen. Is de stem langer dan de film, dan blijft het laatste beeld staan en loopt de stem met ondertitels door.
 
 ## Prijs en speelhal
 
@@ -53,10 +60,10 @@ Een filmpje toevoegen bij een stop zonder film: zet `media/<id>.mp4` (staand, 48
 
 ## Pijlen in de Radar
 
-- De Radar toont pijlen naar plekken op dezelfde etage, vanaf de laatst gescande poster. De iPad gebruikt het kompas.
+- De Radar toont pijlen naar plekken op dezelfde etage, vanaf de laatst gescande poster. Het apparaat gebruikt het kompas.
 - `kort` bij een stop: korte naam voor de pijl.
-- `hud: { draai, kijkhoek, assen }`: `draai` is de kompasrichting van "boven" op de plattegrond. Meten: open met `?ijk=1`, scan een poster, richt op een plek en tik op Instellen. Het getal wordt ook op die iPad bewaard (`vellesan-hud-draai`).
+- `hud: { draai, kijkhoek, assen }`: `draai` is de kompasrichting van "boven" op de plattegrond. Meten: open met `?ijk=1`, scan een poster, richt op een plek en tik op Instellen. Het getal wordt ook op dat apparaat bewaard (`vellesan-hud-draai`).
 
 ## Opslag
 
-Alleen op de iPad, in `localStorage` onder `vellesan-missie-v2`: agent (dier, kleur, verzonnen naam), gevonden codes, gedane opdrachten, sterren, laatst gescande stop, antwoorden op tel- en open vragen. Foto's blijven alleen in het geheugen. De oude sleutel `vellesan-rondleiding-v1` wordt niet gebruikt en niet gewist. "Opnieuw beginnen" op het startscherm wist alles voor een volgend kind.
+Alleen op het eigen apparaat, in `localStorage` onder `vellesan-missie-v2`: de onderzoeker (veldnaam `agent`; dier, kleur, verzonnen naam), gevonden codes, gedane opdrachten, sterren, laatst gescande stop, antwoorden op tel- en open vragen. Foto's blijven alleen in het geheugen. De oude sleutel `vellesan-rondleiding-v1` wordt niet gebruikt en niet gewist. "Opnieuw beginnen" op het startscherm wist alles voor een volgend kind.
