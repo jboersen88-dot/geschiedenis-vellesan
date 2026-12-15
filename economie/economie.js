@@ -82,10 +82,10 @@ var RIJK={"jaar-4/hoofdstuk-0-rekenvaardigheden":{map:"j4h0",soort:"reken",kop:[
   par:"Vier paragrafen over de overheid.",beeld:"Beelden: gemaakt voor deze site",reken:"Btw en consumentenprijs, procenten en het saldo van de begroting.",games:"Een snelle quiz, Swipe & Scoor en begrippen-memory.",
   kleur:{"6.1":["var(--coral)","var(--berry)"],"6.2":["#7fd4c9","var(--teal)"],"6.3":["#f2c46b","var(--ochre)"],"6.4":["#b9d6cb","var(--green)"]}},
   /* jaar 4 mavo (18 nov 2026): H1 t/m H3 en H5 t/m H8 in de opzet van jaar 2 H2; H4 volgt */
-  "jaar-4/hoofdstuk-1-verdien-je-genoeg":{map:"j4h1",kop:["Verdien je ","genoeg?"],hero:"inkomen",
-  alt:"Een stapel eurobiljetten van 20, 100 en 200 euro",
+  "jaar-4/hoofdstuk-1-verdien-je-genoeg":{map:"j4h1",foto:1,kop:["Verdien je ","genoeg?"],hero:"inkomen",
+  alt:"AI-illustratie: een jongvolwassene aan de keukentafel opent een envelop met een loonstrook en kijkt in de bank-app",
   intro:"Waar komt je inkomen vandaan, hoe is het verdeeld en wat kun je ervan kopen? Vier paragrafen over inkomen, welvaart en stijgende prijzen.",
-  par:"Vier paragrafen over je inkomen.",beeld:"Foto's: Unsplash (gratis licentie)",reken:"Procenten, indexcijfers, koopkracht, BBP per inwoner en de Lorenzcurve.",games:"Een snelle quiz, Swipe & Scoor en begrippen-memory.",
+  par:"Vier paragrafen over je inkomen.",beeld:"Beelden: AI-illustraties, gemaakt voor deze site",reken:"Procenten, indexcijfers, koopkracht, BBP per inwoner en de Lorenzcurve.",games:"Een snelle quiz, Swipe & Scoor en begrippen-memory.",
   kleur:{"1.1":["var(--coral)","var(--berry)"],"1.2":["#7fd4c9","var(--teal)"],"1.3":["#f2c46b","var(--ochre)"],"1.4":["#b9d6cb","var(--green)"]}},
   "jaar-4/hoofdstuk-2-geld-moet-rollen":{map:"j4h2",kop:["Geld moet ","rollen"],hero:"geld-h",kaart:{"2.1":"budget-k","2.2":"sparen-k","2.3":"lenen-k","2.4":"betalen-k"},
   alt:"Illustratie van een stapel munten en een euromunt",
@@ -155,7 +155,7 @@ var RIJK={"jaar-4/hoofdstuk-0-rekenvaardigheden":{map:"j4h0",soort:"reken",kop:[
   par:"Vier paragrafen over handel, de EU en welvaart in de wereld.",beeld:"Beelden: gemaakt voor deze site",reken:"De export- en importquote, het handelssaldo, invoerrechten en het inkomen per hoofd van de bevolking.",games:"Een snelle quiz, Swipe & Scoor en begrippen-memory.",
   kleur:{"8.1":["var(--coral)","var(--berry)"],"8.2":["#7fd4c9","var(--teal)"],"8.3":["#f2c46b","var(--ochre)"],"8.4":["#b9d6cb","var(--green)"]}}};
 /* SE-pagina's in de nieuwe opzet: de hoofdstukken van het SE (leren) en de oefenstof (oefenen) op één plek */
-var SE={"jaar-4/se-h1-h2-h8":{nr:1,noem:"H1 en H2",nrKort:"H1-2",naam:"Hoofdstuk 1 en 2",kort:"Inkomen en consumptie",kop:["SE: hoofdstuk 1 ","en 2"],hero:"j4h1/inkomen",
+var SE={"jaar-4/se-h1-h2-h8":{nr:1,noem:"H1 en H2",nrKort:"H1-2",naam:"Hoofdstuk 1 en 2",kort:"Inkomen en consumptie",kop:["SE: hoofdstuk 1 ","en 2"],hero:"j4h1/inkomen",foto:"j4h1/inkomen",
   intro:"Alles voor het eerste schoolexamen van dit jaar, over inkomen en consumptie: hoofdstuk 1 en 2. Leer eerst per hoofdstuk, oefen daarna en maak als laatste het oefen-SE.",
   delen:["jaar-4/hoofdstuk-1-verdien-je-genoeg","jaar-4/hoofdstuk-2-geld-moet-rollen"],
   toets:["se3/toets.html","Oefen-SE","Vier oefen-SE's over beide hoofdstukken, met klok. De site kijkt meteen na. Ook: een toets op maat met AI, en je eigen oefen-SE als meneer Boersen die voor je maakte."],
