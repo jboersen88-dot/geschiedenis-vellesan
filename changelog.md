@@ -13,6 +13,11 @@ Getest (Chromium met Playwright, 375 en 820 px, licht en donker): hoofdstuk 2 ja
 Niet getest: op een echte iPad in Safari.
 
 Controleren door de docent: haal `nu` weg bij SE 2 (in `economie.js`) na de SE-week, of zet het bij het volgende SE. Klopt het dat SE 2 in januari is?
+## 2026-12-15 · Economie 4 mavo H4 "Aan het werk": eigen fotobeelden uit Gemini
+
+Negen nieuwe AI-illustraties uit de Gemini-omgeving van de docent (Nano Banana 3), in de vaste promptstijl, in `economie/img/foto/j4h4/`: werk (hero: bouwvakker op een bouwplaats bij zonsopkomst), bescherming ("Arbeidscontract"), cao ("Cao" op de onderhandeltafel), baan (zelfstandige timmerman met een kantoor aan de overkant), vormen ("Eenmanszaak · Vof · Bv · Nv" op een whiteboard), sectoren (landbouw, fabriek en dorp in één beeld), arbeidsmarkt (banenmarkt onder "Vacatures"), zoeken (vacatures bekijken aan de keukentafel) en conjunctuur (stille winkelstraat, werknemer met een doos). Opschriften nagekeken op spelling.
+- `foto:1` in RIJK (`economie.js`): hoofdstukpagina, paragraafkaarten, lesstofbeelden en oefenomgeving tonen nu deze foto's; label "AI-illustraties". Oefentoets: hero `j4h4/werk`.
+- Getest op de hoofdstukpagina, paragraaf 4.4 en `j4h4/oefen.html`: alle beelden laden.
 
 ## 2026-12-15 · Missie Vellesan: verbeteringen uit de plugin-controle
 
