@@ -1,3 +1,13 @@
+## 2026-12-15 · Formulekaart: "Reken mee", het voorbeeld bouwt zich stap voor stap op
+
+Joost gaf een YouTube-filmpje over animeren met AI ("I Gave Claude 7 GitHub Repos", Cash Kali). Twee lessen daaruit toegepast:
+- **Rekenen dat zichzelf opbouwt** (het idee van Manim, de bibliotheek achter uitlegfilmpjes over wiskunde): op de formulekaart (hoofdstuk 0 rekenvaardigheden, jaar 3 mavo en jaar 4) heeft elk voorbeeld nu een knop **Reken mee**. Eerste tik: onder de formule verschijnt "= berekening", de getallen een voor een in koraal. Tweede tik: "= uitkomst" en de uitlegzin. Derde tik: opnieuw. Zo staat het er zoals de leerling het op papier moet schrijven. Op het digibord bepaalt de docent het tempo. Dit is leerstof (leeromgeving), geen oefening.
+- **Beweging met een naam**: nieuw document `docs/beweging.md` met de vaste bewegingen van de site. Nieuw werk kiest daaruit in plaats van zelf iets te verzinnen.
+- **Hoe**: `rMee` en `rMeeStap` in `economie.js` lezen het bestaande voorbeeld uit `data.json` ("situatie: berekening = uitkomst"); geen inhoud veranderd of toegevoegd. Alleen opacity en transform, uit bij `prefers-reduced-motion`. Schermlezer krijgt elke stap voorgelezen (aria-live). Versie `?v=20261215`. Geen opslagsleutels of deep links veranderd.
+
+Getest (Chromium): jaar 3 mavo op 820 px licht, jaar 4 op 375 px donker en 1280 px licht. Alle 26 voorbeelden worden goed gelezen; drie stappen werken; geen horizontaal scrollen; geen JS-fouten (alleen Drive-miniaturen laden niet in de testomgeving). De drie checks op 0. Niet getest op een echte iPad.
+Docent controleren: klopt het tempo op het digibord, en wil je "Reken mee" ook bij de rekenvoorbeelden in de hoofdstukken?
+
 ## 2026-12-15 · Poederrit: link om zonder vragen te snowboarden
 
 - **Wat**: de docent wil de game ook zonder vragen kunnen spelen. Met `?vragen=0` in het adres (bijvoorbeeld `snowboard/index.html?set=g1&vragen=0`) komen er deze keer geen vragen; de berghutten geven dan alleen energie. Leerlingen met de gewone link krijgen nog steeds na elke minuut vragen.

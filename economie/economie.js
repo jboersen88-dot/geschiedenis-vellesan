@@ -459,7 +459,7 @@ function rUrl(p,id){return "h.html?p="+encodeURIComponent(p.pad)+(id?"&par="+id:
 /* hoofdstuk 0 rekenvaardigheden: keuzehulp, formulekaart, instructiefilms en oefenstof (inhoud met de hand geschreven in j3h0/data.json) */
 function rekenen(p,j,n,c,D){
   var t=rKort(p),bn=jaarUrl(j,n),alle=[].concat.apply([],D.groepen.map(function(g){return g.f;})),F=function(id){return alle.filter(function(f){return f.id===id;})[0];},
-  kaart=function(f,i){return '<div class="rform io" id="f-'+f.id+'" style="--d:'+(i%4)+'"><div class="eyebrow">'+esc(f.naam)+'</div><div class="rform-f">'+esc(f.f)+'</div><p>'+esc(f.w)+'</p><p class="rform-vb"><b>Voorbeeld</b>'+esc(f.vb)+'</p></div>';},
+  kaart=function(f,i){return '<div class="rform io" id="f-'+f.id+'" style="--d:'+(i%4)+'"><div class="eyebrow">'+esc(f.naam)+'</div>'+rMee(f)+'</div>';},
   film=function(f){return '<div class="rfilm io"><div class="yt"><img src="https://drive.google.com/thumbnail?id='+esc(f.film)+'&sz=w1200" alt="" loading="lazy" onerror="this.remove()"><button data-film="'+esc(f.film)+'" aria-label="Speel film af: '+esc(f.t)+'"><span></span></button></div><div class="rfilm-tx"><div class="eyebrow">Instructiefilm</div><h3>'+esc(f.t)+'</h3><p>'+esc(f.d)+'</p></div></div>';},
   bestand=function(b,soort){return '<a class="file" href="'+rLink(b[1])+'" target="_blank" rel="noopener"><span class="ic '+(soort==="PPT"?"ppt":"doc")+'">'+soort+'</span><span>'+esc(b[0])+'<small>Opent in Google Drive</small></span></a>';};
   /* keuzehulp volgens het schema van de docent: eerst € of %, daarna stijging/daling */
@@ -479,12 +479,30 @@ function rekenen(p,j,n,c,D){
   +rGolf(" top")+rOefenstof(D,t)+rGolf("")
   +'<section class="rblk rend"><div class="wrap"><div class="eyebrow" style="color:var(--coral)">Formules in je hoofd?</div><h2>Door naar de hoofdstukken.</h2><p>Kom hier terug als je bij een hoofdstuk vastloopt met rekenen.</p><div class="rbtns"><a class="rbtn primary" href="'+jaarUrl(j,n)+'">Alle hoofdstukken <span class="arr">→</span></a><a class="rbtn ghost" href="index.html">Economie</a></div></div></section>'
   +rVoet(j.titel.toLowerCase()+" "+n.titel.toLowerCase(),c.beeld);
+  document.addEventListener("click",function(e){var b=e.target.closest("[data-mee]");if(b)rMeeStap(b.closest(".rform"));});
   $("rkies").addEventListener("click",function(e){var b=e.target.closest("[data-kies]");if(!b)return;var k=b.dataset.kies,box=$("rkies"),uit=box.querySelector(".rkies-uit");
     if(k==="opnieuw"){box.querySelectorAll(".rkies-stap").forEach(function(s){s.hidden=s.dataset.stap!=="1";});uit.hidden=true;return;}
     if(k==="2"){box.querySelector('[data-stap="1"]').hidden=true;box.querySelector('[data-stap="2"]').hidden=false;return;}
     var f=F(k);box.querySelectorAll(".rkies-stap").forEach(function(s){s.hidden=true;});uit.hidden=false;
     uit.innerHTML='<p class="rkies-v">Gebruik deze formule:</p><div class="rform-f">'+esc(f.f)+'</div><p>'+esc(f.w)+'</p><div class="rkies-k"><a href="#f-'+f.id+'">Bekijk het voorbeeld ↓</a><button data-kies="opnieuw">Opnieuw</button></div>';});}
 
+/* "Reken mee": het voorbeeld bij een formule bouwt zich stap voor stap op, zoals de leerling het op papier schrijft.
+   Stap 0 alleen de formule, stap 1 "= berekening" (de getallen verschijnen een voor een), stap 2 "= uitkomst". Eén tik is één stap.
+   Vb in data.json: "situatie: berekening = uitkomst. extra zin". Alleen opacity en transform. */
+function rMee(f){var m=/^(.*?\S):\s+(.*?)\s=\s(.*)$/.exec(f.vb||"");
+  if(!m)return '<div class="rform-f">'+esc(f.f)+'</div><p>'+esc(f.w)+'</p><p class="rform-vb"><b>Voorbeeld</b>'+esc(f.vb)+'</p>';
+  var sit=m[1],som=m[2],rest=m[3].replace(/\.$/,""),k=rest.search(/\.\s/),uit=k<0?rest:rest.slice(0,k),extra=k<0?"":rest.slice(k+2),n=0,
+  regel=som.split(/(\s*[()×:+−^]\s*)/).filter(function(x){return x!=="";}).map(function(x){var op=/^[\s()×:+−^]+$/.test(x);n++;
+    return '<span class="'+(op?"rmee-o":"rmee-g")+'" style="--n:'+n+'">'+esc(x)+'</span>';}).join("");
+  return '<div class="rform-f rmee" data-st="0" aria-hidden="true"><div>'+esc(f.f)+'</div><div class="rmee-r1"><span class="rmee-is">= </span>'+regel+'</div><div class="rmee-r2" style="--n:0">= '+esc(uit)+'</div></div>'
+    +'<p class="vh" aria-live="polite" data-mee-sr>Formule: '+esc(f.f)+'</p>'
+    +'<p>'+esc(f.w)+'</p><div class="rform-vb"><b>Voorbeeld</b><span>'+esc(sit)+'.</span>'
+    +(extra?'<span class="rmee-extra"> '+esc(extra)+'.</span>':'')
+    +'<button type="button" class="rmee-k" data-mee data-som="'+esc(som)+'" data-uit="'+esc(uit)+'" data-f="'+esc(f.f)+'">Reken mee <span aria-hidden="true">→</span></button></div>';}
+function rMeeStap(kaart){if(!kaart)return;var box=kaart.querySelector(".rmee"),b=kaart.querySelector("[data-mee]"),sr=kaart.querySelector("[data-mee-sr]"),
+  st=(+box.dataset.st+1)%3,lab=["Reken mee","Uitkomst","Opnieuw"];box.dataset.st=st;kaart.classList.toggle("mee-klaar",st===2);
+  b.innerHTML=lab[st]+(st===2?' <span aria-hidden="true">↺</span>':' <span aria-hidden="true">→</span>');
+  sr.textContent=st===0?"Formule: "+b.dataset.f:st===1?"Ingevuld: "+b.dataset.som:"Uitkomst: "+b.dataset.som+" = "+b.dataset.uit;}
 /* groene band met opgaven, nakijkbladen en oefentoetsen (D.extra) voor hoofdstukken zonder oefenomgeving */
 function rOefenstof(D,t){return '<section class="rblk rapp" id="oefenstof"><div class="wrap"><div class="rhead io"><div><div class="eyebrow">'+(D.pars?"Deel 2 · Oefenen":"Oefenstof")+'</div><h2>Oefen tot je het kunt.</h2></div><p>Opgaven, nakijkbladen en een oefentoets bij '+esc(t.toLowerCase())+'. Maak eerst de opgaven zonder hulp en kijk ze daarna zelf na.</p></div><div class="roef'+(D.extra.length===3?" n3":"")+'">'
     +D.extra.map(function(m,i){var M=D.mat[m];return '<div class="io rmat" style="--d:'+i+'"><b>'+(i+1)+'</b><h3>'+esc(M[0])+'</h3>'+(M[2]?'<p>'+esc(M[2])+'</p>':'')+'<div class="rmat-l">'+M[1].map(function(l){return '<a href="'+rLink(l[1])+'" target="_blank" rel="noopener">'+esc(l[0])+' ↗</a>';}).join("")+'</div></div>';}).join("")+'</div></div></section>';}
