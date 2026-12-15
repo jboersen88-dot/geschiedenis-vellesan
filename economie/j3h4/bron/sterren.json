@@ -1,0 +1,1899 @@
+{
+"1": [
+{
+"id": "zbasis-1-03",
+"ond": "zbasis",
+"s": 1,
+"soort": "mc",
+"v": "Wat staat er in een polis?",
+"o": [
+"De afspraken met de verzekeraar",
+"De prijzen van alle verzekeraars",
+"De schade van het afgelopen jaar",
+"De belasting die je terugkrijgt"
+],
+"j": 0,
+"u": "Wat is verzekerd, en wat zijn je rechten en plichten.",
+"h": "c2065b7c",
+"tk": 1
+},
+{
+"id": "zrisico-1-01",
+"ond": "zrisico",
+"s": 1,
+"soort": "mc",
+"v": "Waarvoor kun je je níét verzekeren?",
+"o": [
+"Schade die je met opzet maakt",
+"Schade door een brand",
+"Schade door een inbraak",
+"Schade door een ongeluk"
+],
+"j": 0,
+"u": "Verzekeren kan alleen voor een onzeker voorval.",
+"h": "ba978fd3",
+"tk": 1
+},
+{
+"id": "zkosten-1-03",
+"ond": "zkosten",
+"s": 1,
+"soort": "reken",
+"titel": "Een reisverzekering",
+"tekst": "Je sluit een reisverzekering af. De premie is €40,00. De poliskosten zijn €5,00. De assurantiebelasting is 21%.",
+"delen": [
+{
+"id": "a",
+"v": "Bereken de assurantiebelasting.",
+"velden": [
+{
+"type": "open",
+"p": 1,
+"label": "Berekening en antwoord: assurantiebelasting",
+"ph": "Schrijf je berekening en je antwoord",
+"v": "Je sluit een reisverzekering af. De premie is €40,00. De poliskosten zijn €5,00. De assurantiebelasting is 21%. Bereken de assurantiebelasting. Schrijf de berekening en het antwoord op.",
+"model": "(21 : 100) × (40 + 5) = €9,45",
+"g": [
+{
+"t": "het juiste antwoord: €9,45, met een berekening",
+"p": 1
+}
+],
+"h": [],
+"een": 1,
+"nr": "zkosten-1-03-1"
+}
+],
+"uitw": [
+"(21 : 100) × (40 + 5) = €9,45"
+]
+},
+{
+"id": "b",
+"v": "Bereken de verzekeringskosten.",
+"velden": [
+{
+"type": "open",
+"p": 1,
+"label": "Berekening en antwoord: verzekeringskosten",
+"ph": "Schrijf je berekening en je antwoord",
+"v": "Je sluit een reisverzekering af. De premie is €40,00. De poliskosten zijn €5,00. De assurantiebelasting is 21%. Bereken de verzekeringskosten. Schrijf de berekening en het antwoord op.",
+"model": "(premie + poliskosten) + assurantiebelasting = 45 + 9,45 = €54,45",
+"g": [
+{
+"t": "het juiste antwoord: €54,45, met een berekening",
+"p": 1
+}
+],
+"h": [],
+"een": 1,
+"nr": "zkosten-1-03-2"
+}
+],
+"uitw": [
+"(premie + poliskosten) + assurantiebelasting = 45 + 9,45 = €54,45"
+]
+}
+],
+"p": 2,
+"h": "53c918f8",
+"tk": 1
+},
+{
+"id": "zhuis-1-04",
+"ond": "zhuis",
+"s": 1,
+"soort": "indeel",
+"titel": "Inboedel of opstal?",
+"tekst": "",
+"delen": [
+{
+"id": "",
+"v": "Welke verzekering vergoedt de schade?",
+"velden": [
+{
+"type": "keuze",
+"opties": [
+"Inboedelverzekering",
+"Opstalverzekering"
+],
+"j": 0,
+"p": 1,
+"label": "Na een waterlek is je bank kapot."
+},
+{
+"type": "keuze",
+"opties": [
+"Inboedelverzekering",
+"Opstalverzekering"
+],
+"j": 1,
+"p": 1,
+"label": "Door een storm valt de schoorsteen van het huis om."
+},
+{
+"type": "keuze",
+"opties": [
+"Inboedelverzekering",
+"Opstalverzekering"
+],
+"j": 0,
+"p": 1,
+"label": "Door brand zijn je kleren en je bed verloren."
+},
+{
+"type": "keuze",
+"opties": [
+"Inboedelverzekering",
+"Opstalverzekering"
+],
+"j": 1,
+"p": 1,
+"label": "De bliksem slaat in en er zit een gat in de muur."
+},
+{
+"type": "keuze",
+"opties": [
+"Inboedelverzekering",
+"Opstalverzekering"
+],
+"j": 0,
+"p": 1,
+"label": "Je fiets wordt uit de schuur gestolen."
+},
+{
+"type": "keuze",
+"opties": [
+"Inboedelverzekering",
+"Opstalverzekering"
+],
+"j": 1,
+"p": 1,
+"label": "Bij een inbraak wordt de voordeur van je koophuis opengebroken."
+}
+],
+"uitw": [
+"Inboedel: de losse spullen in huis. Opstal: het huis zelf, zoals muren, dak en deuren."
+]
+}
+],
+"p": 6,
+"h": "c36487a4",
+"tk": 1
+},
+{
+"id": "zkans-1-02",
+"ond": "zkans",
+"s": 1,
+"soort": "reken",
+"titel": "Hoe groot is de kans?",
+"tekst": "Een verzekeraar heeft 4.000 klanten. Dit jaar hebben 60 klanten schade.",
+"delen": [
+{
+"id": "",
+"v": "Bereken de kans op schade.",
+"velden": [
+{
+"type": "open",
+"p": 1,
+"label": "Berekening en antwoord: kans op schade",
+"ph": "Schrijf je berekening en je antwoord",
+"v": "Een verzekeraar heeft 4.000 klanten. Dit jaar hebben 60 klanten schade. Bereken de kans op schade. Schrijf de berekening en het antwoord op.",
+"model": "(aantal schades : aantal verzekerden) × 100 = (60 : 4.000) × 100 = 1,5%",
+"g": [
+{
+"t": "het juiste antwoord: 1,5%, met een berekening",
+"p": 1
+}
+],
+"h": [],
+"een": 1,
+"nr": "zkans-1-02-1"
+}
+],
+"uitw": [
+"(aantal schades : aantal verzekerden) × 100 = (60 : 4.000) × 100 = 1,5%"
+]
+}
+],
+"p": 1,
+"h": "67175fb3",
+"tk": 1
+},
+{
+"id": "zonder-1-03",
+"ond": "zonder",
+"s": 1,
+"soort": "reken",
+"titel": "Te laag verzekerd",
+"tekst": "De inboedel van Sara is €45.000 waard. Ze is verzekerd voor €36.000. Door een lekkage is er €2.500 schade.",
+"delen": [
+{
+"id": "",
+"v": "Bereken hoeveel de verzekeraar uitkeert.",
+"velden": [
+{
+"type": "open",
+"p": 1,
+"label": "Berekening en antwoord: uitkering",
+"ph": "Schrijf je berekening en je antwoord",
+"v": "De inboedel van Sara is €45.000 waard. Ze is verzekerd voor €36.000. Door een lekkage is er €2.500 schade. Bereken hoeveel de verzekeraar uitkeert. Schrijf de berekening en het antwoord op.",
+"model": "(verzekerd bedrag : werkelijke waarde) × schade = (36.000 : 45.000) × 2.500 = €2.000,00",
+"g": [
+{
+"t": "het juiste antwoord: €2.000,00, met een berekening",
+"p": 1
+}
+],
+"h": [],
+"een": 1,
+"nr": "zonder-1-03-1"
+}
+],
+"uitw": [
+"(verzekerd bedrag : werkelijke waarde) × schade = (36.000 : 45.000) × 2.500 = €2.000,00"
+]
+}
+],
+"p": 1,
+"h": "19376b8a",
+"tk": 1
+},
+{
+"id": "zauto-1-03",
+"ond": "zauto",
+"s": 1,
+"soort": "mc",
+"v": "Wat vergoedt een cascoverzekering?",
+"o": [
+"Schade aan je eigen auto",
+"Schade aan de auto van een ander",
+"Schade aan je inboedel",
+"Schade aan je gezondheid"
+],
+"j": 0,
+"u": "Ook diefstal van je auto.",
+"h": "fb6d072d",
+"tk": 1
+},
+{
+"id": "zbonus-1-04",
+"ond": "zbonus",
+"s": 1,
+"soort": "reken",
+"titel": "Vier jaar schadevrij",
+"tekst": "De brutopremie van de autoverzekering van Ruben is €720,00 per jaar. Hij heeft 4 schadevrije jaren en krijgt daarom 40% korting.",
+"delen": [
+{
+"id": "a",
+"v": "Bereken de korting in euro's.",
+"velden": [
+{
+"type": "open",
+"p": 1,
+"label": "Berekening en antwoord: korting",
+"ph": "Schrijf je berekening en je antwoord",
+"v": "De brutopremie van de autoverzekering van Ruben is €720,00 per jaar. Hij heeft 4 schadevrije jaren en krijgt daarom 40% korting. Bereken de korting in euro's. Schrijf de berekening en het antwoord op.",
+"model": "(40 : 100) × 720 = €288,00",
+"g": [
+{
+"t": "het juiste antwoord: €288,00, met een berekening",
+"p": 1
+}
+],
+"h": [],
+"een": 1,
+"nr": "zbonus-1-04-1"
+}
+],
+"uitw": [
+"(40 : 100) × 720 = €288,00"
+]
+},
+{
+"id": "b",
+"v": "Bereken de nettopremie.",
+"velden": [
+{
+"type": "open",
+"p": 1,
+"label": "Berekening en antwoord: nettopremie",
+"ph": "Schrijf je berekening en je antwoord",
+"v": "De brutopremie van de autoverzekering van Ruben is €720,00 per jaar. Hij heeft 4 schadevrije jaren en krijgt daarom 40% korting. Bereken de nettopremie. Schrijf de berekening en het antwoord op.",
+"model": "brutopremie − korting = 720 − 288 = €432,00",
+"g": [
+{
+"t": "het juiste antwoord: €432,00, met een berekening",
+"p": 1
+}
+],
+"h": [],
+"een": 1,
+"nr": "zbonus-1-04-2"
+}
+],
+"uitw": [
+"brutopremie − korting = 720 − 288 = €432,00"
+]
+}
+],
+"p": 2,
+"h": "253c9b1d",
+"tk": 1
+},
+{
+"id": "zzorg-1-02",
+"ond": "zzorg",
+"s": 1,
+"soort": "mc",
+"v": "Wat zit in de basisverzekering?",
+"o": [
+"Het ziekenhuis",
+"De fysiotherapeut",
+"De tandarts",
+"De opticien"
+],
+"j": 0,
+"u": "Ook de huisarts en medicijnen.",
+"h": "a0482603",
+"tk": 1
+},
+{
+"id": "zsolid-1-01",
+"ond": "zsolid",
+"s": 1,
+"soort": "mc",
+"v": "Wat betekent solidariteit bij de zorgverzekering?",
+"o": [
+"Gezonde mensen betalen mee voor zieke mensen",
+"Zieke mensen betalen een veel hogere premie",
+"Jonge mensen hoeven geen premie te betalen",
+"Rijke mensen krijgen altijd de beste zorg"
+],
+"j": 0,
+"u": "Iedereen betaalt dezelfde basispremie.",
+"h": "d009c98f",
+"tk": 1
+},
+{
+"id": "zzkost-1-01",
+"ond": "zzkost",
+"s": 1,
+"soort": "reken",
+"titel": "Premie per jaar",
+"tekst": "Jamal betaalt €152,00 premie per maand voor zijn basisverzekering. Dit jaar heeft hij €120,00 eigen risico betaald.",
+"delen": [
+{
+"id": "a",
+"v": "Bereken de premie per jaar.",
+"velden": [
+{
+"type": "open",
+"p": 1,
+"label": "Berekening en antwoord: premie per jaar",
+"ph": "Schrijf je berekening en je antwoord",
+"v": "Jamal betaalt €152,00 premie per maand voor zijn basisverzekering. Dit jaar heeft hij €120,00 eigen risico betaald. Bereken de premie per jaar. Schrijf de berekening en het antwoord op.",
+"model": "152 × 12 = €1.824,00",
+"g": [
+{
+"t": "het juiste antwoord: €1.824,00, met een berekening",
+"p": 1
+}
+],
+"h": [],
+"een": 1,
+"nr": "zzkost-1-01-1"
+}
+],
+"uitw": [
+"152 × 12 = €1.824,00"
+]
+},
+{
+"id": "b",
+"v": "Bereken zijn zorgkosten dit jaar.",
+"velden": [
+{
+"type": "open",
+"p": 1,
+"label": "Berekening en antwoord: zorgkosten",
+"ph": "Schrijf je berekening en je antwoord",
+"v": "Jamal betaalt €152,00 premie per maand voor zijn basisverzekering. Dit jaar heeft hij €120,00 eigen risico betaald. Bereken zijn zorgkosten dit jaar. Schrijf de berekening en het antwoord op.",
+"model": "(maandpremie × 12) + betaald eigen risico = 1.824 + 120 = €1.944,00",
+"g": [
+{
+"t": "het juiste antwoord: €1.944,00, met een berekening",
+"p": 1
+}
+],
+"h": [],
+"een": 1,
+"nr": "zzkost-1-01-2"
+}
+],
+"uitw": [
+"(maandpremie × 12) + betaald eigen risico = 1.824 + 120 = €1.944,00"
+]
+}
+],
+"p": 2,
+"h": "f58a252b",
+"tk": 1
+}
+],
+"2": [
+{
+"id": "zbasis-2-03",
+"ond": "zbasis",
+"s": 2,
+"soort": "gf",
+"titel": "Goed of fout?",
+"tekst": "",
+"delen": [
+{
+"id": "",
+"v": "Goed of fout?",
+"velden": [
+{
+"type": "keuze",
+"opties": [
+"Goed",
+"Fout"
+],
+"j": 0,
+"p": 1,
+"label": "In de polis staan je rechten en plichten."
+},
+{
+"type": "keuze",
+"opties": [
+"Goed",
+"Fout"
+],
+"j": 1,
+"p": 1,
+"label": "De premie is het deel van de schade dat je zelf betaalt."
+},
+{
+"type": "keuze",
+"opties": [
+"Goed",
+"Fout"
+],
+"j": 0,
+"p": 1,
+"label": "Schade €250, eigen risico €100: de verzekeraar betaalt €150."
+}
+],
+"uitw": [
+"Het deel van de schade dat je zelf betaalt, is het eigen risico. De premie betaal je om verzekerd te zijn."
+]
+}
+],
+"p": 3,
+"h": "3101e7c1",
+"tk": 1
+},
+{
+"id": "zrisico-2-01",
+"ond": "zrisico",
+"s": 2,
+"soort": "mc",
+"v": "In een stad worden veel fietsen gestolen. Wat betekent dat voor de premie daar?",
+"o": [
+"De premie is hoger",
+"De premie is lager",
+"De premie is gelijk",
+"Er is geen premie"
+],
+"j": 0,
+"u": "Hoe groter de kans op schade, hoe hoger de premie.",
+"h": "33ccf0fe",
+"tk": 1
+},
+{
+"id": "zkosten-2-02",
+"ond": "zkosten",
+"s": 2,
+"soort": "reken",
+"titel": "Een fietsverzekering",
+"tekst": "Ayoub verzekert een fiets van €850. Hij woont in regio 2. In de tabel staat de premie per jaar. De poliskosten zijn eenmalig €4,00. De assurantiebelasting is 21%.",
+"delen": [
+{
+"id": "a",
+"v": "Bereken hoeveel premie Ayoub in 3 jaar betaalt.",
+"velden": [
+{
+"type": "open",
+"p": 1,
+"label": "Berekening en antwoord: premie in 3 jaar",
+"ph": "Schrijf je berekening en je antwoord",
+"v": "Ayoub verzekert een fiets van €850. Hij woont in regio 2. In de tabel staat de premie per jaar. De poliskosten zijn eenmalig €4,00. De assurantiebelasting is 21%. Bereken hoeveel premie Ayoub in 3 jaar betaalt. Schrijf de berekening en het antwoord op.",
+"model": "jaarpremie uit de tabel × aantal jaren = 58 × 3 = €174,00",
+"g": [
+{
+"t": "het juiste antwoord: €174,00, met een berekening",
+"p": 1
+}
+],
+"h": [],
+"een": 1,
+"nr": "zkosten-2-02-1"
+}
+],
+"uitw": [
+"jaarpremie uit de tabel × aantal jaren = 58 × 3 = €174,00"
+]
+},
+{
+"id": "b",
+"v": "Bereken de verzekeringskosten in het eerste jaar.",
+"velden": [
+{
+"type": "open",
+"p": 1,
+"label": "Berekening en antwoord: eerste jaar",
+"ph": "Schrijf je berekening en je antwoord",
+"v": "Ayoub verzekert een fiets van €850. Hij woont in regio 2. In de tabel staat de premie per jaar. De poliskosten zijn eenmalig €4,00. De assurantiebelasting is 21%. Bereken de verzekeringskosten in het eerste jaar. Schrijf de berekening en het antwoord op.",
+"model": "58 + 4 = 62. (21 : 100) × 62 = 13,02. 62 + 13,02 = €75,02",
+"g": [
+{
+"t": "het juiste antwoord: €75,02, met een berekening",
+"p": 1
+}
+],
+"h": [],
+"een": 1,
+"nr": "zkosten-2-02-2"
+}
+],
+"uitw": [
+"58 + 4 = 62. (21 : 100) × 62 = 13,02. 62 + 13,02 = €75,02"
+]
+}
+],
+"tabel": [
+[
+"Waarde van de fiets",
+"Regio 1",
+"Regio 2"
+],
+[
+"tot €500",
+"€28",
+"€36"
+],
+[
+"€500 tot €1.000",
+"€45",
+"€58"
+],
+[
+"€1.000 tot €1.500",
+"€62",
+"€80"
+]
+],
+"p": 2,
+"h": "b87d9351",
+"tk": 1
+},
+{
+"id": "zhuis-2-01",
+"ond": "zhuis",
+"s": 2,
+"soort": "mc",
+"v": "Welke verzekering sluit een huurder af voor zijn woning?",
+"o": [
+"Alleen een inboedelverzekering",
+"Alleen een opstalverzekering",
+"Alleen een cascoverzekering",
+"Alleen een WA-verzekering"
+],
+"j": 0,
+"u": "Het huis is van de verhuurder. Die verzekert de opstal.",
+"h": "145fbd38",
+"tk": 1
+},
+{
+"id": "zkans-2-01",
+"ond": "zkans",
+"s": 2,
+"soort": "reken",
+"titel": "Fietsen en huizen",
+"tekst": "Een verzekeraar heeft 18.000 klanten met een fietsverzekering. Er komen 540 claims binnen. Een huis is verzekerd voor €360.000; de premie van de opstalverzekering is 0,07% per jaar.",
+"delen": [
+{
+"id": "a",
+"v": "Bereken de kans op schade bij de fietsverzekering.",
+"velden": [
+{
+"type": "open",
+"p": 1,
+"label": "Berekening en antwoord: kans op schade",
+"ph": "Schrijf je berekening en je antwoord",
+"v": "Een verzekeraar heeft 18.000 klanten met een fietsverzekering. Er komen 540 claims binnen. Een huis is verzekerd voor €360.000; de premie van de opstalverzekering is 0,07% per jaar. Bereken de kans op schade bij de fietsverzekering. Schrijf de berekening en het antwoord op.",
+"model": "(540 : 18.000) × 100 = 3%",
+"g": [
+{
+"t": "het juiste antwoord: 3,0%, met een berekening",
+"p": 1
+}
+],
+"h": [],
+"een": 1,
+"nr": "zkans-2-01-1"
+}
+],
+"uitw": [
+"(540 : 18.000) × 100 = 3%"
+]
+},
+{
+"id": "b",
+"v": "Bereken de premie van de opstalverzekering per jaar.",
+"velden": [
+{
+"type": "open",
+"p": 1,
+"label": "Berekening en antwoord: premie opstal",
+"ph": "Schrijf je berekening en je antwoord",
+"v": "Een verzekeraar heeft 18.000 klanten met een fietsverzekering. Er komen 540 claims binnen. Een huis is verzekerd voor €360.000; de premie van de opstalverzekering is 0,07% per jaar. Bereken de premie van de opstalverzekering per jaar. Schrijf de berekening en het antwoord op.",
+"model": "(0,07 : 100) × 360.000 = €252,00",
+"g": [
+{
+"t": "het juiste antwoord: €252,00, met een berekening",
+"p": 1
+}
+],
+"h": [],
+"een": 1,
+"nr": "zkans-2-01-2"
+}
+],
+"uitw": [
+"(0,07 : 100) × 360.000 = €252,00"
+]
+}
+],
+"p": 2,
+"h": "f2df0c01",
+"tk": 1
+},
+{
+"id": "zonder-2-03",
+"ond": "zonder",
+"s": 2,
+"soort": "reken",
+"titel": "Inbraak bij familie Kok",
+"tekst": "De inboedel van familie Kok is €72.000 waard. De familie is verzekerd voor €54.000. Na een inbraak is er €8.400 schade.",
+"delen": [
+{
+"id": "a",
+"v": "Bereken voor welk bedrag de familie onderverzekerd is.",
+"velden": [
+{
+"type": "open",
+"p": 1,
+"label": "Berekening en antwoord: onderverzekerd",
+"ph": "Schrijf je berekening en je antwoord",
+"v": "De inboedel van familie Kok is €72.000 waard. De familie is verzekerd voor €54.000. Na een inbraak is er €8.400 schade. Bereken voor welk bedrag de familie onderverzekerd is. Schrijf de berekening en het antwoord op.",
+"model": "72.000 − 54.000 = €18.000,00",
+"g": [
+{
+"t": "het juiste antwoord: €18.000,00, met een berekening",
+"p": 1
+}
+],
+"h": [],
+"een": 1,
+"nr": "zonder-2-03-1"
+}
+],
+"uitw": [
+"72.000 − 54.000 = €18.000,00"
+]
+},
+{
+"id": "b",
+"v": "Bereken hoeveel de verzekeraar uitkeert.",
+"velden": [
+{
+"type": "open",
+"p": 1,
+"label": "Berekening en antwoord: uitkering",
+"ph": "Schrijf je berekening en je antwoord",
+"v": "De inboedel van familie Kok is €72.000 waard. De familie is verzekerd voor €54.000. Na een inbraak is er €8.400 schade. Bereken hoeveel de verzekeraar uitkeert. Schrijf de berekening en het antwoord op.",
+"model": "(54.000 : 72.000) × 8.400 = €6.300,00",
+"g": [
+{
+"t": "het juiste antwoord: €6.300,00, met een berekening",
+"p": 1
+}
+],
+"h": [],
+"een": 1,
+"nr": "zonder-2-03-2"
+}
+],
+"uitw": [
+"(54.000 : 72.000) × 8.400 = €6.300,00"
+]
+},
+{
+"id": "c",
+"v": "Bereken hoeveel de familie zelf betaalt.",
+"velden": [
+{
+"type": "open",
+"p": 1,
+"label": "Berekening en antwoord: zelf betalen",
+"ph": "Schrijf je berekening en je antwoord",
+"v": "De inboedel van familie Kok is €72.000 waard. De familie is verzekerd voor €54.000. Na een inbraak is er €8.400 schade. Bereken hoeveel de familie zelf betaalt. Schrijf de berekening en het antwoord op.",
+"model": "8.400 − 6.300 = €2.100,00",
+"g": [
+{
+"t": "het juiste antwoord: €2.100,00, met een berekening",
+"p": 1
+}
+],
+"h": [],
+"een": 1,
+"nr": "zonder-2-03-3"
+}
+],
+"uitw": [
+"8.400 − 6.300 = €2.100,00"
+]
+}
+],
+"p": 3,
+"h": "5df413ab",
+"tk": 1
+},
+{
+"id": "zauto-2-04",
+"ond": "zauto",
+"s": 2,
+"soort": "gf",
+"titel": "Goed of fout?",
+"tekst": "",
+"delen": [
+{
+"id": "",
+"v": "Goed of fout?",
+"velden": [
+{
+"type": "keuze",
+"opties": [
+"Goed",
+"Fout"
+],
+"j": 0,
+"p": 1,
+"label": "Allrisk is WA en casco samen."
+},
+{
+"type": "keuze",
+"opties": [
+"Goed",
+"Fout"
+],
+"j": 1,
+"p": 1,
+"label": "Een cascoverzekering is wettelijk verplicht."
+},
+{
+"type": "keuze",
+"opties": [
+"Goed",
+"Fout"
+],
+"j": 0,
+"p": 1,
+"label": "De premie van de casco hangt af van de cataloguswaarde."
+},
+{
+"type": "keuze",
+"opties": [
+"Goed",
+"Fout"
+],
+"j": 1,
+"p": 1,
+"label": "Met alleen WA krijg je schade aan je eigen auto vergoed."
+}
+],
+"uitw": [
+"Alleen de WA-verzekering is verplicht.",
+"WA vergoedt alleen schade aan anderen."
+]
+}
+],
+"p": 4,
+"h": "47ba39b4",
+"tk": 1
+},
+{
+"id": "zbonus-2-03",
+"ond": "zbonus",
+"s": 2,
+"soort": "reken",
+"titel": "De ladder van Bram",
+"tekst": "De brutopremie van Bram is €1.080,00 per jaar. Bram heeft 7 schadevrije jaren. Gebruik de tabel.",
+"delen": [
+{
+"id": "a",
+"v": "Bereken de nettopremie van Bram.",
+"velden": [
+{
+"type": "open",
+"p": 1,
+"label": "Berekening en antwoord: nettopremie",
+"ph": "Schrijf je berekening en je antwoord",
+"v": "De brutopremie van Bram is €1.080,00 per jaar. Bram heeft 7 schadevrije jaren. Gebruik de tabel. Bereken de nettopremie van Bram. Schrijf de berekening en het antwoord op.",
+"model": "Bij 7 jaar hoort 55% korting. 1.080 − (55 : 100) × 1.080 = 1.080 − 594 = €486,00",
+"g": [
+{
+"t": "het juiste antwoord: €486,00, met een berekening",
+"p": 1
+}
+],
+"h": [],
+"een": 1,
+"nr": "zbonus-2-03-1"
+}
+],
+"uitw": [
+"Bij 7 jaar hoort 55% korting. 1.080 − (55 : 100) × 1.080 = 1.080 − 594 = €486,00"
+]
+},
+{
+"id": "b",
+"v": "Bram rijdt nog een jaar zonder schade. Bereken zijn nieuwe nettopremie.",
+"velden": [
+{
+"type": "open",
+"p": 1,
+"label": "Berekening en antwoord: volgend jaar",
+"ph": "Schrijf je berekening en je antwoord",
+"v": "De brutopremie van Bram is €1.080,00 per jaar. Bram heeft 7 schadevrije jaren. Gebruik de tabel. Bram rijdt nog een jaar zonder schade. Bereken zijn nieuwe nettopremie. Schrijf de berekening en het antwoord op.",
+"model": "8 jaar: 60% korting. 1.080 − (60 : 100) × 1.080 = €432,00",
+"g": [
+{
+"t": "het juiste antwoord: €432,00, met een berekening",
+"p": 1
+}
+],
+"h": [],
+"een": 1,
+"nr": "zbonus-2-03-2"
+}
+],
+"uitw": [
+"8 jaar: 60% korting. 1.080 − (60 : 100) × 1.080 = €432,00"
+]
+}
+],
+"tabel": [
+[
+"Schadevrije jaren",
+"Korting op de brutopremie"
+],
+[
+"4",
+"40%"
+],
+[
+"5",
+"45%"
+],
+[
+"6",
+"50%"
+],
+[
+"7",
+"55%"
+],
+[
+"8",
+"60%"
+],
+[
+"9",
+"65%"
+]
+],
+"p": 2,
+"h": "0d11dfa2",
+"tk": 1
+},
+{
+"id": "zzorg-2-03",
+"ond": "zzorg",
+"s": 2,
+"soort": "gf",
+"titel": "Goed of fout?",
+"tekst": "",
+"delen": [
+{
+"id": "",
+"v": "Goed of fout?",
+"velden": [
+{
+"type": "keuze",
+"opties": [
+"Goed",
+"Fout"
+],
+"j": 0,
+"p": 1,
+"label": "Een aanvullende verzekering is niet verplicht."
+},
+{
+"type": "keuze",
+"opties": [
+"Goed",
+"Fout"
+],
+"j": 1,
+"p": 1,
+"label": "Voor de huisarts betaal je eigen risico."
+},
+{
+"type": "keuze",
+"opties": [
+"Goed",
+"Fout"
+],
+"j": 0,
+"p": 1,
+"label": "Door het eigen risico gaan mensen bewuster om met zorg."
+},
+{
+"type": "keuze",
+"opties": [
+"Goed",
+"Fout"
+],
+"j": 1,
+"p": 1,
+"label": "Iedereen in Nederland moet een aanvullende verzekering hebben."
+}
+],
+"uitw": [
+"Voor de huisarts geldt het eigen risico niet.",
+"Alleen de basisverzekering is verplicht."
+]
+}
+],
+"p": 4,
+"h": "ff196ed4",
+"tk": 1
+},
+{
+"id": "zsolid-2-01",
+"ond": "zsolid",
+"s": 2,
+"soort": "mc",
+"v": "Mag een verzekeraar iemand weigeren voor een aanvullende verzekering?",
+"o": [
+"Ja, dat mag",
+"Nee, nooit",
+"Alleen bij kinderen",
+"Alleen in januari"
+],
+"j": 0,
+"u": "De acceptatieplicht geldt alleen voor de basisverzekering.",
+"h": "e3eeb296",
+"tk": 1
+},
+{
+"id": "zzkost-2-01",
+"ond": "zzkost",
+"s": 2,
+"soort": "reken",
+"titel": "Een ziekenhuisbezoek",
+"tekst": "Eva betaalt €148,75 premie per maand. Haar eigen risico is €385,00 per jaar. Dit jaar heeft ze €260,00 ziekenhuiskosten.",
+"delen": [
+{
+"id": "a",
+"v": "Bereken de premie per jaar.",
+"velden": [
+{
+"type": "open",
+"p": 1,
+"label": "Berekening en antwoord: premie per jaar",
+"ph": "Schrijf je berekening en je antwoord",
+"v": "Eva betaalt €148,75 premie per maand. Haar eigen risico is €385,00 per jaar. Dit jaar heeft ze €260,00 ziekenhuiskosten. Bereken de premie per jaar. Schrijf de berekening en het antwoord op.",
+"model": "148,75 × 12 = €1.785,00",
+"g": [
+{
+"t": "het juiste antwoord: €1.785,00, met een berekening",
+"p": 1
+}
+],
+"h": [],
+"een": 1,
+"nr": "zzkost-2-01-1"
+}
+],
+"uitw": [
+"148,75 × 12 = €1.785,00"
+]
+},
+{
+"id": "b",
+"v": "Hoeveel eigen risico betaalt Eva dit jaar?",
+"velden": [
+{
+"type": "open",
+"p": 1,
+"label": "Berekening en antwoord: eigen risico",
+"ph": "Schrijf je berekening en je antwoord",
+"v": "Eva betaalt €148,75 premie per maand. Haar eigen risico is €385,00 per jaar. Dit jaar heeft ze €260,00 ziekenhuiskosten. Hoeveel eigen risico betaalt Eva dit jaar? Schrijf de berekening en het antwoord op.",
+"model": "De kosten (€260) zijn lager dan het eigen risico (€385): ze betaalt €260,00.",
+"g": [
+{
+"t": "het juiste antwoord: €260,00, met een berekening",
+"p": 1
+}
+],
+"h": [],
+"een": 1,
+"nr": "zzkost-2-01-2"
+}
+],
+"uitw": [
+"De kosten (€260) zijn lager dan het eigen risico (€385): ze betaalt €260,00."
+]
+},
+{
+"id": "c",
+"v": "Bereken haar zorgkosten dit jaar.",
+"velden": [
+{
+"type": "open",
+"p": 1,
+"label": "Berekening en antwoord: zorgkosten",
+"ph": "Schrijf je berekening en je antwoord",
+"v": "Eva betaalt €148,75 premie per maand. Haar eigen risico is €385,00 per jaar. Dit jaar heeft ze €260,00 ziekenhuiskosten. Bereken haar zorgkosten dit jaar. Schrijf de berekening en het antwoord op.",
+"model": "1.785 + 260 = €2.045,00",
+"g": [
+{
+"t": "het juiste antwoord: €2.045,00, met een berekening",
+"p": 1
+}
+],
+"h": [],
+"een": 1,
+"nr": "zzkost-2-01-3"
+}
+],
+"uitw": [
+"1.785 + 260 = €2.045,00"
+]
+}
+],
+"p": 3,
+"h": "76447b73",
+"tk": 1
+}
+],
+"3": [
+{
+"id": "zbasis-3-01",
+"ond": "zbasis",
+"s": 3,
+"soort": "uitleg",
+"titel": "Een eigen risico kiezen",
+"tekst": "",
+"delen": [
+{
+"id": "",
+"v": "Ilias kiest voor zijn inboedelverzekering een eigen risico van €250 in plaats van €0. Leg uit wat het voordeel en wat het nadeel hiervan is.",
+"velden": [
+{
+"type": "open",
+"p": 2,
+"label": "Uitleg",
+"ph": "Typ hier je antwoord",
+"model": "Voordeel: zijn premie wordt lager. Nadeel: bij schade betaalt hij zelf de eerste €250.",
+"g": [
+{
+"t": "voordeel: een lagere premie",
+"p": 1
+},
+{
+"t": "nadeel: bij schade betaalt hij zelf de eerste €250",
+"p": 1
+}
+],
+"v": "Ilias kiest voor zijn inboedelverzekering een eigen risico van €250 in plaats van €0. Leg uit wat het voordeel en wat het nadeel hiervan is.",
+"h": [],
+"nr": "zbasis-3-01-1"
+}
+],
+"uitw": [
+"Voordeel: zijn premie wordt lager. Nadeel: bij schade betaalt hij zelf de eerste €250."
+]
+}
+],
+"p": 2,
+"h": "09aec596",
+"tk": 1
+},
+{
+"id": "zrisico-3-01",
+"ond": "zrisico",
+"s": 3,
+"soort": "uitleg",
+"titel": "Botsing met een skateboard",
+"tekst": "",
+"delen": [
+{
+"id": "",
+"v": "Jens rijdt op zijn skateboard per ongeluk tegen de fiets van een voorbijganger. De fiets is kapot. Leg uit wie aansprakelijk is en welke verzekering de schade kan vergoeden.",
+"velden": [
+{
+"type": "open",
+"p": 2,
+"label": "Uitleg",
+"ph": "Typ hier je antwoord",
+"model": "Jens is aansprakelijk: hij heeft de schade veroorzaakt en is ervoor verantwoordelijk. De AVP vergoedt schade die je per ongeluk aan anderen toebrengt.",
+"g": [
+{
+"t": "Jens is aansprakelijk, want hij heeft de schade veroorzaakt",
+"p": 1
+},
+{
+"t": "de AVP vergoedt schade die je per ongeluk aan anderen toebrengt",
+"p": 1
+}
+],
+"v": "Jens rijdt op zijn skateboard per ongeluk tegen de fiets van een voorbijganger. De fiets is kapot. Leg uit wie aansprakelijk is en welke verzekering de schade kan vergoeden.",
+"h": [],
+"nr": "zrisico-3-01-1"
+}
+],
+"uitw": [
+"Jens is aansprakelijk: hij heeft de schade veroorzaakt en is ervoor verantwoordelijk. De AVP vergoedt schade die je per ongeluk aan anderen toebrengt."
+]
+}
+],
+"p": 2,
+"h": "a6cf962b",
+"tk": 1
+},
+{
+"id": "zkosten-3-01",
+"ond": "zkosten",
+"s": 3,
+"soort": "reken",
+"titel": "Een dierenverzekering",
+"tekst": "Fleur verzekert haar hond. De premie is €18,50 per maand. De poliskosten zijn eenmalig €7,50. De assurantiebelasting is 21%.",
+"delen": [
+{
+"id": "a",
+"v": "Bereken de premie per jaar.",
+"velden": [
+{
+"type": "open",
+"p": 1,
+"label": "Berekening en antwoord: premie per jaar",
+"ph": "Schrijf je berekening en je antwoord",
+"v": "Fleur verzekert haar hond. De premie is €18,50 per maand. De poliskosten zijn eenmalig €7,50. De assurantiebelasting is 21%. Bereken de premie per jaar. Schrijf de berekening en het antwoord op.",
+"model": "18,50 × 12 = €222,00",
+"g": [
+{
+"t": "het juiste antwoord: €222,00, met een berekening",
+"p": 1
+}
+],
+"h": [],
+"een": 1,
+"nr": "zkosten-3-01-1"
+}
+],
+"uitw": [
+"18,50 × 12 = €222,00"
+]
+},
+{
+"id": "b",
+"v": "Bereken de assurantiebelasting over het eerste jaar.",
+"velden": [
+{
+"type": "open",
+"p": 1,
+"label": "Berekening en antwoord: assurantiebelasting",
+"ph": "Schrijf je berekening en je antwoord",
+"v": "Fleur verzekert haar hond. De premie is €18,50 per maand. De poliskosten zijn eenmalig €7,50. De assurantiebelasting is 21%. Bereken de assurantiebelasting over het eerste jaar. Schrijf de berekening en het antwoord op.",
+"model": "(21 : 100) × (222 + 7,50) = €48,20",
+"g": [
+{
+"t": "het juiste antwoord: €48,20, met een berekening",
+"p": 1
+}
+],
+"h": [],
+"een": 1,
+"nr": "zkosten-3-01-2"
+}
+],
+"uitw": [
+"(21 : 100) × (222 + 7,50) = €48,20"
+]
+},
+{
+"id": "c",
+"v": "Bereken de verzekeringskosten in het eerste jaar.",
+"velden": [
+{
+"type": "open",
+"p": 1,
+"label": "Berekening en antwoord: eerste jaar",
+"ph": "Schrijf je berekening en je antwoord",
+"v": "Fleur verzekert haar hond. De premie is €18,50 per maand. De poliskosten zijn eenmalig €7,50. De assurantiebelasting is 21%. Bereken de verzekeringskosten in het eerste jaar. Schrijf de berekening en het antwoord op.",
+"model": "222 + 7,50 + 48,20 = €277,70",
+"g": [
+{
+"t": "het juiste antwoord: €277,70, met een berekening",
+"p": 1
+}
+],
+"h": [],
+"een": 1,
+"nr": "zkosten-3-01-3"
+}
+],
+"uitw": [
+"222 + 7,50 + 48,20 = €277,70"
+]
+},
+{
+"id": "d",
+"v": "Bereken de verzekeringskosten in het tweede jaar.",
+"velden": [
+{
+"type": "open",
+"p": 1,
+"label": "Berekening en antwoord: tweede jaar",
+"ph": "Schrijf je berekening en je antwoord",
+"v": "Fleur verzekert haar hond. De premie is €18,50 per maand. De poliskosten zijn eenmalig €7,50. De assurantiebelasting is 21%. Bereken de verzekeringskosten in het tweede jaar. Schrijf de berekening en het antwoord op.",
+"model": "Geen poliskosten meer. 222 + (21 : 100) × 222 = €268,62",
+"g": [
+{
+"t": "het juiste antwoord: €268,62, met een berekening",
+"p": 1
+}
+],
+"h": [],
+"een": 1,
+"nr": "zkosten-3-01-4"
+}
+],
+"uitw": [
+"Geen poliskosten meer. 222 + (21 : 100) × 222 = €268,62"
+]
+}
+],
+"p": 4,
+"h": "8d5c6222",
+"tk": 1
+},
+{
+"id": "zhuis-3-01",
+"ond": "zhuis",
+"s": 3,
+"soort": "uitleg",
+"titel": "Lager dan de verkoopprijs",
+"tekst": "",
+"delen": [
+{
+"id": "",
+"v": "Een huis wordt verkocht voor €400.000. Het is verzekerd voor een herbouwwaarde van €280.000. Leg uit waarom de herbouwwaarde lager is dan de verkoopprijs.",
+"velden": [
+{
+"type": "open",
+"p": 2,
+"label": "Uitleg",
+"ph": "Typ hier je antwoord",
+"model": "De herbouwwaarde is wat nodig is om het huis opnieuw te bouwen. De grond brandt niet af, dus die telt niet mee. In de verkoopprijs zit de grond wel, daarom is de herbouwwaarde lager.",
+"g": [
+{
+"t": "herbouwwaarde: wat nodig is om het huis opnieuw te bouwen",
+"p": 1
+},
+{
+"t": "de grond telt niet mee (die brandt niet af), maar zit wel in de verkoopprijs",
+"p": 1
+}
+],
+"v": "Een huis wordt verkocht voor €400.000. Het is verzekerd voor een herbouwwaarde van €280.000. Leg uit waarom de herbouwwaarde lager is dan de verkoopprijs.",
+"h": [],
+"nr": "zhuis-3-01-1"
+}
+],
+"uitw": [
+"De herbouwwaarde is wat nodig is om het huis opnieuw te bouwen. De grond brandt niet af, dus die telt niet mee. In de verkoopprijs zit de grond wel, daarom is de herbouwwaarde lager."
+]
+}
+],
+"p": 2,
+"h": "e27258ce",
+"tk": 1
+},
+{
+"id": "zkans-3-01",
+"ond": "zkans",
+"s": 3,
+"soort": "reken",
+"titel": "Wat moet de premie zijn?",
+"tekst": "Een verzekeraar heeft 25.000 klanten met een inboedelverzekering. In één jaar hebben 750 klanten schade. Een schade kost gemiddeld €1.200.",
+"delen": [
+{
+"id": "a",
+"v": "Bereken de kans op schade.",
+"velden": [
+{
+"type": "open",
+"p": 1,
+"label": "Berekening en antwoord: kans op schade",
+"ph": "Schrijf je berekening en je antwoord",
+"v": "Een verzekeraar heeft 25.000 klanten met een inboedelverzekering. In één jaar hebben 750 klanten schade. Een schade kost gemiddeld €1.200. Bereken de kans op schade. Schrijf de berekening en het antwoord op.",
+"model": "(750 : 25.000) × 100 = 3%",
+"g": [
+{
+"t": "het juiste antwoord: 3,0%, met een berekening",
+"p": 1
+}
+],
+"h": [],
+"een": 1,
+"nr": "zkans-3-01-1"
+}
+],
+"uitw": [
+"(750 : 25.000) × 100 = 3%"
+]
+},
+{
+"id": "b",
+"v": "Bereken hoeveel de verzekeraar in totaal aan schade betaalt.",
+"velden": [
+{
+"type": "open",
+"p": 1,
+"label": "Berekening en antwoord: totale schade",
+"ph": "Schrijf je berekening en je antwoord",
+"v": "Een verzekeraar heeft 25.000 klanten met een inboedelverzekering. In één jaar hebben 750 klanten schade. Een schade kost gemiddeld €1.200. Bereken hoeveel de verzekeraar in totaal aan schade betaalt. Schrijf de berekening en het antwoord op.",
+"model": "750 × 1.200 = €900.000,00",
+"g": [
+{
+"t": "het juiste antwoord: €900.000,00, met een berekening",
+"p": 1
+}
+],
+"h": [],
+"een": 1,
+"nr": "zkans-3-01-2"
+}
+],
+"uitw": [
+"750 × 1.200 = €900.000,00"
+]
+},
+{
+"id": "c",
+"v": "Bereken hoeveel premie elke klant minstens moet betalen om alle schade te betalen.",
+"velden": [
+{
+"type": "open",
+"p": 1,
+"label": "Berekening en antwoord: premie per klant",
+"ph": "Schrijf je berekening en je antwoord",
+"v": "Een verzekeraar heeft 25.000 klanten met een inboedelverzekering. In één jaar hebben 750 klanten schade. Een schade kost gemiddeld €1.200. Bereken hoeveel premie elke klant minstens moet betalen om alle schade te betalen. Schrijf de berekening en het antwoord op.",
+"model": "900.000 : 25.000 = €36,00",
+"g": [
+{
+"t": "het juiste antwoord: €36,00, met een berekening",
+"p": 1
+}
+],
+"h": [],
+"een": 1,
+"nr": "zkans-3-01-3"
+}
+],
+"uitw": [
+"900.000 : 25.000 = €36,00"
+]
+}
+],
+"p": 3,
+"h": "148528db",
+"tk": 1
+},
+{
+"id": "zonder-3-01",
+"ond": "zonder",
+"s": 3,
+"soort": "reken",
+"titel": "Ongemerkt onderverzekerd",
+"tekst": "Twee jaar geleden verzekerde Thomas zijn inboedel voor €50.000. Dat was toen ook de waarde. Zijn verzekering heeft geen indexering. Nu is zijn inboedel €62.500 waard. Door een waterlek is er €7.500 schade.",
+"delen": [
+{
+"id": "a",
+"v": "Bereken met hoeveel procent de waarde van zijn inboedel is gestegen.",
+"velden": [
+{
+"type": "open",
+"p": 1,
+"label": "Berekening en antwoord: stijging",
+"ph": "Schrijf je berekening en je antwoord",
+"v": "Twee jaar geleden verzekerde Thomas zijn inboedel voor €50.000. Dat was toen ook de waarde. Zijn verzekering heeft geen indexering. Nu is zijn inboedel €62.500 waard. Door een waterlek is er €7.500 schade. Bereken met hoeveel procent de waarde van zijn inboedel is gestegen. Schrijf de berekening en het antwoord op.",
+"model": "(62.500 − 50.000) : 50.000 × 100 = 25%",
+"g": [
+{
+"t": "het juiste antwoord: 25,0%, met een berekening",
+"p": 1
+}
+],
+"h": [],
+"een": 1,
+"nr": "zonder-3-01-1"
+}
+],
+"uitw": [
+"(62.500 − 50.000) : 50.000 × 100 = 25%"
+]
+},
+{
+"id": "b",
+"v": "Bereken hoeveel de verzekeraar uitkeert.",
+"velden": [
+{
+"type": "open",
+"p": 1,
+"label": "Berekening en antwoord: uitkering",
+"ph": "Schrijf je berekening en je antwoord",
+"v": "Twee jaar geleden verzekerde Thomas zijn inboedel voor €50.000. Dat was toen ook de waarde. Zijn verzekering heeft geen indexering. Nu is zijn inboedel €62.500 waard. Door een waterlek is er €7.500 schade. Bereken hoeveel de verzekeraar uitkeert. Schrijf de berekening en het antwoord op.",
+"model": "(50.000 : 62.500) × 7.500 = €6.000,00",
+"g": [
+{
+"t": "het juiste antwoord: €6.000,00, met een berekening",
+"p": 1
+}
+],
+"h": [],
+"een": 1,
+"nr": "zonder-3-01-2"
+}
+],
+"uitw": [
+"(50.000 : 62.500) × 7.500 = €6.000,00"
+]
+},
+{
+"id": "c",
+"v": "Bereken hoeveel Thomas zelf betaalt.",
+"velden": [
+{
+"type": "open",
+"p": 1,
+"label": "Berekening en antwoord: zelf betalen",
+"ph": "Schrijf je berekening en je antwoord",
+"v": "Twee jaar geleden verzekerde Thomas zijn inboedel voor €50.000. Dat was toen ook de waarde. Zijn verzekering heeft geen indexering. Nu is zijn inboedel €62.500 waard. Door een waterlek is er €7.500 schade. Bereken hoeveel Thomas zelf betaalt. Schrijf de berekening en het antwoord op.",
+"model": "7.500 − 6.000 = €1.500,00. Met indexering was het verzekerde bedrag meegestegen.",
+"g": [
+{
+"t": "het juiste antwoord: €1.500,00, met een berekening",
+"p": 1
+}
+],
+"h": [],
+"een": 1,
+"nr": "zonder-3-01-3"
+}
+],
+"uitw": [
+"7.500 − 6.000 = €1.500,00. Met indexering was het verzekerde bedrag meegestegen."
+]
+}
+],
+"p": 3,
+"h": "97743cec",
+"tk": 1
+},
+{
+"id": "zauto-3-01",
+"ond": "zauto",
+"s": 3,
+"soort": "uitleg",
+"titel": "WA of allrisk?",
+"tekst": "",
+"delen": [
+{
+"id": "",
+"v": "Noor koopt een oude tweedehands auto van €2.500. Ze twijfelt tussen alleen een WA-verzekering en een allriskverzekering. Leg uit wat het verschil is en welke keuze voor deze auto logisch is.",
+"velden": [
+{
+"type": "open",
+"p": 2,
+"label": "Uitleg",
+"ph": "Typ hier je antwoord",
+"model": "WA is verplicht en vergoedt alleen schade aan anderen. Allrisk is WA en casco samen: ook schade aan je eigen auto wordt vergoed, maar de premie is hoger. Voor een goedkope auto is alleen WA logisch: de schade aan de eigen auto kan nooit meer kosten dan de lage waarde van de auto.",
+"g": [
+{
+"t": "WA: alleen schade aan anderen; allrisk: ook schade aan je eigen auto (hogere premie)",
+"p": 1
+},
+{
+"t": "alleen WA is logisch, omdat de auto weinig waard is",
+"p": 1
+}
+],
+"v": "Noor koopt een oude tweedehands auto van €2.500. Ze twijfelt tussen alleen een WA-verzekering en een allriskverzekering. Leg uit wat het verschil is en welke keuze voor deze auto logisch is.",
+"h": [],
+"nr": "zauto-3-01-1"
+}
+],
+"uitw": [
+"WA is verplicht en vergoedt alleen schade aan anderen. Allrisk is WA en casco samen: ook schade aan je eigen auto wordt vergoed, maar de premie is hoger. Voor een goedkope auto is alleen WA logisch: de schade aan de eigen auto kan nooit meer kosten dan de lage waarde van de auto."
+]
+}
+],
+"p": 2,
+"h": "bfc5bcab",
+"tk": 1
+},
+{
+"id": "zbonus-3-01",
+"ond": "zbonus",
+"s": 3,
+"soort": "reken",
+"titel": "Claimen of niet?",
+"tekst": "De brutopremie van Yara is €840,00 per jaar. Ze heeft 6 schadevrije jaren. Ze maakt een deuk van €300,00 in een andere auto. Als ze die schade claimt, zakt ze naar 2 schadevrije jaren. Gebruik de tabel.",
+"delen": [
+{
+"id": "a",
+"v": "Bereken de nettopremie van Yara nu.",
+"velden": [
+{
+"type": "open",
+"p": 1,
+"label": "Berekening en antwoord: nu",
+"ph": "Schrijf je berekening en je antwoord",
+"v": "De brutopremie van Yara is €840,00 per jaar. Ze heeft 6 schadevrije jaren. Ze maakt een deuk van €300,00 in een andere auto. Als ze die schade claimt, zakt ze naar 2 schadevrije jaren. Gebruik de tabel. Bereken de nettopremie van Yara nu. Schrijf de berekening en het antwoord op.",
+"model": "6 jaar: 50% korting. 840 − 420 = €420,00",
+"g": [
+{
+"t": "het juiste antwoord: €420,00, met een berekening",
+"p": 1
+}
+],
+"h": [],
+"een": 1,
+"nr": "zbonus-3-01-1"
+}
+],
+"uitw": [
+"6 jaar: 50% korting. 840 − 420 = €420,00"
+]
+},
+{
+"id": "b",
+"v": "Bereken de nettopremie als ze de schade claimt.",
+"velden": [
+{
+"type": "open",
+"p": 1,
+"label": "Berekening en antwoord: na de claim",
+"ph": "Schrijf je berekening en je antwoord",
+"v": "De brutopremie van Yara is €840,00 per jaar. Ze heeft 6 schadevrije jaren. Ze maakt een deuk van €300,00 in een andere auto. Als ze die schade claimt, zakt ze naar 2 schadevrije jaren. Gebruik de tabel. Bereken de nettopremie als ze de schade claimt. Schrijf de berekening en het antwoord op.",
+"model": "2 jaar: 20% korting. 840 − (20 : 100) × 840 = 840 − 168 = €672,00",
+"g": [
+{
+"t": "het juiste antwoord: €672,00, met een berekening",
+"p": 1
+}
+],
+"h": [],
+"een": 1,
+"nr": "zbonus-3-01-2"
+}
+],
+"uitw": [
+"2 jaar: 20% korting. 840 − (20 : 100) × 840 = 840 − 168 = €672,00"
+]
+},
+{
+"id": "c",
+"v": "Bereken hoeveel premie ze door de claim het eerste jaar meer betaalt.",
+"velden": [
+{
+"type": "open",
+"p": 1,
+"label": "Berekening en antwoord: meer premie",
+"ph": "Schrijf je berekening en je antwoord",
+"v": "De brutopremie van Yara is €840,00 per jaar. Ze heeft 6 schadevrije jaren. Ze maakt een deuk van €300,00 in een andere auto. Als ze die schade claimt, zakt ze naar 2 schadevrije jaren. Gebruik de tabel. Bereken hoeveel premie ze door de claim het eerste jaar meer betaalt. Schrijf de berekening en het antwoord op.",
+"model": "672 − 420 = €252,00",
+"g": [
+{
+"t": "het juiste antwoord: €252,00, met een berekening",
+"p": 1
+}
+],
+"h": [],
+"een": 1,
+"nr": "zbonus-3-01-3"
+}
+],
+"uitw": [
+"672 − 420 = €252,00"
+]
+}
+],
+"tabel": [
+[
+"Schadevrije jaren",
+"Korting op de brutopremie"
+],
+[
+"1",
+"10%"
+],
+[
+"2",
+"20%"
+],
+[
+"3",
+"30%"
+],
+[
+"4",
+"40%"
+],
+[
+"5",
+"45%"
+],
+[
+"6",
+"50%"
+],
+[
+"7",
+"55%"
+]
+],
+"p": 3,
+"h": "5019ac17",
+"tk": 1
+},
+{
+"id": "zzorg-3-01",
+"ond": "zzorg",
+"s": 3,
+"soort": "uitleg",
+"titel": "Eigen risico",
+"tekst": "",
+"delen": [
+{
+"id": "",
+"v": "Leg uit waarom er een eigen risico is bij de zorgverzekering. Leg ook uit waarom het eigen risico niet geldt voor de huisarts.",
+"velden": [
+{
+"type": "open",
+"p": 2,
+"label": "Uitleg",
+"ph": "Typ hier je antwoord",
+"model": "Door het eigen risico betalen mensen zelf het eerste deel van hun zorgkosten. Zo gaan ze bewuster om met zorg. Voor de huisarts geldt het niet, zodat mensen met klachten gewoon naar de huisarts blijven gaan.",
+"g": [
+{
+"t": "mensen gaan bewuster om met zorg, omdat ze het eerste deel zelf betalen",
+"p": 1
+},
+{
+"t": "voor de huisarts niet, zodat mensen met klachten wel naar de huisarts gaan",
+"p": 1
+}
+],
+"v": "Leg uit waarom er een eigen risico is bij de zorgverzekering. Leg ook uit waarom het eigen risico niet geldt voor de huisarts.",
+"h": [],
+"nr": "zzorg-3-01-1"
+}
+],
+"uitw": [
+"Door het eigen risico betalen mensen zelf het eerste deel van hun zorgkosten. Zo gaan ze bewuster om met zorg. Voor de huisarts geldt het niet, zodat mensen met klachten gewoon naar de huisarts blijven gaan."
+]
+}
+],
+"p": 2,
+"h": "41bac2fa",
+"tk": 1
+},
+{
+"id": "zsolid-3-01",
+"ond": "zsolid",
+"s": 3,
+"soort": "uitleg",
+"titel": "Wel of niet weigeren",
+"tekst": "",
+"delen": [
+{
+"id": "",
+"v": "Een verzekeraar moet iemand met een ernstige ziekte aannemen voor de basisverzekering. Voor een aanvullende verzekering mag hij die persoon weigeren. Leg uit waarom dit verschil er is.",
+"velden": [
+{
+"type": "open",
+"p": 2,
+"label": "Uitleg",
+"ph": "Typ hier je antwoord",
+"model": "Voor de basisverzekering geldt de acceptatieplicht: iedereen moet verzekerd zijn, dus de verzekeraar moet iedereen aannemen. Een aanvullende verzekering is niet verplicht; daar geldt geen acceptatieplicht, dus de verzekeraar mag iemand weigeren.",
+"g": [
+{
+"t": "basisverzekering: verplicht, met acceptatieplicht: iedereen aannemen",
+"p": 1
+},
+{
+"t": "aanvullende verzekering: niet verplicht, geen acceptatieplicht, weigeren mag",
+"p": 1
+}
+],
+"v": "Een verzekeraar moet iemand met een ernstige ziekte aannemen voor de basisverzekering. Voor een aanvullende verzekering mag hij die persoon weigeren. Leg uit waarom dit verschil er is.",
+"h": [],
+"nr": "zsolid-3-01-1"
+}
+],
+"uitw": [
+"Voor de basisverzekering geldt de acceptatieplicht: iedereen moet verzekerd zijn, dus de verzekeraar moet iedereen aannemen. Een aanvullende verzekering is niet verplicht; daar geldt geen acceptatieplicht, dus de verzekeraar mag iemand weigeren."
+]
+}
+],
+"p": 2,
+"h": "48bb8e8d",
+"tk": 1
+},
+{
+"id": "zzkost-3-01",
+"ond": "zzkost",
+"s": 3,
+"soort": "reken",
+"titel": "Basis, aanvullend en toeslag",
+"tekst": "Meneer Smit betaalt €151,50 per maand voor de basisverzekering en €24,50 per maand voor een aanvullende verzekering. Hij krijgt €104,00 zorgtoeslag per maand. Zijn eigen risico is €385,00. Dit jaar heeft hij €1.450,00 ziekenhuiskosten en €90,00 huisartskosten.",
+"delen": [
+{
+"id": "a",
+"v": "Bereken de premie per jaar voor beide verzekeringen samen.",
+"velden": [
+{
+"type": "open",
+"p": 1,
+"label": "Berekening en antwoord: premie per jaar",
+"ph": "Schrijf je berekening en je antwoord",
+"v": "Meneer Smit betaalt €151,50 per maand voor de basisverzekering en €24,50 per maand voor een aanvullende verzekering. Hij krijgt €104,00 zorgtoeslag per maand. Zijn eigen risico is €385,00. Dit jaar heeft hij €1.450,00 ziekenhuiskosten en €90,00 huisartskosten. Bereken de premie per jaar voor beide verzekeringen samen. Schrijf de berekening en het antwoord op.",
+"model": "(151,50 + 24,50) × 12 = 176 × 12 = €2.112,00",
+"g": [
+{
+"t": "het juiste antwoord: €2.112,00, met een berekening",
+"p": 1
+}
+],
+"h": [],
+"een": 1,
+"nr": "zzkost-3-01-1"
+}
+],
+"uitw": [
+"(151,50 + 24,50) × 12 = 176 × 12 = €2.112,00"
+]
+},
+{
+"id": "b",
+"v": "Bereken hoeveel premie hij per jaar zelf betaalt na de zorgtoeslag.",
+"velden": [
+{
+"type": "open",
+"p": 1,
+"label": "Berekening en antwoord: zelf premie",
+"ph": "Schrijf je berekening en je antwoord",
+"v": "Meneer Smit betaalt €151,50 per maand voor de basisverzekering en €24,50 per maand voor een aanvullende verzekering. Hij krijgt €104,00 zorgtoeslag per maand. Zijn eigen risico is €385,00. Dit jaar heeft hij €1.450,00 ziekenhuiskosten en €90,00 huisartskosten. Bereken hoeveel premie hij per jaar zelf betaalt na de zorgtoeslag. Schrijf de berekening en het antwoord op.",
+"model": "(176 − 104) × 12 = 72 × 12 = €864,00",
+"g": [
+{
+"t": "het juiste antwoord: €864,00, met een berekening",
+"p": 1
+}
+],
+"h": [],
+"een": 1,
+"nr": "zzkost-3-01-2"
+}
+],
+"uitw": [
+"(176 − 104) × 12 = 72 × 12 = €864,00"
+]
+},
+{
+"id": "c",
+"v": "Hoeveel eigen risico betaalt hij dit jaar?",
+"velden": [
+{
+"type": "open",
+"p": 1,
+"label": "Berekening en antwoord: eigen risico",
+"ph": "Schrijf je berekening en je antwoord",
+"v": "Meneer Smit betaalt €151,50 per maand voor de basisverzekering en €24,50 per maand voor een aanvullende verzekering. Hij krijgt €104,00 zorgtoeslag per maand. Zijn eigen risico is €385,00. Dit jaar heeft hij €1.450,00 ziekenhuiskosten en €90,00 huisartskosten. Hoeveel eigen risico betaalt hij dit jaar? Schrijf de berekening en het antwoord op.",
+"model": "Voor de huisarts geldt het eigen risico niet. De ziekenhuiskosten (€1.450) zijn hoger dan €385, dus hij betaalt €385,00.",
+"g": [
+{
+"t": "het juiste antwoord: €385,00, met een berekening",
+"p": 1
+}
+],
+"h": [],
+"een": 1,
+"nr": "zzkost-3-01-3"
+}
+],
+"uitw": [
+"Voor de huisarts geldt het eigen risico niet. De ziekenhuiskosten (€1.450) zijn hoger dan €385, dus hij betaalt €385,00."
+]
+},
+{
+"id": "d",
+"v": "Bereken hoeveel hij dit jaar in totaal zelf betaalt aan premie en eigen risico.",
+"velden": [
+{
+"type": "open",
+"p": 1,
+"label": "Berekening en antwoord: totaal",
+"ph": "Schrijf je berekening en je antwoord",
+"v": "Meneer Smit betaalt €151,50 per maand voor de basisverzekering en €24,50 per maand voor een aanvullende verzekering. Hij krijgt €104,00 zorgtoeslag per maand. Zijn eigen risico is €385,00. Dit jaar heeft hij €1.450,00 ziekenhuiskosten en €90,00 huisartskosten. Bereken hoeveel hij dit jaar in totaal zelf betaalt aan premie en eigen risico. Schrijf de berekening en het antwoord op.",
+"model": "864 + 385 = €1.249,00",
+"g": [
+{
+"t": "het juiste antwoord: €1.249,00, met een berekening",
+"p": 1
+}
+],
+"h": [],
+"een": 1,
+"nr": "zzkost-3-01-4"
+}
+],
+"uitw": [
+"864 + 385 = €1.249,00"
+]
+}
+],
+"p": 4,
+"h": "471cebcd",
+"tk": 1
+}
+]
+}

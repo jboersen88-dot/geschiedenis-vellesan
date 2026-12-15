@@ -1,3 +1,13 @@
+## 2026-12-15 · 3 mavo H1, H2 en H4: vragenbank, toets op maat en oefentoetsen van 1, 2 en 3 sterren
+
+- **Vragenbanken** met bron `economie/<map>/bron/vragen.py` (via `bankhulp.py`): de quizvragen van de oefenomgeving plus nieuwe goed-of-fout-, indeel-, uitleg- en rekenopgaven, met andere situaties en getallen dan oefentoets A.
+  - **H1** `economie/j3h1/vragenbank.json`: 103 vragen, 15 onderwerpen die met "b" beginnen (behoeften, schaarste, welvaart, procenten en korting, beïnvloeding, marketingmix, reclame en merken, begroting, inkomen, uitgaven, week en maand, koopkracht, indexcijfers, procentuele verandering).
+  - **H2** `economie/j3h2/vragenbank.json`: 94 vragen, 14 onderwerpen die met "c" beginnen (consumentenorganisaties, keurmerken, prijs per 100 gram, garantie, wetten, bedenktijd, huren, huurtoeslag, een huis kopen, kosten koper en ozb, milieu, energielabel, maatschappelijke kosten, energie besparen).
+  - **H4** `economie/j3h4/vragenbank.json`: 77 vragen, 11 onderwerpen die met "z" beginnen (premie en polis, risico en AVP, verzekeringskosten, inboedel en opstal, kans op schade, onderverzekerd, WA en casco, bonus-malusladder, zorgverzekering, solidariteit, zorgkosten). De ladder is dezelfde voorbeeldladder als in `reken.js`.
+- **Sterrentoetsen** t2, t3 en t4 naast oefentoets A (H1: 28, 42 en 37 punten; H2: 22, 34 en 35 punten; H4: 19, 26 en 29 punten); toets op maat onder `toets.html#maat`; kaart in de oefenomgeving.
+- **Getest**: vragencheck, linkcheck en a11ycheck op 0; in de browser per hoofdstuk een sterrentoets ingeleverd met "Waar sta je?" (H1 3 sterren op 820 px donker, H2 1 ster op 375 px licht, H4 2 sterren op 820 px donker, met de tabellen van fietspremie en bonus-malusladder), en de toets op maat van H1 op 375 px. Nergens horizontaal scrollen.
+- **Niet getest**: het nakijken door de AI van de nieuwe uitleg- en rekenvragen.
+- **Docent controleren**: de nieuwe opgaven en modelantwoorden.
 ## 2026-12-15 · Economie 3 mavo H4 "Ben je verzekerd?": eigen fotobeelden uit Gemini
 
 Acht AI-illustraties (Nano Banana 3, vaste promptstijl) in `economie/img/foto/j3h4/`: verzekeren (hero: gezin onder één paraplu in de regen), polis (een "Polis" tekenen aan de keukentafel), inboedel (lekkage in de woonkamer), opstal (dakdekker herstelt stormschade), auto (twee bestuurders na een blikschade, zonder kentekens), ladder (schadevrij rijden over een dijk), zorg (verpleegkundige met een patiënt in een rolstoel) en samen (wachtkamer van de huisarts met mensen van alle leeftijden). Het eerste autobeeld had een spelfout in het opschrift; vervangen door een beeld zonder tekst. `foto:1` in RIJK; oefentoets-hero `j3h4/verzekeren`.

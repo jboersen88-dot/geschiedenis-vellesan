@@ -664,9 +664,1936 @@
      }
     ]
    }
+  ],
+  "mc_s1": [
+   {
+    "v": "Wat is een vergelijkend warenonderzoek?",
+    "o": [
+     "Een wet over veilige producten",
+     "Een test van verschillende merken",
+     "Een reclame voor het beste merk",
+     "Een controle van de belasting"
+    ],
+    "j": 1,
+    "u": "Je ziet welk merk het best is en welk merk de beste prijs heeft.",
+    "ond": "corg"
+   },
+   {
+    "v": "Welke wet stelt eisen aan levensmiddelen?",
+    "o": [
+     "De Wet koop op afstand",
+     "De Colportagewet",
+     "De Warenwet",
+     "De Wet productaansprakelijkheid"
+    ],
+    "j": 2,
+    "u": "Voedsel moet veilig zijn.",
+    "ond": "cwet"
+   },
+   {
+    "v": "Wie verhuurt sociale huurwoningen?",
+    "o": [
+     "Een woningcorporatie",
+     "Een notaris",
+     "Een makelaar",
+     "Het kadaster"
+    ],
+    "j": 0,
+    "u": "Corporaties bouwen en verhuren deze woningen.",
+    "ond": "chuur"
+   },
+   {
+    "v": "Waar wordt vastgelegd wie de eigenaar van een huis is?",
+    "o": [
+     "Bij de makelaar",
+     "Bij het kadaster",
+     "Bij de NVWA",
+     "Bij het Nibud"
+    ],
+    "j": 1,
+    "u": "De notaris schrijft de nieuwe eigenaar in.",
+    "ond": "ckoop"
+   },
+   {
+    "v": "Wat is consuminderen?",
+    "o": [
+     "Bewust minder kopen en gebruiken",
+     "Zo goedkoop mogelijk inkopen",
+     "Meer kopen dan je nodig hebt",
+     "Alleen bekende merken kopen"
+    ],
+    "j": 0,
+    "u": "Bijvoorbeeld iets laten repareren in plaats van nieuw kopen.",
+    "ond": "cmilieu"
+   },
+   {
+    "v": "Wie betaalt mee aan maatschappelijke kosten?",
+    "o": [
+     "Alleen de fabrikant",
+     "De hele samenleving",
+     "Alleen de consument",
+     "Alleen de winkel"
+    ],
+    "j": 1,
+    "u": "Maatschappelijke kosten: nadelen waar de hele samenleving last van heeft en aan meebetaalt.",
+    "ond": "cmaats"
+   }
+  ],
+  "rek_s1": [
+   {
+    "nr": 1,
+    "titel": "Goed of fout?",
+    "tekst": "",
+    "p": 3,
+    "delen": [
+     {
+      "id": "",
+      "v": "Goed of fout?",
+      "velden": [
+       {
+        "type": "keuze",
+        "opties": [
+         "Goed",
+         "Fout"
+        ],
+        "j": 0,
+        "p": 1,
+        "label": "Consumer power is de macht van consumenten die samenwerken."
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Goed",
+         "Fout"
+        ],
+        "j": 0,
+        "p": 1,
+        "label": "Een keurmerk is een logo op een product."
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Goed",
+         "Fout"
+        ],
+        "j": 1,
+        "p": 1,
+        "label": "Een keurmerk laat zien dat een product het goedkoopst is."
+       }
+      ],
+      "uitw": [
+       "Een keurmerk laat zien dat een product aan bepaalde eisen voldoet."
+      ]
+     }
+    ],
+    "ond": "cmacht"
+   },
+   {
+    "nr": 2,
+    "titel": "Pindakaas",
+    "tekst": "Een pot pindakaas van 350 gram kost €2,45.",
+    "p": 1,
+    "delen": [
+     {
+      "id": "",
+      "v": "Bereken de prijs per 100 gram.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: per 100 gram",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Een pot pindakaas van 350 gram kost €2,45. Bereken de prijs per 100 gram. Schrijf de berekening en het antwoord op.",
+        "model": "(prijs : aantal gram) × 100 = (2,45 : 350) × 100 = €0,70",
+        "g": [
+         {
+          "t": "het juiste antwoord: €0,70, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "ceenh-1-04-1"
+       }
+      ],
+      "uitw": [
+       "(prijs : aantal gram) × 100 = (2,45 : 350) × 100 = €0,70"
+      ]
+     }
+    ],
+    "ond": "ceenh"
+   },
+   {
+    "nr": 3,
+    "titel": "Goed of fout?",
+    "tekst": "",
+    "p": 3,
+    "delen": [
+     {
+      "id": "",
+      "v": "Goed of fout?",
+      "velden": [
+       {
+        "type": "keuze",
+        "opties": [
+         "Goed",
+         "Fout"
+        ],
+        "j": 1,
+        "p": 1,
+        "label": "Garantie geldt ook als je iets zelf kapotmaakt."
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Goed",
+         "Fout"
+        ],
+        "j": 0,
+        "p": 1,
+        "label": "Een wasmachine hoort jaren mee te gaan."
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Goed",
+         "Fout"
+        ],
+        "j": 0,
+        "p": 1,
+        "label": "Koop je iets van een particulier, dan gelden de consumentenwetten niet."
+       }
+      ],
+      "uitw": [
+       "Schade door je eigen schuld valt niet onder de garantie."
+      ]
+     }
+    ],
+    "ond": "cgar"
+   },
+   {
+    "nr": 4,
+    "titel": "Goed of fout?",
+    "tekst": "",
+    "p": 3,
+    "delen": [
+     {
+      "id": "",
+      "v": "Goed of fout?",
+      "velden": [
+       {
+        "type": "keuze",
+        "opties": [
+         "Goed",
+         "Fout"
+        ],
+        "j": 0,
+        "p": 1,
+        "label": "Koop je iets in een webshop, dan heb je 14 dagen bedenktijd."
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Goed",
+         "Fout"
+        ],
+        "j": 1,
+        "p": 1,
+        "label": "Bij verkoop aan de deur heb je geen bedenktijd."
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Goed",
+         "Fout"
+        ],
+        "j": 0,
+        "p": 1,
+        "label": "Voor een geboekte reis geldt de bedenktijd niet."
+       }
+      ],
+      "uitw": [
+       "Colportagewet: bij ongevraagde verkoop aan de deur heb je ook 14 dagen bedenktijd."
+      ]
+     }
+    ],
+    "ond": "cbedenk"
+   },
+   {
+    "nr": 5,
+    "titel": "De huur van Rik",
+    "tekst": "Rik huurt een sociale huurwoning voor €595,00 per maand. Hij krijgt €145,00 huurtoeslag.",
+    "p": 1,
+    "delen": [
+     {
+      "id": "",
+      "v": "Bereken hoeveel huur Rik zelf betaalt.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: zelf betalen",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Rik huurt een sociale huurwoning voor €595,00 per maand. Hij krijgt €145,00 huurtoeslag. Bereken hoeveel huur Rik zelf betaalt. Schrijf de berekening en het antwoord op.",
+        "model": "huur − huurtoeslag = 595 − 145 = €450,00",
+        "g": [
+         {
+          "t": "het juiste antwoord: €450,00, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "chuurt-1-04-1"
+       }
+      ],
+      "uitw": [
+       "huur − huurtoeslag = 595 − 145 = €450,00"
+      ]
+     }
+    ],
+    "ond": "chuurt"
+   },
+   {
+    "nr": 6,
+    "titel": "De makelaar",
+    "tekst": "Een huis wordt verkocht voor €350.000. De makelaar krijgt 1,2% van de verkoopprijs.",
+    "p": 1,
+    "delen": [
+     {
+      "id": "",
+      "v": "Bereken hoeveel de makelaar krijgt.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: makelaar",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Een huis wordt verkocht voor €350.000. De makelaar krijgt 1,2% van de verkoopprijs. Bereken hoeveel de makelaar krijgt. Schrijf de berekening en het antwoord op.",
+        "model": "(percentage : 100) × verkoopprijs = (1,2 : 100) × 350.000 = €4.200,00",
+        "g": [
+         {
+          "t": "het juiste antwoord: €4.200,00, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "ckk-1-03-1"
+       }
+      ],
+      "uitw": [
+       "(percentage : 100) × verkoopprijs = (1,2 : 100) × 350.000 = €4.200,00"
+      ]
+     }
+    ],
+    "ond": "ckk"
+   },
+   {
+    "nr": 7,
+    "titel": "Goed of fout?",
+    "tekst": "",
+    "p": 3,
+    "delen": [
+     {
+      "id": "",
+      "v": "Goed of fout?",
+      "velden": [
+       {
+        "type": "keuze",
+        "opties": [
+         "Goed",
+         "Fout"
+        ],
+        "j": 1,
+        "p": 1,
+        "label": "Een energielabel laat zien hoe lang je garantie hebt."
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Goed",
+         "Fout"
+        ],
+        "j": 0,
+        "p": 1,
+        "label": "Ook een woning heeft een energielabel."
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Goed",
+         "Fout"
+        ],
+        "j": 0,
+        "p": 1,
+        "label": "Subsidie is een bijdrage van de overheid."
+       }
+      ],
+      "uitw": [
+       "Een energielabel laat zien hoe zuinig iets is met energie."
+      ]
+     }
+    ],
+    "ond": "clabel"
+   },
+   {
+    "nr": 8,
+    "titel": "Een nieuwe koelkast",
+    "tekst": "Een oude koelkast verbruikt 380 kWh per jaar. Een nieuwe koelkast verbruikt 180 kWh per jaar. Stroom kost €0,25 per kWh.",
+    "p": 1,
+    "delen": [
+     {
+      "id": "",
+      "v": "Bereken hoeveel euro de nieuwe koelkast per jaar bespaart.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: besparing",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Een oude koelkast verbruikt 380 kWh per jaar. Een nieuwe koelkast verbruikt 180 kWh per jaar. Stroom kost €0,25 per kWh. Bereken hoeveel euro de nieuwe koelkast per jaar bespaart. Schrijf de berekening en het antwoord op.",
+        "model": "(verbruik oud − verbruik nieuw) × prijs per kWh = (380 − 180) × 0,25 = €50,00",
+        "g": [
+         {
+          "t": "het juiste antwoord: €50,00, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "cenergie-1-01-1"
+       }
+      ],
+      "uitw": [
+       "(verbruik oud − verbruik nieuw) × prijs per kWh = (380 − 180) × 0,25 = €50,00"
+      ]
+     }
+    ],
+    "ond": "cenergie"
+   }
+  ],
+  "mc_s2": [
+   {
+    "v": "Duizenden mensen roepen op social media op om een merk niet meer te kopen. Wat is dit?",
+    "o": [
+     "Colportage",
+     "Een geschil",
+     "Een keurmerk",
+     "Consumer power"
+    ],
+    "j": 3,
+    "u": "Consumenten oefenen samen druk uit.",
+    "ond": "cmacht"
+   },
+   {
+    "v": "Je koopt een tweedehands fiets van een buurman. Welke regel geldt?",
+    "o": [
+     "Je hebt 14 dagen bedenktijd",
+     "De consumentenwetten gelden niet",
+     "Je hebt altijd twee jaar garantie",
+     "De Warenwet beschermt je"
+    ],
+    "j": 1,
+    "u": "De wetten gelden bij een koop van een bedrijf, niet van een particulier.",
+    "ond": "cgar"
+   },
+   {
+    "v": "Voor welke aankoop via internet geldt de bedenktijd niet?",
+    "o": [
+     "Een winterjas",
+     "Een paar schoenen",
+     "Een nieuwe telefoon",
+     "Een geboekte reis"
+    ],
+    "j": 3,
+    "u": "Ook niet voor producten die snel bederven, zoals groente.",
+    "ond": "cbedenk"
+   },
+   {
+    "v": "Hoe wordt de huur van een sociale huurwoning bepaald?",
+    "o": [
+     "Door de makelaar",
+     "Met een veiling",
+     "Door de notaris",
+     "Met een puntensysteem"
+    ],
+    "j": 3,
+    "u": "Punten voor onder andere de oppervlakte en het energielabel.",
+    "ond": "chuur"
+   },
+   {
+    "v": "Wat is een doel om milieuschade tegen te gaan?",
+    "o": [
+     "Minder CO₂ uitstoten",
+     "Minder groene stroom",
+     "Meer aardolie gebruiken",
+     "Meer afval maken"
+    ],
+    "j": 0,
+    "u": "Zo gaat de aarde minder snel opwarmen.",
+    "ond": "cmilieu"
+   },
+   {
+    "v": "Wie heeft het energielabel verplicht gemaakt?",
+    "o": [
+     "De Geschillencommissie",
+     "De woningcorporaties",
+     "De Europese Unie",
+     "De Consumentenbond"
+    ],
+    "j": 2,
+    "u": "Het geldt in de hele EU.",
+    "ond": "clabel"
+   }
+  ],
+  "rek_s2": [
+   {
+    "nr": 1,
+    "titel": "Goed of fout?",
+    "tekst": "",
+    "p": 4,
+    "delen": [
+     {
+      "id": "",
+      "v": "Goed of fout?",
+      "velden": [
+       {
+        "type": "keuze",
+        "opties": [
+         "Goed",
+         "Fout"
+        ],
+        "j": 0,
+        "p": 1,
+        "label": "De Consumentenbond test producten."
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Goed",
+         "Fout"
+        ],
+        "j": 1,
+        "p": 1,
+        "label": "Bij vergelijkend warenonderzoek test je één merk heel uitgebreid."
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Goed",
+         "Fout"
+        ],
+        "j": 0,
+        "p": 1,
+        "label": "De beste koop heeft de beste verhouding tussen prijs en kwaliteit."
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Goed",
+         "Fout"
+        ],
+        "j": 0,
+        "p": 1,
+        "label": "Een consumentenorganisatie voert soms actie tegen een bedrijf."
+       }
+      ],
+      "uitw": [
+       "Bij vergelijkend warenonderzoek vergelijk je verschillende merken van hetzelfde product."
+      ]
+     }
+    ],
+    "ond": "corg"
+   },
+   {
+    "nr": 2,
+    "titel": "Muesli",
+    "tekst": "Een pak muesli van 500 gram kost €2,75. Een pak van 750 gram kost €3,90.",
+    "p": 3,
+    "delen": [
+     {
+      "id": "a",
+      "v": "Bereken de prijs per 100 gram van het pak van 500 gram.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: pak van 500 gram",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Een pak muesli van 500 gram kost €2,75. Een pak van 750 gram kost €3,90. Bereken de prijs per 100 gram van het pak van 500 gram. Schrijf de berekening en het antwoord op.",
+        "model": "(2,75 : 500) × 100 = €0,55",
+        "g": [
+         {
+          "t": "het juiste antwoord: €0,55, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "ceenh-2-02-1"
+       }
+      ],
+      "uitw": [
+       "(2,75 : 500) × 100 = €0,55"
+      ]
+     },
+     {
+      "id": "b",
+      "v": "Bereken de prijs per 100 gram van het pak van 750 gram.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: pak van 750 gram",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Een pak muesli van 500 gram kost €2,75. Een pak van 750 gram kost €3,90. Bereken de prijs per 100 gram van het pak van 750 gram. Schrijf de berekening en het antwoord op.",
+        "model": "(3,90 : 750) × 100 = €0,52",
+        "g": [
+         {
+          "t": "het juiste antwoord: €0,52, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "ceenh-2-02-2"
+       }
+      ],
+      "uitw": [
+       "(3,90 : 750) × 100 = €0,52"
+      ]
+     },
+     {
+      "id": "c",
+      "v": "Hoeveel euro is het goedkoopste pak per 100 gram goedkoper?",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: verschil",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Een pak muesli van 500 gram kost €2,75. Een pak van 750 gram kost €3,90. Hoeveel euro is het goedkoopste pak per 100 gram goedkoper? Schrijf de berekening en het antwoord op.",
+        "model": "0,55 − 0,52 = €0,03: het grote pak is goedkoper.",
+        "g": [
+         {
+          "t": "het juiste antwoord: €0,03, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "ceenh-2-02-3"
+       }
+      ],
+      "uitw": [
+       "0,55 − 0,52 = €0,03: het grote pak is goedkoper."
+      ]
+     }
+    ],
+    "ond": "ceenh"
+   },
+   {
+    "nr": 3,
+    "titel": "Goed of fout?",
+    "tekst": "",
+    "p": 4,
+    "delen": [
+     {
+      "id": "",
+      "v": "Goed of fout?",
+      "velden": [
+       {
+        "type": "keuze",
+        "opties": [
+         "Goed",
+         "Fout"
+        ],
+        "j": 0,
+        "p": 1,
+        "label": "De NVWA controleert ook het welzijn van dieren."
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Goed",
+         "Fout"
+        ],
+        "j": 1,
+        "p": 1,
+        "label": "Bij productaansprakelijkheid betaalt de winkel altijd de schade."
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Goed",
+         "Fout"
+        ],
+        "j": 0,
+        "p": 1,
+        "label": "Volgens de Warenwet moet op een pak melk staan tot wanneer het houdbaar is."
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Goed",
+         "Fout"
+        ],
+        "j": 1,
+        "p": 1,
+        "label": "Een consument moet zich niet houden aan een bindende uitspraak."
+       }
+      ],
+      "uitw": [
+       "Bij productaansprakelijkheid betaalt de fabrikant de schade door een fout in zijn product.",
+       "Een bindende uitspraak geldt voor beide partijen."
+      ]
+     }
+    ],
+    "ond": "cwet"
+   },
+   {
+    "nr": 4,
+    "titel": "Duurder huren",
+    "tekst": "De huur van een appartement in de vrije sector gaat van €1.150,00 naar €1.219,00 per maand.",
+    "p": 2,
+    "delen": [
+     {
+      "id": "a",
+      "v": "Bereken met hoeveel procent de huur stijgt.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: stijging",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "De huur van een appartement in de vrije sector gaat van €1.150,00 naar €1.219,00 per maand. Bereken met hoeveel procent de huur stijgt. Schrijf de berekening en het antwoord op.",
+        "model": "(nieuw − oud) : oud × 100 = (1.219 − 1.150) : 1.150 × 100 = 6%",
+        "g": [
+         {
+          "t": "het juiste antwoord: 6,0%, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "chuurt-2-02-1"
+       }
+      ],
+      "uitw": [
+       "(nieuw − oud) : oud × 100 = (1.219 − 1.150) : 1.150 × 100 = 6%"
+      ]
+     },
+     {
+      "id": "b",
+      "v": "Bereken hoeveel euro de huurder per jaar meer betaalt.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: per jaar meer",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "De huur van een appartement in de vrije sector gaat van €1.150,00 naar €1.219,00 per maand. Bereken hoeveel euro de huurder per jaar meer betaalt. Schrijf de berekening en het antwoord op.",
+        "model": "(1.219 − 1.150) × 12 = 69 × 12 = €828,00",
+        "g": [
+         {
+          "t": "het juiste antwoord: €828,00, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "chuurt-2-02-2"
+       }
+      ],
+      "uitw": [
+       "(1.219 − 1.150) × 12 = 69 × 12 = €828,00"
+      ]
+     }
+    ],
+    "ond": "chuurt"
+   },
+   {
+    "nr": 5,
+    "titel": "Wie doet wat?",
+    "tekst": "",
+    "p": 6,
+    "delen": [
+     {
+      "id": "",
+      "v": "Wie hoort erbij?",
+      "velden": [
+       {
+        "type": "keuze",
+        "opties": [
+         "Makelaar",
+         "Notaris",
+         "Kadaster"
+        ],
+        "j": 0,
+        "p": 1,
+        "label": "Onderhandelt over de prijs van het huis"
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Makelaar",
+         "Notaris",
+         "Kadaster"
+        ],
+        "j": 1,
+        "p": 1,
+        "label": "Maakt de akte waarmee het huis van eigenaar wisselt"
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Makelaar",
+         "Notaris",
+         "Kadaster"
+        ],
+        "j": 2,
+        "p": 1,
+        "label": "Houdt bij wie de eigenaar is van elk huis"
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Makelaar",
+         "Notaris",
+         "Kadaster"
+        ],
+        "j": 0,
+        "p": 1,
+        "label": "Krijgt een percentage van de verkoopprijs"
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Makelaar",
+         "Notaris",
+         "Kadaster"
+        ],
+        "j": 1,
+        "p": 1,
+        "label": "Koper en verkoper tekenen bij deze persoon de akte"
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Makelaar",
+         "Notaris",
+         "Kadaster"
+        ],
+        "j": 2,
+        "p": 1,
+        "label": "Hier staat na de verkoop de nieuwe eigenaar ingeschreven"
+       }
+      ],
+      "uitw": [
+       "Makelaar: helpt bij kopen of verkopen. Notaris: maakt de akte. Kadaster: het register van eigenaren."
+      ]
+     }
+    ],
+    "ond": "ckoop"
+   },
+   {
+    "nr": 6,
+    "titel": "Een appartement kopen",
+    "tekst": "Familie Bos koopt een appartement voor €312.500. De kosten koper zijn 5% van de koopprijs. De gemeente stelt de WOZ-waarde vast op €298.000 en rekent 0,1% ozb.",
+    "p": 3,
+    "delen": [
+     {
+      "id": "a",
+      "v": "Bereken de kosten koper.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: kosten koper",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Familie Bos koopt een appartement voor €312.500. De kosten koper zijn 5% van de koopprijs. De gemeente stelt de WOZ-waarde vast op €298.000 en rekent 0,1% ozb. Bereken de kosten koper. Schrijf de berekening en het antwoord op.",
+        "model": "(5 : 100) × 312.500 = €15.625,00",
+        "g": [
+         {
+          "t": "het juiste antwoord: €15.625,00, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "ckk-2-02-1"
+       }
+      ],
+      "uitw": [
+       "(5 : 100) × 312.500 = €15.625,00"
+      ]
+     },
+     {
+      "id": "b",
+      "v": "Bereken wat familie Bos in totaal betaalt voor het appartement.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: totaal",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Familie Bos koopt een appartement voor €312.500. De kosten koper zijn 5% van de koopprijs. De gemeente stelt de WOZ-waarde vast op €298.000 en rekent 0,1% ozb. Bereken wat familie Bos in totaal betaalt voor het appartement. Schrijf de berekening en het antwoord op.",
+        "model": "312.500 + 15.625 = €328.125,00",
+        "g": [
+         {
+          "t": "het juiste antwoord: €328.125,00, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "ckk-2-02-2"
+       }
+      ],
+      "uitw": [
+       "312.500 + 15.625 = €328.125,00"
+      ]
+     },
+     {
+      "id": "c",
+      "v": "Bereken de ozb per jaar.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: ozb",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Familie Bos koopt een appartement voor €312.500. De kosten koper zijn 5% van de koopprijs. De gemeente stelt de WOZ-waarde vast op €298.000 en rekent 0,1% ozb. Bereken de ozb per jaar. Schrijf de berekening en het antwoord op.",
+        "model": "(0,1 : 100) × 298.000 = €298,00",
+        "g": [
+         {
+          "t": "het juiste antwoord: €298,00, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "ckk-2-02-3"
+       }
+      ],
+      "uitw": [
+       "(0,1 : 100) × 298.000 = €298,00"
+      ]
+     }
+    ],
+    "ond": "ckk"
+   },
+   {
+    "nr": 7,
+    "titel": "Goed of fout?",
+    "tekst": "",
+    "p": 3,
+    "delen": [
+     {
+      "id": "",
+      "v": "Goed of fout?",
+      "velden": [
+       {
+        "type": "keuze",
+        "opties": [
+         "Goed",
+         "Fout"
+        ],
+        "j": 0,
+        "p": 1,
+        "label": "Het beschermen van de natuur kost de samenleving geld."
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Goed",
+         "Fout"
+        ],
+        "j": 1,
+        "p": 1,
+        "label": "Maatschappelijke kosten betaalt alleen de fabrikant die vervuilt."
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Goed",
+         "Fout"
+        ],
+        "j": 0,
+        "p": 1,
+        "label": "Vervuilde lucht door verkeer kan maatschappelijke kosten geven."
+       }
+      ],
+      "uitw": [
+       "De hele samenleving heeft er last van en betaalt mee."
+      ]
+     }
+    ],
+    "ond": "cmaats"
+   },
+   {
+    "nr": 8,
+    "titel": "De wasmachine",
+    "tekst": "Een oude wasmachine verbruikt 290 kWh per jaar. Een nieuwe verbruikt 160 kWh per jaar. Stroom kost €0,32 per kWh.",
+    "p": 3,
+    "delen": [
+     {
+      "id": "a",
+      "v": "Bereken hoeveel kWh de nieuwe wasmachine per jaar minder verbruikt.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: minder verbruik",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Een oude wasmachine verbruikt 290 kWh per jaar. Een nieuwe verbruikt 160 kWh per jaar. Stroom kost €0,32 per kWh. Bereken hoeveel kWh de nieuwe wasmachine per jaar minder verbruikt. Schrijf de berekening en het antwoord op.",
+        "model": "290 − 160 = 130 kWh",
+        "g": [
+         {
+          "t": "het juiste antwoord: 130 kWh, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "cenergie-2-01-1"
+       }
+      ],
+      "uitw": [
+       "290 − 160 = 130 kWh"
+      ]
+     },
+     {
+      "id": "b",
+      "v": "Bereken hoeveel euro je per jaar bespaart.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: besparing per jaar",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Een oude wasmachine verbruikt 290 kWh per jaar. Een nieuwe verbruikt 160 kWh per jaar. Stroom kost €0,32 per kWh. Bereken hoeveel euro je per jaar bespaart. Schrijf de berekening en het antwoord op.",
+        "model": "130 × 0,32 = €41,60",
+        "g": [
+         {
+          "t": "het juiste antwoord: €41,60, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "cenergie-2-01-2"
+       }
+      ],
+      "uitw": [
+       "130 × 0,32 = €41,60"
+      ]
+     },
+     {
+      "id": "c",
+      "v": "Bereken hoeveel euro je in 5 jaar bespaart.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: in 5 jaar",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Een oude wasmachine verbruikt 290 kWh per jaar. Een nieuwe verbruikt 160 kWh per jaar. Stroom kost €0,32 per kWh. Bereken hoeveel euro je in 5 jaar bespaart. Schrijf de berekening en het antwoord op.",
+        "model": "5 × 41,60 = €208,00",
+        "g": [
+         {
+          "t": "het juiste antwoord: €208,00, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "cenergie-2-01-3"
+       }
+      ],
+      "uitw": [
+       "5 × 41,60 = €208,00"
+      ]
+     }
+    ],
+    "ond": "cenergie"
+   }
+  ],
+  "mc_s3": [],
+  "rek_s3": [
+   {
+    "nr": 1,
+    "titel": "Drie stofzuigers",
+    "tekst": "De Consumentenbond test drie stofzuigers.",
+    "p": 2,
+    "delen": [
+     {
+      "id": "",
+      "v": "Leg uit welke stofzuiger 'beste uit de test' is en welke de 'beste koop'.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 2,
+        "label": "Uitleg",
+        "ph": "Typ hier je antwoord",
+        "model": "A is beste uit de test, want die heeft het hoogste cijfer: de hoogste kwaliteit. B is de beste koop: bijna even goed als A, maar veel goedkoper. C is wel goedkoper, maar de kwaliteit is veel lager.",
+        "g": [
+         {
+          "t": "A: beste uit de test, het hoogste cijfer (de hoogste kwaliteit)",
+          "p": 1
+         },
+         {
+          "t": "B: beste koop, de beste verhouding tussen prijs en kwaliteit",
+          "p": 1
+         }
+        ],
+        "v": "De Consumentenbond test drie stofzuigers: A krijgt een 8,6 en kost €329, B krijgt een 8,1 en kost €149, C krijgt een 6,2 en kost €99. Leg uit welke stofzuiger 'beste uit de test' is en welke de 'beste koop'.",
+        "h": [],
+        "nr": "corg-3-01-1"
+       }
+      ],
+      "uitw": [
+       "A: hoogste cijfer. B: goed cijfer voor een veel lagere prijs."
+      ]
+     }
+    ],
+    "ond": "corg",
+    "tabel": [
+     [
+      "Stofzuiger",
+      "Cijfer",
+      "Prijs"
+     ],
+     [
+      "A",
+      "8,6",
+      "€329"
+     ],
+     [
+      "B",
+      "8,1",
+      "€149"
+     ],
+     [
+      "C",
+      "6,2",
+      "€99"
+     ]
+    ]
+   },
+   {
+    "nr": 2,
+    "titel": "Samen sterk",
+    "tekst": "",
+    "p": 2,
+    "delen": [
+     {
+      "id": "",
+      "v": "Een kledingmerk laat kleding maken in fabrieken met slechte werkomstandigheden. Duizenden jongeren spreken op sociale media af dat ze het merk niet meer kopen. Leg uit hoe zij zo invloed hebben op het bedrijf.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 2,
+        "label": "Uitleg",
+        "ph": "Typ hier je antwoord",
+        "model": "Dit is consumer power: consumenten werken samen. Als veel mensen het merk niet meer kopen, verkoopt het bedrijf minder en verdient het minder. Om weer te verkopen, moet het bedrijf de werkomstandigheden verbeteren.",
+        "g": [
+         {
+          "t": "consumer power: consumenten werken samen",
+          "p": 1
+         },
+         {
+          "t": "het bedrijf verkoopt minder en moet daarom iets veranderen",
+          "p": 1
+         }
+        ],
+        "v": "Een kledingmerk laat kleding maken in fabrieken met slechte werkomstandigheden. Duizenden jongeren spreken op sociale media af dat ze het merk niet meer kopen. Leg uit hoe zij zo invloed hebben op het bedrijf.",
+        "h": [],
+        "nr": "cmacht-3-01-1"
+       }
+      ],
+      "uitw": [
+       "Dit is consumer power: consumenten werken samen. Als veel mensen het merk niet meer kopen, verkoopt het bedrijf minder en verdient het minder. Om weer te verkopen, moet het bedrijf de werkomstandigheden verbeteren."
+      ]
+     }
+    ],
+    "ond": "cmacht"
+   },
+   {
+    "nr": 3,
+    "titel": "Hagelslag",
+    "tekst": "De supermarkt verkoopt hagelslag in drie maten.",
+    "p": 4,
+    "delen": [
+     {
+      "id": "a",
+      "v": "Bereken de prijs per 100 gram van het pak van 400 gram.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: 400 gram",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "De supermarkt verkoopt hagelslag in drie maten. Bereken de prijs per 100 gram van het pak van 400 gram. Schrijf de berekening en het antwoord op.",
+        "model": "(1,96 : 400) × 100 = €0,49",
+        "g": [
+         {
+          "t": "het juiste antwoord: €0,49, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "ceenh-3-01-1"
+       }
+      ],
+      "uitw": [
+       "(1,96 : 400) × 100 = €0,49"
+      ]
+     },
+     {
+      "id": "b",
+      "v": "Bereken de prijs per 100 gram van het pak van 600 gram.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: 600 gram",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "De supermarkt verkoopt hagelslag in drie maten. Bereken de prijs per 100 gram van het pak van 600 gram. Schrijf de berekening en het antwoord op.",
+        "model": "(2,70 : 600) × 100 = €0,45",
+        "g": [
+         {
+          "t": "het juiste antwoord: €0,45, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "ceenh-3-01-2"
+       }
+      ],
+      "uitw": [
+       "(2,70 : 600) × 100 = €0,45"
+      ]
+     },
+     {
+      "id": "c",
+      "v": "Bereken de prijs per 100 gram van het pak van 1.000 gram.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: 1.000 gram",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "De supermarkt verkoopt hagelslag in drie maten. Bereken de prijs per 100 gram van het pak van 1.000 gram. Schrijf de berekening en het antwoord op.",
+        "model": "(4,80 : 1.000) × 100 = €0,48",
+        "g": [
+         {
+          "t": "het juiste antwoord: €0,48, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "ceenh-3-01-3"
+       }
+      ],
+      "uitw": [
+       "(4,80 : 1.000) × 100 = €0,48"
+      ]
+     },
+     {
+      "id": "d",
+      "v": "Je hebt 1.200 gram nodig en koopt twee pakken van 600 gram. Bereken hoeveel je betaalt.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: twee pakken",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "De supermarkt verkoopt hagelslag in drie maten. Je hebt 1.200 gram nodig en koopt twee pakken van 600 gram. Bereken hoeveel je betaalt. Schrijf de berekening en het antwoord op.",
+        "model": "2 × 2,70 = €5,40. Het grootste pak is hier niet het goedkoopst per 100 gram.",
+        "g": [
+         {
+          "t": "het juiste antwoord: €5,40, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "ceenh-3-01-4"
+       }
+      ],
+      "uitw": [
+       "2 × 2,70 = €5,40. Het grootste pak is hier niet het goedkoopst per 100 gram."
+      ]
+     }
+    ],
+    "ond": "ceenh",
+    "tabel": [
+     [
+      "Pak hagelslag",
+      "Prijs"
+     ],
+     [
+      "400 gram",
+      "€1,96"
+     ],
+     [
+      "600 gram",
+      "€2,70"
+     ],
+     [
+      "1.000 gram",
+      "€4,80"
+     ]
+    ]
+   },
+   {
+    "nr": 4,
+    "titel": "Een redelijke tijd",
+    "tekst": "",
+    "p": 2,
+    "delen": [
+     {
+      "id": "",
+      "v": "Lotte koopt in een winkel een wasmachine. Na anderhalf jaar gaat hij bij normaal gebruik kapot. De winkel zegt: 'U heeft hem al langer dan een jaar, dus pech gehad.' Leg uit of Lotte toch recht heeft op een oplossing.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 2,
+        "label": "Uitleg",
+        "ph": "Typ hier je antwoord",
+        "model": "Ja. Een deugdelijk product gaat bij normaal gebruik een redelijke tijd mee, en een wasmachine hoort jaren mee te gaan. Anderhalf jaar is te kort, dus de winkel moet het oplossen.",
+        "g": [
+         {
+          "t": "een deugdelijk product gaat bij normaal gebruik een redelijke tijd mee (een wasmachine jaren)",
+          "p": 1
+         },
+         {
+          "t": "anderhalf jaar is te kort: de winkel moet het oplossen",
+          "p": 1
+         }
+        ],
+        "v": "Lotte koopt in een winkel een wasmachine. Na anderhalf jaar gaat hij bij normaal gebruik kapot. De winkel zegt: 'U heeft hem al langer dan een jaar, dus pech gehad.' Leg uit of Lotte toch recht heeft op een oplossing.",
+        "h": [],
+        "nr": "cgar-3-01-1"
+       }
+      ],
+      "uitw": [
+       "Ja. Een deugdelijk product gaat bij normaal gebruik een redelijke tijd mee, en een wasmachine hoort jaren mee te gaan. Anderhalf jaar is te kort, dus de winkel moet het oplossen."
+      ]
+     }
+    ],
+    "ond": "cgar"
+   },
+   {
+    "nr": 5,
+    "titel": "De step van Daan",
+    "tekst": "",
+    "p": 2,
+    "delen": [
+     {
+      "id": "",
+      "v": "Het stuur van de nieuwe step van Daan breekt zomaar af. Daan valt en breekt zijn pols. Leg uit wie de schade moet betalen en welke wet dat regelt.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 2,
+        "label": "Uitleg",
+        "ph": "Typ hier je antwoord",
+        "model": "De fabrikant moet de schade betalen. Dat regelt de Wet productaansprakelijkheid: de fabrikant betaalt de schade die ontstaat door een fout in zijn product.",
+        "g": [
+         {
+          "t": "de fabrikant betaalt de schade",
+          "p": 1
+         },
+         {
+          "t": "de Wet productaansprakelijkheid: schade door een fout in het product",
+          "p": 1
+         }
+        ],
+        "v": "Het stuur van de nieuwe step van Daan breekt zomaar af. Daan valt en breekt zijn pols. Leg uit wie de schade moet betalen en welke wet dat regelt.",
+        "h": [],
+        "nr": "cwet-3-01-1"
+       }
+      ],
+      "uitw": [
+       "De fabrikant moet de schade betalen. Dat regelt de Wet productaansprakelijkheid: de fabrikant betaalt de schade die ontstaat door een fout in zijn product."
+      ]
+     }
+    ],
+    "ond": "cwet"
+   },
+   {
+    "nr": 6,
+    "titel": "Te laat?",
+    "tekst": "",
+    "p": 2,
+    "delen": [
+     {
+      "id": "",
+      "v": "Ayla bestelt op 3 mei een jurk in een webshop. Op 22 mei wil ze de jurk terugsturen, omdat ze hem toch niet mooi vindt. De webshop weigert. Leg uit of de webshop gelijk heeft.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 2,
+        "label": "Uitleg",
+        "ph": "Typ hier je antwoord",
+        "model": "De webshop heeft gelijk. Volgens de Wet koop op afstand mag je een aankoop via internet binnen 14 dagen ongedaan maken. Op 22 mei zijn er al 19 dagen voorbij, dus Ayla is te laat.",
+        "g": [
+         {
+          "t": "bij koop op afstand is de bedenktijd 14 dagen",
+          "p": 1
+         },
+         {
+          "t": "er zijn al 19 dagen voorbij, dus de webshop heeft gelijk",
+          "p": 1
+         }
+        ],
+        "v": "Ayla bestelt op 3 mei een jurk in een webshop. Op 22 mei wil ze de jurk terugsturen, omdat ze hem toch niet mooi vindt. De webshop weigert. Leg uit of de webshop gelijk heeft.",
+        "h": [],
+        "nr": "cbedenk-3-01-1"
+       }
+      ],
+      "uitw": [
+       "De webshop heeft gelijk. Volgens de Wet koop op afstand mag je een aankoop via internet binnen 14 dagen ongedaan maken. Op 22 mei zijn er al 19 dagen voorbij, dus Ayla is te laat."
+      ]
+     }
+    ],
+    "ond": "cbedenk"
+   },
+   {
+    "nr": 7,
+    "titel": "Joris zoekt een huis",
+    "tekst": "",
+    "p": 2,
+    "delen": [
+     {
+      "id": "",
+      "v": "Joris verdient veel en zoekt een huurhuis. Hij wil een sociale huurwoning, omdat de huur daar lager is. Leg uit waarom dat niet de bedoeling is en waar hij beter kan zoeken.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 2,
+        "label": "Uitleg",
+        "ph": "Typ hier je antwoord",
+        "model": "Sociale huurwoningen zijn bedoeld voor mensen met een lager inkomen; daarom is de huur lager. Joris verdient veel, dus hij kan beter in de vrije sector zoeken, bij een particuliere verhuurder.",
+        "g": [
+         {
+          "t": "sociale huurwoningen zijn voor mensen met een lager inkomen",
+          "p": 1
+         },
+         {
+          "t": "Joris kan beter in de vrije sector zoeken",
+          "p": 1
+         }
+        ],
+        "v": "Joris verdient veel en zoekt een huurhuis. Hij wil een sociale huurwoning, omdat de huur daar lager is. Leg uit waarom dat niet de bedoeling is en waar hij beter kan zoeken.",
+        "h": [],
+        "nr": "chuur-3-01-1"
+       }
+      ],
+      "uitw": [
+       "Sociale huurwoningen zijn bedoeld voor mensen met een lager inkomen; daarom is de huur lager. Joris verdient veel, dus hij kan beter in de vrije sector zoeken, bij een particuliere verhuurder."
+      ]
+     }
+    ],
+    "ond": "chuur"
+   },
+   {
+    "nr": 8,
+    "titel": "Wat betaalt Nadia zelf?",
+    "tekst": "Nadia betaalt €680,00 huur per maand en krijgt €205,00 huurtoeslag. Volgend jaar stijgt de huur met 5%. Haar huurtoeslag wordt dan €210,00.",
+    "p": 4,
+    "delen": [
+     {
+      "id": "a",
+      "v": "Bereken de huur van volgend jaar.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: nieuwe huur",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Nadia betaalt €680,00 huur per maand en krijgt €205,00 huurtoeslag. Volgend jaar stijgt de huur met 5%. Haar huurtoeslag wordt dan €210,00. Bereken de huur van volgend jaar. Schrijf de berekening en het antwoord op.",
+        "model": "680 + (5 : 100) × 680 = 680 + 34 = €714,00",
+        "g": [
+         {
+          "t": "het juiste antwoord: €714,00, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "chuurt-3-01-1"
+       }
+      ],
+      "uitw": [
+       "680 + (5 : 100) × 680 = 680 + 34 = €714,00"
+      ]
+     },
+     {
+      "id": "b",
+      "v": "Bereken wat Nadia nu zelf betaalt.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: zelf nu",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Nadia betaalt €680,00 huur per maand en krijgt €205,00 huurtoeslag. Volgend jaar stijgt de huur met 5%. Haar huurtoeslag wordt dan €210,00. Bereken wat Nadia nu zelf betaalt. Schrijf de berekening en het antwoord op.",
+        "model": "680 − 205 = €475,00",
+        "g": [
+         {
+          "t": "het juiste antwoord: €475,00, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "chuurt-3-01-2"
+       }
+      ],
+      "uitw": [
+       "680 − 205 = €475,00"
+      ]
+     },
+     {
+      "id": "c",
+      "v": "Bereken wat Nadia volgend jaar zelf betaalt.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: zelf volgend jaar",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Nadia betaalt €680,00 huur per maand en krijgt €205,00 huurtoeslag. Volgend jaar stijgt de huur met 5%. Haar huurtoeslag wordt dan €210,00. Bereken wat Nadia volgend jaar zelf betaalt. Schrijf de berekening en het antwoord op.",
+        "model": "714 − 210 = €504,00",
+        "g": [
+         {
+          "t": "het juiste antwoord: €504,00, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "chuurt-3-01-3"
+       }
+      ],
+      "uitw": [
+       "714 − 210 = €504,00"
+      ]
+     },
+     {
+      "id": "d",
+      "v": "Bereken met hoeveel procent het bedrag stijgt dat Nadia zelf betaalt. Rond af op één decimaal.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: stijging",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Nadia betaalt €680,00 huur per maand en krijgt €205,00 huurtoeslag. Volgend jaar stijgt de huur met 5%. Haar huurtoeslag wordt dan €210,00. Bereken met hoeveel procent het bedrag stijgt dat Nadia zelf betaalt. Rond af op één decimaal. Schrijf de berekening en het antwoord op.",
+        "model": "(504 − 475) : 475 × 100 = 6,1%. Dat is meer dan 5%.",
+        "g": [
+         {
+          "t": "het juiste antwoord: 6,1%, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "chuurt-3-01-4"
+       }
+      ],
+      "uitw": [
+       "(504 − 475) : 475 × 100 = 6,1%. Dat is meer dan 5%."
+      ]
+     }
+    ],
+    "ond": "chuurt"
+   },
+   {
+    "nr": 9,
+    "titel": "Geen hypotheek, geen huis",
+    "tekst": "",
+    "p": 2,
+    "delen": [
+     {
+      "id": "",
+      "v": "Sven en Mo tekenen een voorlopig koopcontract. Daarin staat dat de koop niet doorgaat als zij geen hypotheek krijgen. Leg uit hoe zo'n afspraak heet en waarom die handig is voor Sven en Mo.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 2,
+        "label": "Uitleg",
+        "ph": "Typ hier je antwoord",
+        "model": "Dit is een ontbindende voorwaarde: een afspraak waardoor de koop nog niet door hoeft te gaan. Krijgen ze geen hypotheek, dan kunnen ze het huis niet betalen. Door deze voorwaarde zitten ze dan niet aan de koop vast.",
+        "g": [
+         {
+          "t": "een ontbindende voorwaarde",
+          "p": 1
+         },
+         {
+          "t": "zonder hypotheek kunnen ze het huis niet betalen en zitten ze niet aan de koop vast",
+          "p": 1
+         }
+        ],
+        "v": "Sven en Mo tekenen een voorlopig koopcontract. Daarin staat dat de koop niet doorgaat als zij geen hypotheek krijgen. Leg uit hoe zo'n afspraak heet en waarom die handig is voor Sven en Mo.",
+        "h": [],
+        "nr": "ckoop-3-01-1"
+       }
+      ],
+      "uitw": [
+       "Dit is een ontbindende voorwaarde: een afspraak waardoor de koop nog niet door hoeft te gaan. Krijgen ze geen hypotheek, dan kunnen ze het huis niet betalen. Door deze voorwaarde zitten ze dan niet aan de koop vast."
+      ]
+     }
+    ],
+    "ond": "ckoop"
+   },
+   {
+    "nr": 10,
+    "titel": "Kopen en verkopen",
+    "tekst": "Een huis wordt verkocht voor €425.000. De makelaar van de verkoper krijgt 1,4% van de verkoopprijs. De kosten koper zijn 4,5% van de koopprijs. De WOZ-waarde is €410.000 en de ozb is 0,09%.",
+    "p": 4,
+    "delen": [
+     {
+      "id": "a",
+      "v": "Bereken hoeveel de makelaar krijgt.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: makelaar",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Een huis wordt verkocht voor €425.000. De makelaar van de verkoper krijgt 1,4% van de verkoopprijs. De kosten koper zijn 4,5% van de koopprijs. De WOZ-waarde is €410.000 en de ozb is 0,09%. Bereken hoeveel de makelaar krijgt. Schrijf de berekening en het antwoord op.",
+        "model": "(1,4 : 100) × 425.000 = €5.950,00",
+        "g": [
+         {
+          "t": "het juiste antwoord: €5.950,00, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "ckk-3-01-1"
+       }
+      ],
+      "uitw": [
+       "(1,4 : 100) × 425.000 = €5.950,00"
+      ]
+     },
+     {
+      "id": "b",
+      "v": "Bereken hoeveel de verkoper overhoudt na het betalen van de makelaar.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: verkoper houdt over",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Een huis wordt verkocht voor €425.000. De makelaar van de verkoper krijgt 1,4% van de verkoopprijs. De kosten koper zijn 4,5% van de koopprijs. De WOZ-waarde is €410.000 en de ozb is 0,09%. Bereken hoeveel de verkoper overhoudt na het betalen van de makelaar. Schrijf de berekening en het antwoord op.",
+        "model": "425.000 − 5.950 = €419.050,00",
+        "g": [
+         {
+          "t": "het juiste antwoord: €419.050,00, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "ckk-3-01-2"
+       }
+      ],
+      "uitw": [
+       "425.000 − 5.950 = €419.050,00"
+      ]
+     },
+     {
+      "id": "c",
+      "v": "Bereken wat de koper in totaal betaalt, met de kosten koper.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: koper betaalt",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Een huis wordt verkocht voor €425.000. De makelaar van de verkoper krijgt 1,4% van de verkoopprijs. De kosten koper zijn 4,5% van de koopprijs. De WOZ-waarde is €410.000 en de ozb is 0,09%. Bereken wat de koper in totaal betaalt, met de kosten koper. Schrijf de berekening en het antwoord op.",
+        "model": "(4,5 : 100) × 425.000 = 19.125. 425.000 + 19.125 = €444.125,00",
+        "g": [
+         {
+          "t": "het juiste antwoord: €444.125,00, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "ckk-3-01-3"
+       }
+      ],
+      "uitw": [
+       "(4,5 : 100) × 425.000 = 19.125. 425.000 + 19.125 = €444.125,00"
+      ]
+     },
+     {
+      "id": "d",
+      "v": "Bereken de ozb die de nieuwe eigenaar per jaar betaalt.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: ozb",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Een huis wordt verkocht voor €425.000. De makelaar van de verkoper krijgt 1,4% van de verkoopprijs. De kosten koper zijn 4,5% van de koopprijs. De WOZ-waarde is €410.000 en de ozb is 0,09%. Bereken de ozb die de nieuwe eigenaar per jaar betaalt. Schrijf de berekening en het antwoord op.",
+        "model": "(0,09 : 100) × 410.000 = €369,00",
+        "g": [
+         {
+          "t": "het juiste antwoord: €369,00, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "ckk-3-01-4"
+       }
+      ],
+      "uitw": [
+       "(0,09 : 100) × 410.000 = €369,00"
+      ]
+     }
+    ],
+    "ond": "ckk"
+   },
+   {
+    "nr": 11,
+    "titel": "Je ecologische voetafdruk",
+    "tekst": "",
+    "p": 2,
+    "delen": [
+     {
+      "id": "",
+      "v": "Leg uit wat een ecologische voetafdruk is. Geef ook twee manieren om je voetafdruk kleiner te maken.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 2,
+        "label": "Uitleg",
+        "ph": "Typ hier je antwoord",
+        "model": "De ecologische voetafdruk is de ruimte op aarde die nodig is voor alles wat jij gebruikt. Je maakt hem kleiner door bijvoorbeeld minder te vliegen en minder vlees te eten. Ook goed: consuminderen, zoals spullen laten repareren.",
+        "g": [
+         {
+          "t": "de ruimte op aarde die nodig is voor alles wat jij gebruikt",
+          "p": 1
+         },
+         {
+          "t": "twee juiste manieren, zoals minder vliegen en minder vlees eten",
+          "p": 1
+         }
+        ],
+        "v": "Leg uit wat een ecologische voetafdruk is. Geef ook twee manieren om je voetafdruk kleiner te maken.",
+        "h": [],
+        "nr": "cmilieu-3-01-1"
+       }
+      ],
+      "uitw": [
+       "De ecologische voetafdruk is de ruimte op aarde die nodig is voor alles wat jij gebruikt. Je maakt hem kleiner door bijvoorbeeld minder te vliegen en minder vlees te eten. Ook goed: consuminderen, zoals spullen laten repareren."
+      ]
+     }
+    ],
+    "ond": "cmilieu"
+   },
+   {
+    "nr": 12,
+    "titel": "Geld voor zonnepanelen",
+    "tekst": "",
+    "p": 2,
+    "delen": [
+     {
+      "id": "",
+      "v": "De overheid geeft geld aan mensen die zonnepanelen kopen. Leg uit hoe dit heet en waarom de overheid dat doet.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 2,
+        "label": "Uitleg",
+        "ph": "Typ hier je antwoord",
+        "model": "Dit is subsidie: zo stimuleert de overheid dat mensen zonnepanelen kopen. Zonnepanelen maken stroom zonder fossiele brandstoffen, dus er komt minder CO₂ vrij en er is minder milieuschade.",
+        "g": [
+         {
+          "t": "subsidie: de overheid stimuleert dat mensen zonnepanelen kopen",
+          "p": 1
+         },
+         {
+          "t": "minder fossiele brandstoffen en CO₂, dus minder milieuschade",
+          "p": 1
+         }
+        ],
+        "v": "De overheid geeft geld aan mensen die zonnepanelen kopen. Leg uit hoe dit heet en waarom de overheid dat doet.",
+        "h": [],
+        "nr": "clabel-3-01-1"
+       }
+      ],
+      "uitw": [
+       "Dit is subsidie: zo stimuleert de overheid dat mensen zonnepanelen kopen. Zonnepanelen maken stroom zonder fossiele brandstoffen, dus er komt minder CO₂ vrij en er is minder milieuschade."
+      ]
+     }
+    ],
+    "ond": "clabel"
+   },
+   {
+    "nr": 13,
+    "titel": "Vaker vliegen",
+    "tekst": "",
+    "p": 2,
+    "delen": [
+     {
+      "id": "",
+      "v": "Steeds meer mensen vliegen op vakantie. Leg uit dat dit maatschappelijke kosten kan geven. Geef een voorbeeld.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 2,
+        "label": "Uitleg",
+        "ph": "Typ hier je antwoord",
+        "model": "Door vliegen komt er meer CO₂ en vervuiling in de lucht. Daar heeft de hele samenleving last van en de samenleving betaalt mee, bijvoorbeeld aan het beschermen van de natuur.",
+        "g": [
+         {
+          "t": "vliegen geeft CO₂ en vervuiling: de hele samenleving heeft er last van",
+          "p": 1
+         },
+         {
+          "t": "de samenleving betaalt mee, met een juist voorbeeld",
+          "p": 1
+         }
+        ],
+        "v": "Steeds meer mensen vliegen op vakantie. Leg uit dat dit maatschappelijke kosten kan geven. Geef een voorbeeld.",
+        "h": [],
+        "nr": "cmaats-3-01-1"
+       }
+      ],
+      "uitw": [
+       "Door vliegen komt er meer CO₂ en vervuiling in de lucht. Daar heeft de hele samenleving last van en de samenleving betaalt mee, bijvoorbeeld aan het beschermen van de natuur."
+      ]
+     }
+    ],
+    "ond": "cmaats"
+   },
+   {
+    "nr": 14,
+    "titel": "Twee vriezers",
+    "tekst": "Vriezer A kost €399,00 en verbruikt 150 kWh per jaar. Vriezer B kost €299,00 en verbruikt 260 kWh per jaar. Stroom kost €0,30 per kWh.",
+    "p": 3,
+    "delen": [
+     {
+      "id": "a",
+      "v": "Bereken de stroomkosten per jaar van vriezer A.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: vriezer A",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Vriezer A kost €399,00 en verbruikt 150 kWh per jaar. Vriezer B kost €299,00 en verbruikt 260 kWh per jaar. Stroom kost €0,30 per kWh. Bereken de stroomkosten per jaar van vriezer A. Schrijf de berekening en het antwoord op.",
+        "model": "150 × 0,30 = €45,00",
+        "g": [
+         {
+          "t": "het juiste antwoord: €45,00, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "cenergie-3-01-1"
+       }
+      ],
+      "uitw": [
+       "150 × 0,30 = €45,00"
+      ]
+     },
+     {
+      "id": "b",
+      "v": "Bereken de stroomkosten per jaar van vriezer B.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: vriezer B",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Vriezer A kost €399,00 en verbruikt 150 kWh per jaar. Vriezer B kost €299,00 en verbruikt 260 kWh per jaar. Stroom kost €0,30 per kWh. Bereken de stroomkosten per jaar van vriezer B. Schrijf de berekening en het antwoord op.",
+        "model": "260 × 0,30 = €78,00",
+        "g": [
+         {
+          "t": "het juiste antwoord: €78,00, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "cenergie-3-01-2"
+       }
+      ],
+      "uitw": [
+       "260 × 0,30 = €78,00"
+      ]
+     },
+     {
+      "id": "c",
+      "v": "Na hoeveel jaar heeft vriezer A zijn hogere prijs terugverdiend? Rond af op één decimaal.",
+      "velden": [
+       {
+        "type": "num",
+        "ans": [
+         3.0
+        ],
+        "p": 1,
+        "eenh": "jaar",
+        "tol": 0.5,
+        "label": "Terugverdiend na"
+       }
+      ],
+      "uitw": [
+       "extra prijs: 399 − 299 = €100. Besparing per jaar: 78 − 45 = €33. 100 : 33 = 3,0 jaar"
+      ]
+     }
+    ],
+    "ond": "cenergie"
+   }
   ]
  },
  "toetsen": {
+  "t2": {
+   "n": 2,
+   "t": "1-ster oefentoets · Basis",
+   "sub": "1 ster · alle onderwerpen van hoofdstuk 2",
+   "ster": 1,
+   "min": 30,
+   "mc": "mc_s1",
+   "open": null,
+   "rek": "rek_s1"
+  },
+  "t3": {
+   "n": 3,
+   "t": "2-ster oefentoets · Toepassen",
+   "sub": "2 sterren · alle onderwerpen van hoofdstuk 2",
+   "ster": 2,
+   "min": 50,
+   "mc": "mc_s2",
+   "open": null,
+   "rek": "rek_s2"
+  },
+  "t4": {
+   "n": 4,
+   "t": "3-ster oefentoets · Uitdaging",
+   "sub": "3 sterren · alle onderwerpen van hoofdstuk 2",
+   "ster": 3,
+   "min": 70,
+   "mc": "mc_s3",
+   "open": null,
+   "rek": "rek_s3"
+  },
   "t1": {
    "n": 1,
    "t": "oefentoets A",
@@ -679,9 +2606,96 @@
  },
  "VERS": [
   {
+   "n": 2,
+   "min": 30,
+   "pts": 22
+  },
+  {
+   "n": 3,
+   "min": 50,
+   "pts": 34
+  },
+  {
+   "n": 4,
+   "min": 70,
+   "pts": 35
+  },
+  {
    "n": 1,
    "min": 50,
    "pts": 42
   }
- ]
+ ],
+ "onderwerpen": {
+  "corg": {
+   "t": "Consumentenorganisaties en tests",
+   "par": "2.1",
+   "tip": "Een consumentenorganisatie, zoals de Consumentenbond, komt op voor consumenten: producten testen en actievoeren. Vergelijkend warenonderzoek: verschillende merken van hetzelfde product testen. Beste uit de test: de hoogste kwaliteit. Beste koop: de beste verhouding tussen prijs en kwaliteit. Een bedrijf met een commercieel belang test niet altijd eerlijk."
+  },
+  "cmacht": {
+   "t": "Consumer power en keurmerken",
+   "par": "2.1",
+   "tip": "Consumer power: de macht van consumenten als zij samenwerken, bijvoorbeeld door samen een product niet meer te kopen. Keurmerk: een logo dat laat zien dat een product aan bepaalde eisen voldoet."
+  },
+  "ceenh": {
+   "t": "De prijs per 100 gram",
+   "par": "2.1",
+   "tip": "Prijs per 100 gram = (prijs : aantal gram) × 100. Zo kun je verpakkingen eerlijk vergelijken."
+  },
+  "cgar": {
+   "t": "Garantie en een deugdelijk product",
+   "par": "2.2",
+   "tip": "Garantie: gaat een product bij normaal gebruik te snel kapot, dan moet de verkoper het oplossen. Deugdelijk product: gaat bij normaal gebruik een redelijke tijd mee. Schade door je eigen schuld valt er niet onder. De consumentenwetten gelden als je iets van een bedrijf koopt, niet van een particulier."
+  },
+  "cwet": {
+   "t": "Wetten, toezicht en de Geschillencommissie",
+   "par": "2.2",
+   "tip": "Warenwet: producten moeten veilig zijn. NVWA: controleert voedsel, producten en dierenwelzijn. Wet productaansprakelijkheid: de fabrikant betaalt schade door een fout in zijn product. Geschillencommissie: beslist bij een ruzie tussen consument en bedrijf; de uitspraak is bindend. ACM: let erop dat bedrijven consumenten eerlijk behandelen."
+  },
+  "cbedenk": {
+   "t": "Bedenktijd",
+   "par": "2.2",
+   "tip": "Wet koop op afstand: koop je via internet of telefoon, dan mag je de koop binnen 14 dagen ongedaan maken. Colportagewet: bij ongevraagde verkoop aan de deur of op straat mag je de koop binnen 14 dagen terugdraaien. Voor een geboekte reis geldt de bedenktijd niet."
+  },
+  "chuur": {
+   "t": "Sociale huur en vrije sector",
+   "par": "2.3",
+   "tip": "Woningmarkt: de vraag naar en het aanbod van woningen. Sociale huurwoning: van een woningcorporatie, met een lagere huur, voor mensen met een lager inkomen. De huur hangt af van een puntensysteem. Vrije sector: huurwoningen van particuliere verhuurders; de huur is vaak hoger."
+  },
+  "chuurt": {
+   "t": "Huurtoeslag en huurstijging",
+   "par": "2.3",
+   "tip": "Huurtoeslag: een bijdrage van de overheid in de huur, voor mensen met een lager inkomen. Zelf betalen = huur − huurtoeslag. Stijging in procenten = (nieuw − oud) : oud × 100."
+  },
+  "ckoop": {
+   "t": "Een huis kopen",
+   "par": "2.3",
+   "tip": "Eerst bezichtigen, dan een bod uitbrengen. Zijn koper en verkoper het eens, dan tekenen zij het voorlopig koopcontract, vaak met ontbindende voorwaarden. De notaris maakt de akte. Het kadaster houdt bij wie de eigenaar is. De makelaar helpt bij het kopen of verkopen."
+  },
+  "ckk": {
+   "t": "Kosten koper, makelaar en ozb",
+   "par": "2.3",
+   "tip": "Kosten koper: kosten boven op de prijs van het huis, zoals overdrachtsbelasting en de notaris. Loon van de makelaar = (percentage : 100) × verkoopprijs. Ozb: belasting die de eigenaar aan de gemeente betaalt = (percentage : 100) × WOZ-waarde."
+  },
+  "cmilieu": {
+   "t": "Consuminderen en milieuschade",
+   "par": "2.4",
+   "tip": "Consuminderen: bewust minder kopen en gebruiken, zoals iets laten repareren. Milieuschade: vervuilde lucht, afval en het opraken van grondstoffen. Fossiele brandstoffen (aardolie, aardgas, steenkool) raken op en geven CO₂. Ecologische voetafdruk: de ruimte op aarde die nodig is voor alles wat jij gebruikt."
+  },
+  "clabel": {
+   "t": "Energielabel en subsidie",
+   "par": "2.4",
+   "tip": "Energielabel: laat zien hoe zuinig iets is met energie; verplicht in de hele EU, bijvoorbeeld op een koelkast, een auto of een woning. Subsidie: een bijdrage van de overheid om iets te stimuleren, zoals zonnepanelen."
+  },
+  "cmaats": {
+   "t": "Maatschappelijke kosten",
+   "par": "2.4",
+   "tip": "Maatschappelijke kosten: nadelen waar de hele samenleving last van heeft en aan meebetaalt, zoals het opruimen van afval en het beschermen van de natuur."
+  },
+  "cenergie": {
+   "t": "Besparen met een zuinig apparaat",
+   "par": "2.4",
+   "tip": "Besparing per jaar = (verbruik oud − verbruik nieuw) × prijs per kWh. Terugverdiend na: extra prijs : besparing per jaar."
+  }
+ }
 }

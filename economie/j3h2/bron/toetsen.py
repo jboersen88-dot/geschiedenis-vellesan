@@ -57,4 +57,7 @@ rek_a = [
    deel("d", "Leg uit wat maatschappelijke kosten zijn. Geef ook een voorbeeld.", [open_("6d", "Leg uit wat maatschappelijke kosten zijn. Geef ook een voorbeeld.", "Maatschappelijke kosten", "Maatschappelijke kosten zijn nadelen waar de hele samenleving last van heeft en aan meebetaalt. Bijvoorbeeld de kosten van het opruimen van afval of het beschermen van de natuur.", ["nadelen of kosten voor de hele samenleving", "een goed voorbeeld (afval opruimen, natuur beschermen, vervuiling herstellen)"])], "Nadelen voor de hele samenleving, zoals de kosten van afval opruimen."),
   ], tekst="Een oude droger verbruikt 420 kWh per jaar. Een nieuwe droger met een beter energielabel verbruikt 250 kWh per jaar. Stroom kost €0,30 per kWh."),
 ]
-schrijf(__file__, dict(mc_a=mc_a, rek_a=rek_a), dict(t1=dict(n=1, t="oefentoets A", sub="Hoofdstuk 2", min=50, mc="mc_a", open=None, rek="rek_a")))
+# 15 dec 2026: daarnaast de oefentoetsen van 1, 2 en 3 sterren uit de vragenbank (bron/sterren.json, gemaakt door vragen.py)
+BLOK, TOETSEN = dict(mc_a=mc_a, rek_a=rek_a), dict(t1=dict(n=1, t="oefentoets A", sub="Hoofdstuk 2", min=50, mc="mc_a", open=None, rek="rek_a"))
+OND = sterren(__file__, BLOK, TOETSEN, 'hoofdstuk 2')
+schrijf_met_onderwerpen(__file__, BLOK, TOETSEN, OND, eerst=['t2', 't3', 't4', 't1'])
