@@ -572,9 +572,1213 @@
      }
     ]
    }
+  ],
+  "mc_s1": [
+   {
+    "v": "Wat doet een waterschap?",
+    "o": [
+     "Het haalt het vuilnis op",
+     "Het beheert het water",
+     "Het maakt nieuwe wetten",
+     "Het geeft paspoorten uit"
+    ],
+    "j": 1,
+    "u": "Een waterschap beschermt tegen overstromingen en zuivert afvalwater. Het controleert bijvoorbeeld de dijken.",
+    "ond": "niv7"
+   },
+   {
+    "v": "Wie vormen samen de regering?",
+    "o": [
+     "De ministers en de Tweede Kamer",
+     "De koning en de Eerste Kamer",
+     "De koning en de ministers",
+     "De Eerste en de Tweede Kamer"
+    ],
+    "j": 2,
+    "u": "De regering is de koning en de ministers samen.",
+    "ond": "kamer7"
+   },
+   {
+    "v": "Op welk product heft de overheid accijns?",
+    "o": [
+     "Benzine",
+     "Schoolboeken",
+     "Brood",
+     "Melk"
+    ],
+    "j": 0,
+    "u": "Accijns is extra belasting op producten die de overheid wil ontmoedigen, zoals alcohol, tabak en benzine.",
+    "ond": "stuur7"
+   },
+   {
+    "v": "Hoe lang krijg je maximaal een uitkering uit de Ziektewet?",
+    "o": [
+     "2 maanden",
+     "2 jaar",
+     "6 maanden",
+     "5 jaar"
+    ],
+    "j": 1,
+    "u": "De Ziektewet duurt maximaal 2 jaar. Daarna volgt de WIA.",
+    "ond": "vangnet7"
+   },
+   {
+    "v": "Wat zijn collectieve goederen?",
+    "o": [
+     "Voorzieningen die de overheid regelt",
+     "Producten die je alleen in een winkel koopt",
+     "Goederen die je van de bank leent",
+     "Spullen die bedrijven samen maken"
+    ],
+    "j": 0,
+    "u": "Collectieve goederen zijn voorzieningen die de overheid regelt, zoals dijken, straatverlichting en wegen.",
+    "ond": "coll7"
+   },
+   {
+    "v": "Wat zijn leges?",
+    "o": [
+     "Belasting van de gemeente op een eigen huis",
+     "Wat je de gemeente betaalt voor een document",
+     "Geld dat de gemeente van het Rijk krijgt",
+     "Extra belasting op alcohol en tabak"
+    ],
+    "j": 1,
+    "u": "Leges betaal je de gemeente voor een document of dienst, zoals een paspoort.",
+    "ond": "gem7"
+   },
+   {
+    "v": "Je koopt een paar sneakers. Welke belasting betaal je via de winkel?",
+    "o": [
+     "Ozb",
+     "Loonbelasting",
+     "Leges",
+     "Btw"
+    ],
+    "j": 3,
+    "u": "Btw is een indirecte belasting: het bedrijf brengt haar naar de overheid.",
+    "ond": "ink7"
+   },
+   {
+    "v": "Wanneer is er een begrotingstekort?",
+    "o": [
+     "De overheid geeft meer uit dan er binnenkomt",
+     "De gemeenten krijgen te weinig van het Rijk",
+     "De burgers betalen te weinig premie",
+     "De overheid ontvangt meer dan ze uitgeeft"
+    ],
+    "j": 0,
+    "u": "Er is een begrotingstekort als de overheid meer uitgeeft dan er binnenkomt.",
+    "ond": "schuld7"
+   },
+   {
+    "v": "Wat is het draagkrachtbeginsel?",
+    "o": [
+     "Alleen bedrijven betalen belasting",
+     "Je betaalt als je ergens gebruik van maakt",
+     "Iedereen betaalt precies hetzelfde bedrag",
+     "Hoe hoger je inkomen, hoe meer belasting"
+    ],
+    "j": 3,
+    "u": "Bij het draagkrachtbeginsel betaal je meer belasting als je inkomen hoger is.",
+    "ond": "begin7"
+   }
+  ],
+  "rek_s1": [
+   {
+    "nr": 1,
+    "titel": "Welke groep?",
+    "tekst": "",
+    "p": 6,
+    "delen": [
+     {
+      "id": "",
+      "v": "Kies bij elke regeling de groep van de sociale zekerheid.",
+      "velden": [
+       {
+        "type": "keuze",
+        "opties": [
+         "Volksverzekering",
+         "Werknemersverzekering",
+         "Sociale voorziening"
+        ],
+        "j": 1,
+        "p": 1,
+        "label": "WW"
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Volksverzekering",
+         "Werknemersverzekering",
+         "Sociale voorziening"
+        ],
+        "j": 1,
+        "p": 1,
+        "label": "Ziektewet"
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Volksverzekering",
+         "Werknemersverzekering",
+         "Sociale voorziening"
+        ],
+        "j": 0,
+        "p": 1,
+        "label": "AOW"
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Volksverzekering",
+         "Werknemersverzekering",
+         "Sociale voorziening"
+        ],
+        "j": 2,
+        "p": 1,
+        "label": "Bijstand"
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Volksverzekering",
+         "Werknemersverzekering",
+         "Sociale voorziening"
+        ],
+        "j": 2,
+        "p": 1,
+        "label": "Kinderbijslag"
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Volksverzekering",
+         "Werknemersverzekering",
+         "Sociale voorziening"
+        ],
+        "j": 0,
+        "p": 1,
+        "label": "Anw"
+       }
+      ],
+      "uitw": [
+       "Volksverzekeringen: AOW en Anw. Werknemersverzekeringen: WW en Ziektewet.",
+       "Sociale voorzieningen: bijstand en kinderbijslag."
+      ]
+     }
+    ],
+    "ond": "groep7"
+   },
+   {
+    "nr": 2,
+    "titel": "Ontslagen",
+    "tekst": "Elif heeft 6 jaar gewerkt en verdiende €2.400,00 bruto per maand. Zij wordt buiten haar schuld ontslagen. De eerste twee maanden is de WW 75% van het brutoloon, daarna 70%.",
+    "p": 3,
+    "delen": [
+     {
+      "id": "a",
+      "v": "Bereken de WW-uitkering van Elif in de eerste maand.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: uitkering in maand 1",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Elif heeft 6 jaar gewerkt en verdiende €2.400,00 bruto per maand. Zij wordt buiten haar schuld ontslagen. De eerste twee maanden is de WW 75% van het brutoloon, daarna 70%. Bereken de WW-uitkering van Elif in de eerste maand. Schrijf de berekening en het antwoord op.",
+        "model": "(75 : 100) × €2.400,00 = €1.800,00",
+        "g": [
+         {
+          "t": "het juiste antwoord: €1.800,00, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "ww7-1-03-1"
+       }
+      ],
+      "uitw": [
+       "(75 : 100) × €2.400,00 = €1.800,00"
+      ]
+     },
+     {
+      "id": "b",
+      "v": "Bereken de WW-uitkering van Elif in de vierde maand.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: uitkering in maand 4",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Elif heeft 6 jaar gewerkt en verdiende €2.400,00 bruto per maand. Zij wordt buiten haar schuld ontslagen. De eerste twee maanden is de WW 75% van het brutoloon, daarna 70%. Bereken de WW-uitkering van Elif in de vierde maand. Schrijf de berekening en het antwoord op.",
+        "model": "(70 : 100) × €2.400,00 = €1.680,00",
+        "g": [
+         {
+          "t": "het juiste antwoord: €1.680,00, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "ww7-1-03-2"
+       }
+      ],
+      "uitw": [
+       "(70 : 100) × €2.400,00 = €1.680,00"
+      ]
+     },
+     {
+      "id": "c",
+      "v": "Hoeveel maanden heeft Elif recht op WW?",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: aantal maanden",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Elif heeft 6 jaar gewerkt en verdiende €2.400,00 bruto per maand. Zij wordt buiten haar schuld ontslagen. De eerste twee maanden is de WW 75% van het brutoloon, daarna 70%. Hoeveel maanden heeft Elif recht op WW? Schrijf de berekening en het antwoord op.",
+        "model": "Elk gewerkt jaar geeft 1 maand WW: 6 jaar is 6 maanden.",
+        "g": [
+         {
+          "t": "het juiste antwoord: 6, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "ww7-1-03-3"
+       }
+      ],
+      "uitw": [
+       "Elk gewerkt jaar geeft 1 maand WW: 6 jaar is 6 maanden."
+      ]
+     }
+    ],
+    "ond": "ww7"
+   }
+  ],
+  "mc_s2": [
+   {
+    "v": "Wat doet de Eerste Kamer?",
+    "o": [
+     "Ze bedenkt nieuwe wetten en voert ze zelf uit",
+     "Ze kiest de koning en de ministers",
+     "Ze bestuurt de provincies en de gemeenten",
+     "Ze controleert de Tweede Kamer en stemt over wetten"
+    ],
+    "j": 3,
+    "u": "De Eerste Kamer (75 leden) controleert de Tweede Kamer en stemt over de wetsvoorstellen. Het is de laatste controle op een wet.",
+    "ond": "kamer7"
+   },
+   {
+    "v": "Wie betalen de premies voor de volksverzekeringen?",
+    "o": [
+     "Alleen de werkgevers",
+     "Alle mensen met een inkomen",
+     "Alleen de gemeenten",
+     "Alleen mensen met een uitkering"
+    ],
+    "j": 1,
+    "u": "Volksverzekeringen zijn verzekeringen waar iedereen recht op heeft. Ze worden betaald door premies van alle mensen met een inkomen.",
+    "ond": "groep7"
+   },
+   {
+    "v": "Esra is twee jaar ziek geweest en kan nog niet werken. Welke regeling volgt na de Ziektewet?",
+    "o": [
+     "Anw",
+     "WW",
+     "AOW",
+     "WIA"
+    ],
+    "j": 3,
+    "u": "De Ziektewet duurt maximaal 2 jaar. Daarna volgt de WIA.",
+    "ond": "vangnet7"
+   },
+   {
+    "v": "Waarom is er in de collectieve sector weinig marktwerking?",
+    "o": [
+     "Er zijn te veel bedrijven",
+     "Er is te veel winst",
+     "Er werken geen ambtenaren",
+     "Er is weinig concurrentie"
+    ],
+    "j": 3,
+    "u": "In de collectieve sector regelt de overheid de taken en is er geen winstoogmerk. Daarom is er weinig concurrentie.",
+    "ond": "coll7"
+   },
+   {
+    "v": "Wie betaalt onroerendezaakbelasting (ozb)?",
+    "o": [
+     "Iemand met een eigen koopwoning",
+     "Iemand die een auto koopt",
+     "Iemand die een paspoort aanvraagt",
+     "Iemand die een woning huurt"
+    ],
+    "j": 0,
+    "u": "Ozb is belasting van de gemeente op een eigen woning. Alleen voor koopwoningen.",
+    "ond": "gem7"
+   },
+   {
+    "v": "Wat gebeurt er met de staatsschuld bij een begrotingstekort?",
+    "o": [
+     "Die blijft gelijk",
+     "Die verdwijnt",
+     "Die stijgt",
+     "Die daalt"
+    ],
+    "j": 2,
+    "u": "De overheid moet het tekort lenen. Daardoor loopt de staatsschuld op.",
+    "ond": "schuld7"
+   }
+  ],
+  "rek_s2": [
+   {
+    "nr": 1,
+    "titel": "Goed of fout?",
+    "tekst": "",
+    "p": 4,
+    "delen": [
+     {
+      "id": "",
+      "v": "Goed of fout?",
+      "velden": [
+       {
+        "type": "keuze",
+        "opties": [
+         "Goed",
+         "Fout"
+        ],
+        "j": 1,
+        "p": 1,
+        "label": "De provincie haalt het vuilnis op."
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Goed",
+         "Fout"
+        ],
+        "j": 0,
+        "p": 1,
+        "label": "Ook internet hoort bij de infrastructuur."
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Goed",
+         "Fout"
+        ],
+        "j": 0,
+        "p": 1,
+        "label": "Een waterschap zuivert afvalwater."
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Goed",
+         "Fout"
+        ],
+        "j": 1,
+        "p": 1,
+        "label": "De gemeente maakt de wetten van Nederland."
+       }
+      ],
+      "uitw": [
+       "Vuilnis ophalen doet de gemeente. Wetten maken doet het Rijk.",
+       "Een waterschap beheert het water. Infrastructuur: wegen, havens, vliegvelden en internet."
+      ]
+     }
+    ],
+    "ond": "niv7"
+   },
+   {
+    "nr": 2,
+    "titel": "Aanmoedigen of ontmoedigen?",
+    "tekst": "",
+    "p": 5,
+    "delen": [
+     {
+      "id": "",
+      "v": "Wil de overheid dit aanmoedigen of ontmoedigen?",
+      "velden": [
+       {
+        "type": "keuze",
+        "opties": [
+         "Aanmoedigen",
+         "Ontmoedigen"
+        ],
+        "j": 1,
+        "p": 1,
+        "label": "Extra belasting op een liter benzine"
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Aanmoedigen",
+         "Ontmoedigen"
+        ],
+        "j": 1,
+        "p": 1,
+        "label": "Extra belasting op een pakje sigaretten"
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Aanmoedigen",
+         "Ontmoedigen"
+        ],
+        "j": 0,
+        "p": 1,
+        "label": "Geld voor een project met groene energie"
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Aanmoedigen",
+         "Ontmoedigen"
+        ],
+        "j": 1,
+        "p": 1,
+        "label": "Accijns op een fles wijn"
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Aanmoedigen",
+         "Ontmoedigen"
+        ],
+        "j": 0,
+        "p": 1,
+        "label": "Subsidie op zonnepanelen"
+       }
+      ],
+      "uitw": [
+       "Met subsidie moedigt de overheid gewenst gedrag aan.",
+       "Met accijns ontmoedigt de overheid het kopen van alcohol, tabak en benzine."
+      ]
+     }
+    ],
+    "ond": "stuur7"
+   },
+   {
+    "nr": 3,
+    "titel": "Ontslagen",
+    "tekst": "Aya heeft 9 jaar gewerkt en verdiende €3.150,00 bruto per maand. Zij wordt buiten haar schuld ontslagen. De eerste twee maanden is de WW 75% van het brutoloon, daarna 70%.",
+    "p": 3,
+    "delen": [
+     {
+      "id": "a",
+      "v": "Bereken de WW-uitkering van Aya in de eerste maand.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: uitkering in maand 1",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Aya heeft 9 jaar gewerkt en verdiende €3.150,00 bruto per maand. Zij wordt buiten haar schuld ontslagen. De eerste twee maanden is de WW 75% van het brutoloon, daarna 70%. Bereken de WW-uitkering van Aya in de eerste maand. Schrijf de berekening en het antwoord op.",
+        "model": "(75 : 100) × €3.150,00 = €2.362,50",
+        "g": [
+         {
+          "t": "het juiste antwoord: €2.362,50, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "ww7-2-01-1"
+       }
+      ],
+      "uitw": [
+       "(75 : 100) × €3.150,00 = €2.362,50"
+      ]
+     },
+     {
+      "id": "b",
+      "v": "Bereken de WW-uitkering van Aya in de vierde maand.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: uitkering in maand 4",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Aya heeft 9 jaar gewerkt en verdiende €3.150,00 bruto per maand. Zij wordt buiten haar schuld ontslagen. De eerste twee maanden is de WW 75% van het brutoloon, daarna 70%. Bereken de WW-uitkering van Aya in de vierde maand. Schrijf de berekening en het antwoord op.",
+        "model": "(70 : 100) × €3.150,00 = €2.205,00",
+        "g": [
+         {
+          "t": "het juiste antwoord: €2.205,00, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "ww7-2-01-2"
+       }
+      ],
+      "uitw": [
+       "(70 : 100) × €3.150,00 = €2.205,00"
+      ]
+     },
+     {
+      "id": "c",
+      "v": "Hoeveel maanden heeft Aya recht op WW?",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: aantal maanden",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Aya heeft 9 jaar gewerkt en verdiende €3.150,00 bruto per maand. Zij wordt buiten haar schuld ontslagen. De eerste twee maanden is de WW 75% van het brutoloon, daarna 70%. Hoeveel maanden heeft Aya recht op WW? Schrijf de berekening en het antwoord op.",
+        "model": "Elk gewerkt jaar geeft 1 maand WW: 9 jaar is 9 maanden.",
+        "g": [
+         {
+          "t": "het juiste antwoord: 9, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "ww7-2-01-3"
+       }
+      ],
+      "uitw": [
+       "Elk gewerkt jaar geeft 1 maand WW: 9 jaar is 9 maanden."
+      ]
+     }
+    ],
+    "ond": "ww7"
+   },
+   {
+    "nr": 4,
+    "titel": "Direct of indirect?",
+    "tekst": "",
+    "p": 5,
+    "delen": [
+     {
+      "id": "",
+      "v": "Is dit een directe of een indirecte belasting?",
+      "velden": [
+       {
+        "type": "keuze",
+        "opties": [
+         "Directe belasting",
+         "Indirecte belasting"
+        ],
+        "j": 1,
+        "p": 1,
+        "label": "Accijns op benzine"
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Directe belasting",
+         "Indirecte belasting"
+        ],
+        "j": 1,
+        "p": 1,
+        "label": "Btw op een fiets"
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Directe belasting",
+         "Indirecte belasting"
+        ],
+        "j": 0,
+        "p": 1,
+        "label": "Loonbelasting"
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Directe belasting",
+         "Indirecte belasting"
+        ],
+        "j": 0,
+        "p": 1,
+        "label": "Inkomstenbelasting"
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Directe belasting",
+         "Indirecte belasting"
+        ],
+        "j": 1,
+        "p": 1,
+        "label": "Accijns op tabak"
+       }
+      ],
+      "uitw": [
+       "Directe belasting gaat rechtstreeks naar de overheid, zoals loonbelasting.",
+       "Indirecte belasting betaal je als je iets koopt; het bedrijf brengt haar naar de overheid, zoals btw en accijns."
+      ]
+     }
+    ],
+    "ond": "ink7"
+   },
+   {
+    "nr": 5,
+    "titel": "Welk beginsel?",
+    "tekst": "",
+    "p": 5,
+    "delen": [
+     {
+      "id": "",
+      "v": "Welk beginsel past bij deze situatie?",
+      "velden": [
+       {
+        "type": "keuze",
+        "opties": [
+         "Draagkrachtbeginsel",
+         "Profijtbeginsel"
+        ],
+        "j": 0,
+        "p": 1,
+        "label": "Een hoger inkomen geeft meer inkomstenbelasting"
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Draagkrachtbeginsel",
+         "Profijtbeginsel"
+        ],
+        "j": 1,
+        "p": 1,
+        "label": "Leges voor een nieuw paspoort"
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Draagkrachtbeginsel",
+         "Profijtbeginsel"
+        ],
+        "j": 1,
+        "p": 1,
+        "label": "Accijns op benzine, want je gebruikt de wegen"
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Draagkrachtbeginsel",
+         "Profijtbeginsel"
+        ],
+        "j": 1,
+        "p": 1,
+        "label": "Rioolheffing voor wie het riool gebruikt"
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Draagkrachtbeginsel",
+         "Profijtbeginsel"
+        ],
+        "j": 0,
+        "p": 1,
+        "label": "Wie meer verdient, betaalt meer loonbelasting"
+       }
+      ],
+      "uitw": [
+       "Draagkrachtbeginsel: hoe hoger je inkomen, hoe meer belasting.",
+       "Profijtbeginsel: je betaalt omdat je ergens gebruik van maakt."
+      ]
+     }
+    ],
+    "ond": "begin7"
+   }
+  ],
+  "mc_s3": [],
+  "rek_s3": [
+   {
+    "nr": 1,
+    "titel": "Drie niveaus, zes taken",
+    "tekst": "",
+    "p": 3,
+    "delen": [
+     {
+      "id": "",
+      "v": "Noem de drie niveaus van de overheid. Geef bij elk niveau twee taken.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 3,
+        "label": "Niveaus en taken",
+        "ph": "Typ hier je antwoord",
+        "model": "Rijk: wetten maken en de veiligheid garanderen. Provincie: wegen aanleggen en natuurbeheer. Gemeente: vuilnis ophalen en paspoorten uitgeven.",
+        "g": [
+         {
+          "t": "Rijk met twee juiste taken",
+          "p": 1
+         },
+         {
+          "t": "provincie met twee juiste taken",
+          "p": 1
+         },
+         {
+          "t": "gemeente met twee juiste taken",
+          "p": 1
+         }
+        ],
+        "v": "Noem de drie niveaus van de overheid. Geef bij elk niveau twee taken.",
+        "h": [],
+        "nr": "niv7-3-01-1"
+       }
+      ],
+      "uitw": [
+       "Rijk: wetten maken en de veiligheid garanderen. Provincie: wegen aanleggen en natuurbeheer. Gemeente: vuilnis ophalen en paspoorten uitgeven."
+      ]
+     }
+    ],
+    "ond": "niv7"
+   },
+   {
+    "nr": 2,
+    "titel": "Van idee tot wet",
+    "tekst": "",
+    "p": 3,
+    "delen": [
+     {
+      "id": "",
+      "v": "Leg uit wie een nieuwe wet bedenkt en wie hem daarna goedkeuren. Zet ze in de goede volgorde.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 3,
+        "label": "De weg van een wet",
+        "ph": "Typ hier je antwoord",
+        "model": "De ministers bedenken de wet. Dan keurt de Tweede Kamer het wetsvoorstel goed. Als laatste stemt de Eerste Kamer erover.",
+        "g": [
+         {
+          "t": "de ministers bedenken de wet",
+          "p": 1
+         },
+         {
+          "t": "de Tweede Kamer keurt het voorstel goed",
+          "p": 1
+         },
+         {
+          "t": "daarna stemt de Eerste Kamer (laatste controle)",
+          "p": 1
+         }
+        ],
+        "v": "Leg uit wie een nieuwe wet bedenkt en wie hem daarna goedkeuren. Zet ze in de goede volgorde.",
+        "h": [],
+        "nr": "kamer7-3-01-1"
+       }
+      ],
+      "uitw": [
+       "De ministers bedenken de wet. Dan keurt de Tweede Kamer het wetsvoorstel goed. Als laatste stemt de Eerste Kamer erover."
+      ]
+     }
+    ],
+    "ond": "kamer7"
+   },
+   {
+    "nr": 3,
+    "titel": "Sturen met geld",
+    "tekst": "",
+    "p": 4,
+    "delen": [
+     {
+      "id": "",
+      "v": "Leg uit hoe de overheid gedrag kan aanmoedigen en hoe ze het kan ontmoedigen. Geef bij allebei een voorbeeld.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 4,
+        "label": "Aanmoedigen en ontmoedigen",
+        "ph": "Typ hier je antwoord",
+        "model": "Aanmoedigen met subsidie: geld voor goede projecten, zoals groene energie. Ontmoedigen met accijns: extra belasting op bijvoorbeeld alcohol, tabak of benzine.",
+        "g": [
+         {
+          "t": "aanmoedigen met subsidie",
+          "p": 1
+         },
+         {
+          "t": "voorbeeld bij subsidie (zoals groene energie)",
+          "p": 1
+         },
+         {
+          "t": "ontmoedigen met accijns",
+          "p": 1
+         },
+         {
+          "t": "voorbeeld bij accijns (alcohol, tabak of benzine)",
+          "p": 1
+         }
+        ],
+        "v": "Leg uit hoe de overheid gedrag kan aanmoedigen en hoe ze het kan ontmoedigen. Geef bij allebei een voorbeeld.",
+        "h": [],
+        "nr": "stuur7-3-01-1"
+       }
+      ],
+      "uitw": [
+       "Aanmoedigen met subsidie: geld voor goede projecten, zoals groene energie. Ontmoedigen met accijns: extra belasting op bijvoorbeeld alcohol, tabak of benzine."
+      ]
+     }
+    ],
+    "ond": "stuur7"
+   },
+   {
+    "nr": 4,
+    "titel": "Twee manieren van betalen",
+    "tekst": "",
+    "p": 4,
+    "delen": [
+     {
+      "id": "",
+      "v": "Op welke twee manieren wordt de sociale zekerheid betaald? Geef bij elke manier één regeling als voorbeeld.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 4,
+        "label": "Premies en belasting",
+        "ph": "Typ hier je antwoord",
+        "model": "Sociale verzekeringen worden betaald uit premies, bijvoorbeeld de AOW of de WW. Sociale voorzieningen worden betaald uit het algemene belastinggeld, bijvoorbeeld de bijstand of de kinderbijslag.",
+        "g": [
+         {
+          "t": "sociale verzekeringen uit premies",
+          "p": 1
+         },
+         {
+          "t": "voorbeeld: AOW, Anw, WW of Ziektewet",
+          "p": 1
+         },
+         {
+          "t": "sociale voorzieningen uit belastinggeld",
+          "p": 1
+         },
+         {
+          "t": "voorbeeld: bijstand of kinderbijslag",
+          "p": 1
+         }
+        ],
+        "v": "Op welke twee manieren wordt de sociale zekerheid betaald? Geef bij elke manier één regeling als voorbeeld.",
+        "h": [],
+        "nr": "groep7-3-01-1"
+       }
+      ],
+      "uitw": [
+       "Sociale verzekeringen worden betaald uit premies, bijvoorbeeld de AOW of de WW. Sociale voorzieningen worden betaald uit het algemene belastinggeld, bijvoorbeeld de bijstand of de kinderbijslag."
+      ]
+     }
+    ],
+    "ond": "groep7"
+   },
+   {
+    "nr": 5,
+    "titel": "En na de WW?",
+    "tekst": "",
+    "p": 2,
+    "delen": [
+     {
+      "id": "",
+      "v": "Na de laatste maand WW heeft Ivo nog geen werk. Welke uitkering kan hij dan krijgen, en waaruit wordt die betaald?",
+      "velden": [
+       {
+        "type": "open",
+        "p": 2,
+        "label": "Na de WW",
+        "ph": "Typ hier je antwoord",
+        "model": "De bijstand, het laatste vangnet. Die wordt betaald uit het algemene belastinggeld.",
+        "g": [
+         {
+          "t": "de bijstand",
+          "p": 1
+         },
+         {
+          "t": "betaald uit het algemene belastinggeld",
+          "p": 1
+         }
+        ],
+        "v": "Na de laatste maand WW heeft Ivo nog geen werk. Welke uitkering kan hij dan krijgen, en waaruit wordt die betaald?",
+        "h": [],
+        "nr": "ww7-3-02-1"
+       }
+      ],
+      "uitw": [
+       "De bijstand, het laatste vangnet. Die wordt betaald uit het algemene belastinggeld."
+      ]
+     }
+    ],
+    "ond": "ww7"
+   },
+   {
+    "nr": 6,
+    "titel": "Ziektewet of WIA?",
+    "tekst": "",
+    "p": 2,
+    "delen": [
+     {
+      "id": "",
+      "v": "Leg uit wat het verschil is tussen de Ziektewet en de WIA.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 2,
+        "label": "Ziektewet en WIA",
+        "ph": "Typ hier je antwoord",
+        "model": "De Ziektewet is een uitkering als je ziek bent, maximaal 2 jaar. Daarna volgt de WIA, voor wie blijvend minder of niet kan werken.",
+        "g": [
+         {
+          "t": "Ziektewet: uitkering bij ziekte, maximaal 2 jaar",
+          "p": 1
+         },
+         {
+          "t": "WIA: daarna, als je blijvend minder of niet kunt werken",
+          "p": 1
+         }
+        ],
+        "v": "Leg uit wat het verschil is tussen de Ziektewet en de WIA.",
+        "h": [],
+        "nr": "vangnet7-3-01-1"
+       }
+      ],
+      "uitw": [
+       "De Ziektewet is een uitkering als je ziek bent, maximaal 2 jaar. Daarna volgt de WIA, voor wie blijvend minder of niet kan werken."
+      ]
+     }
+    ],
+    "ond": "vangnet7"
+   },
+   {
+    "nr": 7,
+    "titel": "Waarom regelt de overheid dit?",
+    "tekst": "",
+    "p": 3,
+    "delen": [
+     {
+      "id": "",
+      "v": "Noem drie redenen waarom de overheid voor collectieve goederen zorgt. Geef bij elke reden een voorbeeld.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 3,
+        "label": "Drie redenen",
+        "ph": "Typ hier je antwoord",
+        "model": "Om de kosten te delen, zoals bij dijken, straatverlichting en wegen. Om de kwaliteit te bewaken, zoals bij de rechtspraak. Om iets betaalbaar te houden, zoals onderwijs en zorg.",
+        "g": [
+         {
+          "t": "kosten delen, met voorbeeld",
+          "p": 1
+         },
+         {
+          "t": "kwaliteit bewaken, met voorbeeld",
+          "p": 1
+         },
+         {
+          "t": "betaalbaar houden, met voorbeeld",
+          "p": 1
+         }
+        ],
+        "v": "Noem drie redenen waarom de overheid voor collectieve goederen zorgt. Geef bij elke reden een voorbeeld.",
+        "h": [],
+        "nr": "coll7-3-01-1"
+       }
+      ],
+      "uitw": [
+       "Om de kosten te delen, zoals bij dijken, straatverlichting en wegen. Om de kwaliteit te bewaken, zoals bij de rechtspraak. Om iets betaalbaar te houden, zoals onderwijs en zorg."
+      ]
+     }
+    ],
+    "ond": "coll7"
+   },
+   {
+    "nr": 8,
+    "titel": "Waar haalt de gemeente haar geld vandaan?",
+    "tekst": "",
+    "p": 2,
+    "delen": [
+     {
+      "id": "",
+      "v": "Noem drie inkomsten van de gemeente en leg bij één ervan uit wie die betaalt.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 2,
+        "label": "Inkomsten van de gemeente",
+        "ph": "Typ hier je antwoord",
+        "model": "Ozb, leges en rioolheffing; ook krijgt de gemeente geld van het Rijk. Ozb betaal je als je een eigen koopwoning hebt. Leges betaal je voor een document, zoals een paspoort.",
+        "g": [
+         {
+          "t": "drie juiste inkomsten (ozb, leges, rioolheffing of geld van het Rijk)",
+          "p": 1
+         },
+         {
+          "t": "bij één ervan juist uitgelegd wie betaalt",
+          "p": 1
+         }
+        ],
+        "v": "Noem drie inkomsten van de gemeente en leg bij één ervan uit wie die betaalt.",
+        "h": [],
+        "nr": "gem7-3-01-1"
+       }
+      ],
+      "uitw": [
+       "Ozb, leges en rioolheffing; ook krijgt de gemeente geld van het Rijk. Ozb betaal je als je een eigen koopwoning hebt. Leges betaal je voor een document, zoals een paspoort."
+      ]
+     }
+    ],
+    "ond": "gem7"
+   },
+   {
+    "nr": 9,
+    "titel": "Vier soorten inkomsten",
+    "tekst": "",
+    "p": 3,
+    "delen": [
+     {
+      "id": "",
+      "v": "Noem de vier soorten inkomsten van het Rijk. Geef bij de niet-belastinginkomsten een voorbeeld.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 3,
+        "label": "Inkomsten van het Rijk",
+        "ph": "Typ hier je antwoord",
+        "model": "Directe belasting, indirecte belasting, premies en niet-belastinginkomsten, zoals de opbrengst van gas of winst uit bedrijven.",
+        "g": [
+         {
+          "t": "directe en indirecte belasting",
+          "p": 1
+         },
+         {
+          "t": "premies",
+          "p": 1
+         },
+         {
+          "t": "niet-belastinginkomsten met een voorbeeld (gas of winst uit bedrijven)",
+          "p": 1
+         }
+        ],
+        "v": "Noem de vier soorten inkomsten van het Rijk. Geef bij de niet-belastinginkomsten een voorbeeld.",
+        "h": [],
+        "nr": "ink7-3-01-1"
+       }
+      ],
+      "uitw": [
+       "Directe belasting, indirecte belasting, premies en niet-belastinginkomsten, zoals de opbrengst van gas of winst uit bedrijven."
+      ]
+     }
+    ],
+    "ond": "ink7"
+   },
+   {
+    "nr": 10,
+    "titel": "Waarom een tekort duur is",
+    "tekst": "",
+    "p": 2,
+    "delen": [
+     {
+      "id": "",
+      "v": "Leg uit waarom een begrotingstekort de overheid later extra geld kost.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 2,
+        "label": "Tekort, schuld en rente",
+        "ph": "Typ hier je antwoord",
+        "model": "Bij een tekort moet de overheid geld lenen. Dan stijgt de staatsschuld. Over die schuld betaalt de overheid rente: extra kosten.",
+        "g": [
+         {
+          "t": "de overheid moet het tekort lenen / de staatsschuld stijgt",
+          "p": 1
+         },
+         {
+          "t": "over de schuld betaalt de overheid rente (rentelasten)",
+          "p": 1
+         }
+        ],
+        "v": "Leg uit waarom een begrotingstekort de overheid later extra geld kost.",
+        "h": [],
+        "nr": "schuld7-3-01-1"
+       }
+      ],
+      "uitw": [
+       "Bij een tekort moet de overheid geld lenen. Dan stijgt de staatsschuld. Over die schuld betaalt de overheid rente: extra kosten."
+      ]
+     }
+    ],
+    "ond": "schuld7"
+   },
+   {
+    "nr": 11,
+    "titel": "Twee beginselen",
+    "tekst": "",
+    "p": 4,
+    "delen": [
+     {
+      "id": "",
+      "v": "Leg het verschil uit tussen het draagkrachtbeginsel en het profijtbeginsel. Geef bij allebei een voorbeeld.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 4,
+        "label": "Draagkracht en profijt",
+        "ph": "Typ hier je antwoord",
+        "model": "Draagkrachtbeginsel: hoe hoger je inkomen, hoe meer belasting, bijvoorbeeld de loonbelasting. Profijtbeginsel: je betaalt als je ergens gebruik van maakt, bijvoorbeeld de accijns op benzine omdat je de wegen gebruikt.",
+        "g": [
+         {
+          "t": "draagkracht: meer inkomen, meer belasting",
+          "p": 1
+         },
+         {
+          "t": "voorbeeld bij draagkracht",
+          "p": 1
+         },
+         {
+          "t": "profijt: betalen voor wat je gebruikt",
+          "p": 1
+         },
+         {
+          "t": "voorbeeld bij profijt",
+          "p": 1
+         }
+        ],
+        "v": "Leg het verschil uit tussen het draagkrachtbeginsel en het profijtbeginsel. Geef bij allebei een voorbeeld.",
+        "h": [],
+        "nr": "begin7-3-01-1"
+       }
+      ],
+      "uitw": [
+       "Draagkrachtbeginsel: hoe hoger je inkomen, hoe meer belasting, bijvoorbeeld de loonbelasting. Profijtbeginsel: je betaalt als je ergens gebruik van maakt, bijvoorbeeld de accijns op benzine omdat je de wegen gebruikt."
+      ]
+     }
+    ],
+    "ond": "begin7"
+   }
   ]
  },
  "toetsen": {
+  "t2": {
+   "n": 2,
+   "t": "1-ster oefentoets · Basis",
+   "sub": "1 ster · alle onderwerpen van hoofdstuk 7",
+   "ster": 1,
+   "min": 30,
+   "mc": "mc_s1",
+   "open": null,
+   "rek": "rek_s1"
+  },
+  "t3": {
+   "n": 3,
+   "t": "2-ster oefentoets · Toepassen",
+   "sub": "2 sterren · alle onderwerpen van hoofdstuk 7",
+   "ster": 2,
+   "min": 30,
+   "mc": "mc_s2",
+   "open": null,
+   "rek": "rek_s2"
+  },
+  "t4": {
+   "n": 4,
+   "t": "3-ster oefentoets · Uitdaging",
+   "sub": "3 sterren · alle onderwerpen van hoofdstuk 7",
+   "ster": 3,
+   "min": 35,
+   "mc": "mc_s3",
+   "open": null,
+   "rek": "rek_s3"
+  },
   "t1": {
    "n": 1,
    "t": "oefentoets A",
@@ -587,9 +1791,81 @@
  },
  "VERS": [
   {
+   "n": 2,
+   "min": 30,
+   "pts": 18
+  },
+  {
+   "n": 3,
+   "min": 30,
+   "pts": 28
+  },
+  {
+   "n": 4,
+   "min": 35,
+   "pts": 32
+  },
+  {
    "n": 1,
    "min": 45,
    "pts": 39
   }
- ]
+ ],
+ "onderwerpen": {
+  "niv7": {
+   "t": "Rijk, provincie, gemeente en waterschap",
+   "par": "7.1",
+   "tip": "Rijk: wetten en veiligheid. Provincie: wegen en natuurbeheer. Gemeente: vuilnis en paspoorten. Waterschap: het water en de dijken."
+  },
+  "kamer7": {
+   "t": "Regering, Tweede en Eerste Kamer",
+   "par": "7.1",
+   "tip": "Regering: de koning en de ministers. De ministers bedenken wetten. Tweede Kamer (150 leden) keurt goed en controleert. Eerste Kamer (75 leden) stemt als laatste."
+  },
+  "stuur7": {
+   "t": "Gedrag sturen: subsidie, accijns en de ACM",
+   "par": "7.1",
+   "tip": "Subsidie moedigt aan. Accijns ontmoedigt. De ACM gaat kartelvorming tegen."
+  },
+  "groep7": {
+   "t": "Sociale zekerheid: de drie groepen",
+   "par": "7.2",
+   "tip": "Volksverzekeringen (AOW, Anw) en werknemersverzekeringen (WW, Ziektewet) uit premies. Sociale voorzieningen (bijstand, kinderbijslag) uit belastinggeld."
+  },
+  "ww7": {
+   "t": "De WW berekenen",
+   "par": "7.2",
+   "tip": "Eerste twee maanden 75% van je brutoloon, daarna 70%. Elk gewerkt jaar geeft 1 maand WW."
+  },
+  "vangnet7": {
+   "t": "Ziektewet, WIA, bijstand en de verzorgingsstaat",
+   "par": "7.2",
+   "tip": "Ziektewet: maximaal 2 jaar, daarna de WIA. Bijstand is het laatste vangnet. In een verzorgingsstaat regelt de overheid zorg, huisvesting en onderwijs."
+  },
+  "coll7": {
+   "t": "Collectieve goederen en de twee sectoren",
+   "par": "7.3",
+   "tip": "Collectieve sector: geen winstoogmerk, weinig marktwerking, meer baanzekerheid. Particuliere sector: winst, veel concurrentie, makkelijker ontslag."
+  },
+  "gem7": {
+   "t": "Inkomsten van de gemeente en privatisering",
+   "par": "7.3",
+   "tip": "Gemeente: ozb, leges, rioolheffing en geld van het Rijk. Privatisering: een taak gaat van de collectieve naar de particuliere sector."
+  },
+  "ink7": {
+   "t": "Inkomsten van het Rijk",
+   "par": "7.4",
+   "tip": "Directe belasting, indirecte belasting, premies en niet-belastinginkomsten (zoals gas)."
+  },
+  "schuld7": {
+   "t": "Begrotingstekort en staatsschuld",
+   "par": "7.4",
+   "tip": "Geeft de overheid meer uit dan er binnenkomt, dan is er een tekort. Dat moet ze lenen: de staatsschuld stijgt en de rentelasten ook."
+  },
+  "begin7": {
+   "t": "Draagkrachtbeginsel en profijtbeginsel",
+   "par": "7.4",
+   "tip": "Draagkracht: hoe hoger je inkomen, hoe meer belasting. Profijt: je betaalt als je ergens gebruik van maakt."
+  }
+ }
 }

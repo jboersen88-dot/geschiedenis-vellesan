@@ -64,4 +64,7 @@ rek_a = [
    deel("c", "Noem de twee dingen die het UWV voor Bram doet.", [open_("8c", "Noem de twee dingen die het UWV voor Bram doet.", "Het UWV", "Het UWV helpt Bram bij het zoeken naar een nieuwe baan. Het UWV beoordeelt ook of Bram recht heeft op een WW-uitkering.", ["helpen bij het zoeken naar werk / een nieuwe baan", "beoordelen of hij recht heeft op een WW-uitkering"])], "Helpen zoeken naar werk en de WW-uitkering beoordelen."),
   ], tekst="Bram wordt ontslagen. Zijn laatste loon was €2.240,00 per maand. De WW-uitkering is de eerste twee maanden 75% van het laatste loon. Daarna is het 70%."),
 ]
-schrijf(__file__, dict(mc_a=mc_a, rek_a=rek_a), dict(t1=dict(n=1, t="oefentoets A", sub="Hoofdstuk 5", min=60, mc="mc_a", open=None, rek="rek_a")))
+# 15 dec 2026: daarnaast de oefentoetsen van 1, 2 en 3 sterren uit de vragenbank (bron/sterren.json, gemaakt door vragen.py)
+BLOK, TOETSEN = dict(mc_a=mc_a, rek_a=rek_a), dict(t1=dict(n=1, t="oefentoets A", sub="Hoofdstuk 5", min=60, mc="mc_a", open=None, rek="rek_a"))
+OND = sterren(__file__, BLOK, TOETSEN, 'hoofdstuk 5')
+schrijf_met_onderwerpen(__file__, BLOK, TOETSEN, OND, eerst=['t2', 't3', 't4', 't1'])

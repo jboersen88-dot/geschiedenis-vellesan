@@ -316,7 +316,7 @@ TJ = json.load(open(os.path.join(OUT, "bron", "toetsen.json"), encoding="utf-8")
 ov, docx = C["toetsen"]
 blk = lambda t, k: TJ["blokken"][t[k]] if t.get(k) else []
 kaart = lambda k, t: ('<a class="ovcard" href="toets.html?t=%s">%s<h3>%s</h3><p>%d punten · %d vragen · %d minuten</p><span class="btn">Maak de toets →</span></a>'
-                      % (k, '<span class="ster">%s</span>' % ("★" * t.get("ster", t["n"])) if isinstance(docx, str) else "", t["t"][0].upper() + t["t"][1:],
+                      % (k, '<span class="ster">%s</span>' % ("★" * t.get("ster", t["n"])) if isinstance(docx, str) or t.get("ster") else "", t["t"][0].upper() + t["t"][1:],
                          len(blk(t, "mc")) + sum(o["p"] for o in blk(t, "open") + blk(t, "rek")), len(blk(t, "mc") + blk(t, "open") + blk(t, "rek")), t["min"]))
 if isinstance(docx, str):
     papier = " · ".join('<a href="../oefentoetsen/oefentoets-%s-%d-ster.docx" download="Oefentoets %s %d-ster.docx">%d-ster %s (Word)</a>' % (docx, n, docx.upper(), n, n, ov) for n in (1, 2, 3))
@@ -333,6 +333,10 @@ for k, x in TJ["toetsen"].items():
         _groepen.append((g, []))
     _groepen[-1][1].append(kaart(k, x))
 kaarten = "".join(('<h3 class="ogroep">%s</h3>' % g if g else "") + '<div class="ovgrid">%s</div>' % "".join(ks) for g, ks in _groepen)
+if os.path.exists(os.path.join(OUT, "vragenbank.json")):  # toets op maat uit de vragenbank (15 dec 2026: bij elk hoofdstuk met een bank)
+    _vb = json.load(open(os.path.join(OUT, "vragenbank.json"), encoding="utf-8"))
+    kaarten += ('<div class="ovgrid"><a class="ovcard" href="toets.html#maat"><span class="ster">★ ★★ ★★★</span><h3>Toets op maat</h3>'
+                '<p>Kies zelf je onderwerpen en je niveau. %d onderwerpen, %d vragen.</p><span class="btn">Stel je toets samen →</span></a></div>' % (len(_vb["onderwerpen"]), len(_vb["vragen"])))
 over = "" if any(g for g, _ in _groepen) else " De toetsen gaan over %s." % ov
 if ROUTE:
     s = rep(s, '<section class="panel" id="toets" hidden>', '<section class="panel" id="route" hidden><div class="card pad"><div id="routeApp"><p class="muted">De oefenroute laadt…</p></div></div></section>\n<section class="panel" id="toets" hidden>')

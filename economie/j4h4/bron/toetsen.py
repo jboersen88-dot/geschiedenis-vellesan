@@ -53,4 +53,7 @@ rek_a = [
    deel("c", "Leg uit hoe omscholen helpt tegen structurele werkloosheid.", [open_("5c", "Leg uit hoe omscholen helpt tegen structurele werkloosheid.", "Omscholen", "Door omscholen leer je een ander beroep. Daardoor pas je beter bij de banen die er wel zijn en vind je sneller werk.", ["door omscholen leer je iets anders of een ander beroep", "daardoor pas je beter bij de banen die er zijn"])], "Met een andere opleiding pas je beter bij de banen die er zijn."),
   ]),
 ]
-schrijf(__file__, dict(mc_a=mc_a, rek_a=rek_a), dict(t1=dict(n=1, t="oefentoets A", sub="Hoofdstuk 4", min=45, mc="mc_a", open=None, rek="rek_a")))
+# 15 dec 2026: daarnaast de oefentoetsen van 1, 2 en 3 sterren uit de vragenbank (bron/sterren.json, gemaakt door vragen.py)
+BLOK, TOETSEN = dict(mc_a=mc_a, rek_a=rek_a), dict(t1=dict(n=1, t="oefentoets A", sub="Hoofdstuk 4", min=45, mc="mc_a", open=None, rek="rek_a"))
+OND = sterren(__file__, BLOK, TOETSEN, 'hoofdstuk 4')
+schrijf_met_onderwerpen(__file__, BLOK, TOETSEN, OND, eerst=['t2', 't3', 't4', 't1'])

@@ -48,4 +48,7 @@ rek_a = [
    deel("b", "Leg uit wat dit saldo betekent voor de staatsschuld en voor de rentelasten.", [open_("5b", "Leg uit wat dit saldo betekent voor de staatsschuld en voor de rentelasten.", "Gevolgen van het tekort", "Bij een tekort moet de overheid lenen, dus de staatsschuld loopt op. Over een hogere schuld betaalt de overheid meer rente.", ["de staatsschuld loopt op", "de rentelasten worden hoger"])], "Tekort → lenen → hogere schuld → meer rente."),
   ], tekst="Het Rijk heeft €395 miljard aan inkomsten en €418 miljard aan uitgaven."),
 ]
-schrijf(__file__, dict(mc_a=mc_a, rek_a=rek_a), dict(t1=dict(n=1, t="oefentoets A", sub="Hoofdstuk 7", min=45, mc="mc_a", open=None, rek="rek_a")))
+# 15 dec 2026: daarnaast de oefentoetsen van 1, 2 en 3 sterren uit de vragenbank (bron/sterren.json, gemaakt door vragen.py)
+BLOK, TOETSEN = dict(mc_a=mc_a, rek_a=rek_a), dict(t1=dict(n=1, t="oefentoets A", sub="Hoofdstuk 7", min=45, mc="mc_a", open=None, rek="rek_a"))
+OND = sterren(__file__, BLOK, TOETSEN, 'hoofdstuk 7')
+schrijf_met_onderwerpen(__file__, BLOK, TOETSEN, OND, eerst=['t2', 't3', 't4', 't1'])

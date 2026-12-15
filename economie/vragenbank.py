@@ -9,7 +9,7 @@
 #   reken   rekenopgave in delen: getallen, keuzes, de formule (alleen bij de drie procentformules, 1 en 2 sterren) en de berekening
 #   uitleg  open vraag: de AI kijkt na met het antwoordmodel en de nakijkpunten; zonder AI kijkt de leerling zelf na
 # Alle getallen rekent het script uit met Decimal (half naar boven afronden). Niets wordt overgetypt.
-import hashlib, json, os, sys
+import hashlib, json, os, random, sys
 from decimal import Decimal as D, ROUND_HALF_UP, getcontext
 
 getcontext().prec = 40
@@ -322,13 +322,37 @@ class Bank:
                 fout.append("%s: juiste antwoord is in %d%% van de meerkeuzevragen het langste" % (ond, round(100 * sum(L) / len(L))))
         return fout
 
+    def _sterren(self, uit, seed=7):
+        """De oefentoetsen van 1, 2 en 3 sterren (15 dec 2026): per onderwerp één vraag van dat niveau, alle onderwerpen.
+        De gekozen vragen blijven in de bank met tk=1: de toets op maat geeft ze pas als de leerling de andere vragen al had.
+        Rekenonderwerpen krijgen een opgave als die er is; anders afwisselend een opgave en meerkeuze. toetshulp.sterren() zet ze in toetsen.json."""
+        r = random.Random(seed)
+        uit_d = {}
+        for s in (1, 2, 3):
+            lijst = []
+            for i, o in enumerate(self.ond):
+                qs = [q for q in self.vragen if q["ond"] == o["id"] and q["s"] == s]
+                if not qs:
+                    continue
+                opg = [q for q in qs if q["soort"] != "mc"]
+                mcs = [q for q in qs if q["soort"] == "mc"]
+                wil_opg = o.get("rek") or (i + s) % 2 == 0
+                pool = (opg if wil_opg else mcs) or qs
+                q = r.choice(pool)
+                lijst.append(q)
+                q["tk"] = 1
+            uit_d[s] = lijst
+        json.dump(uit_d, open(uit, "w", encoding="utf-8"), ensure_ascii=False, indent=0)
+        print("sterren: %s (%s)" % (os.path.relpath(uit), ", ".join("%d★ %d vragen" % (s, len(L)) for s, L in uit_d.items())))
+
     def telling(self):
         t = {}
         for q in self.vragen:
             t.setdefault(q["ond"], {1: 0, 2: 0, 3: 0})[q["s"]] += 1
         return t
 
-    def schrijf(self, uit):
+    def schrijf(self, uit, sterren=None):
+        """sterren = pad van bron/sterren.json: dan kiest de bank ook de drie kant-en-klare oefentoetsen (1, 2 en 3 sterren), zie _sterren."""
         fout = self.controleer()
         if fout:
             print("\n".join("FOUT " + f for f in fout))
@@ -353,6 +377,8 @@ class Bank:
                     if f["type"] == "open":
                         n += 1
                         f["nr"] = "%s-%d" % (q["id"], n)
+        if sterren:
+            self._sterren(sterren)
         data = dict(map=self.map, hoofdstuk=self.hoofdstuk, titel=self.titel, pars=self.pars, onderwerpen=self.ond, vragen=self.vragen)
         json.dump(data, open(uit, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
         t = self.telling()

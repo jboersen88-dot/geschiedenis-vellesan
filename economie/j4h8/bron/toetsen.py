@@ -49,4 +49,7 @@ rek_a = [
    deel("c", "Leg uit wat jij als consument kunt doen voor mensen in ontwikkelingslanden.", [open_("5c", "Leg uit wat jij als consument kunt doen voor mensen in ontwikkelingslanden.", "Jouw koopgedrag", "Je kunt producten kopen waarvoor de boer een eerlijke prijs krijgt of de werknemer een leefbaar loon, bijvoorbeeld producten van Fairtrade.", ["producten kiezen met een eerlijke prijs voor de boer of een leefbaar loon (bijvoorbeeld Fairtrade)"])], "Kies voor producten met een eerlijke prijs."),
   ], tekst="Een coöperatie van boeren verkoopt 5 ton cacao via Fairtrade. De minimumprijs is €2.400 per ton. De fairtradepremie is €200 per ton."),
 ]
-schrijf(__file__, dict(mc_a=mc_a, rek_a=rek_a), dict(t1=dict(n=1, t="oefentoets A", sub="Hoofdstuk 8", min=45, mc="mc_a", open=None, rek="rek_a")))
+# 15 dec 2026: daarnaast de oefentoetsen van 1, 2 en 3 sterren uit de vragenbank (bron/sterren.json, gemaakt door vragen.py)
+BLOK, TOETSEN = dict(mc_a=mc_a, rek_a=rek_a), dict(t1=dict(n=1, t="oefentoets A", sub="Hoofdstuk 8", min=45, mc="mc_a", open=None, rek="rek_a"))
+OND = sterren(__file__, BLOK, TOETSEN, 'hoofdstuk 8')
+schrijf_met_onderwerpen(__file__, BLOK, TOETSEN, OND, eerst=['t2', 't3', 't4', 't1'])

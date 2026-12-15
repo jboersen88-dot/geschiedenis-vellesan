@@ -1,0 +1,1740 @@
+{
+"1": [
+{
+"id": "kfactor-1-06",
+"ond": "kfactor",
+"s": 1,
+"soort": "mc",
+"v": "Welke hoort bij de productiefactor kapitaal?",
+"o": [
+"Een vrachtwagen",
+"Een buschauffeur",
+"Aardgas",
+"De directeur"
+],
+"j": 0,
+"u": "Kapitaalgoederen gebruik je langere tijd bij de productie.",
+"h": "bc90d9f4",
+"tk": 1
+},
+{
+"id": "kkosten-1-06",
+"ond": "kkosten",
+"s": 1,
+"soort": "indeel",
+"titel": "Vast of variabel?",
+"tekst": "",
+"delen": [
+{
+"id": "",
+"v": "Een fietsenfabriek: zijn het vaste of variabele kosten?",
+"velden": [
+{
+"type": "keuze",
+"opties": [
+"Vaste kosten",
+"Variabele kosten"
+],
+"j": 0,
+"p": 1,
+"label": "Huur van de fabriekshal"
+},
+{
+"type": "keuze",
+"opties": [
+"Vaste kosten",
+"Variabele kosten"
+],
+"j": 1,
+"p": 1,
+"label": "Banden voor elke fiets"
+},
+{
+"type": "keuze",
+"opties": [
+"Vaste kosten",
+"Variabele kosten"
+],
+"j": 0,
+"p": 1,
+"label": "Verzekering van het gebouw"
+},
+{
+"type": "keuze",
+"opties": [
+"Vaste kosten",
+"Variabele kosten"
+],
+"j": 1,
+"p": 1,
+"label": "Verf voor de frames"
+},
+{
+"type": "keuze",
+"opties": [
+"Vaste kosten",
+"Variabele kosten"
+],
+"j": 1,
+"p": 1,
+"label": "Dozen om de fietsen in te verpakken"
+}
+],
+"uitw": [
+"Variabele kosten veranderen als je meer of minder produceert. Vaste kosten niet meteen."
+]
+}
+],
+"p": 5,
+"h": "e6621b9b",
+"tk": 1
+},
+{
+"id": "kafschr-1-02",
+"ond": "kafschr",
+"s": 1,
+"soort": "mc",
+"v": "Wat is de formule voor afschrijving per jaar?",
+"o": [
+"(aanschafprijs − restwaarde) : aantal gebruiksjaren",
+"(aanschafprijs : restwaarde) × 100 × aantal jaren",
+"(aanschafprijs + restwaarde) : aantal gebruiksjaren",
+"restwaarde × aantal gebruiksjaren − aanschafprijs"
+],
+"j": 0,
+"u": "De restwaarde trek je eerst af.",
+"h": "64c47d37",
+"tk": 1
+},
+{
+"id": "kkostprijs-1-02",
+"ond": "kkostprijs",
+"s": 1,
+"soort": "reken",
+"titel": "Kostprijs",
+"tekst": "Een fabriek maakt 15.000 skateboards. De vaste kosten zijn €120.000 en de variabele kosten €60.000.",
+"delen": [
+{
+"id": "",
+"v": "Bereken de kostprijs per skateboard.",
+"velden": [
+{
+"type": "open",
+"p": 1,
+"label": "Berekening en antwoord: kostprijs",
+"ph": "Schrijf je berekening en je antwoord",
+"v": "Een fabriek maakt 15.000 skateboards. De vaste kosten zijn €120.000 en de variabele kosten €60.000. Bereken de kostprijs per skateboard. Schrijf de berekening en het antwoord op.",
+"model": "(vaste kosten + variabele kosten) : aantal = (120.000 + 60.000) : 15.000 = €12",
+"g": [
+{
+"t": "het juiste antwoord: €12,00, met een berekening",
+"p": 1
+}
+],
+"h": [],
+"een": 1,
+"nr": "kkostprijs-1-02-1"
+}
+],
+"uitw": [
+"(vaste kosten + variabele kosten) : aantal = (120.000 + 60.000) : 15.000 = €12"
+]
+}
+],
+"p": 1,
+"h": "1f4e79fa",
+"tk": 1
+},
+{
+"id": "kprijs-1-01",
+"ond": "kprijs",
+"s": 1,
+"soort": "mc",
+"v": "Hoe bepaalt een producent de verkoopprijs?",
+"o": [
+"Kostprijs + winstopslag",
+"Inkoopprijs + btw",
+"Kostprijs − btw",
+"Consumentenprijs + winst"
+],
+"j": 0,
+"u": "De winstopslag hangt af van wat klanten willen betalen en de prijs bij concurrenten.",
+"h": "cb10f0cb",
+"tk": 1
+},
+{
+"id": "kwinst-1-08",
+"ond": "kwinst",
+"s": 1,
+"soort": "reken",
+"titel": "De omzet",
+"tekst": "Een ijssalon verkoopt in een jaar 3.400 ijstaarten van €12,50.",
+"delen": [
+{
+"id": "",
+"v": "Bereken de omzet.",
+"velden": [
+{
+"type": "open",
+"p": 1,
+"label": "Berekening en antwoord: omzet",
+"ph": "Schrijf je berekening en je antwoord",
+"v": "Een ijssalon verkoopt in een jaar 3.400 ijstaarten van €12,50. Bereken de omzet. Schrijf de berekening en het antwoord op.",
+"model": "afzet × verkoopprijs = 3.400 × 12,50 = €42.500",
+"g": [
+{
+"t": "het juiste antwoord: €42.500,00, met een berekening",
+"p": 1
+}
+],
+"h": [],
+"een": 1,
+"nr": "kwinst-1-08-1"
+}
+],
+"uitw": [
+"afzet × verkoopprijs = 3.400 × 12,50 = €42.500"
+]
+}
+],
+"p": 1,
+"h": "79219fbb",
+"tk": 1
+},
+{
+"id": "kbtw-1-01",
+"ond": "kbtw",
+"s": 1,
+"soort": "mc",
+"v": "Hoe vaak draagt een ondernemer vaak btw af, zoals de hovenier in de opgave?",
+"o": [
+"Eens per kwartaal",
+"Eens per tien jaar",
+"Elke dag",
+"Nooit"
+],
+"j": 0,
+"u": "Per kwartaal = elke drie maanden.",
+"h": "8ce805b2",
+"tk": 1
+},
+{
+"id": "kmarge-1-02",
+"ond": "kmarge",
+"s": 1,
+"soort": "reken",
+"titel": "De marge",
+"tekst": "Een winkel koopt een rugzak in voor €60 en verkoopt hem voor €78 (exclusief btw).",
+"delen": [
+{
+"id": "",
+"v": "Bereken de brutowinstmarge in procenten van de inkoopprijs.",
+"velden": [
+{
+"type": "open",
+"p": 1,
+"label": "Berekening en antwoord: brutowinstmarge",
+"ph": "Schrijf je berekening en je antwoord",
+"v": "Een winkel koopt een rugzak in voor €60 en verkoopt hem voor €78 (exclusief btw). Bereken de brutowinstmarge in procenten van de inkoopprijs. Schrijf de berekening en het antwoord op.",
+"model": "(verkoopprijs − inkoopprijs) : inkoopprijs × 100 = (78 − 60) : 60 × 100 = 30,0%",
+"g": [
+{
+"t": "het juiste antwoord: 30,0%, met een berekening",
+"p": 1
+}
+],
+"h": [],
+"een": 1,
+"nr": "kmarge-1-02-1"
+}
+],
+"uitw": [
+"(verkoopprijs − inkoopprijs) : inkoopprijs × 100 = (78 − 60) : 60 × 100 = 30,0%"
+]
+}
+],
+"p": 1,
+"h": "470e6da4",
+"tk": 1
+},
+{
+"id": "karbprod-1-03",
+"ond": "karbprod",
+"s": 1,
+"soort": "mc",
+"v": "Wat is prestatiebeloning?",
+"o": [
+"Wie goed werkt, krijgt beter betaald, bijvoorbeeld een bonus",
+"Iedereen krijgt precies hetzelfde loon, hoe hard hij ook werkt",
+"De ondernemer krijgt de winst die aan het eind van het jaar overblijft",
+"Een uitkering die je van het UWV krijgt als je werkloos bent"
+],
+"j": 0,
+"u": "Dat kan de arbeidsproductiviteit verhogen.",
+"h": "d242c44b",
+"tk": 1
+},
+{
+"id": "kcap-1-02",
+"ond": "kcap",
+"s": 1,
+"soort": "mc",
+"v": "Waar hangt de productiecapaciteit van af?",
+"o": [
+"Het aantal mensuren en de kapitaalgoederen",
+"De btw en de afzet van het bedrijf",
+"De omzet en de winst van vorig jaar",
+"De vraag van consumenten in de winkel"
+],
+"j": 0,
+"u": "Meer machines of meer uren = meer capaciteit.",
+"h": "bed36718",
+"tk": 1
+},
+{
+"id": "kmarkt-1-01",
+"ond": "kmarkt",
+"s": 1,
+"soort": "mc",
+"v": "Wat is een abstracte markt?",
+"o": [
+"Alle vraag naar en alle aanbod van een product, bijvoorbeeld de huizenmarkt",
+"Een weekmarkt met kraampjes op het plein in het centrum van de stad",
+"Een supermarkt waar je alle boodschappen voor de week kunt halen",
+"Een webwinkel waar je online producten bestelt en laat bezorgen"
+],
+"j": 0,
+"u": "Bij economie gaat het meestal over een abstracte markt.",
+"h": "cd985993",
+"tk": 1
+},
+{
+"id": "kmaxmin-1-05",
+"ond": "kmaxmin",
+"s": 1,
+"soort": "gf",
+"titel": "Goed of fout?",
+"tekst": "",
+"delen": [
+{
+"id": "",
+"v": "Goed of fout?",
+"velden": [
+{
+"type": "keuze",
+"opties": [
+"Goed",
+"Fout"
+],
+"j": 0,
+"p": 1,
+"label": "Bij een maximumprijs mag de prijs niet hoger zijn dan de overheid vaststelt."
+},
+{
+"type": "keuze",
+"opties": [
+"Goed",
+"Fout"
+],
+"j": 1,
+"p": 1,
+"label": "Een minimumprijs beschermt de consumenten."
+},
+{
+"type": "keuze",
+"opties": [
+"Goed",
+"Fout"
+],
+"j": 0,
+"p": 1,
+"label": "Op een transparante markt kun je prijzen goed vergelijken."
+},
+{
+"type": "keuze",
+"opties": [
+"Goed",
+"Fout"
+],
+"j": 1,
+"p": 1,
+"label": "Bij vrije marktwerking bepaalt de overheid de prijs."
+}
+],
+"uitw": [
+"Een minimumprijs beschermt de producenten.",
+"Bij vrije marktwerking bepalen vraag en aanbod de prijs."
+]
+}
+],
+"p": 4,
+"h": "8e37bbf1",
+"tk": 1
+},
+{
+"id": "kaandeel-1-03",
+"ond": "kaandeel",
+"s": 1,
+"soort": "mc",
+"v": "Een bedrijf verkoopt 600 van de 4.000 producten op de markt. Wat is het marktaandeel?",
+"o": [
+"15%",
+"6,7%",
+"66,7%",
+"1,5%"
+],
+"j": 0,
+"u": "(600 : 4.000) × 100 = 15%.",
+"h": "69a798bb",
+"tk": 1
+},
+{
+"id": "kvorm-1-07",
+"ond": "kvorm",
+"s": 1,
+"soort": "mc",
+"v": "Welke marktvorm heeft veel aanbieders met heterogene producten?",
+"o": [
+"Monopolistische concurrentie",
+"Volkomen concurrentie",
+"Oligopolie",
+"Monopolie"
+],
+"j": 0,
+"u": "Komt veel voor, bijvoorbeeld bij kleding en restaurants.",
+"h": "27951061",
+"tk": 1
+},
+{
+"id": "kkartel-1-01",
+"ond": "kkartel",
+"s": 1,
+"soort": "mc",
+"v": "Wat is een kartel?",
+"o": [
+"Een afspraak tussen bedrijven om de onderlinge concurrentie te beperken",
+"Een fusie waarbij twee bedrijven samen één nieuw bedrijf vormen",
+"Een monopolie dat de overheid zelf in handen heeft",
+"Een marketinginstrument om meer klanten te trekken"
+],
+"j": 0,
+"u": "Bijvoorbeeld afspraken over prijzen of hoeveelheden.",
+"h": "a2132be1",
+"tk": 1
+}
+],
+"2": [
+{
+"id": "kfactor-2-03",
+"ond": "kfactor",
+"s": 2,
+"soort": "indeel",
+"titel": "Welke productiefactor?",
+"tekst": "",
+"delen": [
+{
+"id": "",
+"v": "Bij welke productiefactor hoort het?",
+"velden": [
+{
+"type": "keuze",
+"opties": [
+"Natuur",
+"Arbeid",
+"Kapitaal",
+"Ondernemerschap"
+],
+"j": 3,
+"p": 1,
+"label": "Een bakker die zijn eigen zaak leidt"
+},
+{
+"type": "keuze",
+"opties": [
+"Natuur",
+"Arbeid",
+"Kapitaal",
+"Ondernemerschap"
+],
+"j": 0,
+"p": 1,
+"label": "Klei waar stenen van worden gemaakt"
+},
+{
+"type": "keuze",
+"opties": [
+"Natuur",
+"Arbeid",
+"Kapitaal",
+"Ondernemerschap"
+],
+"j": 2,
+"p": 1,
+"label": "Een heftruck in een magazijn"
+},
+{
+"type": "keuze",
+"opties": [
+"Natuur",
+"Arbeid",
+"Kapitaal",
+"Ondernemerschap"
+],
+"j": 1,
+"p": 1,
+"label": "Een kassamedewerker"
+},
+{
+"type": "keuze",
+"opties": [
+"Natuur",
+"Arbeid",
+"Kapitaal",
+"Ondernemerschap"
+],
+"j": 0,
+"p": 1,
+"label": "Een stuk landbouwgrond"
+},
+{
+"type": "keuze",
+"opties": [
+"Natuur",
+"Arbeid",
+"Kapitaal",
+"Ondernemerschap"
+],
+"j": 2,
+"p": 1,
+"label": "Een computer op kantoor"
+}
+],
+"uitw": [
+"Natuur: grond en grondstoffen. Arbeid: inspanning van mensen. Kapitaal: kapitaalgoederen. Ondernemerschap: de ondernemer die alles leidt."
+]
+}
+],
+"p": 6,
+"h": "e78736ca",
+"tk": 1
+},
+{
+"id": "kkosten-2-01",
+"ond": "kkosten",
+"s": 2,
+"soort": "mc",
+"v": "Waarom gaat een bedrijf investeren in nieuwe machines?",
+"o": [
+"Om sneller en schoner te produceren",
+"Om meer btw aan de overheid te betalen",
+"Om de vaste kosten zo hoog mogelijk te maken",
+"Om minder producten te hoeven verkopen"
+],
+"j": 0,
+"u": "Nieuwe machines verhogen vaak de arbeidsproductiviteit.",
+"h": "0acaf80f",
+"tk": 1
+},
+{
+"id": "kafschr-2-03",
+"ond": "kafschr",
+"s": 2,
+"soort": "reken",
+"titel": "Terugrekenen",
+"tekst": "Een drukkerij schrijft een printer 5 jaar lang €3.500 per jaar af. De restwaarde is €4.000.",
+"delen": [
+{
+"id": "",
+"v": "Bereken de aanschafprijs van de printer.",
+"velden": [
+{
+"type": "open",
+"p": 1,
+"label": "Berekening en antwoord: aanschafprijs",
+"ph": "Schrijf je berekening en je antwoord",
+"v": "Een drukkerij schrijft een printer 5 jaar lang €3.500 per jaar af. De restwaarde is €4.000. Bereken de aanschafprijs van de printer. Schrijf de berekening en het antwoord op.",
+"model": "5 × 3.500 = 17.500 afschrijving in totaal. 17.500 + 4.000 = €21.500",
+"g": [
+{
+"t": "het juiste antwoord: €21.500,00, met een berekening",
+"p": 1
+}
+],
+"h": [],
+"een": 1,
+"nr": "kafschr-2-03-1"
+}
+],
+"uitw": [
+"5 × 3.500 = 17.500 afschrijving in totaal. 17.500 + 4.000 = €21.500"
+]
+}
+],
+"p": 1,
+"h": "7cf28082",
+"tk": 1
+},
+{
+"id": "kkostprijs-2-01",
+"ond": "kkostprijs",
+"s": 2,
+"soort": "mc",
+"v": "Een fabriek maakt 26.000 scooters. Vaste kosten € 9 miljoen, variabele kosten € 5,3 miljoen. Wat is de kostprijs?",
+"o": [
+"€ 550",
+"€ 346",
+"€ 204",
+"€ 14.300"
+],
+"j": 0,
+"u": "14,3 miljoen : 26.000 = € 550.",
+"h": "d997cc4c",
+"tk": 1
+},
+{
+"id": "kprijs-2-05",
+"ond": "kprijs",
+"s": 2,
+"soort": "reken",
+"titel": "Van inkoop tot kassa",
+"tekst": "Een winkel koopt een koffiezetapparaat in voor €240. De brutowinstopslag is 30%. De btw is 21%.",
+"delen": [
+{
+"id": "a",
+"v": "Bereken de verkoopprijs exclusief btw.",
+"velden": [
+{
+"type": "open",
+"p": 1,
+"label": "Berekening en antwoord: verkoopprijs",
+"ph": "Schrijf je berekening en je antwoord",
+"v": "Een winkel koopt een koffiezetapparaat in voor €240. De brutowinstopslag is 30%. De btw is 21%. Bereken de verkoopprijs exclusief btw. Schrijf de berekening en het antwoord op.",
+"model": "(240 : 100) × 130 = €312",
+"g": [
+{
+"t": "het juiste antwoord: €312,00, met een berekening",
+"p": 1
+}
+],
+"h": [],
+"een": 1,
+"nr": "kprijs-2-05-1"
+}
+],
+"uitw": [
+"(240 : 100) × 130 = €312"
+]
+},
+{
+"id": "b",
+"v": "Bereken de consumentenprijs.",
+"velden": [
+{
+"type": "open",
+"p": 1,
+"label": "Berekening en antwoord: consumentenprijs",
+"ph": "Schrijf je berekening en je antwoord",
+"v": "Een winkel koopt een koffiezetapparaat in voor €240. De brutowinstopslag is 30%. De btw is 21%. Bereken de consumentenprijs. Schrijf de berekening en het antwoord op.",
+"model": "(312 : 100) × 121 = €377,52",
+"g": [
+{
+"t": "het juiste antwoord: €377,52, met een berekening",
+"p": 1
+}
+],
+"h": [],
+"een": 1,
+"nr": "kprijs-2-05-2"
+}
+],
+"uitw": [
+"(312 : 100) × 121 = €377,52"
+]
+}
+],
+"p": 2,
+"h": "934a3d35",
+"tk": 1
+},
+{
+"id": "kwinst-2-01",
+"ond": "kwinst",
+"s": 2,
+"soort": "mc",
+"v": "Omzet € 89.600, inkoopwaarde € 22.500, bedrijfskosten € 55.200. Wat is de nettowinst?",
+"o": [
+"€ 11.900",
+"€ 67.100",
+"€ 34.400",
+"€ 12.900"
+],
+"j": 0,
+"u": "89.600 − 22.500 = 67.100; 67.100 − 55.200 = € 11.900.",
+"h": "d53cec37",
+"tk": 1
+},
+{
+"id": "kbtw-2-03",
+"ond": "kbtw",
+"s": 2,
+"soort": "reken",
+"titel": "Afdragen",
+"tekst": "Een kledingwinkel heeft in een kwartaal €24.000 omzet exclusief btw. Hij kocht voor €9.000 exclusief btw in. Over alles geldt 21% btw.",
+"delen": [
+{
+"id": "a",
+"v": "Bereken de btw die hij van klanten ontvangt.",
+"velden": [
+{
+"type": "open",
+"p": 1,
+"label": "Berekening en antwoord: ontvangen btw",
+"ph": "Schrijf je berekening en je antwoord",
+"v": "Een kledingwinkel heeft in een kwartaal €24.000 omzet exclusief btw. Hij kocht voor €9.000 exclusief btw in. Over alles geldt 21% btw. Bereken de btw die hij van klanten ontvangt. Schrijf de berekening en het antwoord op.",
+"model": "(21 : 100) × 24.000 = €5.040",
+"g": [
+{
+"t": "het juiste antwoord: €5.040,00, met een berekening",
+"p": 1
+}
+],
+"h": [],
+"een": 1,
+"nr": "kbtw-2-03-1"
+}
+],
+"uitw": [
+"(21 : 100) × 24.000 = €5.040"
+]
+},
+{
+"id": "b",
+"v": "Bereken de btw die hij zelf bij de inkoop betaalde.",
+"velden": [
+{
+"type": "open",
+"p": 1,
+"label": "Berekening en antwoord: betaalde btw",
+"ph": "Schrijf je berekening en je antwoord",
+"v": "Een kledingwinkel heeft in een kwartaal €24.000 omzet exclusief btw. Hij kocht voor €9.000 exclusief btw in. Over alles geldt 21% btw. Bereken de btw die hij zelf bij de inkoop betaalde. Schrijf de berekening en het antwoord op.",
+"model": "(21 : 100) × 9.000 = €1.890",
+"g": [
+{
+"t": "het juiste antwoord: €1.890,00, met een berekening",
+"p": 1
+}
+],
+"h": [],
+"een": 1,
+"nr": "kbtw-2-03-2"
+}
+],
+"uitw": [
+"(21 : 100) × 9.000 = €1.890"
+]
+},
+{
+"id": "c",
+"v": "Bereken hoeveel btw hij afdraagt aan de Belastingdienst.",
+"velden": [
+{
+"type": "open",
+"p": 1,
+"label": "Berekening en antwoord: afdragen",
+"ph": "Schrijf je berekening en je antwoord",
+"v": "Een kledingwinkel heeft in een kwartaal €24.000 omzet exclusief btw. Hij kocht voor €9.000 exclusief btw in. Over alles geldt 21% btw. Bereken hoeveel btw hij afdraagt aan de Belastingdienst. Schrijf de berekening en het antwoord op.",
+"model": "5.040 − 1.890 = €3.150",
+"g": [
+{
+"t": "het juiste antwoord: €3.150,00, met een berekening",
+"p": 1
+}
+],
+"h": [],
+"een": 1,
+"nr": "kbtw-2-03-3"
+}
+],
+"uitw": [
+"5.040 − 1.890 = €3.150"
+]
+}
+],
+"p": 3,
+"h": "780a4eb6",
+"tk": 1
+},
+{
+"id": "kmarge-2-02",
+"ond": "kmarge",
+"s": 2,
+"soort": "reken",
+"titel": "Bloemen",
+"tekst": "Een bloemist koopt een bos tulpen in voor €2,40 en verkoopt hem voor €3,95 (exclusief btw).",
+"delen": [
+{
+"id": "",
+"v": "Bereken de brutowinstmarge. Rond af op 1 decimaal.",
+"velden": [
+{
+"type": "open",
+"p": 1,
+"label": "Berekening en antwoord: brutowinstmarge",
+"ph": "Schrijf je berekening en je antwoord",
+"v": "Een bloemist koopt een bos tulpen in voor €2,40 en verkoopt hem voor €3,95 (exclusief btw). Bereken de brutowinstmarge. Rond af op 1 decimaal. Schrijf de berekening en het antwoord op.",
+"model": "(3,95 − 2,40) : 2,40 × 100 = 64,6%",
+"g": [
+{
+"t": "het juiste antwoord: 64,6%, met een berekening",
+"p": 1
+}
+],
+"h": [],
+"een": 1,
+"nr": "kmarge-2-02-1"
+}
+],
+"uitw": [
+"(3,95 − 2,40) : 2,40 × 100 = 64,6%"
+]
+}
+],
+"p": 1,
+"h": "2e8dab89",
+"tk": 1
+},
+{
+"id": "karbprod-2-03",
+"ond": "karbprod",
+"s": 2,
+"soort": "reken",
+"titel": "Een nieuwe machine",
+"tekst": "Een werkplaats maakte met 6 werknemers 360 kozijnen per dag. Na de aankoop van een nieuwe machine maken 5 werknemers 400 kozijnen per dag.",
+"delen": [
+{
+"id": "a",
+"v": "Bereken de arbeidsproductiviteit per dag voor de machine.",
+"velden": [
+{
+"type": "open",
+"p": 1,
+"label": "Berekening en antwoord: voor",
+"ph": "Schrijf je berekening en je antwoord",
+"v": "Een werkplaats maakte met 6 werknemers 360 kozijnen per dag. Na de aankoop van een nieuwe machine maken 5 werknemers 400 kozijnen per dag. Bereken de arbeidsproductiviteit per dag voor de machine. Schrijf de berekening en het antwoord op.",
+"model": "360 : 6 = 60",
+"g": [
+{
+"t": "het juiste antwoord: 60 kozijnen, met een berekening",
+"p": 1
+}
+],
+"h": [],
+"een": 1,
+"nr": "karbprod-2-03-1"
+}
+],
+"uitw": [
+"360 : 6 = 60"
+]
+},
+{
+"id": "b",
+"v": "Bereken de arbeidsproductiviteit per dag na de machine.",
+"velden": [
+{
+"type": "open",
+"p": 1,
+"label": "Berekening en antwoord: na",
+"ph": "Schrijf je berekening en je antwoord",
+"v": "Een werkplaats maakte met 6 werknemers 360 kozijnen per dag. Na de aankoop van een nieuwe machine maken 5 werknemers 400 kozijnen per dag. Bereken de arbeidsproductiviteit per dag na de machine. Schrijf de berekening en het antwoord op.",
+"model": "400 : 5 = 80",
+"g": [
+{
+"t": "het juiste antwoord: 80 kozijnen, met een berekening",
+"p": 1
+}
+],
+"h": [],
+"een": 1,
+"nr": "karbprod-2-03-2"
+}
+],
+"uitw": [
+"400 : 5 = 80"
+]
+},
+{
+"id": "c",
+"v": "Bereken met hoeveel procent de arbeidsproductiviteit is gestegen. Rond af op 1 decimaal.",
+"velden": [
+{
+"type": "open",
+"p": 1,
+"label": "Berekening en antwoord: stijging",
+"ph": "Schrijf je berekening en je antwoord",
+"v": "Een werkplaats maakte met 6 werknemers 360 kozijnen per dag. Na de aankoop van een nieuwe machine maken 5 werknemers 400 kozijnen per dag. Bereken met hoeveel procent de arbeidsproductiviteit is gestegen. Rond af op 1 decimaal. Schrijf de berekening en het antwoord op.",
+"model": "(80 − 60) : 60 × 100 = 33,3%",
+"g": [
+{
+"t": "het juiste antwoord: 33,3%, met een berekening",
+"p": 1
+}
+],
+"h": [],
+"een": 1,
+"nr": "karbprod-2-03-3"
+}
+],
+"uitw": [
+"(80 − 60) : 60 × 100 = 33,3%"
+]
+}
+],
+"p": 3,
+"h": "f25c0262",
+"tk": 1
+},
+{
+"id": "kcap-2-01",
+"ond": "kcap",
+"s": 2,
+"soort": "mc",
+"v": "Een bedrijf schakelt over op groene stroom en duurzame grondstoffen. Dit is een voorbeeld van ...",
+"o": [
+"maatschappelijk verantwoord ondernemen",
+"een kartel met andere bedrijven",
+"een fusie tussen twee bedrijven",
+"een monopolie op groene stroom"
+],
+"j": 0,
+"u": "Het bedrijf houdt rekening met het milieu.",
+"h": "6c67edf6",
+"tk": 1
+},
+{
+"id": "kmarkt-2-05",
+"ond": "kmarkt",
+"s": 2,
+"soort": "indeel",
+"titel": "Welke lijn verschuift?",
+"tekst": "",
+"delen": [
+{
+"id": "",
+"v": "Wat gebeurt er op de markt?",
+"velden": [
+{
+"type": "keuze",
+"opties": [
+"Vraaglijn naar rechts",
+"Vraaglijn naar links",
+"Aanbodlijn naar rechts",
+"Aanbodlijn naar links"
+],
+"j": 0,
+"p": 1,
+"label": "De inkomens van consumenten stijgen."
+},
+{
+"type": "keuze",
+"opties": [
+"Vraaglijn naar rechts",
+"Vraaglijn naar links",
+"Aanbodlijn naar rechts",
+"Aanbodlijn naar links"
+],
+"j": 3,
+"p": 1,
+"label": "Door droogte mislukt de oogst."
+},
+{
+"type": "keuze",
+"opties": [
+"Vraaglijn naar rechts",
+"Vraaglijn naar links",
+"Aanbodlijn naar rechts",
+"Aanbodlijn naar links"
+],
+"j": 2,
+"p": 1,
+"label": "Er komen veel nieuwe producenten bij."
+},
+{
+"type": "keuze",
+"opties": [
+"Vraaglijn naar rechts",
+"Vraaglijn naar links",
+"Aanbodlijn naar rechts",
+"Aanbodlijn naar links"
+],
+"j": 1,
+"p": 1,
+"label": "Consumenten stappen over op een beter product."
+},
+{
+"type": "keuze",
+"opties": [
+"Vraaglijn naar rechts",
+"Vraaglijn naar links",
+"Aanbodlijn naar rechts",
+"Aanbodlijn naar links"
+],
+"j": 3,
+"p": 1,
+"label": "Er is een tekort aan grondstoffen."
+}
+],
+"uitw": [
+"Meer vraag: vraaglijn naar rechts. Minder aanbod: aanbodlijn naar links."
+]
+}
+],
+"p": 5,
+"h": "ac64b035",
+"tk": 1
+},
+{
+"id": "kmaxmin-2-05",
+"ond": "kmaxmin",
+"s": 2,
+"soort": "mc",
+"v": "Wanneer werkt het samenspel van vraag, aanbod en prijs het best?",
+"o": [
+"Bij veel aanbieders, veel vragers en een transparante markt",
+"Bij één aanbieder die precies weet wat de klanten willen",
+"Als de overheid voor alle producten de prijzen bepaalt",
+"Als bedrijven onderling afspraken over de prijzen maken"
+],
+"j": 0,
+"u": "Dan is er echte concurrentie.",
+"h": "77218f93",
+"tk": 1
+},
+{
+"id": "kaandeel-2-03",
+"ond": "kaandeel",
+"s": 2,
+"soort": "reken",
+"titel": "Groeit het?",
+"tekst": "Vorig jaar had een bakkerijketen €4,2 miljoen omzet op een totale markt van €35 miljoen. Dit jaar is de omzet €5,1 miljoen op een markt van €37,5 miljoen.",
+"delen": [
+{
+"id": "a",
+"v": "Bereken het marktaandeel van vorig jaar.",
+"velden": [
+{
+"type": "open",
+"p": 1,
+"label": "Berekening en antwoord: vorig jaar",
+"ph": "Schrijf je berekening en je antwoord",
+"v": "Vorig jaar had een bakkerijketen €4,2 miljoen omzet op een totale markt van €35 miljoen. Dit jaar is de omzet €5,1 miljoen op een markt van €37,5 miljoen. Bereken het marktaandeel van vorig jaar. Schrijf de berekening en het antwoord op.",
+"model": "(4,2 : 35) × 100 = 12,0%",
+"g": [
+{
+"t": "het juiste antwoord: 12,0%, met een berekening",
+"p": 1
+}
+],
+"h": [],
+"een": 1,
+"nr": "kaandeel-2-03-1"
+}
+],
+"uitw": [
+"(4,2 : 35) × 100 = 12,0%"
+]
+},
+{
+"id": "b",
+"v": "Bereken het marktaandeel van dit jaar.",
+"velden": [
+{
+"type": "open",
+"p": 1,
+"label": "Berekening en antwoord: dit jaar",
+"ph": "Schrijf je berekening en je antwoord",
+"v": "Vorig jaar had een bakkerijketen €4,2 miljoen omzet op een totale markt van €35 miljoen. Dit jaar is de omzet €5,1 miljoen op een markt van €37,5 miljoen. Bereken het marktaandeel van dit jaar. Schrijf de berekening en het antwoord op.",
+"model": "(5,1 : 37,5) × 100 = 13,6%",
+"g": [
+{
+"t": "het juiste antwoord: 13,6%, met een berekening",
+"p": 1
+}
+],
+"h": [],
+"een": 1,
+"nr": "kaandeel-2-03-2"
+}
+],
+"uitw": [
+"(5,1 : 37,5) × 100 = 13,6%"
+]
+}
+],
+"p": 2,
+"h": "2ef50480",
+"tk": 1
+},
+{
+"id": "kvorm-2-05",
+"ond": "kvorm",
+"s": 2,
+"soort": "mc",
+"v": "Hoe ontstaat een prijzenoorlog?",
+"o": [
+"Als één aanbieder de prijs verlaagt en de anderen volgen",
+"Als de overheid een maximumprijs voor het product instelt",
+"Als twee grote bedrijven samen fuseren tot één bedrijf",
+"Als de vraag naar het product door de crisis daalt"
+],
+"j": 0,
+"u": "Dit gebeurt vooral bij een oligopolie met een homogeen product.",
+"h": "c34bd0b1",
+"tk": 1
+},
+{
+"id": "kkartel-2-02",
+"ond": "kkartel",
+"s": 2,
+"soort": "mc",
+"v": "Drie bouwbedrijven spreken af wie welke opdracht krijgt. Wat is dit?",
+"o": [
+"Een kartel",
+"Een fusie",
+"Een monopolie",
+"Een prijzenoorlog"
+],
+"j": 0,
+"u": "Een afspraak om de concurrentie te beperken is een kartel. Dat is verboden.",
+"h": "fac81844",
+"tk": 1
+}
+],
+"3": [
+{
+"id": "kfactor-3-01",
+"ond": "kfactor",
+"s": 3,
+"soort": "uitleg",
+"titel": "Van boon naar koffie",
+"tekst": "",
+"delen": [
+{
+"id": "",
+"v": "Een koffiebranderij koopt ruwe koffiebonen, brandt ze en verpakt ze. Leg uit wat toegevoegde waarde is, met dit voorbeeld.",
+"velden": [
+{
+"type": "open",
+"p": 2,
+"label": "Uitleg",
+"ph": "Typ hier je antwoord",
+"model": "Toegevoegde waarde is de extra waarde die ontstaat doordat een bedrijf een product bewerkt. Gebrande en verpakte koffie is meer waard dan de ruwe bonen; dat verschil is de toegevoegde waarde.",
+"g": [
+{
+"t": "extra waarde door bewerking",
+"p": 1
+},
+{
+"t": "toegepast: gebrande, verpakte koffie is meer waard dan ruwe bonen",
+"p": 1
+}
+],
+"v": "Een koffiebranderij koopt ruwe koffiebonen, brandt ze en verpakt ze. Leg uit wat toegevoegde waarde is, met dit voorbeeld.",
+"h": [],
+"nr": "kfactor-3-01-1"
+}
+],
+"uitw": [
+"Toegevoegde waarde is de extra waarde die ontstaat doordat een bedrijf een product bewerkt. Gebrande en verpakte koffie is meer waard dan de ruwe bonen; dat verschil is de toegevoegde waarde."
+]
+}
+],
+"p": 2,
+"h": "e27f98db",
+"tk": 1
+},
+{
+"id": "kkosten-3-01",
+"ond": "kkosten",
+"s": 3,
+"soort": "uitleg",
+"titel": "Investeren",
+"tekst": "",
+"delen": [
+{
+"id": "",
+"v": "Een bakkerij koopt een nieuwe, snellere oven. Leg uit wat investeren is en waarom de bakkerij dat doet.",
+"velden": [
+{
+"type": "open",
+"p": 2,
+"label": "Uitleg",
+"ph": "Typ hier je antwoord",
+"model": "Investeren is geld besteden aan productiemiddelen, zoals een nieuwe oven. De bakkerij doet dat om sneller (of schoner) te produceren, zodat ze meer kan maken of goedkoper kan werken.",
+"g": [
+{
+"t": "geld besteden aan productiemiddelen (kapitaalgoederen)",
+"p": 1
+},
+{
+"t": "doel: sneller, meer of goedkoper produceren",
+"p": 1
+}
+],
+"v": "Een bakkerij koopt een nieuwe, snellere oven. Leg uit wat investeren is en waarom de bakkerij dat doet.",
+"h": [],
+"nr": "kkosten-3-01-1"
+}
+],
+"uitw": [
+"Investeren is geld besteden aan productiemiddelen, zoals een nieuwe oven. De bakkerij doet dat om sneller (of schoner) te produceren, zodat ze meer kan maken of goedkoper kan werken."
+]
+}
+],
+"p": 2,
+"h": "240d5225",
+"tk": 1
+},
+{
+"id": "kafschr-3-02",
+"ond": "kafschr",
+"s": 3,
+"soort": "uitleg",
+"titel": "Niet alles in één keer",
+"tekst": "",
+"delen": [
+{
+"id": "",
+"v": "Leg uit waarom een bedrijf de aanschafprijs van een machine over de gebruiksjaren verdeelt.",
+"velden": [
+{
+"type": "open",
+"p": 2,
+"label": "Uitleg",
+"ph": "Typ hier je antwoord",
+"model": "De machine wordt meerdere jaren gebruikt. Daarom horen de kosten bij al die jaren. Als je alles in één jaar telt, lijkt dat jaar heel duur en de andere jaren te goedkoop.",
+"g": [
+{
+"t": "de machine wordt meerdere jaren gebruikt",
+"p": 1
+},
+{
+"t": "de kosten horen bij al die jaren (anders klopt de kostprijs per jaar niet)",
+"p": 1
+}
+],
+"v": "Leg uit waarom een bedrijf de aanschafprijs van een machine over de gebruiksjaren verdeelt.",
+"h": [],
+"nr": "kafschr-3-02-1"
+}
+],
+"uitw": [
+"De machine wordt meerdere jaren gebruikt. Daarom horen de kosten bij al die jaren. Als je alles in één jaar telt, lijkt dat jaar heel duur en de andere jaren te goedkoop."
+]
+}
+],
+"p": 2,
+"h": "8a312bf5",
+"tk": 1
+},
+{
+"id": "kkostprijs-3-01",
+"ond": "kkostprijs",
+"s": 3,
+"soort": "reken",
+"titel": "Hoeveel moet je maken?",
+"tekst": "Een bedrijf maakt lampen. De vaste kosten zijn €90.000 per jaar. De variabele kosten zijn €8 per lamp.",
+"delen": [
+{
+"id": "a",
+"v": "Bereken de kostprijs per lamp bij 6.000 lampen.",
+"velden": [
+{
+"type": "open",
+"p": 1,
+"label": "Berekening en antwoord: bij 6.000",
+"ph": "Schrijf je berekening en je antwoord",
+"v": "Een bedrijf maakt lampen. De vaste kosten zijn €90.000 per jaar. De variabele kosten zijn €8 per lamp. Bereken de kostprijs per lamp bij 6.000 lampen. Schrijf de berekening en het antwoord op.",
+"model": "(90.000 + 6.000 × 8) : 6.000 = 138.000 : 6.000 = €23",
+"g": [
+{
+"t": "het juiste antwoord: €23,00, met een berekening",
+"p": 1
+}
+],
+"h": [],
+"een": 1,
+"nr": "kkostprijs-3-01-1"
+}
+],
+"uitw": [
+"(90.000 + 6.000 × 8) : 6.000 = 138.000 : 6.000 = €23"
+]
+},
+{
+"id": "b",
+"v": "Bereken met hoeveel procent de kostprijs daalt als het bedrijf 9.000 lampen maakt. Rond af op 1 decimaal. Typ een min-teken.",
+"velden": [
+{
+"type": "open",
+"p": 1,
+"label": "Berekening en antwoord: verandering",
+"ph": "Schrijf je berekening en je antwoord",
+"v": "Een bedrijf maakt lampen. De vaste kosten zijn €90.000 per jaar. De variabele kosten zijn €8 per lamp. Bereken met hoeveel procent de kostprijs daalt als het bedrijf 9.000 lampen maakt. Rond af op 1 decimaal. Typ een min-teken. Schrijf de berekening en het antwoord op.",
+"model": "Bij 9.000: (90.000 + 72.000) : 9.000 = €18. (18 − 23) : 23 × 100 = −21,7%",
+"g": [
+{
+"t": "het juiste antwoord: -21,7%, met een berekening",
+"p": 1
+}
+],
+"h": [],
+"een": 1,
+"nr": "kkostprijs-3-01-2"
+}
+],
+"uitw": [
+"Bij 9.000: (90.000 + 72.000) : 9.000 = €18. (18 − 23) : 23 × 100 = −21,7%"
+]
+}
+],
+"p": 2,
+"h": "a68231ae",
+"tk": 1
+},
+{
+"id": "kprijs-3-01",
+"ond": "kprijs",
+"s": 3,
+"soort": "mc",
+"v": "De inkoopprijs van een tv is € 528. Brutowinstopslag 25%, btw 21%. Wat is de consumentenprijs?",
+"o": [
+"€ 798,60",
+"€ 765,60",
+"€ 660,00",
+"€ 776,16"
+],
+"j": 0,
+"u": "528 + 132 = 660; 660 × 1,21 = € 798,60.",
+"h": "b269d05f",
+"tk": 1
+},
+{
+"id": "kwinst-3-01",
+"ond": "kwinst",
+"s": 3,
+"soort": "reken",
+"titel": "Hoeveel moet je verkopen?",
+"tekst": "Een fietsenmaker verkoopt e-bikes voor €2.400 (exclusief btw). De inkoopprijs is €1.650 per fiets. De bedrijfskosten zijn €60.000 per jaar.",
+"delen": [
+{
+"id": "a",
+"v": "Bereken de brutowinst per fiets.",
+"velden": [
+{
+"type": "open",
+"p": 1,
+"label": "Berekening en antwoord: brutowinst per fiets",
+"ph": "Schrijf je berekening en je antwoord",
+"v": "Een fietsenmaker verkoopt e-bikes voor €2.400 (exclusief btw). De inkoopprijs is €1.650 per fiets. De bedrijfskosten zijn €60.000 per jaar. Bereken de brutowinst per fiets. Schrijf de berekening en het antwoord op.",
+"model": "2.400 − 1.650 = €750",
+"g": [
+{
+"t": "het juiste antwoord: €750,00, met een berekening",
+"p": 1
+}
+],
+"h": [],
+"een": 1,
+"nr": "kwinst-3-01-1"
+}
+],
+"uitw": [
+"2.400 − 1.650 = €750"
+]
+},
+{
+"id": "b",
+"v": "Hoeveel e-bikes moet hij minstens verkopen om geen verlies te maken?",
+"velden": [
+{
+"type": "open",
+"p": 1,
+"label": "Berekening en antwoord: aantal",
+"ph": "Schrijf je berekening en je antwoord",
+"v": "Een fietsenmaker verkoopt e-bikes voor €2.400 (exclusief btw). De inkoopprijs is €1.650 per fiets. De bedrijfskosten zijn €60.000 per jaar. Hoeveel e-bikes moet hij minstens verkopen om geen verlies te maken? Schrijf de berekening en het antwoord op.",
+"model": "60.000 : 750 = 80 e-bikes",
+"g": [
+{
+"t": "het juiste antwoord: 80 fietsen, met een berekening",
+"p": 1
+}
+],
+"h": [],
+"een": 1,
+"nr": "kwinst-3-01-2"
+}
+],
+"uitw": [
+"60.000 : 750 = 80 e-bikes"
+]
+}
+],
+"p": 2,
+"h": "0de41e71",
+"tk": 1
+},
+{
+"id": "kbtw-3-02",
+"ond": "kbtw",
+"s": 3,
+"soort": "uitleg",
+"titel": "Btw kost niets",
+"tekst": "",
+"delen": [
+{
+"id": "",
+"v": "Leg uit waarom de btw een ondernemer eigenlijk niets kost, en waarom hij daarom met bedragen exclusief btw rekent.",
+"velden": [
+{
+"type": "open",
+"p": 2,
+"label": "Uitleg",
+"ph": "Typ hier je antwoord",
+"model": "De btw die hij van klanten ontvangt, gaat naar de Belastingdienst. De btw die hij zelf betaalt, krijgt hij terug. De btw is dus niet van hem: zijn echte omzet en kosten zijn de bedragen zonder btw.",
+"g": [
+{
+"t": "ontvangen btw gaat naar de Belastingdienst en betaalde btw krijgt hij terug",
+"p": 1
+},
+{
+"t": "dus rekent hij met bedragen zonder btw (de btw is niet van hem)",
+"p": 1
+}
+],
+"v": "Leg uit waarom de btw een ondernemer eigenlijk niets kost, en waarom hij daarom met bedragen exclusief btw rekent.",
+"h": [],
+"nr": "kbtw-3-02-1"
+}
+],
+"uitw": [
+"De btw die hij van klanten ontvangt, gaat naar de Belastingdienst. De btw die hij zelf betaalt, krijgt hij terug. De btw is dus niet van hem: zijn echte omzet en kosten zijn de bedragen zonder btw."
+]
+}
+],
+"p": 2,
+"h": "3abd4ef1",
+"tk": 1
+},
+{
+"id": "kmarge-3-01",
+"ond": "kmarge",
+"s": 3,
+"soort": "reken",
+"titel": "Twee producten",
+"tekst": "Een winkel verkoopt pet A (inkoop €12, verkoop €18) en jas B (inkoop €45, verkoop €63). Alle bedragen zijn exclusief btw.",
+"delen": [
+{
+"id": "a",
+"v": "Bereken de brutowinstmarge van pet A.",
+"velden": [
+{
+"type": "open",
+"p": 1,
+"label": "Berekening en antwoord: marge A",
+"ph": "Schrijf je berekening en je antwoord",
+"v": "Een winkel verkoopt pet A (inkoop €12, verkoop €18) en jas B (inkoop €45, verkoop €63). Alle bedragen zijn exclusief btw. Bereken de brutowinstmarge van pet A. Schrijf de berekening en het antwoord op.",
+"model": "(18 − 12) : 12 × 100 = 50,0%",
+"g": [
+{
+"t": "het juiste antwoord: 50,0%, met een berekening",
+"p": 1
+}
+],
+"h": [],
+"een": 1,
+"nr": "kmarge-3-01-1"
+}
+],
+"uitw": [
+"(18 − 12) : 12 × 100 = 50,0%"
+]
+},
+{
+"id": "b",
+"v": "Bereken de brutowinstmarge van jas B.",
+"velden": [
+{
+"type": "open",
+"p": 1,
+"label": "Berekening en antwoord: marge B",
+"ph": "Schrijf je berekening en je antwoord",
+"v": "Een winkel verkoopt pet A (inkoop €12, verkoop €18) en jas B (inkoop €45, verkoop €63). Alle bedragen zijn exclusief btw. Bereken de brutowinstmarge van jas B. Schrijf de berekening en het antwoord op.",
+"model": "(63 − 45) : 45 × 100 = 40,0%",
+"g": [
+{
+"t": "het juiste antwoord: 40,0%, met een berekening",
+"p": 1
+}
+],
+"h": [],
+"een": 1,
+"nr": "kmarge-3-01-2"
+}
+],
+"uitw": [
+"(63 − 45) : 45 × 100 = 40,0%"
+]
+},
+{
+"id": "c",
+"v": "Bereken de brutowinst als de winkel 30 petten en 10 jassen verkoopt.",
+"velden": [
+{
+"type": "open",
+"p": 1,
+"label": "Berekening en antwoord: brutowinst",
+"ph": "Schrijf je berekening en je antwoord",
+"v": "Een winkel verkoopt pet A (inkoop €12, verkoop €18) en jas B (inkoop €45, verkoop €63). Alle bedragen zijn exclusief btw. Bereken de brutowinst als de winkel 30 petten en 10 jassen verkoopt. Schrijf de berekening en het antwoord op.",
+"model": "30 × 6 + 10 × 18 = 180 + 180 = €360",
+"g": [
+{
+"t": "het juiste antwoord: €360,00, met een berekening",
+"p": 1
+}
+],
+"h": [],
+"een": 1,
+"nr": "kmarge-3-01-3"
+}
+],
+"uitw": [
+"30 × 6 + 10 × 18 = 180 + 180 = €360"
+]
+}
+],
+"p": 3,
+"h": "b4167826",
+"tk": 1
+},
+{
+"id": "karbprod-3-01",
+"ond": "karbprod",
+"s": 3,
+"soort": "mc",
+"v": "Een bedrijf met 6 medewerkers (5 dagen per week) maakt 12.480 trampolines per jaar. Hoeveel per werknemer per dag?",
+"o": [
+"8",
+"48",
+"240",
+"40"
+],
+"j": 0,
+"u": "12.480 : 52 = 240 per week; : 5 = 48 per dag; : 6 = 8.",
+"h": "ca051ea9",
+"tk": 1
+},
+{
+"id": "kcap-3-02",
+"ond": "kcap",
+"s": 3,
+"soort": "uitleg",
+"titel": "Vol benut",
+"tekst": "",
+"delen": [
+{
+"id": "",
+"v": "Een fabriek benut haar productiecapaciteit voor 100%. Toch stijgt de vraag. Leg uit wat productiecapaciteit is en wat de fabriek kan doen.",
+"velden": [
+{
+"type": "open",
+"p": 2,
+"label": "Uitleg",
+"ph": "Typ hier je antwoord",
+"model": "Productiecapaciteit is de maximale hoeveelheid producten die een bedrijf kan maken. Bij 100% werken alle mensen en machines al. Om meer te maken moet de fabriek investeren in extra machines of meer mensen aannemen (meer mensuren).",
+"g": [
+{
+"t": "productiecapaciteit: de maximale productie",
+"p": 1
+},
+{
+"t": "meer maken kan alleen met extra kapitaalgoederen of meer mensuren",
+"p": 1
+}
+],
+"v": "Een fabriek benut haar productiecapaciteit voor 100%. Toch stijgt de vraag. Leg uit wat productiecapaciteit is en wat de fabriek kan doen.",
+"h": [],
+"nr": "kcap-3-02-1"
+}
+],
+"uitw": [
+"Productiecapaciteit is de maximale hoeveelheid producten die een bedrijf kan maken. Bij 100% werken alle mensen en machines al. Om meer te maken moet de fabriek investeren in extra machines of meer mensen aannemen (meer mensuren)."
+]
+}
+],
+"p": 2,
+"h": "71e3f4d6",
+"tk": 1
+},
+{
+"id": "kmarkt-3-01",
+"ond": "kmarkt",
+"s": 3,
+"soort": "mc",
+"v": "Bij € 5,00 is de gevraagde hoeveelheid 8 en bij € 4,50 is die 12. Met hoeveel procent stijgt de gevraagde hoeveelheid?",
+"o": [
+"50%",
+"4%",
+"33,3%",
+"150%"
+],
+"j": 0,
+"u": "(12 − 8) : 8 × 100 = 50%.",
+"h": "88fb5754",
+"tk": 1
+},
+{
+"id": "kmaxmin-3-02",
+"ond": "kmaxmin",
+"s": 3,
+"soort": "uitleg",
+"titel": "Vergelijken",
+"tekst": "",
+"delen": [
+{
+"id": "",
+"v": "Leg uit wat een transparante markt is en waarom de markt daardoor beter werkt.",
+"velden": [
+{
+"type": "open",
+"p": 2,
+"label": "Uitleg",
+"ph": "Typ hier je antwoord",
+"model": "Op een transparante markt kun je producten en prijzen goed vergelijken, bijvoorbeeld met een vergelijkingssite. Bedrijven moeten dan scherpe prijzen vragen, anders gaan klanten naar een ander.",
+"g": [
+{
+"t": "je kunt producten en prijzen goed vergelijken",
+"p": 1
+},
+{
+"t": "bedrijven moeten scherpe prijzen vragen (meer concurrentie)",
+"p": 1
+}
+],
+"v": "Leg uit wat een transparante markt is en waarom de markt daardoor beter werkt.",
+"h": [],
+"nr": "kmaxmin-3-02-1"
+}
+],
+"uitw": [
+"Op een transparante markt kun je producten en prijzen goed vergelijken, bijvoorbeeld met een vergelijkingssite. Bedrijven moeten dan scherpe prijzen vragen, anders gaan klanten naar een ander."
+]
+}
+],
+"p": 2,
+"h": "fa758558",
+"tk": 1
+},
+{
+"id": "kaandeel-3-02",
+"ond": "kaandeel",
+"s": 3,
+"soort": "mc",
+"v": "Bedrijf A heeft 30% marktaandeel en neemt bedrijf B over, dat 12% heeft. Hoeveel marktaandeel hebben ze samen?",
+"o": [
+"42%",
+"18%",
+"36%",
+"30%"
+],
+"j": 0,
+"u": "30% + 12% = 42%.",
+"h": "92fc0c29",
+"tk": 1
+},
+{
+"id": "kvorm-3-02",
+"ond": "kvorm",
+"s": 3,
+"soort": "uitleg",
+"titel": "Fuseren",
+"tekst": "",
+"delen": [
+{
+"id": "",
+"v": "Twee supermarktketens fuseren. Leg uit wat een fusie is en waarop ze vooral besparen.",
+"velden": [
+{
+"type": "open",
+"p": 2,
+"label": "Uitleg",
+"ph": "Typ hier je antwoord",
+"model": "Bij een fusie vormen twee bedrijven samen één nieuw bedrijf. Ze besparen vooral op vaste kosten, bijvoorbeeld één hoofdkantoor en één administratie in plaats van twee.",
+"g": [
+{
+"t": "twee bedrijven vormen samen één nieuw bedrijf",
+"p": 1
+},
+{
+"t": "besparing vooral op vaste kosten",
+"p": 1
+}
+],
+"v": "Twee supermarktketens fuseren. Leg uit wat een fusie is en waarop ze vooral besparen.",
+"h": [],
+"nr": "kvorm-3-02-1"
+}
+],
+"uitw": [
+"Bij een fusie vormen twee bedrijven samen één nieuw bedrijf. Ze besparen vooral op vaste kosten, bijvoorbeeld één hoofdkantoor en één administratie in plaats van twee."
+]
+}
+],
+"p": 2,
+"h": "c259cba2",
+"tk": 1
+},
+{
+"id": "kkartel-3-01",
+"ond": "kkartel",
+"s": 3,
+"soort": "uitleg",
+"titel": "Verboden afspraak",
+"tekst": "",
+"delen": [
+{
+"id": "",
+"v": "Leg uit waarom kartels verboden zijn. Leg ook uit wat de ACM doet.",
+"velden": [
+{
+"type": "open",
+"p": 2,
+"label": "Uitleg",
+"ph": "Typ hier je antwoord",
+"model": "Bij een kartel beperken bedrijven de concurrentie, bijvoorbeeld met één hoge prijs. Consumenten betalen dan te veel. De ACM onderzoekt kartels en geeft boetes.",
+"g": [
+{
+"t": "kartel beperkt de concurrentie: consumenten betalen te veel",
+"p": 1
+},
+{
+"t": "de ACM onderzoekt kartels en geeft boetes",
+"p": 1
+}
+],
+"v": "Leg uit waarom kartels verboden zijn. Leg ook uit wat de ACM doet.",
+"h": [],
+"nr": "kkartel-3-01-1"
+}
+],
+"uitw": [
+"Bij een kartel beperken bedrijven de concurrentie, bijvoorbeeld met één hoge prijs. Consumenten betalen dan te veel. De ACM onderzoekt kartels en geeft boetes."
+]
+}
+],
+"p": 2,
+"h": "9d0581c9",
+"tk": 1
+}
+]
+}

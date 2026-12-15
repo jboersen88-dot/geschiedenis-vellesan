@@ -70,4 +70,7 @@ rek_a = [
    deel("b", "Noem twee manieren waarop een fabriek maatschappelijk verantwoord kan ondernemen.", [open_("8b", "Noem twee manieren waarop een fabriek maatschappelijk verantwoord kan ondernemen.", "Mvo", "Bijvoorbeeld: zelf stroom opwekken met zonnepanelen, afval recyclen, minder verpakking gebruiken of zorgen voor goede arbeidsomstandigheden.", ["eerste manier die past bij mens of milieu (bijvoorbeeld zonnepanelen, recyclen, minder verpakking)", "tweede manier die past bij mens of milieu"])], "Denk aan het milieu en aan de mensen die er werken."),
   ]),
 ]
-schrijf(__file__, dict(mc_a=mc_a, rek_a=rek_a), dict(t1=dict(n=1, t="oefentoets A", sub="Hoofdstuk 6", min=60, mc="mc_a", open=None, rek="rek_a")))
+# 15 dec 2026: daarnaast de oefentoetsen van 1, 2 en 3 sterren uit de vragenbank (bron/sterren.json, gemaakt door vragen.py)
+BLOK, TOETSEN = dict(mc_a=mc_a, rek_a=rek_a), dict(t1=dict(n=1, t="oefentoets A", sub="Hoofdstuk 6", min=60, mc="mc_a", open=None, rek="rek_a"))
+OND = sterren(__file__, BLOK, TOETSEN, 'hoofdstuk 6')
+schrijf_met_onderwerpen(__file__, BLOK, TOETSEN, OND, eerst=['t2', 't3', 't4', 't1'])

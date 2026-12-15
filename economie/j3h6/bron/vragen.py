@@ -34,4 +34,4 @@ ONDERWERPEN = [
 b = Bank("j3h6", "6", "Productie en markt", PARS, ONDERWERPEN)
 for m in (vb61, vb62, vb63):
     m.vul(b)
-b.schrijf(os.path.join(HIER, "..", "vragenbank.json"))
+b.schrijf(os.path.join(HIER, "..", "vragenbank.json"), sterren=os.path.join(HIER, "sterren.json"))  # 15 dec 2026: ook de oefentoetsen van 1, 2 en 3 sterren

@@ -591,9 +591,2920 @@
      }
     ]
    }
+  ],
+  "mc_s1": [
+   {
+    "v": "Hoe noem je mensen die bij de overheid werken?",
+    "o": [
+     "Consumenten",
+     "Ambtenaren",
+     "Ondernemers",
+     "Winkeliers"
+    ],
+    "j": 1,
+    "u": "Wie bij de overheid werkt, is ambtenaar. Ambtenaren horen bij de collectieve sector.",
+    "ond": "sectoren"
+   },
+   {
+    "v": "Waarop concurreren bedrijven bij marktwerking?",
+    "o": [
+     "Op loon en op vakantiedagen",
+     "Op subsidie en op belasting",
+     "Op prijs en op kwaliteit",
+     "Op het aantal ambtenaren"
+    ],
+    "j": 2,
+    "u": "Bij marktwerking willen bedrijven klanten winnen. Dat doen ze met een lage prijs of een betere kwaliteit.",
+    "ond": "privatiseren"
+   },
+   {
+    "v": "Waar staat de afkorting CBS voor?",
+    "o": [
+     "Centraal Bureau voor de Statistiek",
+     "Centraal Bureau voor Belasting en Sparen",
+     "Centraal Bureau voor de Staatsschuld",
+     "Centrale Bank voor Sparen en Lenen"
+    ],
+    "j": 0,
+    "u": "CBS betekent Centraal Bureau voor de Statistiek. Het CBS verzamelt cijfers.",
+    "ond": "advies"
+   },
+   {
+    "v": "Hoe heet het bedrag dat je volgens de overheid minimaal nodig hebt om van te leven?",
+    "o": [
+     "Het minimumloon",
+     "Het sociaal minimum",
+     "De zorgtoeslag",
+     "De sociale premie"
+    ],
+    "j": 1,
+    "u": "Het sociaal minimum (ook: bestaansminimum) is het bedrag dat je minimaal nodig hebt om van te leven.",
+    "ond": "solidair"
+   },
+   {
+    "v": "Wat is de miljoenennota bij de rijksbegroting?",
+    "o": [
+     "De toelichting op de rijksbegroting",
+     "De toespraak van de koning",
+     "Een lijst van alle belastingen",
+     "Het geleende bedrag van de overheid"
+    ],
+    "j": 0,
+    "u": "De miljoenennota legt de keuzes van de regering uit. De minister van Financiën biedt de nota aan de Tweede Kamer aan.",
+    "ond": "koopkracht"
+   },
+   {
+    "v": "Waarvoor betaal je leges aan de gemeente?",
+    "o": [
+     "Voor het ophalen van afval",
+     "Voor een nieuw paspoort",
+     "Voor een nacht in een hotel",
+     "Voor het hebben van een hond"
+    ],
+    "j": 1,
+    "u": "Leges betaal je aan de gemeente voor een document of een vergunning, zoals een paspoort.",
+    "ond": "belastingen"
+   }
+  ],
+  "rek_s1": [
+   {
+    "nr": 1,
+    "titel": "Goed of fout?",
+    "tekst": "",
+    "p": 4,
+    "delen": [
+     {
+      "id": "",
+      "v": "Goed of fout?",
+      "velden": [
+       {
+        "type": "keuze",
+        "opties": [
+         "Goed",
+         "Fout"
+        ],
+        "j": 0,
+        "p": 1,
+        "label": "Collectieve goederen zijn voorzieningen van de overheid."
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Goed",
+         "Fout"
+        ],
+        "j": 1,
+        "p": 1,
+        "label": "Voor straatverlichting betaal je elke keer apart."
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Goed",
+         "Fout"
+        ],
+        "j": 0,
+        "p": 1,
+        "label": "De overheid hoeft geen winst te maken met collectieve goederen."
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Goed",
+         "Fout"
+        ],
+        "j": 0,
+        "p": 1,
+        "label": "Iedereen kan collectieve goederen gebruiken."
+       }
+      ],
+      "uitw": [
+       "De overheid zorgt voor collectieve goederen en betaalt ze. Iedereen kan ze gebruiken.",
+       "Je betaalt er niet apart voor: ze worden betaald met belastinggeld. De overheid hoeft er geen winst mee te maken."
+      ]
+     }
+    ],
+    "ond": "goederen"
+   },
+   {
+    "nr": 2,
+    "titel": "Goed of fout?",
+    "tekst": "",
+    "p": 4,
+    "delen": [
+     {
+      "id": "",
+      "v": "Goed of fout?",
+      "velden": [
+       {
+        "type": "keuze",
+        "opties": [
+         "Goed",
+         "Fout"
+        ],
+        "j": 1,
+        "p": 1,
+        "label": "Accijns maakt een product goedkoper."
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Goed",
+         "Fout"
+        ],
+        "j": 0,
+        "p": 1,
+        "label": "Op sigaretten zit accijns."
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Goed",
+         "Fout"
+        ],
+        "j": 0,
+        "p": 1,
+        "label": "Met subsidie moedigt de overheid gedrag aan."
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Goed",
+         "Fout"
+        ],
+        "j": 1,
+        "p": 1,
+        "label": "Met accijns wil de overheid dat mensen meer van een product kopen."
+       }
+      ],
+      "uitw": [
+       "Subsidie: aanmoedigen. Accijns: ontmoedigen.",
+       "Accijns maakt een product duurder. De overheid hoopt dat mensen er dan minder van kopen."
+      ]
+     }
+    ],
+    "ond": "sturen"
+   },
+   {
+    "nr": 3,
+    "titel": "Goed of fout?",
+    "tekst": "",
+    "p": 4,
+    "delen": [
+     {
+      "id": "",
+      "v": "Goed of fout?",
+      "velden": [
+       {
+        "type": "keuze",
+        "opties": [
+         "Goed",
+         "Fout"
+        ],
+        "j": 0,
+        "p": 1,
+        "label": "25% van €200 is €50."
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Goed",
+         "Fout"
+        ],
+        "j": 0,
+        "p": 1,
+        "label": "Van €40 naar €50 is een stijging van 25%."
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Goed",
+         "Fout"
+        ],
+        "j": 1,
+        "p": 1,
+        "label": "€30 van de €120 is 30%."
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Goed",
+         "Fout"
+        ],
+        "j": 1,
+        "p": 1,
+        "label": "Bij een stijging in procenten deel je door het nieuwe bedrag."
+       }
+      ],
+      "uitw": [
+       "(25 : 100) × 200 = €50",
+       "(50 − 40) : 40 × 100 = 25%",
+       "(30 : 120) × 100 = 25%, dus niet 30%",
+       "Bij een verandering in procenten deel je door het oude bedrag: (nieuw − oud) : oud × 100."
+      ]
+     }
+    ],
+    "ond": "procent"
+   },
+   {
+    "nr": 4,
+    "titel": "Planeconomie of niet?",
+    "tekst": "",
+    "p": 5,
+    "delen": [
+     {
+      "id": "",
+      "v": "Kies bij elk land: is het in de les een voorbeeld van een planeconomie, of niet?",
+      "velden": [
+       {
+        "type": "keuze",
+        "opties": [
+         "Planeconomie",
+         "Geen planeconomie"
+        ],
+        "j": 0,
+        "p": 1,
+        "label": "De Sovjet-Unie"
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Planeconomie",
+         "Geen planeconomie"
+        ],
+        "j": 1,
+        "p": 1,
+        "label": "Amerika"
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Planeconomie",
+         "Geen planeconomie"
+        ],
+        "j": 0,
+        "p": 1,
+        "label": "Cuba"
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Planeconomie",
+         "Geen planeconomie"
+        ],
+        "j": 0,
+        "p": 1,
+        "label": "Noord-Korea"
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Planeconomie",
+         "Geen planeconomie"
+        ],
+        "j": 1,
+        "p": 1,
+        "label": "Nederland"
+       }
+      ],
+      "uitw": [
+       "Cuba, de Sovjet-Unie en Noord-Korea zijn voorbeelden van een planeconomie.",
+       "Amerika wordt genoemd als voorbeeld van een vrijemarkteconomie. Nederland heeft een sociale markteconomie."
+      ]
+     }
+    ],
+    "ond": "systemen"
+   },
+   {
+    "nr": 5,
+    "titel": "Stimuleren of niet?",
+    "tekst": "",
+    "p": 6,
+    "delen": [
+     {
+      "id": "",
+      "v": "Het gaat slecht met de economie. Kies bij elke maatregel: stimuleert de overheid zo de economie, of niet?",
+      "velden": [
+       {
+        "type": "keuze",
+        "opties": [
+         "Stimuleert de economie",
+         "Stimuleert de economie niet"
+        ],
+        "j": 1,
+        "p": 1,
+        "label": "De inkomstenbelasting verhogen"
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Stimuleert de economie",
+         "Stimuleert de economie niet"
+        ],
+        "j": 0,
+        "p": 1,
+        "label": "De inkomstenbelasting verlagen"
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Stimuleert de economie",
+         "Stimuleert de economie niet"
+        ],
+        "j": 0,
+        "p": 1,
+        "label": "Nieuwe wegen en bruggen laten aanleggen"
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Stimuleert de economie",
+         "Stimuleert de economie niet"
+        ],
+        "j": 0,
+        "p": 1,
+        "label": "Subsidie geven aan bedrijven"
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Stimuleert de economie",
+         "Stimuleert de economie niet"
+        ],
+        "j": 1,
+        "p": 1,
+        "label": "Stoppen met subsidies aan bedrijven"
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Stimuleert de economie",
+         "Stimuleert de economie niet"
+        ],
+        "j": 0,
+        "p": 1,
+        "label": "Investeren in onderwijs"
+       }
+      ],
+      "uitw": [
+       "Zo stimuleert de overheid de economie: investeren in infrastructuur (zoals wegen en bruggen), de inkomstenbelasting verlagen, subsidie geven aan bedrijven en investeren in onderwijs.",
+       "De belasting verhogen of stoppen met subsidies doet het omgekeerde."
+      ]
+     }
+    ],
+    "ond": "groei"
+   },
+   {
+    "nr": 6,
+    "titel": "De economie krimpt",
+    "tekst": "Een land heeft een bbp van €800 miljard. In een jaar krimpt de economie met 1%.",
+    "p": 3,
+    "delen": [
+     {
+      "id": "a",
+      "v": "Bereken met hoeveel miljard euro het bbp krimpt.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 2,
+        "label": "Berekening en antwoord: krimp van het bbp",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Het bbp van een land is €800 miljard. De economie krimpt met 1%. Bereken met hoeveel miljard euro het bbp krimpt. Schrijf de berekening en het antwoord op.",
+        "model": "(1 : 100) × 800 = 8 (ook goed: 800 × 0,99 = 792 en 800 − 792 = 8). Antwoord: 8 miljard €",
+        "g": [
+         {
+          "t": "een juiste berekening met de goede getallen",
+          "p": 1
+         },
+         {
+          "t": "het juiste antwoord: 8 miljard € (met of zonder minteken)",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "bbp-1-05-1"
+       }
+      ],
+      "uitw": [
+       "(percentage : 100) × totaal",
+       "(1 : 100) × 800 = €8 miljard"
+      ]
+     },
+     {
+      "id": "b",
+      "v": "Hoe groot is het bbp na de krimp?",
+      "velden": [
+       {
+        "type": "num",
+        "ans": [
+         792.0
+        ],
+        "p": 1,
+        "eenh": "miljard €",
+        "tol": 0.05,
+        "label": "Nieuw bbp"
+       }
+      ],
+      "uitw": [
+       "Nieuw bbp = oud bbp − krimp",
+       "800 − 8 = €792 miljard"
+      ]
+     }
+    ],
+    "ond": "bbp"
+   },
+   {
+    "nr": 7,
+    "titel": "Goed of fout?",
+    "tekst": "",
+    "p": 5,
+    "delen": [
+     {
+      "id": "",
+      "v": "Goed of fout?",
+      "velden": [
+       {
+        "type": "keuze",
+        "opties": [
+         "Goed",
+         "Fout"
+        ],
+        "j": 0,
+        "p": 1,
+        "label": "De WIA is een werknemersverzekering."
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Goed",
+         "Fout"
+        ],
+        "j": 0,
+        "p": 1,
+        "label": "De bijstand is een sociale voorziening."
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Goed",
+         "Fout"
+        ],
+        "j": 1,
+        "p": 1,
+        "label": "De WW is er voor iedereen die in Nederland woont."
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Goed",
+         "Fout"
+        ],
+        "j": 0,
+        "p": 1,
+        "label": "De AOW is een volksverzekering."
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Goed",
+         "Fout"
+        ],
+        "j": 1,
+        "p": 1,
+        "label": "Sociale voorzieningen worden betaald uit premies."
+       }
+      ],
+      "uitw": [
+       "De WW is een werknemersverzekering. Die is er alleen voor mensen in loondienst.",
+       "Sociale voorzieningen worden betaald uit belastinggeld."
+      ]
+     }
+    ],
+    "ond": "zekerheid"
+   },
+   {
+    "nr": 8,
+    "titel": "Goed of fout?",
+    "tekst": "",
+    "p": 4,
+    "delen": [
+     {
+      "id": "",
+      "v": "Goed of fout?",
+      "velden": [
+       {
+        "type": "keuze",
+        "opties": [
+         "Goed",
+         "Fout"
+        ],
+        "j": 0,
+        "p": 1,
+        "label": "De bijstand is een sociale voorziening."
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Goed",
+         "Fout"
+        ],
+        "j": 1,
+        "p": 1,
+        "label": "De huurtoeslag wordt betaald uit de premies van werknemers."
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Goed",
+         "Fout"
+        ],
+        "j": 1,
+        "p": 1,
+        "label": "Een bijstandsuitkering is veel lager dan een uitkering van een sociale verzekering."
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Goed",
+         "Fout"
+        ],
+        "j": 0,
+        "p": 1,
+        "label": "De Participatiewet is de wet voor de bijstand."
+       }
+      ],
+      "uitw": [
+       "Sociale voorzieningen, zoals de bijstand, worden betaald met belastinggeld.",
+       "Toeslagen worden betaald uit algemeen belastinggeld, niet uit premies.",
+       "De bijstand is veel lager dan een uitkering van een sociale verzekering.",
+       "De bijstand valt onder de Participatiewet."
+      ]
+     }
+    ],
+    "ond": "toeslag"
+   },
+   {
+    "nr": 9,
+    "titel": "De premie van Naomi",
+    "tekst": "Naomi verdient €54.000 per jaar. Stel: zij betaalt 15% van dat inkomen aan premie volksverzekeringen.",
+    "p": 4,
+    "delen": [
+     {
+      "id": "a",
+      "v": "Bereken hoeveel premie Naomi per jaar betaalt.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 2,
+        "label": "Berekening en antwoord: premie per jaar",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Naomi verdient €54.000 per jaar. Zij betaalt 15% van dat inkomen aan premie. Bereken de premie per jaar. Schrijf de berekening en het antwoord op.",
+        "model": "(15 : 100) × 54.000 = 8.100. Antwoord: €8.100,00",
+        "g": [
+         {
+          "t": "een juiste berekening met de goede getallen",
+          "p": 1
+         },
+         {
+          "t": "het juiste antwoord: €8.100,00",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "uitkering-1-01-1"
+       }
+      ],
+      "uitw": [
+       "(percentage : 100) × totaal",
+       "(15 : 100) × 54.000 = €8.100"
+      ]
+     },
+     {
+      "id": "b",
+      "v": "Bereken hoeveel premie dat per maand is.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 2,
+        "label": "Berekening en antwoord: premie per maand",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Naomi betaalt €8.100 premie per jaar. Bereken de premie per maand. Schrijf de berekening en het antwoord op.",
+        "model": "8.100 : 12 = 675. Antwoord: €675,00",
+        "g": [
+         {
+          "t": "een juiste berekening met de goede getallen",
+          "p": 1
+         },
+         {
+          "t": "het juiste antwoord: €675,00",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "uitkering-1-01-2"
+       }
+      ],
+      "uitw": [
+       "Een jaar heeft 12 maanden.",
+       "8.100 : 12 = €675"
+      ]
+     }
+    ],
+    "ond": "uitkering"
+   },
+   {
+    "nr": 10,
+    "titel": "Tekort of overschot?",
+    "tekst": "",
+    "p": 6,
+    "delen": [
+     {
+      "id": "",
+      "v": "Kies bij elke zin: hoort dit bij een begrotingstekort of bij een begrotingsoverschot?",
+      "velden": [
+       {
+        "type": "keuze",
+        "opties": [
+         "Begrotingstekort",
+         "Begrotingsoverschot"
+        ],
+        "j": 1,
+        "p": 1,
+        "label": "De verwachte inkomsten zijn hoger dan de verwachte uitgaven."
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Begrotingstekort",
+         "Begrotingsoverschot"
+        ],
+        "j": 0,
+        "p": 1,
+        "label": "De verwachte uitgaven zijn hoger dan de verwachte inkomsten."
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Begrotingstekort",
+         "Begrotingsoverschot"
+        ],
+        "j": 1,
+        "p": 1,
+        "label": "Inkomsten: €410 miljard. Uitgaven: €395 miljard."
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Begrotingstekort",
+         "Begrotingsoverschot"
+        ],
+        "j": 0,
+        "p": 1,
+        "label": "De overheid moet geld lenen."
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Begrotingstekort",
+         "Begrotingsoverschot"
+        ],
+        "j": 0,
+        "p": 1,
+        "label": "Inkomsten: €300 miljard. Uitgaven: €320 miljard."
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Begrotingstekort",
+         "Begrotingsoverschot"
+        ],
+        "j": 1,
+        "p": 1,
+        "label": "Er blijft geld over."
+       }
+      ],
+      "uitw": [
+       "Tekort: de uitgaven zijn hoger dan de inkomsten. De overheid moet lenen.",
+       "Overschot: de inkomsten zijn hoger dan de uitgaven. Er blijft geld over."
+      ]
+     }
+    ],
+    "ond": "begroting"
+   },
+   {
+    "nr": 11,
+    "titel": "Inkomsten en uitgaven van een land",
+    "tekst": "Een land krijgt dit jaar €280 miljard binnen aan belastingen en premies. Het land geeft €292 miljard uit. Aan het begin van het jaar is de staatsschuld €340 miljard. Bij een tekort leent het land dat bedrag erbij. Bij een overschot lost het land met dat bedrag schuld af.",
+    "p": 3,
+    "delen": [
+     {
+      "id": "a",
+      "v": "Heeft het land een begrotingstekort of een begrotingsoverschot? Hoe groot is dat?",
+      "velden": [
+       {
+        "type": "keuze",
+        "opties": [
+         "Begrotingstekort",
+         "Begrotingsoverschot"
+        ],
+        "j": 0,
+        "p": 1,
+        "label": "Tekort of overschot?"
+       },
+       {
+        "type": "num",
+        "ans": [
+         12.0
+        ],
+        "p": 1,
+        "eenh": "miljard euro",
+        "tol": 0.005,
+        "label": "Bedrag"
+       }
+      ],
+      "uitw": [
+       "Saldo = inkomsten − uitgaven",
+       "280 − 292 = −12",
+       "Het saldo is negatief. De uitgaven zijn hoger: een begrotingstekort van €12 miljard."
+      ]
+     },
+     {
+      "id": "b",
+      "v": "Hoe groot is de staatsschuld aan het eind van het jaar?",
+      "velden": [
+       {
+        "type": "num",
+        "ans": [
+         352.0
+        ],
+        "p": 1,
+        "eenh": "miljard euro",
+        "tol": 0.005,
+        "label": "Staatsschuld"
+       }
+      ],
+      "uitw": [
+       "Het land leent het tekort erbij. De staatsschuld wordt groter.",
+       "340 + 12 = €352 miljard"
+      ]
+     }
+    ],
+    "ond": "saldo"
+   },
+   {
+    "nr": 12,
+    "titel": "Het begrotingstekort en het bbp",
+    "tekst": "Een land heeft een bbp van €400 miljard. Het begrotingstekort van dat land is €30,1 miljard.",
+    "p": 2,
+    "delen": [
+     {
+      "id": "a",
+      "v": "Bereken hoeveel procent van het bbp het begrotingstekort is. Rond af op 1 decimaal.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 2,
+        "label": "Berekening en antwoord: tekort als deel van het bbp",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Het bbp van een land is €400 miljard. Het begrotingstekort is €30,1 miljard. Bereken hoeveel procent van het bbp het tekort is. Rond af op 1 decimaal. Schrijf de berekening en het antwoord op.",
+        "model": "(30,1 : 400) × 100 = 7,5. Antwoord: 7,5%",
+        "g": [
+         {
+          "t": "een juiste berekening met de goede getallen",
+          "p": 1
+         },
+         {
+          "t": "het juiste antwoord: 7,5%",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "schuldbbp-1-02-1"
+       }
+      ],
+      "uitw": [
+       "(deel : geheel) × 100",
+       "Het tekort is het deel. Het bbp is het geheel.",
+       "(30,1 : 400) × 100 = 7,5%"
+      ]
+     }
+    ],
+    "ond": "schuldbbp"
+   },
+   {
+    "nr": 13,
+    "titel": "Geld voor scholen en sporthallen",
+    "tekst": "Een land geeft dit jaar €3,5 miljard uit aan scholen. Voor sporthallen is er €700 miljoen.",
+    "p": 4,
+    "delen": [
+     {
+      "id": "a",
+      "v": "Hoeveel miljoen euro is €3,5 miljard?",
+      "velden": [
+       {
+        "type": "open",
+        "p": 2,
+        "label": "Berekening en antwoord: bedrag",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Reken €3,5 miljard om naar miljoen euro. Schrijf de berekening en het antwoord op.",
+        "model": "3,5 × 1.000 = 3.500. Antwoord: 3.500 miljoen euro",
+        "g": [
+         {
+          "t": "een juiste berekening met de goede getallen",
+          "p": 1
+         },
+         {
+          "t": "het juiste antwoord: 3.500 miljoen euro",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "miljard-1-01-1"
+       }
+      ],
+      "uitw": [
+       "1 miljard = 1.000 miljoen",
+       "3,5 × 1.000 = €3.500 miljoen"
+      ]
+     },
+     {
+      "id": "b",
+      "v": "Hoeveel miljard euro is €700 miljoen?",
+      "velden": [
+       {
+        "type": "open",
+        "p": 2,
+        "label": "Berekening en antwoord: bedrag",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Reken €700 miljoen om naar miljard euro. Schrijf de berekening en het antwoord op.",
+        "model": "700 : 1.000 = 0,7. Antwoord: 0,70 miljard euro",
+        "g": [
+         {
+          "t": "een juiste berekening met de goede getallen",
+          "p": 1
+         },
+         {
+          "t": "het juiste antwoord: 0,70 miljard euro",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "miljard-1-01-2"
+       }
+      ],
+      "uitw": [
+       "Van miljoen naar miljard: delen door 1.000",
+       "700 : 1.000 = €0,7 miljard"
+      ]
+     }
+    ],
+    "ond": "miljard"
+   }
+  ],
+  "mc_s2": [
+   {
+    "v": "Een dijk beschermt een heel dorp tegen het water. Eén bewoner wil niet meebetalen aan de dijk. Wat klopt?",
+    "o": [
+     "Hij is niet beschermd: de dijk werkt alleen voor betalers",
+     "Hij is niet beschermd: de overheid sluit hem buiten",
+     "Hij is toch beschermd: de dijk is van een bedrijf",
+     "Hij is toch beschermd: de dijk beschermt iedereen"
+    ],
+    "j": 3,
+    "u": "Een dijk beschermt iedereen die erachter woont. Je kunt niemand buitensluiten. Daarom betaalt de overheid de dijk, met belastinggeld.",
+    "ond": "goederen"
+   },
+   {
+    "v": "De overheid wil dat mensen minder alcohol drinken. Welke maatregel past daarbij?",
+    "o": [
+     "De accijns op alcohol verlagen",
+     "De accijns op alcohol verhogen",
+     "Subsidie geven op alcohol",
+     "De prijs van alcohol verlagen"
+    ],
+    "j": 1,
+    "u": "Met een hogere accijns wordt alcohol duurder. De overheid hoopt dat mensen dan minder drinken.",
+    "ond": "sturen"
+   },
+   {
+    "v": "Een fabriek moet zorgen dat het werk veilig is voor de werknemers. Bij welke regels van de overheid hoort dat?",
+    "o": [
+     "Regels voor uitkeringen bij werkloosheid",
+     "Regels voor het minimumloon",
+     "Regels voor het vijfjarenplan",
+     "Regels voor arbeidsomstandigheden"
+    ],
+    "j": 3,
+    "u": "Arbeidsomstandigheden gaan over hoe je werkt, bijvoorbeeld of het werk veilig is. In een sociale markteconomie maakt de overheid daar regels voor.",
+    "ond": "systemen"
+   },
+   {
+    "v": "Door de groei houden mensen meer geld over. Zij kopen meer producten. Waarom is dat goed voor de overheid?",
+    "o": [
+     "De overheid mag de prijzen dan zelf bepalen",
+     "De overheid hoeft minder btw terug te betalen",
+     "De overheid krijgt dan minder loonbelasting binnen",
+     "De overheid krijgt meer btw en accijns binnen"
+    ],
+    "j": 3,
+    "u": "Btw en accijns zitten in de prijs van producten. Kopen mensen meer, dan krijgt de overheid meer btw en accijns binnen.",
+    "ond": "groei"
+   },
+   {
+    "v": "De WW van Thijs is gestopt. Hij heeft nog geen werk en geen spaargeld. Nu krijgt hij bijstand. Waarom?",
+    "o": [
+     "Er is geen andere manier meer om rond te komen",
+     "De bijstand krijg je vanaf de AOW-leeftijd",
+     "De bijstand krijgt iedereen die ontslagen is",
+     "De bijstand is een verzekering voor werknemers"
+    ],
+    "j": 0,
+    "u": "Bijstand krijg je als je geen recht (meer) hebt op een sociale verzekering en er geen andere manier is om rond te komen.",
+    "ond": "zekerheid"
+   },
+   {
+    "v": "Wat past bij de bijstand?",
+    "o": [
+     "Een uitkering die alleen mensen krijgen die gewerkt hebben",
+     "Een uitkering die betaald wordt met premies van alle werkenden",
+     "Een uitkering die lager is dan een uitkering van een sociale verzekering",
+     "Een uitkering die hoger is dan een uitkering van een sociale verzekering"
+    ],
+    "j": 2,
+    "u": "De bijstand is een sociale voorziening, betaald met belastinggeld. Die is veel lager dan een uitkering van een sociale verzekering.",
+    "ond": "toeslag"
+   },
+   {
+    "v": "Volgens de Miljoenennota 2027 verwacht het Rijk in 2027 €516,8 miljard aan uitgaven en €481,2 miljard aan inkomsten. Wat klopt?",
+    "o": [
+     "De staatsschuld is in totaal €35,6 miljard",
+     "Er is een begrotingsoverschot van €35,6 miljard",
+     "De staatsschuld wordt €35,6 miljard kleiner",
+     "Er is een begrotingstekort van €35,6 miljard"
+    ],
+    "j": 3,
+    "u": "De verwachte uitgaven zijn hoger dan de verwachte inkomsten: 516,8 − 481,2 = €35,6 miljard tekort. Dat is het tekort van één jaar, niet de hele staatsschuld.",
+    "ond": "begroting"
+   }
+  ],
+  "rek_s2": [
+   {
+    "nr": 1,
+    "titel": "Goed of fout?",
+    "tekst": "",
+    "p": 5,
+    "delen": [
+     {
+      "id": "",
+      "v": "Goed of fout?",
+      "velden": [
+       {
+        "type": "keuze",
+        "opties": [
+         "Goed",
+         "Fout"
+        ],
+        "j": 0,
+        "p": 1,
+        "label": "Burgers en bedrijven vormen samen de particuliere sector."
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Goed",
+         "Fout"
+        ],
+        "j": 1,
+        "p": 1,
+        "label": "De instellingen van de sociale zekerheid horen bij de particuliere sector."
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Goed",
+         "Fout"
+        ],
+        "j": 0,
+        "p": 1,
+        "label": "Een bedrijf kan alleen blijven bestaan als het winst maakt."
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Goed",
+         "Fout"
+        ],
+        "j": 1,
+        "p": 1,
+        "label": "In de collectieve sector is veel marktwerking."
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Goed",
+         "Fout"
+        ],
+        "j": 1,
+        "p": 1,
+        "label": "De particuliere sector heet ook wel de publieke sector."
+       }
+      ],
+      "uitw": [
+       "Collectieve sector (publieke sector): de overheid en de instellingen van de sociale zekerheid. Er is weinig marktwerking.",
+       "Particuliere sector (marktsector): burgers en bedrijven."
+      ]
+     }
+    ],
+    "ond": "sectoren"
+   },
+   {
+    "nr": 2,
+    "titel": "Goed of fout?",
+    "tekst": "",
+    "p": 5,
+    "delen": [
+     {
+      "id": "",
+      "v": "Goed of fout?",
+      "velden": [
+       {
+        "type": "keuze",
+        "opties": [
+         "Goed",
+         "Fout"
+        ],
+        "j": 1,
+        "p": 1,
+        "label": "Privatiseren kost de overheid meer belastinggeld."
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Goed",
+         "Fout"
+        ],
+        "j": 1,
+        "p": 1,
+        "label": "Bij een aanbesteding voert de overheid de taak zelf uit."
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Goed",
+         "Fout"
+        ],
+        "j": 0,
+        "p": 1,
+        "label": "Na een privatisering kan een dienst slechter en ook duurder worden."
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Goed",
+         "Fout"
+        ],
+        "j": 1,
+        "p": 1,
+        "label": "Door marktwerking gaat de verkoopprijs altijd omhoog."
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Goed",
+         "Fout"
+        ],
+        "j": 0,
+        "p": 1,
+        "label": "Na een privatisering moeten bedrijven met elkaar concurreren."
+       }
+      ],
+      "uitw": [
+       "Privatiseren kost de overheid minder belastinggeld en zorgt voor marktwerking. Door de concurrentie kan de prijs dalen.",
+       "Het pakt niet altijd goed uit: de dienst kan slechter en ook duurder worden.",
+       "Bij een aanbesteding doet een particulier bedrijf de taak, niet de overheid zelf."
+      ]
+     }
+    ],
+    "ond": "privatiseren"
+   },
+   {
+    "nr": 3,
+    "titel": "Wat zit er in de prijs van een liter diesel?",
+    "tekst": "Een tankstation verkoopt diesel. In de prijs van een liter diesel zitten drie delen. Je ziet ze in de tabel.",
+    "p": 3,
+    "delen": [
+     {
+      "id": "a",
+      "v": "Bereken de prijs van een liter diesel.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: prijs",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Een tankstation verkoopt diesel. In de prijs van een liter diesel zitten drie delen. Je ziet ze in de tabel. Bereken de prijs van een liter diesel. Schrijf de berekening en het antwoord op.",
+        "model": "0,89 + 0,54 + 0,30 = €1,73",
+        "g": [
+         {
+          "t": "het juiste antwoord: €1,73, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "procent-2-06-1"
+       }
+      ],
+      "uitw": [
+       "0,89 + 0,54 + 0,30 = €1,73"
+      ]
+     },
+     {
+      "id": "b",
+      "v": "Bereken hoeveel procent van die prijs accijns is. Rond af op 1 decimaal.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 2,
+        "label": "Berekening en antwoord: accijns",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "De prijs van een liter diesel is €1,73. Daarvan is €0,54 accijns. Bereken hoeveel procent van de prijs accijns is. Schrijf de berekening en het antwoord op.",
+        "model": "(0,54 : 1,73) × 100 = 31,2. Antwoord: 31,2%",
+        "g": [
+         {
+          "t": "een juiste berekening met de goede getallen",
+          "p": 1
+         },
+         {
+          "t": "het juiste antwoord: 31,2%",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "procent-2-06-2"
+       }
+      ],
+      "uitw": [
+       "(deel : geheel) × 100",
+       "(0,54 : 1,73) × 100 = 31,2%"
+      ]
+     }
+    ],
+    "ond": "procent",
+    "tabel": [
+     [
+      "Deel van de prijs",
+      "Bedrag"
+     ],
+     [
+      "Prijs zonder belasting",
+      "€0,89"
+     ],
+     [
+      "Accijns",
+      "€0,54"
+     ],
+     [
+      "Btw",
+      "€0,30"
+     ]
+    ]
+   },
+   {
+    "nr": 4,
+    "titel": "Goed of fout?",
+    "tekst": "",
+    "p": 5,
+    "delen": [
+     {
+      "id": "",
+      "v": "Goed of fout?",
+      "velden": [
+       {
+        "type": "keuze",
+        "opties": [
+         "Goed",
+         "Fout"
+        ],
+        "j": 0,
+        "p": 1,
+        "label": "Het CPB onderzoekt wat een plan in de toekomst kan betekenen."
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Goed",
+         "Fout"
+        ],
+        "j": 1,
+        "p": 1,
+        "label": "Het CPB bestaat uit werkgevers en werknemers."
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Goed",
+         "Fout"
+        ],
+        "j": 1,
+        "p": 1,
+        "label": "De SER rekent de verkiezingsbeloftes van politieke partijen door."
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Goed",
+         "Fout"
+        ],
+        "j": 0,
+        "p": 1,
+        "label": "De SER wil een sterke en duurzame economie."
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Goed",
+         "Fout"
+        ],
+        "j": 0,
+        "p": 1,
+        "label": "Het CBS verzamelt cijfers over de bevolking en de economie."
+       }
+      ],
+      "uitw": [
+       "Het CBS verzamelt cijfers over wat er is gebeurd. Het CPB rekent plannen en verkiezingsbeloftes door: wat zijn de gevolgen?",
+       "In de SER zitten werkgevers en werknemers (en deskundigen). De SER wil een redelijke verdeling van de inkomens en een sterke en duurzame economie."
+      ]
+     }
+    ],
+    "ond": "advies"
+   },
+   {
+    "nr": 5,
+    "titel": "De verwachting voor volgend jaar",
+    "tekst": "Het bbp van een land is dit jaar €875 miljard. De verwachting is dat de economie volgend jaar met 0,8% groeit.",
+    "p": 3,
+    "delen": [
+     {
+      "id": "a",
+      "v": "Bereken de verwachte groei in miljard euro.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 2,
+        "label": "Berekening en antwoord: groei van het bbp",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Het bbp van een land is €875 miljard. De economie groeit met 0,8%. Bereken de groei in miljard euro. Schrijf de berekening en het antwoord op.",
+        "model": "(0,8 : 100) × 875 = 7 (ook goed: 875 × 1,008 = 882 en 882 − 875 = 7). Antwoord: 7 miljard €",
+        "g": [
+         {
+          "t": "een juiste berekening met de goede getallen",
+          "p": 1
+         },
+         {
+          "t": "het juiste antwoord: 7 miljard €",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "bbp-2-01-1"
+       }
+      ],
+      "uitw": [
+       "(percentage : 100) × totaal",
+       "(0,8 : 100) × 875 = €7 miljard"
+      ]
+     },
+     {
+      "id": "b",
+      "v": "Hoe groot is het bbp volgend jaar volgens de verwachting?",
+      "velden": [
+       {
+        "type": "num",
+        "ans": [
+         882.0
+        ],
+        "p": 1,
+        "eenh": "miljard €",
+        "tol": 0.05,
+        "label": "Nieuw bbp"
+       }
+      ],
+      "uitw": [
+       "Nieuw bbp = oud bbp + groei",
+       "875 + 7 = €882 miljard"
+      ]
+     }
+    ],
+    "ond": "bbp"
+   },
+   {
+    "nr": 6,
+    "titel": "Solidariteit of niet?",
+    "tekst": "",
+    "p": 6,
+    "delen": [
+     {
+      "id": "",
+      "v": "Is dit een voorbeeld van het solidariteitsbeginsel? Kies bij elke situatie.",
+      "velden": [
+       {
+        "type": "keuze",
+        "opties": [
+         "Wel solidariteit",
+         "Geen solidariteit"
+        ],
+        "j": 1,
+        "p": 1,
+        "label": "Twee supermarkten verlagen hun prijzen om klanten te trekken."
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Wel solidariteit",
+         "Geen solidariteit"
+        ],
+        "j": 0,
+        "p": 1,
+        "label": "Wie meer verdient, betaalt meer belasting. Daarvan worden uitkeringen betaald."
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Wel solidariteit",
+         "Geen solidariteit"
+        ],
+        "j": 1,
+        "p": 1,
+        "label": "Een man zet elke maand geld op zijn eigen spaarrekening."
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Wel solidariteit",
+         "Geen solidariteit"
+        ],
+        "j": 1,
+        "p": 1,
+        "label": "Een bakker verhoogt de prijs van zijn brood om meer winst te maken."
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Wel solidariteit",
+         "Geen solidariteit"
+        ],
+        "j": 0,
+        "p": 1,
+        "label": "Werkende mensen betalen premie. Daarvan krijgen ouderen AOW."
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Wel solidariteit",
+         "Geen solidariteit"
+        ],
+        "j": 0,
+        "p": 1,
+        "label": "Een gezin met een laag inkomen krijgt huurtoeslag van de overheid."
+       }
+      ],
+      "uitw": [
+       "Solidariteit: wie een inkomen heeft, betaalt mee voor wie weinig of niets heeft. Voorbeelden: premie voor de AOW, belasting voor uitkeringen en toeslagen.",
+       "Winst maken, concurreren en sparen voor jezelf zijn geen solidariteit."
+      ]
+     }
+    ],
+    "ond": "solidair"
+   },
+   {
+    "nr": 7,
+    "titel": "Olaf raakt zijn baan kwijt",
+    "tekst": "Olaf verdiende €32.210 per jaar als monteur. Hij raakt zijn baan kwijt en krijgt een WW-uitkering. Stel: de uitkering is 70% van het laatste loon.",
+    "p": 4,
+    "delen": [
+     {
+      "id": "a",
+      "v": "Bereken de uitkering van Olaf per jaar.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 2,
+        "label": "Berekening en antwoord: uitkering per jaar",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Olaf verdiende €32.210 per jaar. De uitkering is 70% van dat loon. Bereken de uitkering per jaar. Schrijf de berekening en het antwoord op.",
+        "model": "(70 : 100) × 32.210 = 22.547. Antwoord: €22.547,00",
+        "g": [
+         {
+          "t": "een juiste berekening met de goede getallen",
+          "p": 1
+         },
+         {
+          "t": "het juiste antwoord: €22.547,00",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "uitkering-2-02-1"
+       }
+      ],
+      "uitw": [
+       "(percentage : 100) × totaal",
+       "(70 : 100) × 32.210 = €22.547"
+      ]
+     },
+     {
+      "id": "b",
+      "v": "Bereken de uitkering per maand. Rond af op 2 decimalen.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 2,
+        "label": "Berekening en antwoord: uitkering per maand",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Olaf krijgt €22.547 uitkering per jaar. Bereken de uitkering per maand. Rond af op 2 decimalen. Schrijf de berekening en het antwoord op.",
+        "model": "22.547 : 12 = 1.878,92. Antwoord: €1.878,92",
+        "g": [
+         {
+          "t": "een juiste berekening met de goede getallen",
+          "p": 1
+         },
+         {
+          "t": "het juiste antwoord: €1.878,92",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "uitkering-2-02-2"
+       }
+      ],
+      "uitw": [
+       "Een jaar heeft 12 maanden.",
+       "22.547 : 12 = €1.878,92"
+      ]
+     }
+    ],
+    "ond": "uitkering"
+   },
+   {
+    "nr": 8,
+    "titel": "Koopkracht omhoog of omlaag?",
+    "tekst": "",
+    "p": 6,
+    "delen": [
+     {
+      "id": "",
+      "v": "Kies bij elke maatregel wat er met de koopkracht gebeurt.",
+      "velden": [
+       {
+        "type": "keuze",
+        "opties": [
+         "De koopkracht stijgt",
+         "De koopkracht daalt"
+        ],
+        "j": 0,
+        "p": 1,
+        "label": "De loonbelasting gaat omlaag."
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "De koopkracht stijgt",
+         "De koopkracht daalt"
+        ],
+        "j": 1,
+        "p": 1,
+        "label": "De directe belastingen gaan omhoog."
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "De koopkracht stijgt",
+         "De koopkracht daalt"
+        ],
+        "j": 1,
+        "p": 1,
+        "label": "Het loon blijft gelijk, maar de prijzen stijgen."
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "De koopkracht stijgt",
+         "De koopkracht daalt"
+        ],
+        "j": 1,
+        "p": 1,
+        "label": "De btw gaat omhoog. Producten worden duurder."
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "De koopkracht stijgt",
+         "De koopkracht daalt"
+        ],
+        "j": 0,
+        "p": 1,
+        "label": "Mensen houden meer geld over van hun loon."
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "De koopkracht stijgt",
+         "De koopkracht daalt"
+        ],
+        "j": 0,
+        "p": 1,
+        "label": "De inkomstenbelasting gaat omlaag."
+       }
+      ],
+      "uitw": [
+       "Je houdt meer over of producten worden goedkoper: je kunt meer kopen.",
+       "Je houdt minder over of producten worden duurder: je kunt minder kopen."
+      ]
+     }
+    ],
+    "ond": "koopkracht"
+   },
+   {
+    "nr": 9,
+    "titel": "Rente en uitgaven",
+    "tekst": "Een land heeft een staatsschuld van €690 miljard. Het land betaalt 2,2% rente per jaar over die schuld. In totaal geeft het land dit jaar €455 miljard uit.",
+    "p": 4,
+    "delen": [
+     {
+      "id": "a",
+      "v": "Bereken hoeveel miljard euro rente het land dit jaar betaalt.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 2,
+        "label": "Berekening en antwoord: rente",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Een land heeft een staatsschuld van €690 miljard. Het land betaalt 2,2% rente per jaar. Bereken hoeveel miljard euro rente het land per jaar betaalt. Schrijf de berekening en het antwoord op.",
+        "model": "(2,2 : 100) × 690 = 15,18. Antwoord: 15,18 miljard euro",
+        "g": [
+         {
+          "t": "een juiste berekening met de goede getallen",
+          "p": 1
+         },
+         {
+          "t": "het juiste antwoord: 15,18 miljard euro",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "saldo-2-05-1"
+       }
+      ],
+      "uitw": [
+       "(percentage : 100) × totaal",
+       "(2,2 : 100) × 690 = €15,18 miljard"
+      ]
+     },
+     {
+      "id": "b",
+      "v": "Bereken hoeveel procent van de uitgaven naar rente gaat. Rond af op 1 decimaal.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 2,
+        "label": "Berekening en antwoord: deel van de uitgaven",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Een land geeft in totaal €455 miljard uit. Daarvan is €15,18 miljard rente over de staatsschuld. Bereken hoeveel procent van de uitgaven naar rente gaat. Rond af op 1 decimaal. Schrijf de berekening en het antwoord op.",
+        "model": "(15,18 : 455) × 100 = 3,3. Antwoord: 3,3%",
+        "g": [
+         {
+          "t": "een juiste berekening met de goede getallen",
+          "p": 1
+         },
+         {
+          "t": "het juiste antwoord: 3,3%",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "saldo-2-05-2"
+       }
+      ],
+      "uitw": [
+       "(deel : geheel) × 100",
+       "(15,18 : 455) × 100 = 3,3%"
+      ]
+     }
+    ],
+    "ond": "saldo"
+   },
+   {
+    "nr": 10,
+    "titel": "De staatsschuld groeit",
+    "tekst": "Een land heeft een bbp van €800 miljard. Aan het begin van het jaar is de staatsschuld €267,6 miljard. Dit jaar heeft het land een begrotingstekort van €20,6 miljard. Het land leent dat bedrag erbij.",
+    "p": 3,
+    "delen": [
+     {
+      "id": "a",
+      "v": "Hoe groot is de staatsschuld aan het eind van het jaar?",
+      "velden": [
+       {
+        "type": "num",
+        "ans": [
+         288.2
+        ],
+        "p": 1,
+        "eenh": "miljard euro",
+        "tol": 0.005,
+        "label": "Staatsschuld"
+       }
+      ],
+      "uitw": [
+       "Het land leent het tekort erbij.",
+       "267,6 + 20,6 = €288,2 miljard"
+      ]
+     },
+     {
+      "id": "b",
+      "v": "Bereken hoeveel procent van het bbp de staatsschuld aan het eind van het jaar is. Rond af op 1 decimaal.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 2,
+        "label": "Berekening en antwoord: staatsschuld als deel van het bbp",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Een land heeft een bbp van €800 miljard. De staatsschuld is €288,2 miljard. Bereken hoeveel procent van het bbp de staatsschuld is. Rond af op 1 decimaal. Schrijf de berekening en het antwoord op.",
+        "model": "(288,2 : 800) × 100 = 36,0. Antwoord: 36,0%",
+        "g": [
+         {
+          "t": "een juiste berekening met de goede getallen",
+          "p": 1
+         },
+         {
+          "t": "het juiste antwoord: 36,0%",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "schuldbbp-2-02-1"
+       }
+      ],
+      "uitw": [
+       "(deel : geheel) × 100",
+       "(288,2 : 800) × 100 = 36,0%"
+      ]
+     }
+    ],
+    "ond": "schuldbbp"
+   },
+   {
+    "nr": 11,
+    "titel": "Geld voor scholen",
+    "tekst": "Een land geeft dit jaar €2,96 miljard uit aan basisscholen en €780 miljoen aan middelbare scholen.",
+    "p": 3,
+    "delen": [
+     {
+      "id": "a",
+      "v": "Reken €780 miljoen om naar miljard euro.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 2,
+        "label": "Berekening en antwoord: bedrag",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Reken €780 miljoen om naar miljard euro. Schrijf de berekening en het antwoord op.",
+        "model": "780 : 1.000 = 0,78. Antwoord: 0,78 miljard euro",
+        "g": [
+         {
+          "t": "een juiste berekening met de goede getallen",
+          "p": 1
+         },
+         {
+          "t": "het juiste antwoord: 0,78 miljard euro",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "miljard-2-01-1"
+       }
+      ],
+      "uitw": [
+       "Van miljoen naar miljard: delen door 1.000",
+       "780 : 1.000 = €0,78 miljard"
+      ]
+     },
+     {
+      "id": "b",
+      "v": "Hoeveel miljard euro geeft het land samen uit aan basisscholen en middelbare scholen?",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: samen",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Een land geeft dit jaar €2,96 miljard uit aan basisscholen en €780 miljoen aan middelbare scholen. Hoeveel miljard euro geeft het land samen uit aan basisscholen en middelbare scholen? Schrijf de berekening en het antwoord op.",
+        "model": "2,96 + 0,78 = €3,74 miljard",
+        "g": [
+         {
+          "t": "het juiste antwoord: 3,74 miljard euro, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "miljard-2-01-2"
+       }
+      ],
+      "uitw": [
+       "2,96 + 0,78 = €3,74 miljard"
+      ]
+     }
+    ],
+    "ond": "miljard"
+   },
+   {
+    "nr": 12,
+    "titel": "Goed of fout?",
+    "tekst": "",
+    "p": 5,
+    "delen": [
+     {
+      "id": "",
+      "v": "Goed of fout?",
+      "velden": [
+       {
+        "type": "keuze",
+        "opties": [
+         "Goed",
+         "Fout"
+        ],
+        "j": 1,
+        "p": 1,
+        "label": "Wie in een hotel logeert, betaalt geen toeristenbelasting."
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Goed",
+         "Fout"
+        ],
+        "j": 0,
+        "p": 1,
+        "label": "Rioolheffing en afvalstoffenheffing zijn inkomsten van de gemeente."
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Goed",
+         "Fout"
+        ],
+        "j": 1,
+        "p": 1,
+        "label": "Vennootschapsbelasting is een indirecte belasting."
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Goed",
+         "Fout"
+        ],
+        "j": 0,
+        "p": 1,
+        "label": "Met de sociale premies betaalt de overheid uitkeringen van de sociale verzekeringen."
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Goed",
+         "Fout"
+        ],
+        "j": 0,
+        "p": 1,
+        "label": "Wie een huis huurt, betaalt geen ozb."
+       }
+      ],
+      "uitw": [
+       "Ozb is een belasting voor eigenaren van een woning.",
+       "Toeristenbelasting betaal je aan de gemeente waar je verblijft, bijvoorbeeld in een hotel of op een camping.",
+       "Vennootschapsbelasting is een directe belasting over de winst van een bedrijf."
+      ]
+     }
+    ],
+    "ond": "belastingen"
+   }
+  ],
+  "mc_s3": [
+   {
+    "v": "De overheid en de sociale verzekeringen horen bij de collectieve sector. Waaruit worden ze vooral betaald?",
+    "o": [
+     "Overheid uit winst, sociale verzekeringen uit belastingen",
+     "Overheid uit premies, sociale verzekeringen uit belastingen",
+     "Overheid uit belastingen, sociale verzekeringen uit premies",
+     "Overheid uit belastingen, sociale verzekeringen uit winst"
+    ],
+    "j": 2,
+    "u": "Het Rijk, de provincies en de gemeenten worden betaald uit belastingen. De sociale verzekeringen, zoals de AOW en de WW, worden betaald uit sociale premies.",
+    "ond": "sectoren"
+   },
+   {
+    "v": "Een bank gaat van de particuliere sector naar de collectieve sector. Hoe heet dat, en wie is daarna de eigenaar?",
+    "o": [
+     "Privatiseren, de overheid is eigenaar",
+     "Privatiseren, een bedrijf is eigenaar",
+     "Nationaliseren, een bedrijf is eigenaar",
+     "Nationaliseren, de overheid is eigenaar"
+    ],
+    "j": 3,
+    "u": "Van de particuliere sector naar de overheid is nationaliseren. De overheid neemt het bedrijf over en is dan de eigenaar.",
+    "ond": "privatiseren"
+   },
+   {
+    "v": "De regering leest twee rapporten. Rapport 1: “Vorig jaar waren er meer werklozen dan het jaar ervoor.” Rapport 2: “Wij hebben het plan doorgerekend. Als de belasting omlaag gaat, komen er meer banen bij.” Van welke instellingen komen deze rapporten?",
+    "o": [
+     "Rapport 1 van het CPB, rapport 2 van het CBS",
+     "Rapport 1 van het CBS, rapport 2 van de SER",
+     "Rapport 1 van het CBS, rapport 2 van het CPB",
+     "Rapport 1 van de SER, rapport 2 van het CPB"
+    ],
+    "j": 2,
+    "u": "Rapport 1 gaat over cijfers van wat er is gebeurd: het CBS. Rapport 2 gaat over de gevolgen van een plan: het CPB.",
+    "ond": "advies"
+   },
+   {
+    "v": "Stel: de overheid verlaagt alle uitkeringen tot onder het sociaal minimum. Wat betekent dat voor mensen die alleen een uitkering hebben?",
+    "o": [
+     "Zij gaan meer inkomstenbelasting betalen",
+     "Zij houden meer geld over om te sparen",
+     "Zij hebben precies genoeg om van te leven",
+     "Zij hebben te weinig geld om van te leven"
+    ],
+    "j": 3,
+    "u": "Het sociaal minimum is het bedrag dat je minimaal nodig hebt om van te leven. Krijg je minder, dan heb je te weinig.",
+    "ond": "solidair"
+   },
+   {
+    "v": "De overheid verhoogt de btw. Het loon van de mensen blijft gelijk. Waarom daalt de koopkracht toch?",
+    "o": [
+     "Mensen betalen de btw rechtstreeks aan de Belastingdienst",
+     "Het loon van mensen wordt door de hogere btw automatisch lager",
+     "Mensen gaan meer sparen en kopen daardoor veel minder",
+     "De prijzen in de winkel stijgen, dus mensen kunnen minder kopen"
+    ],
+    "j": 3,
+    "u": "Btw zit in de prijs, dus producten worden duurder. Met hetzelfde loon kun je dan minder kopen.",
+    "ond": "koopkracht"
+   },
+   {
+    "v": "De familie van Thijs verhuist van een koophuis naar een huurhuis in dezelfde gemeente. Welke belasting betaalt de familie daarna niet meer?",
+    "o": [
+     "De accijns",
+     "De btw",
+     "De loonbelasting",
+     "De ozb"
+    ],
+    "j": 3,
+    "u": "Ozb betaal je alleen als eigenaar van een woning. Een huurder betaalt geen ozb.",
+    "ond": "belastingen"
+   }
+  ],
+  "rek_s3": [
+   {
+    "nr": 1,
+    "titel": "Een abonnement op straatverlichting",
+    "tekst": "Een bedrijf wil de lantaarnpalen in een dorp overnemen. Alleen wie een abonnement neemt, betaalt voor het licht.",
+    "p": 3,
+    "delen": [
+     {
+      "id": "",
+      "v": "Leg uit waarom het bedrijf hiermee weinig geld zal verdienen. Schrijf ook op wie de straatverlichting daarom betaalt, en met welk geld.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 3,
+        "label": "Uitleg, wie betaalt en met welk geld",
+        "ph": "Typ hier je antwoord",
+        "model": "Wie geen abonnement neemt, heeft toch licht in de straat. Je kunt niemand buitensluiten. Dus betalen veel mensen niet en verdient het bedrijf weinig. Daarom betaalt de overheid de straatverlichting, met belastinggeld.",
+        "g": [
+         {
+          "t": "wie niet betaalt, heeft toch licht: je kunt niemand buitensluiten of apart laten betalen",
+          "p": 1
+         },
+         {
+          "t": "de overheid betaalt de straatverlichting",
+          "p": 1
+         },
+         {
+          "t": "met belastinggeld",
+          "p": 1
+         }
+        ],
+        "v": "Een bedrijf wil de lantaarnpalen in een dorp overnemen. Alleen wie een abonnement neemt, betaalt voor het licht. Leg uit waarom het bedrijf hiermee weinig geld zal verdienen. Schrijf ook op wie de straatverlichting daarom betaalt, en met welk geld.",
+        "h": [],
+        "nr": "goederen-3-01-1"
+       }
+      ],
+      "uitw": [
+       "Wie geen abonnement neemt, heeft toch licht in de straat. Je kunt niemand buitensluiten. Dus betalen veel mensen niet en verdient het bedrijf weinig. Daarom betaalt de overheid de straatverlichting, met belastinggeld."
+      ]
+     }
+    ],
+    "ond": "goederen"
+   },
+   {
+    "nr": 2,
+    "titel": "De opbrengst valt tegen",
+    "tekst": "De overheid verhoogt de accijns op sigaretten. De overheid rekent op meer geld. Toch komt er minder geld binnen dan verwacht.",
+    "p": 2,
+    "delen": [
+     {
+      "id": "",
+      "v": "Leg in twee stappen uit hoe dat kan. Begin met wat er met de prijs van sigaretten gebeurt.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 2,
+        "label": "Uitleg in twee stappen",
+        "ph": "Typ hier je antwoord",
+        "model": "Door de hogere accijns worden sigaretten duurder. Daardoor kopen mensen minder sigaretten, of ze kopen ze in het buitenland. Er worden dus minder pakjes verkocht. Dan valt de opbrengst van de accijns tegen.",
+        "g": [
+         {
+          "t": "sigaretten worden duurder door de hogere accijns",
+          "p": 1
+         },
+         {
+          "t": "mensen kopen er minder (of kopen ze in het buitenland), dus er komt minder accijns binnen dan verwacht",
+          "p": 1
+         }
+        ],
+        "v": "De overheid verhoogt de accijns op sigaretten. De overheid rekent op meer geld. Toch komt er minder geld binnen dan verwacht. Leg in twee stappen uit hoe dat kan. Begin met wat er met de prijs van sigaretten gebeurt.",
+        "h": [],
+        "nr": "sturen-3-01-1"
+       }
+      ],
+      "uitw": [
+       "Door de hogere accijns worden sigaretten duurder. Daardoor kopen mensen minder sigaretten, of ze kopen ze in het buitenland. Er worden dus minder pakjes verkocht. Dan valt de opbrengst van de accijns tegen."
+      ]
+     }
+    ],
+    "ond": "sturen"
+   },
+   {
+    "nr": 3,
+    "titel": "Waar is het deel accijns het grootst?",
+    "tekst": "Een slijterij verkoopt een fles wijn voor €8,50. In die prijs zit €1,55 accijns. Bij een tankstation kost een liter benzine €1,90. In die prijs zit €0,86 accijns.",
+    "p": 5,
+    "delen": [
+     {
+      "id": "a",
+      "v": "Bereken hoeveel procent van de prijs van de fles wijn accijns is. Rond af op 1 decimaal.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 2,
+        "label": "Berekening en antwoord: accijns in de fles wijn",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Een fles wijn kost €8,50. In die prijs zit €1,55 accijns. Bereken hoeveel procent van de prijs accijns is. Schrijf de berekening en het antwoord op.",
+        "model": "(1,55 : 8,50) × 100 = 18,2. Antwoord: 18,2%",
+        "g": [
+         {
+          "t": "een juiste berekening met de goede getallen",
+          "p": 1
+         },
+         {
+          "t": "het juiste antwoord: 18,2%",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "procent-3-06-1"
+       }
+      ],
+      "uitw": [
+       "(1,55 : 8,50) × 100 = 18,2%"
+      ]
+     },
+     {
+      "id": "b",
+      "v": "Bereken hoeveel procent van de prijs van de liter benzine accijns is. Rond af op 1 decimaal.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 2,
+        "label": "Berekening en antwoord: accijns in de liter benzine",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Een liter benzine kost €1,90. In die prijs zit €0,86 accijns. Bereken hoeveel procent van de prijs accijns is. Schrijf de berekening en het antwoord op.",
+        "model": "(0,86 : 1,90) × 100 = 45,3. Antwoord: 45,3%",
+        "g": [
+         {
+          "t": "een juiste berekening met de goede getallen",
+          "p": 1
+         },
+         {
+          "t": "het juiste antwoord: 45,3%",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "procent-3-06-2"
+       }
+      ],
+      "uitw": [
+       "(0,86 : 1,90) × 100 = 45,3%"
+      ]
+     },
+     {
+      "id": "c",
+      "v": "Bij welk product is het deel accijns het grootst?",
+      "velden": [
+       {
+        "type": "keuze",
+        "opties": [
+         "De fles wijn",
+         "De liter benzine"
+        ],
+        "j": 1,
+        "p": 1,
+        "label": "Het grootste deel accijns"
+       }
+      ],
+      "uitw": [
+       "45,3% is meer dan 18,2%. Het deel accijns is dus het grootst bij de liter benzine.",
+       "In euro's is de accijns op de fles wijn hoger: €1,55 tegen €0,86. Maar de fles wijn is ook veel duurder."
+      ]
+     }
+    ],
+    "ond": "procent"
+   },
+   {
+    "nr": 4,
+    "titel": "Heeft Esra gelijk?",
+    "tekst": "Esra zegt: “In Nederland bepalen vraag en aanbod de prijzen. Nederland is dus een vrijemarkteconomie.”",
+    "p": 2,
+    "delen": [
+     {
+      "id": "",
+      "v": "Heeft Esra gelijk? Leg uit waarom wel of niet. Noem in je uitleg een voorbeeld van een regel van de Nederlandse overheid.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 2,
+        "label": "Gelijk of niet, met uitleg en een voorbeeld",
+        "ph": "Typ hier je antwoord",
+        "model": "Nee. In Nederland is er veel marktwerking, maar de overheid stuurt bij. Een voorbeeld is het minimumloon (ook goed: regels voor arbeidsomstandigheden, of uitkeringen). Nederland heeft daarom een sociale markteconomie.",
+        "g": [
+         {
+          "t": "nee: in Nederland stuurt de overheid bij (Nederland heeft een sociale markteconomie)",
+          "p": 1
+         },
+         {
+          "t": "een juist voorbeeld: het minimumloon, regels voor arbeidsomstandigheden of uitkeringen",
+          "p": 1
+         }
+        ],
+        "v": "Esra zegt: “In Nederland bepalen vraag en aanbod de prijzen. Nederland is dus een vrijemarkteconomie.” Heeft Esra gelijk? Leg uit waarom wel of niet. Noem in je uitleg een voorbeeld van een regel van de Nederlandse overheid.",
+        "h": [],
+        "nr": "systemen-3-01-1"
+       }
+      ],
+      "uitw": [
+       "Nee. In Nederland is er veel marktwerking, maar de overheid stuurt bij. Een voorbeeld is het minimumloon (ook goed: regels voor arbeidsomstandigheden, of uitkeringen). Nederland heeft daarom een sociale markteconomie."
+      ]
+     }
+    ],
+    "ond": "systemen"
+   },
+   {
+    "nr": 5,
+    "titel": "Lees goed: groei of krimp?",
+    "tekst": "",
+    "p": 6,
+    "delen": [
+     {
+      "id": "",
+      "v": "Let op of de economie groeit of krimpt. Kies bij elke situatie: stijgt het of daalt het?",
+      "velden": [
+       {
+        "type": "keuze",
+        "opties": [
+         "Stijgt",
+         "Daalt"
+        ],
+        "j": 1,
+        "p": 1,
+        "label": "De economie krimpt. Wat doet de opbrengst van de loonbelasting?"
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Stijgt",
+         "Daalt"
+        ],
+        "j": 1,
+        "p": 1,
+        "label": "De economie groeit. Wat doet het bedrag dat de overheid aan uitkeringen betaalt?"
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Stijgt",
+         "Daalt"
+        ],
+        "j": 0,
+        "p": 1,
+        "label": "De economie groeit. Wat doet de opbrengst van de accijns?"
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Stijgt",
+         "Daalt"
+        ],
+        "j": 1,
+        "p": 1,
+        "label": "De economie krimpt. Wat doet de opbrengst van de btw?"
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Stijgt",
+         "Daalt"
+        ],
+        "j": 0,
+        "p": 1,
+        "label": "De economie groeit. Wat doet de opbrengst van de vennootschapsbelasting?"
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Stijgt",
+         "Daalt"
+        ],
+        "j": 0,
+        "p": 1,
+        "label": "De economie krimpt. Wat doet het bedrag dat de overheid aan uitkeringen betaalt?"
+       }
+      ],
+      "uitw": [
+       "Groei: meer werk, meer winst en meer kopen. De belastingen leveren meer op en er zijn minder uitkeringen nodig.",
+       "Krimp: het omgekeerde. De belastingen leveren minder op en de overheid betaalt meer uitkeringen."
+      ]
+     }
+    ],
+    "ond": "groei"
+   },
+   {
+    "nr": 6,
+    "titel": "Terug naar het oude bbp",
+    "tekst": "De economie van een land is in een jaar met 4% gegroeid. Na de groei is het bbp €572 miljard.",
+    "p": 4,
+    "delen": [
+     {
+      "id": "a",
+      "v": "Het bbp vóór de groei is 100%. Hoeveel procent is het bbp na de groei?",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: bbp na de groei",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "De economie van een land is in een jaar met 4% gegroeid. Na de groei is het bbp €572 miljard. Het bbp vóór de groei is 100%. Hoeveel procent is het bbp na de groei? Schrijf de berekening en het antwoord op.",
+        "model": "100 + 4 = 104%",
+        "g": [
+         {
+          "t": "het juiste antwoord: 104,0%, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "bbp-3-06-1"
+       }
+      ],
+      "uitw": [
+       "100 + 4 = 104%"
+      ]
+     },
+     {
+      "id": "b",
+      "v": "Bereken het bbp vóór de groei.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 2,
+        "label": "Berekening en antwoord: bbp vóór de groei",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Na een groei van 4% is het bbp van een land €572 miljard. Bereken het bbp vóór de groei. Schrijf de berekening en het antwoord op.",
+        "model": "(572 : 104) × 100 = 550 (ook goed: 572 : 1,04 = 550). Antwoord: 550 miljard €",
+        "g": [
+         {
+          "t": "een juiste berekening met de goede getallen",
+          "p": 1
+         },
+         {
+          "t": "het juiste antwoord: 550 miljard €",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "bbp-3-06-2"
+       }
+      ],
+      "uitw": [
+       "104% = €572 miljard",
+       "1% = 572 : 104 = €5,5 miljard",
+       "100% = 5,5 × 100 = €550 miljard"
+      ]
+     },
+     {
+      "id": "c",
+      "v": "Met hoeveel miljard euro is het bbp gegroeid?",
+      "velden": [
+       {
+        "type": "num",
+        "ans": [
+         22.0
+        ],
+        "p": 1,
+        "eenh": "miljard €",
+        "tol": 0.05,
+        "label": "Groei van het bbp"
+       }
+      ],
+      "uitw": [
+       "572 − 550 = €22 miljard"
+      ]
+     }
+    ],
+    "ond": "bbp"
+   },
+   {
+    "nr": 7,
+    "titel": "Lees goed: welke soort regeling?",
+    "tekst": "",
+    "p": 6,
+    "delen": [
+     {
+      "id": "",
+      "v": "Kies bij elke situatie de soort regeling waar de uitkering bij hoort.",
+      "velden": [
+       {
+        "type": "keuze",
+        "opties": [
+         "Volksverzekering",
+         "Werknemersverzekering",
+         "Sociale voorziening"
+        ],
+        "j": 0,
+        "p": 1,
+        "label": "Een vrouw krijgt een uitkering, omdat haar man is overleden."
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Volksverzekering",
+         "Werknemersverzekering",
+         "Sociale voorziening"
+        ],
+        "j": 0,
+        "p": 1,
+        "label": "Een vrouw die nooit een betaalde baan had, bereikt de AOW-leeftijd."
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Volksverzekering",
+         "Werknemersverzekering",
+         "Sociale voorziening"
+        ],
+        "j": 1,
+        "p": 1,
+        "label": "Een magazijnmedewerker in loondienst wordt ontslagen omdat het bedrijf sluit."
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Volksverzekering",
+         "Werknemersverzekering",
+         "Sociale voorziening"
+        ],
+        "j": 2,
+        "p": 1,
+        "label": "Een zelfstandige schilder heeft geen opdrachten, geen inkomen en geen spaargeld meer."
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Volksverzekering",
+         "Werknemersverzekering",
+         "Sociale voorziening"
+        ],
+        "j": 2,
+        "p": 1,
+        "label": "Een man van 30 heeft nooit gewerkt. Hij heeft geen inkomen en geen spaargeld."
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Volksverzekering",
+         "Werknemersverzekering",
+         "Sociale voorziening"
+        ],
+        "j": 1,
+        "p": 1,
+        "label": "Een kok in loondienst raakt door een ongeluk langdurig arbeidsongeschikt."
+       }
+      ],
+      "uitw": [
+       "Arbeidsongeschikt in loondienst: WIA. Ontslagen in loondienst: WW. Dat zijn werknemersverzekeringen.",
+       "De AOW en de Anw zijn volksverzekeringen. Iedereen heeft er recht op.",
+       "De zelfstandige en de man die nooit werkte, waren niet in loondienst. Zij krijgen geen WW. Zonder inkomen en spaargeld blijft de bijstand over. Dat is een sociale voorziening."
+      ]
+     }
+    ],
+    "ond": "zekerheid"
+   },
+   {
+    "nr": 8,
+    "titel": "Verzekering, toeslag of bijstand?",
+    "tekst": "",
+    "p": 6,
+    "delen": [
+     {
+      "id": "",
+      "v": "Kies bij elke situatie de regeling die past.",
+      "velden": [
+       {
+        "type": "keuze",
+        "opties": [
+         "Sociale verzekering",
+         "Toeslag",
+         "Bijstand"
+        ],
+        "j": 0,
+        "p": 1,
+        "label": "Een gepensioneerde krijgt elke maand geld van de overheid omdat hij de AOW-leeftijd heeft."
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Sociale verzekering",
+         "Toeslag",
+         "Bijstand"
+        ],
+        "j": 0,
+        "p": 1,
+        "label": "Een werknemer raakt zijn baan kwijt en krijgt de WW."
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Sociale verzekering",
+         "Toeslag",
+         "Bijstand"
+        ],
+        "j": 2,
+        "p": 1,
+        "label": "Iemand krijgt een lage uitkering, omdat hij nergens anders recht op heeft."
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Sociale verzekering",
+         "Toeslag",
+         "Bijstand"
+        ],
+        "j": 1,
+        "p": 1,
+        "label": "Een gezin met een laag inkomen krijgt elke maand huurtoeslag."
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Sociale verzekering",
+         "Toeslag",
+         "Bijstand"
+        ],
+        "j": 2,
+        "p": 1,
+        "label": "Iemand heeft geen recht op een sociale verzekering en geen andere inkomsten. De Participatiewet geldt voor haar."
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Sociale verzekering",
+         "Toeslag",
+         "Bijstand"
+        ],
+        "j": 1,
+        "p": 1,
+        "label": "Een huishouden met een laag inkomen krijgt elke maand zorgtoeslag."
+       }
+      ],
+      "uitw": [
+       "AOW en WW zijn sociale verzekeringen: betaald met premies.",
+       "Zorgtoeslag en huurtoeslag zijn toeslagen: inkomenssteun voor een laag inkomen.",
+       "De bijstand (Participatiewet) is er als je geen recht hebt op een sociale verzekering. De uitkering is laag."
+      ]
+     }
+    ],
+    "ond": "toeslag"
+   },
+   {
+    "nr": 9,
+    "titel": "Merel en Anna betalen premie",
+    "tekst": "Stel: je betaalt 26% premie volksverzekeringen over je inkomen tot €40.000 per jaar. Dat bedrag heet de premiegrens. Over het inkomen boven de premiegrens betaal je geen premie. Merel verdient €30.500 per jaar. Anna verdient €49.000 per jaar.",
+    "p": 6,
+    "delen": [
+     {
+      "id": "a",
+      "v": "Bereken hoeveel premie Merel per jaar betaalt.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 2,
+        "label": "Berekening en antwoord: premie van Merel",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "De premie is 26% van het inkomen tot €40.000 per jaar. Merel verdient €30.500 per jaar. Bereken de premie per jaar. Schrijf de berekening en het antwoord op.",
+        "model": "(26 : 100) × 30.500 = 7.930. Antwoord: €7.930,00",
+        "g": [
+         {
+          "t": "een juiste berekening met de goede getallen",
+          "p": 1
+         },
+         {
+          "t": "het juiste antwoord: €7.930,00",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "uitkering-3-05-1"
+       }
+      ],
+      "uitw": [
+       "Merel verdient minder dan de premiegrens. Zij betaalt premie over haar hele inkomen.",
+       "(26 : 100) × 30.500 = €7.930"
+      ]
+     },
+     {
+      "id": "b",
+      "v": "Bereken hoeveel premie Anna per jaar betaalt.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 2,
+        "label": "Berekening en antwoord: premie van Anna",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "De premie is 26% van het inkomen tot €40.000 per jaar. Over het inkomen daarboven betaal je geen premie. Anna verdient €49.000 per jaar. Bereken de premie per jaar. Schrijf de berekening en het antwoord op.",
+        "model": "(26 : 100) × 40.000 = 10.400. Antwoord: €10.400,00",
+        "g": [
+         {
+          "t": "een juiste berekening met de goede getallen",
+          "p": 1
+         },
+         {
+          "t": "het juiste antwoord: €10.400,00",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "uitkering-3-05-2"
+       }
+      ],
+      "uitw": [
+       "Anna verdient meer dan de premiegrens. Zij betaalt alleen premie over €40.000.",
+       "(26 : 100) × 40.000 = €10.400"
+      ]
+     },
+     {
+      "id": "c",
+      "v": "Hoeveel euro premie betaalt Anna per jaar meer dan Merel?",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: verschil in premie",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Stel: je betaalt 26% premie volksverzekeringen over je inkomen tot €40.000 per jaar. Dat bedrag heet de premiegrens. Over het inkomen boven de premiegrens betaal je geen premie. Merel verdient €30.500 per jaar. Anna verdient €49.000 per jaar. Hoeveel euro premie betaalt Anna per jaar meer dan Merel? Schrijf de berekening en het antwoord op.",
+        "model": "10.400 − 7.930 = €2.470",
+        "g": [
+         {
+          "t": "het juiste antwoord: €2.470,00, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "uitkering-3-05-3"
+       }
+      ],
+      "uitw": [
+       "10.400 − 7.930 = €2.470"
+      ]
+     },
+     {
+      "id": "d",
+      "v": "Wie betaalt het grootste deel van het eigen inkomen aan premie?",
+      "velden": [
+       {
+        "type": "keuze",
+        "opties": [
+         "Merel",
+         "Anna"
+        ],
+        "j": 0,
+        "p": 1,
+        "label": "Het grootste deel van het eigen inkomen betaalt"
+       }
+      ],
+      "uitw": [
+       "Merel betaalt over haar hele inkomen 26% premie.",
+       "Anna betaalt over een deel van haar inkomen geen premie. Van haar hele inkomen is de premie (10.400 : 49.000) × 100 = 21,2%.",
+       "Dat is minder dan 26%. Merel betaalt dus het grootste deel."
+      ]
+     }
+    ],
+    "ond": "uitkering"
+   },
+   {
+    "nr": 10,
+    "titel": "Groter of kleiner tekort?",
+    "tekst": "Een land heeft een begrotingstekort. Bij elke zin verandert er één ding. De rest blijft gelijk.",
+    "p": 6,
+    "delen": [
+     {
+      "id": "",
+      "v": "Kies bij elke zin wat er met het begrotingstekort gebeurt.",
+      "velden": [
+       {
+        "type": "keuze",
+        "opties": [
+         "Het tekort wordt kleiner",
+         "Het tekort wordt groter"
+        ],
+        "j": 1,
+        "p": 1,
+        "label": "Het land moet meer rente betalen over de staatsschuld."
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Het tekort wordt kleiner",
+         "Het tekort wordt groter"
+        ],
+        "j": 0,
+        "p": 1,
+        "label": "De overheid bezuinigt op wegen."
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Het tekort wordt kleiner",
+         "Het tekort wordt groter"
+        ],
+        "j": 0,
+        "p": 1,
+        "label": "De economie groeit. Meer mensen hebben werk."
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Het tekort wordt kleiner",
+         "Het tekort wordt groter"
+        ],
+        "j": 1,
+        "p": 1,
+        "label": "Er gaat meer geld naar defensie."
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Het tekort wordt kleiner",
+         "Het tekort wordt groter"
+        ],
+        "j": 0,
+        "p": 1,
+        "label": "De overheid verhoogt de btw."
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Het tekort wordt kleiner",
+         "Het tekort wordt groter"
+        ],
+        "j": 1,
+        "p": 1,
+        "label": "De kosten van de zorg lopen op."
+       }
+      ],
+      "uitw": [
+       "Kleiner: de inkomsten stijgen (hogere belasting, economische groei) of de uitgaven dalen (bezuinigen).",
+       "Groter: de uitgaven stijgen (zorg, defensie, rente) en de inkomsten blijven gelijk."
+      ]
+     }
+    ],
+    "ond": "begroting"
+   },
+   {
+    "nr": 11,
+    "titel": "Overschot, schuld en bbp",
+    "tekst": "Een land heeft een bbp van €820 miljard. De overheid krijgt dit jaar €343,7 miljard binnen en geeft €328,9 miljard uit. Aan het begin van het jaar is de staatsschuld €411 miljard. Bij een tekort leent het land dat bedrag erbij. Bij een overschot lost het land met dat bedrag schuld af.",
+    "p": 4,
+    "delen": [
+     {
+      "id": "a",
+      "v": "Bereken hoeveel procent van het bbp het begrotingsoverschot is. Rond af op 1 decimaal.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 2,
+        "label": "Berekening en antwoord: deel van het bbp",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Een land heeft een bbp van €820 miljard. De overheid krijgt €343,7 miljard binnen en geeft €328,9 miljard uit. Bereken hoeveel procent van het bbp het begrotingsoverschot is. Rond af op 1 decimaal. Schrijf de berekening en het antwoord op.",
+        "model": "343,7 − 328,9 = 14,8, (14,8 : 820) × 100 = 1,8. Antwoord: 1,8%",
+        "g": [
+         {
+          "t": "een juiste berekening met de goede getallen",
+          "p": 1
+         },
+         {
+          "t": "het juiste antwoord: 1,8%",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "saldo-3-03-1"
+       }
+      ],
+      "uitw": [
+       "Eerst het begrotingsoverschot: 343,7 − 328,9 = 14,8 miljard euro",
+       "(14,8 : 820) × 100 = 1,8%"
+      ]
+     },
+     {
+      "id": "b",
+      "v": "Bereken hoeveel procent van het bbp de staatsschuld aan het eind van het jaar is. Rond af op 1 decimaal.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 2,
+        "label": "Berekening en antwoord: staatsschuld als deel van het bbp",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Een land heeft een bbp van €820 miljard. De staatsschuld is €411 miljard. Dit jaar is er een begrotingsoverschot van €14,8 miljard. Het land lost met dat bedrag schuld af. Bereken hoeveel procent van het bbp de staatsschuld aan het eind van het jaar is. Rond af op 1 decimaal. Schrijf de berekening en het antwoord op.",
+        "model": "411 − 14,8 = 396,2, (396,2 : 820) × 100 = 48,3. Antwoord: 48,3%",
+        "g": [
+         {
+          "t": "een juiste berekening met de goede getallen",
+          "p": 1
+         },
+         {
+          "t": "het juiste antwoord: 48,3%",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "saldo-3-03-2"
+       }
+      ],
+      "uitw": [
+       "Eerst de staatsschuld aan het eind van het jaar: 411 − 14,8 = 396,2 miljard euro",
+       "(396,2 : 820) × 100 = 48,3%"
+      ]
+     }
+    ],
+    "ond": "saldo"
+   },
+   {
+    "nr": 12,
+    "titel": "Van percentage naar schuld",
+    "tekst": "Een land heeft een bbp van €680 miljard. De staatsschuld is 45% van het bbp. Dit jaar heeft het land een begrotingstekort van €13,5 miljard. Het land leent dat bedrag erbij.",
+    "p": 4,
+    "delen": [
+     {
+      "id": "a",
+      "v": "Bereken hoeveel miljard euro de staatsschuld aan het begin van het jaar is.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 2,
+        "label": "Berekening en antwoord: staatsschuld",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Het bbp van een land is €680 miljard. De staatsschuld is 45% van het bbp. Bereken de staatsschuld in miljard euro. Schrijf de berekening en het antwoord op.",
+        "model": "(45 : 100) × 680 = 306. Antwoord: 306 miljard euro",
+        "g": [
+         {
+          "t": "een juiste berekening met de goede getallen",
+          "p": 1
+         },
+         {
+          "t": "het juiste antwoord: 306 miljard euro",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "schuldbbp-3-02-1"
+       }
+      ],
+      "uitw": [
+       "(45 : 100) × 680 = €306 miljard"
+      ]
+     },
+     {
+      "id": "b",
+      "v": "Bereken hoeveel procent van het bbp de staatsschuld aan het eind van het jaar is. Rond af op 1 decimaal.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 2,
+        "label": "Berekening en antwoord: aan het eind van het jaar",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Een land heeft een bbp van €680 miljard. De staatsschuld is €306 miljard en het land leent dit jaar €13,5 miljard erbij. Bereken hoeveel procent van het bbp de staatsschuld aan het eind van het jaar is. Rond af op 1 decimaal. Schrijf de berekening en het antwoord op.",
+        "model": "306 + 13,5 = 319,5, (319,5 : 680) × 100 = 47,0. Antwoord: 47,0%",
+        "g": [
+         {
+          "t": "een juiste berekening met de goede getallen",
+          "p": 1
+         },
+         {
+          "t": "het juiste antwoord: 47,0%",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "schuldbbp-3-02-2"
+       }
+      ],
+      "uitw": [
+       "306 + 13,5 = €319,5 miljard",
+       "(319,5 : 680) × 100 = 47,0%"
+      ]
+     }
+    ],
+    "ond": "schuldbbp"
+   },
+   {
+    "nr": 13,
+    "titel": "Goed of fout?",
+    "tekst": "",
+    "p": 5,
+    "delen": [
+     {
+      "id": "",
+      "v": "Goed of fout?",
+      "velden": [
+       {
+        "type": "keuze",
+        "opties": [
+         "Goed",
+         "Fout"
+        ],
+        "j": 0,
+        "p": 1,
+        "label": "€2,5 miljard verdeeld over 10 miljoen inwoners is €250 per inwoner."
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Goed",
+         "Fout"
+        ],
+        "j": 1,
+        "p": 1,
+        "label": "€45 miljard verdeeld over 15 miljoen inwoners is €300 per inwoner."
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Goed",
+         "Fout"
+        ],
+        "j": 1,
+        "p": 1,
+        "label": "Elke inwoner betaalt €100. Bij 8 miljoen inwoners is dat samen €8 miljard."
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Goed",
+         "Fout"
+        ],
+        "j": 0,
+        "p": 1,
+        "label": "Een plan kost €2,4 miljard. Er is €2.050 miljoen. Dan is er €350 miljoen te weinig."
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Goed",
+         "Fout"
+        ],
+        "j": 0,
+        "p": 1,
+        "label": "Een tekort van €0,9 miljard bij 12 miljoen inwoners is €75 per inwoner."
+       }
+      ],
+      "uitw": [
+       "€2,5 miljard = €2.500 miljoen. 2.500 : 10 = €250 per inwoner.",
+       "€45 miljard = €45.000 miljoen. 45.000 : 15 = €3.000 per inwoner.",
+       "€100 × 8 miljoen inwoners = €800 miljoen. Dat is €0,8 miljard.",
+       "€2,4 miljard = €2.400 miljoen. 2.400 − 2.050 = €350 miljoen.",
+       "€0,9 miljard = €900 miljoen. 900 : 12 = €75 per inwoner."
+      ]
+     }
+    ],
+    "ond": "miljard"
+   }
   ]
  },
  "toetsen": {
+  "t2": {
+   "n": 2,
+   "t": "1-ster oefentoets · Basis",
+   "sub": "1 ster · alle onderwerpen van hoofdstuk 5",
+   "ster": 1,
+   "min": 50,
+   "mc": "mc_s1",
+   "open": null,
+   "rek": "rek_s1"
+  },
+  "t3": {
+   "n": 3,
+   "t": "2-ster oefentoets · Toepassen",
+   "sub": "2 sterren · alle onderwerpen van hoofdstuk 5",
+   "ster": 2,
+   "min": 60,
+   "mc": "mc_s2",
+   "open": null,
+   "rek": "rek_s2"
+  },
+  "t4": {
+   "n": 4,
+   "t": "3-ster oefentoets · Uitdaging",
+   "sub": "3 sterren · alle onderwerpen van hoofdstuk 5",
+   "ster": 3,
+   "min": 65,
+   "mc": "mc_s3",
+   "open": null,
+   "rek": "rek_s3"
+  },
   "t1": {
    "n": 1,
    "t": "oefentoets A",
@@ -606,9 +3517,121 @@
  },
  "VERS": [
   {
+   "n": 2,
+   "min": 50,
+   "pts": 60
+  },
+  {
+   "n": 3,
+   "min": 60,
+   "pts": 59
+  },
+  {
+   "n": 4,
+   "min": 65,
+   "pts": 65
+  },
+  {
    "n": 1,
    "min": 45,
    "pts": 38
   }
- ]
+ ],
+ "onderwerpen": {
+  "sectoren": {
+   "t": "Collectieve en particuliere sector",
+   "par": "5.1",
+   "tip": "Collectieve sector: de overheid en de instellingen van de sociale zekerheid. Die hoeven geen winst te maken. Particuliere sector: bedrijven die winst willen maken."
+  },
+  "goederen": {
+   "t": "Collectieve goederen",
+   "par": "5.1",
+   "tip": "Collectieve goederen regelt de overheid voor iedereen, zoals politie, rechtspraak, straatverlichting en onderwijs. Ze worden betaald met belastinggeld."
+  },
+  "privatiseren": {
+   "t": "Marktwerking, aanbesteden, privatiseren en nationaliseren",
+   "par": "5.1",
+   "tip": "Privatiseren: een taak gaat van de overheid naar een bedrijf. Nationaliseren: de overheid neemt een bedrijf over. Aanbesteden: bedrijven doen een aanbod, het beste aanbod krijgt de opdracht."
+  },
+  "sturen": {
+   "t": "Aanmoedigen en ontmoedigen: subsidie en accijns",
+   "par": "5.1",
+   "tip": "Met subsidie moedigt de overheid gedrag aan. Met accijns ontmoedigt de overheid gedrag. Accijns is extra belasting op bijvoorbeeld alcohol, sigaretten en benzine."
+  },
+  "procent": {
+   "t": "Rekenen met procenten",
+   "par": "5.1",
+   "tip": "Verandering in procenten: (nieuw − oud) : oud × 100. Deel van een geheel in procenten: (deel : geheel) × 100. Een percentage van een bedrag: (percentage : 100) × totaal."
+  },
+  "systemen": {
+   "t": "Planeconomie, vrijemarkteconomie en sociale markteconomie",
+   "par": "5.2",
+   "tip": "Planeconomie: de overheid bepaalt alles. Vrijemarkteconomie: vraag en aanbod bepalen de prijs, de overheid stuurt weinig. Nederland is een sociale markteconomie: veel marktwerking, maar de overheid stuurt bij."
+  },
+  "advies": {
+   "t": "CBS, CPB en SER",
+   "par": "5.2",
+   "tip": "Het CBS verzamelt cijfers. Het CPB rekent plannen door. In de SER geven werkgevers en werknemers samen advies aan de overheid."
+  },
+  "groei": {
+   "t": "Economische groei, recessie, crisis en stimuleren",
+   "par": "5.2",
+   "tip": "Economische groei is groei van het bbp. Bij groei krijgt de overheid meer belasting binnen en betaalt zij minder uitkeringen. Krimpt de economie langer dan twee kwartalen, dan is er een economische crisis. Dan kan de overheid de economie stimuleren."
+  },
+  "bbp": {
+   "t": "Rekenen met het bbp",
+   "par": "5.2",
+   "tip": "Groei in euro's: (percentage : 100) × het oude bbp. Nieuw bbp = oud bbp + groei. Bij krimp haal je het bedrag eraf."
+  },
+  "zekerheid": {
+   "t": "Sociale verzekeringen en sociale voorzieningen",
+   "par": "5.3",
+   "tip": "Volksverzekeringen (AOW, Anw, Wlz) zijn er voor iedereen. Werknemersverzekeringen (WW, ZW, WIA) zijn er voor mensen in loondienst. Sociale voorzieningen, zoals de bijstand, worden betaald met belastinggeld."
+  },
+  "solidair": {
+   "t": "Solidariteit, sociaal minimum en verzorgingsstaat",
+   "par": "5.3",
+   "tip": "Solidariteitsbeginsel: wie werkt, betaalt mee voor wie dat niet kan. Het sociaal minimum is het bedrag dat je minimaal nodig hebt om van te leven. In een verzorgingsstaat zorgt de overheid voor zorg, onderwijs en inkomen."
+  },
+  "toeslag": {
+   "t": "Toeslagen en de bijstand",
+   "par": "5.3",
+   "tip": "Zorgtoeslag en huurtoeslag zijn inkomenssteun voor mensen met een laag inkomen. Eerst gebruik je een sociale verzekering. Heb je daar geen recht op? Dan kun je bijstand krijgen (Participatiewet). Die is veel lager."
+  },
+  "uitkering": {
+   "t": "Premies en uitkeringen berekenen",
+   "par": "5.3",
+   "tip": "Een premie of een uitkering is vaak een percentage van het loon: (percentage : 100) × loon. Per maand: het bedrag per jaar gedeeld door 12."
+  },
+  "begroting": {
+   "t": "Rijksbegroting, tekort en staatsschuld",
+   "par": "5.4",
+   "tip": "In de rijksbegroting staan de verwachte inkomsten en uitgaven van het Rijk. Zijn de uitgaven hoger? Dan is er een begrotingstekort en moet de overheid lenen. Alle leningen samen zijn de staatsschuld."
+  },
+  "koopkracht": {
+   "t": "Prinsjesdag, tekort aanpakken en koopkracht",
+   "par": "5.4",
+   "tip": "Op Prinsjesdag leest de koning de troonrede voor. De miljoenennota legt de rijksbegroting uit. Bij een tekort kan de overheid bezuinigen, de belastingen verhogen of lenen. Hogere belastingen betekenen minder koopkracht."
+  },
+  "saldo": {
+   "t": "Tekort, overschot en staatsschuld berekenen",
+   "par": "5.4",
+   "tip": "Saldo = inkomsten − uitgaven. Een negatief saldo is een tekort, een positief saldo een overschot. Een tekort komt bij de staatsschuld. Een deel in procenten: (deel : geheel) × 100."
+  },
+  "schuldbbp": {
+   "t": "Staatsschuld en tekort in procenten van het bbp",
+   "par": "5.4",
+   "tip": "Staatsschuld of tekort in procenten van het bbp: (deel : geheel) × 100. De staatsschuld of het tekort is het deel. Het bbp is het geheel."
+  },
+  "miljard": {
+   "t": "Miljoenen en miljarden",
+   "par": "5.4",
+   "tip": "1 miljard = 1.000 miljoen. Van miljard naar miljoen: keer 1.000. Van miljoen naar miljard: gedeeld door 1.000."
+  },
+  "belastingen": {
+   "t": "Directe en indirecte belastingen, inkomsten van de gemeente",
+   "par": "5.4",
+   "tip": "Directe belasting betaal je zelf aan de Belastingdienst, zoals inkomstenbelasting. Indirecte belasting zit in de prijs, zoals btw en accijns. De gemeente krijgt geld uit het gemeentefonds en heft zelf belastingen, zoals de ozb."
+  }
+ }
 }

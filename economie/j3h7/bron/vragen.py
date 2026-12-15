@@ -259,4 +259,4 @@ b = Bank("j3h7", "7", "De overheid voor ons allemaal", PARS, ONDERWERPEN)
 for f in (niveaus, kamers, sturen, groepen, ww, vangnet, collectief, gemeente, inkomsten, schuld, beginselen):
     f(b)
 nabewerken(b)
-b.schrijf(os.path.join(HIER, "..", "vragenbank.json"))
+b.schrijf(os.path.join(HIER, "..", "vragenbank.json"), sterren=os.path.join(HIER, "sterren.json"))  # 15 dec 2026: ook de oefentoetsen van 1, 2 en 3 sterren
