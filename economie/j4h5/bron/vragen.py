@@ -71,7 +71,7 @@ def main(argv):
             continue
         importlib.import_module(naam).vul(b)
     importlib.import_module("vbhulp").nabewerken(b)  # namen en de volgorde van stellingen en situaties
-    b.schrijf(uit)
+    b.schrijf(uit, sterren=None if alleen or "--uit" in argv else os.path.join(HIER, "sterren.json"))
 
 
 if __name__ == "__main__":

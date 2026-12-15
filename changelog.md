@@ -1,3 +1,14 @@
+## 2026-12-15 · Oefentoetsen van 1, 2 en 3 sterren uit de vragenbank; eerst 4 mavo H5 en H6
+
+Joost wil bij elk hoofdstuk drie digitale oefentoetsen met AI-nakijker (1, 2 en 3 sterren) en een toets op maat. Dit is de motor daarvoor, eerst bij de hoofdstukken van SE 2 van 4 mavo (januari).
+- **Sterrentoetsen uit de vragenbank**: `Bank.schrijf(uit, sterren=...)` in `economie/vragenbank.py` kiest per niveau uit elk onderwerp één vraag (rekenonderwerpen een rekenopgave, de rest afwisselend een opgave en meerkeuze, vaste seed). Ze komen in `bron/sterren.json`; `sterren()` in `economie/toetshulp.py` zet ze als t2, t3 en t4 in `toetsen.json`, met de onderwerpen van de bank voor "Waar sta je?". De bestaande oefentoets A blijft t1 (sleutel en deep link `toets.html?t=t1` ongewijzigd) en staat nu als laatste op het keuzescherm.
+- **Geen dubbele vragen in de toets op maat**: de gekozen vragen blijven in de bank met `tk:1`. De toets op maat (`gz()` in `bouw-toets.py`) telt ze als één keer gehad, dus ze komen pas terug als de leerling de andere vragen van dat onderwerp al had. De inhoud van `vragenbank.json` is verder niet veranderd (gecontroleerd).
+- **Oefenomgeving**: bij Oefentoetsen staan nu sterren op de sterrentoetsen en een kaart "Toets op maat" (`toets.html#maat`) als het hoofdstuk een vragenbank heeft (`bouw-oefen.py`). Opnieuw gebouwd: j3h3, j4h5, j4h6, en de toetspagina's van j3h3 en se56.
+- **4 mavo H5**: 1 ster 19 vragen (60 punten, 50 min), 2 sterren 19 vragen (59 punten, 60 min), 3 sterren 19 vragen (65 punten, 65 min). **4 mavo H6**: 12 vragen elk (39, 47 en 47 punten).
+
+Getest: vragencheck, linkcheck en a11ycheck op 0; de vragenbanken bouwen opnieuw zonder fouten; in de browser (375 px) het keuzescherm met vier toetsen, een 3-ster toets doorgeklikt en ingeleverd, "Waar sta je?" met de 19 onderwerpen; de kaarten in de oefenomgeving. Niet getest: het nakijken door de AI (Worker) bij deze nieuwe toetsen; dat werkt hetzelfde als bij de bestaande toetsen.
+
+Controleren door de docent: de vragen zijn de vragen uit de vragenbank die al online stond, alleen opnieuw gebundeld. Kijk of de mix per toets goed voelt.
 ## 2026-12-15 · Economie 4 mavo H7 "Nederland handelsland": eigen fotobeelden uit Gemini
 
 Negen AI-illustraties (Nano Banana 3, vaste promptstijl) in `economie/img/foto/j4h7/`: handel (hero: havenwerker bij een containerschip bij zonsopkomst), haven (container "Export" gaat van schip naar vrachtwagen), quote (bloemen en tomaten uit de kas op weg naar het buitenland), wereld (bananen en koffie erin, kaas en machines eruit), grens (douane bij een slagboom, bord "Douane"), europa (open grens op de snelweg met een EU-bord), euro (betalen met euromunten op de kaasmarkt), globaal (vrachtluchthaven in de schemering) en verdrag (handdruk boven een "Handelsverdrag"). `foto:1` in RIJK; oefentoets-hero `j4h7/handel`.

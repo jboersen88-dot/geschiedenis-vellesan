@@ -51,4 +51,7 @@ rek_a = [
 ]
 import vragenbank as _vb  # één vak voor berekening en antwoord, geen formulevak (Joost, 12 dec 2026)
 _vb.een_vak_opgaven(rek_a)
-schrijf(__file__, dict(mc_a=mc_a, rek_a=rek_a), dict(t1=dict(n=1, t="oefentoets A", sub="Hoofdstuk 5", min=45, mc="mc_a", open=None, rek="rek_a")))
+# 15 dec 2026: daarnaast de oefentoetsen van 1, 2 en 3 sterren uit de vragenbank (bron/sterren.json, gemaakt door vragen.py)
+BLOK, TOETSEN = dict(mc_a=mc_a, rek_a=rek_a), dict(t1=dict(n=1, t="oefentoets A", sub="Hoofdstuk 5", min=45, mc="mc_a", open=None, rek="rek_a"))
+OND = sterren(__file__, BLOK, TOETSEN, "hoofdstuk 5")
+schrijf_met_onderwerpen(__file__, BLOK, TOETSEN, OND, eerst=["t2", "t3", "t4", "t1"])

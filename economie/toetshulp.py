@@ -47,3 +47,51 @@ def schrijf(pad, blokken, toetsen):
     json.dump(dict(blokken=blokken, toetsen=toetsen, VERS=vers), open(os.path.join(os.path.dirname(os.path.abspath(pad)), "toetsen.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     for v in vers:
         print("toets", v["n"], v["pts"], "punten,", v["min"], "minuten")
+
+
+STER_NAAM = {1: "1-ster oefentoets · Basis", 2: "2-ster oefentoets · Toepassen", 3: "3-ster oefentoets · Uitdaging"}
+
+
+def _qmin(q):
+    """Zelfde schatting als qMin in de toets op maat (bouw-toets.py)."""
+    if q["soort"] == "mc":
+        return 1.5
+    return sum(0.5 + sum((2 if f["type"] == "open" else 0.3 if f["type"] == "keuze" else 0.5) for f in d["velden"]) for d in q["delen"])
+
+
+def sterren(pad, blokken, toetsen, wat):
+    """Voegt de drie oefentoetsen uit bron/sterren.json toe (gemaakt door Bank.schrijf(..., sterren=...)).
+    wat = "hoofdstuk 5": komt in de ondertitel. Geeft de onderwerpen van de bank terug (voor toetsen.json)."""
+    bron = os.path.dirname(os.path.abspath(pad))
+    S = json.load(open(os.path.join(bron, "sterren.json"), encoding="utf-8"))
+    bank = json.load(open(os.path.join(bron, "..", "vragenbank.json"), encoding="utf-8"))
+    n0 = max(t["n"] for t in toetsen.values())
+    for s in (1, 2, 3):
+        qs = S[str(s)]
+        mcs, reks = [], []
+        for q in qs:
+            if q["soort"] == "mc":
+                m = mc(100 + s * 31 + len(mcs), [(q["v"], q["o"], q["u"])])[0]
+                m["ond"] = q["ond"]
+                mcs.append(m)
+            else:
+                o = dict(nr=len(reks) + 1, titel=q["titel"], tekst=q.get("tekst", ""), p=q["p"], delen=q["delen"], ond=q["ond"])
+                if q.get("tabel"):
+                    o["tabel"] = q["tabel"]
+                reks.append(o)
+        blokken["mc_s%d" % s], blokken["rek_s%d" % s] = mcs, reks
+        mn = max(20, min(70, int(-(-sum(_qmin(q) for q in qs) * 1.1 // 5) * 5)))
+        toetsen["t%d" % (n0 + s)] = dict(n=n0 + s, t=STER_NAAM[s], sub="%d %s · alle onderwerpen van %s" % (s, "ster" if s == 1 else "sterren", wat),
+                                         ster=s, min=mn, mc="mc_s%d" % s, open=None, rek="rek_s%d" % s)
+    return {o["id"]: dict(t=o["t"], par=o["par"], tip=o["tip"]) for o in bank["onderwerpen"]}
+
+
+def schrijf_met_onderwerpen(pad, blokken, toetsen, onderwerpen, eerst=None):
+    """schrijf() en daarna de onderwerpen erbij. eerst = volgorde van de toetsen op het keuzescherm (bijvoorbeeld de sterren eerst)."""
+    if eerst:
+        toetsen = {k: toetsen[k] for k in eerst}
+    schrijf(pad, blokken, toetsen)
+    p = os.path.join(os.path.dirname(os.path.abspath(pad)), "toetsen.json")
+    J = json.load(open(p, encoding="utf-8"))
+    J["onderwerpen"] = onderwerpen
+    json.dump(J, open(p, "w", encoding="utf-8"), ensure_ascii=False, indent=1)

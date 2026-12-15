@@ -1,0 +1,2563 @@
+{
+"1": [
+{
+"id": "loonheffing-1-02",
+"ond": "loonheffing",
+"s": 1,
+"soort": "mc",
+"v": "Wanneer doe je aangifte voor de inkomstenbelasting?",
+"o": [
+"Eén keer per jaar, na afloop van het jaar",
+"Elke maand, op de dag dat je je loon krijgt",
+"Alleen als je werkgever daar om vraagt",
+"Vooraf, op de eerste dag van het nieuwe jaar"
+],
+"j": 0,
+"u": "Na afloop van het jaar doe je één keer aangifte. Je geeft dan op wat je in dat jaar hebt verdiend.",
+"h": "1bfcb15f",
+"tk": 1
+},
+{
+"id": "aangifte-1-04",
+"ond": "aangifte",
+"s": 1,
+"soort": "gf",
+"titel": "Goed of fout?",
+"tekst": "",
+"delen": [
+{
+"id": "",
+"v": "Goed of fout?",
+"velden": [
+{
+"type": "keuze",
+"opties": [
+"Goed",
+"Fout"
+],
+"j": 1,
+"p": 1,
+"label": "De aangifte doet je werkgever voor je."
+},
+{
+"type": "keuze",
+"opties": [
+"Goed",
+"Fout"
+],
+"j": 0,
+"p": 1,
+"label": "Na de aangifte krijg je een aanslag van de Belastingdienst."
+},
+{
+"type": "keuze",
+"opties": [
+"Goed",
+"Fout"
+],
+"j": 0,
+"p": 1,
+"label": "De Belastingdienst heet ook wel de fiscus."
+},
+{
+"type": "keuze",
+"opties": [
+"Goed",
+"Fout"
+],
+"j": 0,
+"p": 1,
+"label": "De loonheffing houdt je werkgever in."
+},
+{
+"type": "keuze",
+"opties": [
+"Goed",
+"Fout"
+],
+"j": 1,
+"p": 1,
+"label": "Je doet elke maand aangifte inkomstenbelasting."
+}
+],
+"uitw": [
+"De aangifte doe je zelf. Je controleert wat al is ingevuld.",
+"Na de aangifte volgt de aanslag: geld terug of bijbetalen.",
+"De fiscus is de Belastingdienst.",
+"Je baas regelt de loonheffing: hij houdt die elke maand in.",
+"Je doet één keer per jaar aangifte."
+]
+}
+],
+"p": 5,
+"h": "2c0fcd8e",
+"tk": 1
+},
+{
+"id": "aftrek-1-04",
+"ond": "aftrek",
+"s": 1,
+"soort": "mc",
+"v": "Dunya betaalt dit jaar €3.600 rente over de hypotheek van haar huis. Wat mag zij met dat bedrag doen in de aangifte?",
+"o": [
+"Het bedrag van het inkomen aftrekken",
+"Het bedrag bij het inkomen optellen",
+"Het bedrag van de WOZ-waarde aftrekken",
+"Het bedrag terugvragen bij de bank"
+],
+"j": 0,
+"u": "Hypotheekrente is een aftrekpost. Dunya trekt de rente af van het inkomen. Het belastbaar inkomen wordt lager.",
+"h": "e2890e01",
+"tk": 1
+},
+{
+"id": "belastbaar-1-06",
+"ond": "belastbaar",
+"s": 1,
+"soort": "reken",
+"titel": "Olaf heeft een auto van de zaak",
+"tekst": "Olaf woont in een huurhuis. Hij rijdt in een auto van de zaak. Die gebruikt hij ook privé. In de tabel staan de bedragen voor zijn aangifte van dit jaar.",
+"delen": [
+{
+"id": "a",
+"v": "Bereken de aftrekposten van Olaf samen.",
+"velden": [
+{
+"type": "open",
+"p": 1,
+"label": "Berekening en antwoord: aftrekposten samen",
+"ph": "Schrijf je berekening en je antwoord",
+"v": "Olaf woont in een huurhuis. Hij rijdt in een auto van de zaak. Die gebruikt hij ook privé. In de tabel staan de bedragen voor zijn aangifte van dit jaar. Bereken de aftrekposten van Olaf samen. Schrijf de berekening en het antwoord op.",
+"model": "De aftrekposten zijn de reiskosten met het openbaar vervoer en de giften. 650 + 100 = €750",
+"g": [
+{
+"t": "het juiste antwoord: €750,00 (een paar cent verschil door afronden is ook goed), met een berekening",
+"p": 1
+}
+],
+"h": [],
+"een": 1,
+"nr": "belastbaar-1-06-1"
+}
+],
+"uitw": [
+"De aftrekposten zijn de reiskosten met het openbaar vervoer en de giften.",
+"650 + 100 = €750"
+]
+},
+{
+"id": "b",
+"v": "Bereken het belastbaar inkomen van Olaf.",
+"velden": [
+{
+"type": "open",
+"p": 1,
+"label": "Berekening en antwoord: belastbaar inkomen",
+"ph": "Schrijf je berekening en je antwoord",
+"v": "Olaf woont in een huurhuis. Hij rijdt in een auto van de zaak. Die gebruikt hij ook privé. In de tabel staan de bedragen voor zijn aangifte van dit jaar. Bereken het belastbaar inkomen van Olaf. Schrijf de berekening en het antwoord op.",
+"model": "Inkomen: €31.600 Pluspost: bijtelling €6.700 Aftrekposten: €750 Belastbaar inkomen = inkomen + plusposten − aftrekposten 31.600 + 6.700 − 750 = €37.550",
+"g": [
+{
+"t": "het juiste antwoord: €37.550,00 (een paar cent verschil door afronden is ook goed), met een berekening",
+"p": 1
+}
+],
+"h": [],
+"een": 1,
+"nr": "belastbaar-1-06-2"
+}
+],
+"uitw": [
+"Inkomen: €31.600",
+"Pluspost: bijtelling €6.700",
+"Aftrekposten: €750",
+"Belastbaar inkomen = inkomen + plusposten − aftrekposten",
+"31.600 + 6.700 − 750 = €37.550"
+]
+}
+],
+"tabel": [
+[
+"Post",
+"Bedrag"
+],
+[
+"Loon en vakantiegeld",
+"€31.600"
+],
+[
+"Bijtelling auto van de zaak",
+"€6.700"
+],
+[
+"Reiskosten openbaar vervoer naar het werk",
+"€650"
+],
+[
+"Giften aan goede doelen",
+"€100"
+]
+],
+"p": 2,
+"h": "7c7d3440",
+"tk": 1
+},
+{
+"id": "box1-1-01",
+"ond": "box1",
+"s": 1,
+"soort": "reken",
+"titel": "Alles in schijf 1",
+"tekst": "Noor heeft dit jaar een belastbaar inkomen van €36.500. Rond de belasting per schijf naar beneden af op hele euro's.",
+"delen": [
+{
+"id": "a",
+"v": "In welke schijven valt het inkomen van Noor?",
+"velden": [
+{
+"type": "keuze",
+"opties": [
+"alleen in schijf 1",
+"in schijf 1 en 2",
+"in schijf 1, 2 en 3"
+],
+"j": 0,
+"p": 1,
+"label": "Het inkomen valt"
+}
+],
+"uitw": [
+"€36.500 is minder dan €38.400. Het hele inkomen valt in schijf 1."
+]
+},
+{
+"id": "b",
+"v": "Bereken de belasting van Noor in box 1.",
+"velden": [
+{
+"type": "open",
+"p": 2,
+"label": "Berekening en antwoord: belasting box 1",
+"ph": "Schrijf je berekening en je antwoord",
+"v": "Noor heeft een belastbaar inkomen van €36.500. Alles valt in schijf 1. Het tarief van schijf 1 is 35,8%. Bereken de belasting in box 1. Schrijf de berekening en het antwoord op.",
+"model": "(35,8 : 100) × 36.500 = 13.067. Antwoord: €13.067,00",
+"g": [
+{
+"t": "een juiste berekening met de goede getallen",
+"p": 1
+},
+{
+"t": "het juiste antwoord: €13.067,00 (een paar cent verschil door afronden is ook goed)",
+"p": 1
+}
+],
+"h": [],
+"een": 1,
+"nr": "box1-1-01-1"
+}
+],
+"uitw": [
+"(percentage : 100) × totaal",
+"(35,8 : 100) × 36.500 = €13.067"
+]
+}
+],
+"tabel": [
+[
+"Schijf",
+"Belastbaar inkomen",
+"Tarief"
+],
+[
+"1",
+"t/m €38.400",
+"35,8%"
+],
+[
+"2",
+"€38.400 t/m €76.800",
+"37,5%"
+],
+[
+"3",
+"boven €76.800",
+"49,5%"
+]
+],
+"p": 3,
+"h": "e11e4216",
+"tk": 1
+},
+{
+"id": "stelsel-1-05",
+"ond": "stelsel",
+"s": 1,
+"soort": "gf",
+"titel": "Goed of fout?",
+"tekst": "",
+"delen": [
+{
+"id": "",
+"v": "Goed of fout?",
+"velden": [
+{
+"type": "keuze",
+"opties": [
+"Goed",
+"Fout"
+],
+"j": 0,
+"p": 1,
+"label": "Bij een progressief stelsel stijgt het percentage belasting als je inkomen stijgt."
+},
+{
+"type": "keuze",
+"opties": [
+"Goed",
+"Fout"
+],
+"j": 1,
+"p": 1,
+"label": "Bij een vlaktaks betaalt iemand met een hoog inkomen een hoger percentage."
+},
+{
+"type": "keuze",
+"opties": [
+"Goed",
+"Fout"
+],
+"j": 1,
+"p": 1,
+"label": "Een degressief stelsel komt in bijna alle landen voor."
+}
+],
+"uitw": [
+"Progressief: hoe hoger het inkomen, hoe hoger het percentage.",
+"Vlaktaks: één percentage voor iedereen.",
+"Degressief betekent: hoe hoger het inkomen, hoe lager het percentage. Dat komt bijna nergens voor."
+]
+}
+],
+"p": 3,
+"h": "a0559a24",
+"tk": 1
+},
+{
+"id": "box3-1-02",
+"ond": "box3",
+"s": 1,
+"soort": "reken",
+"titel": "Het vermogen van Esra",
+"tekst": "Esra heeft €46.000 spaargeld. Dat is haar hele vermogen. Het heffingsvrij vermogen is €57.000. Het fictief rendement is 1,4%. De belasting in box 3 is 36% van het fictief rendement.",
+"delen": [
+{
+"id": "a",
+"v": "Vergelijk het vermogen van Esra met het heffingsvrij vermogen.",
+"velden": [
+{
+"type": "keuze",
+"opties": [
+"Ja",
+"Nee"
+],
+"j": 1,
+"p": 1,
+"label": "Betaalt Esra belasting in box 3?"
+}
+],
+"uitw": [
+"Het vermogen (€46.000) is lager dan het heffingsvrij vermogen (€57.000). Dus Esra betaalt geen belasting in box 3."
+]
+},
+{
+"id": "b",
+"v": "Hoe groot is het belastbaar vermogen van Esra? Is er niets belastbaar? Vul dan 0 in.",
+"velden": [
+{
+"type": "num",
+"ans": [
+0.0
+],
+"p": 1,
+"eenh": "€",
+"tol": 0.005,
+"label": "Belastbaar vermogen"
+}
+],
+"uitw": [
+"Alleen het deel van het vermogen boven €57.000 is belastbaar vermogen.",
+"Esra heeft niets boven €57.000. Het belastbaar vermogen is €0."
+]
+}
+],
+"p": 2,
+"h": "775152af",
+"tk": 1
+},
+{
+"id": "korting-1-06",
+"ond": "korting",
+"s": 1,
+"soort": "indeel",
+"titel": "Van je inkomen of van je belasting?",
+"tekst": "",
+"delen": [
+{
+"id": "",
+"v": "Gaat dit bedrag van je inkomen af of van je belasting?",
+"velden": [
+{
+"type": "keuze",
+"opties": [
+"Gaat van je inkomen af",
+"Gaat van je belasting af"
+],
+"j": 0,
+"p": 1,
+"label": "Hypotheekrente"
+},
+{
+"type": "keuze",
+"opties": [
+"Gaat van je inkomen af",
+"Gaat van je belasting af"
+],
+"j": 1,
+"p": 1,
+"label": "Ouderenkorting"
+},
+{
+"type": "keuze",
+"opties": [
+"Gaat van je inkomen af",
+"Gaat van je belasting af"
+],
+"j": 1,
+"p": 1,
+"label": "Algemene heffingskorting"
+},
+{
+"type": "keuze",
+"opties": [
+"Gaat van je inkomen af",
+"Gaat van je belasting af"
+],
+"j": 0,
+"p": 1,
+"label": "Reiskosten met het openbaar vervoer naar je werk"
+},
+{
+"type": "keuze",
+"opties": [
+"Gaat van je inkomen af",
+"Gaat van je belasting af"
+],
+"j": 0,
+"p": 1,
+"label": "Giften aan goede doelen"
+},
+{
+"type": "keuze",
+"opties": [
+"Gaat van je inkomen af",
+"Gaat van je belasting af"
+],
+"j": 1,
+"p": 1,
+"label": "Arbeidskorting"
+}
+],
+"uitw": [
+"Een aftrekpost gaat van je inkomen af. Je belastbaar inkomen wordt lager.",
+"Een heffingskorting gaat van de belasting zelf af."
+]
+}
+],
+"p": 6,
+"h": "9ccaa42d",
+"tk": 1
+},
+{
+"id": "tebetalen-1-05",
+"ond": "tebetalen",
+"s": 1,
+"soort": "reken",
+"titel": "Geld terug of bijbetalen?",
+"tekst": "De verschuldigde inkomstenbelasting van Chantal is €11.000. Haar werkgever heeft dit jaar €10.600 loonheffing ingehouden.",
+"delen": [
+{
+"id": "",
+"v": "Krijgt Chantal geld terug of moet zij bijbetalen? Bereken ook het bedrag.",
+"velden": [
+{
+"type": "keuze",
+"opties": [
+"krijgt geld terug",
+"moet bijbetalen"
+],
+"j": 1,
+"p": 1,
+"label": "Chantal"
+},
+{
+"type": "open",
+"p": 1,
+"label": "Berekening en antwoord: bedrag",
+"ph": "Schrijf je berekening en je antwoord",
+"v": "De verschuldigde inkomstenbelasting van Chantal is €11.000. Haar werkgever heeft dit jaar €10.600 loonheffing ingehouden. Krijgt Chantal geld terug of moet zij bijbetalen? Bereken ook het bedrag. Schrijf de berekening en het antwoord op.",
+"model": "Er is minder loonheffing ingehouden (€10.600) dan Chantal verschuldigd is (€11.000). Chantal heeft te weinig betaald en moet bijbetalen: 11.000 − 10.600 = €400",
+"g": [
+{
+"t": "het juiste antwoord: €400,00, met een berekening",
+"p": 1
+}
+],
+"h": [],
+"een": 1,
+"nr": "tebetalen-1-05-1"
+}
+],
+"uitw": [
+"Er is minder loonheffing ingehouden (€10.600) dan Chantal verschuldigd is (€11.000).",
+"Chantal heeft te weinig betaald en moet bijbetalen: 11.000 − 10.600 = €400"
+]
+}
+],
+"p": 2,
+"h": "7be13228",
+"tk": 1
+},
+{
+"id": "herverdelen-1-05",
+"ond": "herverdelen",
+"s": 1,
+"soort": "gf",
+"titel": "Goed of fout?",
+"tekst": "",
+"delen": [
+{
+"id": "",
+"v": "Goed of fout?",
+"velden": [
+{
+"type": "keuze",
+"opties": [
+"Goed",
+"Fout"
+],
+"j": 0,
+"p": 1,
+"label": "Actieven staan een deel van hun inkomen af aan belasting en premies."
+},
+{
+"type": "keuze",
+"opties": [
+"Goed",
+"Fout"
+],
+"j": 1,
+"p": 1,
+"label": "Bij vergrijzing daalt het aandeel ouderen in de bevolking."
+},
+{
+"type": "keuze",
+"opties": [
+"Goed",
+"Fout"
+],
+"j": 1,
+"p": 1,
+"label": "Iemand met een WW-uitkering hoort bij de actieven."
+},
+{
+"type": "keuze",
+"opties": [
+"Goed",
+"Fout"
+],
+"j": 0,
+"p": 1,
+"label": "De i/a-ratio is de verhouding tussen inactieven en actieven."
+}
+],
+"uitw": [
+"Wie werkloos is en een uitkering krijgt, hoort bij de inactieven.",
+"Bij vergrijzing stijgt het aandeel ouderen in de bevolking."
+]
+}
+],
+"p": 4,
+"h": "a415f8ea",
+"tk": 1
+},
+{
+"id": "nivel-1-05",
+"ond": "nivel",
+"s": 1,
+"soort": "reken",
+"titel": "Lonen in een ander land",
+"tekst": "Naomi en Noor wonen in een ander land. Daar gelden andere belastingregels dan in Nederland. In de tabel staat wat zij per maand verdienen.",
+"delen": [
+{
+"id": "a",
+"v": "Hoeveel procent verdient Noor bruto meer dan Naomi? Gebruik (hoog − laag) : laag × 100.",
+"velden": [
+{
+"type": "open",
+"p": 2,
+"label": "Berekening en antwoord: verschil bruto",
+"ph": "Schrijf je berekening en je antwoord",
+"v": "Naomi verdient €2.000 bruto per maand. Noor verdient €3.500 bruto per maand. Bereken hoeveel procent Noor bruto meer verdient dan Naomi. Schrijf de berekening en het antwoord op.",
+"model": "(3.500 − 2.000) : 2.000 × 100 = 75. Antwoord: 75,0%",
+"g": [
+{
+"t": "een juiste berekening met de goede getallen",
+"p": 1
+},
+{
+"t": "het juiste antwoord: 75,0%",
+"p": 1
+}
+],
+"h": [],
+"een": 1,
+"nr": "nivel-1-05-1"
+}
+],
+"uitw": [
+"(hoog − laag) : laag × 100",
+"(3.500 − 2.000) : 2.000 × 100 = 75%"
+]
+},
+{
+"id": "b",
+"v": "Hoeveel procent verdient Noor netto meer dan Naomi?",
+"velden": [
+{
+"type": "open",
+"p": 2,
+"label": "Berekening en antwoord: verschil netto",
+"ph": "Schrijf je berekening en je antwoord",
+"v": "Naomi houdt €1.500 netto per maand over. Noor houdt €2.850 netto per maand over. Bereken hoeveel procent Noor netto meer verdient dan Naomi. Schrijf de berekening en het antwoord op.",
+"model": "(2.850 − 1.500) : 1.500 × 100 = 90. Antwoord: 90,0%",
+"g": [
+{
+"t": "een juiste berekening met de goede getallen",
+"p": 1
+},
+{
+"t": "het juiste antwoord: 90,0%",
+"p": 1
+}
+],
+"h": [],
+"een": 1,
+"nr": "nivel-1-05-2"
+}
+],
+"uitw": [
+"(hoog − laag) : laag × 100",
+"(2.850 − 1.500) : 1.500 × 100 = 90%"
+]
+},
+{
+"id": "c",
+"v": "Is dit nivellering of denivellering?",
+"velden": [
+{
+"type": "keuze",
+"opties": [
+"Nivellering",
+"Denivellering"
+],
+"j": 1,
+"p": 1,
+"label": "Dit is"
+}
+],
+"uitw": [
+"Bruto is het verschil 75%, netto is het verschil 90%. Het verschil in procenten wordt groter. Dat is denivellering."
+]
+}
+],
+"tabel": [
+[
+"Naam",
+"Bruto per maand",
+"Netto per maand"
+],
+[
+"Naomi",
+"€2.000",
+"€1.500"
+],
+[
+"Noor",
+"€3.500",
+"€2.850"
+]
+],
+"p": 5,
+"h": "5fbf2cb7",
+"tk": 1
+},
+{
+"id": "beginselen-1-05",
+"ond": "beginselen",
+"s": 1,
+"soort": "gf",
+"titel": "Goed of fout?",
+"tekst": "",
+"delen": [
+{
+"id": "",
+"v": "Goed of fout?",
+"velden": [
+{
+"type": "keuze",
+"opties": [
+"Goed",
+"Fout"
+],
+"j": 0,
+"p": 1,
+"label": "Belastingontduiking is strafbaar."
+},
+{
+"type": "keuze",
+"opties": [
+"Goed",
+"Fout"
+],
+"j": 1,
+"p": 1,
+"label": "Bpm betaal je elk jaar opnieuw voor je auto."
+},
+{
+"type": "keuze",
+"opties": [
+"Goed",
+"Fout"
+],
+"j": 1,
+"p": 1,
+"label": "Bij het profijtbeginsel betaal je meer omdat je meer verdient."
+},
+{
+"type": "keuze",
+"opties": [
+"Goed",
+"Fout"
+],
+"j": 0,
+"p": 1,
+"label": "De motorrijtuigenbelasting heet ook wel wegenbelasting."
+},
+{
+"type": "keuze",
+"opties": [
+"Goed",
+"Fout"
+],
+"j": 0,
+"p": 1,
+"label": "Belastingfraude is een ander woord voor belastingontduiking."
+}
+],
+"uitw": [
+"Profijtbeginsel: je betaalt omdat je iets gebruikt. Meer betalen omdat je meer verdient, hoort bij het draagkrachtbeginsel.",
+"Bpm betaal je één keer: bij de koop van een nieuwe auto of motor."
+]
+}
+],
+"p": 5,
+"h": "95a2f6c6",
+"tk": 1
+}
+],
+"2": [
+{
+"id": "loonheffing-2-04",
+"ond": "loonheffing",
+"s": 2,
+"soort": "gf",
+"titel": "Goed of fout?",
+"tekst": "",
+"delen": [
+{
+"id": "",
+"v": "Goed of fout?",
+"velden": [
+{
+"type": "keuze",
+"opties": [
+"Goed",
+"Fout"
+],
+"j": 0,
+"p": 1,
+"label": "Je aangifte is voor een groot deel al ingevuld. Je controleert die zelf."
+},
+{
+"type": "keuze",
+"opties": [
+"Goed",
+"Fout"
+],
+"j": 1,
+"p": 1,
+"label": "Met de loonheffing betaal je alleen premies en geen belasting."
+},
+{
+"type": "keuze",
+"opties": [
+"Goed",
+"Fout"
+],
+"j": 1,
+"p": 1,
+"label": "Een naheffing betekent dat je geld terugkrijgt."
+},
+{
+"type": "keuze",
+"opties": [
+"Goed",
+"Fout"
+],
+"j": 0,
+"p": 1,
+"label": "Met de loonheffing betaal je de inkomstenbelasting alvast vooruit."
+},
+{
+"type": "keuze",
+"opties": [
+"Goed",
+"Fout"
+],
+"j": 0,
+"p": 1,
+"label": "Uit de premie volksverzekeringen wordt onder andere de AOW betaald."
+}
+],
+"uitw": [
+"Een naheffing betekent dat je moet bijbetalen. Er is dan te weinig loonheffing ingehouden.",
+"De loonheffing is loonbelasting en premie volksverzekeringen. Je betaalt dus belasting én premie. De premie werknemersverzekeringen zit er niet in. Die betaalt je werkgever.",
+"De premie volksverzekeringen is onder andere voor de AOW.",
+"De loonheffing is een vooruitbetaling van de inkomstenbelasting. Na het jaar controleer je de aangifte, die al grotendeels is ingevuld."
+]
+}
+],
+"p": 5,
+"h": "0d26afd8",
+"tk": 1
+},
+{
+"id": "aangifte-2-02",
+"ond": "aangifte",
+"s": 2,
+"soort": "mc",
+"v": "Over het hele jaar is er meer loonheffing ingehouden dan je verschuldigd bent. Wat gebeurt er na je aangifte?",
+"o": [
+"Je krijgt geld terug van de Belastingdienst",
+"Je moet bijbetalen aan de Belastingdienst",
+"Je krijgt een boete van de Belastingdienst",
+"Er verandert niets"
+],
+"j": 0,
+"u": "Is er te veel ingehouden? Dan staat op de aanslag dat je geld terugkrijgt.",
+"h": "f3c410c6",
+"tk": 1
+},
+{
+"id": "aftrek-2-05",
+"ond": "aftrek",
+"s": 2,
+"soort": "gf",
+"titel": "Goed of fout?",
+"tekst": "",
+"delen": [
+{
+"id": "",
+"v": "Goed of fout?",
+"velden": [
+{
+"type": "keuze",
+"opties": [
+"Goed",
+"Fout"
+],
+"j": 1,
+"p": 1,
+"label": "Een huurder telt het eigenwoningforfait bij het inkomen op."
+},
+{
+"type": "keuze",
+"opties": [
+"Goed",
+"Fout"
+],
+"j": 1,
+"p": 1,
+"label": "Giften aan goede doelen tel je bij je inkomen op."
+},
+{
+"type": "keuze",
+"opties": [
+"Goed",
+"Fout"
+],
+"j": 0,
+"p": 1,
+"label": "Gebruik je de auto van de zaak alleen voor je werk? Dan krijg je geen bijtelling."
+},
+{
+"type": "keuze",
+"opties": [
+"Goed",
+"Fout"
+],
+"j": 0,
+"p": 1,
+"label": "De nettowinst van een eigen bedrijf hoort in box 1."
+}
+],
+"uitw": [
+"Het eigenwoningforfait geldt alleen voor mensen met een koophuis.",
+"Giften aan goede doelen zijn een aftrekpost. Die trek je van je inkomen af.",
+"Bijtelling krijg je alleen als je ook privé in de auto van de zaak rijdt.",
+"In box 1 hoort wat je met werken verdient. Dat is loon, of nettowinst als je een eigen bedrijf hebt."
+]
+}
+],
+"p": 4,
+"h": "af5a1ea9",
+"tk": 1
+},
+{
+"id": "belastbaar-2-01",
+"ond": "belastbaar",
+"s": 2,
+"soort": "reken",
+"titel": "Het belastbaar inkomen van Romy",
+"tekst": "Romy verdient €4.175 bruto per maand. In mei krijgt zij 8% vakantiegeld over haar jaarloon. Romy heeft een koophuis met een WOZ-waarde van €400.000. Het eigenwoningforfait is 0,35% van de WOZ-waarde. De hypotheekschuld is €335.000. De rente is 4,2% per jaar. Zij geeft dit jaar €890 aan goede doelen.",
+"delen": [
+{
+"id": "a",
+"v": "Bereken het jaarloon en het vakantiegeld van Romy. Tel ze daarna bij elkaar op.",
+"velden": [
+{
+"type": "open",
+"p": 2,
+"label": "Berekening en antwoord: jaarloon",
+"ph": "Schrijf je berekening en je antwoord",
+"v": "Romy verdient €4.175 bruto per maand en krijgt 8% vakantiegeld over het jaarloon. Bereken het jaarloon, het vakantiegeld en het totaal van die twee. Schrijf de berekening en het antwoord op.",
+"model": "12 × 4.175 = 50.100, (8 : 100) × 50.100 = 4.008, 50.100 + 4.008 = 54.108. Antwoord: €50.100,00",
+"g": [
+{
+"t": "een juiste berekening met de goede getallen",
+"p": 1
+},
+{
+"t": "het juiste antwoord: €50.100,00 (een paar cent verschil door afronden is ook goed)",
+"p": 1
+}
+],
+"h": [],
+"een": 1,
+"nr": "belastbaar-2-01-1"
+},
+{
+"type": "open",
+"p": 2,
+"label": "Berekening en antwoord: vakantiegeld en jaarloon en vakantiegeld samen",
+"ph": "Schrijf je berekening en je antwoord",
+"v": "Romy verdient €4.175 bruto per maand. In mei krijgt zij 8% vakantiegeld over haar jaarloon. Romy heeft een koophuis met een WOZ-waarde van €400.000. Het eigenwoningforfait is 0,35% van de WOZ-waarde. De hypotheekschuld is €335.000. De rente is 4,2% per jaar. Zij geeft dit jaar €890 aan goede doelen. Bereken het jaarloon en het vakantiegeld van Romy. Tel ze daarna bij elkaar op. Schrijf de berekening en het antwoord op.",
+"model": "Jaarloon: 12 × 4.175 = €50.100 Vakantiegeld: (8 : 100) × 50.100 = €4.008 Inkomen: 50.100 + 4.008 = €54.108",
+"g": [
+{
+"t": "het juiste antwoord voor vakantiegeld: €4.008,00 (een paar cent verschil door afronden is ook goed), met een berekening",
+"p": 1
+},
+{
+"t": "het juiste antwoord voor jaarloon en vakantiegeld samen: €54.108,00 (een paar cent verschil door afronden is ook goed), met een berekening",
+"p": 1
+}
+],
+"h": [],
+"een": 1,
+"nr": "belastbaar-2-01-2"
+}
+],
+"uitw": [
+"Jaarloon: 12 × 4.175 = €50.100",
+"Vakantiegeld: (8 : 100) × 50.100 = €4.008",
+"Inkomen: 50.100 + 4.008 = €54.108"
+]
+},
+{
+"id": "b",
+"v": "Bereken het eigenwoningforfait van Romy.",
+"velden": [
+{
+"type": "open",
+"p": 2,
+"label": "Berekening en antwoord: eigenwoningforfait",
+"ph": "Schrijf je berekening en je antwoord",
+"v": "Het koophuis van Romy heeft een WOZ-waarde van €400.000. Het eigenwoningforfait is 0,35% van de WOZ-waarde. Bereken het eigenwoningforfait. Schrijf de berekening en het antwoord op.",
+"model": "(0,35 : 100) × 400.000 = 1.400. Antwoord: €1.400,00",
+"g": [
+{
+"t": "een juiste berekening met de goede getallen",
+"p": 1
+},
+{
+"t": "het juiste antwoord: €1.400,00 (een paar cent verschil door afronden is ook goed)",
+"p": 1
+}
+],
+"h": [],
+"een": 1,
+"nr": "belastbaar-2-01-3"
+}
+],
+"uitw": [
+"(percentage : 100) × totaal",
+"(0,35 : 100) × 400.000 = €1.400"
+]
+},
+{
+"id": "c",
+"v": "Bereken de hypotheekrente van dit jaar. Bereken daarna de aftrekposten van Romy samen.",
+"velden": [
+{
+"type": "open",
+"p": 2,
+"label": "Berekening en antwoord: hypotheekrente",
+"ph": "Schrijf je berekening en je antwoord",
+"v": "Romy heeft een hypotheekschuld van €335.000 en betaalt 4,2% rente per jaar. Bereken de hypotheekrente van een jaar. Schrijf de berekening en het antwoord op.",
+"model": "(4,2 : 100) × 335.000 = 14.070. Antwoord: €14.070,00",
+"g": [
+{
+"t": "een juiste berekening met de goede getallen",
+"p": 1
+},
+{
+"t": "het juiste antwoord: €14.070,00 (een paar cent verschil door afronden is ook goed)",
+"p": 1
+}
+],
+"h": [],
+"een": 1,
+"nr": "belastbaar-2-01-4"
+},
+{
+"type": "open",
+"p": 1,
+"label": "Berekening en antwoord: aftrekposten samen",
+"ph": "Schrijf je berekening en je antwoord",
+"v": "Romy verdient €4.175 bruto per maand. In mei krijgt zij 8% vakantiegeld over haar jaarloon. Romy heeft een koophuis met een WOZ-waarde van €400.000. Het eigenwoningforfait is 0,35% van de WOZ-waarde. De hypotheekschuld is €335.000. De rente is 4,2% per jaar. Zij geeft dit jaar €890 aan goede doelen. Bereken de hypotheekrente van dit jaar. Bereken daarna de aftrekposten van Romy samen. Schrijf de berekening en het antwoord op.",
+"model": "Hypotheekrente: (4,2 : 100) × 335.000 = €14.070 Aftrekposten (de hypotheekrente en de giften): 14.070 + 890 = €14.960",
+"g": [
+{
+"t": "het juiste antwoord: €14.960,00 (een paar cent verschil door afronden is ook goed), met een berekening",
+"p": 1
+}
+],
+"h": [],
+"een": 1,
+"nr": "belastbaar-2-01-5"
+}
+],
+"uitw": [
+"Hypotheekrente: (4,2 : 100) × 335.000 = €14.070",
+"Aftrekposten (de hypotheekrente en de giften): 14.070 + 890 = €14.960"
+]
+},
+{
+"id": "d",
+"v": "Bereken het belastbaar inkomen van Romy.",
+"velden": [
+{
+"type": "open",
+"p": 1,
+"label": "Berekening en antwoord: belastbaar inkomen",
+"ph": "Schrijf je berekening en je antwoord",
+"v": "Romy verdient €4.175 bruto per maand. In mei krijgt zij 8% vakantiegeld over haar jaarloon. Romy heeft een koophuis met een WOZ-waarde van €400.000. Het eigenwoningforfait is 0,35% van de WOZ-waarde. De hypotheekschuld is €335.000. De rente is 4,2% per jaar. Zij geeft dit jaar €890 aan goede doelen. Bereken het belastbaar inkomen van Romy. Schrijf de berekening en het antwoord op.",
+"model": "Inkomen: €54.108 Pluspost: eigenwoningforfait €1.400 Aftrekposten: €14.960 Belastbaar inkomen = inkomen + plusposten − aftrekposten 54.108 + 1.400 − 14.960 = €40.548",
+"g": [
+{
+"t": "het juiste antwoord: €40.548,00 (een paar cent verschil door afronden is ook goed), met een berekening",
+"p": 1
+}
+],
+"h": [],
+"een": 1,
+"nr": "belastbaar-2-01-6"
+}
+],
+"uitw": [
+"Inkomen: €54.108",
+"Pluspost: eigenwoningforfait €1.400",
+"Aftrekposten: €14.960",
+"Belastbaar inkomen = inkomen + plusposten − aftrekposten",
+"54.108 + 1.400 − 14.960 = €40.548"
+]
+}
+],
+"p": 10,
+"h": "a214acb4",
+"tk": 1
+},
+{
+"id": "box1-2-02",
+"ond": "box1",
+"s": 2,
+"soort": "reken",
+"titel": "De belasting van Priya in box 1",
+"tekst": "Priya heeft dit jaar een belastbaar inkomen van €65.200. Rond de belasting per schijf naar beneden af op hele euro's.",
+"delen": [
+{
+"id": "a",
+"v": "Hoeveel euro van het inkomen valt in schijf 1, in schijf 2 en in schijf 3? Zit er niets in een schijf? Vul dan 0 in.",
+"velden": [
+{
+"type": "open",
+"p": 3,
+"label": "Berekening en antwoord: in schijf 1 en in schijf 2 en in schijf 3",
+"ph": "Schrijf je berekening en je antwoord",
+"v": "Priya heeft dit jaar een belastbaar inkomen van €65.200. Rond de belasting per schijf naar beneden af op hele euro's. Hoeveel euro van het inkomen valt in schijf 1, in schijf 2 en in schijf 3? Zit er niets in een schijf? Vul dan 0 in. Schrijf de berekening en het antwoord op.",
+"model": "Schijf 1 is vol: €38.400. Schijf 2: 65.200 − 38.400 = €26.800 Schijf 3: €0, want €65.200 is minder dan €76.800.",
+"g": [
+{
+"t": "het juiste antwoord voor in schijf 1: €38.400,00 (een paar cent verschil door afronden is ook goed), met een berekening",
+"p": 1
+},
+{
+"t": "het juiste antwoord voor in schijf 2: €26.800,00 (een paar cent verschil door afronden is ook goed), met een berekening",
+"p": 1
+},
+{
+"t": "het juiste antwoord voor in schijf 3: €0,00 (een paar cent verschil door afronden is ook goed), met een berekening",
+"p": 1
+}
+],
+"h": [],
+"een": 1,
+"nr": "box1-2-02-1"
+}
+],
+"uitw": [
+"Schijf 1 is vol: €38.400.",
+"Schijf 2: 65.200 − 38.400 = €26.800",
+"Schijf 3: €0, want €65.200 is minder dan €76.800."
+]
+},
+{
+"id": "b",
+"v": "Bereken de belasting in schijf 1 en in schijf 2.",
+"velden": [
+{
+"type": "open",
+"p": 2,
+"label": "Berekening en antwoord: belasting schijf 1",
+"ph": "Schrijf je berekening en je antwoord",
+"v": "Priya heeft €38.400 in schijf 1 (tarief 35,8%) en €26.800 in schijf 2 (tarief 37,5%). Bereken de belasting in elke schijf. Rond per schijf naar beneden af op hele euro's. Schrijf de berekening en het antwoord op.",
+"model": "(35,8 : 100) × 38.400 = 13.747,20 → 13.747, (37,5 : 100) × 26.800 = 10.050. Antwoord: €13.747,00",
+"g": [
+{
+"t": "een juiste berekening met de goede getallen",
+"p": 1
+},
+{
+"t": "het juiste antwoord: €13.747,00 (een paar cent verschil door afronden is ook goed)",
+"p": 1
+}
+],
+"h": [],
+"een": 1,
+"nr": "box1-2-02-2"
+},
+{
+"type": "open",
+"p": 1,
+"label": "Berekening en antwoord: belasting schijf 2",
+"ph": "Schrijf je berekening en je antwoord",
+"v": "Priya heeft dit jaar een belastbaar inkomen van €65.200. Rond de belasting per schijf naar beneden af op hele euro's. Bereken de belasting in schijf 1 en in schijf 2. Schrijf de berekening en het antwoord op.",
+"model": "(percentage : 100) × totaal Schijf 1: (35,8 : 100) × 38.400 = 13.747,20 → €13.747 Schijf 2: (37,5 : 100) × 26.800 = €10.050",
+"g": [
+{
+"t": "het juiste antwoord: €10.050,00 (een paar cent verschil door afronden is ook goed), met een berekening",
+"p": 1
+}
+],
+"h": [],
+"een": 1,
+"nr": "box1-2-02-3"
+}
+],
+"uitw": [
+"(percentage : 100) × totaal",
+"Schijf 1: (35,8 : 100) × 38.400 = 13.747,20 → €13.747",
+"Schijf 2: (37,5 : 100) × 26.800 = €10.050"
+]
+},
+{
+"id": "c",
+"v": "Bereken de totale belasting van Priya in box 1.",
+"velden": [
+{
+"type": "open",
+"p": 1,
+"label": "Berekening en antwoord: belasting box 1",
+"ph": "Schrijf je berekening en je antwoord",
+"v": "Priya heeft dit jaar een belastbaar inkomen van €65.200. Rond de belasting per schijf naar beneden af op hele euro's. Bereken de totale belasting van Priya in box 1. Schrijf de berekening en het antwoord op.",
+"model": "13.747 + 10.050 = €23.797",
+"g": [
+{
+"t": "het juiste antwoord: €23.797,00 (een paar cent verschil door afronden is ook goed), met een berekening",
+"p": 1
+}
+],
+"h": [],
+"een": 1,
+"nr": "box1-2-02-4"
+}
+],
+"uitw": [
+"13.747 + 10.050 = €23.797"
+]
+}
+],
+"tabel": [
+[
+"Schijf",
+"Belastbaar inkomen",
+"Tarief"
+],
+[
+"1",
+"t/m €38.400",
+"35,8%"
+],
+[
+"2",
+"€38.400 t/m €76.800",
+"37,5%"
+],
+[
+"3",
+"boven €76.800",
+"49,5%"
+]
+],
+"p": 7,
+"h": "515c137a",
+"tk": 1
+},
+{
+"id": "stelsel-2-02",
+"ond": "stelsel",
+"s": 2,
+"soort": "mc",
+"v": "Aya heeft een belastbaar inkomen van €26.000. Tess heeft een belastbaar inkomen van €62.000. Schijf 1 loopt t/m €38.400 (35,8%). Daarboven begint schijf 2 (37,5%). Wat klopt?",
+"o": [
+"Over het deel in schijf 1 betalen ze allebei 35,8%",
+"Tess betaalt over het hele inkomen 37,5%",
+"Aya betaalt in schijf 1 minder procent dan Tess",
+"Tess betaalt alleen belasting over het deel in schijf 2"
+],
+"j": 0,
+"u": "In schijf 1 betaalt iedereen hetzelfde percentage: 35,8%. Tess betaalt alleen over het deel boven €38.400 het hogere percentage van schijf 2. Dat deel is 62.000 − 38.400 = €23.600.",
+"h": "07d8f2d4",
+"tk": 1
+},
+{
+"id": "box3-2-05",
+"ond": "box3",
+"s": 2,
+"soort": "reken",
+"titel": "Box 3: het vermogen van Iris",
+"tekst": "Iris is met pensioen. Zij heeft een vermogen van €93.000. Het heffingsvrij vermogen is €57.000. Het fictief rendement is 1,4%. De belasting in box 3 is 36% van het fictief rendement.",
+"delen": [
+{
+"id": "a",
+"v": "Bereken het belastbaar vermogen van Iris.",
+"velden": [
+{
+"type": "open",
+"p": 1,
+"label": "Berekening en antwoord: belastbaar vermogen",
+"ph": "Schrijf je berekening en je antwoord",
+"v": "Iris is met pensioen. Zij heeft een vermogen van €93.000. Het heffingsvrij vermogen is €57.000. Het fictief rendement is 1,4%. De belasting in box 3 is 36% van het fictief rendement. Bereken het belastbaar vermogen van Iris. Schrijf de berekening en het antwoord op.",
+"model": "Belastbaar vermogen = vermogen − heffingsvrij vermogen 93.000 − 57.000 = €36.000",
+"g": [
+{
+"t": "het juiste antwoord: €36.000,00, met een berekening",
+"p": 1
+}
+],
+"h": [],
+"een": 1,
+"nr": "box3-2-05-1"
+}
+],
+"uitw": [
+"Belastbaar vermogen = vermogen − heffingsvrij vermogen",
+"93.000 − 57.000 = €36.000"
+]
+},
+{
+"id": "b",
+"v": "Bereken het fictief rendement.",
+"velden": [
+{
+"type": "open",
+"p": 2,
+"label": "Berekening en antwoord: fictief rendement",
+"ph": "Schrijf je berekening en je antwoord",
+"v": "Iris heeft een belastbaar vermogen van €36.000. Het fictief rendement is 1,4%. Bereken het fictief rendement. Schrijf de berekening en het antwoord op.",
+"model": "(1,4 : 100) × 36.000 = 504. Antwoord: €504,00",
+"g": [
+{
+"t": "een juiste berekening met de goede getallen",
+"p": 1
+},
+{
+"t": "het juiste antwoord: €504,00",
+"p": 1
+}
+],
+"h": [],
+"een": 1,
+"nr": "box3-2-05-2"
+}
+],
+"uitw": [
+"(percentage : 100) × totaal",
+"(1,4 : 100) × 36.000 = €504"
+]
+},
+{
+"id": "c",
+"v": "Bereken hoeveel belasting Iris in box 3 betaalt. Geef je antwoord in euro's met 2 decimalen.",
+"velden": [
+{
+"type": "open",
+"p": 2,
+"label": "Berekening en antwoord: belasting box 3",
+"ph": "Schrijf je berekening en je antwoord",
+"v": "Het fictief rendement van Iris is €504. De belasting in box 3 is 36% van het fictief rendement. Bereken de belasting in box 3. Schrijf de berekening en het antwoord op.",
+"model": "(36 : 100) × 504 = 181,44. Antwoord: €181,44",
+"g": [
+{
+"t": "een juiste berekening met de goede getallen",
+"p": 1
+},
+{
+"t": "het juiste antwoord: €181,44",
+"p": 1
+}
+],
+"h": [],
+"een": 1,
+"nr": "box3-2-05-3"
+}
+],
+"uitw": [
+"(36 : 100) × 504 = €181,44"
+]
+}
+],
+"p": 5,
+"h": "ef0755c6",
+"tk": 1
+},
+{
+"id": "korting-2-04",
+"ond": "korting",
+"s": 2,
+"soort": "mc",
+"v": "Waarom geeft de overheid heffingskortingen?",
+"o": [
+"Om sommige groepen minder belasting te laten betalen",
+"Om alle mensen precies evenveel belasting te laten betalen",
+"Om de brutolonen van alle werknemers hoger te maken",
+"Om mensen met veel spaargeld extra te belonen"
+],
+"j": 0,
+"u": "Met heffingskortingen laat de overheid sommige groepen minder belasting betalen, zoals werkenden en ouderen. Zo stimuleert de overheid ook gedrag, zoals werken.",
+"h": "2ec2ef84",
+"tk": 1
+},
+{
+"id": "tebetalen-2-01",
+"ond": "tebetalen",
+"s": 2,
+"soort": "reken",
+"titel": "De heffingskortingen van Tess",
+"tekst": "Tess werkt vier dagen per week bij een garage. Haar belasting in box 1 is €16.072. Haar belasting in box 3 is €504.",
+"delen": [
+{
+"id": "a",
+"v": "Tess heeft recht op de algemene heffingskorting en de arbeidskorting. Tel deze heffingskortingen op.",
+"velden": [
+{
+"type": "num",
+"ans": [
+8667.0
+],
+"p": 1,
+"eenh": "€",
+"tol": 0.005,
+"label": "Heffingskortingen samen"
+}
+],
+"uitw": [
+"3.068 + 5.599 = €8.667"
+]
+},
+{
+"id": "b",
+"v": "Bereken de verschuldigde inkomstenbelasting van Tess.",
+"velden": [
+{
+"type": "open",
+"p": 1,
+"label": "Berekening en antwoord: verschuldigde inkomstenbelasting",
+"ph": "Schrijf je berekening en je antwoord",
+"v": "Tess werkt vier dagen per week bij een garage. Haar belasting in box 1 is €16.072. Haar belasting in box 3 is €504. Bereken de verschuldigde inkomstenbelasting van Tess. Schrijf de berekening en het antwoord op.",
+"model": "Totale belasting: 16.072 + 504 = €16.576 16.576 − 8.667 = €7.909",
+"g": [
+{
+"t": "het juiste antwoord: €7.909,00, met een berekening",
+"p": 1
+}
+],
+"h": [],
+"een": 1,
+"nr": "tebetalen-2-01-1"
+}
+],
+"uitw": [
+"Totale belasting: 16.072 + 504 = €16.576",
+"16.576 − 8.667 = €7.909"
+]
+},
+{
+"id": "c",
+"v": "Haar werkgever heeft dit jaar €7.141 loonheffing ingehouden. Krijgt Tess geld terug of moet zij bijbetalen? Bereken ook het bedrag.",
+"velden": [
+{
+"type": "keuze",
+"opties": [
+"krijgt geld terug",
+"moet bijbetalen"
+],
+"j": 1,
+"p": 1,
+"label": "Tess"
+},
+{
+"type": "open",
+"p": 1,
+"label": "Berekening en antwoord: bedrag",
+"ph": "Schrijf je berekening en je antwoord",
+"v": "Tess werkt vier dagen per week bij een garage. Haar belasting in box 1 is €16.072. Haar belasting in box 3 is €504. Haar werkgever heeft dit jaar €7.141 loonheffing ingehouden. Krijgt Tess geld terug of moet zij bijbetalen? Bereken ook het bedrag. Schrijf de berekening en het antwoord op.",
+"model": "Er is minder loonheffing ingehouden (€7.141) dan Tess verschuldigd is (€7.909). Tess heeft te weinig betaald en moet bijbetalen: 7.909 − 7.141 = €768",
+"g": [
+{
+"t": "het juiste antwoord: €768,00, met een berekening",
+"p": 1
+}
+],
+"h": [],
+"een": 1,
+"nr": "tebetalen-2-01-2"
+}
+],
+"uitw": [
+"Er is minder loonheffing ingehouden (€7.141) dan Tess verschuldigd is (€7.909).",
+"Tess heeft te weinig betaald en moet bijbetalen: 7.909 − 7.141 = €768"
+]
+}
+],
+"tabel": [
+[
+"Heffingskortingen 2025",
+"Bedrag"
+],
+[
+"Algemene heffingskorting",
+"€3.068"
+],
+[
+"Arbeidskorting",
+"€5.599"
+],
+[
+"Inkomensafhankelijke combinatiekorting",
+"€2.986"
+],
+[
+"Ouderenkorting",
+"€2.035"
+],
+[
+"Alleenstaande-ouderenkorting",
+"€531"
+]
+],
+"p": 4,
+"h": "ec6e36fe",
+"tk": 1
+},
+{
+"id": "herverdelen-2-01",
+"ond": "herverdelen",
+"s": 2,
+"soort": "mc",
+"v": "Wendy verliest haar baan en krijgt een WW-uitkering. Wat verandert er?",
+"o": [
+"Zij gaat van actief naar inactief",
+"Zij gaat van inactief naar actief",
+"Zij blijft bij de actieven horen",
+"Zij blijft bij de inactieven horen"
+],
+"j": 0,
+"u": "Met een baan was Wendy actief. Zonder betaald werk en met een uitkering is zij inactief.",
+"h": "a0c1dafe",
+"tk": 1
+},
+{
+"id": "nivel-2-04",
+"ond": "nivel",
+"s": 2,
+"soort": "reken",
+"titel": "Twee loonstroken",
+"tekst": "Jasper en Esra leggen hun loonstrook naast elkaar. In de tabel staan hun brutoloon en de loonheffing per maand.",
+"delen": [
+{
+"id": "a",
+"v": "Bereken het nettoloon van Jasper en het nettoloon van Esra.",
+"velden": [
+{
+"type": "open",
+"p": 2,
+"label": "Berekening en antwoord: nettoloon Jasper en nettoloon Esra",
+"ph": "Schrijf je berekening en je antwoord",
+"v": "Jasper en Esra leggen hun loonstrook naast elkaar. In de tabel staan hun brutoloon en de loonheffing per maand. Bereken het nettoloon van Jasper en het nettoloon van Esra. Schrijf de berekening en het antwoord op.",
+"model": "nettoloon = brutoloon − loonheffing Jasper: 2.500 − 500 = €2.000 Esra: 3.810 − 940 = €2.870",
+"g": [
+{
+"t": "het juiste antwoord voor nettoloon Jasper: €2.000,00, met een berekening",
+"p": 1
+},
+{
+"t": "het juiste antwoord voor nettoloon Esra: €2.870,00, met een berekening",
+"p": 1
+}
+],
+"h": [],
+"een": 1,
+"nr": "nivel-2-04-1"
+}
+],
+"uitw": [
+"nettoloon = brutoloon − loonheffing",
+"Jasper: 2.500 − 500 = €2.000",
+"Esra: 3.810 − 940 = €2.870"
+]
+},
+{
+"id": "b",
+"v": "Hoeveel procent is het brutoloon van Esra hoger dan het brutoloon van Jasper? Gebruik (hoog − laag) : laag × 100.",
+"velden": [
+{
+"type": "open",
+"p": 2,
+"label": "Berekening en antwoord: verschil bruto",
+"ph": "Schrijf je berekening en je antwoord",
+"v": "Jasper verdient €2.500 bruto per maand. Esra verdient €3.810 bruto per maand. Bereken hoeveel procent het brutoloon van Esra hoger is. Schrijf de berekening en het antwoord op.",
+"model": "(3.810 − 2.500) : 2.500 × 100 = 52,4. Antwoord: 52,4%",
+"g": [
+{
+"t": "een juiste berekening met de goede getallen",
+"p": 1
+},
+{
+"t": "het juiste antwoord: 52,4%",
+"p": 1
+}
+],
+"h": [],
+"een": 1,
+"nr": "nivel-2-04-2"
+}
+],
+"uitw": [
+"(hoog − laag) : laag × 100",
+"(3.810 − 2.500) : 2.500 × 100 = 52,4%"
+]
+},
+{
+"id": "c",
+"v": "Hoeveel procent is het nettoloon van Esra hoger dan het nettoloon van Jasper?",
+"velden": [
+{
+"type": "open",
+"p": 2,
+"label": "Berekening en antwoord: verschil netto",
+"ph": "Schrijf je berekening en je antwoord",
+"v": "Jasper houdt €2.000 netto per maand over. Esra houdt €2.870 netto per maand over. Bereken hoeveel procent het nettoloon van Esra hoger is. Schrijf de berekening en het antwoord op.",
+"model": "(2.870 − 2.000) : 2.000 × 100 = 43,5. Antwoord: 43,5%",
+"g": [
+{
+"t": "een juiste berekening met de goede getallen",
+"p": 1
+},
+{
+"t": "het juiste antwoord: 43,5%",
+"p": 1
+}
+],
+"h": [],
+"een": 1,
+"nr": "nivel-2-04-3"
+}
+],
+"uitw": [
+"(hoog − laag) : laag × 100",
+"(2.870 − 2.000) : 2.000 × 100 = 43,5%"
+]
+},
+{
+"id": "d",
+"v": "Is dit nivellering of denivellering?",
+"velden": [
+{
+"type": "keuze",
+"opties": [
+"Nivellering",
+"Denivellering"
+],
+"j": 0,
+"p": 1,
+"label": "Dit is"
+}
+],
+"uitw": [
+"Bruto is het verschil 52,4%, netto is het verschil 43,5%. Het verschil in procenten wordt kleiner. Dat is nivellering."
+]
+}
+],
+"tabel": [
+[
+"Naam",
+"Brutoloon per maand",
+"Loonheffing per maand"
+],
+[
+"Jasper",
+"€2.500",
+"€500"
+],
+[
+"Esra",
+"€3.810",
+"€940"
+]
+],
+"p": 7,
+"h": "8dbdc79d",
+"tk": 1
+},
+{
+"id": "beginselen-2-01",
+"ond": "beginselen",
+"s": 2,
+"soort": "mc",
+"v": "Iris verkoopt haar auto. Voortaan gaat zij met de trein. Wat hoeft zij niet meer te betalen?",
+"o": [
+"Motorrijtuigenbelasting",
+"Premie volksverzekeringen",
+"Inkomstenbelasting",
+"Btw op boodschappen"
+],
+"j": 0,
+"u": "De motorrijtuigenbelasting betaal je voor het bezit van een auto. Wie geen auto meer heeft, betaalt die belasting niet meer.",
+"h": "d8e24628",
+"tk": 1
+}
+],
+"3": [
+{
+"id": "loonheffing-3-04",
+"ond": "loonheffing",
+"s": 3,
+"soort": "mc",
+"v": "Bij wie is de kans het grootst dat de aanslag precies gelijk is aan de ingehouden loonheffing?",
+"o": [
+"Iemand met één baan en geen ander inkomen",
+"Iemand met twee banen bij twee werkgevers",
+"Iemand met een baan en een bijverdienste",
+"Iemand met een baan en een eigen bedrijf"
+],
+"j": 0,
+"u": "Heb je één bron van inkomen? Dan klopt de ingehouden loonheffing vaak precies. Bij een tweede baan, een bijverdienste of een eigen bedrijf is er vaak te weinig ingehouden.",
+"h": "2251891c",
+"tk": 1
+},
+{
+"id": "aangifte-3-05",
+"ond": "aangifte",
+"s": 3,
+"soort": "indeel",
+"titel": "Loonheffing, aangifte of aanslag?",
+"tekst": "",
+"delen": [
+{
+"id": "",
+"v": "Kies bij elke zin waar het over gaat.",
+"velden": [
+{
+"type": "keuze",
+"opties": [
+"Loonheffing",
+"Aangifte",
+"Aanslag"
+],
+"j": 1,
+"p": 1,
+"label": "Je doet dit één keer per jaar bij de fiscus."
+},
+{
+"type": "keuze",
+"opties": [
+"Loonheffing",
+"Aangifte",
+"Aanslag"
+],
+"j": 2,
+"p": 1,
+"label": "De Belastingdienst laat weten dat je moet bijbetalen."
+},
+{
+"type": "keuze",
+"opties": [
+"Loonheffing",
+"Aangifte",
+"Aanslag"
+],
+"j": 1,
+"p": 1,
+"label": "Je controleert wat de Belastingdienst al heeft ingevuld."
+},
+{
+"type": "keuze",
+"opties": [
+"Loonheffing",
+"Aangifte",
+"Aanslag"
+],
+"j": 2,
+"p": 1,
+"label": "Hierop staat dat je geld terugkrijgt."
+},
+{
+"type": "keuze",
+"opties": [
+"Loonheffing",
+"Aangifte",
+"Aanslag"
+],
+"j": 0,
+"p": 1,
+"label": "Je betaalt hiermee belasting vooruit."
+},
+{
+"type": "keuze",
+"opties": [
+"Loonheffing",
+"Aangifte",
+"Aanslag"
+],
+"j": 0,
+"p": 1,
+"label": "Je werkgever houdt elke maand een deel van je loon in."
+}
+],
+"uitw": [
+"Loonheffing: de voorheffing die je werkgever inhoudt.",
+"Aangifte: één keer per jaar, jij controleert.",
+"Aanslag: de uitkomst, geld terug of bijbetalen."
+]
+}
+],
+"p": 6,
+"h": "aa372248",
+"tk": 1
+},
+{
+"id": "aftrek-3-04",
+"ond": "aftrek",
+"s": 3,
+"soort": "mc",
+"v": "Hanna, Ivo en Jesse verdienen elk €44.000 loon. Hanna woont in een huurhuis. Ivo heeft een koophuis: eigenwoningforfait €980, hypotheekrente €7.400. Jesse heeft een koophuis: eigenwoningforfait €1.470, hypotheekrente €900. Verder is alles gelijk. Wie heeft het hoogste belastbaar inkomen?",
+"o": [
+"Jesse",
+"Hanna",
+"Ivo",
+"Alle drie evenveel"
+],
+"j": 0,
+"u": "Hanna: €44.000. Ivo: 44.000 + 980 − 7.400 = €37.580. Jesse: 44.000 + 1.470 − 900 = €44.570. Bij Jesse is het eigenwoningforfait hoger dan de hypotheekrente. Daardoor is het belastbaar inkomen van Jesse het hoogst.",
+"h": "950c564b",
+"tk": 1
+},
+{
+"id": "belastbaar-3-01",
+"ond": "belastbaar",
+"s": 3,
+"soort": "reken",
+"titel": "Alle bedragen van Tess",
+"tekst": "Tess verdient €3.725 bruto per maand. In december krijgt zij een 13e maand. Dat is één extra maandloon. In mei krijgt zij 8% vakantiegeld over haar jaarloon. De 13e maand telt niet mee voor het vakantiegeld. Tess heeft een koophuis met een WOZ-waarde van €560.000. Het eigenwoningforfait is 0,35% van de WOZ-waarde. De hypotheekschuld is €425.000. De rente is 3,9% per jaar. Tess rijdt in een auto van de zaak en gebruikt die ook privé. De cataloguswaarde van de auto is €28.200. De bijtelling is 12% van de cataloguswaarde. Zij geeft dit jaar €890 aan goede doelen.",
+"delen": [
+{
+"id": "a",
+"v": "Bereken het inkomen van Tess in dit jaar: het jaarloon, het vakantiegeld en de 13e maand samen.",
+"velden": [
+{
+"type": "open",
+"p": 2,
+"label": "Berekening en antwoord: vakantiegeld",
+"ph": "Schrijf je berekening en je antwoord",
+"v": "Tess verdient €3.725 bruto per maand. Zij krijgt een 13e maand (één extra maandloon) en 8% vakantiegeld over het jaarloon. De 13e maand telt niet mee voor het vakantiegeld. Bereken het inkomen in dit jaar. Schrijf de berekening en het antwoord op.",
+"model": "12 × 3.725 = 44.700, (8 : 100) × 44.700 = 3.576, 44.700 + 3.576 + 3.725 = 52.001. Antwoord: €3.576,00",
+"g": [
+{
+"t": "een juiste berekening met de goede getallen",
+"p": 1
+},
+{
+"t": "het juiste antwoord: €3.576,00 (een paar cent verschil door afronden is ook goed)",
+"p": 1
+}
+],
+"h": [],
+"een": 1,
+"nr": "belastbaar-3-01-1"
+},
+{
+"type": "open",
+"p": 1,
+"label": "Berekening en antwoord: inkomen in dit jaar",
+"ph": "Schrijf je berekening en je antwoord",
+"v": "Tess verdient €3.725 bruto per maand. In december krijgt zij een 13e maand. Dat is één extra maandloon. In mei krijgt zij 8% vakantiegeld over haar jaarloon. De 13e maand telt niet mee voor het vakantiegeld. Tess heeft een koophuis met een WOZ-waarde van €560.000. Het eigenwoningforfait is 0,35% van de WOZ-waarde. De hypotheekschuld is €425.000. De rente is 3,9% per jaar. Tess rijdt in een auto van de zaak en gebruikt die ook privé. De cataloguswaarde van de auto is €28.200. De bijtelling is 12% van de cataloguswaarde. Zij geeft dit jaar €890 aan goede doelen. Bereken het inkomen van Tess in dit jaar: het jaarloon, het vakantiegeld en de 13e maand samen. Schrijf de berekening en het antwoord op.",
+"model": "Jaarloon: 12 × 3.725 = €44.700 Vakantiegeld: (8 : 100) × 44.700 = €3.576 (zonder de 13e maand) 13e maand: €3.725 Inkomen: 44.700 + 3.576 + 3.725 = €52.001",
+"g": [
+{
+"t": "het juiste antwoord: €52.001,00 (een paar cent verschil door afronden is ook goed), met een berekening",
+"p": 1
+}
+],
+"h": [],
+"een": 1,
+"nr": "belastbaar-3-01-2"
+}
+],
+"uitw": [
+"Jaarloon: 12 × 3.725 = €44.700",
+"Vakantiegeld: (8 : 100) × 44.700 = €3.576 (zonder de 13e maand)",
+"13e maand: €3.725",
+"Inkomen: 44.700 + 3.576 + 3.725 = €52.001"
+]
+},
+{
+"id": "b",
+"v": "Bereken het eigenwoningforfait en de bijtelling van Tess.",
+"velden": [
+{
+"type": "open",
+"p": 2,
+"label": "Berekening en antwoord: eigenwoningforfait",
+"ph": "Schrijf je berekening en je antwoord",
+"v": "Tess heeft een koophuis met een WOZ-waarde van €560.000. Het eigenwoningforfait is 0,35% van de WOZ-waarde. Zij heeft ook een auto van de zaak met een cataloguswaarde van €28.200. De bijtelling is 12% van de cataloguswaarde. Bereken het eigenwoningforfait en de bijtelling. Schrijf de berekening en het antwoord op.",
+"model": "(0,35 : 100) × 560.000 = 1.960, (12 : 100) × 28.200 = 3.384. Antwoord: €1.960,00",
+"g": [
+{
+"t": "een juiste berekening met de goede getallen",
+"p": 1
+},
+{
+"t": "het juiste antwoord: €1.960,00 (een paar cent verschil door afronden is ook goed)",
+"p": 1
+}
+],
+"h": [],
+"een": 1,
+"nr": "belastbaar-3-01-3"
+},
+{
+"type": "open",
+"p": 1,
+"label": "Berekening en antwoord: bijtelling",
+"ph": "Schrijf je berekening en je antwoord",
+"v": "Tess verdient €3.725 bruto per maand. In december krijgt zij een 13e maand. Dat is één extra maandloon. In mei krijgt zij 8% vakantiegeld over haar jaarloon. De 13e maand telt niet mee voor het vakantiegeld. Tess heeft een koophuis met een WOZ-waarde van €560.000. Het eigenwoningforfait is 0,35% van de WOZ-waarde. De hypotheekschuld is €425.000. De rente is 3,9% per jaar. Tess rijdt in een auto van de zaak en gebruikt die ook privé. De cataloguswaarde van de auto is €28.200. De bijtelling is 12% van de cataloguswaarde. Zij geeft dit jaar €890 aan goede doelen. Bereken het eigenwoningforfait en de bijtelling van Tess. Schrijf de berekening en het antwoord op.",
+"model": "Eigenwoningforfait: (0,35 : 100) × 560.000 = €1.960 Bijtelling: (12 : 100) × 28.200 = €3.384 Dit zijn de plusposten. Samen: 1.960 + 3.384 = €5.344",
+"g": [
+{
+"t": "het juiste antwoord: €3.384,00 (een paar cent verschil door afronden is ook goed), met een berekening",
+"p": 1
+}
+],
+"h": [],
+"een": 1,
+"nr": "belastbaar-3-01-4"
+}
+],
+"uitw": [
+"Eigenwoningforfait: (0,35 : 100) × 560.000 = €1.960",
+"Bijtelling: (12 : 100) × 28.200 = €3.384",
+"Dit zijn de plusposten. Samen: 1.960 + 3.384 = €5.344"
+]
+},
+{
+"id": "c",
+"v": "Bereken de hypotheekrente van dit jaar. Bereken daarna de aftrekposten van Tess samen.",
+"velden": [
+{
+"type": "open",
+"p": 2,
+"label": "Berekening en antwoord: hypotheekrente",
+"ph": "Schrijf je berekening en je antwoord",
+"v": "Tess heeft een hypotheekschuld van €425.000 en betaalt 3,9% rente per jaar. Zij geeft €890 aan goede doelen. Bereken de aftrekposten samen. Schrijf de berekening en het antwoord op.",
+"model": "(3,9 : 100) × 425.000 = 16.575, 16.575 + 890 = 17.465. Antwoord: €16.575,00",
+"g": [
+{
+"t": "een juiste berekening met de goede getallen",
+"p": 1
+},
+{
+"t": "het juiste antwoord: €16.575,00 (een paar cent verschil door afronden is ook goed)",
+"p": 1
+}
+],
+"h": [],
+"een": 1,
+"nr": "belastbaar-3-01-5"
+},
+{
+"type": "open",
+"p": 1,
+"label": "Berekening en antwoord: aftrekposten samen",
+"ph": "Schrijf je berekening en je antwoord",
+"v": "Tess verdient €3.725 bruto per maand. In december krijgt zij een 13e maand. Dat is één extra maandloon. In mei krijgt zij 8% vakantiegeld over haar jaarloon. De 13e maand telt niet mee voor het vakantiegeld. Tess heeft een koophuis met een WOZ-waarde van €560.000. Het eigenwoningforfait is 0,35% van de WOZ-waarde. De hypotheekschuld is €425.000. De rente is 3,9% per jaar. Tess rijdt in een auto van de zaak en gebruikt die ook privé. De cataloguswaarde van de auto is €28.200. De bijtelling is 12% van de cataloguswaarde. Zij geeft dit jaar €890 aan goede doelen. Bereken de hypotheekrente van dit jaar. Bereken daarna de aftrekposten van Tess samen. Schrijf de berekening en het antwoord op.",
+"model": "Hypotheekrente: (3,9 : 100) × 425.000 = €16.575 Aftrekposten (de hypotheekrente en de giften): 16.575 + 890 = €17.465",
+"g": [
+{
+"t": "het juiste antwoord: €17.465,00 (een paar cent verschil door afronden is ook goed), met een berekening",
+"p": 1
+}
+],
+"h": [],
+"een": 1,
+"nr": "belastbaar-3-01-6"
+}
+],
+"uitw": [
+"Hypotheekrente: (3,9 : 100) × 425.000 = €16.575",
+"Aftrekposten (de hypotheekrente en de giften): 16.575 + 890 = €17.465"
+]
+},
+{
+"id": "d",
+"v": "Bereken het belastbaar inkomen van Tess.",
+"velden": [
+{
+"type": "open",
+"p": 1,
+"label": "Berekening en antwoord: belastbaar inkomen",
+"ph": "Schrijf je berekening en je antwoord",
+"v": "Tess verdient €3.725 bruto per maand. In december krijgt zij een 13e maand. Dat is één extra maandloon. In mei krijgt zij 8% vakantiegeld over haar jaarloon. De 13e maand telt niet mee voor het vakantiegeld. Tess heeft een koophuis met een WOZ-waarde van €560.000. Het eigenwoningforfait is 0,35% van de WOZ-waarde. De hypotheekschuld is €425.000. De rente is 3,9% per jaar. Tess rijdt in een auto van de zaak en gebruikt die ook privé. De cataloguswaarde van de auto is €28.200. De bijtelling is 12% van de cataloguswaarde. Zij geeft dit jaar €890 aan goede doelen. Bereken het belastbaar inkomen van Tess. Schrijf de berekening en het antwoord op.",
+"model": "Inkomen: €52.001 Plusposten: eigenwoningforfait en bijtelling, samen €5.344 Aftrekposten: €17.465 Belastbaar inkomen = inkomen + plusposten − aftrekposten 52.001 + 5.344 − 17.465 = €39.880",
+"g": [
+{
+"t": "het juiste antwoord: €39.880,00 (een paar cent verschil door afronden is ook goed), met een berekening",
+"p": 1
+}
+],
+"h": [],
+"een": 1,
+"nr": "belastbaar-3-01-7"
+}
+],
+"uitw": [
+"Inkomen: €52.001",
+"Plusposten: eigenwoningforfait en bijtelling, samen €5.344",
+"Aftrekposten: €17.465",
+"Belastbaar inkomen = inkomen + plusposten − aftrekposten",
+"52.001 + 5.344 − 17.465 = €39.880"
+]
+}
+],
+"p": 10,
+"h": "6c8e60ca",
+"tk": 1
+},
+{
+"id": "box1-3-04",
+"ond": "box1",
+"s": 3,
+"soort": "reken",
+"titel": "Loonsverhoging voor Lars",
+"tekst": "Lars krijgt een loonsverhoging. Zijn belastbaar inkomen stijgt daardoor van €75.400 naar €79.200. Rond de belasting per schijf naar beneden af op hele euro's.",
+"delen": [
+{
+"id": "a",
+"v": "Hoeveel euro van de verhoging valt in schijf 2? En hoeveel euro valt in schijf 3?",
+"velden": [
+{
+"type": "open",
+"p": 2,
+"label": "Berekening en antwoord: van de verhoging in schijf 2 en van de verhoging in schijf 3",
+"ph": "Schrijf je berekening en je antwoord",
+"v": "Lars krijgt een loonsverhoging. Zijn belastbaar inkomen stijgt daardoor van €75.400 naar €79.200. Rond de belasting per schijf naar beneden af op hele euro's. Hoeveel euro van de verhoging valt in schijf 2? En hoeveel euro valt in schijf 3? Schrijf de berekening en het antwoord op.",
+"model": "De verhoging is 79.200 − 75.400 = €3.800. In schijf 2 kan nog bij: 76.800 − 75.400 = €1.400 De rest valt in schijf 3: 79.200 − 76.800 = €2.400",
+"g": [
+{
+"t": "het juiste antwoord voor van de verhoging in schijf 2: €1.400,00 (een paar cent verschil door afronden is ook goed), met een berekening",
+"p": 1
+},
+{
+"t": "het juiste antwoord voor van de verhoging in schijf 3: €2.400,00 (een paar cent verschil door afronden is ook goed), met een berekening",
+"p": 1
+}
+],
+"h": [],
+"een": 1,
+"nr": "box1-3-04-1"
+}
+],
+"uitw": [
+"De verhoging is 79.200 − 75.400 = €3.800.",
+"In schijf 2 kan nog bij: 76.800 − 75.400 = €1.400",
+"De rest valt in schijf 3: 79.200 − 76.800 = €2.400"
+]
+},
+{
+"id": "b",
+"v": "Bereken hoeveel belasting Lars in box 1 betaalt over de verhoging.",
+"velden": [
+{
+"type": "open",
+"p": 2,
+"label": "Berekening en antwoord: belasting over de verhoging",
+"ph": "Schrijf je berekening en je antwoord",
+"v": "Het belastbaar inkomen van Lars stijgt van €75.400 naar €79.200. Van de verhoging valt €1.400 in schijf 2 (tarief 37,5%) en €2.400 in schijf 3 (tarief 49,5%). Bereken de belasting in box 1 over de verhoging. Schrijf de berekening en het antwoord op.",
+"model": "(37,5 : 100) × 1.400 = 525, (49,5 : 100) × 2.400 = 1.188, 525 + 1.188 = 1.713. Antwoord: €1.713,00",
+"g": [
+{
+"t": "een juiste berekening met de goede getallen",
+"p": 1
+},
+{
+"t": "het juiste antwoord: €1.713,00 (een paar cent verschil door afronden is ook goed)",
+"p": 1
+}
+],
+"h": [],
+"een": 1,
+"nr": "box1-3-04-2"
+}
+],
+"uitw": [
+"Schijf 2: (37,5 : 100) × 1.400 = €525",
+"Schijf 3: (49,5 : 100) × 2.400 = €1.188",
+"Samen: 525 + 1.188 = €1.713",
+"Controle: de belasting bij €79.200 is €29.335. Bij €75.400 is dat €27.622. Het verschil is €1.713."
+]
+},
+{
+"id": "c",
+"v": "Hoeveel procent van de verhoging betaalt Lars aan belasting in box 1? Rond af op 1 decimaal.",
+"velden": [
+{
+"type": "open",
+"p": 2,
+"label": "Berekening en antwoord: percentage van de verhoging",
+"ph": "Schrijf je berekening en je antwoord",
+"v": "Lars krijgt €3.800 loonsverhoging en betaalt daarover €1.713 belasting in box 1. Bereken hoeveel procent van de verhoging dat is. Rond af op 1 decimaal. Schrijf de berekening en het antwoord op.",
+"model": "(1.713 : 3.800) × 100 = 45,1. Antwoord: 45,1%",
+"g": [
+{
+"t": "een juiste berekening met de goede getallen",
+"p": 1
+},
+{
+"t": "het juiste antwoord: 45,1%",
+"p": 1
+}
+],
+"h": [],
+"een": 1,
+"nr": "box1-3-04-3"
+}
+],
+"uitw": [
+"(deel : geheel) × 100",
+"(1.713 : 3.800) × 100 = 45,1%",
+"Dat ligt tussen 37,5% en 49,5%. Een deel van de verhoging valt in schijf 2 en een deel in schijf 3."
+]
+}
+],
+"tabel": [
+[
+"Schijf",
+"Belastbaar inkomen",
+"Tarief"
+],
+[
+"1",
+"t/m €38.400",
+"35,8%"
+],
+[
+"2",
+"€38.400 t/m €76.800",
+"37,5%"
+],
+[
+"3",
+"boven €76.800",
+"49,5%"
+]
+],
+"p": 6,
+"h": "b91f10c8",
+"tk": 1
+},
+{
+"id": "stelsel-3-01",
+"ond": "stelsel",
+"s": 3,
+"soort": "uitleg",
+"titel": "Waarom betaalt Hamza gemiddeld meer?",
+"tekst": "Schijf 1 loopt t/m €38.400 (35,8%). Schijf 2 loopt van €38.400 t/m €76.800 (37,5%). Daarboven geldt schijf 3 (49,5%). Esra heeft een belastbaar inkomen van €31.000. Hamza heeft een belastbaar inkomen van €104.800.",
+"delen": [
+{
+"id": "",
+"v": "Leg met de schijven uit waarom Hamza gemiddeld een hoger percentage belasting betaalt dan Esra.",
+"velden": [
+{
+"type": "open",
+"p": 2,
+"label": "Uitleg met de schijven",
+"ph": "Typ hier je antwoord",
+"model": "Het inkomen van Esra valt helemaal in schijf 1. Zij betaalt over alles 35,8%. Bij Hamza valt een deel van het inkomen in schijf 2 en in schijf 3. Over die delen betaalt hij 37,5% en 49,5%. Gemiddeld komt Hamza daardoor hoger uit: 40,1% tegen 35,8%.",
+"g": [
+{
+"t": "het inkomen van Esra valt helemaal in schijf 1 (35,8%)",
+"p": 1
+},
+{
+"t": "bij Hamza valt een deel van het inkomen in schijf 2 en schijf 3, waar het percentage hoger is",
+"p": 1
+}
+],
+"v": "Schijf 1 loopt t/m €38.400 (35,8%). Schijf 2 loopt van €38.400 t/m €76.800 (37,5%). Daarboven geldt schijf 3 (49,5%). Esra heeft een belastbaar inkomen van €31.000. Hamza heeft een belastbaar inkomen van €104.800. Leg met de schijven uit waarom Hamza gemiddeld een hoger percentage belasting betaalt dan Esra.",
+"h": [],
+"nr": "stelsel-3-01-1"
+}
+],
+"uitw": [
+"Het inkomen van Esra valt helemaal in schijf 1. Zij betaalt over alles 35,8%. Bij Hamza valt een deel van het inkomen in schijf 2 en in schijf 3. Over die delen betaalt hij 37,5% en 49,5%. Gemiddeld komt Hamza daardoor hoger uit: 40,1% tegen 35,8%."
+]
+}
+],
+"p": 2,
+"h": "27107ba5",
+"tk": 1
+},
+{
+"id": "box3-3-03",
+"ond": "box3",
+"s": 3,
+"soort": "reken",
+"titel": "Wie betaalt meer in box 3?",
+"tekst": "Merel en Jesse zijn buren. Merel heeft een vermogen van €73.000. Jesse heeft een vermogen van €159.000. Het heffingsvrij vermogen is €57.000 per persoon. Het fictief rendement is 1,4%. De belasting in box 3 is 36% van het fictief rendement.",
+"delen": [
+{
+"id": "a",
+"v": "Bereken hoeveel belasting Merel in box 3 betaalt. Geef je antwoord in euro's met 2 decimalen.",
+"velden": [
+{
+"type": "open",
+"p": 2,
+"label": "Berekening en antwoord: belasting box 3 van Merel",
+"ph": "Schrijf je berekening en je antwoord",
+"v": "Merel heeft een vermogen van €73.000. Het heffingsvrij vermogen is €57.000. Het fictief rendement is 1,4%. De belasting in box 3 is 36% van het fictief rendement. Bereken de belasting in box 3. Schrijf de berekening en het antwoord op.",
+"model": "73.000 − 57.000 = 16.000, (1,4 : 100) × 16.000 = 224, (36 : 100) × 224 = 80,64. Antwoord: €80,64",
+"g": [
+{
+"t": "een juiste berekening met de goede getallen",
+"p": 1
+},
+{
+"t": "het juiste antwoord: €80,64",
+"p": 1
+}
+],
+"h": [],
+"een": 1,
+"nr": "box3-3-03-1"
+}
+],
+"uitw": [
+"Belastbaar vermogen: 73.000 − 57.000 = €16.000",
+"Fictief rendement: (1,4 : 100) × 16.000 = €224",
+"Belasting box 3: (36 : 100) × 224 = €80,64"
+]
+},
+{
+"id": "b",
+"v": "Bereken hoeveel belasting Jesse in box 3 betaalt. Geef je antwoord in euro's met 2 decimalen.",
+"velden": [
+{
+"type": "open",
+"p": 2,
+"label": "Berekening en antwoord: belasting box 3 van Jesse",
+"ph": "Schrijf je berekening en je antwoord",
+"v": "Jesse heeft een vermogen van €159.000. Het heffingsvrij vermogen is €57.000. Het fictief rendement is 1,4%. De belasting in box 3 is 36% van het fictief rendement. Bereken de belasting in box 3. Schrijf de berekening en het antwoord op.",
+"model": "159.000 − 57.000 = 102.000, (1,4 : 100) × 102.000 = 1.428, (36 : 100) × 1.428 = 514,08. Antwoord: €514,08",
+"g": [
+{
+"t": "een juiste berekening met de goede getallen",
+"p": 1
+},
+{
+"t": "het juiste antwoord: €514,08",
+"p": 1
+}
+],
+"h": [],
+"een": 1,
+"nr": "box3-3-03-2"
+}
+],
+"uitw": [
+"Belastbaar vermogen: 159.000 − 57.000 = €102.000",
+"Fictief rendement: (1,4 : 100) × 102.000 = €1.428",
+"Belasting box 3: (36 : 100) × 1.428 = €514,08"
+]
+},
+{
+"id": "c",
+"v": "Hoeveel euro belasting betaalt Jesse meer dan Merel?",
+"velden": [
+{
+"type": "open",
+"p": 1,
+"label": "Berekening en antwoord: verschil",
+"ph": "Schrijf je berekening en je antwoord",
+"v": "Merel en Jesse zijn buren. Merel heeft een vermogen van €73.000. Jesse heeft een vermogen van €159.000. Het heffingsvrij vermogen is €57.000 per persoon. Het fictief rendement is 1,4%. De belasting in box 3 is 36% van het fictief rendement. Hoeveel euro belasting betaalt Jesse meer dan Merel? Schrijf de berekening en het antwoord op.",
+"model": "514,08 − 80,64 = €433,44",
+"g": [
+{
+"t": "het juiste antwoord: €433,44, met een berekening",
+"p": 1
+}
+],
+"h": [],
+"een": 1,
+"nr": "box3-3-03-3"
+}
+],
+"uitw": [
+"514,08 − 80,64 = €433,44"
+]
+}
+],
+"p": 5,
+"h": "11295453",
+"tk": 1
+},
+{
+"id": "korting-3-06",
+"ond": "korting",
+"s": 3,
+"soort": "gf",
+"titel": "Goed of fout?",
+"tekst": "",
+"delen": [
+{
+"id": "",
+"v": "Goed of fout?",
+"velden": [
+{
+"type": "keuze",
+"opties": [
+"Goed",
+"Fout"
+],
+"j": 1,
+"p": 1,
+"label": "Wie niet werkt, krijgt geen enkele heffingskorting."
+},
+{
+"type": "keuze",
+"opties": [
+"Goed",
+"Fout"
+],
+"j": 1,
+"p": 1,
+"label": "Anna heeft €1.500 belasting in box 1 en box 3 samen. Haar heffingskortingen zijn samen €3.400. Anna krijgt het verschil van €1.900 uitbetaald."
+},
+{
+"type": "keuze",
+"opties": [
+"Goed",
+"Fout"
+],
+"j": 0,
+"p": 1,
+"label": "Krijg je een heffingskorting? Dan verandert je belastbaar inkomen niet."
+}
+],
+"uitw": [
+"De arbeidskorting is alleen voor werkenden. De algemene heffingskorting krijgt bijna iedereen, ook wie niet werkt.",
+"Zijn de heffingskortingen hoger dan de belasting? Dan betaal je €0. Het verschil krijg je niet uitbetaald.",
+"Een heffingskorting gaat van de belasting af, niet van het inkomen."
+]
+}
+],
+"p": 3,
+"h": "9968fd51",
+"tk": 1
+},
+{
+"id": "tebetalen-3-07",
+"ond": "tebetalen",
+"s": 3,
+"soort": "uitleg",
+"titel": "Waarom geld terug?",
+"tekst": "Naomi is €9.300 inkomstenbelasting verschuldigd. Op haar loon is dit jaar €9.850 loonheffing ingehouden.",
+"delen": [
+{
+"id": "",
+"v": "Leg uit waarom Naomi geld terugkrijgt van de Belastingdienst. Bereken ook hoeveel euro zij terugkrijgt.",
+"velden": [
+{
+"type": "open",
+"p": 2,
+"label": "Uitleg en bedrag",
+"ph": "Typ hier je antwoord",
+"model": "De werkgever heeft meer loonheffing ingehouden (€9.850) dan Naomi aan inkomstenbelasting verschuldigd is (€9.300). Naomi heeft dus te veel betaald. Zij krijgt 9.850 − 9.300 = €550 terug.",
+"g": [
+{
+"t": "er is meer loonheffing ingehouden dan Naomi verschuldigd is (zij heeft te veel betaald)",
+"p": 1
+},
+{
+"t": "het bedrag: 9.850 − 9.300 = €550 terug",
+"p": 1
+}
+],
+"v": "Naomi is €9.300 inkomstenbelasting verschuldigd. Op haar loon is dit jaar €9.850 loonheffing ingehouden. Leg uit waarom Naomi geld terugkrijgt van de Belastingdienst. Bereken ook hoeveel euro zij terugkrijgt.",
+"h": [],
+"nr": "tebetalen-3-07-1"
+}
+],
+"uitw": [
+"De werkgever heeft meer loonheffing ingehouden (€9.850) dan Naomi aan inkomstenbelasting verschuldigd is (€9.300). Naomi heeft dus te veel betaald. Zij krijgt 9.850 − 9.300 = €550 terug."
+]
+}
+],
+"p": 2,
+"h": "e4339384",
+"tk": 1
+},
+{
+"id": "herverdelen-3-05",
+"ond": "herverdelen",
+"s": 3,
+"soort": "gf",
+"titel": "Goed of fout?",
+"tekst": "",
+"delen": [
+{
+"id": "",
+"v": "Goed of fout?",
+"velden": [
+{
+"type": "keuze",
+"opties": [
+"Goed",
+"Fout"
+],
+"j": 1,
+"p": 1,
+"label": "Een hogere AOW-leeftijd zorgt voor meer AOW'ers."
+},
+{
+"type": "keuze",
+"opties": [
+"Goed",
+"Fout"
+],
+"j": 1,
+"p": 1,
+"label": "Hoe hoger de i/a-ratio, hoe makkelijker de sociale zekerheid te betalen is."
+},
+{
+"type": "keuze",
+"opties": [
+"Goed",
+"Fout"
+],
+"j": 0,
+"p": 1,
+"label": "Als meer werklozen een baan vinden, daalt de i/a-ratio."
+},
+{
+"type": "keuze",
+"opties": [
+"Goed",
+"Fout"
+],
+"j": 0,
+"p": 1,
+"label": "Bij een i/a-ratio van 0,5 zijn er twee actieven per inactieve."
+},
+{
+"type": "keuze",
+"opties": [
+"Goed",
+"Fout"
+],
+"j": 1,
+"p": 1,
+"label": "Bij herverdeling gaat er geld van inactieven naar actieven."
+}
+],
+"uitw": [
+"Een i/a-ratio van 0,5 betekent: 1 inactieve per 2 actieven.",
+"Een hoge i/a-ratio betekent veel inactieven per actieve. Dan is de sociale zekerheid moeilijker te betalen.",
+"Bij een hogere AOW-leeftijd krijgen mensen later AOW. Er zijn dan minder AOW'ers.",
+"Bij herverdeling gaat er geld van actieven naar inactieven."
+]
+}
+],
+"p": 5,
+"h": "0e4fde2c",
+"tk": 1
+},
+{
+"id": "nivel-3-11",
+"ond": "nivel",
+"s": 3,
+"soort": "gf",
+"titel": "Goed of fout?",
+"tekst": "",
+"delen": [
+{
+"id": "",
+"v": "Goed of fout?",
+"velden": [
+{
+"type": "keuze",
+"opties": [
+"Goed",
+"Fout"
+],
+"j": 1,
+"p": 1,
+"label": "Beperken van onderwijs voor lage inkomens en flexibele contracten zonder bescherming werken allebei nivellerend."
+},
+{
+"type": "keuze",
+"opties": [
+"Goed",
+"Fout"
+],
+"j": 1,
+"p": 1,
+"label": "Kinderbijslag, huurtoeslag en zorgtoeslag afschaffen werkt nivellerend."
+},
+{
+"type": "keuze",
+"opties": [
+"Goed",
+"Fout"
+],
+"j": 0,
+"p": 1,
+"label": "Een maatregel die vooral de lage inkomens helpt, werkt nivellerend."
+},
+{
+"type": "keuze",
+"opties": [
+"Goed",
+"Fout"
+],
+"j": 0,
+"p": 1,
+"label": "Verlaagt de overheid de belasting voor hoge inkomens, dan profiteren die inkomens meer dan lage inkomens. Dat werkt denivellerend."
+}
+],
+"uitw": [
+"Beide maatregelen maken de verschillen groter. Zij werken denivellerend.",
+"Afschaffen maakt de verschillen groter: denivellerend.",
+"Lage inkomens gaan er meer op vooruit: de verschillen worden kleiner.",
+"Hoge inkomens houden meer over dan lage inkomens. De verschillen worden groter."
+]
+}
+],
+"p": 4,
+"h": "78646b3c",
+"tk": 1
+},
+{
+"id": "beginselen-3-01",
+"ond": "beginselen",
+"s": 3,
+"soort": "uitleg",
+"titel": "Heeft niemand er last van?",
+"tekst": "Boaz werkt elke zaterdag zwart als schilder. Hij geeft dat loon niet op bij de Belastingdienst. Hij zegt: “Daar heeft toch niemand last van.”",
+"delen": [
+{
+"id": "",
+"v": "Boaz heeft geen gelijk. Noem twee gevolgen van zwart werken voor de samenleving.",
+"velden": [
+{
+"type": "open",
+"p": 2,
+"label": "Twee gevolgen voor de samenleving",
+"ph": "Typ hier je antwoord",
+"model": "Zwart werken is belastingontduiking. De overheid krijgt daardoor minder belasting binnen. Er is dan minder geld voor collectieve voorzieningen, zoals scholen en wegen. Het is ook oneerlijk tegenover mensen die wel belasting betalen. Zij krijgen dan minder zin om zelf eerlijk te betalen.",
+"g": [
+{
+"t": "er is minder geld voor collectieve voorzieningen",
+"p": 1
+},
+{
+"t": "het is oneerlijk tegenover mensen die wel betalen, of: anderen willen dan ook minder belasting betalen",
+"p": 1
+}
+],
+"v": "Boaz werkt elke zaterdag zwart als schilder. Hij geeft dat loon niet op bij de Belastingdienst. Hij zegt: “Daar heeft toch niemand last van.” Boaz heeft geen gelijk. Noem twee gevolgen van zwart werken voor de samenleving.",
+"h": [],
+"nr": "beginselen-3-01-1"
+}
+],
+"uitw": [
+"Zwart werken is belastingontduiking. De overheid krijgt daardoor minder belasting binnen. Er is dan minder geld voor collectieve voorzieningen, zoals scholen en wegen. Het is ook oneerlijk tegenover mensen die wel belasting betalen. Zij krijgen dan minder zin om zelf eerlijk te betalen."
+]
+}
+],
+"p": 2,
+"h": "d8b88f5c",
+"tk": 1
+}
+]
+}

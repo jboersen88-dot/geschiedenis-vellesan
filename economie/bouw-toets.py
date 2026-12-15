@@ -530,12 +530,14 @@ function bankInfo(){var sel=bankSel(),t=0,n=0;if(!sel.length)return "Kies eerst 
   var so=bz.soort,zonder=0;sel.forEach(function(id){var z=!heeftSoort(id,so),p=bankPool(id,bz.s,z?"alles":so);if(z)zonder++;if(!p.length)p=BK.vr.filter(function(q){return q.ond===id&&(z||soortOk(q,so));});
     t+=bz.n*p.reduce(function(a,q){return a+qMin(q);},0)/Math.max(p.length,1);n+=bz.n;});
   return sel.length+(sel.length>1?" onderwerpen":" onderwerp")+" · "+SNAAM[bz.s]+(so!=="alles"?" · "+soortNaam(so):"")+" · "+n+(n>1?" vragen":" vraag")+" · ongeveer "+bankMin(t)+" minuten"+(zonder?". Bij "+zonder+(zonder>1?" onderwerpen zijn":" onderwerp is")+" geen "+GEEN[so]+"; daar krijg je andere vragen.":"");}
+/* hoe vaak de leerling de vraag al had; een vraag uit een kant-en-klare sterrentoets (tk) telt als één keer gehad */
+function gz(q){return (bz.gezien[q.id]||0)+(q.tk?1:0);}
 /* n vragen bij één onderwerp: eerst het gekozen niveau, dan het niveau ernaast; liefst vragen die de leerling nog niet had, en verschillende soorten */
 function bankKies(id,s,n,so){var uit=[],soort={};if(!heeftSoort(id,so))so="alles";
   [s,s-1,s+1,s-2,s+2].filter(function(l){return l>=1&&l<=3;}).forEach(function(l){if(uit.length>=n)return;
     var pool=bankPool(id,l,so);for(var i=pool.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),x=pool[i];pool[i]=pool[j];pool[j]=x;}
-    pool.sort(function(a,b){return (bz.gezien[a.id]||0)-(bz.gezien[b.id]||0);});
-    while(uit.length<n&&pool.length){var g0=bz.gezien[pool[0].id]||0,kand=pool.filter(function(q){return (bz.gezien[q.id]||0)===g0;}),
+    pool.sort(function(a,b){return gz(a)-gz(b);});
+    while(uit.length<n&&pool.length){var g0=gz(pool[0]),kand=pool.filter(function(q){return gz(q)===g0;}),
       k=kand.filter(function(q){return !soort[q.soort];})[0]||kand[0];pool.splice(pool.indexOf(k),1);soort[k.soort]=1;uit.push(k);}});
   return uit;}
 function bankMaak(){var sel=bankSel(),f=document.getElementById("tbinfo");
