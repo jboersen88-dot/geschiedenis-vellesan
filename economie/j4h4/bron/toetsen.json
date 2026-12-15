@@ -1204,7 +1204,7 @@
     "nr": 3,
     "titel": "Welke ondernemingsvorm?",
     "tekst": "",
-    "p": 5,
+    "p": 6,
     "delen": [
      {
       "id": "",
@@ -1274,6 +1274,19 @@
         "j": 2,
         "p": 1,
         "label": "Een familiebedrijf met aandelen die niet vrij te koop zijn"
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Eenmanszaak",
+         "Vof",
+         "Bv",
+         "Nv",
+         "Stichting"
+        ],
+        "j": 0,
+        "p": 1,
+        "label": "Een kapster met een eigen salon, zonder compagnon"
        }
       ],
       "uitw": [
@@ -2270,7 +2283,7 @@
   {
    "n": 3,
    "min": 40,
-   "pts": 34
+   "pts": 35
   },
   {
    "n": 4,

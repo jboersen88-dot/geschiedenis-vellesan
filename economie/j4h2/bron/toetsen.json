@@ -1788,9 +1788,9 @@
          "Huurkoop",
          "Private lease"
         ],
-        "j": 0,
+        "j": 3,
         "p": 1,
-        "label": "Je leent €8.000 in 60 maanden met een vaste rente en vaste termijnen."
+        "label": "Je koopt een laptop, neemt hem meteen mee als eigenaar en betaalt hem in 10 maanden af."
        },
        {
         "type": "keuze",

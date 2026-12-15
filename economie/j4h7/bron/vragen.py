@@ -108,7 +108,7 @@ def p72(b):
 
     keuzes(b, "nprot", 1, "Welke maatregel?", "Kies bij elk voorbeeld de protectiemaatregel.", PROT, [
         ("Op ingevoerde fietsen komt 12% belasting.", 0), ("Er mogen hooguit 8.000 ton aardappelen worden ingevoerd.", 1), ("Bedrijven krijgen geld voor elke machine die ze uitvoeren.", 3),
-        ("Chipmachines mogen niet naar land Z.", 4), ("Kipfilet met verboden stoffen mag het land niet in.", 2)],
+        ("Chipmachines mogen niet naar land Z.", 4), ("Kipfilet met verboden stoffen mag het land niet in.", 2), ("Er mogen per jaar hooguit 2 miljoen paar schoenen worden ingevoerd.", 1)],
         ["Invoerrechten: belasting. Contingentering: maximum. Invoerverbod: niets erin. Exportsubsidie: geld voor export. Exportverbod: niets eruit."])
     b.mc("nprot", 2, "De VS leggen invoerrechten op Europees staal. Wie heeft daar voordeel van?", "Staalbedrijven in de VS", ["Autofabrieken in de VS", "Staalbedrijven in Europa", "Consumenten in de VS"],
          "De invoerrechten beschermen de eigen staalbedrijven tegen buitenlandse concurrentie.")

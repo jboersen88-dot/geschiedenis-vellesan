@@ -692,7 +692,7 @@
     "nr": 2,
     "titel": "Welke maatregel?",
     "tekst": "",
-    "p": 5,
+    "p": 6,
     "delen": [
      {
       "id": "",
@@ -762,6 +762,19 @@
         "j": 2,
         "p": 1,
         "label": "Kipfilet met verboden stoffen mag het land niet in."
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Invoerrechten",
+         "Contingentering",
+         "Invoerverbod",
+         "Exportsubsidie",
+         "Exportverbod"
+        ],
+        "j": 1,
+        "p": 1,
+        "label": "Er mogen per jaar hooguit 2 miljoen paar schoenen worden ingevoerd."
        }
       ],
       "uitw": [
@@ -1915,7 +1928,7 @@
   {
    "n": 2,
    "min": 30,
-   "pts": 24
+   "pts": 25
   },
   {
    "n": 3,

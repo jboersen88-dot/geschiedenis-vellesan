@@ -107,7 +107,7 @@ def p12(b):
          "Product, prijs, plaats, promotie, personeel en presentatie: zes P's.")
     keuzes(b, "bmix", 2, "Welke P?", "Bij welke P van de marketingmix hoort de keuze?", ["Product", "Prijs", "Plaats", "Promotie", "Personeel", "Presentatie"], [
         ("Een bakker verkoopt zijn brood ook in een kraam op de markt.", 2), ("Een telefoonwinkel laat de medewerkers een cursus over nieuwe toestellen volgen.", 4),
-        ("Een snoepmerk brengt een nieuwe smaak drop uit.", 0), ("Een kapper verlaagt de prijs voor studenten.", 1),
+        ("Een telefoonwinkel opent een tweede vestiging in een winkelcentrum.", 2), ("Een sportschool zet een advertentie in de huis-aan-huiskrant.", 3),
         ("Een ijssalon deelt gratis proeverijtjes uit in de winkelstraat.", 3), ("Een boekwinkel zet de nieuwste boeken op een tafel bij de ingang.", 5)],
         ["Plaats: waar je verkoopt. Personeel: wie er werkt en wat zij weten. Product: wat je verkoopt. Prijs: hoog of laag. Promotie: onder de aandacht brengen. Presentatie: hoe de winkel eruitziet."])
     b.uitleg("bmix", 3, "Goedkoop of duur", "Een goedkope winkel en een dure kledingboetiek maken andere keuzes in hun marketingmix. Leg bij twee P's uit wat het verschil is.", "Uitleg",

@@ -183,6 +183,19 @@
 "j": 2,
 "p": 1,
 "label": "Kipfilet met verboden stoffen mag het land niet in."
+},
+{
+"type": "keuze",
+"opties": [
+"Invoerrechten",
+"Contingentering",
+"Invoerverbod",
+"Exportsubsidie",
+"Exportverbod"
+],
+"j": 1,
+"p": 1,
+"label": "Er mogen per jaar hooguit 2 miljoen paar schoenen worden ingevoerd."
 }
 ],
 "uitw": [
@@ -190,8 +203,8 @@
 ]
 }
 ],
-"p": 5,
-"h": "36cfb509",
+"p": 6,
+"h": "b9346080",
 "tk": 1
 },
 {

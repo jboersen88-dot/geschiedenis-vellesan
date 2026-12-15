@@ -1,0 +1,1864 @@
+{
+"1": [
+{
+"id": "vruil-1-02",
+"ond": "vruil",
+"s": 1,
+"soort": "mc",
+"v": "Wat was het grootste probleem van ruilhandel?",
+"o": [
+"Het was lastig om te bepalen wat iets waard was",
+"Er waren nog te weinig producten om te ruilen",
+"Je moest belasting betalen over elke ruil",
+"De bank rekende rente over elke ruil"
+],
+"j": 0,
+"u": "Hoeveel kippen is één kalf waard? Die waardebepaling maakte ruilhandel lastig.",
+"h": "01deb288",
+"tk": 1
+},
+{
+"id": "vgesch-1-06",
+"ond": "vgesch",
+"s": 1,
+"soort": "gf",
+"titel": "Goed of fout?",
+"tekst": "",
+"delen": [
+{
+"id": "",
+"v": "Goed of fout?",
+"velden": [
+{
+"type": "keuze",
+"opties": [
+"Goed",
+"Fout"
+],
+"j": 0,
+"p": 1,
+"label": "Zout en schelpen werden vroeger als geld gebruikt."
+},
+{
+"type": "keuze",
+"opties": [
+"Goed",
+"Fout"
+],
+"j": 1,
+"p": 1,
+"label": "Goud en zilver gaan snel kapot."
+},
+{
+"type": "keuze",
+"opties": [
+"Goed",
+"Fout"
+],
+"j": 0,
+"p": 1,
+"label": "De gouden standaard werd in 1971 losgelaten."
+},
+{
+"type": "keuze",
+"opties": [
+"Goed",
+"Fout"
+],
+"j": 1,
+"p": 1,
+"label": "Met een wisselbrief moest een koopman zijn goud meenemen op reis."
+}
+],
+"uitw": [
+"Goud en zilver vergaan niet: ze gaan lang mee.",
+"Met een wisselbrief hoefde de koopman geen goud mee te nemen."
+]
+}
+],
+"p": 4,
+"h": "b868946a",
+"tk": 1
+},
+{
+"id": "vfunc-1-02",
+"ond": "vfunc",
+"s": 1,
+"soort": "mc",
+"v": "Je zet de helft van je salaris apart op een spaarrekening. Welke geldfunctie is dit?",
+"o": [
+"Spaarmiddel",
+"Ruilmiddel",
+"Rekenmiddel",
+"Betaalmiddel"
+],
+"j": 0,
+"u": "Je bewaart geld om het later uit te geven: geld als spaarmiddel.",
+"h": "5a20eab9",
+"tk": 1
+},
+{
+"id": "vgeldh-1-04",
+"ond": "vgeldh",
+"s": 1,
+"soort": "reken",
+"titel": "Hoeveel geld is er?",
+"tekst": "In een land is €45 mld chartaal geld, €310 mld giraal geld en €420 mld spaargeld.",
+"delen": [
+{
+"id": "a",
+"v": "Bereken de maatschappelijke geldhoeveelheid in miljard euro.",
+"velden": [
+{
+"type": "open",
+"p": 1,
+"label": "Berekening en antwoord: geldhoeveelheid",
+"ph": "Schrijf je berekening en je antwoord",
+"v": "In een land is €45 mld chartaal geld, €310 mld giraal geld en €420 mld spaargeld. Bereken de maatschappelijke geldhoeveelheid in miljard euro. Schrijf de berekening en het antwoord op.",
+"model": "chartaal geld + giraal geld = 45 + 310 = €355 mld. Spaargeld telt niet mee.",
+"g": [
+{
+"t": "het juiste antwoord: 355 miljard euro, met een berekening",
+"p": 1
+}
+],
+"h": [],
+"een": 1,
+"nr": "vgeldh-1-04-1"
+}
+],
+"uitw": [
+"chartaal geld + giraal geld = 45 + 310 = €355 mld. Spaargeld telt niet mee."
+]
+},
+{
+"id": "b",
+"v": "Een jaar later is de geldhoeveelheid €371 mld. Bereken met hoeveel procent die is gestegen. Rond af op één decimaal.",
+"velden": [
+{
+"type": "open",
+"p": 1,
+"label": "Berekening en antwoord: stijging",
+"ph": "Schrijf je berekening en je antwoord",
+"v": "In een land is €45 mld chartaal geld, €310 mld giraal geld en €420 mld spaargeld. Een jaar later is de geldhoeveelheid €371 mld. Bereken met hoeveel procent die is gestegen. Rond af op één decimaal. Schrijf de berekening en het antwoord op.",
+"model": "(nieuw − oud) : oud × 100 = (371 − 355) : 355 × 100 = 4,5%",
+"g": [
+{
+"t": "het juiste antwoord: 4,5%, met een berekening",
+"p": 1
+}
+],
+"h": [],
+"een": 1,
+"nr": "vgeldh-1-04-2"
+}
+],
+"uitw": [
+"(nieuw − oud) : oud × 100 = (371 − 355) : 355 × 100 = 4,5%"
+]
+}
+],
+"p": 2,
+"h": "35866d96",
+"tk": 1
+},
+{
+"id": "vwaarde-1-03",
+"ond": "vwaarde",
+"s": 1,
+"soort": "reken",
+"titel": "Een munt van 50 cent",
+"tekst": "Op een munt staat 50 cent. Het metaal in de munt is 4 cent waard.",
+"delen": [
+{
+"id": "a",
+"v": "Hoeveel procent van de nominale waarde is de intrinsieke waarde?",
+"velden": [
+{
+"type": "open",
+"p": 1,
+"label": "Berekening en antwoord: intrinsieke waarde",
+"ph": "Schrijf je berekening en je antwoord",
+"v": "Op een munt staat 50 cent. Het metaal in de munt is 4 cent waard. Hoeveel procent van de nominale waarde is de intrinsieke waarde? Schrijf de berekening en het antwoord op.",
+"model": "(intrinsieke waarde : nominale waarde) × 100 = (0,04 : 0,50) × 100 = 8%",
+"g": [
+{
+"t": "het juiste antwoord: 8,0%, met een berekening",
+"p": 1
+}
+],
+"h": [],
+"een": 1,
+"nr": "vwaarde-1-03-1"
+}
+],
+"uitw": [
+"(intrinsieke waarde : nominale waarde) × 100 = (0,04 : 0,50) × 100 = 8%"
+]
+},
+{
+"id": "b",
+"v": "Op een biljet staat €10. Het papier en de inkt zijn €0,05 waard. Hoeveel procent van de nominale waarde is de intrinsieke waarde?",
+"velden": [
+{
+"type": "open",
+"p": 1,
+"label": "Berekening en antwoord: biljet",
+"ph": "Schrijf je berekening en je antwoord",
+"v": "Op een munt staat 50 cent. Het metaal in de munt is 4 cent waard. Op een biljet staat €10. Het papier en de inkt zijn €0,05 waard. Hoeveel procent van de nominale waarde is de intrinsieke waarde? Schrijf de berekening en het antwoord op.",
+"model": "(0,05 : 10) × 100 = 0,5%",
+"g": [
+{
+"t": "het juiste antwoord: 0,5%, met een berekening",
+"p": 1
+}
+],
+"h": [],
+"een": 1,
+"nr": "vwaarde-1-03-2"
+}
+],
+"uitw": [
+"(0,05 : 10) × 100 = 0,5%"
+]
+}
+],
+"p": 2,
+"h": "02700535",
+"tk": 1
+},
+{
+"id": "veisen-1-05",
+"ond": "veisen",
+"s": 1,
+"soort": "gf",
+"titel": "Goed of fout?",
+"tekst": "",
+"delen": [
+{
+"id": "",
+"v": "Goed of fout?",
+"velden": [
+{
+"type": "keuze",
+"opties": [
+"Goed",
+"Fout"
+],
+"j": 0,
+"p": 1,
+"label": "Het watermerk zie je als je het biljet tegen het licht houdt."
+},
+{
+"type": "keuze",
+"opties": [
+"Goed",
+"Fout"
+],
+"j": 1,
+"p": 1,
+"label": "Het hologram controleer je door aan het biljet te ruiken."
+},
+{
+"type": "keuze",
+"opties": [
+"Goed",
+"Fout"
+],
+"j": 0,
+"p": 1,
+"label": "Geld moet algemeen aanvaard zijn."
+},
+{
+"type": "keuze",
+"opties": [
+"Goed",
+"Fout"
+],
+"j": 1,
+"p": 1,
+"label": "Geld hoeft niet lang mee te gaan."
+}
+],
+"uitw": [
+"Het hologram controleer je door het biljet te kantelen.",
+"Geld moet duurzaam zijn: het gaat lang mee."
+]
+}
+],
+"p": 4,
+"h": "c0f0a9a9",
+"tk": 1
+},
+{
+"id": "vinfl-1-03",
+"ond": "vinfl",
+"s": 1,
+"soort": "mc",
+"v": "Energie wordt duurder. Bakkers verhogen daarom hun broodprijs. Welke inflatie is dit?",
+"o": [
+"Kosteninflatie",
+"Bestedingsinflatie",
+"Hyperinflatie",
+"Reële inflatie"
+],
+"j": 0,
+"u": "De kosten van de bakker stijgen en hij rekent ze door in de prijs: kosteninflatie.",
+"h": "8524a6b5",
+"tk": 1
+},
+{
+"id": "vkoop-1-04",
+"ond": "vkoop",
+"s": 1,
+"soort": "reken",
+"titel": "Meer of minder kopen?",
+"tekst": "Het indexcijfer van het nominale inkomen (NIC) is 104. Het prijsindexcijfer (PIC) is 102.",
+"delen": [
+{
+"id": "a",
+"v": "Bereken het indexcijfer van het reële inkomen (RIC). Rond af op één decimaal.",
+"velden": [
+{
+"type": "open",
+"p": 1,
+"label": "Berekening en antwoord: rIC",
+"ph": "Schrijf je berekening en je antwoord",
+"v": "Het indexcijfer van het nominale inkomen (NIC) is 104. Het prijsindexcijfer (PIC) is 102. Bereken het indexcijfer van het reële inkomen (RIC). Rond af op één decimaal. Schrijf de berekening en het antwoord op.",
+"model": "RIC = (NIC : PIC) × 100 = (104 : 102) × 100 = 102,0",
+"g": [
+{
+"t": "het juiste antwoord: 102, met een berekening",
+"p": 1
+}
+],
+"h": [],
+"een": 1,
+"nr": "vkoop-1-04-1"
+}
+],
+"uitw": [
+"RIC = (NIC : PIC) × 100 = (104 : 102) × 100 = 102,0"
+]
+},
+{
+"id": "b",
+"v": "Met hoeveel procent verandert de koopkracht?",
+"velden": [
+{
+"type": "num",
+"ans": [
+2.0
+],
+"p": 1,
+"eenh": "%",
+"tol": 0.05,
+"label": "Koopkracht"
+}
+],
+"uitw": [
+"RIC − 100 = 102,0 − 100 = 2,0%"
+]
+}
+],
+"p": 2,
+"h": "64a02c23",
+"tk": 1
+},
+{
+"id": "vindex-1-02",
+"ond": "vindex",
+"s": 1,
+"soort": "reken",
+"titel": "Een broodje",
+"tekst": "Een broodje kostte in het basisjaar €3,20. Nu kost het €3,52.",
+"delen": [
+{
+"id": "a",
+"v": "Bereken het indexcijfer.",
+"velden": [
+{
+"type": "open",
+"p": 1,
+"label": "Berekening en antwoord: indexcijfer",
+"ph": "Schrijf je berekening en je antwoord",
+"v": "Een broodje kostte in het basisjaar €3,20. Nu kost het €3,52. Bereken het indexcijfer. Schrijf de berekening en het antwoord op.",
+"model": "(getal gevraagd jaar : getal basisjaar) × 100 = (3,52 : 3,20) × 100 = 110",
+"g": [
+{
+"t": "het juiste antwoord: 110, met een berekening",
+"p": 1
+}
+],
+"h": [],
+"een": 1,
+"nr": "vindex-1-02-1"
+}
+],
+"uitw": [
+"(getal gevraagd jaar : getal basisjaar) × 100 = (3,52 : 3,20) × 100 = 110"
+]
+},
+{
+"id": "b",
+"v": "Met hoeveel procent is de prijs gestegen sinds het basisjaar?",
+"velden": [
+{
+"type": "num",
+"ans": [
+10.0
+],
+"p": 1,
+"eenh": "%",
+"tol": 0.05,
+"label": "Stijging"
+}
+],
+"uitw": [
+"110 − 100 = 10%"
+]
+}
+],
+"p": 2,
+"h": "50daefea",
+"tk": 1
+},
+{
+"id": "vreeel-1-02",
+"ond": "vreeel",
+"s": 1,
+"soort": "reken",
+"titel": "Sparen",
+"tekst": "De spaarrente is 2,4%. De inflatie is 1,5%.",
+"delen": [
+{
+"id": "a",
+"v": "Bereken de reële rente.",
+"velden": [
+{
+"type": "open",
+"p": 1,
+"label": "Berekening en antwoord: reële rente",
+"ph": "Schrijf je berekening en je antwoord",
+"v": "De spaarrente is 2,4%. De inflatie is 1,5%. Bereken de reële rente. Schrijf de berekening en het antwoord op.",
+"model": "rente − inflatie = 2,4 − 1,5 = 0,9%",
+"g": [
+{
+"t": "het juiste antwoord: 0,9%, met een berekening",
+"p": 1
+}
+],
+"h": [],
+"een": 1,
+"nr": "vreeel-1-02-1"
+}
+],
+"uitw": [
+"rente − inflatie = 2,4 − 1,5 = 0,9%"
+]
+},
+{
+"id": "b",
+"v": "Je hebt €2.000 op deze rekening. Bereken hoeveel rente je na een jaar krijgt.",
+"velden": [
+{
+"type": "open",
+"p": 1,
+"label": "Berekening en antwoord: rente",
+"ph": "Schrijf je berekening en je antwoord",
+"v": "De spaarrente is 2,4%. De inflatie is 1,5%. Je hebt €2.000 op deze rekening. Bereken hoeveel rente je na een jaar krijgt. Schrijf de berekening en het antwoord op.",
+"model": "(2,4 : 100) × 2.000 = €48,00",
+"g": [
+{
+"t": "het juiste antwoord: €48,00, met een berekening",
+"p": 1
+}
+],
+"h": [],
+"een": 1,
+"nr": "vreeel-1-02-2"
+}
+],
+"uitw": [
+"(2,4 : 100) × 2.000 = €48,00"
+]
+}
+],
+"p": 2,
+"h": "a514f251",
+"tk": 1
+}
+],
+"2": [
+{
+"id": "vruil-2-01",
+"ond": "vruil",
+"s": 2,
+"soort": "gf",
+"titel": "Goed of fout?",
+"tekst": "",
+"delen": [
+{
+"id": "",
+"v": "Goed of fout?",
+"velden": [
+{
+"type": "keuze",
+"opties": [
+"Goed",
+"Fout"
+],
+"j": 1,
+"p": 1,
+"label": "Bij directe ruil is geld de tussenstap."
+},
+{
+"type": "keuze",
+"opties": [
+"Goed",
+"Fout"
+],
+"j": 0,
+"p": 1,
+"label": "Bij indirecte ruil verkoop je iets voor geld en koop je met dat geld iets anders."
+},
+{
+"type": "keuze",
+"opties": [
+"Goed",
+"Fout"
+],
+"j": 0,
+"p": 1,
+"label": "Het grootste probleem van ruilhandel was de waardebepaling."
+}
+],
+"uitw": [
+"Bij directe ruil ruil je zonder geld."
+]
+}
+],
+"p": 3,
+"h": "45c0c8f5",
+"tk": 1
+},
+{
+"id": "vgesch-2-02",
+"ond": "vgesch",
+"s": 2,
+"soort": "mc",
+"v": "Waarom was handelen met wisselbrieven veiliger?",
+"o": [
+"Je hoefde geen goud of geld mee te nemen op reis",
+"Wisselbrieven waren meer waard dan goud",
+"Je kreeg rente over het geld op je wisselbrief",
+"Met een wisselbrief hoefde je niet te betalen"
+],
+"j": 0,
+"u": "Een koopman reisde met een papiertje in plaats van met een kist goud: minder kans op beroving.",
+"h": "57a7c398",
+"tk": 1
+},
+{
+"id": "vfunc-2-02",
+"ond": "vfunc",
+"s": 2,
+"soort": "mc",
+"v": "Waarom maakt contactloos betalen geld makkelijker als ruilmiddel?",
+"o": [
+"Je betaalt direct met het geld op je rekening",
+"Je krijgt korting als je contactloos betaalt",
+"Je hoeft het geld later niet terug te betalen",
+"Je geld wordt er meer waard door"
+],
+"j": 0,
+"u": "Je hoeft eerst niets te pinnen bij een automaat: je ruilt meteen met het geld op je rekening.",
+"h": "6d1f5b5f",
+"tk": 1
+},
+{
+"id": "vgeldh-2-04",
+"ond": "vgeldh",
+"s": 2,
+"soort": "reken",
+"titel": "Twee jaren",
+"tekst": "De tabel geeft het chartale en girale geld in een land.",
+"delen": [
+{
+"id": "a",
+"v": "Bereken de geldhoeveelheid in jaar 1 in miljard euro.",
+"velden": [
+{
+"type": "open",
+"p": 1,
+"label": "Berekening en antwoord: jaar 1",
+"ph": "Schrijf je berekening en je antwoord",
+"v": "De tabel geeft het chartale en girale geld in een land. Bereken de geldhoeveelheid in jaar 1 in miljard euro. Schrijf de berekening en het antwoord op.",
+"model": "52 + 368 = €420 mld",
+"g": [
+{
+"t": "het juiste antwoord: 420 miljard euro, met een berekening",
+"p": 1
+}
+],
+"h": [],
+"een": 1,
+"nr": "vgeldh-2-04-1"
+}
+],
+"uitw": [
+"52 + 368 = €420 mld"
+]
+},
+{
+"id": "b",
+"v": "Bereken de geldhoeveelheid in jaar 2 in miljard euro.",
+"velden": [
+{
+"type": "open",
+"p": 1,
+"label": "Berekening en antwoord: jaar 2",
+"ph": "Schrijf je berekening en je antwoord",
+"v": "De tabel geeft het chartale en girale geld in een land. Bereken de geldhoeveelheid in jaar 2 in miljard euro. Schrijf de berekening en het antwoord op.",
+"model": "50 + 391,2 = €441,2 mld",
+"g": [
+{
+"t": "het juiste antwoord: 441,20 miljard euro, met een berekening",
+"p": 1
+}
+],
+"h": [],
+"een": 1,
+"nr": "vgeldh-2-04-2"
+}
+],
+"uitw": [
+"50 + 391,2 = €441,2 mld"
+]
+},
+{
+"id": "c",
+"v": "Bereken met hoeveel procent de geldhoeveelheid is veranderd. Rond af op één decimaal.",
+"velden": [
+{
+"type": "open",
+"p": 1,
+"label": "Berekening en antwoord: verandering",
+"ph": "Schrijf je berekening en je antwoord",
+"v": "De tabel geeft het chartale en girale geld in een land. Bereken met hoeveel procent de geldhoeveelheid is veranderd. Rond af op één decimaal. Schrijf de berekening en het antwoord op.",
+"model": "(441,2 − 420) : 420 × 100 = 5,0%",
+"g": [
+{
+"t": "het juiste antwoord: 5,0%, met een berekening",
+"p": 1
+}
+],
+"h": [],
+"een": 1,
+"nr": "vgeldh-2-04-3"
+}
+],
+"uitw": [
+"(441,2 − 420) : 420 × 100 = 5,0%"
+]
+}
+],
+"tabel": [
+[
+"",
+"Jaar 1",
+"Jaar 2"
+],
+[
+"Chartaal geld",
+"€52 mld",
+"€50 mld"
+],
+[
+"Giraal geld",
+"€368 mld",
+"€391,2 mld"
+]
+],
+"p": 3,
+"h": "52747fa5",
+"tk": 1
+},
+{
+"id": "vwaarde-2-06",
+"ond": "vwaarde",
+"s": 2,
+"soort": "reken",
+"titel": "Munt en biljet",
+"tekst": "Een biljet van €20 kost €0,06 aan papier en inkt. Op een munt staat 5 cent; het metaal in de munt is 3 cent waard.",
+"delen": [
+{
+"id": "a",
+"v": "Hoeveel procent van de nominale waarde is de intrinsieke waarde van het biljet?",
+"velden": [
+{
+"type": "open",
+"p": 1,
+"label": "Berekening en antwoord: biljet",
+"ph": "Schrijf je berekening en je antwoord",
+"v": "Een biljet van €20 kost €0,06 aan papier en inkt. Op een munt staat 5 cent; het metaal in de munt is 3 cent waard. Hoeveel procent van de nominale waarde is de intrinsieke waarde van het biljet? Schrijf de berekening en het antwoord op.",
+"model": "(0,06 : 20) × 100 = 0,3%",
+"g": [
+{
+"t": "het juiste antwoord: 0,3%, met een berekening",
+"p": 1
+}
+],
+"h": [],
+"een": 1,
+"nr": "vwaarde-2-06-1"
+}
+],
+"uitw": [
+"(0,06 : 20) × 100 = 0,3%"
+]
+},
+{
+"id": "b",
+"v": "Hoeveel procent van de nominale waarde is de intrinsieke waarde van de munt?",
+"velden": [
+{
+"type": "open",
+"p": 1,
+"label": "Berekening en antwoord: munt",
+"ph": "Schrijf je berekening en je antwoord",
+"v": "Een biljet van €20 kost €0,06 aan papier en inkt. Op een munt staat 5 cent; het metaal in de munt is 3 cent waard. Hoeveel procent van de nominale waarde is de intrinsieke waarde van de munt? Schrijf de berekening en het antwoord op.",
+"model": "(0,03 : 0,05) × 100 = 60%",
+"g": [
+{
+"t": "het juiste antwoord: 60,0%, met een berekening",
+"p": 1
+}
+],
+"h": [],
+"een": 1,
+"nr": "vwaarde-2-06-2"
+}
+],
+"uitw": [
+"(0,03 : 0,05) × 100 = 60%"
+]
+}
+],
+"p": 2,
+"h": "5db2e18b",
+"tk": 1
+},
+{
+"id": "veisen-2-01",
+"ond": "veisen",
+"s": 2,
+"soort": "mc",
+"v": "Een bedrijf betaalt zijn medewerkers in bitcoins. Welke eis is hier het minst vervuld?",
+"o": [
+"Algemeen aanvaard",
+"Deelbaar",
+"Hanteerbaar",
+"Duurzaam"
+],
+"j": 0,
+"u": "Niet iedereen neemt bitcoin aan als betaalmiddel.",
+"h": "fa860361",
+"tk": 1
+},
+{
+"id": "vinfl-2-01",
+"ond": "vinfl",
+"s": 2,
+"soort": "indeel",
+"titel": "Kosten of bestedingen?",
+"tekst": "",
+"delen": [
+{
+"id": "",
+"v": "Welke soort inflatie is het?",
+"velden": [
+{
+"type": "keuze",
+"opties": [
+"Kosteninflatie",
+"Bestedingsinflatie"
+],
+"j": 0,
+"p": 1,
+"label": "Plastic wordt duurder, dus speelgoed wordt duurder."
+},
+{
+"type": "keuze",
+"opties": [
+"Kosteninflatie",
+"Bestedingsinflatie"
+],
+"j": 1,
+"p": 1,
+"label": "Iedereen wil dezelfde nieuwe sneakers, dus de winkel verhoogt de prijs."
+},
+{
+"type": "keuze",
+"opties": [
+"Kosteninflatie",
+"Bestedingsinflatie"
+],
+"j": 0,
+"p": 1,
+"label": "De lonen van buschauffeurs stijgen, dus een buskaartje wordt duurder."
+},
+{
+"type": "keuze",
+"opties": [
+"Kosteninflatie",
+"Bestedingsinflatie"
+],
+"j": 1,
+"p": 1,
+"label": "Iedereen wil in de zomer tegelijk op vakantie, dus vliegtickets worden duurder."
+},
+{
+"type": "keuze",
+"opties": [
+"Kosteninflatie",
+"Bestedingsinflatie"
+],
+"j": 0,
+"p": 1,
+"label": "De huur van winkelpanden stijgt, dus kappers verhogen hun prijzen."
+},
+{
+"type": "keuze",
+"opties": [
+"Kosteninflatie",
+"Bestedingsinflatie"
+],
+"j": 1,
+"p": 1,
+"label": "Mensen krijgen extra geld en kopen meer dan bedrijven kunnen maken."
+}
+],
+"uitw": [
+"Kosteninflatie: hogere kosten doorrekenen in de prijs. Bestedingsinflatie: consumenten willen meer kopen dan bedrijven kunnen maken."
+]
+}
+],
+"p": 6,
+"h": "f25aa7d0",
+"tk": 1
+},
+{
+"id": "vkoop-2-06",
+"ond": "vkoop",
+"s": 2,
+"soort": "reken",
+"titel": "Het loon van Noah",
+"tekst": "Het loon van Noah gaat van €2.200 naar €2.288 per maand. De prijzen stijgen met 2,5%.",
+"delen": [
+{
+"id": "a",
+"v": "Bereken het indexcijfer van zijn nominale inkomen (NIC).",
+"velden": [
+{
+"type": "open",
+"p": 1,
+"label": "Berekening en antwoord: nIC",
+"ph": "Schrijf je berekening en je antwoord",
+"v": "Het loon van Noah gaat van €2.200 naar €2.288 per maand. De prijzen stijgen met 2,5%. Bereken het indexcijfer van zijn nominale inkomen (NIC). Schrijf de berekening en het antwoord op.",
+"model": "(2.288 : 2.200) × 100 = 104",
+"g": [
+{
+"t": "het juiste antwoord: 104, met een berekening",
+"p": 1
+}
+],
+"h": [],
+"een": 1,
+"nr": "vkoop-2-06-1"
+}
+],
+"uitw": [
+"(2.288 : 2.200) × 100 = 104"
+]
+},
+{
+"id": "b",
+"v": "Bereken het indexcijfer van zijn reële inkomen (RIC). Rond af op één decimaal.",
+"velden": [
+{
+"type": "open",
+"p": 1,
+"label": "Berekening en antwoord: rIC",
+"ph": "Schrijf je berekening en je antwoord",
+"v": "Het loon van Noah gaat van €2.200 naar €2.288 per maand. De prijzen stijgen met 2,5%. Bereken het indexcijfer van zijn reële inkomen (RIC). Rond af op één decimaal. Schrijf de berekening en het antwoord op.",
+"model": "PIC = 102,5. RIC = (104 : 102,5) × 100 = 101,5",
+"g": [
+{
+"t": "het juiste antwoord: 101,50, met een berekening",
+"p": 1
+}
+],
+"h": [],
+"een": 1,
+"nr": "vkoop-2-06-2"
+}
+],
+"uitw": [
+"PIC = 102,5. RIC = (104 : 102,5) × 100 = 101,5"
+]
+},
+{
+"id": "c",
+"v": "Met hoeveel procent verandert zijn koopkracht?",
+"velden": [
+{
+"type": "num",
+"ans": [
+1.5
+],
+"p": 1,
+"eenh": "%",
+"tol": 0.05,
+"label": "Koopkracht"
+}
+],
+"uitw": [
+"101,5 − 100 = 1,5%"
+]
+}
+],
+"p": 3,
+"h": "d7b213c1",
+"tk": 1
+},
+{
+"id": "vindex-2-02",
+"ond": "vindex",
+"s": 2,
+"soort": "reken",
+"titel": "Een liter melk",
+"tekst": "De tabel laat de prijs van een liter melk zien. 2023 is het basisjaar.",
+"delen": [
+{
+"id": "a",
+"v": "Bereken het indexcijfer van 2024.",
+"velden": [
+{
+"type": "open",
+"p": 1,
+"label": "Berekening en antwoord: 2024",
+"ph": "Schrijf je berekening en je antwoord",
+"v": "De tabel laat de prijs van een liter melk zien. 2023 is het basisjaar. Bereken het indexcijfer van 2024. Schrijf de berekening en het antwoord op.",
+"model": "(1,26 : 1,20) × 100 = 105",
+"g": [
+{
+"t": "het juiste antwoord: 105, met een berekening",
+"p": 1
+}
+],
+"h": [],
+"een": 1,
+"nr": "vindex-2-02-1"
+}
+],
+"uitw": [
+"(1,26 : 1,20) × 100 = 105"
+]
+},
+{
+"id": "b",
+"v": "Bereken het indexcijfer van 2025.",
+"velden": [
+{
+"type": "open",
+"p": 1,
+"label": "Berekening en antwoord: 2025",
+"ph": "Schrijf je berekening en je antwoord",
+"v": "De tabel laat de prijs van een liter melk zien. 2023 is het basisjaar. Bereken het indexcijfer van 2025. Schrijf de berekening en het antwoord op.",
+"model": "(1,14 : 1,20) × 100 = 95",
+"g": [
+{
+"t": "het juiste antwoord: 95, met een berekening",
+"p": 1
+}
+],
+"h": [],
+"een": 1,
+"nr": "vindex-2-02-2"
+}
+],
+"uitw": [
+"(1,14 : 1,20) × 100 = 95"
+]
+},
+{
+"id": "c",
+"v": "Met hoeveel procent veranderde de prijs van 2024 naar 2025? Rond af op één decimaal en typ een min-teken bij een daling.",
+"velden": [
+{
+"type": "num",
+"ans": [
+-9.5
+],
+"p": 1,
+"eenh": "%",
+"tol": 0.05,
+"label": "2024 naar 2025"
+}
+],
+"uitw": [
+"(1,14 − 1,26) : 1,26 × 100 = −9,5%. Dus niet 95 − 105 = −10%."
+]
+}
+],
+"tabel": [
+[
+"Jaar",
+"Prijs van een liter melk"
+],
+[
+"2023 (basisjaar)",
+"€1,20"
+],
+[
+"2024",
+"€1,26"
+],
+[
+"2025",
+"€1,14"
+]
+],
+"p": 3,
+"h": "5e960634",
+"tk": 1
+},
+{
+"id": "vreeel-2-02",
+"ond": "vreeel",
+"s": 2,
+"soort": "reken",
+"titel": "€5.000 op de bank",
+"tekst": "Je zet €5.000 op een spaarrekening. De rente is 1,5%. De inflatie is 3,2%.",
+"delen": [
+{
+"id": "a",
+"v": "Bereken de reële rente. Typ een min-teken als die negatief is.",
+"velden": [
+{
+"type": "open",
+"p": 1,
+"label": "Berekening en antwoord: reële rente",
+"ph": "Schrijf je berekening en je antwoord",
+"v": "Je zet €5.000 op een spaarrekening. De rente is 1,5%. De inflatie is 3,2%. Bereken de reële rente. Typ een min-teken als die negatief is. Schrijf de berekening en het antwoord op.",
+"model": "1,5 − 3,2 = −1,7%",
+"g": [
+{
+"t": "het juiste antwoord: -1,7%, met een berekening",
+"p": 1
+}
+],
+"h": [],
+"een": 1,
+"nr": "vreeel-2-02-1"
+}
+],
+"uitw": [
+"1,5 − 3,2 = −1,7%"
+]
+},
+{
+"id": "b",
+"v": "Bereken hoeveel rente je na een jaar krijgt.",
+"velden": [
+{
+"type": "open",
+"p": 1,
+"label": "Berekening en antwoord: rente",
+"ph": "Schrijf je berekening en je antwoord",
+"v": "Je zet €5.000 op een spaarrekening. De rente is 1,5%. De inflatie is 3,2%. Bereken hoeveel rente je na een jaar krijgt. Schrijf de berekening en het antwoord op.",
+"model": "(1,5 : 100) × 5.000 = €75,00",
+"g": [
+{
+"t": "het juiste antwoord: €75,00, met een berekening",
+"p": 1
+}
+],
+"h": [],
+"een": 1,
+"nr": "vreeel-2-02-2"
+}
+],
+"uitw": [
+"(1,5 : 100) × 5.000 = €75,00"
+]
+},
+{
+"id": "c",
+"v": "Bereken hoeveel er na een jaar op de rekening staat.",
+"velden": [
+{
+"type": "open",
+"p": 1,
+"label": "Berekening en antwoord: na een jaar",
+"ph": "Schrijf je berekening en je antwoord",
+"v": "Je zet €5.000 op een spaarrekening. De rente is 1,5%. De inflatie is 3,2%. Bereken hoeveel er na een jaar op de rekening staat. Schrijf de berekening en het antwoord op.",
+"model": "5.000 + 75 = €5.075,00. Toch kun je er minder mee kopen, want de reële rente is negatief.",
+"g": [
+{
+"t": "het juiste antwoord: €5.075,00, met een berekening",
+"p": 1
+}
+],
+"h": [],
+"een": 1,
+"nr": "vreeel-2-02-3"
+}
+],
+"uitw": [
+"5.000 + 75 = €5.075,00. Toch kun je er minder mee kopen, want de reële rente is negatief."
+]
+}
+],
+"p": 3,
+"h": "862d5d27",
+"tk": 1
+}
+],
+"3": [
+{
+"id": "vruil-3-01",
+"ond": "vruil",
+"s": 3,
+"soort": "uitleg",
+"titel": "Op de ruilbeurs",
+"tekst": "",
+"delen": [
+{
+"id": "",
+"v": "Op een ruilbeurs wil Kim haar fiets ruilen tegen een tablet. Leg uit wat het verschil is tussen wat Kim doet en indirecte ruil. Leg ook uit welk probleem Kim tegenkomt.",
+"velden": [
+{
+"type": "open",
+"p": 2,
+"label": "Uitleg",
+"ph": "Typ hier je antwoord",
+"model": "Kim doet aan directe ruil: product tegen product, zonder geld. Bij indirecte ruil zou ze de fiets eerst voor geld verkopen en met dat geld een tablet kopen. Het probleem is de waardebepaling: hoeveel tablets is een fiets waard?",
+"g": [
+{
+"t": "directe ruil zonder geld tegenover indirecte ruil met geld als tussenstap",
+"p": 1
+},
+{
+"t": "probleem: de waardebepaling, hoeveel is de fiets waard in tablets",
+"p": 1
+}
+],
+"v": "Op een ruilbeurs wil Kim haar fiets ruilen tegen een tablet. Leg uit wat het verschil is tussen wat Kim doet en indirecte ruil. Leg ook uit welk probleem Kim tegenkomt.",
+"h": [],
+"nr": "vruil-3-01-1"
+}
+],
+"uitw": [
+"Kim doet aan directe ruil: product tegen product, zonder geld. Bij indirecte ruil zou ze de fiets eerst voor geld verkopen en met dat geld een tablet kopen. Het probleem is de waardebepaling: hoeveel tablets is een fiets waard?"
+]
+}
+],
+"p": 2,
+"h": "cee451ab",
+"tk": 1
+},
+{
+"id": "vgesch-3-01",
+"ond": "vgesch",
+"s": 3,
+"soort": "uitleg",
+"titel": "Papier van €50",
+"tekst": "",
+"delen": [
+{
+"id": "",
+"v": "Een biljet van €50 is gemaakt van papier van een paar cent. Leg uit waarom het toch €50 waard is.",
+"velden": [
+{
+"type": "open",
+"p": 2,
+"label": "Uitleg",
+"ph": "Typ hier je antwoord",
+"model": "Ons geld is fiduciair geld: het heeft zijn waarde door vertrouwen. Iedereen vertrouwt erop dat anderen het biljet aannemen voor €50. Het geld is niet meer gekoppeld aan goud en het materiaal is veel minder waard.",
+"g": [
+{
+"t": "fiduciair geld: de waarde komt door vertrouwen",
+"p": 1
+},
+{
+"t": "mensen vertrouwen erop dat iedereen het biljet aanneemt voor €50; het materiaal zelf is weinig waard",
+"p": 1
+}
+],
+"v": "Een biljet van €50 is gemaakt van papier van een paar cent. Leg uit waarom het toch €50 waard is.",
+"h": [],
+"nr": "vgesch-3-01-1"
+}
+],
+"uitw": [
+"Ons geld is fiduciair geld: het heeft zijn waarde door vertrouwen. Iedereen vertrouwt erop dat anderen het biljet aannemen voor €50. Het geld is niet meer gekoppeld aan goud en het materiaal is veel minder waard."
+]
+}
+],
+"p": 2,
+"h": "ba271c60",
+"tk": 1
+},
+{
+"id": "vfunc-3-01",
+"ond": "vfunc",
+"s": 3,
+"soort": "uitleg",
+"titel": "Een verjaardag",
+"tekst": "",
+"delen": [
+{
+"id": "",
+"v": "Lisa krijgt €200 voor haar verjaardag. Ze vergelijkt de prijzen van drie koptelefoons, koopt er één van €80 en zet de rest op haar spaarrekening. Leg uit welke drie geldfuncties je hier ziet.",
+"velden": [
+{
+"type": "open",
+"p": 3,
+"label": "Uitleg",
+"ph": "Typ hier je antwoord",
+"model": "Rekenmiddel: ze vergelijkt de prijzen van de koptelefoons in euro's. Ruilmiddel: ze betaalt €80 voor de koptelefoon. Spaarmiddel: ze zet de rest op haar spaarrekening om later uit te geven.",
+"g": [
+{
+"t": "rekenmiddel: prijzen vergelijken",
+"p": 1
+},
+{
+"t": "ruilmiddel: de koptelefoon betalen",
+"p": 1
+},
+{
+"t": "spaarmiddel: de rest bewaren op de spaarrekening",
+"p": 1
+}
+],
+"v": "Lisa krijgt €200 voor haar verjaardag. Ze vergelijkt de prijzen van drie koptelefoons, koopt er één van €80 en zet de rest op haar spaarrekening. Leg uit welke drie geldfuncties je hier ziet.",
+"h": [],
+"nr": "vfunc-3-01-1"
+}
+],
+"uitw": [
+"Rekenmiddel: ze vergelijkt de prijzen van de koptelefoons in euro's. Ruilmiddel: ze betaalt €80 voor de koptelefoon. Spaarmiddel: ze zet de rest op haar spaarrekening om later uit te geven."
+]
+}
+],
+"p": 3,
+"h": "568561a3",
+"tk": 1
+},
+{
+"id": "vgeldh-3-01",
+"ond": "vgeldh",
+"s": 3,
+"soort": "reken",
+"titel": "Geld schuift",
+"tekst": "In een land is €48 mld chartaal geld, €352 mld giraal geld en €610 mld spaargeld.",
+"delen": [
+{
+"id": "a",
+"v": "Bereken de geldhoeveelheid in miljard euro.",
+"velden": [
+{
+"type": "open",
+"p": 1,
+"label": "Berekening en antwoord: geldhoeveelheid",
+"ph": "Schrijf je berekening en je antwoord",
+"v": "In een land is €48 mld chartaal geld, €352 mld giraal geld en €610 mld spaargeld. Bereken de geldhoeveelheid in miljard euro. Schrijf de berekening en het antwoord op.",
+"model": "48 + 352 = €400 mld",
+"g": [
+{
+"t": "het juiste antwoord: 400 miljard euro, met een berekening",
+"p": 1
+}
+],
+"h": [],
+"een": 1,
+"nr": "vgeldh-3-01-1"
+}
+],
+"uitw": [
+"48 + 352 = €400 mld"
+]
+},
+{
+"id": "b",
+"v": "Mensen zetten €40 mld van hun betaalrekening op hun spaarrekening. Bereken de nieuwe geldhoeveelheid.",
+"velden": [
+{
+"type": "open",
+"p": 1,
+"label": "Berekening en antwoord: na het sparen",
+"ph": "Schrijf je berekening en je antwoord",
+"v": "In een land is €48 mld chartaal geld, €352 mld giraal geld en €610 mld spaargeld. Mensen zetten €40 mld van hun betaalrekening op hun spaarrekening. Bereken de nieuwe geldhoeveelheid. Schrijf de berekening en het antwoord op.",
+"model": "Het girale geld wordt 352 − 40 = 312. 48 + 312 = €360 mld",
+"g": [
+{
+"t": "het juiste antwoord: 360 miljard euro, met een berekening",
+"p": 1
+}
+],
+"h": [],
+"een": 1,
+"nr": "vgeldh-3-01-2"
+}
+],
+"uitw": [
+"Het girale geld wordt 352 − 40 = 312. 48 + 312 = €360 mld"
+]
+},
+{
+"id": "c",
+"v": "Bereken met hoeveel procent de geldhoeveelheid daardoor verandert. Typ een min-teken bij een daling.",
+"velden": [
+{
+"type": "open",
+"p": 1,
+"label": "Berekening en antwoord: verandering",
+"ph": "Schrijf je berekening en je antwoord",
+"v": "In een land is €48 mld chartaal geld, €352 mld giraal geld en €610 mld spaargeld. Bereken met hoeveel procent de geldhoeveelheid daardoor verandert. Typ een min-teken bij een daling. Schrijf de berekening en het antwoord op.",
+"model": "(360 − 400) : 400 × 100 = −10%",
+"g": [
+{
+"t": "het juiste antwoord: -10,0%, met een berekening",
+"p": 1
+}
+],
+"h": [],
+"een": 1,
+"nr": "vgeldh-3-01-3"
+}
+],
+"uitw": [
+"(360 − 400) : 400 × 100 = −10%"
+]
+},
+{
+"id": "d",
+"v": "Daarna halen mensen €5 mld contant geld van hun betaalrekening. Bereken de geldhoeveelheid dan.",
+"velden": [
+{
+"type": "open",
+"p": 1,
+"label": "Berekening en antwoord: na het pinnen",
+"ph": "Schrijf je berekening en je antwoord",
+"v": "In een land is €48 mld chartaal geld, €352 mld giraal geld en €610 mld spaargeld. Daarna halen mensen €5 mld contant geld van hun betaalrekening. Bereken de geldhoeveelheid dan. Schrijf de berekening en het antwoord op.",
+"model": "Chartaal 48 + 5 = 53, giraal 312 − 5 = 307. 53 + 307 = €360 mld: de geldhoeveelheid verandert niet.",
+"g": [
+{
+"t": "het juiste antwoord: 360 miljard euro, met een berekening",
+"p": 1
+}
+],
+"h": [],
+"een": 1,
+"nr": "vgeldh-3-01-4"
+}
+],
+"uitw": [
+"Chartaal 48 + 5 = 53, giraal 312 − 5 = 307. 53 + 307 = €360 mld: de geldhoeveelheid verandert niet."
+]
+}
+],
+"p": 4,
+"h": "8d065b03",
+"tk": 1
+},
+{
+"id": "vwaarde-3-01",
+"ond": "vwaarde",
+"s": 3,
+"soort": "reken",
+"titel": "Duurder metaal",
+"tekst": "Op een munt staat 10 cent. Het metaal in de munt is 5 cent waard. Daarna stijgt de prijs van het metaal met 60%.",
+"delen": [
+{
+"id": "a",
+"v": "Hoeveel procent van de nominale waarde is de intrinsieke waarde eerst?",
+"velden": [
+{
+"type": "open",
+"p": 1,
+"label": "Berekening en antwoord: eerst",
+"ph": "Schrijf je berekening en je antwoord",
+"v": "Op een munt staat 10 cent. Het metaal in de munt is 5 cent waard. Daarna stijgt de prijs van het metaal met 60%. Hoeveel procent van de nominale waarde is de intrinsieke waarde eerst? Schrijf de berekening en het antwoord op.",
+"model": "(0,05 : 0,10) × 100 = 50%",
+"g": [
+{
+"t": "het juiste antwoord: 50,0%, met een berekening",
+"p": 1
+}
+],
+"h": [],
+"een": 1,
+"nr": "vwaarde-3-01-1"
+}
+],
+"uitw": [
+"(0,05 : 0,10) × 100 = 50%"
+]
+},
+{
+"id": "b",
+"v": "Bereken de intrinsieke waarde van de munt na de stijging in euro's.",
+"velden": [
+{
+"type": "open",
+"p": 1,
+"label": "Berekening en antwoord: intrinsieke waarde",
+"ph": "Schrijf je berekening en je antwoord",
+"v": "Op een munt staat 10 cent. Het metaal in de munt is 5 cent waard. Daarna stijgt de prijs van het metaal met 60%. Bereken de intrinsieke waarde van de munt na de stijging in euro's. Schrijf de berekening en het antwoord op.",
+"model": "0,05 + (60 : 100) × 0,05 = €0,08",
+"g": [
+{
+"t": "het juiste antwoord: €0,08, met een berekening",
+"p": 1
+}
+],
+"h": [],
+"een": 1,
+"nr": "vwaarde-3-01-2"
+}
+],
+"uitw": [
+"0,05 + (60 : 100) × 0,05 = €0,08"
+]
+},
+{
+"id": "c",
+"v": "Hoeveel procent van de nominale waarde is de intrinsieke waarde na de stijging?",
+"velden": [
+{
+"type": "open",
+"p": 1,
+"label": "Berekening en antwoord: daarna",
+"ph": "Schrijf je berekening en je antwoord",
+"v": "Op een munt staat 10 cent. Het metaal in de munt is 5 cent waard. Daarna stijgt de prijs van het metaal met 60%. Hoeveel procent van de nominale waarde is de intrinsieke waarde na de stijging? Schrijf de berekening en het antwoord op.",
+"model": "(0,08 : 0,10) × 100 = 80%",
+"g": [
+{
+"t": "het juiste antwoord: 80,0%, met een berekening",
+"p": 1
+}
+],
+"h": [],
+"een": 1,
+"nr": "vwaarde-3-01-3"
+}
+],
+"uitw": [
+"(0,08 : 0,10) × 100 = 80%"
+]
+}
+],
+"p": 3,
+"h": "2931903c",
+"tk": 1
+},
+{
+"id": "veisen-3-01",
+"ond": "veisen",
+"s": 3,
+"soort": "uitleg",
+"titel": "Betalen met bonnen",
+"tekst": "",
+"delen": [
+{
+"id": "",
+"v": "Een bedrijf wil zijn medewerkers betalen met cadeaubonnen van één winkel. Leg met twee eisen aan geld uit waarom dat geen goed geld is.",
+"velden": [
+{
+"type": "open",
+"p": 2,
+"label": "Uitleg",
+"ph": "Typ hier je antwoord",
+"model": "De bonnen zijn niet algemeen aanvaard: je kunt er alleen bij die ene winkel mee betalen. Ze zijn ook niet goed deelbaar: met bonnen van een vast bedrag kun je niet precies betalen.",
+"g": [
+{
+"t": "niet algemeen aanvaard: je kunt er alleen bij die ene winkel mee betalen",
+"p": 1
+},
+{
+"t": "een tweede eis juist toegepast, bijvoorbeeld deelbaar: met bonnen van een vast bedrag kun je niet precies betalen",
+"p": 1
+}
+],
+"v": "Een bedrijf wil zijn medewerkers betalen met cadeaubonnen van één winkel. Leg met twee eisen aan geld uit waarom dat geen goed geld is.",
+"h": [],
+"nr": "veisen-3-01-1"
+}
+],
+"uitw": [
+"De bonnen zijn niet algemeen aanvaard: je kunt er alleen bij die ene winkel mee betalen. Ze zijn ook niet goed deelbaar: met bonnen van een vast bedrag kun je niet precies betalen."
+]
+}
+],
+"p": 2,
+"h": "40adbd44",
+"tk": 1
+},
+{
+"id": "vinfl-3-01",
+"ond": "vinfl",
+"s": 3,
+"soort": "uitleg",
+"titel": "De bakker en de fietsenmaker",
+"tekst": "",
+"delen": [
+{
+"id": "",
+"v": "Een bakker zegt: 'Mijn brood wordt duurder, want gas en meel zijn duurder geworden.' Een fietsenmaker zegt: 'Ik verhoog mijn prijzen, want ik heb meer klanten dan fietsen.' Leg bij allebei uit welke soort inflatie het is en waarom.",
+"velden": [
+{
+"type": "open",
+"p": 2,
+"label": "Uitleg",
+"ph": "Typ hier je antwoord",
+"model": "De bakker: kosteninflatie, want zijn kosten (gas en meel) stijgen en die rekent hij door in de prijs. De fietsenmaker: bestedingsinflatie, want consumenten willen meer fietsen kopen dan hij heeft.",
+"g": [
+{
+"t": "bakker: kosteninflatie, hogere kosten doorgerekend in de prijs",
+"p": 1
+},
+{
+"t": "fietsenmaker: bestedingsinflatie, de vraag is groter dan wat hij kan leveren",
+"p": 1
+}
+],
+"v": "Een bakker zegt: 'Mijn brood wordt duurder, want gas en meel zijn duurder geworden.' Een fietsenmaker zegt: 'Ik verhoog mijn prijzen, want ik heb meer klanten dan fietsen.' Leg bij allebei uit welke soort inflatie het is en waarom.",
+"h": [],
+"nr": "vinfl-3-01-1"
+}
+],
+"uitw": [
+"De bakker: kosteninflatie, want zijn kosten (gas en meel) stijgen en die rekent hij door in de prijs. De fietsenmaker: bestedingsinflatie, want consumenten willen meer fietsen kopen dan hij heeft."
+]
+}
+],
+"p": 2,
+"h": "a3f4776a",
+"tk": 1
+},
+{
+"id": "vkoop-3-01",
+"ond": "vkoop",
+"s": 3,
+"soort": "reken",
+"titel": "Gelijk blijven",
+"tekst": "Iemand verdient in 2025 €3.000 per maand en in 2026 €3.075. Het prijsindexcijfer van 2026 is 103,6 (2025 = 100).",
+"delen": [
+{
+"id": "a",
+"v": "Bereken het NIC van 2026.",
+"velden": [
+{
+"type": "open",
+"p": 1,
+"label": "Berekening en antwoord: nIC",
+"ph": "Schrijf je berekening en je antwoord",
+"v": "Iemand verdient in 2025 €3.000 per maand en in 2026 €3.075. Het prijsindexcijfer van 2026 is 103,6 (2025 = 100). Bereken het NIC van 2026. Schrijf de berekening en het antwoord op.",
+"model": "(3.075 : 3.000) × 100 = 102,5",
+"g": [
+{
+"t": "het juiste antwoord: 102,50, met een berekening",
+"p": 1
+}
+],
+"h": [],
+"een": 1,
+"nr": "vkoop-3-01-1"
+}
+],
+"uitw": [
+"(3.075 : 3.000) × 100 = 102,5"
+]
+},
+{
+"id": "b",
+"v": "Bereken het RIC van 2026. Rond af op één decimaal.",
+"velden": [
+{
+"type": "open",
+"p": 1,
+"label": "Berekening en antwoord: rIC",
+"ph": "Schrijf je berekening en je antwoord",
+"v": "Iemand verdient in 2025 €3.000 per maand en in 2026 €3.075. Het prijsindexcijfer van 2026 is 103,6 (2025 = 100). Bereken het RIC van 2026. Rond af op één decimaal. Schrijf de berekening en het antwoord op.",
+"model": "(102,5 : 103,6) × 100 = 98,9",
+"g": [
+{
+"t": "het juiste antwoord: 98,90, met een berekening",
+"p": 1
+}
+],
+"h": [],
+"een": 1,
+"nr": "vkoop-3-01-2"
+}
+],
+"uitw": [
+"(102,5 : 103,6) × 100 = 98,9"
+]
+},
+{
+"id": "c",
+"v": "Met hoeveel procent verandert de koopkracht? Typ een min-teken bij een daling.",
+"velden": [
+{
+"type": "num",
+"ans": [
+-1.1
+],
+"p": 1,
+"eenh": "%",
+"tol": 0.05,
+"label": "Koopkracht"
+}
+],
+"uitw": [
+"98,9 − 100 = −1,1%"
+]
+},
+{
+"id": "d",
+"v": "Hoeveel euro had het loon in 2026 moeten zijn om de koopkracht gelijk te houden?",
+"velden": [
+{
+"type": "open",
+"p": 1,
+"label": "Berekening en antwoord: loon nodig",
+"ph": "Schrijf je berekening en je antwoord",
+"v": "Iemand verdient in 2025 €3.000 per maand en in 2026 €3.075. Het prijsindexcijfer van 2026 is 103,6 (2025 = 100). Hoeveel euro had het loon in 2026 moeten zijn om de koopkracht gelijk te houden? Schrijf de berekening en het antwoord op.",
+"model": "Het loon moet even hard stijgen als de prijzen: 3.000 × 1,036 = €3.108,00",
+"g": [
+{
+"t": "het juiste antwoord: €3.108,00, met een berekening",
+"p": 1
+}
+],
+"h": [],
+"een": 1,
+"nr": "vkoop-3-01-3"
+}
+],
+"uitw": [
+"Het loon moet even hard stijgen als de prijzen: 3.000 × 1,036 = €3.108,00"
+]
+}
+],
+"p": 4,
+"h": "72328ac8",
+"tk": 1
+},
+{
+"id": "vindex-3-01",
+"ond": "vindex",
+"s": 3,
+"soort": "reken",
+"titel": "Het treinkaartje",
+"tekst": "Een treinkaartje kostte in 2022 €15,00. 2022 is het basisjaar. Het indexcijfer van de prijs is in 2024 108 en in 2025 113,4.",
+"delen": [
+{
+"id": "a",
+"v": "Bereken de prijs van het kaartje in 2024.",
+"velden": [
+{
+"type": "open",
+"p": 1,
+"label": "Berekening en antwoord: 2024",
+"ph": "Schrijf je berekening en je antwoord",
+"v": "Een treinkaartje kostte in 2022 €15,00. 2022 is het basisjaar. Het indexcijfer van de prijs is in 2024 108 en in 2025 113,4. Bereken de prijs van het kaartje in 2024. Schrijf de berekening en het antwoord op.",
+"model": "(108 : 100) × 15 = €16,20",
+"g": [
+{
+"t": "het juiste antwoord: €16,20, met een berekening",
+"p": 1
+}
+],
+"h": [],
+"een": 1,
+"nr": "vindex-3-01-1"
+}
+],
+"uitw": [
+"(108 : 100) × 15 = €16,20"
+]
+},
+{
+"id": "b",
+"v": "Bereken de prijs van het kaartje in 2025.",
+"velden": [
+{
+"type": "open",
+"p": 1,
+"label": "Berekening en antwoord: 2025",
+"ph": "Schrijf je berekening en je antwoord",
+"v": "Een treinkaartje kostte in 2022 €15,00. 2022 is het basisjaar. Het indexcijfer van de prijs is in 2024 108 en in 2025 113,4. Bereken de prijs van het kaartje in 2025. Schrijf de berekening en het antwoord op.",
+"model": "(113,4 : 100) × 15 = €17,01",
+"g": [
+{
+"t": "het juiste antwoord: €17,01, met een berekening",
+"p": 1
+}
+],
+"h": [],
+"een": 1,
+"nr": "vindex-3-01-2"
+}
+],
+"uitw": [
+"(113,4 : 100) × 15 = €17,01"
+]
+},
+{
+"id": "c",
+"v": "Met hoeveel procent steeg de prijs van 2024 naar 2025?",
+"velden": [
+{
+"type": "num",
+"ans": [
+5.0
+],
+"p": 1,
+"eenh": "%",
+"tol": 0.05,
+"label": "2024 naar 2025"
+}
+],
+"uitw": [
+"(113,4 − 108) : 108 × 100 = 5%. Dus niet 113,4 − 108 = 5,4%."
+]
+},
+{
+"id": "d",
+"v": "Een ander kaartje kost in 2025 €22,68, met hetzelfde indexcijfer. Bereken de prijs in 2022.",
+"velden": [
+{
+"type": "open",
+"p": 1,
+"label": "Berekening en antwoord: 2022",
+"ph": "Schrijf je berekening en je antwoord",
+"v": "Een treinkaartje kostte in 2022 €15,00. 2022 is het basisjaar. Het indexcijfer van de prijs is in 2024 108 en in 2025 113,4. Een ander kaartje kost in 2025 €22,68, met hetzelfde indexcijfer. Bereken de prijs in 2022. Schrijf de berekening en het antwoord op.",
+"model": "(22,68 : 113,4) × 100 = €20,00",
+"g": [
+{
+"t": "het juiste antwoord: €20,00, met een berekening",
+"p": 1
+}
+],
+"h": [],
+"een": 1,
+"nr": "vindex-3-01-3"
+}
+],
+"uitw": [
+"(22,68 : 113,4) × 100 = €20,00"
+]
+}
+],
+"p": 4,
+"h": "de68df58",
+"tk": 1
+},
+{
+"id": "vreeel-3-01",
+"ond": "vreeel",
+"s": 3,
+"soort": "reken",
+"titel": "Vast of vrij",
+"tekst": "Rekening A heeft een spaarrente van 1,8%; je kunt er altijd geld afhalen. Rekening B heeft 3,4% rente, maar je geld staat een jaar vast. De inflatie is 2,6%.",
+"delen": [
+{
+"id": "a",
+"v": "Bereken de reële rente van rekening A. Typ een min-teken als die negatief is.",
+"velden": [
+{
+"type": "open",
+"p": 1,
+"label": "Berekening en antwoord: rekening A",
+"ph": "Schrijf je berekening en je antwoord",
+"v": "Rekening A heeft een spaarrente van 1,8%; je kunt er altijd geld afhalen. Rekening B heeft 3,4% rente, maar je geld staat een jaar vast. De inflatie is 2,6%. Bereken de reële rente van rekening A. Typ een min-teken als die negatief is. Schrijf de berekening en het antwoord op.",
+"model": "1,8 − 2,6 = −0,8%",
+"g": [
+{
+"t": "het juiste antwoord: -0,8%, met een berekening",
+"p": 1
+}
+],
+"h": [],
+"een": 1,
+"nr": "vreeel-3-01-1"
+}
+],
+"uitw": [
+"1,8 − 2,6 = −0,8%"
+]
+},
+{
+"id": "b",
+"v": "Bereken de reële rente van rekening B.",
+"velden": [
+{
+"type": "open",
+"p": 1,
+"label": "Berekening en antwoord: rekening B",
+"ph": "Schrijf je berekening en je antwoord",
+"v": "Rekening A heeft een spaarrente van 1,8%; je kunt er altijd geld afhalen. Rekening B heeft 3,4% rente, maar je geld staat een jaar vast. De inflatie is 2,6%. Bereken de reële rente van rekening B. Schrijf de berekening en het antwoord op.",
+"model": "3,4 − 2,6 = 0,8%",
+"g": [
+{
+"t": "het juiste antwoord: 0,8%, met een berekening",
+"p": 1
+}
+],
+"h": [],
+"een": 1,
+"nr": "vreeel-3-01-2"
+}
+],
+"uitw": [
+"3,4 − 2,6 = 0,8%"
+]
+},
+{
+"id": "c",
+"v": "Je zet €8.000 op rekening B. Bereken hoeveel rente je na een jaar krijgt.",
+"velden": [
+{
+"type": "open",
+"p": 1,
+"label": "Berekening en antwoord: rente",
+"ph": "Schrijf je berekening en je antwoord",
+"v": "Rekening A heeft een spaarrente van 1,8%; je kunt er altijd geld afhalen. Rekening B heeft 3,4% rente, maar je geld staat een jaar vast. De inflatie is 2,6%. Je zet €8.000 op rekening B. Bereken hoeveel rente je na een jaar krijgt. Schrijf de berekening en het antwoord op.",
+"model": "(3,4 : 100) × 8.000 = €272,00",
+"g": [
+{
+"t": "het juiste antwoord: €272,00, met een berekening",
+"p": 1
+}
+],
+"h": [],
+"een": 1,
+"nr": "vreeel-3-01-3"
+}
+],
+"uitw": [
+"(3,4 : 100) × 8.000 = €272,00"
+]
+}
+],
+"p": 3,
+"h": "11b4745a",
+"tk": 1
+}
+]
+}

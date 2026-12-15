@@ -1,3 +1,12 @@
+## 2026-12-15 · 3 havo/vwo H2: vragenbank, toets op maat en oefentoetsen van 1, 2 en 3 sterren; indeelvragen zonder één-op-één
+
+- **Vragenbank** `economie/j3vh2/vragenbank.json` (78 vragen, 10 onderwerpen die met "v" beginnen), bron `economie/j3vh2/bron/vragen.py`: de 49 quizvragen plus nieuwe opgaven over ruil, de geschiedenis van het geld, geldfuncties, geldhoeveelheid, intrinsieke waarde, eisen aan geld, inflatie, koopkracht (NIC, PIC, RIC), indexcijfers en reële rente. Andere situaties en getallen dan oefentoets A en B.
+- **Nieuw** `economie/j3vh2/bron/toetsen.py`: laat oefentoets A en B in `toetsen.json` precies staan (gecontroleerd) en zet de sterrentoetsen t3, t4 en t5 ervoor (21, 26 en 29 punten). Toets op maat onder `toets.html#maat`.
+- **Regel van de docent** ("nooit één situatie per categorie"): vijf indeelvragen hadden precies één situatie per categorie, zodat je de laatste kon wegstrepen. Nu krijgt minstens één categorie twee situaties: 3 mavo H1 (marketingmix), 4 mavo H1 (marketingmix), H2 (kredietvormen), H4 (ondernemingsvormen) en H7 (protectie). Een controle over alle vragenbanken vindt er geen meer.
+- **Getest**: vragencheck, linkcheck en a11ycheck op 0; in de browser de 1-ster toets van 3 havo/vwo H2 ingeleverd met "Waar sta je?" en de toets op maat (375 px, donker). Nergens horizontaal scrollen.
+- **Niet getest**: het nakijken door de AI van de nieuwe uitleg- en rekenvragen.
+- **Docent controleren**: de nieuwe opgaven en modelantwoorden.
+
 ## 2026-12-15 · 3 mavo H1, H2 en H4: vragenbank, toets op maat en oefentoetsen van 1, 2 en 3 sterren
 
 - **Vragenbanken** met bron `economie/<map>/bron/vragen.py` (via `bankhulp.py`): de quizvragen van de oefenomgeving plus nieuwe goed-of-fout-, indeel-, uitleg- en rekenopgaven, met andere situaties en getallen dan oefentoets A.
