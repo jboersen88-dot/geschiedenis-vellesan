@@ -707,6 +707,19 @@
 "j": 2,
 "p": 1,
 "label": "Een familiebedrijf met aandelen die niet vrij te koop zijn"
+},
+{
+"type": "keuze",
+"opties": [
+"Eenmanszaak",
+"Vof",
+"Bv",
+"Nv",
+"Stichting"
+],
+"j": 0,
+"p": 1,
+"label": "Een kapster met een eigen salon, zonder compagnon"
 }
 ],
 "uitw": [
@@ -714,8 +727,8 @@
 ]
 }
 ],
-"p": 5,
-"h": "7a04aadf",
+"p": 6,
+"h": "fa8afcf0",
 "tk": 1
 },
 {

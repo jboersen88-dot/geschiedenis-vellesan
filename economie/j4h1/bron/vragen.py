@@ -76,8 +76,8 @@ def p11(b):
 
     keuzes(b, "imark", 2, "Welke P?", "Bij welke P van de marketingmix hoort het?", ["Product", "Prijs", "Plaats", "Promotie", "Personeel", "Presentatie"], [
         ("Een supermarkt geeft 25% korting op alle frisdrank.", 1), ("Een telefoonmerk verkoopt zijn toestel alleen in eigen winkels en de eigen webshop.", 2),
-        ("Een kledingzaak zet de nieuwe collectie mooi uitgelicht in de etalage.", 5), ("Een fietsenwinkel laat alleen ervaren monteurs de klanten adviseren.", 4),
-        ("Een chipsmerk brengt een nieuwe smaak uit in een nieuwe verpakking.", 0), ("Een schoenenmerk betaalt een influencer om de schoenen te dragen.", 3)],
+        ("Een kledingzaak zet de nieuwe collectie mooi uitgelicht in de etalage.", 5), ("Een kledingmerk verkoopt zijn kleding voortaan ook via een webshop.", 2),
+        ("Een sportwinkel verlaagt de prijs van alle voetballen.", 1), ("Een schoenenmerk betaalt een influencer om de schoenen te dragen.", 3)],
         ["Product: wat je verkoopt. Prijs: wat het kost. Plaats: waar je het verkoopt. Promotie: reclame en sponsoring. Personeel: wie de klanten helpt. Presentatie: hoe de producten in de winkel staan."])
     b.uitleg("imark", 3, "Gratis sneakers", "Een sneakermerk stuurt gratis schoenen naar een bekende influencer met veel jonge volgers. Leg uit waarom het merk dit doet en bij welke P het hoort.", "Uitleg",
              "Het merk wil jongeren bereiken, de doelgroep. De volgers zien de schoenen bij iemand die ze bewonderen en willen ze dan ook hebben. Zo probeert het merk hun koopgedrag te beïnvloeden. Het hoort bij promotie.",

@@ -1412,9 +1412,9 @@
          "Personeel",
          "Presentatie"
         ],
-        "j": 4,
+        "j": 2,
         "p": 1,
-        "label": "Een fietsenwinkel laat alleen ervaren monteurs de klanten adviseren."
+        "label": "Een kledingmerk verkoopt zijn kleding voortaan ook via een webshop."
        },
        {
         "type": "keuze",
@@ -1426,9 +1426,9 @@
          "Personeel",
          "Presentatie"
         ],
-        "j": 0,
+        "j": 1,
         "p": 1,
-        "label": "Een chipsmerk brengt een nieuwe smaak uit in een nieuwe verpakking."
+        "label": "Een sportwinkel verlaagt de prijs van alle voetballen."
        },
        {
         "type": "keuze",

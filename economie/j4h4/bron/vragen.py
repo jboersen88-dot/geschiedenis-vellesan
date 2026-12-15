@@ -101,7 +101,7 @@ def p42(b):
     keuzes(b, "avorm", 2, "Welke ondernemingsvorm?", "Kies de ondernemingsvorm.", ["Eenmanszaak", "Vof", "Bv", "Nv", "Stichting"], [
         ("Een grote onderneming waarvan iedereen aandelen op de beurs kan kopen", 3), ("Een goed doel dat geld inzamelt voor schoon water", 4),
         ("Een fietsenmaker met één eigenaar en twee mensen in dienst", 0), ("Drie broers die samen een garage leiden en privé aansprakelijk zijn", 1),
-        ("Een familiebedrijf met aandelen die niet vrij te koop zijn", 2)],
+        ("Een familiebedrijf met aandelen die niet vrij te koop zijn", 2), ("Een kapster met een eigen salon, zonder compagnon", 0)],
         ["Eenmanszaak: één eigenaar. Vof: twee of meer vennoten. Bv: aandelen niet vrij verhandelbaar. Nv: aandelen op de beurs. Stichting: maatschappelijk doel."])
     b.uitleg("avorm", 3, "Failliet", "Een vof en een bv gaan allebei failliet met grote schulden. Leg uit wat het verschil is voor de eigenaren.", "Uitleg",
              "De vennoten van de vof zijn privé aansprakelijk: ze moeten ook met hun eigen geld en spullen de schulden betalen. De aandeelhouders van de bv zijn hoogstens hun aandeel kwijt.",

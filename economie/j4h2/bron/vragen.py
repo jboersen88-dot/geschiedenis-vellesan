@@ -193,7 +193,7 @@ def p23(b):
            ("Bereken de kredietkosten bij 60 maanden in procenten van het krediet. Rond af op 1 decimaal.", rnd(D(k60) / 9000 * 100, 1), "60 maanden", "%", "(1.920 : 9.000) × 100 = %s" % pc(rnd(D(k60) / 9000 * 100, 1)))], tabel=tab)
 
     keuzes(b, "gvorm", 2, "Welke kredietvorm?", "Welke kredietvorm is het?", ["Persoonlijke lening", "Doorlopend krediet", "Salariskrediet", "Koop op afbetaling", "Huurkoop", "Private lease"], [
-        ("Je mag tot €500 rood staan op je betaalrekening.", 2), ("Je leent €8.000 in 60 maanden met een vaste rente en vaste termijnen.", 0),
+        ("Je mag tot €500 rood staan op je betaalrekening.", 2), ("Je koopt een laptop, neemt hem meteen mee als eigenaar en betaalt hem in 10 maanden af.", 3),
         ("Je huurt een auto voor €329 per maand, met onderhoud en verzekering erbij.", 5), ("Je koopt een wasmachine, bent meteen eigenaar en betaalt in 12 termijnen.", 3),
         ("Je betaalt een bankstel in termijnen en wordt pas eigenaar na de laatste termijn.", 4), ("Je mag tot €5.000 steeds opnieuw geld opnemen; de rente kan veranderen.", 1)],
         ["Persoonlijke lening: alles vast. Doorlopend krediet: limiet en variabele rente. Salariskrediet: rood staan. Koop op afbetaling: meteen eigenaar. Huurkoop: eigenaar na de laatste termijn. Private lease: nooit eigenaar."])
