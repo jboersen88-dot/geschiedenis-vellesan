@@ -120,7 +120,7 @@ def p32(b):
           [("Hoeveel procent werkt bij een ander bedrijf?", D(25), "Ander bedrijf", "%", "100% − 45% − 30% = 25%"),
            ("Hoeveel leerlingen werken in de horeca?", D(180), "Horeca", "leerlingen", "(30 : 100) × 600 = 180")])
     tab = [["Jaar", "2021", "2022", "2023", "2024"], ["Aantal werklozen", "840", "760", "700", "777"]]
-    reken(b, "hdiagram", 3, "Een lijndiagram", "Een lijndiagram laat het aantal werklozen in een gemeente zien. De tabel geeft de getallen bij de punten van de lijn.",
+    strikt(b, "hdiagram", 3, "Een lijndiagram", "Een lijndiagram laat het aantal werklozen in een gemeente zien. De tabel geeft de getallen bij de punten van de lijn.",
           [("Hoeveel werklozen waren er in 2023 minder dan in 2021?", D(140), "Minder", "werklozen", "840 − 700 = 140"),
            ("Met hoeveel procent daalde het aantal van 2021 tot 2023? Rond af op één decimaal.", rnd(D(140) / 840 * 100, 1), "Daling", "%", "(840 − 700) : 840 × 100 = 16,7%"),
            ("Met hoeveel procent steeg het aantal van 2023 naar 2024?", D(11), "Stijging", "%", "(777 − 700) : 700 × 100 = 11%")], tabel=tab)
@@ -188,7 +188,7 @@ def p34(b):
           [("Hoeveel WW krijgt ze per maand in de eerste twee maanden?", D(1695), "Eerste twee maanden", "€", "75 : 100 × 2.260 = €1.695,00"),
            ("Hoeveel WW krijgt ze per maand daarna?", D(1582), "Daarna", "€", "70 : 100 × 2.260 = €1.582,00"),
            ("Hoeveel krijgt ze daarna per maand minder dan haar oude brutoloon?", D(678), "Minder", "€", "2.260 − 1.582 = €678,00")])
-    reken(b, "hww", 3, "Een halfjaar WW", "Sevda verdiende €2.840 bruto per maand. Ze krijgt 6 maanden WW en vindt daarna een nieuwe baan.",
+    strikt(b, "hww", 3, "Een halfjaar WW", "Sevda verdiende €2.840 bruto per maand. Ze krijgt 6 maanden WW en vindt daarna een nieuwe baan.",
           [("Hoeveel WW krijgt ze per maand in de eerste twee maanden?", D(2130), "Eerste twee maanden", "€", "75 : 100 × 2.840 = €2.130,00"),
            ("Hoeveel WW krijgt ze per maand daarna?", D(1988), "Daarna", "€", "70 : 100 × 2.840 = €1.988,00"),
            ("Hoeveel WW krijgt ze in de zes maanden samen?", D(12212), "Samen", "€", "2 × 2.130 + 4 × 1.988 = 4.260 + 7.952 = €12.212,00"),

@@ -693,9 +693,1524 @@
      }
     ]
    }
+  ],
+  "mc_s1": [
+   {
+    "v": "Welke taak hoort bij de provincie?",
+    "o": [
+     "Vuilnis ophalen",
+     "Natuurbeheer",
+     "Paspoorten maken",
+     "Wetten maken"
+    ],
+    "j": 1,
+    "u": "De provincie zorgt onder andere voor natuurbeheer.",
+    "ond": "olagen"
+   },
+   {
+    "v": "Wie horen bij de particuliere sector?",
+    "o": [
+     "Alle ministers en ambtenaren",
+     "Alle gemeenten en provincies",
+     "Alle burgers en bedrijven",
+     "Alle uitkeringen en toeslagen"
+    ],
+    "j": 2,
+    "u": "Burgers en bedrijven vormen de particuliere sector.",
+    "ond": "osector"
+   },
+   {
+    "v": "Welke uitkering is er voor ouderen?",
+    "o": [
+     "AOW",
+     "Btw",
+     "WW",
+     "Accijns"
+    ],
+    "j": 0,
+    "u": "Ouderen krijgen AOW.",
+    "ond": "ozeker"
+   },
+   {
+    "v": "Wat is een sociale premie?",
+    "o": [
+     "Een extra belasting op tabak",
+     "Een inhouding op je brutoloon",
+     "Een bijdrage voor een bedrijf",
+     "Een boete van de gemeente"
+    ],
+    "j": 1,
+    "u": "Met sociale premies worden uitkeringen betaald.",
+    "ond": "ozeker"
+   },
+   {
+    "v": "Wat is belasting?",
+    "o": [
+     "Een verplichte bijdrage aan de overheid",
+     "Een vrijwillige gift aan een goed doel",
+     "Een uitkering voor mensen zonder werk",
+     "Een beloning voor mensen die werken"
+    ],
+    "j": 0,
+    "u": "Burgers en bedrijven moeten belasting betalen.",
+    "ond": "obelast"
+   },
+   {
+    "v": "Welk btw-tarief geldt voor de meeste producten?",
+    "o": [
+     "9%",
+     "21%",
+     "19%",
+     "12%"
+    ],
+    "j": 1,
+    "u": "Het hoge tarief is 21%.",
+    "ond": "obtw"
+   }
+  ],
+  "rek_s1": [
+   {
+    "nr": 1,
+    "titel": "Welke laag?",
+    "tekst": "",
+    "p": 6,
+    "delen": [
+     {
+      "id": "",
+      "v": "Welke laag van de overheid doet dit?",
+      "velden": [
+       {
+        "type": "keuze",
+        "opties": [
+         "Gemeente",
+         "Provincie",
+         "Rijk"
+        ],
+        "j": 0,
+        "p": 1,
+        "label": "De gemeenteraad beslist over een nieuw sportveld."
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Gemeente",
+         "Provincie",
+         "Rijk"
+        ],
+        "j": 0,
+        "p": 1,
+        "label": "Een huwelijk regelen"
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Gemeente",
+         "Provincie",
+         "Rijk"
+        ],
+        "j": 1,
+        "p": 1,
+        "label": "Zorgen voor drinkwater"
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Gemeente",
+         "Provincie",
+         "Rijk"
+        ],
+        "j": 1,
+        "p": 1,
+        "label": "Beslissen over de uitbreiding van steden"
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Gemeente",
+         "Provincie",
+         "Rijk"
+        ],
+        "j": 2,
+        "p": 1,
+        "label": "Zorgen voor de veiligheid in het hele land"
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Gemeente",
+         "Provincie",
+         "Rijk"
+        ],
+        "j": 2,
+        "p": 1,
+        "label": "Het land besturen vanuit Den Haag"
+       }
+      ],
+      "uitw": [
+       "De gemeente regelt zaken in je woonplaats. De provincie bestuurt een deel van het land. Het Rijk bestuurt het hele land."
+      ]
+     }
+    ],
+    "ond": "olagen"
+   },
+   {
+    "nr": 2,
+    "titel": "Welke sector?",
+    "tekst": "",
+    "p": 6,
+    "delen": [
+     {
+      "id": "",
+      "v": "Hoort het bij de collectieve of de particuliere sector?",
+      "velden": [
+       {
+        "type": "keuze",
+        "opties": [
+         "Collectieve sector",
+         "Particuliere sector"
+        ],
+        "j": 0,
+        "p": 1,
+        "label": "De rijksoverheid"
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Collectieve sector",
+         "Particuliere sector"
+        ],
+        "j": 1,
+        "p": 1,
+        "label": "Een kapper"
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Collectieve sector",
+         "Particuliere sector"
+        ],
+        "j": 0,
+        "p": 1,
+        "label": "De instelling die de uitkeringen betaalt"
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Collectieve sector",
+         "Particuliere sector"
+        ],
+        "j": 1,
+        "p": 1,
+        "label": "Een gezin"
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Collectieve sector",
+         "Particuliere sector"
+        ],
+        "j": 0,
+        "p": 1,
+        "label": "De provincie"
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Collectieve sector",
+         "Particuliere sector"
+        ],
+        "j": 1,
+        "p": 1,
+        "label": "Een fietsenfabriek"
+       }
+      ],
+      "uitw": [
+       "Collectieve sector: de overheid en de instellingen van de sociale zekerheid. Particuliere sector: alle burgers en bedrijven."
+      ]
+     }
+    ],
+    "ond": "osector"
+   },
+   {
+    "nr": 3,
+    "titel": "Direct of indirect?",
+    "tekst": "",
+    "p": 6,
+    "delen": [
+     {
+      "id": "",
+      "v": "Is het een directe of een indirecte belasting?",
+      "velden": [
+       {
+        "type": "keuze",
+        "opties": [
+         "Directe belasting",
+         "Indirecte belasting"
+        ],
+        "j": 0,
+        "p": 1,
+        "label": "Een ondernemer betaalt belasting over zijn inkomen."
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Directe belasting",
+         "Indirecte belasting"
+        ],
+        "j": 1,
+        "p": 1,
+        "label": "Btw op een fiets"
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Directe belasting",
+         "Indirecte belasting"
+        ],
+        "j": 0,
+        "p": 1,
+        "label": "Een bv betaalt belasting over haar winst."
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Directe belasting",
+         "Indirecte belasting"
+        ],
+        "j": 1,
+        "p": 1,
+        "label": "Accijns op benzine"
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Directe belasting",
+         "Indirecte belasting"
+        ],
+        "j": 0,
+        "p": 1,
+        "label": "Iemand betaalt inkomstenbelasting."
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Directe belasting",
+         "Indirecte belasting"
+        ],
+        "j": 1,
+        "p": 1,
+        "label": "Btw op een brood"
+       }
+      ],
+      "uitw": [
+       "Een directe belasting betaal je rechtstreeks aan de overheid. Een indirecte belasting zit in de prijs: je betaalt haar via de verkoper."
+      ]
+     }
+    ],
+    "ond": "obelast"
+   },
+   {
+    "nr": 4,
+    "titel": "Een spel",
+    "tekst": "Een bordspel kost €40 zonder btw. Het btw-tarief is 21%.",
+    "p": 1,
+    "delen": [
+     {
+      "id": "",
+      "v": "Bereken de consumentenprijs.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: consumentenprijs",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Een bordspel kost €40 zonder btw. Het btw-tarief is 21%. Bereken de consumentenprijs. Schrijf de berekening en het antwoord op.",
+        "model": "btw: (21 : 100) × 40 = €8,40; consumentenprijs: 40 + 8,40 = €48,40",
+        "g": [
+         {
+          "t": "het juiste antwoord: €48,40, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "obtw-1-03-1"
+       }
+      ],
+      "uitw": [
+       "btw: (21 : 100) × 40 = €8,40; consumentenprijs: 40 + 8,40 = €48,40"
+      ]
+     }
+    ],
+    "ond": "obtw"
+   },
+   {
+    "nr": 5,
+    "titel": "Tekort of overschot?",
+    "tekst": "",
+    "p": 6,
+    "delen": [
+     {
+      "id": "",
+      "v": "Past het bij een begrotingstekort of een begrotingsoverschot?",
+      "velden": [
+       {
+        "type": "keuze",
+        "opties": [
+         "Begrotingstekort",
+         "Begrotingsoverschot"
+        ],
+        "j": 0,
+        "p": 1,
+        "label": "Inkomsten €280 miljard, uitgaven €295 miljard"
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Begrotingstekort",
+         "Begrotingsoverschot"
+        ],
+        "j": 1,
+        "p": 1,
+        "label": "Inkomsten €310 miljard, uitgaven €302 miljard"
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Begrotingstekort",
+         "Begrotingsoverschot"
+        ],
+        "j": 0,
+        "p": 1,
+        "label": "Het saldo is negatief."
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Begrotingstekort",
+         "Begrotingsoverschot"
+        ],
+        "j": 1,
+        "p": 1,
+        "label": "Het saldo is positief."
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Begrotingstekort",
+         "Begrotingsoverschot"
+        ],
+        "j": 0,
+        "p": 1,
+        "label": "De staatsschuld stijgt."
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Begrotingstekort",
+         "Begrotingsoverschot"
+        ],
+        "j": 1,
+        "p": 1,
+        "label": "De overheid kan schuld aflossen."
+       }
+      ],
+      "uitw": [
+       "Tekort: de uitgaven zijn hoger dan de inkomsten, de staatsschuld stijgt. Overschot: de uitgaven zijn lager, de overheid kan aflossen."
+      ]
+     }
+    ],
+    "ond": "obegroot"
+   },
+   {
+    "nr": 6,
+    "titel": "Het saldo",
+    "tekst": "De overheid verwacht €305 miljard aan inkomsten en €298 miljard aan uitgaven.",
+    "p": 1,
+    "delen": [
+     {
+      "id": "",
+      "v": "Bereken het saldo in miljarden euro's. Typ een min-teken bij een tekort.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: saldo",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "De overheid verwacht €305 miljard aan inkomsten en €298 miljard aan uitgaven. Bereken het saldo in miljarden euro's. Typ een min-teken bij een tekort. Schrijf de berekening en het antwoord op.",
+        "model": "inkomsten − uitgaven = 305 − 298 = €7 miljard: een overschot",
+        "g": [
+         {
+          "t": "het juiste antwoord: 7 miljard euro, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "osaldo-1-03-1"
+       }
+      ],
+      "uitw": [
+       "inkomsten − uitgaven = 305 − 298 = €7 miljard: een overschot"
+      ]
+     }
+    ],
+    "ond": "osaldo"
+   }
+  ],
+  "mc_s2": [
+   {
+    "v": "Je ouders willen trouwen. Waar regelen zij dat?",
+    "o": [
+     "Bij de provincie",
+     "Bij de minister",
+     "Bij het Rijk",
+     "Bij de gemeente"
+    ],
+    "j": 3,
+    "u": "Trouwen regel je bij de gemeente.",
+    "ond": "olagen"
+   },
+   {
+    "v": "Bij welke sector hoort een supermarkt?",
+    "o": [
+     "De collectieve sector",
+     "De particuliere sector",
+     "De sociale zekerheid",
+     "De rijksoverheid"
+    ],
+    "j": 1,
+    "u": "Een supermarkt is een bedrijf dat winst wil maken.",
+    "ond": "osector"
+   },
+   {
+    "v": "Wie horen bij de collectieve sector?",
+    "o": [
+     "De bedrijven en de banken die geld uitlenen",
+     "Alle winkels en fabrieken die winst willen maken",
+     "Alle gezinnen en burgers die in Nederland wonen",
+     "De overheid en de instellingen van de sociale zekerheid"
+    ],
+    "j": 3,
+    "u": "De collectieve sector is de overheid plus de sociale zekerheid.",
+    "ond": "osector"
+   },
+   {
+    "v": "Een gezin met een laag inkomen krijgt hulp bij het betalen van de huur. Hoe heet dat?",
+    "o": [
+     "Loonbelasting",
+     "Zorgtoeslag",
+     "Subsidie",
+     "Huurtoeslag"
+    ],
+    "j": 3,
+    "u": "Huurtoeslag is een bijdrage in de huur.",
+    "ond": "ozeker"
+   },
+   {
+    "v": "Wat is het kenmerk van een indirecte belasting?",
+    "o": [
+     "Zij zit in de prijs van een product",
+     "Zij wordt betaald door de gemeente",
+     "Zij geldt alleen voor bedrijven",
+     "Zij wordt ingehouden op je loon"
+    ],
+    "j": 0,
+    "u": "Je betaalt haar via de verkoper.",
+    "ond": "obelast"
+   },
+   {
+    "v": "Welke belasting betaalt een bv over de winst?",
+    "o": [
+     "Accijns",
+     "Sociale premie",
+     "Vennootschapsbelasting",
+     "Loonbelasting"
+    ],
+    "j": 2,
+    "u": "Bedrijven zoals een bv betalen vennootschapsbelasting.",
+    "ond": "obelast"
+   },
+   {
+    "v": "Hoeveel procent is de consumentenprijs bij 21% btw?",
+    "o": [
+     "21%",
+     "100%",
+     "79%",
+     "121%"
+    ],
+    "j": 3,
+    "u": "De prijs zonder btw is 100%. Daar komt 21% bij.",
+    "ond": "obtw"
+   },
+   {
+    "v": "Wat kan de overheid doen met een begrotingsoverschot?",
+    "o": [
+     "De staatsschuld verhogen",
+     "De staatsschuld aflossen",
+     "Een tekort laten groeien",
+     "Meer geld gaan lenen"
+    ],
+    "j": 1,
+    "u": "Met een overschot kan de overheid schuld aflossen, investeren of meer uitgeven.",
+    "ond": "obegroot"
+   }
+  ],
+  "rek_s2": [
+   {
+    "nr": 1,
+    "titel": "Goed of fout?",
+    "tekst": "",
+    "p": 4,
+    "delen": [
+     {
+      "id": "",
+      "v": "Goed of fout?",
+      "velden": [
+       {
+        "type": "keuze",
+        "opties": [
+         "Goed",
+         "Fout"
+        ],
+        "j": 0,
+        "p": 1,
+        "label": "De regering bestaat uit de koning en de ministers."
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Goed",
+         "Fout"
+        ],
+        "j": 0,
+        "p": 1,
+        "label": "Een ambtenaar werkt bij de overheid."
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Goed",
+         "Fout"
+        ],
+        "j": 1,
+        "p": 1,
+        "label": "Internet hoort niet bij de infrastructuur."
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Goed",
+         "Fout"
+        ],
+        "j": 0,
+        "p": 1,
+        "label": "De provincie houdt toezicht op de gemeenten."
+       }
+      ],
+      "uitw": [
+       "Infrastructuur: alle voorzieningen voor vervoer en communicatie, dus ook internet."
+      ]
+     }
+    ],
+    "ond": "olagen"
+   },
+   {
+    "nr": 2,
+    "titel": "Goed of fout?",
+    "tekst": "",
+    "p": 3,
+    "delen": [
+     {
+      "id": "",
+      "v": "Goed of fout?",
+      "velden": [
+       {
+        "type": "keuze",
+        "opties": [
+         "Goed",
+         "Fout"
+        ],
+        "j": 0,
+        "p": 1,
+        "label": "Je krijgt AOW vanaf 67 jaar."
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Goed",
+         "Fout"
+        ],
+        "j": 0,
+        "p": 1,
+        "label": "Een sociale premie is een inhouding op je brutoloon."
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Goed",
+         "Fout"
+        ],
+        "j": 1,
+        "p": 1,
+        "label": "Met sociale premies worden wegen aangelegd."
+       }
+      ],
+      "uitw": [
+       "Met sociale premies worden de uitkeringen betaald."
+      ]
+     }
+    ],
+    "ond": "ozeker"
+   },
+   {
+    "nr": 3,
+    "titel": "Olijfolie en een jas",
+    "tekst": "Een fles olijfolie kost €8 zonder btw (9%). Een jas kost in de winkel €193,60, inclusief 21% btw.",
+    "p": 2,
+    "delen": [
+     {
+      "id": "a",
+      "v": "Bereken de consumentenprijs van de olijfolie.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: olijfolie",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Een fles olijfolie kost €8 zonder btw (9%). Een jas kost in de winkel €193,60, inclusief 21% btw. Bereken de consumentenprijs van de olijfolie. Schrijf de berekening en het antwoord op.",
+        "model": "(9 : 100) × 8 = €0,72; 8 + 0,72 = €8,72",
+        "g": [
+         {
+          "t": "het juiste antwoord: €8,72, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "obtw-2-03-1"
+       }
+      ],
+      "uitw": [
+       "(9 : 100) × 8 = €0,72; 8 + 0,72 = €8,72"
+      ]
+     },
+     {
+      "id": "b",
+      "v": "Bereken de prijs zonder btw van de jas.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: jas",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Een fles olijfolie kost €8 zonder btw (9%). Een jas kost in de winkel €193,60, inclusief 21% btw. Bereken de prijs zonder btw van de jas. Schrijf de berekening en het antwoord op.",
+        "model": "(193,60 : 121) × 100 = €160,00",
+        "g": [
+         {
+          "t": "het juiste antwoord: €160,00, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "obtw-2-03-2"
+       }
+      ],
+      "uitw": [
+       "(193,60 : 121) × 100 = €160,00"
+      ]
+     }
+    ],
+    "ond": "obtw"
+   },
+   {
+    "nr": 4,
+    "titel": "Miljoenen en miljarden",
+    "tekst": "De overheid geeft €4,2 miljard uit aan een nieuwe spoorlijn en €850 miljoen aan fietspaden.",
+    "p": 2,
+    "delen": [
+     {
+      "id": "a",
+      "v": "Hoeveel miljoen euro is €4,2 miljard?",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: spoorlijn",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "De overheid geeft €4,2 miljard uit aan een nieuwe spoorlijn en €850 miljoen aan fietspaden. Hoeveel miljoen euro is €4,2 miljard? Schrijf de berekening en het antwoord op.",
+        "model": "4,2 × 1.000 = €4.200 miljoen",
+        "g": [
+         {
+          "t": "het juiste antwoord: 4.200 miljoen euro, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "osaldo-2-02-1"
+       }
+      ],
+      "uitw": [
+       "4,2 × 1.000 = €4.200 miljoen"
+      ]
+     },
+     {
+      "id": "b",
+      "v": "Hoeveel miljard euro is €850 miljoen?",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: fietspaden",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "De overheid geeft €4,2 miljard uit aan een nieuwe spoorlijn en €850 miljoen aan fietspaden. Hoeveel miljard euro is €850 miljoen? Schrijf de berekening en het antwoord op.",
+        "model": "850 : 1.000 = €0,85 miljard",
+        "g": [
+         {
+          "t": "het juiste antwoord: 0,85 miljard euro, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "osaldo-2-02-2"
+       }
+      ],
+      "uitw": [
+       "850 : 1.000 = €0,85 miljard"
+      ]
+     }
+    ],
+    "ond": "osaldo"
+   }
+  ],
+  "mc_s3": [],
+  "rek_s3": [
+   {
+    "nr": 1,
+    "titel": "De nieuwe wijk",
+    "tekst": "",
+    "p": 2,
+    "delen": [
+     {
+      "id": "",
+      "v": "Een stad groeit. Er moet een nieuwe woonwijk komen, met een sportveld voor de bewoners. Noem de drie lagen van de overheid. Leg uit welke laag beslist over de uitbreiding van de stad en welke over het sportveld.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 2,
+        "label": "Uitleg",
+        "ph": "Typ hier je antwoord",
+        "model": "De overheid bestaat uit de gemeente, de provincie en het Rijk. Over de uitbreiding van de stad beslist de provincie (Provinciale Staten). Over het sportveld beslist de gemeente (de gemeenteraad).",
+        "g": [
+         {
+          "t": "gemeente, provincie en Rijk",
+          "p": 1
+         },
+         {
+          "t": "uitbreiding van de stad: de provincie; sportveld: de gemeente",
+          "p": 1
+         }
+        ],
+        "v": "Een stad groeit. Er moet een nieuwe woonwijk komen, met een sportveld voor de bewoners. Noem de drie lagen van de overheid. Leg uit welke laag beslist over de uitbreiding van de stad en welke over het sportveld.",
+        "h": [],
+        "nr": "olagen-3-01-1"
+       }
+      ],
+      "uitw": [
+       "De overheid bestaat uit de gemeente, de provincie en het Rijk. Over de uitbreiding van de stad beslist de provincie (Provinciale Staten). Over het sportveld beslist de gemeente (de gemeenteraad)."
+      ]
+     }
+    ],
+    "ond": "olagen"
+   },
+   {
+    "nr": 2,
+    "titel": "Een fietsbrug en glasvezel",
+    "tekst": "",
+    "p": 2,
+    "delen": [
+     {
+      "id": "",
+      "v": "De gemeente laat een nieuwe fietsbrug bouwen en zorgt dat er glasvezel voor snel internet komt. Leg uit wat infrastructuur is, met de twee voorbeelden uit deze tekst. Leg ook uit wat een ambtenaar is en geef een voorbeeld bij de gemeente.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 2,
+        "label": "Uitleg",
+        "ph": "Typ hier je antwoord",
+        "model": "Infrastructuur: alle voorzieningen voor vervoer en communicatie. De fietsbrug is voor vervoer, het internet voor communicatie. Een ambtenaar is een werknemer in dienst van de overheid, bijvoorbeeld iemand achter de balie van het gemeentehuis.",
+        "g": [
+         {
+          "t": "infrastructuur: voorzieningen voor vervoer (fietsbrug) en communicatie (internet)",
+          "p": 1
+         },
+         {
+          "t": "ambtenaar: werkt bij de overheid, zoals aan de balie van het gemeentehuis",
+          "p": 1
+         }
+        ],
+        "v": "De gemeente laat een nieuwe fietsbrug bouwen en zorgt dat er glasvezel voor snel internet komt. Leg uit wat infrastructuur is, met de twee voorbeelden uit deze tekst. Leg ook uit wat een ambtenaar is en geef een voorbeeld bij de gemeente.",
+        "h": [],
+        "nr": "olagen-3-02-1"
+       }
+      ],
+      "uitw": [
+       "Infrastructuur: alle voorzieningen voor vervoer en communicatie. De fietsbrug is voor vervoer, het internet voor communicatie. Een ambtenaar is een werknemer in dienst van de overheid, bijvoorbeeld iemand achter de balie van het gemeentehuis."
+      ]
+     }
+    ],
+    "ond": "olagen"
+   },
+   {
+    "nr": 3,
+    "titel": "Het sportveld en de sportschool",
+    "tekst": "",
+    "p": 2,
+    "delen": [
+     {
+      "id": "",
+      "v": "De gemeente legt een sportveld aan. Ernaast opent een ondernemer een sportschool. Leg uit bij welke sector de gemeente en de sportschool horen. Leg ook uit wat een collectieve voorziening is, met het sportveld als voorbeeld.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 2,
+        "label": "Uitleg",
+        "ph": "Typ hier je antwoord",
+        "model": "De gemeente hoort bij de collectieve sector, want die is van de overheid. De sportschool hoort bij de particuliere sector: het is een bedrijf dat winst wil maken. Een collectieve voorziening is er voor alle burgers en wordt geleverd en betaald door de overheid, zoals het sportveld.",
+        "g": [
+         {
+          "t": "gemeente: collectieve sector; sportschool: particuliere sector (wil winst)",
+          "p": 1
+         },
+         {
+          "t": "collectieve voorziening: voor alle burgers, de overheid levert en betaalt",
+          "p": 1
+         }
+        ],
+        "v": "De gemeente legt een sportveld aan. Ernaast opent een ondernemer een sportschool. Leg uit bij welke sector de gemeente en de sportschool horen. Leg ook uit wat een collectieve voorziening is, met het sportveld als voorbeeld.",
+        "h": [],
+        "nr": "osector-3-01-1"
+       }
+      ],
+      "uitw": [
+       "De gemeente hoort bij de collectieve sector, want die is van de overheid. De sportschool hoort bij de particuliere sector: het is een bedrijf dat winst wil maken. Een collectieve voorziening is er voor alle burgers en wordt geleverd en betaald door de overheid, zoals het sportveld."
+      ]
+     }
+    ],
+    "ond": "osector"
+   },
+   {
+    "nr": 4,
+    "titel": "Ontslagen",
+    "tekst": "",
+    "p": 2,
+    "delen": [
+     {
+      "id": "",
+      "v": "Sanne werkt bij een fabriek. Op haar loonstrook ziet zij inhoudingen voor sociale premies. Na een paar jaar wordt zij ontslagen. Leg uit wat sociale zekerheid is en welke uitkering Sanne krijgt. Leg ook uit wat de sociale premies op haar loonstrook met die uitkering te maken hebben.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 2,
+        "label": "Uitleg",
+        "ph": "Typ hier je antwoord",
+        "model": "Sociale zekerheid: je krijgt een uitkering als je geen of te weinig inkomen hebt. Sanne krijgt WW, want zij is werkloos. Met de sociale premies, die op het brutoloon van werknemers worden ingehouden, worden de uitkeringen betaald.",
+        "g": [
+         {
+          "t": "sociale zekerheid: een uitkering bij geen of te weinig inkomen; Sanne krijgt WW",
+          "p": 1
+         },
+         {
+          "t": "met sociale premies (inhouding op het brutoloon) worden uitkeringen betaald",
+          "p": 1
+         }
+        ],
+        "v": "Sanne werkt bij een fabriek. Op haar loonstrook ziet zij inhoudingen voor sociale premies. Na een paar jaar wordt zij ontslagen. Leg uit wat sociale zekerheid is en welke uitkering Sanne krijgt. Leg ook uit wat de sociale premies op haar loonstrook met die uitkering te maken hebben.",
+        "h": [],
+        "nr": "ozeker-3-01-1"
+       }
+      ],
+      "uitw": [
+       "Sociale zekerheid: je krijgt een uitkering als je geen of te weinig inkomen hebt. Sanne krijgt WW, want zij is werkloos. Met de sociale premies, die op het brutoloon van werknemers worden ingehouden, worden de uitkeringen betaald."
+      ]
+     }
+    ],
+    "ond": "ozeker"
+   },
+   {
+    "nr": 5,
+    "titel": "Goedkoper met de trein",
+    "tekst": "",
+    "p": 2,
+    "delen": [
+     {
+      "id": "",
+      "v": "De overheid wil dat meer mensen met het openbaar vervoer reizen. Ze geeft daarom geld aan de vervoerders, zodat de kaartjes goedkoper worden. Leg uit wat een subsidie is en waarom de overheid hier subsidie geeft. Leg ook uit wat het verschil is tussen een belasting en een subsidie.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 2,
+        "label": "Uitleg",
+        "ph": "Typ hier je antwoord",
+        "model": "Een subsidie is een bijdrage in geld van de overheid om bepaald gedrag te stimuleren: hier wil de overheid dat meer mensen met het openbaar vervoer reizen. Belasting is een verplichte bijdrage van burgers en bedrijven aan de overheid; bij subsidie gaat het geld juist van de overheid naar burgers of bedrijven.",
+        "g": [
+         {
+          "t": "subsidie: geld van de overheid om gedrag te stimuleren (meer reizen met het ov)",
+          "p": 1
+         },
+         {
+          "t": "belasting: geld naar de overheid; subsidie: geld van de overheid",
+          "p": 1
+         }
+        ],
+        "v": "De overheid wil dat meer mensen met het openbaar vervoer reizen. Ze geeft daarom geld aan de vervoerders, zodat de kaartjes goedkoper worden. Leg uit wat een subsidie is en waarom de overheid hier subsidie geeft. Leg ook uit wat het verschil is tussen een belasting en een subsidie.",
+        "h": [],
+        "nr": "obelast-3-01-1"
+       }
+      ],
+      "uitw": [
+       "Een subsidie is een bijdrage in geld van de overheid om bepaald gedrag te stimuleren: hier wil de overheid dat meer mensen met het openbaar vervoer reizen. Belasting is een verplichte bijdrage van burgers en bedrijven aan de overheid; bij subsidie gaat het geld juist van de overheid naar burgers of bedrijven."
+      ]
+     }
+    ],
+    "ond": "obelast"
+   },
+   {
+    "nr": 6,
+    "titel": "Lisa betaalt belasting",
+    "tekst": "",
+    "p": 2,
+    "delen": [
+     {
+      "id": "",
+      "v": "Ondernemer Lisa betaalt inkomstenbelasting over haar inkomen. Als zij tankt, betaalt zij btw en accijns. Leg uit wat het verschil is tussen een directe en een indirecte belasting, met deze voorbeelden. Leg ook uit wat accijns is.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 2,
+        "label": "Uitleg",
+        "ph": "Typ hier je antwoord",
+        "model": "Een directe belasting betaal je rechtstreeks aan de overheid, zoals de inkomstenbelasting van Lisa. Een indirecte belasting zit in de prijs en betaal je via de verkoper, zoals de btw en accijns op de benzine. Accijns is een extra belasting op alcohol, brandstof en tabak.",
+        "g": [
+         {
+          "t": "direct: rechtstreeks aan de overheid (inkomstenbelasting); indirect: via de prijs (btw, accijns)",
+          "p": 1
+         },
+         {
+          "t": "accijns: extra belasting op alcohol, brandstof en tabak",
+          "p": 1
+         }
+        ],
+        "v": "Ondernemer Lisa betaalt inkomstenbelasting over haar inkomen. Als zij tankt, betaalt zij btw en accijns. Leg uit wat het verschil is tussen een directe en een indirecte belasting, met deze voorbeelden. Leg ook uit wat accijns is.",
+        "h": [],
+        "nr": "obelast-3-02-1"
+       }
+      ],
+      "uitw": [
+       "Een directe belasting betaal je rechtstreeks aan de overheid, zoals de inkomstenbelasting van Lisa. Een indirecte belasting zit in de prijs en betaal je via de verkoper, zoals de btw en accijns op de benzine. Accijns is een extra belasting op alcohol, brandstof en tabak."
+      ]
+     }
+    ],
+    "ond": "obelast"
+   },
+   {
+    "nr": 7,
+    "titel": "Shampoo en sap",
+    "tekst": "Een fles shampoo kost €6,05, inclusief 21% btw. Een pak sap kost €3,27, inclusief 9% btw.",
+    "p": 3,
+    "delen": [
+     {
+      "id": "a",
+      "v": "Bereken de prijs zonder btw van de shampoo.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: shampoo",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Een fles shampoo kost €6,05, inclusief 21% btw. Een pak sap kost €3,27, inclusief 9% btw. Bereken de prijs zonder btw van de shampoo. Schrijf de berekening en het antwoord op.",
+        "model": "(6,05 : 121) × 100 = €5,00",
+        "g": [
+         {
+          "t": "het juiste antwoord: €5,00, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "obtw-3-02-1"
+       }
+      ],
+      "uitw": [
+       "(6,05 : 121) × 100 = €5,00"
+      ]
+     },
+     {
+      "id": "b",
+      "v": "Bereken de prijs zonder btw van het sap.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: sap",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Een fles shampoo kost €6,05, inclusief 21% btw. Een pak sap kost €3,27, inclusief 9% btw. Bereken de prijs zonder btw van het sap. Schrijf de berekening en het antwoord op.",
+        "model": "(3,27 : 109) × 100 = €3,00",
+        "g": [
+         {
+          "t": "het juiste antwoord: €3,00, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "obtw-3-02-2"
+       }
+      ],
+      "uitw": [
+       "(3,27 : 109) × 100 = €3,00"
+      ]
+     },
+     {
+      "id": "c",
+      "v": "Hoeveel btw betaal je voor de shampoo en het sap samen?",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: btw samen",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Een fles shampoo kost €6,05, inclusief 21% btw. Een pak sap kost €3,27, inclusief 9% btw. Hoeveel btw betaal je voor de shampoo en het sap samen? Schrijf de berekening en het antwoord op.",
+        "model": "(6,05 − 5,00) + (3,27 − 3,00) = 1,05 + 0,27 = €1,32",
+        "g": [
+         {
+          "t": "het juiste antwoord: €1,32, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "obtw-3-02-3"
+       }
+      ],
+      "uitw": [
+       "(6,05 − 5,00) + (3,27 − 3,00) = 1,05 + 0,27 = €1,32"
+      ]
+     }
+    ],
+    "ond": "obtw"
+   },
+   {
+    "nr": 8,
+    "titel": "Hoeveel btw?",
+    "tekst": "Een fiets kost in de winkel €786,50, inclusief 21% btw. Een zak chips kost €2,18, inclusief 9% btw.",
+    "p": 4,
+    "delen": [
+     {
+      "id": "a",
+      "v": "Bereken de prijs zonder btw van de fiets.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: fiets",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Een fiets kost in de winkel €786,50, inclusief 21% btw. Een zak chips kost €2,18, inclusief 9% btw. Bereken de prijs zonder btw van de fiets. Schrijf de berekening en het antwoord op.",
+        "model": "(786,50 : 121) × 100 = €650,00",
+        "g": [
+         {
+          "t": "het juiste antwoord: €650,00, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "obtw-3-01-1"
+       }
+      ],
+      "uitw": [
+       "(786,50 : 121) × 100 = €650,00"
+      ]
+     },
+     {
+      "id": "b",
+      "v": "Hoeveel btw zit er in de prijs van de fiets?",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: btw fiets",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Een fiets kost in de winkel €786,50, inclusief 21% btw. Een zak chips kost €2,18, inclusief 9% btw. Hoeveel btw zit er in de prijs van de fiets? Schrijf de berekening en het antwoord op.",
+        "model": "786,50 − 650 = €136,50",
+        "g": [
+         {
+          "t": "het juiste antwoord: €136,50, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "obtw-3-01-2"
+       }
+      ],
+      "uitw": [
+       "786,50 − 650 = €136,50"
+      ]
+     },
+     {
+      "id": "c",
+      "v": "Hoeveel procent van de consumentenprijs van de fiets is btw? Rond af op één decimaal.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: deel",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Een fiets kost in de winkel €786,50, inclusief 21% btw. Een zak chips kost €2,18, inclusief 9% btw. Hoeveel procent van de consumentenprijs van de fiets is btw? Rond af op één decimaal. Schrijf de berekening en het antwoord op.",
+        "model": "136,50 : 786,50 × 100 = 17,4%",
+        "g": [
+         {
+          "t": "het juiste antwoord: 17,4%, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "obtw-3-01-3"
+       }
+      ],
+      "uitw": [
+       "136,50 : 786,50 × 100 = 17,4%"
+      ]
+     },
+     {
+      "id": "d",
+      "v": "Bereken de prijs zonder btw van de chips.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: chips",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Een fiets kost in de winkel €786,50, inclusief 21% btw. Een zak chips kost €2,18, inclusief 9% btw. Bereken de prijs zonder btw van de chips. Schrijf de berekening en het antwoord op.",
+        "model": "(2,18 : 109) × 100 = €2,00",
+        "g": [
+         {
+          "t": "het juiste antwoord: €2,00, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "obtw-3-01-4"
+       }
+      ],
+      "uitw": [
+       "(2,18 : 109) × 100 = €2,00"
+      ]
+     }
+    ],
+    "ond": "obtw"
+   },
+   {
+    "nr": 9,
+    "titel": "Begroting en miljoenennota",
+    "tekst": "",
+    "p": 2,
+    "delen": [
+     {
+      "id": "",
+      "v": "Elk jaar maakt de regering een rijksbegroting en een miljoenennota. Leg uit wat de rijksbegroting is en over welk jaar die gaat. Leg ook uit wat er in de miljoenennota staat.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 2,
+        "label": "Uitleg",
+        "ph": "Typ hier je antwoord",
+        "model": "De rijksbegroting is een overzicht van de verwachte inkomsten en uitgaven van het Rijk voor het komende jaar. De miljoenennota is de toelichting bij de begroting: daarin legt de regering haar keuzes uit.",
+        "g": [
+         {
+          "t": "rijksbegroting: verwachte inkomsten en uitgaven voor het komende jaar",
+          "p": 1
+         },
+         {
+          "t": "miljoenennota: de regering legt haar keuzes uit",
+          "p": 1
+         }
+        ],
+        "v": "Elk jaar maakt de regering een rijksbegroting en een miljoenennota. Leg uit wat de rijksbegroting is en over welk jaar die gaat. Leg ook uit wat er in de miljoenennota staat.",
+        "h": [],
+        "nr": "obegroot-3-02-1"
+       }
+      ],
+      "uitw": [
+       "De rijksbegroting is een overzicht van de verwachte inkomsten en uitgaven van het Rijk voor het komende jaar. De miljoenennota is de toelichting bij de begroting: daarin legt de regering haar keuzes uit."
+      ]
+     }
+    ],
+    "ond": "obegroot"
+   },
+   {
+    "nr": 10,
+    "titel": "Een goed jaar",
+    "tekst": "",
+    "p": 2,
+    "delen": [
+     {
+      "id": "",
+      "v": "Het gaat goed met de economie: meer mensen hebben werk. Leg uit wat er gebeurt met de inkomsten en met de uitgaven van de overheid. Leg ook uit wat de overheid kan doen als er een begrotingsoverschot is.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 2,
+        "label": "Uitleg",
+        "ph": "Typ hier je antwoord",
+        "model": "Als meer mensen werken, komt er meer belasting binnen: de inkomsten stijgen. Er zijn minder uitkeringen nodig: de uitgaven dalen. Met een begrotingsoverschot kan de overheid de staatsschuld aflossen.",
+        "g": [
+         {
+          "t": "meer belasting binnen en minder uitkeringen nodig",
+          "p": 1
+         },
+         {
+          "t": "bij een overschot: de staatsschuld aflossen",
+          "p": 1
+         }
+        ],
+        "v": "Het gaat goed met de economie: meer mensen hebben werk. Leg uit wat er gebeurt met de inkomsten en met de uitgaven van de overheid. Leg ook uit wat de overheid kan doen als er een begrotingsoverschot is.",
+        "h": [],
+        "nr": "obegroot-3-01-1"
+       }
+      ],
+      "uitw": [
+       "Als meer mensen werken, komt er meer belasting binnen: de inkomsten stijgen. Er zijn minder uitkeringen nodig: de uitgaven dalen. Met een begrotingsoverschot kan de overheid de staatsschuld aflossen."
+      ]
+     }
+    ],
+    "ond": "obegroot"
+   },
+   {
+    "nr": 11,
+    "titel": "De begroting van Noordland",
+    "tekst": "Noordland is een verzonnen land. De overheid verwacht volgend jaar €412 miljard aan inkomsten en €437 miljard aan uitgaven. Aan zorg geeft Noordland €92 miljard uit.",
+    "p": 4,
+    "delen": [
+     {
+      "id": "a",
+      "v": "Bereken het saldo in miljarden euro's. Typ een min-teken bij een tekort.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: saldo",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Noordland is een verzonnen land. De overheid verwacht volgend jaar €412 miljard aan inkomsten en €437 miljard aan uitgaven. Aan zorg geeft Noordland €92 miljard uit. Bereken het saldo in miljarden euro's. Typ een min-teken bij een tekort. Schrijf de berekening en het antwoord op.",
+        "model": "412 − 437 = −€25 miljard: een tekort",
+        "g": [
+         {
+          "t": "het juiste antwoord: -25 miljard euro, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "osaldo-3-01-1"
+       }
+      ],
+      "uitw": [
+       "412 − 437 = −€25 miljard: een tekort"
+      ]
+     },
+     {
+      "id": "b",
+      "v": "Hoeveel procent van de uitgaven gaat naar zorg? Rond af op één decimaal.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: zorg",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Noordland is een verzonnen land. De overheid verwacht volgend jaar €412 miljard aan inkomsten en €437 miljard aan uitgaven. Aan zorg geeft Noordland €92 miljard uit. Hoeveel procent van de uitgaven gaat naar zorg? Rond af op één decimaal. Schrijf de berekening en het antwoord op.",
+        "model": "92 : 437 × 100 = 21,1%",
+        "g": [
+         {
+          "t": "het juiste antwoord: 21,1%, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "osaldo-3-01-2"
+       }
+      ],
+      "uitw": [
+       "92 : 437 × 100 = 21,1%"
+      ]
+     },
+     {
+      "id": "c",
+      "v": "Noordland bezuinigt €9.500 miljoen. Hoeveel miljard euro is dat?",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: bezuiniging",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Noordland is een verzonnen land. De overheid verwacht volgend jaar €412 miljard aan inkomsten en €437 miljard aan uitgaven. Aan zorg geeft Noordland €92 miljard uit. Noordland bezuinigt €9.500 miljoen. Hoeveel miljard euro is dat? Schrijf de berekening en het antwoord op.",
+        "model": "9.500 : 1.000 = €9,5 miljard",
+        "g": [
+         {
+          "t": "het juiste antwoord: 9,50 miljard euro, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "osaldo-3-01-3"
+       }
+      ],
+      "uitw": [
+       "9.500 : 1.000 = €9,5 miljard"
+      ]
+     },
+     {
+      "id": "d",
+      "v": "Wat wordt het saldo na de bezuiniging, als de inkomsten gelijk blijven?",
+      "velden": [
+       {
+        "type": "num",
+        "ans": [
+         -15.5
+        ],
+        "p": 1,
+        "eenh": "miljard euro",
+        "tol": 0.0001,
+        "label": "Nieuw saldo"
+       }
+      ],
+      "uitw": [
+       "uitgaven: 437 − 9,5 = 427,5; saldo: 412 − 427,5 = −€15,5 miljard"
+      ]
+     }
+    ],
+    "ond": "osaldo"
+   },
+   {
+    "nr": 12,
+    "titel": "Twee jaar Westland",
+    "tekst": "Westland is een verzonnen land. In jaar 1 zijn de inkomsten €360 miljard en de uitgaven €372 miljard. In jaar 2 stijgen de inkomsten met €18 miljard en de uitgaven met €4.000 miljoen.",
+    "p": 3,
+    "delen": [
+     {
+      "id": "a",
+      "v": "Bereken het saldo in jaar 1 in miljarden euro's. Typ een min-teken bij een tekort.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: jaar 1",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Westland is een verzonnen land. In jaar 1 zijn de inkomsten €360 miljard en de uitgaven €372 miljard. In jaar 2 stijgen de inkomsten met €18 miljard en de uitgaven met €4.000 miljoen. Bereken het saldo in jaar 1 in miljarden euro's. Typ een min-teken bij een tekort. Schrijf de berekening en het antwoord op.",
+        "model": "360 − 372 = −€12 miljard: een tekort",
+        "g": [
+         {
+          "t": "het juiste antwoord: -12 miljard euro, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "osaldo-3-02-1"
+       }
+      ],
+      "uitw": [
+       "360 − 372 = −€12 miljard: een tekort"
+      ]
+     },
+     {
+      "id": "b",
+      "v": "Bereken het saldo in jaar 2 in miljarden euro's.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: jaar 2",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Westland is een verzonnen land. In jaar 1 zijn de inkomsten €360 miljard en de uitgaven €372 miljard. In jaar 2 stijgen de inkomsten met €18 miljard en de uitgaven met €4.000 miljoen. Bereken het saldo in jaar 2 in miljarden euro's. Schrijf de berekening en het antwoord op.",
+        "model": "inkomsten 360 + 18 = 378; uitgaven 372 + 4 = 376; 378 − 376 = €2 miljard: een overschot",
+        "g": [
+         {
+          "t": "het juiste antwoord: 2 miljard euro, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "osaldo-3-02-2"
+       }
+      ],
+      "uitw": [
+       "inkomsten 360 + 18 = 378; uitgaven 372 + 4 = 376; 378 − 376 = €2 miljard: een overschot"
+      ]
+     },
+     {
+      "id": "c",
+      "v": "Met hoeveel procent stijgen de inkomsten?",
+      "velden": [
+       {
+        "type": "num",
+        "ans": [
+         5.0
+        ],
+        "p": 1,
+        "eenh": "%",
+        "tol": 0.0001,
+        "label": "Stijging"
+       }
+      ],
+      "uitw": [
+       "18 : 360 × 100 = 5%"
+      ]
+     }
+    ],
+    "ond": "osaldo"
+   }
   ]
  },
  "toetsen": {
+  "t2": {
+   "n": 2,
+   "t": "1-ster oefentoets · Basis",
+   "sub": "1 ster · alle onderwerpen van hoofdstuk 6",
+   "ster": 1,
+   "min": 30,
+   "mc": "mc_s1",
+   "open": null,
+   "rek": "rek_s1"
+  },
+  "t3": {
+   "n": 3,
+   "t": "2-ster oefentoets · Toepassen",
+   "sub": "2 sterren · alle onderwerpen van hoofdstuk 6",
+   "ster": 2,
+   "min": 30,
+   "mc": "mc_s2",
+   "open": null,
+   "rek": "rek_s2"
+  },
+  "t4": {
+   "n": 4,
+   "t": "3-ster oefentoets · Uitdaging",
+   "sub": "3 sterren · alle onderwerpen van hoofdstuk 6",
+   "ster": 3,
+   "min": 60,
+   "mc": "mc_s3",
+   "open": null,
+   "rek": "rek_s3"
+  },
   "t1": {
    "n": 1,
    "t": "oefentoets A",
@@ -708,9 +2223,61 @@
  },
  "VERS": [
   {
+   "n": 2,
+   "min": 30,
+   "pts": 32
+  },
+  {
+   "n": 3,
+   "min": 30,
+   "pts": 19
+  },
+  {
+   "n": 4,
+   "min": 60,
+   "pts": 30
+  },
+  {
    "n": 1,
    "min": 45,
    "pts": 47
   }
- ]
+ ],
+ "onderwerpen": {
+  "olagen": {
+   "t": "Gemeente, provincie en Rijk",
+   "par": "6.1",
+   "tip": "De overheid heeft drie lagen. De gemeente regelt zaken in je woonplaats, zoals je identiteitskaart, het vuilnis en een sportveld; de gemeenteraad bestuurt met de burgemeester en de wethouders. De provincie zorgt voor wegen, natuurbeheer en drinkwater, beslist over de uitbreiding van steden en houdt toezicht op de gemeenten. Het Rijk bestuurt het hele land vanuit Den Haag en maakt wetten. De regering: de koning en de ministers. Ambtenaren werken bij de overheid. Infrastructuur: voorzieningen voor vervoer en communicatie."
+  },
+  "osector": {
+   "t": "Collectieve sector en voorzieningen",
+   "par": "6.2",
+   "tip": "Collectieve sector: de overheid en de instellingen van de sociale zekerheid. Particuliere sector: alle burgers en bedrijven; bedrijven proberen winst te maken. Collectieve voorzieningen zijn voor alle burgers; de overheid levert en betaalt ze, zoals wegen en sportvelden."
+  },
+  "ozeker": {
+   "t": "Sociale zekerheid",
+   "par": "6.2",
+   "tip": "Sociale zekerheid: een uitkering als je geen of te weinig inkomen hebt. WW als je werkloos wordt, AOW vanaf 67 jaar. Toeslagen voor een laag inkomen, zoals huurtoeslag en zorgtoeslag. Sociale premies worden ingehouden op je brutoloon; daarmee worden de uitkeringen betaald."
+  },
+  "obelast": {
+   "t": "Belastingen en subsidie",
+   "par": "6.3",
+   "tip": "Belasting: een verplichte bijdrage aan de overheid. Direct: je betaalt rechtstreeks, zoals inkomstenbelasting en vennootschapsbelasting (over de winst van een bv). Indirect: de belasting zit in de prijs, zoals btw en accijns (op alcohol, brandstof en tabak). Loonbelasting houdt je werkgever in. Niet-belastingontvangsten: boetes en winst van overheidsbedrijven. Subsidie: geld van de overheid om gedrag te stimuleren."
+  },
+  "obtw": {
+   "t": "Btw en de consumentenprijs",
+   "par": "6.3",
+   "tip": "Btw: 21% voor de meeste producten, 9% voor onder andere eten en drinken. Btw = (percentage : 100) × prijs zonder btw. Consumentenprijs = prijs zonder btw + btw. Terugrekenen: (consumentenprijs : 121) × 100, of : 109."
+  },
+  "obegroot": {
+   "t": "Rijksbegroting, tekort en staatsschuld",
+   "par": "6.4",
+   "tip": "Rijksbegroting: de verwachte inkomsten en uitgaven van het Rijk voor het komende jaar. Miljoenennota: de uitleg van de keuzes. Tekort: de uitgaven zijn hoger dan de inkomsten; de staatsschuld stijgt. Overschot: de uitgaven zijn lager; de overheid kan schuld aflossen. Bezuinigen: minder uitgeven. Gaat het slecht met de economie, dan komt er minder belasting binnen en zijn er meer uitkeringen nodig."
+  },
+  "osaldo": {
+   "t": "Saldo, miljoenen en miljarden",
+   "par": "6.4",
+   "tip": "Saldo = inkomsten − uitgaven; negatief is een tekort. Een miljard is 1.000 miljoen: miljoenen = miljarden × 1.000. Deel in procenten = (deel : geheel) × 100."
+  }
+ }
 }
