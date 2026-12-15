@@ -89,6 +89,10 @@ Houd leren en oefenen gescheiden. Geen lesstof in de oefenomgeving, geen oefenin
 - Verander nooit een bestaande localStorage-sleutel of deep link. Nieuwe opslag krijgt een nieuwe sleutel.
 - Beelden verkleinen (ongeveer 1200 px breed, dia's 1280 px met JPG-kwaliteit 0,6). Geen mp4 voor de lessite in de repo: films spelen via Google Drive.
 
+## Skills
+
+Besluit van de docent (15 dec 2026): bij alles wat je voor de site bouwt, gebruik je zijn design-skills. Begin met `.claude/skills/lessite-ontwerp/SKILL.md`: daar staat welke skill wanneer (onder andere `frontend-design`, `no-ai-design-slop`, `audit-suite`, `design-skills`, `a11y-enforcer`, `perf-profiler`). Bij strijd tussen een skill en dit bestand gaat dit bestand voor.
+
 ## Vóór elke push
 
 ```bash
