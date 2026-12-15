@@ -1,3 +1,7 @@
+## 2026-12-15 · Skills: de taste-skills van de Mac van de docent erbij
+
+Joost: "als hij al op mijn mac staat, kan je die toch ook gebruiken". Klopt. De map `~/.agents/skills` op zijn Mac is nu gekoppeld (alleen lezen). Vier skills van de taste-skill (MIT) staan nu ook in `.claude/skills/`, zodat elke sessie ze heeft, ook zonder Mac: `design-taste-frontend`, `redesign-existing-projects`, `high-end-visual-design` en `minimalist-ui` (de laatste twee alleen op naam, zoals de maker dat zelf later instelde). De twee skills van Emil Kowalski (`emil-design-eng`, `animate`) hebben geen bekende licentie en blijven op de Mac; sessies lezen ze daar of gebruiken de plugin `audit-suite:emil-design-engineering`. `lessite-ontwerp` en `.claude/skills/README.md` bijgewerkt. Geen wijziging aan de site zelf; de drie checks op 0.
+
 ## 2026-12-15 · Plug-ins van andere ontwikkelaars: axe-test, automatische controles en contrast
 
 Joost vroeg om diep te zoeken naar plug-ins die de site beter maken, ook van andere ontwikkelaars. Twee daarvan zijn meteen ingezet, omdat ze gratis zijn, geen account vragen en niets aan de site toevoegen wat leerlingen laden.
