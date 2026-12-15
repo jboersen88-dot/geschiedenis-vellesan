@@ -64,4 +64,7 @@ rek_a = [
    deel("d", "Leg uit wat solidariteit betekent bij de zorgverzekering.", [open_("7d", "Leg uit wat solidariteit betekent bij de zorgverzekering.", "Solidariteit", "Iedereen betaalt dezelfde premie voor de basisverzekering, ook wie weinig zorg nodig heeft. Gezonde mensen betalen zo mee voor mensen die ziek zijn.", ["iedereen betaalt (dezelfde) premie voor de basisverzekering", "gezonde mensen betalen mee voor zieke mensen"])], "Gezonde mensen betalen mee voor mensen die zorg nodig hebben."),
   ], tekst="Mevrouw Visser betaalt €145,50 premie per maand voor de basisverzekering. Haar eigen risico is €385,00 per jaar."),
 ]
-schrijf(__file__, dict(mc_a=mc_a, rek_a=rek_a), dict(t1=dict(n=1, t="oefentoets A", sub="Hoofdstuk 4", min=60, mc="mc_a", open=None, rek="rek_a")))
+# 15 dec 2026: daarnaast de oefentoetsen van 1, 2 en 3 sterren uit de vragenbank (bron/sterren.json, gemaakt door vragen.py)
+BLOK, TOETSEN = dict(mc_a=mc_a, rek_a=rek_a), dict(t1=dict(n=1, t="oefentoets A", sub="Hoofdstuk 4", min=60, mc="mc_a", open=None, rek="rek_a"))
+OND = sterren(__file__, BLOK, TOETSEN, 'hoofdstuk 4')
+schrijf_met_onderwerpen(__file__, BLOK, TOETSEN, OND, eerst=['t2', 't3', 't4', 't1'])

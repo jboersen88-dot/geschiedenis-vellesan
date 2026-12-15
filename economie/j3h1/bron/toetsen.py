@@ -67,4 +67,7 @@ rek_a = [
   ], tekst="De tabel laat de prijs van een pizza bij dezelfde pizzeria zien. Jaar 1 is het basisjaar.",
   tabel=[["Jaar", "Prijs van een pizza"], ["Jaar 1 (basisjaar)", "€8,00"], ["Jaar 3", "€9,20"], ["Jaar 5", "€9,80"]]),
 ]
-schrijf(__file__, dict(mc_a=mc_a, rek_a=rek_a), dict(t1=dict(n=1, t="oefentoets A", sub="Hoofdstuk 1", min=60, mc="mc_a", open=None, rek="rek_a")))
+# 15 dec 2026: daarnaast de oefentoetsen van 1, 2 en 3 sterren uit de vragenbank (bron/sterren.json, gemaakt door vragen.py)
+BLOK, TOETSEN = dict(mc_a=mc_a, rek_a=rek_a), dict(t1=dict(n=1, t="oefentoets A", sub="Hoofdstuk 1", min=60, mc="mc_a", open=None, rek="rek_a"))
+OND = sterren(__file__, BLOK, TOETSEN, 'hoofdstuk 1')
+schrijf_met_onderwerpen(__file__, BLOK, TOETSEN, OND, eerst=['t2', 't3', 't4', 't1'])

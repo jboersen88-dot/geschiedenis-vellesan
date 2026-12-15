@@ -874,9 +874,2364 @@
      ]
     ]
    }
+  ],
+  "mc_s1": [
+   {
+    "v": "Welke behoefte is secundair?",
+    "o": [
+     "Een warme maaltijd",
+     "Een vakantie naar Spanje",
+     "Een dak boven je hoofd",
+     "Water om te drinken"
+    ],
+    "j": 1,
+    "u": "Een vakantie is luxe: je kunt zonder.",
+    "ond": "bbeh"
+   },
+   {
+    "v": "Je kunt niet alles kopen wat je wilt. Wat moet je dan doen?",
+    "o": [
+     "Je inkomen in natura vragen",
+     "Vrije goederen kopen",
+     "Prioriteiten stellen",
+     "Een indexcijfer berekenen"
+    ],
+    "j": 2,
+    "u": "Je kiest wat je het belangrijkst vindt.",
+    "ond": "bwelv"
+   },
+   {
+    "v": "Wanneer ben je een consument?",
+    "o": [
+     "Als je iets koopt of een dienst inhuurt",
+     "Als je werkt voor een werkgever",
+     "Als je iets maakt en het verkoopt",
+     "Als je reclame maakt voor een merk"
+    ],
+    "j": 0,
+    "u": "Ook als je een taxi neemt, ben je consument.",
+    "ond": "bbeinv"
+   },
+   {
+    "v": "Uit hoeveel P's bestaat de marketingmix?",
+    "o": [
+     "Vier",
+     "Zes",
+     "Vijf",
+     "Drie"
+    ],
+    "j": 1,
+    "u": "Product, prijs, plaats, promotie, personeel en presentatie: zes P's.",
+    "ond": "bmix"
+   },
+   {
+    "v": "Een folder noemt de prijs en de eigenschappen van een stofzuiger. Welke reclame is dat?",
+    "o": [
+     "Informatieve reclame",
+     "Ideële reclame",
+     "Sluikreclame",
+     "Merkreclame"
+    ],
+    "j": 0,
+    "u": "De reclame geeft informatie over het product.",
+    "ond": "brecl"
+   },
+   {
+    "v": "Welke uitgave is een vaste last?",
+    "o": [
+     "Een ijsje in de stad",
+     "De huur van je woning",
+     "Een nieuwe fietsband",
+     "Een cadeau voor oma"
+    ],
+    "j": 1,
+    "u": "De huur komt elke maand terug.",
+    "ond": "buitg"
+   },
+   {
+    "v": "Wat is deflatie?",
+    "o": [
+     "De lonen blijven gelijk",
+     "De prijzen stijgen gemiddeld",
+     "De rente stijgt elk jaar",
+     "De prijzen dalen gemiddeld"
+    ],
+    "j": 3,
+    "u": "Deflatie is het tegenovergestelde van inflatie.",
+    "ond": "bkoop"
+   }
+  ],
+  "rek_s1": [
+   {
+    "nr": 1,
+    "titel": "Schaars of vrij?",
+    "tekst": "",
+    "p": 6,
+    "delen": [
+     {
+      "id": "",
+      "v": "Is het een schaars goed of een vrij goed?",
+      "velden": [
+       {
+        "type": "keuze",
+        "opties": [
+         "Schaars goed",
+         "Vrij goed"
+        ],
+        "j": 1,
+        "p": 1,
+        "label": "Zeewater waarin je zwemt"
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Schaars goed",
+         "Vrij goed"
+        ],
+        "j": 0,
+        "p": 1,
+        "label": "Een ijsje op het strand"
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Schaars goed",
+         "Vrij goed"
+        ],
+        "j": 1,
+        "p": 1,
+        "label": "De wind die je vlieger omhoog houdt"
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Schaars goed",
+         "Vrij goed"
+        ],
+        "j": 0,
+        "p": 1,
+        "label": "Een flesje water uit de supermarkt"
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Schaars goed",
+         "Vrij goed"
+        ],
+        "j": 1,
+        "p": 1,
+        "label": "Het zonlicht op een terras"
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Schaars goed",
+         "Vrij goed"
+        ],
+        "j": 0,
+        "p": 1,
+        "label": "Een zonnebril"
+       }
+      ],
+      "uitw": [
+       "Schaars: er zijn middelen voor opgeofferd om het te maken, dus het heeft een prijs. Vrij: het is er vanzelf."
+      ]
+     }
+    ],
+    "ond": "bschaars"
+   },
+   {
+    "nr": 2,
+    "titel": "Een nieuwe jas",
+    "tekst": "Tessa heeft €240,00 gespaard. Ze geeft 15% daarvan uit aan een nieuwe jas.",
+    "p": 1,
+    "delen": [
+     {
+      "id": "",
+      "v": "Bereken hoeveel euro de jas kost.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: de jas",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Tessa heeft €240,00 gespaard. Ze geeft 15% daarvan uit aan een nieuwe jas. Bereken hoeveel euro de jas kost. Schrijf de berekening en het antwoord op.",
+        "model": "(percentage : 100) × totaal = (15 : 100) × 240 = €36,00",
+        "g": [
+         {
+          "t": "het juiste antwoord: €36,00, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "bproc-1-01-1"
+       }
+      ],
+      "uitw": [
+       "(percentage : 100) × totaal = (15 : 100) × 240 = €36,00"
+      ]
+     }
+    ],
+    "ond": "bproc"
+   },
+   {
+    "nr": 3,
+    "titel": "Filmpjes kijken",
+    "tekst": "In een klas van 25 leerlingen kijken 15 leerlingen elke dag naar filmpjes van influencers.",
+    "p": 1,
+    "delen": [
+     {
+      "id": "",
+      "v": "Bereken hoeveel procent van de klas dat is.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: percentage",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "In een klas van 25 leerlingen kijken 15 leerlingen elke dag naar filmpjes van influencers. Bereken hoeveel procent van de klas dat is. Schrijf de berekening en het antwoord op.",
+        "model": "(deel : geheel) × 100 = (15 : 25) × 100 = 60%",
+        "g": [
+         {
+          "t": "het juiste antwoord: 60,0%, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "bdeel-1-01-1"
+       }
+      ],
+      "uitw": [
+       "(deel : geheel) × 100 = (15 : 25) × 100 = 60%"
+      ]
+     }
+    ],
+    "ond": "bdeel"
+   },
+   {
+    "nr": 4,
+    "titel": "De begroting van Jayden",
+    "tekst": "Jayden krijgt per maand €40,00 zakgeld en verdient €120,00 met zijn bijbaan. Hij geeft per maand €15,00 uit aan zijn telefoon, €50,00 aan kleding en €45,00 aan uitgaan.",
+    "p": 3,
+    "delen": [
+     {
+      "id": "a",
+      "v": "Bereken zijn inkomsten per maand.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: inkomsten",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Jayden krijgt per maand €40,00 zakgeld en verdient €120,00 met zijn bijbaan. Hij geeft per maand €15,00 uit aan zijn telefoon, €50,00 aan kleding en €45,00 aan uitgaan. Bereken zijn inkomsten per maand. Schrijf de berekening en het antwoord op.",
+        "model": "40 + 120 = €160,00",
+        "g": [
+         {
+          "t": "het juiste antwoord: €160,00, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "bbudget-1-06-1"
+       }
+      ],
+      "uitw": [
+       "40 + 120 = €160,00"
+      ]
+     },
+     {
+      "id": "b",
+      "v": "Bereken zijn uitgaven per maand.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: uitgaven",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Jayden krijgt per maand €40,00 zakgeld en verdient €120,00 met zijn bijbaan. Hij geeft per maand €15,00 uit aan zijn telefoon, €50,00 aan kleding en €45,00 aan uitgaan. Bereken zijn uitgaven per maand. Schrijf de berekening en het antwoord op.",
+        "model": "15 + 50 + 45 = €110,00",
+        "g": [
+         {
+          "t": "het juiste antwoord: €110,00, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "bbudget-1-06-2"
+       }
+      ],
+      "uitw": [
+       "15 + 50 + 45 = €110,00"
+      ]
+     },
+     {
+      "id": "c",
+      "v": "Bereken hoeveel hij per maand overhoudt.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: over",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Jayden krijgt per maand €40,00 zakgeld en verdient €120,00 met zijn bijbaan. Hij geeft per maand €15,00 uit aan zijn telefoon, €50,00 aan kleding en €45,00 aan uitgaan. Bereken hoeveel hij per maand overhoudt. Schrijf de berekening en het antwoord op.",
+        "model": "inkomsten − uitgaven = 160 − 110 = €50,00",
+        "g": [
+         {
+          "t": "het juiste antwoord: €50,00, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "bbudget-1-06-3"
+       }
+      ],
+      "uitw": [
+       "inkomsten − uitgaven = 160 − 110 = €50,00"
+      ]
+     }
+    ],
+    "ond": "bbudget"
+   },
+   {
+    "nr": 5,
+    "titel": "Welk inkomen?",
+    "tekst": "",
+    "p": 6,
+    "delen": [
+     {
+      "id": "",
+      "v": "Kies bij elk inkomen de juiste soort.",
+      "velden": [
+       {
+        "type": "keuze",
+        "opties": [
+         "Inkomen uit arbeid",
+         "Inkomen uit bezit",
+         "Overdrachtsinkomen"
+        ],
+        "j": 0,
+        "p": 1,
+        "label": "Het loon van een vakkenvuller"
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Inkomen uit arbeid",
+         "Inkomen uit bezit",
+         "Overdrachtsinkomen"
+        ],
+        "j": 1,
+        "p": 1,
+        "label": "Rente op je spaarrekening"
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Inkomen uit arbeid",
+         "Inkomen uit bezit",
+         "Overdrachtsinkomen"
+        ],
+        "j": 2,
+        "p": 1,
+        "label": "Kleedgeld van je ouders"
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Inkomen uit arbeid",
+         "Inkomen uit bezit",
+         "Overdrachtsinkomen"
+        ],
+        "j": 0,
+        "p": 1,
+        "label": "De winst van de eigenaar van een fietsenwinkel"
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Inkomen uit arbeid",
+         "Inkomen uit bezit",
+         "Overdrachtsinkomen"
+        ],
+        "j": 1,
+        "p": 1,
+        "label": "Dividend op aandelen"
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Inkomen uit arbeid",
+         "Inkomen uit bezit",
+         "Overdrachtsinkomen"
+        ],
+        "j": 2,
+        "p": 1,
+        "label": "Bijstand van de gemeente"
+       }
+      ],
+      "uitw": [
+       "Arbeid: een beloning voor werk. Bezit: omdat je iets bezit. Overdracht: zonder tegenprestatie."
+      ]
+     }
+    ],
+    "ond": "binkomen"
+   },
+   {
+    "nr": 6,
+    "titel": "De krantenwijk",
+    "tekst": "Daan verdient €36,00 per week met zijn krantenwijk.",
+    "p": 1,
+    "delen": [
+     {
+      "id": "",
+      "v": "Bereken hoeveel Daan per maand verdient.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: per maand",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Daan verdient €36,00 per week met zijn krantenwijk. Bereken hoeveel Daan per maand verdient. Schrijf de berekening en het antwoord op.",
+        "model": "(weekbedrag × 52) : 12 = (36 × 52) : 12 = €156,00",
+        "g": [
+         {
+          "t": "het juiste antwoord: €156,00, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "bmaand-1-02-1"
+       }
+      ],
+      "uitw": [
+       "(weekbedrag × 52) : 12 = (36 × 52) : 12 = €156,00"
+      ]
+     }
+    ],
+    "ond": "bmaand"
+   },
+   {
+    "nr": 7,
+    "titel": "Een zak chips",
+    "tekst": "Een zak chips kostte in het basisjaar €1,60. Nu kost hij €1,84.",
+    "p": 2,
+    "delen": [
+     {
+      "id": "a",
+      "v": "Bereken het indexcijfer van nu.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: indexcijfer",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Een zak chips kostte in het basisjaar €1,60. Nu kost hij €1,84. Bereken het indexcijfer van nu. Schrijf de berekening en het antwoord op.",
+        "model": "(nieuw getal : getal basisjaar) × 100 = (1,84 : 1,60) × 100 = 115",
+        "g": [
+         {
+          "t": "het juiste antwoord: 115, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "bindex-1-03-1"
+       }
+      ],
+      "uitw": [
+       "(nieuw getal : getal basisjaar) × 100 = (1,84 : 1,60) × 100 = 115"
+      ]
+     },
+     {
+      "id": "b",
+      "v": "Met hoeveel procent is de prijs gestegen sinds het basisjaar?",
+      "velden": [
+       {
+        "type": "num",
+        "ans": [
+         15.0
+        ],
+        "p": 1,
+        "eenh": "%",
+        "tol": 0.05,
+        "label": "Stijging"
+       }
+      ],
+      "uitw": [
+       "115 − 100 = 15%"
+      ]
+     }
+    ],
+    "ond": "bindex"
+   },
+   {
+    "nr": 8,
+    "titel": "Meer zakgeld",
+    "tekst": "Je zakgeld gaat van €20,00 naar €25,00 per maand.",
+    "p": 1,
+    "delen": [
+     {
+      "id": "",
+      "v": "Bereken met hoeveel procent je zakgeld stijgt.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: stijging",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Je zakgeld gaat van €20,00 naar €25,00 per maand. Bereken met hoeveel procent je zakgeld stijgt. Schrijf de berekening en het antwoord op.",
+        "model": "(nieuw − oud) : oud × 100 = (25 − 20) : 20 × 100 = 25%",
+        "g": [
+         {
+          "t": "het juiste antwoord: 25,0%, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "bpct-1-02-1"
+       }
+      ],
+      "uitw": [
+       "(nieuw − oud) : oud × 100 = (25 − 20) : 20 × 100 = 25%"
+      ]
+     }
+    ],
+    "ond": "bpct"
+   }
+  ],
+  "mc_s2": [
+   {
+    "v": "Waarom is brood een schaars goed?",
+    "o": [
+     "Er is in Nederland te weinig brood",
+     "Brood is maar kort houdbaar",
+     "Brood is duurder dan andere producten",
+     "Er zijn middelen nodig om het te maken"
+    ],
+    "j": 3,
+    "u": "Er is grond, werk en een oven voor nodig. Brood is er niet vanzelf.",
+    "ond": "bschaars"
+   },
+   {
+    "v": "Femke wil een nieuwe telefoon, een festivalkaartje en schoenen. Ze heeft maar geld voor één ding. Wat doet ze als ze prioriteiten stelt?",
+    "o": [
+     "Ze koopt gewoon het goedkoopste product",
+     "Ze kiest wat ze het belangrijkst vindt",
+     "Ze leent geld om alle drie te kopen",
+     "Ze wacht tot alles in de uitverkoop is"
+    ],
+    "j": 1,
+    "u": "Prioriteiten stellen: kiezen wat je het belangrijkst vindt, omdat je niet alles kunt hebben.",
+    "ond": "bwelv"
+   },
+   {
+    "v": "Een winkel richt de etalage strak in met weinig producten. Welke P is dat?",
+    "o": [
+     "Prijs",
+     "Promotie",
+     "Personeel",
+     "Presentatie"
+    ],
+    "j": 3,
+    "u": "Presentatie: hoe de winkel eruitziet.",
+    "ond": "bmix"
+   },
+   {
+    "v": "Jesse mag de auto van zijn werkgever ook privé gebruiken. Wat is dit?",
+    "o": [
+     "Overdrachtsinkomen",
+     "Inkomen uit bezit",
+     "Een vaste last",
+     "Inkomen in natura"
+    ],
+    "j": 3,
+    "u": "Een beloning in goederen of diensten.",
+    "ond": "binkomen"
+   }
+  ],
+  "rek_s2": [
+   {
+    "nr": 1,
+    "titel": "Goed of fout?",
+    "tekst": "",
+    "p": 4,
+    "delen": [
+     {
+      "id": "",
+      "v": "Goed of fout?",
+      "velden": [
+       {
+        "type": "keuze",
+        "opties": [
+         "Goed",
+         "Fout"
+        ],
+        "j": 0,
+        "p": 1,
+        "label": "Eten en drinken zijn primaire behoeften."
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Goed",
+         "Fout"
+        ],
+        "j": 1,
+        "p": 1,
+        "label": "Een vakantie is een primaire behoefte."
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Goed",
+         "Fout"
+        ],
+        "j": 0,
+        "p": 1,
+        "label": "Iemand van 14 heeft vaak andere behoeften dan iemand van 70."
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Goed",
+         "Fout"
+        ],
+        "j": 1,
+        "p": 1,
+        "label": "E-commerce is betalen met contant geld in een winkel."
+       }
+      ],
+      "uitw": [
+       "Een vakantie maakt het leven leuker: een secundaire behoefte.",
+       "E-commerce is kopen en verkopen via internet."
+      ]
+     }
+    ],
+    "ond": "bbeh"
+   },
+   {
+    "nr": 2,
+    "titel": "Een nieuwe fiets",
+    "tekst": "Een fiets kost €549,00. In de uitverkoop krijg je 20% korting.",
+    "p": 3,
+    "delen": [
+     {
+      "id": "a",
+      "v": "Bereken hoeveel euro korting je krijgt.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: korting",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Een fiets kost €549,00. In de uitverkoop krijg je 20% korting. Bereken hoeveel euro korting je krijgt. Schrijf de berekening en het antwoord op.",
+        "model": "(20 : 100) × 549 = €109,80",
+        "g": [
+         {
+          "t": "het juiste antwoord: €109,80, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "bproc-2-01-1"
+       }
+      ],
+      "uitw": [
+       "(20 : 100) × 549 = €109,80"
+      ]
+     },
+     {
+      "id": "b",
+      "v": "Bereken de prijs na de korting.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: nieuwe prijs",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Een fiets kost €549,00. In de uitverkoop krijg je 20% korting. Bereken de prijs na de korting. Schrijf de berekening en het antwoord op.",
+        "model": "549 − 109,80 = €439,20",
+        "g": [
+         {
+          "t": "het juiste antwoord: €439,20, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "bproc-2-01-2"
+       }
+      ],
+      "uitw": [
+       "549 − 109,80 = €439,20"
+      ]
+     },
+     {
+      "id": "c",
+      "v": "Bij het afrekenen koop je er een slot bij van €19,95. Bereken wat je in totaal betaalt.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: totaal",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Een fiets kost €549,00. In de uitverkoop krijg je 20% korting. Bij het afrekenen koop je er een slot bij van €19,95. Bereken wat je in totaal betaalt. Schrijf de berekening en het antwoord op.",
+        "model": "439,20 + 19,95 = €459,15",
+        "g": [
+         {
+          "t": "het juiste antwoord: €459,15, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "bproc-2-01-3"
+       }
+      ],
+      "uitw": [
+       "439,20 + 19,95 = €459,15"
+      ]
+     }
+    ],
+    "ond": "bproc"
+   },
+   {
+    "nr": 3,
+    "titel": "Goed of fout?",
+    "tekst": "",
+    "p": 4,
+    "delen": [
+     {
+      "id": "",
+      "v": "Goed of fout?",
+      "velden": [
+       {
+        "type": "keuze",
+        "opties": [
+         "Goed",
+         "Fout"
+        ],
+        "j": 0,
+        "p": 1,
+        "label": "Een consument is iemand die goederen koopt of diensten inhuurt."
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Goed",
+         "Fout"
+        ],
+        "j": 0,
+        "p": 1,
+        "label": "Als je een taxi neemt, ben je ook een consument."
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Goed",
+         "Fout"
+        ],
+        "j": 1,
+        "p": 1,
+        "label": "Bij sociale beïnvloeding wil een bedrijf winst maken."
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Goed",
+         "Fout"
+        ],
+        "j": 0,
+        "p": 1,
+        "label": "Je koopgedrag is alles wat je koopt, bij elkaar."
+       }
+      ],
+      "uitw": [
+       "Bij sociale beïnvloeding laat je je leiden door mensen om je heen, niet door een bedrijf."
+      ]
+     }
+    ],
+    "ond": "bbeinv"
+   },
+   {
+    "nr": 4,
+    "titel": "Welke reclame?",
+    "tekst": "",
+    "p": 6,
+    "delen": [
+     {
+      "id": "",
+      "v": "Welke soort reclame is het?",
+      "velden": [
+       {
+        "type": "keuze",
+        "opties": [
+         "Informatieve reclame",
+         "Merkreclame",
+         "Ideële reclame"
+        ],
+        "j": 0,
+        "p": 1,
+        "label": "Een advertentie met de prijs, het geheugen en de camera van een nieuwe telefoon"
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Informatieve reclame",
+         "Merkreclame",
+         "Ideële reclame"
+        ],
+        "j": 1,
+        "p": 1,
+        "label": "Een filmpje van een frisdrankmerk met vooral muziek, zon en het logo"
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Informatieve reclame",
+         "Merkreclame",
+         "Ideële reclame"
+        ],
+        "j": 2,
+        "p": 1,
+        "label": "Een campagne om minder eten weg te gooien"
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Informatieve reclame",
+         "Merkreclame",
+         "Ideële reclame"
+        ],
+        "j": 0,
+        "p": 1,
+        "label": "Een folder van een bouwmarkt met de prijzen van verf"
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Informatieve reclame",
+         "Merkreclame",
+         "Ideële reclame"
+        ],
+        "j": 1,
+        "p": 1,
+        "label": "Een groot bord langs de snelweg met alleen de naam van een automerk"
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Informatieve reclame",
+         "Merkreclame",
+         "Ideële reclame"
+        ],
+        "j": 2,
+        "p": 1,
+        "label": "Een spotje dat mensen oproept om bloed te geven"
+       }
+      ],
+      "uitw": [
+       "Informatief: wat het product kan en kost. Merkreclame: het merk bekend maken. Ideëel: zonder winstdoel, om gedrag te verbeteren."
+      ]
+     }
+    ],
+    "ond": "brecl"
+   },
+   {
+    "nr": 5,
+    "titel": "Een enquête",
+    "tekst": "Een bedrijf vraagt 400 jongeren waarom ze iets kopen. 140 jongeren kopen iets na reclame op sociale media. 92 jongeren kopen iets na advies van vrienden.",
+    "p": 2,
+    "delen": [
+     {
+      "id": "a",
+      "v": "Bereken hoeveel procent iets koopt na reclame op sociale media.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: sociale media",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Een bedrijf vraagt 400 jongeren waarom ze iets kopen. 140 jongeren kopen iets na reclame op sociale media. 92 jongeren kopen iets na advies van vrienden. Bereken hoeveel procent iets koopt na reclame op sociale media. Schrijf de berekening en het antwoord op.",
+        "model": "(140 : 400) × 100 = 35%",
+        "g": [
+         {
+          "t": "het juiste antwoord: 35,0%, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "bdeel-2-01-1"
+       }
+      ],
+      "uitw": [
+       "(140 : 400) × 100 = 35%"
+      ]
+     },
+     {
+      "id": "b",
+      "v": "Bereken hoeveel procent iets koopt na advies van vrienden.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: vrienden",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Een bedrijf vraagt 400 jongeren waarom ze iets kopen. 140 jongeren kopen iets na reclame op sociale media. 92 jongeren kopen iets na advies van vrienden. Bereken hoeveel procent iets koopt na advies van vrienden. Schrijf de berekening en het antwoord op.",
+        "model": "(92 : 400) × 100 = 23%",
+        "g": [
+         {
+          "t": "het juiste antwoord: 23,0%, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "bdeel-2-01-2"
+       }
+      ],
+      "uitw": [
+       "(92 : 400) × 100 = 23%"
+      ]
+     }
+    ],
+    "ond": "bdeel"
+   },
+   {
+    "nr": 6,
+    "titel": "De begroting van familie Jansen",
+    "tekst": "Dit is de begroting van familie Jansen voor één maand.",
+    "p": 4,
+    "delen": [
+     {
+      "id": "a",
+      "v": "Bereken het totaal van de inkomsten.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: inkomsten",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Dit is de begroting van familie Jansen voor één maand. Bereken het totaal van de inkomsten. Schrijf de berekening en het antwoord op.",
+        "model": "2.650 + 120 = €2.770,00",
+        "g": [
+         {
+          "t": "het juiste antwoord: €2.770,00, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "bbudget-2-04-1"
+       }
+      ],
+      "uitw": [
+       "2.650 + 120 = €2.770,00"
+      ]
+     },
+     {
+      "id": "b",
+      "v": "Bereken het totaal van de uitgaven.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: uitgaven",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Dit is de begroting van familie Jansen voor één maand. Bereken het totaal van de uitgaven. Schrijf de berekening en het antwoord op.",
+        "model": "950 + 180 + 620 + 210 + 540 = €2.500,00",
+        "g": [
+         {
+          "t": "het juiste antwoord: €2.500,00, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "bbudget-2-04-2"
+       }
+      ],
+      "uitw": [
+       "950 + 180 + 620 + 210 + 540 = €2.500,00"
+      ]
+     },
+     {
+      "id": "c",
+      "v": "Bereken hoeveel de familie per maand overhoudt.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: over",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Dit is de begroting van familie Jansen voor één maand. Bereken hoeveel de familie per maand overhoudt. Schrijf de berekening en het antwoord op.",
+        "model": "2.770 − 2.500 = €270,00",
+        "g": [
+         {
+          "t": "het juiste antwoord: €270,00, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "bbudget-2-04-3"
+       }
+      ],
+      "uitw": [
+       "2.770 − 2.500 = €270,00"
+      ]
+     },
+     {
+      "id": "d",
+      "v": "Bereken hoeveel procent van de inkomsten naar de huur gaat. Rond af op één decimaal.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: huur",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Dit is de begroting van familie Jansen voor één maand. Bereken hoeveel procent van de inkomsten naar de huur gaat. Rond af op één decimaal. Schrijf de berekening en het antwoord op.",
+        "model": "(950 : 2.770) × 100 = 34,3%",
+        "g": [
+         {
+          "t": "het juiste antwoord: 34,3%, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "bbudget-2-04-4"
+       }
+      ],
+      "uitw": [
+       "(950 : 2.770) × 100 = 34,3%"
+      ]
+     }
+    ],
+    "ond": "bbudget",
+    "tabel": [
+     [
+      "Inkomsten",
+      "Bedrag",
+      "Uitgaven",
+      "Bedrag"
+     ],
+     [
+      "Loon",
+      "€2.650",
+      "Huur",
+      "€950"
+     ],
+     [
+      "Kinderbijslag",
+      "€120",
+      "Energie",
+      "€180"
+     ],
+     [
+      "",
+      "",
+      "Boodschappen",
+      "€620"
+     ],
+     [
+      "",
+      "",
+      "Verzekeringen",
+      "€210"
+     ],
+     [
+      "",
+      "",
+      "Overige uitgaven",
+      "€540"
+     ]
+    ]
+   },
+   {
+    "nr": 7,
+    "titel": "Goed of fout?",
+    "tekst": "",
+    "p": 4,
+    "delen": [
+     {
+      "id": "",
+      "v": "Goed of fout?",
+      "velden": [
+       {
+        "type": "keuze",
+        "opties": [
+         "Goed",
+         "Fout"
+        ],
+        "j": 0,
+        "p": 1,
+        "label": "Vaste lasten worden vaak automatisch afgeschreven."
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Goed",
+         "Fout"
+        ],
+        "j": 1,
+        "p": 1,
+        "label": "Een vakantie is een dagelijkse uitgave."
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Goed",
+         "Fout"
+        ],
+        "j": 0,
+        "p": 1,
+        "label": "Bij dagelijkse uitgaven kun je deels zelf kiezen hoeveel je uitgeeft."
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Goed",
+         "Fout"
+        ],
+        "j": 1,
+        "p": 1,
+        "label": "Incidentele uitgaven zijn meestal kleine bedragen."
+       }
+      ],
+      "uitw": [
+       "Een vakantie heb je af en toe: een incidentele uitgave.",
+       "Incidentele uitgaven zijn vaak grote bedragen."
+      ]
+     }
+    ],
+    "ond": "buitg"
+   },
+   {
+    "nr": 8,
+    "titel": "Mees rekent om",
+    "tekst": "Mees betaalt €78,00 per maand voor zijn sportabonnement en zijn telefoon samen. Hij verdient €45,00 per week.",
+    "p": 3,
+    "delen": [
+     {
+      "id": "a",
+      "v": "Bereken hoeveel Mees per week kwijt is aan zijn abonnement en telefoon.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: per week",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Mees betaalt €78,00 per maand voor zijn sportabonnement en zijn telefoon samen. Hij verdient €45,00 per week. Bereken hoeveel Mees per week kwijt is aan zijn abonnement en telefoon. Schrijf de berekening en het antwoord op.",
+        "model": "(maandbedrag × 12) : 52 = (78 × 12) : 52 = €18,00",
+        "g": [
+         {
+          "t": "het juiste antwoord: €18,00, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "bmaand-2-02-1"
+       }
+      ],
+      "uitw": [
+       "(maandbedrag × 12) : 52 = (78 × 12) : 52 = €18,00"
+      ]
+     },
+     {
+      "id": "b",
+      "v": "Bereken hoeveel Mees per maand verdient.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: per maand",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Mees betaalt €78,00 per maand voor zijn sportabonnement en zijn telefoon samen. Hij verdient €45,00 per week. Bereken hoeveel Mees per maand verdient. Schrijf de berekening en het antwoord op.",
+        "model": "(45 × 52) : 12 = €195,00",
+        "g": [
+         {
+          "t": "het juiste antwoord: €195,00, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "bmaand-2-02-2"
+       }
+      ],
+      "uitw": [
+       "(45 × 52) : 12 = €195,00"
+      ]
+     },
+     {
+      "id": "c",
+      "v": "Bereken hoeveel Mees per maand overhoudt.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: over",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Mees betaalt €78,00 per maand voor zijn sportabonnement en zijn telefoon samen. Hij verdient €45,00 per week. Bereken hoeveel Mees per maand overhoudt. Schrijf de berekening en het antwoord op.",
+        "model": "195 − 78 = €117,00",
+        "g": [
+         {
+          "t": "het juiste antwoord: €117,00, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "bmaand-2-02-3"
+       }
+      ],
+      "uitw": [
+       "195 − 78 = €117,00"
+      ]
+     }
+    ],
+    "ond": "bmaand"
+   },
+   {
+    "nr": 9,
+    "titel": "Goed of fout?",
+    "tekst": "",
+    "p": 4,
+    "delen": [
+     {
+      "id": "",
+      "v": "Goed of fout?",
+      "velden": [
+       {
+        "type": "keuze",
+        "opties": [
+         "Goed",
+         "Fout"
+        ],
+        "j": 0,
+        "p": 1,
+        "label": "Het prijspeil is de gemiddelde hoogte van alle prijzen."
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Goed",
+         "Fout"
+        ],
+        "j": 0,
+        "p": 1,
+        "label": "Bij deflatie dalen de prijzen gemiddeld."
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Goed",
+         "Fout"
+        ],
+        "j": 1,
+        "p": 1,
+        "label": "Blijft je loon gelijk en stijgen de prijzen, dan stijgt je koopkracht."
+       },
+       {
+        "type": "keuze",
+        "opties": [
+         "Goed",
+         "Fout"
+        ],
+        "j": 1,
+        "p": 1,
+        "label": "Je koopkracht hangt alleen af van je inkomen."
+       }
+      ],
+      "uitw": [
+       "Stijgen de prijzen en blijft je loon gelijk, dan kun je minder kopen: je koopkracht daalt.",
+       "Koopkracht hangt af van je inkomen en van de prijzen."
+      ]
+     }
+    ],
+    "ond": "bkoop"
+   },
+   {
+    "nr": 10,
+    "titel": "Een streamingdienst",
+    "tekst": "Een abonnement op een streamingdienst kostte in het basisjaar €12,00 per maand. Het indexcijfer is nu 112,5.",
+    "p": 2,
+    "delen": [
+     {
+      "id": "a",
+      "v": "Bereken de prijs van nu.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: prijs nu",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Een abonnement op een streamingdienst kostte in het basisjaar €12,00 per maand. Het indexcijfer is nu 112,5. Bereken de prijs van nu. Schrijf de berekening en het antwoord op.",
+        "model": "(indexcijfer : 100) × bedrag basisjaar = (112,5 : 100) × 12 = €13,50",
+        "g": [
+         {
+          "t": "het juiste antwoord: €13,50, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "bindex-2-03-1"
+       }
+      ],
+      "uitw": [
+       "(indexcijfer : 100) × bedrag basisjaar = (112,5 : 100) × 12 = €13,50"
+      ]
+     },
+     {
+      "id": "b",
+      "v": "Een jaar later is het indexcijfer 118. Bereken de prijs dan.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: een jaar later",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Een abonnement op een streamingdienst kostte in het basisjaar €12,00 per maand. Het indexcijfer is nu 112,5. Een jaar later is het indexcijfer 118. Bereken de prijs dan. Schrijf de berekening en het antwoord op.",
+        "model": "(118 : 100) × 12 = €14,16",
+        "g": [
+         {
+          "t": "het juiste antwoord: €14,16, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "bindex-2-03-2"
+       }
+      ],
+      "uitw": [
+       "(118 : 100) × 12 = €14,16"
+      ]
+     }
+    ],
+    "ond": "bindex"
+   },
+   {
+    "nr": 11,
+    "titel": "Duurder en goedkoper",
+    "tekst": "Een spelcomputer kostte €480,00 en kost nu €408,00. Een game kostte €60,00 en kost nu €66,00.",
+    "p": 2,
+    "delen": [
+     {
+      "id": "a",
+      "v": "Bereken de procentuele verandering van de prijs van de spelcomputer. Typ een min-teken bij een daling.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: spelcomputer",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Een spelcomputer kostte €480,00 en kost nu €408,00. Een game kostte €60,00 en kost nu €66,00. Bereken de procentuele verandering van de prijs van de spelcomputer. Typ een min-teken bij een daling. Schrijf de berekening en het antwoord op.",
+        "model": "(408 − 480) : 480 × 100 = −15%",
+        "g": [
+         {
+          "t": "het juiste antwoord: -15,0%, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "bpct-2-01-1"
+       }
+      ],
+      "uitw": [
+       "(408 − 480) : 480 × 100 = −15%"
+      ]
+     },
+     {
+      "id": "b",
+      "v": "Bereken de procentuele verandering van de prijs van de game.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: game",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Een spelcomputer kostte €480,00 en kost nu €408,00. Een game kostte €60,00 en kost nu €66,00. Bereken de procentuele verandering van de prijs van de game. Schrijf de berekening en het antwoord op.",
+        "model": "(66 − 60) : 60 × 100 = 10%",
+        "g": [
+         {
+          "t": "het juiste antwoord: 10,0%, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "bpct-2-01-2"
+       }
+      ],
+      "uitw": [
+       "(66 − 60) : 60 × 100 = 10%"
+      ]
+     }
+    ],
+    "ond": "bpct"
+   }
+  ],
+  "mc_s3": [],
+  "rek_s3": [
+   {
+    "nr": 1,
+    "titel": "Primair en secundair",
+    "tekst": "",
+    "p": 2,
+    "delen": [
+     {
+      "id": "",
+      "v": "Leg uit wat het verschil is tussen een primaire en een secundaire behoefte. Geef bij allebei een voorbeeld.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 2,
+        "label": "Uitleg",
+        "ph": "Typ hier je antwoord",
+        "model": "Een primaire behoefte heb je nodig om te leven, bijvoorbeeld eten, drinken of onderdak. Een secundaire behoefte maakt het leven leuker, bijvoorbeeld een spelcomputer of een vakantie.",
+        "g": [
+         {
+          "t": "primair: nodig om te leven, met een juist voorbeeld",
+          "p": 1
+         },
+         {
+          "t": "secundair: maakt het leven leuker (luxe), met een juist voorbeeld",
+          "p": 1
+         }
+        ],
+        "v": "Leg uit wat het verschil is tussen een primaire en een secundaire behoefte. Geef bij allebei een voorbeeld.",
+        "h": [],
+        "nr": "bbeh-3-01-1"
+       }
+      ],
+      "uitw": [
+       "Een primaire behoefte heb je nodig om te leven, bijvoorbeeld eten, drinken of onderdak. Een secundaire behoefte maakt het leven leuker, bijvoorbeeld een spelcomputer of een vakantie."
+      ]
+     }
+    ],
+    "ond": "bbeh"
+   },
+   {
+    "nr": 2,
+    "titel": "Water uit zee en uit de kraan",
+    "tekst": "",
+    "p": 2,
+    "delen": [
+     {
+      "id": "",
+      "v": "Het water in de zee is een vrij goed. Het water uit de kraan is een schaars goed. Leg uit hoe dat kan.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 2,
+        "label": "Uitleg",
+        "ph": "Typ hier je antwoord",
+        "model": "Zeewater is er vanzelf: er zijn geen middelen voor nodig, dus het is een vrij goed. Kraanwater moet schoongemaakt en via leidingen naar je huis gebracht worden. Daar zijn middelen voor nodig, dus het is schaars en het heeft een prijs.",
+        "g": [
+         {
+          "t": "zeewater is er vanzelf, er zijn geen middelen voor nodig: vrij goed",
+          "p": 1
+         },
+         {
+          "t": "voor kraanwater zijn middelen nodig (schoonmaken, leidingen): schaars, het heeft een prijs",
+          "p": 1
+         }
+        ],
+        "v": "Het water in de zee is een vrij goed. Het water uit de kraan is een schaars goed. Leg uit hoe dat kan.",
+        "h": [],
+        "nr": "bschaars-3-01-1"
+       }
+      ],
+      "uitw": [
+       "Zeewater is er vanzelf: er zijn geen middelen voor nodig, dus het is een vrij goed. Kraanwater moet schoongemaakt en via leidingen naar je huis gebracht worden. Daar zijn middelen voor nodig, dus het is schaars en het heeft een prijs."
+      ]
+     }
+    ],
+    "ond": "bschaars"
+   },
+   {
+    "nr": 3,
+    "titel": "Meer uren werken",
+    "tekst": "",
+    "p": 2,
+    "delen": [
+     {
+      "id": "",
+      "v": "Tim gaat in zijn bijbaan 16 uur per week werken in plaats van 8 uur. Leg uit wat er met zijn welvaart gebeurt en welk middel hij daarvoor inlevert.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 2,
+        "label": "Uitleg",
+        "ph": "Typ hier je antwoord",
+        "model": "Tim verdient meer geld, dus hij kan beter in zijn behoeften voorzien: zijn welvaart stijgt. Hij levert er wel tijd voor in, want tijd is ook een middel: hij heeft minder vrije tijd.",
+        "g": [
+         {
+          "t": "hij verdient meer, dus zijn welvaart stijgt",
+          "p": 1
+         },
+         {
+          "t": "hij levert tijd in (minder vrije tijd); tijd is een middel",
+          "p": 1
+         }
+        ],
+        "v": "Tim gaat in zijn bijbaan 16 uur per week werken in plaats van 8 uur. Leg uit wat er met zijn welvaart gebeurt en welk middel hij daarvoor inlevert.",
+        "h": [],
+        "nr": "bwelv-3-01-1"
+       }
+      ],
+      "uitw": [
+       "Tim verdient meer geld, dus hij kan beter in zijn behoeften voorzien: zijn welvaart stijgt. Hij levert er wel tijd voor in, want tijd is ook een middel: hij heeft minder vrije tijd."
+      ]
+     }
+    ],
+    "ond": "bwelv"
+   },
+   {
+    "nr": 4,
+    "titel": "Twee winkels",
+    "tekst": "Winkel A verkoopt sneakers van €95,00 met 30% korting. Winkel B verkoopt dezelfde sneakers van €80,00 met 15% korting.",
+    "p": 3,
+    "delen": [
+     {
+      "id": "a",
+      "v": "Bereken de prijs na korting in winkel A.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: winkel A",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Winkel A verkoopt sneakers van €95,00 met 30% korting. Winkel B verkoopt dezelfde sneakers van €80,00 met 15% korting. Bereken de prijs na korting in winkel A. Schrijf de berekening en het antwoord op.",
+        "model": "95 − (30 : 100) × 95 = 95 − 28,50 = €66,50",
+        "g": [
+         {
+          "t": "het juiste antwoord: €66,50, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "bproc-3-01-1"
+       }
+      ],
+      "uitw": [
+       "95 − (30 : 100) × 95 = 95 − 28,50 = €66,50"
+      ]
+     },
+     {
+      "id": "b",
+      "v": "Bereken de prijs na korting in winkel B.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: winkel B",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Winkel A verkoopt sneakers van €95,00 met 30% korting. Winkel B verkoopt dezelfde sneakers van €80,00 met 15% korting. Bereken de prijs na korting in winkel B. Schrijf de berekening en het antwoord op.",
+        "model": "80 − (15 : 100) × 80 = 80 − 12 = €68,00",
+        "g": [
+         {
+          "t": "het juiste antwoord: €68,00, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "bproc-3-01-2"
+       }
+      ],
+      "uitw": [
+       "80 − (15 : 100) × 80 = 80 − 12 = €68,00"
+      ]
+     },
+     {
+      "id": "c",
+      "v": "Hoeveel euro ben je goedkoper uit bij de goedkoopste winkel?",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: verschil",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Winkel A verkoopt sneakers van €95,00 met 30% korting. Winkel B verkoopt dezelfde sneakers van €80,00 met 15% korting. Hoeveel euro ben je goedkoper uit bij de goedkoopste winkel? Schrijf de berekening en het antwoord op.",
+        "model": "68,00 − 66,50 = €1,50: winkel A is goedkoper, ook al is de korting in B lager en de oude prijs in A hoger.",
+        "g": [
+         {
+          "t": "het juiste antwoord: €1,50, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "bproc-3-01-3"
+       }
+      ],
+      "uitw": [
+       "68,00 − 66,50 = €1,50: winkel A is goedkoper, ook al is de korting in B lager en de oude prijs in A hoger."
+      ]
+     }
+    ],
+    "ond": "bproc"
+   },
+   {
+    "nr": 5,
+    "titel": "Een nieuwe pet",
+    "tekst": "",
+    "p": 2,
+    "delen": [
+     {
+      "id": "",
+      "v": "Milan koopt een nieuwe pet. Hij zag de pet in een advertentie op Instagram en zijn beste vriend heeft dezelfde pet. Leg uit welke twee soorten beïnvloeding hier een rol spelen.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 2,
+        "label": "Uitleg",
+        "ph": "Typ hier je antwoord",
+        "model": "Commerciële beïnvloeding: de advertentie op Instagram komt van een bedrijf dat de pet wil verkopen. Sociale beïnvloeding: Milan wil dezelfde pet als zijn beste vriend.",
+        "g": [
+         {
+          "t": "commerciële beïnvloeding: de advertentie van een bedrijf dat wil verkopen",
+          "p": 1
+         },
+         {
+          "t": "sociale beïnvloeding: hij wil dezelfde pet als zijn vriend",
+          "p": 1
+         }
+        ],
+        "v": "Milan koopt een nieuwe pet. Hij zag de pet in een advertentie op Instagram en zijn beste vriend heeft dezelfde pet. Leg uit welke twee soorten beïnvloeding hier een rol spelen.",
+        "h": [],
+        "nr": "bbeinv-3-01-1"
+       }
+      ],
+      "uitw": [
+       "Commerciële beïnvloeding: de advertentie op Instagram komt van een bedrijf dat de pet wil verkopen. Sociale beïnvloeding: Milan wil dezelfde pet als zijn beste vriend."
+      ]
+     }
+    ],
+    "ond": "bbeinv"
+   },
+   {
+    "nr": 6,
+    "titel": "Goedkoop of duur",
+    "tekst": "",
+    "p": 2,
+    "delen": [
+     {
+      "id": "",
+      "v": "Een goedkope winkel en een dure kledingboetiek maken andere keuzes in hun marketingmix. Leg bij twee P's uit wat het verschil is.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 2,
+        "label": "Uitleg",
+        "ph": "Typ hier je antwoord",
+        "model": "Prijs: de goedkope winkel kiest lage prijzen, de boetiek hoge prijzen. Presentatie: de goedkope winkel heeft volle schappen, de boetiek een strakke etalage met weinig producten. Ook goed: personeel, de boetiek heeft verkopers die veel van kleding weten.",
+        "g": [
+         {
+          "t": "eerste P juist benoemd met het verschil tussen de twee winkels",
+          "p": 1
+         },
+         {
+          "t": "tweede P juist benoemd met het verschil tussen de twee winkels",
+          "p": 1
+         }
+        ],
+        "v": "Een goedkope winkel en een dure kledingboetiek maken andere keuzes in hun marketingmix. Leg bij twee P's uit wat het verschil is.",
+        "h": [],
+        "nr": "bmix-3-01-1"
+       }
+      ],
+      "uitw": [
+       "Prijs: de goedkope winkel kiest lage prijzen, de boetiek hoge prijzen. Presentatie: de goedkope winkel heeft volle schappen, de boetiek een strakke etalage met weinig producten. Ook goed: personeel, de boetiek heeft verkopers die veel van kleding weten."
+      ]
+     }
+    ],
+    "ond": "bmix"
+   },
+   {
+    "nr": 7,
+    "titel": "Waarom is het A-merk duurder?",
+    "tekst": "",
+    "p": 2,
+    "delen": [
+     {
+      "id": "",
+      "v": "Een supermarkt verkoopt een A-merk cola en een huismerk cola. Leg uit waarom het A-merk duurder is.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 2,
+        "label": "Uitleg",
+        "ph": "Typ hier je antwoord",
+        "model": "Voor een A-merk wordt veel reclame gemaakt. Die reclame kost geld en dat zit in de prijs. Het merk is ook bekend, dus mensen willen er meer voor betalen. Voor het huismerk maakt de winkel weinig reclame.",
+        "g": [
+         {
+          "t": "voor een A-merk wordt veel reclame gemaakt; die kosten zitten in de prijs",
+          "p": 1
+         },
+         {
+          "t": "het merk is bekend, dus mensen betalen er meer voor",
+          "p": 1
+         }
+        ],
+        "v": "Een supermarkt verkoopt een A-merk cola en een huismerk cola. Leg uit waarom het A-merk duurder is.",
+        "h": [],
+        "nr": "brecl-3-01-1"
+       }
+      ],
+      "uitw": [
+       "Voor een A-merk wordt veel reclame gemaakt. Die reclame kost geld en dat zit in de prijs. Het merk is ook bekend, dus mensen willen er meer voor betalen. Voor het huismerk maakt de winkel weinig reclame."
+      ]
+     }
+    ],
+    "ond": "brecl"
+   },
+   {
+    "nr": 8,
+    "titel": "Het promotiebudget",
+    "tekst": "Een kledingmerk geeft dit jaar €80.000 uit aan promotie. De tabel laat zien waaraan.",
+    "p": 3,
+    "delen": [
+     {
+      "id": "a",
+      "v": "Bereken hoeveel procent van het budget naar sociale media gaat.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: sociale media",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Een kledingmerk geeft dit jaar €80.000 uit aan promotie. De tabel laat zien waaraan. Bereken hoeveel procent van het budget naar sociale media gaat. Schrijf de berekening en het antwoord op.",
+        "model": "(36.000 : 80.000) × 100 = 45%",
+        "g": [
+         {
+          "t": "het juiste antwoord: 45,0%, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "bdeel-3-01-1"
+       }
+      ],
+      "uitw": [
+       "(36.000 : 80.000) × 100 = 45%"
+      ]
+     },
+     {
+      "id": "b",
+      "v": "Bereken hoeveel procent van het budget naar tv gaat.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: tv",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Een kledingmerk geeft dit jaar €80.000 uit aan promotie. De tabel laat zien waaraan. Bereken hoeveel procent van het budget naar tv gaat. Schrijf de berekening en het antwoord op.",
+        "model": "(24.000 : 80.000) × 100 = 30%",
+        "g": [
+         {
+          "t": "het juiste antwoord: 30,0%, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "bdeel-3-01-2"
+       }
+      ],
+      "uitw": [
+       "(24.000 : 80.000) × 100 = 30%"
+      ]
+     },
+     {
+      "id": "c",
+      "v": "Volgend jaar gaat €6.000 van tv naar sociale media. Het totaal blijft gelijk. Bereken het nieuwe percentage voor sociale media.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: sociale media volgend jaar",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Een kledingmerk geeft dit jaar €80.000 uit aan promotie. De tabel laat zien waaraan. Volgend jaar gaat €6.000 van tv naar sociale media. Het totaal blijft gelijk. Bereken het nieuwe percentage voor sociale media. Schrijf de berekening en het antwoord op.",
+        "model": "36.000 + 6.000 = 42.000. (42.000 : 80.000) × 100 = 52,5%",
+        "g": [
+         {
+          "t": "het juiste antwoord: 52,5%, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "bdeel-3-01-3"
+       }
+      ],
+      "uitw": [
+       "36.000 + 6.000 = 42.000. (42.000 : 80.000) × 100 = 52,5%"
+      ]
+     }
+    ],
+    "ond": "bdeel",
+    "tabel": [
+     [
+      "Promotie",
+      "Bedrag"
+     ],
+     [
+      "Sociale media",
+      "€36.000"
+     ],
+     [
+      "Tv",
+      "€24.000"
+     ],
+     [
+      "Folders",
+      "€10.000"
+     ],
+     [
+      "Sponsoring",
+      "€10.000"
+     ],
+     [
+      "Totaal",
+      "€80.000"
+     ]
+    ]
+   },
+   {
+    "nr": 9,
+    "titel": "Luuk komt tekort",
+    "tekst": "Luuk heeft €180,00 inkomsten per maand. Zijn uitgaven zijn €205,00 per maand. Daarvan gaat €60,00 naar uitgaan.",
+    "p": 3,
+    "delen": [
+     {
+      "id": "a",
+      "v": "Bereken hoeveel Luuk per maand te veel uitgeeft.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: te veel",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Luuk heeft €180,00 inkomsten per maand. Zijn uitgaven zijn €205,00 per maand. Daarvan gaat €60,00 naar uitgaan. Bereken hoeveel Luuk per maand te veel uitgeeft. Schrijf de berekening en het antwoord op.",
+        "model": "205 − 180 = €25,00",
+        "g": [
+         {
+          "t": "het juiste antwoord: €25,00, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "bbudget-3-01-1"
+       }
+      ],
+      "uitw": [
+       "205 − 180 = €25,00"
+      ]
+     },
+     {
+      "id": "b",
+      "v": "Luuk wil elke maand €15,00 overhouden. Bereken hoeveel euro hij per maand minder moet uitgeven.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: minder uitgeven",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Luuk heeft €180,00 inkomsten per maand. Zijn uitgaven zijn €205,00 per maand. Daarvan gaat €60,00 naar uitgaan. Luuk wil elke maand €15,00 overhouden. Bereken hoeveel euro hij per maand minder moet uitgeven. Schrijf de berekening en het antwoord op.",
+        "model": "25 + 15 = €40,00",
+        "g": [
+         {
+          "t": "het juiste antwoord: €40,00, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "bbudget-3-01-2"
+       }
+      ],
+      "uitw": [
+       "25 + 15 = €40,00"
+      ]
+     },
+     {
+      "id": "c",
+      "v": "Hij bespaart dat bedrag helemaal op uitgaan. Bereken hoeveel procent van zijn uitgaven aan uitgaan hij schrapt. Rond af op één decimaal.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: minder uitgaan",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Luuk heeft €180,00 inkomsten per maand. Zijn uitgaven zijn €205,00 per maand. Daarvan gaat €60,00 naar uitgaan. Hij bespaart dat bedrag helemaal op uitgaan. Bereken hoeveel procent van zijn uitgaven aan uitgaan hij schrapt. Rond af op één decimaal. Schrijf de berekening en het antwoord op.",
+        "model": "(40 : 60) × 100 = 66,7%",
+        "g": [
+         {
+          "t": "het juiste antwoord: 66,7%, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "bbudget-3-01-3"
+       }
+      ],
+      "uitw": [
+       "(40 : 60) × 100 = 66,7%"
+      ]
+     }
+    ],
+    "ond": "bbudget"
+   },
+   {
+    "nr": 10,
+    "titel": "Drie soorten inkomen",
+    "tekst": "",
+    "p": 3,
+    "delen": [
+     {
+      "id": "",
+      "v": "Mevrouw Bakker werkt als verpleegkundige, verhuurt een kamer aan een student en krijgt kinderbijslag. Leg uit welke drie soorten inkomen zij heeft.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 3,
+        "label": "Uitleg",
+        "ph": "Typ hier je antwoord",
+        "model": "Haar loon als verpleegkundige is inkomen uit arbeid: een beloning voor werk. De huur van de kamer is inkomen uit bezit: ze krijgt het omdat ze de kamer bezit. De kinderbijslag is een overdrachtsinkomen: ze levert er geen tegenprestatie voor.",
+        "g": [
+         {
+          "t": "loon: inkomen uit arbeid",
+          "p": 1
+         },
+         {
+          "t": "huur van de kamer: inkomen uit bezit",
+          "p": 1
+         },
+         {
+          "t": "kinderbijslag: overdrachtsinkomen, zonder tegenprestatie",
+          "p": 1
+         }
+        ],
+        "v": "Mevrouw Bakker werkt als verpleegkundige, verhuurt een kamer aan een student en krijgt kinderbijslag. Leg uit welke drie soorten inkomen zij heeft.",
+        "h": [],
+        "nr": "binkomen-3-01-1"
+       }
+      ],
+      "uitw": [
+       "Haar loon als verpleegkundige is inkomen uit arbeid: een beloning voor werk. De huur van de kamer is inkomen uit bezit: ze krijgt het omdat ze de kamer bezit. De kinderbijslag is een overdrachtsinkomen: ze levert er geen tegenprestatie voor."
+      ]
+     }
+    ],
+    "ond": "binkomen"
+   },
+   {
+    "nr": 11,
+    "titel": "Bezuinigen",
+    "tekst": "",
+    "p": 2,
+    "delen": [
+     {
+      "id": "",
+      "v": "Familie Öztürk moet €100 per maand minder uitgeven. Leg uit waarom ze op korte termijn beter kunnen besparen op dagelijkse uitgaven dan op vaste lasten. Geef een voorbeeld.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 2,
+        "label": "Uitleg",
+        "ph": "Typ hier je antwoord",
+        "model": "Vaste lasten, zoals de huur of een abonnement, liggen vast en kun je op korte termijn moeilijk veranderen. Bij dagelijkse uitgaven kies je deels zelf, bijvoorbeeld goedkopere boodschappen kopen.",
+        "g": [
+         {
+          "t": "vaste lasten liggen vast, daar heb je op korte termijn weinig invloed op",
+          "p": 1
+         },
+         {
+          "t": "bij dagelijkse uitgaven kies je zelf, met een juist voorbeeld",
+          "p": 1
+         }
+        ],
+        "v": "Familie Öztürk moet €100 per maand minder uitgeven. Leg uit waarom ze op korte termijn beter kunnen besparen op dagelijkse uitgaven dan op vaste lasten. Geef een voorbeeld.",
+        "h": [],
+        "nr": "buitg-3-01-1"
+       }
+      ],
+      "uitw": [
+       "Vaste lasten, zoals de huur of een abonnement, liggen vast en kun je op korte termijn moeilijk veranderen. Bij dagelijkse uitgaven kies je deels zelf, bijvoorbeeld goedkopere boodschappen kopen."
+      ]
+     }
+    ],
+    "ond": "buitg"
+   },
+   {
+    "nr": 12,
+    "titel": "Sparen voor een rijbewijs",
+    "tekst": "Ilse wil over anderhalf jaar haar rijbewijs halen. Dat kost €2.400,00. Ze heeft al €600,00 gespaard. Ze verdient €55,00 per week.",
+    "p": 3,
+    "delen": [
+     {
+      "id": "a",
+      "v": "Bereken hoeveel Ilse per maand moet reserveren.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: reserveren",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Ilse wil over anderhalf jaar haar rijbewijs halen. Dat kost €2.400,00. Ze heeft al €600,00 gespaard. Ze verdient €55,00 per week. Bereken hoeveel Ilse per maand moet reserveren. Schrijf de berekening en het antwoord op.",
+        "model": "anderhalf jaar = 18 maanden. (2.400 − 600) : 18 = €100,00",
+        "g": [
+         {
+          "t": "het juiste antwoord: €100,00, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "bmaand-3-01-1"
+       }
+      ],
+      "uitw": [
+       "anderhalf jaar = 18 maanden. (2.400 − 600) : 18 = €100,00"
+      ]
+     },
+     {
+      "id": "b",
+      "v": "Bereken hoeveel Ilse per maand verdient.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: per maand",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Ilse wil over anderhalf jaar haar rijbewijs halen. Dat kost €2.400,00. Ze heeft al €600,00 gespaard. Ze verdient €55,00 per week. Bereken hoeveel Ilse per maand verdient. Schrijf de berekening en het antwoord op.",
+        "model": "(55 × 52) : 12 = €238,33",
+        "g": [
+         {
+          "t": "het juiste antwoord: €238,33, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "bmaand-3-01-2"
+       }
+      ],
+      "uitw": [
+       "(55 × 52) : 12 = €238,33"
+      ]
+     },
+     {
+      "id": "c",
+      "v": "Bereken hoeveel procent van haar maandloon ze reserveert. Rond af op één decimaal.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: percentage",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Ilse wil over anderhalf jaar haar rijbewijs halen. Dat kost €2.400,00. Ze heeft al €600,00 gespaard. Ze verdient €55,00 per week. Bereken hoeveel procent van haar maandloon ze reserveert. Rond af op één decimaal. Schrijf de berekening en het antwoord op.",
+        "model": "(100 : 238,33) × 100 = 42,0%",
+        "g": [
+         {
+          "t": "het juiste antwoord: 42,0%, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "bmaand-3-01-3"
+       }
+      ],
+      "uitw": [
+       "(100 : 238,33) × 100 = 42,0%"
+      ]
+     }
+    ],
+    "ond": "bmaand"
+   },
+   {
+    "nr": 13,
+    "titel": "Dalende prijzen",
+    "tekst": "",
+    "p": 2,
+    "delen": [
+     {
+      "id": "",
+      "v": "Leg uit wat er bij deflatie gebeurt met de koopkracht van iemand van wie het loon gelijk blijft.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 2,
+        "label": "Uitleg",
+        "ph": "Typ hier je antwoord",
+        "model": "Bij deflatie dalen de prijzen gemiddeld. Met hetzelfde loon kun je dan meer kopen, dus de koopkracht stijgt.",
+        "g": [
+         {
+          "t": "deflatie: de prijzen dalen gemiddeld",
+          "p": 1
+         },
+         {
+          "t": "met hetzelfde loon kun je meer kopen: de koopkracht stijgt",
+          "p": 1
+         }
+        ],
+        "v": "Leg uit wat er bij deflatie gebeurt met de koopkracht van iemand van wie het loon gelijk blijft.",
+        "h": [],
+        "nr": "bkoop-3-02-1"
+       }
+      ],
+      "uitw": [
+       "Bij deflatie dalen de prijzen gemiddeld. Met hetzelfde loon kun je dan meer kopen, dus de koopkracht stijgt."
+      ]
+     }
+    ],
+    "ond": "bkoop"
+   },
+   {
+    "nr": 14,
+    "titel": "Het broodje in de kantine",
+    "tekst": "De tabel laat de prijs van een broodje in de schoolkantine zien. 2020 is het basisjaar.",
+    "p": 3,
+    "delen": [
+     {
+      "id": "a",
+      "v": "Bereken het indexcijfer van 2022.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: indexcijfer 2022",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "De tabel laat de prijs van een broodje in de schoolkantine zien. 2020 is het basisjaar. Bereken het indexcijfer van 2022. Schrijf de berekening en het antwoord op.",
+        "model": "(2,80 : 2,50) × 100 = 112",
+        "g": [
+         {
+          "t": "het juiste antwoord: 112, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "bindex-3-01-1"
+       }
+      ],
+      "uitw": [
+       "(2,80 : 2,50) × 100 = 112"
+      ]
+     },
+     {
+      "id": "b",
+      "v": "Bereken het indexcijfer van 2024.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: indexcijfer 2024",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "De tabel laat de prijs van een broodje in de schoolkantine zien. 2020 is het basisjaar. Bereken het indexcijfer van 2024. Schrijf de berekening en het antwoord op.",
+        "model": "(3,10 : 2,50) × 100 = 124",
+        "g": [
+         {
+          "t": "het juiste antwoord: 124, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "bindex-3-01-2"
+       }
+      ],
+      "uitw": [
+       "(3,10 : 2,50) × 100 = 124"
+      ]
+     },
+     {
+      "id": "c",
+      "v": "Bereken met hoeveel procent de prijs steeg van 2022 naar 2024. Rond af op één decimaal.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: 2022 naar 2024",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "De tabel laat de prijs van een broodje in de schoolkantine zien. 2020 is het basisjaar. Bereken met hoeveel procent de prijs steeg van 2022 naar 2024. Rond af op één decimaal. Schrijf de berekening en het antwoord op.",
+        "model": "(3,10 − 2,80) : 2,80 × 100 = 10,7%. Dus niet 124 − 112 = 12%.",
+        "g": [
+         {
+          "t": "het juiste antwoord: 10,7%, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "bindex-3-01-3"
+       }
+      ],
+      "uitw": [
+       "(3,10 − 2,80) : 2,80 × 100 = 10,7%. Dus niet 124 − 112 = 12%."
+      ]
+     }
+    ],
+    "ond": "bindex",
+    "tabel": [
+     [
+      "Jaar",
+      "Prijs van een broodje"
+     ],
+     [
+      "2020 (basisjaar)",
+      "€2,50"
+     ],
+     [
+      "2022",
+      "€2,80"
+     ],
+     [
+      "2024",
+      "€3,10"
+     ]
+    ]
+   },
+   {
+    "nr": 15,
+    "titel": "Loon en broodjes",
+    "tekst": "Het uurloon van Sem gaat van €12,50 naar €13,00. Het broodje in de kantine gaat in dezelfde tijd van €2,40 naar €2,58.",
+    "p": 3,
+    "delen": [
+     {
+      "id": "a",
+      "v": "Bereken met hoeveel procent het uurloon van Sem stijgt.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: uurloon",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Het uurloon van Sem gaat van €12,50 naar €13,00. Het broodje in de kantine gaat in dezelfde tijd van €2,40 naar €2,58. Bereken met hoeveel procent het uurloon van Sem stijgt. Schrijf de berekening en het antwoord op.",
+        "model": "(13,00 − 12,50) : 12,50 × 100 = 4%",
+        "g": [
+         {
+          "t": "het juiste antwoord: 4,0%, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "bpct-3-01-1"
+       }
+      ],
+      "uitw": [
+       "(13,00 − 12,50) : 12,50 × 100 = 4%"
+      ]
+     },
+     {
+      "id": "b",
+      "v": "Bereken met hoeveel procent de prijs van het broodje stijgt.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: broodje",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Het uurloon van Sem gaat van €12,50 naar €13,00. Het broodje in de kantine gaat in dezelfde tijd van €2,40 naar €2,58. Bereken met hoeveel procent de prijs van het broodje stijgt. Schrijf de berekening en het antwoord op.",
+        "model": "(2,58 − 2,40) : 2,40 × 100 = 7,5%",
+        "g": [
+         {
+          "t": "het juiste antwoord: 7,5%, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "bpct-3-01-2"
+       }
+      ],
+      "uitw": [
+       "(2,58 − 2,40) : 2,40 × 100 = 7,5%"
+      ]
+     },
+     {
+      "id": "c",
+      "v": "Een jaar later gaat het broodje van €2,58 naar €2,70. Bereken de stijging in procenten. Rond af op één decimaal.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: een jaar later",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Het uurloon van Sem gaat van €12,50 naar €13,00. Het broodje in de kantine gaat in dezelfde tijd van €2,40 naar €2,58. Een jaar later gaat het broodje van €2,58 naar €2,70. Bereken de stijging in procenten. Rond af op één decimaal. Schrijf de berekening en het antwoord op.",
+        "model": "(2,70 − 2,58) : 2,58 × 100 = 4,7%",
+        "g": [
+         {
+          "t": "het juiste antwoord: 4,7%, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "bpct-3-01-3"
+       }
+      ],
+      "uitw": [
+       "(2,70 − 2,58) : 2,58 × 100 = 4,7%"
+      ]
+     }
+    ],
+    "ond": "bpct"
+   }
   ]
  },
  "toetsen": {
+  "t2": {
+   "n": 2,
+   "t": "1-ster oefentoets · Basis",
+   "sub": "1 ster · alle onderwerpen van hoofdstuk 1",
+   "ster": 1,
+   "min": 40,
+   "mc": "mc_s1",
+   "open": null,
+   "rek": "rek_s1"
+  },
+  "t3": {
+   "n": 3,
+   "t": "2-ster oefentoets · Toepassen",
+   "sub": "2 sterren · alle onderwerpen van hoofdstuk 1",
+   "ster": 2,
+   "min": 65,
+   "mc": "mc_s2",
+   "open": null,
+   "rek": "rek_s2"
+  },
+  "t4": {
+   "n": 4,
+   "t": "3-ster oefentoets · Uitdaging",
+   "sub": "3 sterren · alle onderwerpen van hoofdstuk 1",
+   "ster": 3,
+   "min": 70,
+   "mc": "mc_s3",
+   "open": null,
+   "rek": "rek_s3"
+  },
   "t1": {
    "n": 1,
    "t": "oefentoets A",
@@ -889,9 +3244,101 @@
  },
  "VERS": [
   {
+   "n": 2,
+   "min": 40,
+   "pts": 28
+  },
+  {
+   "n": 3,
+   "min": 65,
+   "pts": 42
+  },
+  {
+   "n": 4,
+   "min": 70,
+   "pts": 37
+  },
+  {
    "n": 1,
    "min": 60,
    "pts": 52
   }
- ]
+ ],
+ "onderwerpen": {
+  "bbeh": {
+   "t": "Primaire en secundaire behoeften",
+   "par": "1.1",
+   "tip": "Primaire behoeften: wat je nodig hebt om te leven, zoals eten, drinken en onderdak. Secundaire behoeften: wat het leven leuker maakt, zoals een spelcomputer of een vakantie. Behoeften verschillen per persoon, bijvoorbeeld door leeftijd. E-commerce: kopen en verkopen via internet."
+  },
+  "bschaars": {
+   "t": "Middelen, schaarste en vrije goederen",
+   "par": "1.1",
+   "tip": "Middelen: vooral tijd en geld. Schaarste: je middelen zijn te klein voor al je behoeften, dus je moet kiezen. Schaars goed: er zijn middelen voor opgeofferd, dus het heeft een prijs. Vrij goed: het is er vanzelf, zoals zeewater, zonlicht en wind. Zeldzaam: er is weinig van; dat is iets anders dan schaars."
+  },
+  "bwelv": {
+   "t": "Welvaart en prioriteiten stellen",
+   "par": "1.1",
+   "tip": "Welvaart: de mate waarin je in je behoeften kunt voorzien. Met een hoger inkomen kun je meer kopen. Omdat je niet alles kunt hebben, stel je prioriteiten: je kiest wat je het belangrijkst vindt."
+  },
+  "bproc": {
+   "t": "Procent van een bedrag en korting",
+   "par": "1.1",
+   "tip": "Percentage van een bedrag = (percentage : 100) × totaal. Prijs na korting = oude prijs − ((percentage : 100) × oude prijs)."
+  },
+  "bbeinv": {
+   "t": "Consumenten en beïnvloeding",
+   "par": "1.2",
+   "tip": "Consument: iemand die goederen koopt of diensten inhuurt. Sociale beïnvloeding: je laat je leiden door mensen om je heen. Commerciële beïnvloeding: bedrijven proberen je over te halen, want zij willen geld verdienen."
+  },
+  "bmix": {
+   "t": "De 6 P's van de marketingmix",
+   "par": "1.2",
+   "tip": "Product, prijs, plaats, promotie, personeel en presentatie. Een goedkope winkel kiest bijvoorbeeld voor lage prijzen en volle schappen."
+  },
+  "brecl": {
+   "t": "Reclame, merken en doelgroepen",
+   "par": "1.2",
+   "tip": "Informatieve reclame: wat een product kan en kost. Merkreclame: een merk bekend maken. Ideële reclame: zonder winstdoel, om gedrag te verbeteren. A-merk: bekend, veel reclame, vaak duurder. B-merk: minder bekend, goedkoper. Huismerk: het eigen merk van een winkel. Doelgroep: de groep consumenten die een bedrijf wil bereiken."
+  },
+  "bdeel": {
+   "t": "Uitrekenen hoeveel procent iets is",
+   "par": "1.2",
+   "tip": "Percentage = (deel : geheel) × 100."
+  },
+  "bbudget": {
+   "t": "Budgetteren en een begroting",
+   "par": "1.3",
+   "tip": "Het Nibud geeft advies over omgaan met geld. Budgetteren: je uitgaven afstemmen op je inkomsten. Begroting: links de verwachte inkomsten, rechts de verwachte uitgaven, onderaan de totalen. Wat overblijft = inkomsten − uitgaven."
+  },
+  "binkomen": {
+   "t": "Soorten inkomen",
+   "par": "1.3",
+   "tip": "Inkomen uit arbeid: loon of winst voor werk. Inkomen uit bezit: rente, huur of dividend. Overdrachtsinkomen: zonder tegenprestatie, zoals zakgeld, kinderbijslag, AOW en bijstand. Inkomen in natura: een beloning in goederen of diensten."
+  },
+  "buitg": {
+   "t": "Soorten uitgaven",
+   "par": "1.3",
+   "tip": "Dagelijkse uitgaven: steeds opnieuw, je kiest deels zelf (boodschappen). Vaste lasten: op een vast moment, vaak automatisch (huur, energie, abonnement). Incidentele uitgaven: af en toe, vaak grote bedragen (een reparatie, een vakantie)."
+  },
+  "bmaand": {
+   "t": "Week, maand en reserveren",
+   "par": "1.3",
+   "tip": "Van week naar maand: (weekbedrag × 52) : 12. Van maand naar week: (maandbedrag × 12) : 52. Reserveren per maand: (benodigd bedrag − al gespaard) : aantal maanden."
+  },
+  "bkoop": {
+   "t": "Koopkracht, inflatie en deflatie",
+   "par": "1.4",
+   "tip": "Koopkracht: hoeveel je met je inkomen kunt kopen. Die hangt af van je inkomen en de prijzen. Prijspeil: de gemiddelde hoogte van alle prijzen. Inflatie: de prijzen stijgen gemiddeld. Deflatie: de prijzen dalen gemiddeld."
+  },
+  "bindex": {
+   "t": "Indexcijfers en het CBS",
+   "par": "1.4",
+   "tip": "Het CBS verzamelt cijfers over Nederland, ook over de prijzen. Het basisjaar heeft indexcijfer 100. Indexcijfer = (nieuw getal : getal basisjaar) × 100. Bedrag = (indexcijfer : 100) × bedrag basisjaar."
+  },
+  "bpct": {
+   "t": "Een verandering in procenten",
+   "par": "1.4",
+   "tip": "Procentuele verandering = (nieuw − oud) : oud × 100. Bij een daling krijg je een min-teken."
+  }
+ }
 }
