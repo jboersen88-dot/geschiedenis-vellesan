@@ -117,6 +117,8 @@ CONFIG["j3h8"]["bank"] = dict(maps=["j3h8"], terug2=("../h.html?p=jaar-3%2Fmavo%
 CONFIG["se34"] = dict(titel="Oefen-SE · Economie jaar 4 mavo · H3 en H4", key="eco-se34-toets-v1", bron="se34/bron", data="se34/bron/toetsen.json",
                       lab="../h.html?p=jaar-4%2Fse4#oefenen", opg="Opgave", rek="Opgaven", terug=("../h.html?p=jaar-4%2Fse4", "Terug naar het SE"))
 
+# Oefen-SE H3 en H4 van 4 mavo (15 dec 2026): toets op maat uit de vragenbanken van beide hoofdstukken
+CONFIG["se34"]["bank"] = dict(maps=["j4h3", "j4h4"], terug2=("../h.html?p=jaar-4%2Fse4#oefenen", "Terug naar het SE"))
 # SE 3.22 van 3 mavo (4 mavo H7 en H8, 3 mavo H8; 15 dec 2026): onder het oefen-SE een toets op maat uit de drie vragenbanken
 CONFIG["j3se78"]["bank"] = dict(maps=["j4h7", "j4h8", "j3h8"], terug2=("../h.html?p=jaar-3%2Fmavo%2Fse4-h7-h8#oefenen", "Terug naar het SE"))
 # 15 dec 2026: elk hoofdstuk met een vragenbank krijgt de toets op maat (zonder koppeling: de sterrentoetsen gebruiken de onderwerpen van de bank zelf)
