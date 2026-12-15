@@ -1,3 +1,7 @@
+## 2026-12-15 · Economie 4 mavo H8 "Welvaart wereldwijd": eigen fotobeelden uit Gemini
+
+Negen AI-illustraties (Nano Banana 3, vaste promptstijl) in `economie/img/foto/j4h8/`: welvaart (hero: schoolmeisje op weg naar een nieuwe school), verdeling (luxe flats naast een dichte arme wijk), cirkel (boer met alleen een schoffel op droge grond), monocultuur (eindeloze bananenplantage), ruilvoet (pakhuis vol koffiezakken met één geïmporteerde tractor), noodhulp (hulpgoederen na een overstroming), krediet (kleermaakster met een eigen naaimachine), samen (samen een waterpomp op zonne-energie plaatsen) en fairtrade (cacaoboer krijgt betaald, bordje "Eerlijke prijs"; geen keurmerk in beeld). Mensen waardig in beeld, geen merken of vlaggen. `foto:1` in RIJK; oefentoets-hero `j4h8/welvaart`.
+
 ## 2026-12-15 · 3 mavo H7: oefentoetsen van 1, 2 en 3 sterren uit de vragenbank
 
 - De vragenbank van H7 (jaar 3) die vandaag op main kwam, maakt nu ook `bron/sterren.json` (één regel in `j3h7/bron/vragen.py`: `sterren=`). In `toetsen.py` staan de sterrentoetsen als t2, t3 en t4 (18, 28 en 32 punten) naast oefentoets A (t1). De inhoud van `vragenbank.json` is verder niet veranderd (gecontroleerd: alleen `tk`).
