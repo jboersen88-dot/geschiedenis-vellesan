@@ -504,6 +504,26 @@ function rMeeStap(kaart){if(!kaart)return;var box=kaart.querySelector(".rmee"),b
   st=(+box.dataset.st+1)%3,lab=["Reken mee","Uitkomst","Opnieuw"];box.dataset.st=st;kaart.classList.toggle("mee-klaar",st===2);
   b.innerHTML=lab[st]+(st===2?' <span aria-hidden="true">↺</span>':' <span aria-hidden="true">→</span>');
   sr.textContent=st===0?"Formule: "+b.dataset.f:st===1?"Ingevuld: "+b.dataset.som:"Uitkomst: "+b.dataset.som+" = "+b.dataset.uit;}
+/* Lijnenveld (idee: generatieve kunst met een vast zaadgetal). Dunne lijnen die als een stijgende grafiek naar rechtsboven stromen,
+   in de huiskleuren. Elk SE krijgt zijn eigen patroon (zaad = pad van de pagina) en houdt dat altijd. Eén keer getekend, daarna beweegt
+   alleen het canvas zelf (transform/opacity in economie.css). Minder lijnen op kleine schermen. */
+function rVeld(doos,zaad){if(!doos)return;
+  var cv=document.createElement("canvas"),ctx=cv.getContext("2d");if(!ctx)return;cv.className="rveld";cv.setAttribute("aria-hidden","true");doos.appendChild(cv);
+  var h=2166136261;for(var i=0;i<zaad.length;i++){h^=zaad.charCodeAt(i);h=Math.imul(h,16777619);}
+  var bw=0;
+  function teken(){var W=cv.clientWidth,H=cv.clientHeight;if(!W||!H||Math.abs(W-bw)<40&&bw)return;bw=W;
+    var dpr=Math.min(devicePixelRatio||1,W<700?1.5:2);cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);
+    var a=h>>>0,R=function(){a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};
+    var f1=.0026+R()*.0018,f2=.002+R()*.0016,f3=.0009+R()*.001,p1=R()*6.3,p2=R()*6.3,p3=R()*6.3,k=W<700?.75:1,
+      hoek=function(x,y){return -.42+.85*Math.sin(x*f1+p1)*Math.cos(y*f2+p2)+.45*Math.sin((x*.6+y)*f3+p3);},
+      n=Math.max(60,Math.min(240,Math.round(W*H/2800))),stap=3.2*k;
+    ctx.lineCap="round";
+    for(var l=0;l<n;l++){var x=-60+R()*(W+60),y=R()*(H+120)-40,koraal=R()<.07,len=70+R()*110|0;
+      ctx.beginPath();ctx.moveTo(x,y);
+      for(var s2=0;s2<len;s2++){var g=hoek(x,y);x+=Math.cos(g)*stap;y+=Math.sin(g)*stap;ctx.lineTo(x,y);if(x>W+20||y<-30||y>H+30)break;}
+      ctx.lineWidth=koraal?1.5:.7+R()*.7;ctx.strokeStyle=koraal?"rgba(255,141,144,"+(.5+R()*.3)+")":"rgba(168,222,204,"+(.08+R()*.2)+")";ctx.stroke();}
+    cv.classList.add("aan");}
+  requestAnimationFrame(teken);var rt;addEventListener("resize",function(){clearTimeout(rt);rt=setTimeout(teken,200);});}
 /* groene band met opgaven, nakijkbladen en oefentoetsen (D.extra) voor hoofdstukken zonder oefenomgeving */
 function rOefenstof(D,t){return '<section class="rblk rapp" id="oefenstof"><div class="wrap"><div class="rhead io"><div><div class="eyebrow">'+(D.pars?"Deel 2 · Oefenen":"Oefenstof")+'</div><h2>Oefen tot je het kunt.</h2></div><p>Opgaven, nakijkbladen en een oefentoets bij '+esc(t.toLowerCase())+'. Maak eerst de opgaven zonder hulp en kijk ze daarna zelf na.</p></div><div class="roef'+(D.extra.length===3?" n3":"")+'">'
     +D.extra.map(function(m,i){var M=D.mat[m];return '<div class="io rmat" style="--d:'+i+'"><b>'+(i+1)+'</b><h3>'+esc(M[0])+'</h3>'+(M[2]?'<p>'+esc(M[2])+'</p>':'')+'<div class="rmat-l">'+M[1].map(function(l){return '<a href="'+rLink(l[1])+'" target="_blank" rel="noopener">'+esc(l[0])+' ↗</a>';}).join("")+'</div></div>';}).join("")+'</div></div></section>';}
@@ -635,6 +655,11 @@ function rijkGedrag(D,vast){
   addEventListener("scroll",onScroll,{passive:true});onScroll();
   var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target);}});},{threshold:.12,rootMargin:"0px 0px -6% 0px"});
   document.querySelectorAll(".io").forEach(function(el){io.observe(el);});
+  /* SE-hero: lijnenveld op de achtergrond en diepte (lagen schuiven verschillend mee met muis of scrollen) */
+  var seh=document.querySelector(".rhero.se");if(seh){rVeld(seh.querySelector(".rhero-img"),new URLSearchParams(location.search).get("p")||document.title);
+    if(!RM&&matchMedia("(hover:hover) and (pointer:fine)").matches){var mr=0;seh.addEventListener("pointermove",function(e){if(mr)return;mr=requestAnimationFrame(function(){mr=0;var r=seh.getBoundingClientRect();
+      seh.style.setProperty("--mx",((e.clientX-r.left)/r.width*2-1).toFixed(3));seh.style.setProperty("--my",((e.clientY-r.top)/r.height*2-1).toFixed(3));});});
+      seh.addEventListener("pointerleave",function(){seh.style.setProperty("--mx",0);seh.style.setProperty("--my",0);});}}
   /* tilt op de paragraafkaarten (alleen met muis) */
   if(!RM&&matchMedia("(hover:hover) and (pointer:fine)").matches)document.querySelectorAll(".rchap").forEach(function(k){
     k.addEventListener("pointermove",function(e){var r=k.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;k.classList.add("tilting");k.style.setProperty("--ry",((x-.5)*7)+"deg");k.style.setProperty("--rx",((.5-y)*6)+"deg");k.style.setProperty("--gx",(x*100)+"%");k.style.setProperty("--gy",(y*100)+"%");});

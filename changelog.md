@@ -1,3 +1,16 @@
+## 2026-12-15 · SE-pagina's: lijnenveld en diepte in de hero (uit YouTube-filmpjes over webdesign met AI)
+
+Joost vroeg om filmpjes te zoeken waarin mensen laten zien met welke plugins ze hun site mooier maken. Bekeken: "This Claude Skill Changed Web Design Forever" (Create With AI), "I Built The Ultimate Claude Website Design Skill" (Nate Herk), "Build Cinematic Websites with Claude Code FAST" (Kyle Skelly) en "The Only Claude Code Plugins You Actually Need" (Tech With Tim). Wat past bij de regels van deze site (geen externe bibliotheken, alleen transform en opacity, rustig, iPad):
+- **Lijnenveld** (idee: generatieve kunst met een vast zaadgetal, zoals de skill "algorithmic art"): de hero van elk SE en PO had alleen een groen verloop. Nu stromen er dunne lijnen als een stijgende grafiek naar rechtsboven, in mintgroen met een paar koraal lijnen. Elk SE heeft zijn eigen patroon (zaad = pad van de pagina) en houdt dat. Eén keer getekend op een canvas, daarna drijft het canvas langzaam (40 s heen en weer). Links (achter de tekst) zwakker door een masker; op telefoon en iPad staan er minder lijnen.
+- **Diepte** (idee: lagen die met verschillende snelheid bewegen, uit het filmpje van Kyle Skelly): met de muis schuift het lijnenveld tegen de beweging in en schuiven foto en SE-rondje mee, het rondje het verst. Bij scrollen blijft het veld iets achter. Alleen met een muis (digibord met muis, laptop).
+- Beide staan in `docs/beweging.md` als recept, zodat andere pagina's ze kunnen hergebruiken.
+- **Hoe**: `rVeld` in `economie.js` (canvas, eigen code, geen bibliotheek), aanroep in `rijkGedrag`; CSS `.rveld` en de eigenschap `translate` (werkt naast de bestaande animaties op `transform`). Met "minder beweging" staat het veld stil en schuift er niets. Versie `?v=20261215c`. Geen opslagsleutels of deep links veranderd.
+
+Niet overgenomen: GSAP, Three.js en p5.js (externe bibliotheken), video's achter de hero (geen mp4 in de repo) en 3D bij leesstof ("houd de prijslijst rustig", zei de maker zelf ook).
+
+Getest (Chromium): SE 2 jaar 4 op 1280 px licht, 820 px donker en 375 px; SE 3.13 jaar 3 (ander patroon); met "minder beweging" staat de animatie uit. Geen JS-fouten, geen horizontaal scrollen. De drie checks op 0. Niet getest op een echte iPad (canvas van ongeveer 600 x 1100 pixels, één keer getekend; dat is licht).
+Docent controleren: vind je het lijnenveld mooi genoeg om het ook achter andere heroes te zetten?
+
 ## 2026-12-15 · Site overzichtelijker: hoofdstukpagina in twee tabbladen, "Nu aan de beurt" bij jaar 4, jaarknoppen op de homepage
 
 Vervolg op het overzichtsplan van 12 december (balk, Leren | Oefenen, oefenpagina per onderdeel). Wat nog open stond, is nu gedaan:
