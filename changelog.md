@@ -1,3 +1,14 @@
+## 2026-12-15 · Poederrit 3D: proefversie met echte 3D-graphics
+
+- **Wat**: de docent vond de snowboardgame "basic" en de graphics "alsof het een game is uit de jaren 80". Hij koos (tien keuzevragen): strak low-poly met mooi licht, zo echt mogelijk; stralende zon en blauwe lucht; grote poederwolken en een spoor achter het board; één open berg met bomen; camera laag achter je; geen slow-motion, het moet snel. Hij gaf toestemming voor bibliotheken van anderen (besluit 9).
+- **Waar**: `snowboard/nieuw/index.html?set=g1`. De gewone versie (`snowboard/index.html`) blijft voor leerlingen tot de docent de nieuwe goedkeurt. Deep links (`?set=`, `?vragen=0`) werken hetzelfde.
+- **Hoe**: Three.js r187 met postprocessing (bloei, vignet, tonemapping) en simplex-noise, gebundeld in `snowboard/nieuw/js/motor.js` (geen CDN, 0,7 MB). Eén hoogtefunctie voor beeld én beweging. Berg in brokken van 256 m met detailniveaus, ver landschap tot 2,6 km, nevel, zon met schaduwen. Eigen dennen (4 soorten, 3 detailniveaus, sneeuw op de takken), eigen snowboarder met houdingen en grabs, eigen geluid en muziek (Web Audio). Sneeuwtextuur zelf gemaakt; rotstextuur van Poly Haven (CC0). Licenties in `snowboard/nieuw/LICENTIES.txt`.
+- **Spel**: zelfde regels als de gewone versie (vragen na elke minuut, energie, boost, combo's, 25 opdrachten, swipe-tricks op de iPad). Schansen worden hoger op steile stukken, zodat je echt omhoog vliegt (1 tot 1,8 s in de lucht). Boxen en rails liggen recht achter hun schans en trekken je zachtjes naar zich toe; de skilift-schans brengt je op de kabel. Nieuw: "Big air" en "Mega air" voor grote sprongen zonder trick.
+- **Opslag**: records en opdrachten in de bestaande sleutel `gv-snowboard-v1` (gedeeld met de gewone versie). Nieuw: `gv-poederrit2-v1` (geluid aan/uit) en `gv-snowboard-kwaliteit-v1` (beeldkwaliteit). De kwaliteit gaat vanzelf een stap omlaag als het spel hapert.
+- **Getest** (Chromium met software-WebGL, dus traag; Playwright): laden, startscherm, rijden, sturen, schans met cork 360 en indy (punten en opdracht), box met 50-50, liftkabel bij 17, 22 en 27 m/s, vragenronde met goed en fout antwoord, pauze, eindscherm, op 1280, 820 (aanraak) en 375 px (aanraak), licht en donker; geen horizontaal scrollen, geen consolefouten. vragencheck, linkcheck en a11ycheck op 0.
+- **Niet getest**: op een echte iPad in Safari (snelheid, geluid, vegen). De beeldsnelheid op een iPad is dus nog onbekend; de automatische terugval moet dat opvangen.
+- **De docent moet controleren**: of het spel op zijn iPad vloeiend loopt en of hij de stijl mooi vindt. Daarna volgen zijn andere wensen: halfpipe en snowpark, dorpje met daksprongen, lawine, slalom met vragen vooraf en de winkel voor jas, helm en board.
+
 ## 2026-12-15 · Formulekaart: "Reken mee", het voorbeeld bouwt zich stap voor stap op
 
 Joost gaf een YouTube-filmpje over animeren met AI ("I Gave Claude 7 GitHub Repos", Cash Kali). Twee lessen daaruit toegepast:

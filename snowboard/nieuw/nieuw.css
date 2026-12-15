@@ -1,0 +1,45 @@
+/* Poederrit 3D: aanvulling op ../spel.css. De knoppen en tellers zijn donker glas, zodat ze goed te zien zijn op witte sneeuw. */
+body{background:#9fc3e6}
+#spel{background:#9fc3e6}
+
+/* laden */
+.laadbalk{height:10px;margin:18px 0 4px;border-radius:99px;background:rgba(47,143,134,.16);overflow:hidden}
+.laadbalk i{display:block;height:100%;border-radius:99px;background:var(--teal);transform-origin:left center;transform:scaleX(0);transition:transform .25s ease}
+.groot.link{display:flex;align-items:center;justify-content:center;margin-top:16px;text-decoration:none}
+.nieuw-label{display:inline-block;margin-left:6px;padding:2px 8px;border-radius:99px;background:var(--koraal);color:#3d1214;font-size:11px;letter-spacing:.06em;vertical-align:1px}
+.oud{margin:18px 0 0;font-size:13.5px;text-align:center}
+.oud a{color:var(--zacht);font-weight:600}
+
+/* schermen iets doorzichtiger: je ziet de berg erachter */
+.scherm{background:linear-gradient(180deg,rgba(246,240,230,.18),rgba(246,240,230,.38))}
+@media (prefers-color-scheme:dark){.scherm{background:linear-gradient(180deg,rgba(8,26,23,.25),rgba(8,26,23,.5))}}
+
+/* HUD: donker glas met witte tekst */
+.hud-score,.hud-munt,.hud-afstand,.rond{background:rgba(14,36,32,.5);color:#fff;box-shadow:0 2px 12px rgba(10,30,40,.18);backdrop-filter:blur(10px) saturate(1.3);-webkit-backdrop-filter:blur(10px) saturate(1.3)}
+.hud-score small{opacity:.8}
+.hud-midden small{color:#fff;opacity:1;text-shadow:0 1px 3px rgba(10,30,40,.6)}
+.energie{background:rgba(14,36,32,.5);box-shadow:0 0 0 2px rgba(14,36,32,.35)}
+.energie i{background:#5fd3b8}
+.energie.laag i{background:var(--koraal)}
+.knop{background:rgba(14,36,32,.46);color:#fff;border-color:rgba(255,255,255,.28);box-shadow:0 4px 16px rgba(10,30,40,.2);backdrop-filter:blur(10px) saturate(1.3);-webkit-backdrop-filter:blur(10px) saturate(1.3)}
+.knop.boost{background:rgba(14,36,32,.46)}
+.boost-balk{background:rgba(255,255,255,.18)}
+.boost-balk i{background:#5fd3b8}
+.knop.aan{background:var(--teal);color:#fff}
+.knop.spring{background:var(--koraal);color:#3d1214;border-color:rgba(255,255,255,.4)}
+.toets{background:rgba(255,255,255,.16)}
+.veeg-hint{background:rgba(14,36,32,.5)!important;color:#fff!important}
+.veeg-hint i{color:#8fe6d3!important}
+#kompas span{background:rgba(14,36,32,.55);color:#fff}
+#kompas i{color:#8fe6d3}
+#trick{top:20%}
+#trick.fout{color:#ffd9da}
+#tip{background:rgba(31,95,78,.92);box-shadow:0 6px 24px rgba(10,30,40,.25)}
+@media (prefers-color-scheme:dark){.knop{border-color:rgba(255,255,255,.28)}}
+/* koppen krijgen de focus voor schermlezers; een rand eromheen is daar niet nodig (knoppen houden hun rand) */
+h1[tabindex="-1"]:focus,h2[tabindex="-1"]:focus{outline:none}
+/* telefoon: de tip boven in beeld, zodat hij niet over het veeg-geheugensteuntje valt */
+@media (pointer:coarse) and (max-width:600px){
+  #tip{top:calc(env(safe-area-inset-top,0px) + 74px);bottom:auto;max-width:86vw}
+  #trick{top:27%}
+}
