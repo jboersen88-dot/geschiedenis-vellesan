@@ -14,7 +14,7 @@
     var cam = { yaw: -24, tilt: 56, zoom: 1, x: 0, y: 0 }, home = { yaw: -24, tilt: 56, zoom: 1, x: 0, y: 0 };
     var focus = null, gapF = 0.2;
 
-    var view = E("div", { class: "m3", tabindex: "0", role: "application",
+    var view = E("div", { class: "m3", tabindex: "0", role: "group",
       "aria-label": "3D-plattegrond van de school. Sleep om te draaien, knijp om te zoomen. Pijltjestoetsen draaien, plus en min zoomen." });
     var world = E("div", { class: "m3-world" });
     var shadow = E("div", { class: "m3-shadow", "aria-hidden": "true" });

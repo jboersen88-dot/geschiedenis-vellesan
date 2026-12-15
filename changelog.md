@@ -1,3 +1,19 @@
+## 2026-12-15 · Missie Vellesan: verbeteringen uit de plugin-controle
+
+Een aparte controle met de plugins A11y Enforcer, Perf Profiler, design-skills en audit-suite gaf 19 punten. Verwerkt:
+- **Sneller starten**: de QR-lezer (`lib/jsQR.js`, 257 kB) laadt pas als de scanner opengaat. De meeste gezinnen scannen met de camera-app van hun telefoon en hebben hem nooit nodig. Laadt hij niet, dan een melding; de volgende keer probeert de app het opnieuw. De startfilm laadt eerst alleen de eerste gegevens (`preload="metadata"`); met databesparing aan blijft hij stil op de poster staan.
+- **Schermlezer en toetsenbord**: de titel van het tabblad volgt het scherm ("Hal 1 · Missie Vellesan · Open dag") en de focus gaat naar het nieuwe scherm. De etageknoppen zijn gewone knoppen met `aria-pressed` (geen tabbladrol zonder pijltoetsen). De 3D-kaart heeft de rol `group` in plaats van `application`. De kluiscode leest de cijfers voor. Het typvak in het typspel heeft een zichtbare focusrand.
+- **Teksten**: "Missie-uitleg" wordt "Zo werkt het", "Missies" wordt "Spelletjes", "Volgende missie" wordt "Volgende plek". Duidelijkere meldingen als de film niet start, de camera niet mag of de scanner niet laadt, steeds met de tip om de camera-app te gebruiken. "Helaas." wordt "Nog niet goed."
+- **Kaart**: de ring toont "3/17 plekken" in plaats van een percentage. De etagenamen op de 3D-kaart zijn kleiner en zonder hoofdletters, zodat ze pin 1 niet meer raken.
+- **Leesbaarheid**: tekst kleiner dan 12 px is groter gemaakt, zonder hoofdletters en letterafstand. Open pins zijn donkerder teal (`#23766e`, wit erop 5,4:1). Koppen breken evenwichtig af (`text-wrap: balance`) en cijfers in tellers zijn even breed.
+- **Niet gedaan, met reden**: "Kraak de kluis" en "Radar" blijven (de stem zegt "kraken" en het past bij een spel). De hoekjes van het scankader blijven (zo ziet elke QR-scanner eruit). De stem laadt vooraf, anders loopt hij niet gelijk met de film. Het lichte thema en kleinere films zijn een keuze voor Joost (zie hieronder).
+
+Getest (Chromium met Playwright, 375 en 820 px, licht en donker; de rondleiding is altijd donker): jsQR niet geladen bij de start en één keer bij het openen van de scanner; na een laadfout werkt de tweede poging; melding bij een geweigerde camera (nagebootst); titel en focus bij elke schermwissel; ring "1/17 plekken"; etageknoppen passen; geen consolefouten en geen horizontaal scrollen. De eerdere controles opnieuw: kleurkiezers 44 px, radar zonder overlap, kluis 1926 opent de pas. vragencheck, linkcheck en a11ycheck op 0.
+
+Niet getest: op een echte iPhone of Android-telefoon (camera, VoiceOver), met databesparing aan.
+
+Controleren door de docent: het lichte thema van de rondleiding wordt nooit gebruikt; weghalen of een schakelaar maken? De films zijn 221 MB; met dezelfde HD-resolutie en iets meer compressie kan dat ongeveer de helft worden. Wel of niet doen?
+
 ## 2026-12-15 · Missie Vellesan: feedback van de werkgroep werving verwerkt
 
 Feedback van de werkgroep werving (via Joost), met het oog op de testronde van dinsdag 2 februari 2027. Gezinnen gebruiken hun eigen telefoon, iPads blijven reserve.

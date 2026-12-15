@@ -179,6 +179,7 @@ button.stroom-cell:active { background: rgba(255,255,255,.12); }
 .typen-ch.is-next { color: #fff; border-bottom-color: var(--gb-acc); }
 .typen-input { width: 100%; max-width: 420px; font-size: 26px; font-weight: 700; text-align: center; padding: 12px; border-radius: 14px; border: 2px solid var(--gb-line); background: rgba(0,0,0,.35); color: var(--gb-ink); }
 .typen-input:focus { border-color: var(--gb-acc); outline: none; }
+.typen-input:focus-visible { outline: 3px solid var(--gb-acc2); outline-offset: 2px; }
 .typen-start { display: block; margin: 14px auto 0; min-width: 200px; font-size: 20px; }
 @media (max-width: 400px) { .typen-word { font-size: 40px; } }
 

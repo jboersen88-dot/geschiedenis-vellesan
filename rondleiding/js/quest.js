@@ -13,6 +13,7 @@
   var QR = !!D.qrVerplicht;
   var reduced = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
   var root = document.getElementById("main");
+  var BASETITLE = document.title;
 
   /* ================= opslag ================= */
   function fresh() { return { agent: null, briefed: false, found: {}, secrets: {}, opd: {}, sterren: {}, done: {}, ans: {}, kluis: false, geluid: true, laatst: null }; }
@@ -307,6 +308,10 @@
       if (!sbg) { sbg = el("div", { class: "setup-bg", "aria-hidden": "true", style: { backgroundImage: "url(" + D.intro.poster + ")" } }); document.body.insertBefore(sbg, root); }
     } else if (sbg) sbg.parentNode.removeChild(sbg);
     window.scrollTo(0, 0);
+    /* schermlezers: de titel volgt het scherm, en de focus gaat naar het nieuwe scherm (niet bij het eerste laden) */
+    var kop = v.querySelector("h1, h2"), kt = kop ? (kop.getAttribute("aria-label") || kop.textContent || "").trim() : "";
+    document.title = kt && kt !== (D.titel || "Missie Vellesan") ? kt + " · " + BASETITLE : BASETITLE;
+    if (dir) { try { root.focus({ preventScroll: true }); } catch (e) {} }
     requestAnimationFrame(function () { v.classList.add("in"); });
     return v;
   }
@@ -363,10 +368,11 @@
     if (D.intro && D.intro.clip) {
       /* breed scherm: drieluik van drie staande films, zodat niets uitvergroot hoeft te worden */
       var breed = D.intro.clipBreed && window.matchMedia && window.matchMedia("(min-aspect-ratio: 5/4)").matches;
-      vid = el("video", { class: "intro-bg", src: breed ? D.intro.clipBreed : D.intro.clip, poster: breed ? D.intro.posterBreed : D.intro.poster, muted: true, autoplay: true, loop: true, playsinline: true, "aria-hidden": "true", preload: "auto" });
+      vid = el("video", { class: "intro-bg", src: breed ? D.intro.clipBreed : D.intro.clip, poster: breed ? D.intro.posterBreed : D.intro.poster, muted: true, autoplay: true, loop: true, playsinline: true, "aria-hidden": "true", preload: "metadata" });
       vid.muted = true; vid.setAttribute("webkit-playsinline", "");
-      if (reduced) vid.removeAttribute("autoplay");
-      var pp = vid.play && !reduced ? vid.play() : null; if (pp && pp.catch) pp.catch(function () {});
+      var zuinig = !!(navigator.connection && navigator.connection.saveData);   // databesparing aan: alleen de poster
+      if (reduced || zuinig) vid.removeAttribute("autoplay");
+      var pp = vid.play && !reduced && !zuinig ? vid.play() : null; if (pp && pp.catch) pp.catch(function () {});
     }
     var letters = el("h1", { class: "intro-title", "aria-label": D.titel || "Missie Vellesan" });
     (D.titel || "Missie Vellesan").split(" ").forEach(function (w, wi) {
@@ -443,7 +449,7 @@
   function renderBriefing() {
     var steps = [
       { ic: "film", t: "Kijk en loop", p: "Bij elke plek zie je een filmpje. Zo weet je waar je heen moet." },
-      { ic: "scan", t: "Scan de poster", p: "Op elke plek hangt een poster met een QR-code. Scan hem en je missie gaat open." },
+      { ic: "scan", t: "Scan de poster", p: "Op elke plek hangt een poster met een QR-code. Scan hem. Dan gaat het spelletje open." },
       { ic: "locker", t: "Speel en verzamel", p: "Bij elke plek speel je een kort spelletje. Je wint iets voor je kluisje." },
       { ic: "lock", t: "Win de prijs", p: "Je hoeft niet alles te doen. Speel " + prizeGoal() + " spelletjes, waar je maar wilt. Dan mag je de grote kluis kraken en win je een prijs!" }
     ];
@@ -452,7 +458,7 @@
     var nextB = btn("Volgende", "big glow block", function () { if (i === 0) stem("welkom"); if (i < steps.length - 1) { i++; sfx("whoosh"); paint(); } else { state.briefed = true; save(); sfx("unlock"); afterSetup(); } });
     function paint() {
       var s = steps[i]; box.textContent = "";
-      box.appendChild(el("div", { class: "brief-in" }, el("div", { class: "brief-ic" }, icon(s.ic)), el("p", { class: "eyebrow", text: "Missie-uitleg " + (i + 1) + "/" + steps.length }), el("h2", { text: s.t }), el("p", { class: "lead", text: s.p })));
+      box.appendChild(el("div", { class: "brief-in" }, el("div", { class: "brief-ic" }, icon(s.ic)), el("p", { class: "eyebrow", text: "Zo werkt het " + (i + 1) + "/" + steps.length }), el("h2", { text: s.t }), el("p", { class: "lead", text: s.p })));
       Array.prototype.forEach.call(dots.children, function (d, k) { d.className = k === i ? "on" : ""; });
       nextB.textContent = i < steps.length - 1 ? "Volgende" : (pendingScan ? "Naar de plek!" : "Naar de kaart!");
     }
@@ -468,7 +474,7 @@
     var cur = lastFloor != null ? lastFloor : (ni >= 0 ? stops[ni].etage : 0);
     /* de plattegrond als echt 3D-model (js/map3d.js); zonder dat bestand de oude gestapelde kaart */
     var m3 = null, stage, tabBtns, mode = "stack", floors = [];
-    var tabs = el("div", { class: "floor-tabs", role: "tablist", "aria-label": "Etages" });
+    var tabs = el("div", { class: "floor-tabs", role: "group", "aria-label": "Etages" });
     function pinInfo(s, si) {
       var st = isDone(s) ? "done" : si === ni ? "next" : isOpen(s) ? "open" : "todo";
       return { cls: st, dot: isDone(s) ? "✓" : String(si + 1), label: s.naam, aria: "Stop " + (si + 1) + ": " + s.naam + (isDone(s) ? ", klaar" : "") };
@@ -504,8 +510,8 @@
       tabBtns = [btn("3D", "tab", function () { setStack(); }, "Alle etages in 3D")];
       etages.forEach(function (e, fi) { tabBtns.push(btn(e.naam, "tab", function () { setFloor(fi); })); });
     }
-    tabBtns.forEach(function (b) { b.setAttribute("role", "tab"); tabs.appendChild(b); });
-    function paintTabs() { tabBtns.forEach(function (b, k) { var on = m3 ? (k === 0 ? cur == null : k - 1 === cur) : ((k === 0 && mode === "stack") || (mode === "flat" && k - 1 === cur)); b.classList.toggle("on", on); b.setAttribute("aria-selected", on ? "true" : "false"); }); }
+    tabBtns.forEach(function (b) { tabs.appendChild(b); });
+    function paintTabs() { tabBtns.forEach(function (b, k) { var on = m3 ? (k === 0 ? cur == null : k - 1 === cur) : ((k === 0 && mode === "stack") || (mode === "flat" && k - 1 === cur)); b.classList.toggle("on", on); b.setAttribute("aria-pressed", on ? "true" : "false"); }); }
     function setStack() { mode = "stack"; stage.className = "map-stage stack"; floors.forEach(function (f) { f.classList.remove("active", "away"); }); paintTabs(); sfx("whoosh"); }
     function setFloor(fi) {
       cur = fi; lastFloor = fi; mode = "flat"; stage.className = "map-stage flat";
@@ -518,20 +524,20 @@
       var s = stops[ni];
       next = el("div", { class: "next-card glass" },
         el("div", { class: "next-thumb", style: { "background-image": "url(" + s.poster + ")" } }, el("span", { text: stopNr(ni) })),
-        el("div", { class: "next-txt" }, el("p", { class: "eyebrow", text: "Volgende missie · " + etages[s.etage].naam }), el("h3", { text: s.naam }), el("p", { class: "muted", text: s.loop })),
+        el("div", { class: "next-txt" }, el("p", { class: "eyebrow", text: "Volgende plek · " + etages[s.etage].naam }), el("h3", { text: s.naam }), el("p", { class: "muted", text: s.loop })),
         el("div", { class: "next-btns" },
           btn(["Ga", icon("next")], "glow", function () { sfx("tap"); go(stopLink(ni)); }, "Ga naar stop " + (ni + 1)),
           btn([icon("scan"), "Radar"], "ghost", function () { openScanner(); }, "Radar aan: zoek een QR-poster")));
     } else {
-      next = el("div", { class: "next-card glass done" }, el("div", { class: "next-txt" }, el("p", { class: "eyebrow", text: "Alle missies klaar" }), el("h3", { text: "Tijd voor de grote kluis!" })),
+      next = el("div", { class: "next-card glass done" }, el("div", { class: "next-txt" }, el("p", { class: "eyebrow", text: "Alle plekken gedaan" }), el("h3", { text: "Tijd voor de grote kluis!" })),
         btn(["Kraak de kluis", icon("next")], "glow", function () { go("#/finale"); }));
     }
-    var prog = doneCount() / stops.length;
+    var nDone = doneCount(), prog = nDone / stops.length;
     show([
       hud(),
       el("div", { class: "map-head" },
         el("div", null, el("p", { class: "eyebrow", text: "Plattegrond" }), el("h1", { class: "h-display", text: "Vellesan, Briniostraat" })),
-        el("div", { class: "ring", style: { "--p": prog }, role: "img", "aria-label": Math.round(prog * 100) + " procent klaar" }, el("span", { text: Math.round(prog * 100) + "%" }))),
+        el("div", { class: "ring", style: { "--p": prog }, role: "img", "aria-label": nDone + " van " + stops.length + " plekken gedaan" }, el("span", null, el("b", { text: nDone + "/" + stops.length }), el("small", { text: "plekken" })))),
       tabs, stage,
       el("p", { class: "fine center", text: m3 ? "Draai de school met je vinger. Tik op een bolletje voor de plek." : "Tik op een etage om in te zoomen. Tik op een bolletje voor de plek." }),
       next, prizeBar(),
@@ -607,8 +613,8 @@
       var bigPlay = el("button", { type: "button", class: "cine-play" + (scanned ? " wide" : ""), "aria-label": scanned ? "Bekijk eerst het filmpje" : "Speel het filmpje af" },
         icon("play"), scanned ? el("span", { text: "Bekijk eerst het filmpje" }) : null);
       var bar = el("div", { class: "cine-bar", "aria-hidden": "true" }, el("i"));
-      var failBtn = btn("Opnieuw", "small", function () { retry(); });
-      var fail = el("div", { class: "cine-fail", role: "alert" }, icon("alert"), el("strong", { text: "Het filmpje laadt niet." }), el("span", { text: "Lees de tekst hieronder." }), failBtn);
+      var failBtn = btn("Probeer opnieuw", "small", function () { retry(); });
+      var fail = el("div", { class: "cine-fail", role: "alert" }, icon("alert"), el("strong", { text: "Het filmpje start niet." }), el("span", { text: "Kijk of je wifi aan staat en probeer het opnieuw. Of lees de tekst hieronder." }), failBtn);
       frame.appendChild(cap); frame.appendChild(bigPlay); frame.appendChild(bar); frame.appendChild(fail);
       frame.appendChild(el("div", { class: "cine-tag" }, icon("film"), el("span", { text: "Een gewone schooldag" })));
       /* laadt de film niet (slechte wifi), dan een vriendelijke melding en het spelletje gewoon beschikbaar */
@@ -681,12 +687,12 @@
     var mission = el("section", { class: "missions", "aria-labelledby": "mtitle" });
     function paintMissions() {
       mission.textContent = "";
-      mission.appendChild(el("div", { class: "sec-head" }, el("h2", { id: "mtitle", text: "Missies" }),
+      mission.appendChild(el("div", { class: "sec-head" }, el("h2", { id: "mtitle", text: "Spelletjes" }),
         el("span", { class: "pill", text: ops.filter(function (o, i) { return state.opd[s.id + ":" + i]; }).length + "/" + ops.length })));
       if (!isOpen(s)) {
         mission.appendChild(el("div", { class: "locked glass" },
           el("div", { class: "lock-ic" }, icon("lock")),
-          el("h3", { text: "Missies op slot" }),
+          el("h3", { text: "Spelletjes op slot" }),
           el("p", { text: "Loop naar deze plek en scan de QR-poster die daar hangt." }),
           btn([icon("scan"), "Scan de QR-code"], "big glow block", function () { openScanner(); }),
           btn("Of typ de code van de poster", "ghost small", function () { typeCode(); })));
@@ -858,7 +864,7 @@
       };
       var head = el("div", { class: "g-head" },
         el("span", { class: "g-ic", "aria-hidden": "true", text: o.icoon || (g && g.icoon) || "★" }),
-        el("div", null, el("p", { class: "eyebrow", text: (s.arcade ? "" : "Missie · ") + s.naam }), el("h2", { text: o.titel || (g && g.titel) || "Opdracht" })),
+        el("div", null, el("p", { class: "eyebrow", text: s.naam }), el("h2", { text: o.titel || (g && g.titel) || "Opdracht" })),
         btn(icon("close"), "ghost round", close, "Sluiten"));
       var q = el("p", { class: "g-q", text: o.vraag });
       if (alreadyDone) q.appendChild(el("span", { class: "g-again", text: " Je hebt deze al gedaan. Nog een keer mag!" }));
@@ -898,7 +904,7 @@
       grid.appendChild(el("button", { type: "button", class: "slot" + (have ? " have" : ""), style: { "--d": (i * 0.03) + "s" }, onclick: function () { go(stopLink(i)); }, "aria-label": have ? s.item[1] + ", van " + s.naam : "Nog leeg: " + s.naam },
         have ? itemArt(s, "slot-ic") : el("span", { class: "slot-ic", text: "?" }), el("span", { class: "slot-t", text: have ? s.item[1] : s.naam })));
     });
-    var code = el("div", { class: "code-row", role: "img", "aria-label": "Cijfers voor de grote kluis" });
+    var code = el("div", { class: "code-row", role: "img", "aria-label": "Cijfers voor de grote kluis: " + digits().map(function (s) { return isDone(s) ? String(s.cijfer) : "nog onbekend"; }).join(", ") });
     digits().forEach(function (s) { code.appendChild(el("span", { class: "code-d" + (isDone(s) ? " on" : ""), text: isDone(s) ? String(s.cijfer) : "?" })); });
     show([hud(),
       el("div", { class: "locker-head" }, el("p", { class: "eyebrow", text: "Onderzoeker " + ((state.agent && state.agent.naam) || "") }), el("h1", { class: "h-display", text: "Mijn kluisje" }),
@@ -1034,7 +1040,7 @@
     if (r.kind === "stop") {
       var first = !state.found[r.item.id];
       state.found[r.item.id] = true; state.laatst = r.item.id; save(); pendingGame = true;
-      pendingBanner = first ? "Gevonden! De missies van " + r.item.naam + " zijn open." : "Je bent bij " + r.item.naam + ".";
+      pendingBanner = first ? ((r.item.opdrachten || []).length > 1 ? "Gevonden! De spelletjes van " + r.item.naam + " zijn open." : "Gevonden! Het spelletje van " + r.item.naam + " is open.") : "Je bent bij " + r.item.naam + ".";
       navigate(stopLink(r.idx), replace);
     } else {
       var f2 = !state.secrets[r.item.id];
@@ -1112,9 +1118,9 @@
     var maxD = pickd.reduce(function (m, s) { return Math.max(m, mapDist(here, s)); }, 1);
     pickd.forEach(function (s, k) {
       var isNext = s === nextStop, done = isDone(s);
-      var t = el("button", { type: "button", class: "hud-tag" + (isNext ? " next" : "") + (done ? " done" : ""), "aria-label": (isNext ? "Volgende missie: " : "") + (s.kort || s.naam), onclick: function () { stopAll(); go("#/stop/" + s.id); } },
+      var t = el("button", { type: "button", class: "hud-tag" + (isNext ? " next" : "") + (done ? " done" : ""), "aria-label": (isNext ? "Volgende plek: " : "") + (s.kort || s.naam), onclick: function () { stopAll(); go("#/stop/" + s.id); } },
         el("span", { class: "hud-arrow", "aria-hidden": "true" }),
-        el("span", { class: "hud-label" }, isNext ? el("small", { text: "Volgende missie" }) : null, el("strong", { text: (s.kort || s.naam) + (done ? " ✓" : "") })));
+        el("span", { class: "hud-label" }, isNext ? el("small", { text: "Volgende plek" }) : null, el("strong", { text: (s.kort || s.naam) + (done ? " ✓" : "") })));
       t._b = mapBearing(here, s); t._d = mapDist(here, s) / maxD; t._row = k % 3;
       tags.push(t); layer.appendChild(t);
     });
@@ -1208,7 +1214,7 @@
     ov.querySelector(".scan-top button").focus();
     sfx("whoosh");
     var md = navigator.mediaDevices;
-    if (!md || !md.getUserMedia || typeof window.jsQR !== "function") { msg.textContent = "De camera werkt hier niet. Typ de code van de poster."; return; }
+    if (!md || !md.getUserMedia) { msg.textContent = "De camera werkt hier niet. Scan de poster met de camera-app van je telefoon, of typ de code."; return; }
     var canvas = document.createElement("canvas"), ctx = canvas.getContext("2d", { willReadFrequently: true });
     function tick(ts) {
       if (closed) return;
@@ -1236,15 +1242,31 @@
         else msg.textContent = "Deze QR-code hoort niet bij de rondleiding.";
       }
     }
-    md.getUserMedia({ video: { facingMode: { ideal: "environment" } }, audio: false }).then(function (s) {
-      if (closed) { s.getTracks().forEach(function (t) { t.stop(); }); return; }
-      stream = s; video.srcObject = s;
-      var p = video.play(); if (p && p.catch) p.catch(function () {});
-      raf = requestAnimationFrame(tick);
-    }).catch(function (err) {
-      var denied = err && (err.name === "NotAllowedError" || err.name === "SecurityError");
-      msg.textContent = denied ? "De camera mag niet worden gebruikt. Typ de code van de poster." : "Geen camera gevonden. Typ de code van de poster.";
+    /* de QR-lezer (jsQR, 257 kB) laden we pas als de scanner opengaat: de meeste gezinnen scannen met hun camera-app */
+    loadQR(function (ok) {
+      if (closed) return;
+      if (!ok) { msg.textContent = "De scanner laadt niet. Scan de poster met de camera-app van je telefoon, of typ de code."; return; }
+      md.getUserMedia({ video: { facingMode: { ideal: "environment" } }, audio: false }).then(function (s) {
+        if (closed) { s.getTracks().forEach(function (t) { t.stop(); }); return; }
+        stream = s; video.srcObject = s;
+        var p = video.play(); if (p && p.catch) p.catch(function () {});
+        raf = requestAnimationFrame(tick);
+      }).catch(function (err) {
+        var denied = err && (err.name === "NotAllowedError" || err.name === "SecurityError");
+        msg.textContent = denied ? "De camera mag hier niet aan. Scan de poster met de camera-app van je telefoon, of typ de code." : "Geen camera gevonden. Scan de poster met de camera-app van je telefoon, of typ de code.";
+      });
     });
+  }
+  var qrLaden = null;
+  function loadQR(cb) {
+    if (typeof window.jsQR === "function") return cb(true);
+    if (!qrLaden) {
+      qrLaden = [];
+      var sc = document.createElement("script"); sc.src = "lib/jsQR.js"; sc.async = true;
+      sc.onload = sc.onerror = function () { var ok = typeof window.jsQR === "function", l = qrLaden; if (!ok) { qrLaden = null; sc.remove(); } l.forEach(function (f) { f(ok); }); };
+      document.head.appendChild(sc);
+    }
+    qrLaden.push(cb);
   }
 
   /* ================= ingebouwde opdrachten ================= */
@@ -1262,7 +1284,7 @@
           b.classList.add("good"); api.sfx("good"); api.burst(b, 20); msg.textContent = o.uitleg || "Goed!";
           Array.prototype.forEach.call(box.children, function (c) { c.disabled = true; });
           api.done(3 - Math.min(2, wrong));
-        } else { wrong++; b.classList.add("bad"); b.disabled = true; api.sfx("bad"); msg.textContent = "Helaas. Probeer het nog eens!"; }
+        } else { wrong++; b.classList.add("bad"); b.disabled = true; api.sfx("bad"); msg.textContent = "Nog niet goed. Probeer het nog eens!"; }
       } }, el("span", { class: "mc-l", text: "ABCD"[n] }), el("span", { text: o.opties[k] })));
     });
     host.appendChild(box); host.appendChild(msg);
