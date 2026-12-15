@@ -32,7 +32,10 @@ function mix(a, b, t) { return a + (b - a) * t; }
 // ---------------------------------------------------------------- opslag (alleen op dit apparaat)
 var data = { geluid: false, muziek: true, vragen: true, opdr: {}, sets: {} };   // vragen: standaard aan; alleen een eigen keuze met de schakelaar (vragenZelf) telt
 try { var ruw = localStorage.getItem(SLEUTEL); if (ruw) { var d0 = JSON.parse(ruw); if (d0 && typeof d0 === 'object') { data.geluid = !!d0.geluid; if (typeof d0.muziek === 'boolean') data.muziek = d0.muziek; if (d0.vragenZelf && typeof d0.vragen === 'boolean') { data.vragen = d0.vragen; data.vragenZelf = true; } data.opdr = d0.opdr || {}; data.sets = d0.sets || {}; } } } catch (e) {}
-function bewaar() { try { localStorage.setItem(SLEUTEL, JSON.stringify(data)); } catch (e) {} }
+// ?vragen=0 in het adres: deze keer zonder vragen (alleen snowboarden). Wordt niet bewaard.
+var vragenUitAdres = /[?&]vragen=0(&|$)/.test(location.search), vragenEigen = data.vragen;
+if (vragenUitAdres) data.vragen = false;
+function bewaar() { try { var kopie = JSON.parse(JSON.stringify(data)); if (vragenUitAdres && !kopie.vragenZelfNu) kopie.vragen = vragenEigen; delete kopie.vragenZelfNu; localStorage.setItem(SLEUTEL, JSON.stringify(kopie)); } catch (e) {} }
 function setData(id) { if (!data.sets[id]) data.sets[id] = { best: 0, ritten: 0, gezien: {}, fout: {} }; return data.sets[id]; }
 
 // ---------------------------------------------------------------- opdrachten
@@ -1473,7 +1476,7 @@ $('bPauze').addEventListener('click', pauze);
 $('bDoor').addEventListener('click', function () { if (document.activeElement) document.activeElement.blur(); staat = 'spel'; laatste = 0; toon(''); cv.focus(); muziekOpen(); });
 function zetMuziek(aan) { data.muziek = aan; bewaar(); $('sMuziek').checked = aan; $('pMuziek').checked = aan; if (!aan) muziekStop(); else if (staat === 'spel') muziekStart(); else if (staat === 'pauze') { muziekStart(); muziekDemp(); } }
 $('sMuziek').addEventListener('change', function () { zetMuziek(this.checked); });
-$('sVragen').addEventListener('change', function () { data.vragen = this.checked; data.vragenZelf = true; bewaar(); hudOud = {}; });
+$('sVragen').addEventListener('change', function () { data.vragen = this.checked; data.vragenZelf = true; data.vragenZelfNu = true; bewaar(); hudOud = {}; });
 $('pMuziek').addEventListener('change', function () { zetMuziek(this.checked); });
 $('bStop').addEventListener('click', function () { einde('Rit gestopt'); });
 document.addEventListener('visibilitychange', function () { if (document.hidden) { pauze(); if (MZ.ctx) try { MZ.ctx.suspend(); } catch (e) {} } else if (MZ.ctx) { try { MZ.ctx.resume(); } catch (e) {} } });

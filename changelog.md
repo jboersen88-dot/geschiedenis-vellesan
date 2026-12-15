@@ -1,3 +1,10 @@
+## 2026-12-15 · Poederrit: link om zonder vragen te snowboarden
+
+- **Wat**: de docent wil de game ook zonder vragen kunnen spelen. Met `?vragen=0` in het adres (bijvoorbeeld `snowboard/index.html?set=g1&vragen=0`) komen er deze keer geen vragen; de berghutten geven dan alleen energie. Leerlingen met de gewone link krijgen nog steeds na elke minuut vragen.
+- **Hoe**: `vragenUitAdres` in `spel.js`. De keuze uit het adres wordt niet opgeslagen; wie in die rit de schakelaar zelf omzet, houdt wel die keuze. Versie `?v=20261215a`.
+
+Getest (Chromium, iPad-emulatie): met `?vragen=0` staat de schakelaar uit en komen er geen vragen, ook niet na meer dan een minuut; zonder de parameter staan de vragen weer aan; niets in de opslag veranderd; geen consolefouten; de drie checks op 0.
+
 ## 2026-12-14 · Poederrit: vragen weer aan, na elke minuut snowboarden
 
 - **Wat**: de docent wil de vragen terug: één minuut snowboarden, dan een vragenronde (3 vragen), dan weer een minuut. Boven de energiebalk staat "vragen over 0:45". Na de ronde begint de minuut opnieuw.
