@@ -353,7 +353,7 @@ function bestand(){var naam=document.getElementById("lnaam").value.trim(),klas=d
   var d=D[cur],m=maxPts(cur),p=mcScore()+openScore()+rekScore(),g=gradeOf(p,m),X=ovzData(),nu=new Date(),
     dat=nu.toLocaleDateString("nl-NL",{day:"numeric",month:"long",year:"numeric"})+" om "+nu.toLocaleTimeString("nl-NL",{hour:"2-digit",minute:"2-digit"}),
     goed=X.filter(function(x){return x.st===2;}),nog=X.filter(function(x){return x.st<2;}).sort(function(a,b){return a.pct-b.pct;}),W=OW();
-  var kl={0:"#c2484d",1:"#b07a12",2:"#1d8a5a"},h='<!doctype html><html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Resultaat '+esc(d.t)+' · '+esc(naam)+'</title><style>'+
+  var kl={0:"#b44147",1:"#b07a12",2:"#1d8a5a"},h='<!doctype html><html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Resultaat '+esc(d.t)+' · '+esc(naam)+'</title><style>'+
     'body{font:16px/1.5 -apple-system,Inter,Arial,sans-serif;color:#201a14;background:#f6f0e6;margin:0;padding:24px}main{max-width:760px;margin:auto;background:#fffdf9;border:1px solid #e6dac4;border-radius:18px;padding:24px}'+
     'h1{font-family:Georgia,serif;color:#1f5f4e;margin:0 0 4px}h2{font-size:19px;color:#1f5f4e;margin:22px 0 6px}table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid #e6dac4;padding:7px 6px;text-align:left;vertical-align:top}'+
     '.c{font-size:44px;font-weight:700;color:#1f5f4e}.t{display:inline-block;padding:1px 9px;border-radius:99px;color:#fff;font-size:13px}.m{color:#6f6556}li{margin:6px 0}</style></head><body><main>'+
@@ -870,7 +870,7 @@ s = rep(s, '"Je hebt "+miss+" vraag"+(miss>1?"en":"")+" nog niet beantwoord. Toc
 # donkere modus: kleine gekleurde tekst (labels, cijfer, meldingen) kreeg contrast van ongeveer 3:1. Lichtere tinten, alleen voor tekst.
 _i = s.index("</style>")
 s = s[:_i] + """/* tekstkleuren met genoeg contrast in licht en donker (12 dec 2026) */
-:root{--berry-t:#c2484d;--bad-t:#c0392b;--ok-t:#1d8a5a;--teal-t:#2f8f86}
+:root{--berry-t:#b44147;--bad-t:#c0392b;--ok-t:#1d8a5a;--teal-t:#2f8f86}
 :root[data-theme=dark]{--berry-t:#ff8d90;--bad-t:#ff8a80;--ok-t:#6fd39b;--teal-t:#5cc4b9}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]){--berry-t:#ff8d90;--bad-t:#ff8a80;--ok-t:#6fd39b;--teal-t:#5cc4b9}}
 .eyebrow,.pk .go,.q .n,.tnu,.tster,.tbezig,#tpm{color:var(--berry-t)}

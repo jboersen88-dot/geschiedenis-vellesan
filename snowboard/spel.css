@@ -1,7 +1,7 @@
 /* Poederrit: snowboardgame van de lessite. Kleuren en letters volgen de huisstijl. */
 :root{
-  --groen:#1f5f4e; --koraal:#ff8d90; --koraal-tekst:#c2484d; --teal:#2f8f86; --creme:#f6f0e6;
-  --vlak:#fffdf8; --tekst:#17332c; --zacht:#5a6f68; --lijn:#e4dccd; --goed:#1f7a52; --fout:#c2484d;
+  --groen:#1f5f4e; --koraal:#ff8d90; --koraal-tekst:#b44147; --teal:#2f8f86; --creme:#f6f0e6;
+  --vlak:#fffdf8; --tekst:#17332c; --zacht:#5a6f68; --lijn:#e4dccd; --goed:#1f7a52; --fout:#b44147;
   --knop:rgba(255,253,248,.82); --knop-tekst:#17332c; --schaduw:0 18px 50px rgba(23,51,44,.18);
   --kop:"Fraunces",Georgia,serif; --letter:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
 }

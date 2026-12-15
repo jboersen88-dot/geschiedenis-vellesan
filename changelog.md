@@ -1,3 +1,27 @@
+## 2026-12-15 · Plug-ins van andere ontwikkelaars: axe-test, automatische controles en contrast
+
+Joost vroeg om diep te zoeken naar plug-ins die de site beter maken, ook van andere ontwikkelaars. Twee daarvan zijn meteen ingezet, omdat ze gratis zijn, geen account vragen en niets aan de site toevoegen wat leerlingen laden.
+
+- **axe-core** (Deque, open source): nieuwe test `tools/axecheck.js`. Opent tien belangrijke pagina's in een echte browser op 375 en 820 px, licht en donker, en meet wat `a11ycheck.py` niet kan zien: kleurcontrast, namen van knoppen en beelden, knoppen in knoppen, consolefouten en horizontaal scrollen. De eerste ronde vond ruim 100 fouten.
+- **GitHub Actions**: `.github/workflows/controles.yml` draait vragencheck, linkcheck, a11ycheck en axecheck bij elke pull request en elke wijziging op `main`. Rood betekent niet samenvoegen. Het live zetten via GitHub Pages verandert niet.
+- **Opgelost door de axe-test**:
+  - Koraal als tekst op crème: `#c2484d` wordt `#b44147` in alle pagina's en bouwscripts (contrast 4,3 en 4,0 werd 4,9 en 4,6). Het verschil is nauwelijks te zien. CLAUDE.md is aangepast.
+  - Donkere modus, oefenomgeving: wit op lichtkoraal (2,0:1) bij het gekozen tabblad en gekozen knoppen. Nu donkere tekst (`--on-berry`).
+  - Teal en oker als achtergrond van labels met witte tekst (3,9 en 3,6): donkerder teal `#22716a` en oker `#9a6418` in de oefenomgeving. Kopjes in teal op crème ook donkerder (`--teal-t`).
+  - Boekje 2 donker: knoppen `#d9575c` worden `#c94a50` (wit erop 4,6). PowerPoint-icoontje iets donkerder. Nummertjes op de Geschiedenis-startpagina iets donkerder.
+  - Begrippenkaarten (flipkaarten): de kaart had de rol knop met een knop erin. Nu rol `group`; tikken en Enter werken zoals eerst.
+  - Heldenbeelden zonder beschrijving krijgen `aria-hidden` in plaats van een lege `role="img"`. De fotostrip in de oefenomgeving is met het toetsenbord te bereiken.
+  - "Klaar met leren?" op de groene band naar de oefenomgeving (nieuw uit #121): koraal op groen had contrast 3,4. Nu lichter koraal `#ffc2c3` (4,9). Direct gevonden door de nieuwe test.
+  - Oefenomgeving op 820 px (iPad): de vier grote tabbladknoppen liepen met een breder lettertype (als Inter niet laadt) buiten beeld. De uitlegregel onder de knoppen verdwijnt nu tot 900 px in plaats van 760 px. Gevonden doordat de test op GitHub andere lettertypes heeft.
+  - Het logo "MB" op de telefoon: de naam voor de schermlezer begint nu ook met "MB", zodat spraakbesturing ("tik op MB") werkt.
+- Versie van `economie.js` en `economie.css` op `20261215d` (na samenvoegen met #121 en #124). Alle oefenomgevingen en `boekje-2/app.html` opnieuw gebouwd met de bouwscripts.
+
+Bewust overgeslagen in de axe-test: de menubalk boven de foto in de hero (axe kan contrast op een foto niet meten en meldt dan onterecht 1:1) en de kaarten "Boekje 3/4 volgt later".
+
+Getest: axecheck op 0 (40 combinaties van pagina, breedte en thema), vragencheck, linkcheck en a11ycheck op 0, schermafbeeldingen van de oefenomgeving (licht en donker) en een leerpagina bekeken. De workflow op GitHub is getest bij het openen van de pull request. Niet getest: echte iPad met Safari, en pagina's buiten de tien in de test (die hebben dezelfde stylesheet, maar kunnen eigen kleuren hebben).
+
+Voor Joost om te controleren: of het koraal er nog goed uitziet (iets donkerder), en of je de donkere tekst op de koraal knoppen in de donkere modus mooi vindt.
+
 ## 2026-12-15 · Economie 4 mavo H3 "We gaan voor winst": eigen fotobeelden uit Gemini
 
 Negen AI-illustraties (Nano Banana 3, vaste promptstijl) in `economie/img/foto/j4h3/`: winst (hero: ondernemer achter de toonbank van een drukke koffiebar), kosten (bakker met rekeningen, map "Kosten"), kostprijs (meubelmaker met label "Verkoopprijs"), omzet (rij in de bakkerij, bordje "Omzet"), productie (één technicus bij een volautomatische lijn), markt (zaterdagmarkt), prijs (bord "Aanbieding" in de supermarkt), macht (klein winkeltje naast een megawinkel) en toezicht (inspecteurs met een rapport "Eerlijke concurrentie"). `foto:1` in RIJK; oefentoets-hero `j4h3/winst`. Getest: hoofdstukpagina en paragraaf 3.4, alle beelden laden.

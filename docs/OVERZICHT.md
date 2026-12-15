@@ -323,7 +323,7 @@ De korte, bindende versie staat in [`CLAUDE.md`](../CLAUDE.md). Hieronder dezelf
 - Gewone HTML, CSS en JavaScript. Geen framework, geen build-stap, geen externe bibliotheken.
 - Inhoud in databestanden, pagina's uit bouwscripts. Verbeteringen horen in `economie.js`, `economie.css` en de bouwscripts, zodat alle hoofdstukken ze krijgen.
 - Bestaande opslagsleutels en deep links blijven werken.
-- Vóór elke push: `vragencheck`, `linkcheck` en `a11ycheck` op 0, en een browsertest op 375 en 820 px in licht en donker.
+- Vóór elke push: `vragencheck`, `linkcheck`, `a11ycheck` en `axecheck` (axe-core in een echte browser, `tools/axecheck.js`) op 0, en een browsertest op 375 en 820 px in licht en donker. Sinds 15 dec 2026 draaien ze ook vanzelf op GitHub bij elke pull request (`.github/workflows/controles.yml`).
 - Elke wijziging krijgt een stukje in `changelog.md`: wat, hoe, wat getest is en wat niet, en wat de docent moet controleren. Eerlijk over wat niet getest is.
 - De site is live en leerlingen gebruiken hem. Alleen werk dat af is en getest komt op `main`.
 - Stop alleen bij iets wat niet terug te draaien is, zoals bestanden of voortgang van leerlingen verwijderen.

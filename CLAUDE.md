@@ -61,7 +61,7 @@ Houd leren en oefenen gescheiden. Geen lesstof in de oefenomgeving, geen oefenin
 
 ## Vormgeving
 
-- Kleuren: bosgroen `#1f5f4e`, koraal `#ff8d90` (als tekst op crème `#c2484d`), teal `#2f8f86`, crème `#f6f0e6`.
+- Kleuren: bosgroen `#1f5f4e`, koraal `#ff8d90` (als tekst op crème `#b44147`, donkerder gemaakt voor contrast 4,5:1), teal `#2f8f86`, crème `#f6f0e6`.
 - Letters: Fraunces voor koppen, Inter voor tekst. Laad de stylesheet niet blokkerend (`media="print" onload="this.media='all'"` met `noscript`).
 - Licht en donker via CSS-variabelen.
 - Beweging: rustige fades, stap voor stap, inzoomen vanuit een overzicht. Alleen `transform` en `opacity`. Alles respecteert `prefers-reduced-motion`.
@@ -99,9 +99,10 @@ Besluit van de docent (15 dec 2026): bij alles wat je voor de site bouwt, gebrui
 python3 -I tools/vragencheck.py
 python3 -I tools/linkcheck.py
 python3 -I tools/a11ycheck.py
+node tools/axecheck.js   # eenmalig: npm install --no-save axe-core@4 playwright
 ```
 
-Alle drie op 0. Daarna een browsertest (`python3 -m http.server`) op 375 en 820 px, in licht en donker, zonder consolefouten.
+Alle vier op 0. `axecheck` test de belangrijkste pagina's in een echte browser op 375 en 820 px, licht en donker (contrast, namen, consolefouten, horizontaal scrollen). Dezelfde vier draaien ook vanzelf op GitHub bij elke pull request (`.github/workflows/controles.yml`): voeg niet samen als ze rood zijn. Kijk daarna zelf in de browser bij wat je veranderd hebt.
 
 ## Werkwijze
 

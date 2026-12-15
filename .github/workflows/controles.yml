@@ -1,0 +1,40 @@
+# Automatische controles bij elke pull request en elke wijziging op main.
+# Draait dezelfde controles als in CLAUDE.md onder "Vóór elke push", plus de axe-test in een echte browser.
+# Verandert niets aan de site of aan hoe GitHub Pages de site live zet.
+name: Controles
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  regels:
+    name: Vragen, links en toegankelijkheid (HTML)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python3 -I tools/vragencheck.py
+      - run: python3 -I tools/linkcheck.py
+      - run: python3 -I tools/a11ycheck.py
+
+  browser:
+    name: Toegankelijkheid in de browser (axe, 375 en 820 px, licht en donker)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: npm install --no-save --no-package-lock axe-core@4 playwright@1
+      - run: npx playwright install --with-deps chromium
+      - run: node tools/axecheck.js

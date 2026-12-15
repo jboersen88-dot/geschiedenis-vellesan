@@ -2,7 +2,7 @@
 // Gebruik: node tools/beelden/maak.js [map ...]   -> economie/img/<map>/<naam>.jpg (1200 x 800)
 // Scènes staan in tools/beelden/scenes.js. Vereist Playwright (alleen om te tekenen, niet voor de site).
 const { chromium } = require("playwright"), path = require("path"), fs = require("fs");
-const K = { green: "#1f5f4e", deep: "#143f35", coral: "#ff8d90", berry: "#c2484d", teal: "#2f8f86", mint: "#b9d6cb", cream: "#f6f0e6", ochre: "#f2c46b", aqua: "#7fd4c9", ink: "#0f2e27" };
+const K = { green: "#1f5f4e", deep: "#143f35", coral: "#ff8d90", berry: "#b44147", teal: "#2f8f86", mint: "#b9d6cb", cream: "#f6f0e6", ochre: "#f2c46b", aqua: "#7fd4c9", ink: "#0f2e27" };
 const g = (x, y, s, inner, rot) => `<g transform="translate(${x} ${y}) scale(${s})${rot ? ` rotate(${rot})` : ""}">${inner}</g>`;
 const P = {
   // alle onderdelen zijn getekend in een vak van ongeveer 200 x 200 met het midden op (0,0)
