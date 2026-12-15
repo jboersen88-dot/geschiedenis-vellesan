@@ -1,3 +1,12 @@
+## 2026-12-15 · Jaar 4: SE's heten naar hun hoofdstukken, H7 (jaar 3) weer bij het SE van januari
+
+- **Wat**: de docent vond "SE 2" verwarrend. Voor 4 mavo is het SE van januari hun vierde SE in een toetsweek (SE4), en in jaar 3 heet dezelfde week juist SE1. Hij noemt het liever naar de stof: "SE H5, H6 en H7 (jaar 3)". Daarom heten de SE's van jaar 4 nu naar hun hoofdstukken: SE H1 en H2, SE H5, H6 en H7, SE H3 en H4. Op de kaarten staat groot H1-2, H5-7 en H3-4. Jaar 3 houdt de PTA-codes (SE 3.11 enz.).
+- **H7 uit het boek van jaar 3** ("De overheid voor ons allemaal") hoort volgens de docent bij dit SE. Het staat weer op de SE-pagina, bij Leren als derde hoofdstuk (met "boek 3 mavo") en in het Oefenlab als knop H7 met de eigen oefentoetsen en toets op maat van dat hoofdstuk. "Alles samen" heet nu "H5 + H6 + H7".
+- **Hoe**: nieuwe velden `noem` (naam op het scherm) en `nrKort` (het grote label) in `SE`; `nr` blijft voor de volgorde. Functie `seNaam`. Oefen-SE (`se56`) heet "H5, H6 en H7 (jaar 3)"; opnieuw gebouwd met `bouw-toets.py se56`, vragen niet veranderd. Adres van de pagina (`jaar-4/se-h5-en-h6`) en opslag (`eco-se56-keuze-v1`, `eco-se56-toets-v1`) niet veranderd. Versie `?v=20261215c`.
+- **Getest** (Chromium, 375, 820 en 1280 px, licht en donker): jaarpagina 4 met de nieuwe namen en knop "Naar SE H5, H6 en H7"; SE-pagina met drie hoofdstukken bij Leren; Oefenlab met de knoppen H5, H6, H7 en H5 + H6 + H7; geen consolefouten, geen horizontaal scrollen. De drie checks op 0.
+- **Niet gedaan**: de toets op maat bij "H5 + H6 + H7" en het oefen-SE gebruiken nog alleen de vragen van H5 en H6 (plus een paar overheidsvragen uit H7 in het oefen-SE). Een gemengde toets met H7 erbij kan later.
+- **Controleren door de docent**: kloppen de namen zo? Moet de toets "alles samen" ook vragen uit H7 krijgen?
+
 ## 2026-12-15 · SE-pagina's: lijnenveld en diepte in de hero (uit YouTube-filmpjes over webdesign met AI)
 
 Joost vroeg om filmpjes te zoeken waarin mensen laten zien met welke plugins ze hun site mooier maken. Bekeken: "This Claude Skill Changed Web Design Forever" (Create With AI), "I Built The Ultimate Claude Website Design Skill" (Nate Herk), "Build Cinematic Websites with Claude Code FAST" (Kyle Skelly) en "The Only Claude Code Plugins You Actually Need" (Tech With Tim). Wat past bij de regels van deze site (geen externe bibliotheken, alleen transform en opacity, rustig, iPad):
