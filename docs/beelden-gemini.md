@@ -27,6 +27,7 @@ Gemaakt op 12 december 2026 in de Gemini-omgeving van de docent (Nano Banana 3),
 - `j3h7` (2026-12-16): bestuur (Den Haag), overheid (balie in het gemeentehuis), gemeente, zekerheid (AOW-brief), uitkering, sectoren (politie, brandweer, zorg), sturen (subsidie zonnepanelen), tanken (accijns) en begroting
 - `j3h8` (2026-12-16): grens (open grens met Duitsland), haven (Rotterdam), protectie (douane bij staal), europa (vlaggen in Brussel), euro, handel (bloemen in een vrachtvliegtuig), welvaart (koffieboer), hulp (waterpomp) en wereld (containerschip)
 - `j2h3` (2026-12-16): werk (krantenwijk), contract, loon, ontslag, robot, sectoren (kas in het Westland), uitkering, veilig (steiger) en verdeling (villa naast flats)
+- `j2h4` (2026-12-16): maken (meubelmaker), factoren (brouwerij), investeren (nieuwe oven), kolom (zagerij), kringloop (recycling), milieu, ondernemer (fietsenmaker), productiviteit (kaaslijn) en winst (vol terras)
 
 De namen zijn gelijk aan de oude icoonplaatjes in `economie/img/<map>/`, zodat omzetten eenvoudig is. Let op: het oude `j4h6/vermogen.jpg` hoorde bij "Heffingskorting"; het nieuwe beeld heet `heffingskorting`.
 
