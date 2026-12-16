@@ -1,3 +1,8 @@
+## 2026-12-16 · 3 mavo H8: eigen AI-foto's
+
+- **3 mavo H8** heeft nu eigen AI-foto's uit Gemini in `economie/img/foto/j3h8/`: grens (open grens met Duitsland), haven (Rotterdam), protectie (douane bij staal), europa (vlaggen in Brussel), euro, handel (bloemen in een vrachtvliegtuig), welvaart (koffieboer), hulp (waterpomp) en wereld (containerschip). `foto:1` in RIJK, nieuwe alt-tekst, hero in oefen- en toetspagina.
+- **Getest**: elk beeld dat het hoofdstuk, oefen.html en toets.html gebruiken bestaat; beelden zelf bekeken.
+
 ## 2026-12-16 · 3 mavo H7: eigen AI-foto's
 
 - **3 mavo H7** heeft nu eigen AI-foto's uit Gemini in `economie/img/foto/j3h7/`: bestuur (Den Haag), overheid (balie in het gemeentehuis), gemeente, zekerheid (AOW-brief), uitkering, sectoren (politie, brandweer, zorg), sturen (subsidie zonnepanelen), tanken (accijns) en begroting. `foto:1` in RIJK, nieuwe alt-tekst, hero in oefen- en toetspagina.

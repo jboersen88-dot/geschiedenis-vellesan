@@ -149,10 +149,10 @@ var RIJK={"jaar-4/hoofdstuk-0-rekenvaardigheden":{map:"j4h0",soort:"reken",kop:[
   intro:"Hoe wordt een product gemaakt, wat verdient een bedrijf eraan en hoe komt de prijs tot stand? Vier paragrafen met veel rekenwerk.",
   par:"Vier paragrafen over produceren, winst en de markt.",beeld:"Beelden: AI-illustraties, gemaakt voor deze site",reken:"Toegevoegde waarde, afschrijving, verkoopprijs en consumentenprijs, omzet en winst, marktaandeel, kostprijs en arbeidsproductiviteit.",games:"Een snelle quiz, Swipe & Scoor en begrippen-memory.",
   kleur:{"6.1":["var(--coral)","var(--berry)"],"6.2":["#7fd4c9","var(--teal)"],"6.3":["#f2c46b","var(--ochre)"],"6.4":["#b9d6cb","var(--green)"]}},
-  "jaar-3/mavo/hoofdstuk-8-over-economische-grenzen":{map:"j3h8",kop:["Over de ","grens"],hero:"grens-h",kaart:{"8.1":"haven-k","8.2":"protectie-k","8.3":"europa-k","8.4":"welvaart-k"},
-  alt:"Illustratie van een vrachtschip en een wereldbol",
+  "jaar-3/mavo/hoofdstuk-8-over-economische-grenzen":{map:"j3h8",foto:1,kop:["Over de ","grens"],hero:"grens-h",kaart:{"8.1":"haven-k","8.2":"protectie-k","8.3":"europa-k","8.4":"welvaart-k"},
+  alt:"AI-illustratie: vrachtwagens rijden vrij over de grens tussen Nederland en Duitsland, met een leeg douanehuisje langs de weg",
   intro:"Waarom handelen landen met elkaar, hoe beschermen ze hun eigen bedrijven, wat doet de EU en waarom zijn sommige landen arm? Vier paragrafen over de wereld.",
-  par:"Vier paragrafen over handel, de EU en welvaart in de wereld.",beeld:"Beelden: gemaakt voor deze site",reken:"De export- en importquote, het handelssaldo, invoerrechten en het inkomen per hoofd van de bevolking.",games:"Een snelle quiz, Swipe & Scoor en begrippen-memory.",
+  par:"Vier paragrafen over handel, de EU en welvaart in de wereld.",beeld:"Beelden: AI-illustraties, gemaakt voor deze site",reken:"De export- en importquote, het handelssaldo, invoerrechten en het inkomen per hoofd van de bevolking.",games:"Een snelle quiz, Swipe & Scoor en begrippen-memory.",
   kleur:{"8.1":["var(--coral)","var(--berry)"],"8.2":["#7fd4c9","var(--teal)"],"8.3":["#f2c46b","var(--ochre)"],"8.4":["#b9d6cb","var(--green)"]}}};
 /* SE-pagina's in de nieuwe opzet: de hoofdstukken van het SE (leren) en de oefenstof (oefenen) op één plek */
 var SE={"jaar-4/se-h1-h2-h8":{nr:1,noem:"H1 en H2",nrKort:"H1-2",naam:"Hoofdstuk 1 en 2",kort:"Inkomen en consumptie",kop:["SE: hoofdstuk 1 ","en 2"],hero:"j4h1/inkomen",foto:"j4h1/inkomen",
