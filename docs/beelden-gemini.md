@@ -25,6 +25,7 @@ Gemaakt op 12 december 2026 in de Gemini-omgeving van de docent (Nano Banana 3),
 - `j4h4` (15 dec 2026): werk, bescherming, cao, baan, vormen, sectoren, arbeidsmarkt, zoeken, conjunctuur
 - `j3h6` (2026-12-16): productie (fietsfabriek), keten (melk van boer naar tankwagen), winst, markt, kosten, aandeel, machine, mvo en prijs
 - `j3h7` (2026-12-16): bestuur (Den Haag), overheid (balie in het gemeentehuis), gemeente, zekerheid (AOW-brief), uitkering, sectoren (politie, brandweer, zorg), sturen (subsidie zonnepanelen), tanken (accijns) en begroting
+- `j3h8` (2026-12-16): grens (open grens met Duitsland), haven (Rotterdam), protectie (douane bij staal), europa (vlaggen in Brussel), euro, handel (bloemen in een vrachtvliegtuig), welvaart (koffieboer), hulp (waterpomp) en wereld (containerschip)
 
 De namen zijn gelijk aan de oude icoonplaatjes in `economie/img/<map>/`, zodat omzetten eenvoudig is. Let op: het oude `j4h6/vermogen.jpg` hoorde bij "Heffingskorting"; het nieuwe beeld heet `heffingskorting`.
 
