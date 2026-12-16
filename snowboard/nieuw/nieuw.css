@@ -35,8 +35,10 @@ body{background:#9fc3e6}
 #kompas span{background:rgba(14,36,32,.55);color:#fff}
 #kompas i{color:#8fe6d3}
 #trick{top:20%}
-#trick.fout{color:#ffd9da}
-#trick small{text-shadow:0 1px 2px rgba(23,51,44,.8),0 3px 14px rgba(23,51,44,.6)}
+/* melding midden in beeld: een donkere rand om de letters, zodat hij ook leesbaar is op een rode poort of witte sneeuw */
+#trick{text-shadow:0 0 2px #0d2621,0 0 3px #0d2621,1px 1px 0 #0d2621,-1px -1px 0 #0d2621,1px -1px 0 #0d2621,-1px 1px 0 #0d2621,0 3px 0 rgba(13,38,33,.7),0 8px 24px rgba(13,38,33,.5)}
+#trick.fout{color:#ffe7e8}
+#trick small{text-shadow:0 0 2px #0d2621,0 0 3px #0d2621,1px 1px 0 #0d2621,-1px -1px 0 #0d2621,0 2px 10px rgba(13,38,33,.7)}
 #tip{background:rgba(31,95,78,.92);box-shadow:0 6px 24px rgba(10,30,40,.25)}
 @media (prefers-color-scheme:dark){.knop{border-color:rgba(255,255,255,.28)}}
 /* koppen krijgen de focus voor schermlezers; een rand eromheen is daar niet nodig (knoppen houden hun rand) */
@@ -277,3 +279,6 @@ h1[tabindex="-1"]:focus,h2[tabindex="-1"]:focus{outline:none}
 .eind-kennis{display:flex;align-items:center;gap:12px;margin:14px 0 4px;padding:14px 16px;border-radius:16px;background:linear-gradient(120deg,rgba(212,167,44,.2),rgba(242,184,75,.08));border:1.5px solid rgba(212,167,44,.55)}
 .eind-kennis svg{flex:none;color:#c8961f}
 .eind-kennis p{margin:0;font-weight:700;line-height:1.4}
+
+/* Tricks: eerst hoe je ze doet, dan de lijst */
+.trick-bediening{margin-bottom:10px;padding-bottom:4px;border-bottom:1px solid var(--lijn)}

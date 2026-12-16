@@ -49,7 +49,7 @@
     </div>
     <div class="tijd slalom-hud" id="hSlalomDoos" hidden>
       <svg class="tijd-icoon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 21.5V3" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/><path d="M6 3.6h11.2l-2.6 3.9 2.6 3.9H6" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round"/></svg>
-      <span class="vh">Poorten gehaald:</span><span id="hSlalomN">0</span><span class="sl-van" aria-hidden="true">/</span><span class="vh">van</span><span id="hSlalomT" class="sl-van">20</span>
+      <span class="vh">Poorten gehaald:</span><span id="hSlalomN">0</span><span class="sl-van" aria-hidden="true">/</span><span class="vh">van</span><span id="hSlalomT" class="sl-van">16</span>
     </div>
     <span id="hTijdPlus" class="tijd-plus" aria-hidden="true"></span>
   </div>
@@ -78,22 +78,22 @@
   <div id="railTik" aria-hidden="true">Tik om eraf te springen</div>
 
   <div class="knoppen links">
-    <button type="button" class="knop boost" id="kBoost" aria-label="Boost: extra vaart"><span class="boost-balk" aria-hidden="true"><i id="hBoost"></i></span>Boost<kbd class="toets">shift</kbd></button>
-    <button type="button" class="knop draai" id="kLinks" aria-label="Naar links sturen. In de lucht: naar links draaien">
+    <button type="button" class="knop boost" id="kBoost" aria-label="Boost shift: extra vaart"><span class="boost-balk" aria-hidden="true"><i id="hBoost"></i></span>Boost <kbd class="toets" aria-hidden="true">shift</kbd></button>
+    <button type="button" class="knop draai" id="kLinks" aria-label="Links: sturen, in de lucht draaien">
       <svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      <span>Links</span><kbd class="toets">←</kbd>
+      <span>Links</span> <kbd class="toets" aria-hidden="true">←</kbd>
     </button>
-    <button type="button" class="knop draai" id="kRechts" aria-label="Naar rechts sturen. In de lucht: naar rechts draaien">
+    <button type="button" class="knop draai" id="kRechts" aria-label="Rechts: sturen, in de lucht draaien">
       <svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      <span>Rechts</span><kbd class="toets">→</kbd>
+      <span>Rechts</span> <kbd class="toets" aria-hidden="true">→</kbd>
     </button>
   </div>
   <div class="knoppen rechts">
-    <button type="button" class="knop grab" id="kIndy" aria-label="Grab: Indy">Indy<kbd class="toets">Z</kbd></button>
-    <button type="button" class="knop grab" id="kMethod" aria-label="Grab: Method">Method<kbd class="toets">X</kbd></button>
-    <button type="button" class="knop grab hoog" id="kFlip" aria-label="Backflip">Flip<kbd class="toets">↓</kbd></button>
+    <button type="button" class="knop grab" id="kIndy" aria-label="Indy Z: board vastpakken">Indy <kbd class="toets" aria-hidden="true">Z</kbd></button>
+    <button type="button" class="knop grab" id="kMethod" aria-label="Method X: board vastpakken">Method <kbd class="toets" aria-hidden="true">X</kbd></button>
+    <button type="button" class="knop grab hoog" id="kFlip" aria-label="Flip: backflip">Flip <kbd class="toets" aria-hidden="true">↓</kbd></button>
     <div class="veeg-hint" aria-hidden="true"><b>Veeg</b><span><i>↑</i>spring · flip</span><span><i>↗</i>cork</span><span><i>←→</i>360</span><span><i>↓</i>grab</span></div>
-    <button type="button" class="knop spring" id="kSpring" aria-label="Springen">Spring<kbd class="toets">spatie</kbd></button>
+    <button type="button" class="knop spring" id="kSpring">Spring <kbd class="toets" aria-hidden="true">spatie</kbd></button>
   </div>
 </div>
 
@@ -182,21 +182,22 @@
     </div>
     <div id="pUitleg" role="tabpanel" aria-labelledby="tabUitleg" hidden>
       <ul class="uitleg">
-        <li><b>iPad</b>: houd je vinger links of rechts van je snowboarder om te sturen, ook in de lucht. <b>Veeg</b> omhoog om te springen. In de lucht verschijnen pijlen: veeg omhoog voor een backflip, schuin omhoog voor een cork, opzij voor een 360 en omlaag voor een grab (nog eens omlaag: Method, daarna Raket). Veeg vaker voor een dubbele trick. Op een rail of de liftkabel: tik om eraf te springen.</li>
-        <li><b>Links</b> en <b>Rechts</b>: carven. Houd vast voor een scherpe bocht. Dwars remt. De berg is open: ga ook eens naar links of rechts, het bos in.</li>
-        <li><b>Spring</b> bij een schans. Houd vast: dan zweef je langer.</li>
-        <li>In de lucht: <b>Links</b> of <b>Rechts</b> is draaien en bijsturen, <b>Flip</b> is een backflip. Samen is een cork.</li>
-        <li><b>Indy</b> en <b>Method</b> in de lucht: je pakt je board vast. Lang vasthouden is een tweak.</li>
-        <li>Land op een rail, box of de kabel van de skilift en glij. Rijd je recht op een box af, dan spring je er vanzelf op. <b>Links/Rechts</b> wisselt, <b>Indy</b> en <b>Method</b> zijn nose en tail press.</li>
-        <li><b>Flip</b> op de grond: butter. Je combo blijft dan staan.</li>
-        <li>Land je na een 180, dan rijd je <b>switch</b> (andersom). Tricks tellen dan extra.</li>
-        <li><b>Vragen</b>: onderweg zie je bovenin een vraag met een antwoord. Klopt het antwoord? Rijd door de groene poort <b>Goed</b>. Klopt het niet? Rijd door de rode poort <b>Fout</b>. Een vraag die fout gaat, komt later terug.</li>
-        <li>Je <b>tijd</b> loopt af. Pak de klokjes op de piste: elk klokje geeft extra tijd. Een goed antwoord geeft ook extra tijd. Vallen kost tijd.</li>
-        <li><b>Slalom</b>: kies de rit Slalom. Eerst krijg je 6 vragen. Elk goed antwoord geeft 5 seconden extra. Rijd daarna tussen de vlaggen door, poort na poort, naar de finish. Een gemiste poort kost 2 seconden. Tijd over bij de finish geeft extra punten.</li>
-        <li><b>Lawine</b>: kies de rit Lawine. Bovenin zie je hoe ver hij achter je is. Een goed antwoord of een klokje: hij valt terug. Fout: hij komt dichterbij. Haalt hij je in, dan is de rit voorbij.</li>
+        <li><b>Sturen</b>: op de iPad houd je je vinger links of rechts van je snowboarder. Op de laptop: de pijltjes. Dat werkt ook in de lucht.</li>
+        <li><b>Springen</b>: veeg omhoog, of druk op de spatiebalk. Bij een schans vlieg je hoog.</li>
+        <li><b>Vragen</b>: bovenin staat een vraag met een antwoord. Klopt het? Rijd door de groene poort <b>Goed</b>. Klopt het niet? Rijd door de rode poort <b>Fout</b>. Een fout komt later terug.</li>
+        <li><b>Tijd</b>: je tijd loopt af. Een goed antwoord geeft <span data-inst="tijdPerGoed">10</span> seconden. Een klokje geeft <span data-inst="tijdPerKlok">5</span> seconden. Vallen kost tijd.</li>
+        <li><b>Munten</b>: pak de munten. Elk goed antwoord geeft er ook <span data-inst="muntenPerGoed">5</span>. Koop er spullen voor in de winkel.</li>
+        <li><b>Slalom</b>: eerst <span data-inst="slalomVragen">6</span> vragen. Elk goed antwoord geeft <span data-inst="slalomPerGoed">6</span> seconden. Rijd dan door de poorten naar de finish.</li>
+        <li><b>Lawine</b>: hij komt achter je aan. Goed antwoord: hij valt terug. Fout: hij komt dichterbij.</li>
+        <li><b>Tricks</b>: elke trick geeft punten. Kijk bij Tricks hoe je ze doet.</li>
       </ul>
     </div>
     <div id="pTricks" role="tabpanel" aria-labelledby="tabTricks" hidden>
+      <ul class="uitleg trick-bediening">
+        <li><b>iPad</b>: veeg in de lucht. Omhoog: backflip. Schuin omhoog: cork. Opzij: 360. Omlaag: grab.</li>
+        <li><b>Laptop</b>: in de lucht draai je met de pijltjes. ↓ is een flip. Z en X: je pakt je board vast.</li>
+        <li><b>Rails</b>: land op een rail, box of de kabel van de skilift en glij. Tik of spring om eraf te gaan.</li>
+      </ul>
       <ul class="tricks">
         <li><b>180 tot 1080</b><span>Draaien in de lucht</span><i>200+</i></li>
         <li><b>Backflip</b><span>Flip in de lucht</span><i>500</i></li>
@@ -258,7 +259,7 @@
     </div>
     <section class="kennis" aria-labelledby="wKennisKop">
       <h2 class="klein" id="wKennisKop">Kennisbeloning</h2>
-      <p class="kennis-uitleg">De spullen met een slot koop je niet. Die krijg je als je hoofdstukken beheerst: 8 van de 10 vragen goed (de laatste keer). <span id="wBeheerst"></span></p>
+      <p class="kennis-uitleg">Spullen met een slot koop je niet. Je krijgt ze als je hoofdstukken beheerst. Een hoofdstuk beheers je als 8 van de 10 vragen goed zijn. <span id="wBeheerst"></span></p>
       <ul id="wKennis" class="kennis-lijst"></ul>
     </section>
   </div>

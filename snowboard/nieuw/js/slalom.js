@@ -11,7 +11,7 @@ import {
 } from './motor.js?v=20261215d';
 import { grond } from './wereld.js?v=20261215d';
 
-export const OPENING = 9;            // meter tussen de binnenste paaltjes
+export const OPENING = 10;           // meter tussen de binnenste paaltjes
 const PAAL_H = 1.95, PAAL_R = 0.032;
 const VLAG_B = 1.25, VLAG_H = 0.82, VLAG_Y = 1.34;   // breedte, hoogte en hoogte van het midden van een vlag
 const LIJN_B = 0.24;                 // breedte van de streep op de sneeuw

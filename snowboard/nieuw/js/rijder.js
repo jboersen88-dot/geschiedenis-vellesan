@@ -17,7 +17,7 @@ const BOARD = {
   nacht: ['#141b2d', '#283a63', '#7cc6ff', '#e6f2ff'],
   zon: ['#ff7a3d', '#ffb347', '#ffe08a', '#3b1f0e'],
   bos: ['#123d2f', '#1f5f4e', '#7fd8be', '#f6f0e6'],
-  goud: ['#8f6a17', '#f0cf6a', '#fff4c4', '#5e450c'],
+  goud: ['#b9840f', '#ffd75a', '#fff3c2', '#6b4c0a'],
 };
 
 // Vlammen rondom de helm: geel aan de rand, via oranje naar rood, op mat zwart.
@@ -44,6 +44,19 @@ function vlamTextuur() {
   const t = new CanvasTexture(c);
   t.colorSpace = SRGBColorSpace;
   t.anisotropy = 4;
+  return t;
+}
+
+// regenboogbril: een kleurverloop over het glas (de glans alleen werd een bleek blauw)
+function regenboogTextuur() {
+  const c = document.createElement('canvas');
+  c.width = 256; c.height = 8;
+  const g = c.getContext('2d');
+  const grad = g.createLinearGradient(0, 0, 256, 0);
+  ['#5fb8ff', '#a66bff', '#ff6f91', '#ffb84d', '#ffe066', '#4fd6a4'].forEach((k, i, a) => grad.addColorStop(i / (a.length - 1), k));
+  g.fillStyle = grad; g.fillRect(0, 0, 256, 8);
+  const t = new CanvasTexture(c);
+  t.colorSpace = SRGBColorSpace;
   return t;
 }
 
@@ -338,9 +351,14 @@ export class Rijder {
       m.helm.needsUpdate = true;
     }
     if (u.bril) {
-      m.bril.color.set(BRIL[u.bril] || BRIL.oranje);
       const regenboog = u.bril === 'regenboog';
-      m.bril.iridescence = regenboog ? 1 : 0.6;
+      m.bril.color.set(regenboog ? 0xffffff : (BRIL[u.bril] || BRIL.oranje));
+      if (regenboog !== !!m.bril.map) {
+        if (m.bril.map) { m.bril.map.dispose(); m.bril.map = null; }
+        if (regenboog) m.bril.map = regenboogTextuur();
+        m.bril.needsUpdate = true;
+      }
+      m.bril.iridescence = regenboog ? 0.4 : 0.6;
       m.bril.iridescenceIOR = regenboog ? 2.1 : 1.3;
       m.bril.iridescenceThicknessMinimum = regenboog ? 250 : 100;
       m.bril.iridescenceThicknessMaximum = regenboog ? 900 : 400;
@@ -349,8 +367,9 @@ export class Rijder {
       if (this.boardTop.map) this.boardTop.map.dispose();
       this.boardTop.map = boardTextuur(u.board);
       const goud = u.board === 'goud';
-      this.boardTop.metalness = goud ? 0.85 : 0.05;
-      this.boardTop.roughness = goud ? 0.28 : 0.35;
+      // goud: een beetje metaal, niet te veel, anders spiegelt hij de lucht en wordt hij donker olijfgroen
+      this.boardTop.metalness = goud ? 0.4 : 0.05;
+      this.boardTop.roughness = goud ? 0.3 : 0.35;
       this.boardTop.needsUpdate = true;
     }
   }
