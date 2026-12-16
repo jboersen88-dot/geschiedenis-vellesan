@@ -88,6 +88,11 @@ CONFIG["j3h3"]["img"] = "../img/foto/j3h3/toets"
 CONFIG["j3h3"]["bank"] = dict(maps=["j3h3"], terug2=("../h.html?p=jaar-3%2Fmavo%2Fse-3-13-h3#oefenen", "Terug naar SE 3.13"), koppel={
     "geld": ["ruil", "functies", "soorten"], "saldo": ["saldo", "terug"], "sparen": ["motief", "spaarvorm", "rentehoogte"], "rente": ["enkel", "samen", "inflatie"],
     "lenen": ["lenen", "kosten", "kredpct", "vormen", "hypo"], "bank": ["bank", "verdient", "beleggen", "afweging", "aandeel", "aandpct", "valuta", "provisie"]})
+# proefwerkweek jaar 2 mavo (16 dec 2026): drie oefentoetsen rekenen (bron/toetsen.py kiest uit de vragenbanken) en een toets op maat over H1 t/m H6
+_PW = "../h.html?p=jaar-2%2Fmavo%2Fproefwerkweek-rekenvaardigheden-eindtoets"
+CONFIG["j2pw"] = dict(titel="Oefentoetsen rekenen · Economie jaar 2 mavo · proefwerkweek", key="eco-j2pw-toets-v1", bron="j2pw/bron", data="j2pw/bron/toetsen.json",
+                      lab=_PW + "#oefenen", opg="Opgave", rek="Opgaven", terug=(_PW, "Terug naar de proefwerkweek"),
+                      bank=dict(maps=["j2h1", "j2h2", "j2h3", "j2h4", "j2h5", "j2h6"]))
 # oefen-SE's van 4 mavo: één toets over alle hoofdstukken van het SE (se56 = H5 + H6 + H7 van 3 mavo)
 CONFIG["se56"] = dict(titel="Oefen-SE · Economie jaar 4 mavo · H5, H6 en H7", key="eco-se56-toets-v1", bron="se56/bron", data="se56/bron/toetsen.json",
                       lab="../h.html?p=jaar-4%2Fse-h5-en-h6#oefenen", opg="Opgave", rek="Opgaven", terug=("../h.html?p=jaar-4%2Fse-h5-en-h6", "Terug naar het SE"))

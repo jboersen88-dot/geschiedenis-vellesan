@@ -1,0 +1,2686 @@
+{
+ "blokken": {
+  "mc_s1": [],
+  "rek_s1": [
+   {
+    "nr": 1,
+    "titel": "Korting",
+    "tekst": "Op een skateboard van €75 krijg je 20% korting.",
+    "p": 2,
+    "delen": [
+     {
+      "id": "a",
+      "v": "Hoeveel euro korting krijg je?",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: korting",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Op een skateboard van €75 krijg je 20% korting. Hoeveel euro korting krijg je? Schrijf de berekening en het antwoord op.",
+        "model": "(20 : 100) × 75 = €15,00",
+        "g": [
+         {
+          "t": "het juiste antwoord: €15,00, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "eproc-1-03-1"
+       }
+      ],
+      "uitw": [
+       "(20 : 100) × 75 = €15,00"
+      ]
+     },
+     {
+      "id": "b",
+      "v": "Wat is de nieuwe prijs?",
+      "velden": [
+       {
+        "type": "num",
+        "ans": [
+         60.0
+        ],
+        "p": 1,
+        "eenh": "€",
+        "tol": 0.005,
+        "label": "Nieuwe prijs"
+       }
+      ],
+      "uitw": [
+       "75 − 15 = €60,00"
+      ]
+     }
+    ],
+    "ond": "eproc"
+   },
+   {
+    "nr": 2,
+    "titel": "Het team",
+    "tekst": "In een team van 20 spelers zijn er 7 meisjes.",
+    "p": 1,
+    "delen": [
+     {
+      "id": "",
+      "v": "Hoeveel procent van het team is meisje?",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: meisjes",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "In een team van 20 spelers zijn er 7 meisjes. Hoeveel procent van het team is meisje? Schrijf de berekening en het antwoord op.",
+        "model": "deel : geheel × 100 = 7 : 20 × 100 = 35%",
+        "g": [
+         {
+          "t": "het juiste antwoord: 35,0%, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "fpct-1-05-1"
+       }
+      ],
+      "uitw": [
+       "deel : geheel × 100 = 7 : 20 × 100 = 35%"
+      ]
+     }
+    ],
+    "ond": "fpct"
+   },
+   {
+    "nr": 3,
+    "titel": "Per maand",
+    "tekst": "Je verdient met een bijbaan €85 per week.",
+    "p": 1,
+    "delen": [
+     {
+      "id": "",
+      "v": "Hoeveel verdien je per maand?",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: per maand",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Je verdient met een bijbaan €85 per week. Hoeveel verdien je per maand? Schrijf de berekening en het antwoord op.",
+        "model": "85 × 52 : 12 = €368,33",
+        "g": [
+         {
+          "t": "het juiste antwoord: €368,33, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "eloon-1-02-1"
+       }
+      ],
+      "uitw": [
+       "85 × 52 : 12 = €368,33"
+      ]
+     }
+    ],
+    "ond": "eloon"
+   },
+   {
+    "nr": 4,
+    "titel": "Zakgeld",
+    "tekst": "Je krijgt €12,50 zakgeld per week.",
+    "p": 1,
+    "delen": [
+     {
+      "id": "",
+      "v": "Hoeveel is dat per maand?",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: per maand",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Je krijgt €12,50 zakgeld per week. Hoeveel is dat per maand? Schrijf de berekening en het antwoord op.",
+        "model": "12,50 × 52 : 12 = €54,17",
+        "g": [
+         {
+          "t": "het juiste antwoord: €54,17, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "fomreken-1-04-1"
+       }
+      ],
+      "uitw": [
+       "12,50 × 52 : 12 = €54,17"
+      ]
+     }
+    ],
+    "ond": "fomreken"
+   },
+   {
+    "nr": 5,
+    "titel": "Nieuw saldo",
+    "tekst": "Op je rekening staat €135,20. Er komt €40 bij en er gaat €58,75 af.",
+    "p": 1,
+    "delen": [
+     {
+      "id": "",
+      "v": "Bereken je nieuwe saldo.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: nieuw saldo",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Op je rekening staat €135,20. Er komt €40 bij en er gaat €58,75 af. Bereken je nieuwe saldo. Schrijf de berekening en het antwoord op.",
+        "model": "oud saldo + bij − af = 135,20 + 40 − 58,75 = €116,45",
+        "g": [
+         {
+          "t": "het juiste antwoord: €116,45, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "esaldo-1-07-1"
+       }
+      ],
+      "uitw": [
+       "oud saldo + bij − af = 135,20 + 40 − 58,75 = €116,45"
+      ]
+     }
+    ],
+    "ond": "esaldo"
+   },
+   {
+    "nr": 6,
+    "titel": "Een skateboard",
+    "tekst": "Een winkel koopt een skateboard in voor €50. De brutowinstopslag is 70%.",
+    "p": 1,
+    "delen": [
+     {
+      "id": "",
+      "v": "Bereken de verkoopprijs.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: verkoopprijs",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Een winkel koopt een skateboard in voor €50. De brutowinstopslag is 70%. Bereken de verkoopprijs. Schrijf de berekening en het antwoord op.",
+        "model": "opslag: (70 : 100) × 50 = €35; verkoopprijs: 50 + 35 = €85,00",
+        "g": [
+         {
+          "t": "het juiste antwoord: €85,00, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "mopslag-1-05-1"
+       }
+      ],
+      "uitw": [
+       "opslag: (70 : 100) × 50 = €35; verkoopprijs: 50 + 35 = €85,00"
+      ]
+     }
+    ],
+    "ond": "mopslag"
+   },
+   {
+    "nr": 7,
+    "titel": "Een rugzak",
+    "tekst": "Een rugzak kost €60 zonder btw. Het btw-tarief is 21%.",
+    "p": 1,
+    "delen": [
+     {
+      "id": "",
+      "v": "Bereken de consumentenprijs.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: consumentenprijs",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Een rugzak kost €60 zonder btw. Het btw-tarief is 21%. Bereken de consumentenprijs. Schrijf de berekening en het antwoord op.",
+        "model": "btw: (21 : 100) × 60 = €12,60; consumentenprijs: 60 + 12,60 = €72,60",
+        "g": [
+         {
+          "t": "het juiste antwoord: €72,60, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "mcp-1-04-1"
+       }
+      ],
+      "uitw": [
+       "btw: (21 : 100) × 60 = €12,60; consumentenprijs: 60 + 12,60 = €72,60"
+      ]
+     }
+    ],
+    "ond": "mcp"
+   },
+   {
+    "nr": 8,
+    "titel": "Een spel",
+    "tekst": "Een bordspel kost €40 zonder btw. Het btw-tarief is 21%.",
+    "p": 1,
+    "delen": [
+     {
+      "id": "",
+      "v": "Bereken de consumentenprijs.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: consumentenprijs",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Een bordspel kost €40 zonder btw. Het btw-tarief is 21%. Bereken de consumentenprijs. Schrijf de berekening en het antwoord op.",
+        "model": "btw: (21 : 100) × 40 = €8,40; consumentenprijs: 40 + 8,40 = €48,40",
+        "g": [
+         {
+          "t": "het juiste antwoord: €48,40, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "obtw-1-03-1"
+       }
+      ],
+      "uitw": [
+       "btw: (21 : 100) × 40 = €8,40; consumentenprijs: 40 + 8,40 = €48,40"
+      ]
+     }
+    ],
+    "ond": "obtw"
+   },
+   {
+    "nr": 9,
+    "titel": "Croissants",
+    "tekst": "Een bakker verkoopt op zaterdag 420 croissants voor €1,80 per stuk.",
+    "p": 1,
+    "delen": [
+     {
+      "id": "",
+      "v": "Bereken de omzet.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: omzet",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Een bakker verkoopt op zaterdag 420 croissants voor €1,80 per stuk. Bereken de omzet. Schrijf de berekening en het antwoord op.",
+        "model": "afzet × verkoopprijs = 420 × 1,80 = €756,00",
+        "g": [
+         {
+          "t": "het juiste antwoord: €756,00, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "momzet-1-04-1"
+       }
+      ],
+      "uitw": [
+       "afzet × verkoopprijs = 420 × 1,80 = €756,00"
+      ]
+     }
+    ],
+    "ond": "momzet"
+   },
+   {
+    "nr": 10,
+    "titel": "Bloemen",
+    "tekst": "Een kraam verkoopt 160 bossen bloemen voor €6,50 per bos.",
+    "p": 1,
+    "delen": [
+     {
+      "id": "",
+      "v": "Bereken de omzet.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: omzet",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Een kraam verkoopt 160 bossen bloemen voor €6,50 per bos. Bereken de omzet. Schrijf de berekening en het antwoord op.",
+        "model": "afzet × verkoopprijs = 160 × 6,50 = €1.040,00",
+        "g": [
+         {
+          "t": "het juiste antwoord: €1.040,00, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "pwinst-1-10-1"
+       }
+      ],
+      "uitw": [
+       "afzet × verkoopprijs = 160 × 6,50 = €1.040,00"
+      ]
+     }
+    ],
+    "ond": "pwinst"
+   },
+   {
+    "nr": 11,
+    "titel": "Brutowinst",
+    "tekst": "Een winkel heeft in een maand een omzet van €18.500. De inkoopwaarde is €7.400.",
+    "p": 1,
+    "delen": [
+     {
+      "id": "",
+      "v": "Bereken de brutowinst.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: brutowinst",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Een winkel heeft in een maand een omzet van €18.500. De inkoopwaarde is €7.400. Bereken de brutowinst. Schrijf de berekening en het antwoord op.",
+        "model": "omzet − inkoopwaarde = 18.500 − 7.400 = €11.100,00",
+        "g": [
+         {
+          "t": "het juiste antwoord: €11.100,00, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "mwinst-1-07-1"
+       }
+      ],
+      "uitw": [
+       "omzet − inkoopwaarde = 18.500 − 7.400 = €11.100,00"
+      ]
+     }
+    ],
+    "ond": "mwinst"
+   },
+   {
+    "nr": 12,
+    "titel": "Een machine",
+    "tekst": "Een machine kost €12.000. Hij gaat 4 jaar mee en heeft dan een restwaarde van €2.000.",
+    "p": 1,
+    "delen": [
+     {
+      "id": "",
+      "v": "Bereken de afschrijving per jaar.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: afschrijving",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Een machine kost €12.000. Hij gaat 4 jaar mee en heeft dan een restwaarde van €2.000. Bereken de afschrijving per jaar. Schrijf de berekening en het antwoord op.",
+        "model": "(aanschafprijs − restwaarde) : gebruiksjaren = (12.000 − 2.000) : 4 = €2.500,00",
+        "g": [
+         {
+          "t": "het juiste antwoord: €2.500,00, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "pinvest-1-07-1"
+       }
+      ],
+      "uitw": [
+       "(aanschafprijs − restwaarde) : gebruiksjaren = (12.000 − 2.000) : 4 = €2.500,00"
+      ]
+     }
+    ],
+    "ond": "pinvest"
+   }
+  ],
+  "mc_s2": [],
+  "rek_s2": [
+   {
+    "nr": 1,
+    "titel": "Procenten",
+    "tekst": "Schrijf bij elke vraag je berekening op.",
+    "p": 2,
+    "delen": [
+     {
+      "id": "a",
+      "v": "Van de 32 leerlingen in de bus zitten er 12 in klas 2. Hoeveel procent is dat?",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: klas 2",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Schrijf bij elke vraag je berekening op. Van de 32 leerlingen in de bus zitten er 12 in klas 2. Hoeveel procent is dat? Schrijf de berekening en het antwoord op.",
+        "model": "(12 : 32) × 100 = 37,5%",
+        "g": [
+         {
+          "t": "het juiste antwoord: 37,5%, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "eproc-2-06-1"
+       }
+      ],
+      "uitw": [
+       "(12 : 32) × 100 = 37,5%"
+      ]
+     },
+     {
+      "id": "b",
+      "v": "Een spelcomputer kostte €320 en kost nu €272. Met hoeveel procent is de prijs gedaald?",
+      "velden": [
+       {
+        "type": "num",
+        "ans": [
+         15.0
+        ],
+        "p": 1,
+        "eenh": "%",
+        "tol": 0.05,
+        "label": "Daling"
+       }
+      ],
+      "uitw": [
+       "(320 − 272) : 320 × 100 = 15%"
+      ]
+     }
+    ],
+    "ond": "eproc"
+   },
+   {
+    "nr": 2,
+    "titel": "Procenten",
+    "tekst": "Rond procenten af op één decimaal.",
+    "p": 2,
+    "delen": [
+     {
+      "id": "a",
+      "v": "Een fiets kostte €450 en kost nu €486. Met hoeveel procent is de prijs gestegen?",
+      "velden": [
+       {
+        "type": "num",
+        "ans": [
+         8.0
+        ],
+        "p": 1,
+        "eenh": "%",
+        "tol": 0.05,
+        "label": "Stijging"
+       }
+      ],
+      "uitw": [
+       "(486 − 450) : 450 × 100 = 8%"
+      ]
+     },
+     {
+      "id": "b",
+      "v": "Hoeveel is 15% van €84?",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: 15%",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Rond procenten af op één decimaal. Hoeveel is 15% van €84? Schrijf de berekening en het antwoord op.",
+        "model": "(15 : 100) × 84 = €12,60",
+        "g": [
+         {
+          "t": "het juiste antwoord: €12,60, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "fpct-2-07-1"
+       }
+      ],
+      "uitw": [
+       "(15 : 100) × 84 = €12,60"
+      ]
+     }
+    ],
+    "ond": "fpct"
+   },
+   {
+    "nr": 3,
+    "titel": "Twee bijbanen",
+    "tekst": "Bij de supermarkt verdien je €62,40 per week. Bij de bakker krijg je €265 per maand.",
+    "p": 2,
+    "delen": [
+     {
+      "id": "a",
+      "v": "Hoeveel verdien je bij de supermarkt per maand?",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: supermarkt",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Bij de supermarkt verdien je €62,40 per week. Bij de bakker krijg je €265 per maand. Hoeveel verdien je bij de supermarkt per maand? Schrijf de berekening en het antwoord op.",
+        "model": "62,40 × 52 : 12 = €270,40",
+        "g": [
+         {
+          "t": "het juiste antwoord: €270,40, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "eloon-2-02-1"
+       }
+      ],
+      "uitw": [
+       "62,40 × 52 : 12 = €270,40"
+      ]
+     },
+     {
+      "id": "b",
+      "v": "Hoeveel verdien je bij de supermarkt per maand meer dan bij de bakker?",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: verschil",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Bij de supermarkt verdien je €62,40 per week. Bij de bakker krijg je €265 per maand. Hoeveel verdien je bij de supermarkt per maand meer dan bij de bakker? Schrijf de berekening en het antwoord op.",
+        "model": "270,40 − 265 = €5,40",
+        "g": [
+         {
+          "t": "het juiste antwoord: €5,40, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "eloon-2-02-2"
+       }
+      ],
+      "uitw": [
+       "270,40 − 265 = €5,40"
+      ]
+     }
+    ],
+    "ond": "eloon"
+   },
+   {
+    "nr": 4,
+    "titel": "Week, maand en jaar",
+    "tekst": "Een jaar heeft 52 weken en 12 maanden.",
+    "p": 2,
+    "delen": [
+     {
+      "id": "a",
+      "v": "Je sportschool kost €29,90 per maand. Hoeveel is dat per week?",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: per week",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Een jaar heeft 52 weken en 12 maanden. Je sportschool kost €29,90 per maand. Hoeveel is dat per week? Schrijf de berekening en het antwoord op.",
+        "model": "29,90 × 12 : 52 = €6,90",
+        "g": [
+         {
+          "t": "het juiste antwoord: €6,90, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "fomreken-2-05-1"
+       }
+      ],
+      "uitw": [
+       "29,90 × 12 : 52 = €6,90"
+      ]
+     },
+     {
+      "id": "b",
+      "v": "Je verdient €54 per week. Hoeveel is dat per jaar?",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: per jaar",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Een jaar heeft 52 weken en 12 maanden. Je verdient €54 per week. Hoeveel is dat per jaar? Schrijf de berekening en het antwoord op.",
+        "model": "54 × 52 = €2.808,00",
+        "g": [
+         {
+          "t": "het juiste antwoord: €2.808,00, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "fomreken-2-05-2"
+       }
+      ],
+      "uitw": [
+       "54 × 52 = €2.808,00"
+      ]
+     }
+    ],
+    "ond": "fomreken"
+   },
+   {
+    "nr": 5,
+    "titel": "Terugrekenen",
+    "tekst": "Het nieuwe saldo van Yara is €72,30. Deze maand kwam er €150 bij en ging er €96,85 af.",
+    "p": 2,
+    "delen": [
+     {
+      "id": "a",
+      "v": "Bereken het oude saldo van Yara.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: oud saldo",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Het nieuwe saldo van Yara is €72,30. Deze maand kwam er €150 bij en ging er €96,85 af. Bereken het oude saldo van Yara. Schrijf de berekening en het antwoord op.",
+        "model": "oud saldo = nieuw saldo + af − bij = 72,30 + 96,85 − 150 = €19,15",
+        "g": [
+         {
+          "t": "het juiste antwoord: €19,15, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "esaldo-2-04-1"
+       }
+      ],
+      "uitw": [
+       "oud saldo = nieuw saldo + af − bij = 72,30 + 96,85 − 150 = €19,15"
+      ]
+     },
+     {
+      "id": "b",
+      "v": "Daarna betaalt ze nog een concertkaartje van €89,50. Bereken haar saldo. Typ een min-teken als het saldo negatief is.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: saldo",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Het nieuwe saldo van Yara is €72,30. Deze maand kwam er €150 bij en ging er €96,85 af. Daarna betaalt ze nog een concertkaartje van €89,50. Bereken haar saldo. Typ een min-teken als het saldo negatief is. Schrijf de berekening en het antwoord op.",
+        "model": "72,30 − 89,50 = −€17,20: ze staat rood.",
+        "g": [
+         {
+          "t": "het juiste antwoord: €-17,20, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "esaldo-2-04-2"
+       }
+      ],
+      "uitw": [
+       "72,30 − 89,50 = −€17,20: ze staat rood."
+      ]
+     }
+    ],
+    "ond": "esaldo"
+   },
+   {
+    "nr": 6,
+    "titel": "Een koptelefoon",
+    "tekst": "Een winkel koopt een koptelefoon in voor €64. De brutowinstopslag is 45% van de inkoopprijs.",
+    "p": 2,
+    "delen": [
+     {
+      "id": "a",
+      "v": "Bereken de brutowinstopslag in euro's.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: opslag",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Een winkel koopt een koptelefoon in voor €64. De brutowinstopslag is 45% van de inkoopprijs. Bereken de brutowinstopslag in euro's. Schrijf de berekening en het antwoord op.",
+        "model": "(45 : 100) × 64 = €28,80",
+        "g": [
+         {
+          "t": "het juiste antwoord: €28,80, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "mopslag-2-05-1"
+       }
+      ],
+      "uitw": [
+       "(45 : 100) × 64 = €28,80"
+      ]
+     },
+     {
+      "id": "b",
+      "v": "Bereken de verkoopprijs.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: verkoopprijs",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Een winkel koopt een koptelefoon in voor €64. De brutowinstopslag is 45% van de inkoopprijs. Bereken de verkoopprijs. Schrijf de berekening en het antwoord op.",
+        "model": "64 + 28,80 = €92,80",
+        "g": [
+         {
+          "t": "het juiste antwoord: €92,80, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "mopslag-2-05-2"
+       }
+      ],
+      "uitw": [
+       "64 + 28,80 = €92,80"
+      ]
+     }
+    ],
+    "ond": "mopslag"
+   },
+   {
+    "nr": 7,
+    "titel": "Taart en lamp",
+    "tekst": "Een taart kost €18 zonder btw (9%). Een lamp kost in de winkel €90,75, inclusief 21% btw.",
+    "p": 2,
+    "delen": [
+     {
+      "id": "a",
+      "v": "Bereken de consumentenprijs van de taart.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: taart",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Een taart kost €18 zonder btw (9%). Een lamp kost in de winkel €90,75, inclusief 21% btw. Bereken de consumentenprijs van de taart. Schrijf de berekening en het antwoord op.",
+        "model": "(9 : 100) × 18 = €1,62; 18 + 1,62 = €19,62",
+        "g": [
+         {
+          "t": "het juiste antwoord: €19,62, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "mcp-2-06-1"
+       }
+      ],
+      "uitw": [
+       "(9 : 100) × 18 = €1,62; 18 + 1,62 = €19,62"
+      ]
+     },
+     {
+      "id": "b",
+      "v": "Bereken de verkoopprijs (zonder btw) van de lamp.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: lamp",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Een taart kost €18 zonder btw (9%). Een lamp kost in de winkel €90,75, inclusief 21% btw. Bereken de verkoopprijs (zonder btw) van de lamp. Schrijf de berekening en het antwoord op.",
+        "model": "(90,75 : 121) × 100 = €75,00",
+        "g": [
+         {
+          "t": "het juiste antwoord: €75,00, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "mcp-2-06-2"
+       }
+      ],
+      "uitw": [
+       "(90,75 : 121) × 100 = €75,00"
+      ]
+     }
+    ],
+    "ond": "mcp"
+   },
+   {
+    "nr": 8,
+    "titel": "Olijfolie en een jas",
+    "tekst": "Een fles olijfolie kost €8 zonder btw (9%). Een jas kost in de winkel €193,60, inclusief 21% btw.",
+    "p": 2,
+    "delen": [
+     {
+      "id": "a",
+      "v": "Bereken de consumentenprijs van de olijfolie.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: olijfolie",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Een fles olijfolie kost €8 zonder btw (9%). Een jas kost in de winkel €193,60, inclusief 21% btw. Bereken de consumentenprijs van de olijfolie. Schrijf de berekening en het antwoord op.",
+        "model": "(9 : 100) × 8 = €0,72; 8 + 0,72 = €8,72",
+        "g": [
+         {
+          "t": "het juiste antwoord: €8,72, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "obtw-2-03-1"
+       }
+      ],
+      "uitw": [
+       "(9 : 100) × 8 = €0,72; 8 + 0,72 = €8,72"
+      ]
+     },
+     {
+      "id": "b",
+      "v": "Bereken de prijs zonder btw van de jas.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: jas",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Een fles olijfolie kost €8 zonder btw (9%). Een jas kost in de winkel €193,60, inclusief 21% btw. Bereken de prijs zonder btw van de jas. Schrijf de berekening en het antwoord op.",
+        "model": "(193,60 : 121) × 100 = €160,00",
+        "g": [
+         {
+          "t": "het juiste antwoord: €160,00, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "obtw-2-03-2"
+       }
+      ],
+      "uitw": [
+       "(193,60 : 121) × 100 = €160,00"
+      ]
+     }
+    ],
+    "ond": "obtw"
+   },
+   {
+    "nr": 9,
+    "titel": "Telefoonhoesjes",
+    "tekst": "Een webwinkel verkoopt in maart 85 telefoonhoesjes voor €12,50 per stuk. In april is de omzet €1.400 bij dezelfde prijs.",
+    "p": 2,
+    "delen": [
+     {
+      "id": "a",
+      "v": "Bereken de omzet in maart.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: omzet maart",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Een webwinkel verkoopt in maart 85 telefoonhoesjes voor €12,50 per stuk. In april is de omzet €1.400 bij dezelfde prijs. Bereken de omzet in maart. Schrijf de berekening en het antwoord op.",
+        "model": "85 × 12,50 = €1.062,50",
+        "g": [
+         {
+          "t": "het juiste antwoord: €1.062,50, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "momzet-2-03-1"
+       }
+      ],
+      "uitw": [
+       "85 × 12,50 = €1.062,50"
+      ]
+     },
+     {
+      "id": "b",
+      "v": "Bereken de afzet in april.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: afzet april",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Een webwinkel verkoopt in maart 85 telefoonhoesjes voor €12,50 per stuk. In april is de omzet €1.400 bij dezelfde prijs. Bereken de afzet in april. Schrijf de berekening en het antwoord op.",
+        "model": "omzet : verkoopprijs = 1.400 : 12,50 = 112 hoesjes",
+        "g": [
+         {
+          "t": "het juiste antwoord: 112 hoesjes, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "momzet-2-03-2"
+       }
+      ],
+      "uitw": [
+       "omzet : verkoopprijs = 1.400 : 12,50 = 112 hoesjes"
+      ]
+     }
+    ],
+    "ond": "momzet"
+   },
+   {
+    "nr": 10,
+    "titel": "De snackbar",
+    "tekst": "Een snackbar verkoopt in een week 850 patatjes voor €3,20 per stuk. De kosten: inkoop €780, loon €1.050, huur €400 en energie €210.",
+    "p": 3,
+    "delen": [
+     {
+      "id": "a",
+      "v": "Bereken de omzet.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: omzet",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Een snackbar verkoopt in een week 850 patatjes voor €3,20 per stuk. De kosten: inkoop €780, loon €1.050, huur €400 en energie €210. Bereken de omzet. Schrijf de berekening en het antwoord op.",
+        "model": "850 × 3,20 = €2.720,00",
+        "g": [
+         {
+          "t": "het juiste antwoord: €2.720,00, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "pwinst-2-08-1"
+       }
+      ],
+      "uitw": [
+       "850 × 3,20 = €2.720,00"
+      ]
+     },
+     {
+      "id": "b",
+      "v": "Bereken de totale kosten.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: kosten",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Een snackbar verkoopt in een week 850 patatjes voor €3,20 per stuk. De kosten: inkoop €780, loon €1.050, huur €400 en energie €210. Bereken de totale kosten. Schrijf de berekening en het antwoord op.",
+        "model": "780 + 1.050 + 400 + 210 = €2.440,00",
+        "g": [
+         {
+          "t": "het juiste antwoord: €2.440,00, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "pwinst-2-08-2"
+       }
+      ],
+      "uitw": [
+       "780 + 1.050 + 400 + 210 = €2.440,00"
+      ]
+     },
+     {
+      "id": "c",
+      "v": "Bereken de winst.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: winst",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Een snackbar verkoopt in een week 850 patatjes voor €3,20 per stuk. De kosten: inkoop €780, loon €1.050, huur €400 en energie €210. Bereken de winst. Schrijf de berekening en het antwoord op.",
+        "model": "2.720 − 2.440 = €280,00",
+        "g": [
+         {
+          "t": "het juiste antwoord: €280,00, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "pwinst-2-08-3"
+       }
+      ],
+      "uitw": [
+       "2.720 − 2.440 = €280,00"
+      ]
+     }
+    ],
+    "ond": "pwinst"
+   },
+   {
+    "nr": 11,
+    "titel": "De fietsenwinkel",
+    "tekst": "Een fietsenwinkel heeft in een kwartaal een omzet van €42.000. De inkoopwaarde is €16.800 en de bedrijfskosten zijn €19.300.",
+    "p": 2,
+    "delen": [
+     {
+      "id": "a",
+      "v": "Bereken de brutowinst.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: brutowinst",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Een fietsenwinkel heeft in een kwartaal een omzet van €42.000. De inkoopwaarde is €16.800 en de bedrijfskosten zijn €19.300. Bereken de brutowinst. Schrijf de berekening en het antwoord op.",
+        "model": "42.000 − 16.800 = €25.200,00",
+        "g": [
+         {
+          "t": "het juiste antwoord: €25.200,00, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "mwinst-2-08-1"
+       }
+      ],
+      "uitw": [
+       "42.000 − 16.800 = €25.200,00"
+      ]
+     },
+     {
+      "id": "b",
+      "v": "Bereken de nettowinst.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: nettowinst",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Een fietsenwinkel heeft in een kwartaal een omzet van €42.000. De inkoopwaarde is €16.800 en de bedrijfskosten zijn €19.300. Bereken de nettowinst. Schrijf de berekening en het antwoord op.",
+        "model": "25.200 − 19.300 = €5.900,00",
+        "g": [
+         {
+          "t": "het juiste antwoord: €5.900,00, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "mwinst-2-08-2"
+       }
+      ],
+      "uitw": [
+       "25.200 − 19.300 = €5.900,00"
+      ]
+     }
+    ],
+    "ond": "mwinst"
+   },
+   {
+    "nr": 12,
+    "titel": "Nieuwe stoelen",
+    "tekst": "Een kapper koopt kappersstoelen voor €4.800. Ze gaan 6 jaar mee en zijn daarna niets meer waard.",
+    "p": 2,
+    "delen": [
+     {
+      "id": "a",
+      "v": "Bereken de afschrijving per jaar.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: afschrijving",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Een kapper koopt kappersstoelen voor €4.800. Ze gaan 6 jaar mee en zijn daarna niets meer waard. Bereken de afschrijving per jaar. Schrijf de berekening en het antwoord op.",
+        "model": "(4.800 − 0) : 6 = €800,00",
+        "g": [
+         {
+          "t": "het juiste antwoord: €800,00, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "pinvest-2-06-1"
+       }
+      ],
+      "uitw": [
+       "(4.800 − 0) : 6 = €800,00"
+      ]
+     },
+     {
+      "id": "b",
+      "v": "Hoeveel zijn de stoelen na 3 jaar nog waard?",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: na 3 jaar",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Een kapper koopt kappersstoelen voor €4.800. Ze gaan 6 jaar mee en zijn daarna niets meer waard. Hoeveel zijn de stoelen na 3 jaar nog waard? Schrijf de berekening en het antwoord op.",
+        "model": "4.800 − 3 × 800 = €2.400,00",
+        "g": [
+         {
+          "t": "het juiste antwoord: €2.400,00, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "pinvest-2-06-2"
+       }
+      ],
+      "uitw": [
+       "4.800 − 3 × 800 = €2.400,00"
+      ]
+     }
+    ],
+    "ond": "pinvest"
+   }
+  ],
+  "mc_s3": [],
+  "rek_s3": [
+   {
+    "nr": 1,
+    "titel": "Uitverkoop",
+    "tekst": "Een jas kost €129,95. In de uitverkoop krijg je 35% korting. Bij de kassa krijg je over de nieuwe prijs nog eens 10% extra korting.",
+    "p": 4,
+    "delen": [
+     {
+      "id": "a",
+      "v": "Hoeveel euro is de korting van 35%?",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: korting",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Een jas kost €129,95. In de uitverkoop krijg je 35% korting. Bij de kassa krijg je over de nieuwe prijs nog eens 10% extra korting. Hoeveel euro is de korting van 35%? Schrijf de berekening en het antwoord op.",
+        "model": "(35 : 100) × 129,95 = €45,48",
+        "g": [
+         {
+          "t": "het juiste antwoord: €45,48, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "eproc-3-01-1"
+       }
+      ],
+      "uitw": [
+       "(35 : 100) × 129,95 = €45,48"
+      ]
+     },
+     {
+      "id": "b",
+      "v": "Wat is de prijs na de korting van 35%?",
+      "velden": [
+       {
+        "type": "num",
+        "ans": [
+         84.47
+        ],
+        "p": 1,
+        "eenh": "€",
+        "tol": 0.005,
+        "label": "Na 35%"
+       }
+      ],
+      "uitw": [
+       "129,95 − 45,48 = €84,47"
+      ]
+     },
+     {
+      "id": "c",
+      "v": "Wat betaal je na de extra korting van 10%?",
+      "velden": [
+       {
+        "type": "num",
+        "ans": [
+         76.02
+        ],
+        "p": 1,
+        "eenh": "€",
+        "tol": 0.005,
+        "label": "Na 10% extra"
+       }
+      ],
+      "uitw": [
+       "84,47 − (10 : 100) × 84,47 = 84,47 − 8,45 = €76,02"
+      ]
+     },
+     {
+      "id": "d",
+      "v": "Hoeveel procent korting heb je in totaal gekregen? Rond af op één decimaal.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: totaal",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Een jas kost €129,95. In de uitverkoop krijg je 35% korting. Bij de kassa krijg je over de nieuwe prijs nog eens 10% extra korting. Hoeveel procent korting heb je in totaal gekregen? Rond af op één decimaal. Schrijf de berekening en het antwoord op.",
+        "model": "(129,95 − 76,02) : 129,95 × 100 = 41,5%. Dus niet 35 + 10 = 45%.",
+        "g": [
+         {
+          "t": "het juiste antwoord: 41,5%, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "eproc-3-01-2"
+       }
+      ],
+      "uitw": [
+       "(129,95 − 76,02) : 129,95 × 100 = 41,5%. Dus niet 35 + 10 = 45%."
+      ]
+     }
+    ],
+    "ond": "eproc"
+   },
+   {
+    "nr": 2,
+    "titel": "Zakgeld in de klas",
+    "tekst": "In klas 2C zitten 27 leerlingen. 18 van hen krijgen zakgeld. Van die 18 leerlingen sparen er 6 iets van hun zakgeld. Rond af op één decimaal.",
+    "p": 3,
+    "delen": [
+     {
+      "id": "a",
+      "v": "Hoeveel procent van de klas krijgt zakgeld?",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: zakgeld",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "In klas 2C zitten 27 leerlingen. 18 van hen krijgen zakgeld. Van die 18 leerlingen sparen er 6 iets van hun zakgeld. Rond af op één decimaal. Hoeveel procent van de klas krijgt zakgeld? Schrijf de berekening en het antwoord op.",
+        "model": "18 : 27 × 100 = 66,7%",
+        "g": [
+         {
+          "t": "het juiste antwoord: 66,7%, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "fpct-3-01-1"
+       }
+      ],
+      "uitw": [
+       "18 : 27 × 100 = 66,7%"
+      ]
+     },
+     {
+      "id": "b",
+      "v": "Hoeveel procent van de leerlingen met zakgeld spaart?",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: van de 18",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "In klas 2C zitten 27 leerlingen. 18 van hen krijgen zakgeld. Van die 18 leerlingen sparen er 6 iets van hun zakgeld. Rond af op één decimaal. Hoeveel procent van de leerlingen met zakgeld spaart? Schrijf de berekening en het antwoord op.",
+        "model": "6 : 18 × 100 = 33,3%. Het geheel is hier 18, niet 27.",
+        "g": [
+         {
+          "t": "het juiste antwoord: 33,3%, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "fpct-3-01-2"
+       }
+      ],
+      "uitw": [
+       "6 : 18 × 100 = 33,3%. Het geheel is hier 18, niet 27."
+      ]
+     },
+     {
+      "id": "c",
+      "v": "Hoeveel procent van de hele klas spaart van zijn zakgeld?",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: van de klas",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "In klas 2C zitten 27 leerlingen. 18 van hen krijgen zakgeld. Van die 18 leerlingen sparen er 6 iets van hun zakgeld. Rond af op één decimaal. Hoeveel procent van de hele klas spaart van zijn zakgeld? Schrijf de berekening en het antwoord op.",
+        "model": "6 : 27 × 100 = 22,2%",
+        "g": [
+         {
+          "t": "het juiste antwoord: 22,2%, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "fpct-3-01-3"
+       }
+      ],
+      "uitw": [
+       "6 : 27 × 100 = 22,2%"
+      ]
+     }
+    ],
+    "ond": "fpct"
+   },
+   {
+    "nr": 3,
+    "titel": "Een zomerbaan",
+    "tekst": "Sara werkt in de zomer 6 weken op een camping en verdient €96,50 per week. Daarna krijgt ze een vaste bijbaan in een kledingwinkel voor €410 per maand.",
+    "p": 3,
+    "delen": [
+     {
+      "id": "a",
+      "v": "Hoeveel verdient ze in de 6 weken op de camping?",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: camping",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Sara werkt in de zomer 6 weken op een camping en verdient €96,50 per week. Daarna krijgt ze een vaste bijbaan in een kledingwinkel voor €410 per maand. Hoeveel verdient ze in de 6 weken op de camping? Schrijf de berekening en het antwoord op.",
+        "model": "6 × 96,50 = €579,00",
+        "g": [
+         {
+          "t": "het juiste antwoord: €579,00, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "eloon-3-01-1"
+       }
+      ],
+      "uitw": [
+       "6 × 96,50 = €579,00"
+      ]
+     },
+     {
+      "id": "b",
+      "v": "Hoeveel verdient ze in de kledingwinkel per jaar?",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: per jaar",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Sara werkt in de zomer 6 weken op een camping en verdient €96,50 per week. Daarna krijgt ze een vaste bijbaan in een kledingwinkel voor €410 per maand. Hoeveel verdient ze in de kledingwinkel per jaar? Schrijf de berekening en het antwoord op.",
+        "model": "12 × 410 = €4.920,00",
+        "g": [
+         {
+          "t": "het juiste antwoord: €4.920,00, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "eloon-3-01-2"
+       }
+      ],
+      "uitw": [
+       "12 × 410 = €4.920,00"
+      ]
+     },
+     {
+      "id": "c",
+      "v": "Hoeveel verdient ze in de kledingwinkel per week?",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: per week",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Sara werkt in de zomer 6 weken op een camping en verdient €96,50 per week. Daarna krijgt ze een vaste bijbaan in een kledingwinkel voor €410 per maand. Hoeveel verdient ze in de kledingwinkel per week? Schrijf de berekening en het antwoord op.",
+        "model": "4.920 : 52 = €94,62. Op de camping verdiende ze per week dus meer.",
+        "g": [
+         {
+          "t": "het juiste antwoord: €94,62, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "eloon-3-01-3"
+       }
+      ],
+      "uitw": [
+       "4.920 : 52 = €94,62. Op de camping verdiende ze per week dus meer."
+      ]
+     }
+    ],
+    "ond": "eloon"
+   },
+   {
+    "nr": 4,
+    "titel": "Het geld van Kim",
+    "tekst": "Kim krijgt €15 zakgeld per week. Ze verdient €176 per maand met oppassen. Van haar oma krijgt ze €120 per jaar.",
+    "p": 4,
+    "delen": [
+     {
+      "id": "a",
+      "v": "Hoeveel zakgeld krijgt Kim per maand?",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: zakgeld",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Kim krijgt €15 zakgeld per week. Ze verdient €176 per maand met oppassen. Van haar oma krijgt ze €120 per jaar. Hoeveel zakgeld krijgt Kim per maand? Schrijf de berekening en het antwoord op.",
+        "model": "15 × 52 : 12 = €65,00",
+        "g": [
+         {
+          "t": "het juiste antwoord: €65,00, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "fomreken-3-01-1"
+       }
+      ],
+      "uitw": [
+       "15 × 52 : 12 = €65,00"
+      ]
+     },
+     {
+      "id": "b",
+      "v": "Hoeveel krijgt ze per maand van haar oma?",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: oma",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Kim krijgt €15 zakgeld per week. Ze verdient €176 per maand met oppassen. Van haar oma krijgt ze €120 per jaar. Hoeveel krijgt ze per maand van haar oma? Schrijf de berekening en het antwoord op.",
+        "model": "120 : 12 = €10,00",
+        "g": [
+         {
+          "t": "het juiste antwoord: €10,00, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "fomreken-3-01-2"
+       }
+      ],
+      "uitw": [
+       "120 : 12 = €10,00"
+      ]
+     },
+     {
+      "id": "c",
+      "v": "Hoeveel krijgt Kim in totaal per maand?",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: totaal",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Kim krijgt €15 zakgeld per week. Ze verdient €176 per maand met oppassen. Van haar oma krijgt ze €120 per jaar. Hoeveel krijgt Kim in totaal per maand? Schrijf de berekening en het antwoord op.",
+        "model": "65 + 176 + 10 = €251,00",
+        "g": [
+         {
+          "t": "het juiste antwoord: €251,00, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "fomreken-3-01-3"
+       }
+      ],
+      "uitw": [
+       "65 + 176 + 10 = €251,00"
+      ]
+     },
+     {
+      "id": "d",
+      "v": "Hoeveel is dat per week?",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: per week",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Kim krijgt €15 zakgeld per week. Ze verdient €176 per maand met oppassen. Van haar oma krijgt ze €120 per jaar. Hoeveel is dat per week? Schrijf de berekening en het antwoord op.",
+        "model": "251 × 12 : 52 = €57,92",
+        "g": [
+         {
+          "t": "het juiste antwoord: €57,92, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "fomreken-3-01-4"
+       }
+      ],
+      "uitw": [
+       "251 × 12 : 52 = €57,92"
+      ]
+     }
+    ],
+    "ond": "fomreken"
+   },
+   {
+    "nr": 5,
+    "titel": "Een week op de rekening",
+    "tekst": "Aan het begin van de week staat er €48,60 op de rekening van Mila. De tabel laat zien wat er die week bij kwam en af ging.",
+    "p": 4,
+    "delen": [
+     {
+      "id": "a",
+      "v": "Hoeveel kwam er in totaal bij?",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: bij",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Aan het begin van de week staat er €48,60 op de rekening van Mila. De tabel laat zien wat er die week bij kwam en af ging. Hoeveel kwam er in totaal bij? Schrijf de berekening en het antwoord op.",
+        "model": "30,00 + 22,50 = €52,50",
+        "g": [
+         {
+          "t": "het juiste antwoord: €52,50, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "esaldo-3-01-1"
+       }
+      ],
+      "uitw": [
+       "30,00 + 22,50 = €52,50"
+      ]
+     },
+     {
+      "id": "b",
+      "v": "Hoeveel ging er in totaal af?",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: af",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Aan het begin van de week staat er €48,60 op de rekening van Mila. De tabel laat zien wat er die week bij kwam en af ging. Hoeveel ging er in totaal af? Schrijf de berekening en het antwoord op.",
+        "model": "19,95 + 54,99 + 3,40 = €78,34",
+        "g": [
+         {
+          "t": "het juiste antwoord: €78,34, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "esaldo-3-01-2"
+       }
+      ],
+      "uitw": [
+       "19,95 + 54,99 + 3,40 = €78,34"
+      ]
+     },
+     {
+      "id": "c",
+      "v": "Bereken het saldo aan het eind van de week.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: saldo",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Aan het begin van de week staat er €48,60 op de rekening van Mila. De tabel laat zien wat er die week bij kwam en af ging. Bereken het saldo aan het eind van de week. Schrijf de berekening en het antwoord op.",
+        "model": "48,60 + 52,50 − 78,34 = €22,76",
+        "g": [
+         {
+          "t": "het juiste antwoord: €22,76, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "esaldo-3-01-3"
+       }
+      ],
+      "uitw": [
+       "48,60 + 52,50 − 78,34 = €22,76"
+      ]
+     },
+     {
+      "id": "d",
+      "v": "Daarna koopt Mila met haar pinpas een game van €34,99. Bereken haar saldo. Typ een min-teken als het saldo negatief is.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: na de game",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Aan het begin van de week staat er €48,60 op de rekening van Mila. De tabel laat zien wat er die week bij kwam en af ging. Daarna koopt Mila met haar pinpas een game van €34,99. Bereken haar saldo. Typ een min-teken als het saldo negatief is. Schrijf de berekening en het antwoord op.",
+        "model": "22,76 − 34,99 = −€12,23: ze staat rood.",
+        "g": [
+         {
+          "t": "het juiste antwoord: €-12,23, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "esaldo-3-01-4"
+       }
+      ],
+      "uitw": [
+       "22,76 − 34,99 = −€12,23: ze staat rood."
+      ]
+     }
+    ],
+    "ond": "esaldo",
+    "tabel": [
+     [
+      "Wat",
+      "Bij",
+      "Af"
+     ],
+     [
+      "Zakgeld",
+      "€30,00",
+      ""
+     ],
+     [
+      "Oppasgeld",
+      "€22,50",
+      ""
+     ],
+     [
+      "Sportschool",
+      "",
+      "€19,95"
+     ],
+     [
+      "Kleding",
+      "",
+      "€54,99"
+     ],
+     [
+      "Snack",
+      "",
+      "€3,40"
+     ]
+    ]
+   },
+   {
+    "nr": 6,
+    "titel": "Twee sportwinkels",
+    "tekst": "Twee sportwinkels kopen hetzelfde tennisracket in voor €72. Winkel A rekent een brutowinstopslag van 80%. Winkel B verkoopt het racket voor €118,80 (zonder btw).",
+    "p": 4,
+    "delen": [
+     {
+      "id": "a",
+      "v": "Bereken de brutowinstopslag van winkel A in euro's.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: opslag A",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Twee sportwinkels kopen hetzelfde tennisracket in voor €72. Winkel A rekent een brutowinstopslag van 80%. Winkel B verkoopt het racket voor €118,80 (zonder btw). Bereken de brutowinstopslag van winkel A in euro's. Schrijf de berekening en het antwoord op.",
+        "model": "(80 : 100) × 72 = €57,60",
+        "g": [
+         {
+          "t": "het juiste antwoord: €57,60, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "mopslag-3-01-1"
+       }
+      ],
+      "uitw": [
+       "(80 : 100) × 72 = €57,60"
+      ]
+     },
+     {
+      "id": "b",
+      "v": "Bereken de verkoopprijs van winkel A.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: verkoopprijs A",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Twee sportwinkels kopen hetzelfde tennisracket in voor €72. Winkel A rekent een brutowinstopslag van 80%. Winkel B verkoopt het racket voor €118,80 (zonder btw). Bereken de verkoopprijs van winkel A. Schrijf de berekening en het antwoord op.",
+        "model": "72 + 57,60 = €129,60",
+        "g": [
+         {
+          "t": "het juiste antwoord: €129,60, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "mopslag-3-01-2"
+       }
+      ],
+      "uitw": [
+       "72 + 57,60 = €129,60"
+      ]
+     },
+     {
+      "id": "c",
+      "v": "Hoeveel procent van de inkoopprijs is de verkoopprijs van winkel A?",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: verkoopprijs A",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Twee sportwinkels kopen hetzelfde tennisracket in voor €72. Winkel A rekent een brutowinstopslag van 80%. Winkel B verkoopt het racket voor €118,80 (zonder btw). Hoeveel procent van de inkoopprijs is de verkoopprijs van winkel A? Schrijf de berekening en het antwoord op.",
+        "model": "100% + 80% = 180%",
+        "g": [
+         {
+          "t": "het juiste antwoord: 180,0%, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "mopslag-3-01-3"
+       }
+      ],
+      "uitw": [
+       "100% + 80% = 180%"
+      ]
+     },
+     {
+      "id": "d",
+      "v": "Hoeveel procent brutowinstopslag rekent winkel B?",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: opslag B",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Twee sportwinkels kopen hetzelfde tennisracket in voor €72. Winkel A rekent een brutowinstopslag van 80%. Winkel B verkoopt het racket voor €118,80 (zonder btw). Hoeveel procent brutowinstopslag rekent winkel B? Schrijf de berekening en het antwoord op.",
+        "model": "118,80 − 72 = €46,80; 46,80 : 72 × 100 = 65%",
+        "g": [
+         {
+          "t": "het juiste antwoord: 65,0%, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "mopslag-3-01-4"
+       }
+      ],
+      "uitw": [
+       "118,80 − 72 = €46,80; 46,80 : 72 × 100 = 65%"
+      ]
+     }
+    ],
+    "ond": "mopslag"
+   },
+   {
+    "nr": 7,
+    "titel": "Terugrekenen",
+    "tekst": "Een spelcomputer kost in de winkel €544,50, inclusief 21% btw. Een stripboek kost €16,35, inclusief 9% btw.",
+    "p": 4,
+    "delen": [
+     {
+      "id": "a",
+      "v": "Bereken de verkoopprijs van de spelcomputer.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: spelcomputer",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Een spelcomputer kost in de winkel €544,50, inclusief 21% btw. Een stripboek kost €16,35, inclusief 9% btw. Bereken de verkoopprijs van de spelcomputer. Schrijf de berekening en het antwoord op.",
+        "model": "(544,50 : 121) × 100 = €450,00",
+        "g": [
+         {
+          "t": "het juiste antwoord: €450,00, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "mcp-3-01-1"
+       }
+      ],
+      "uitw": [
+       "(544,50 : 121) × 100 = €450,00"
+      ]
+     },
+     {
+      "id": "b",
+      "v": "Hoeveel btw zit er in de prijs van de spelcomputer?",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: btw spelcomputer",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Een spelcomputer kost in de winkel €544,50, inclusief 21% btw. Een stripboek kost €16,35, inclusief 9% btw. Hoeveel btw zit er in de prijs van de spelcomputer? Schrijf de berekening en het antwoord op.",
+        "model": "544,50 − 450 = €94,50",
+        "g": [
+         {
+          "t": "het juiste antwoord: €94,50, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "mcp-3-01-2"
+       }
+      ],
+      "uitw": [
+       "544,50 − 450 = €94,50"
+      ]
+     },
+     {
+      "id": "c",
+      "v": "Bereken de verkoopprijs van het stripboek.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: stripboek",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Een spelcomputer kost in de winkel €544,50, inclusief 21% btw. Een stripboek kost €16,35, inclusief 9% btw. Bereken de verkoopprijs van het stripboek. Schrijf de berekening en het antwoord op.",
+        "model": "(16,35 : 109) × 100 = €15,00",
+        "g": [
+         {
+          "t": "het juiste antwoord: €15,00, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "mcp-3-01-3"
+       }
+      ],
+      "uitw": [
+       "(16,35 : 109) × 100 = €15,00"
+      ]
+     },
+     {
+      "id": "d",
+      "v": "Hoeveel btw zit er in de prijs van het stripboek?",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: btw stripboek",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Een spelcomputer kost in de winkel €544,50, inclusief 21% btw. Een stripboek kost €16,35, inclusief 9% btw. Hoeveel btw zit er in de prijs van het stripboek? Schrijf de berekening en het antwoord op.",
+        "model": "16,35 − 15 = €1,35",
+        "g": [
+         {
+          "t": "het juiste antwoord: €1,35, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "mcp-3-01-4"
+       }
+      ],
+      "uitw": [
+       "16,35 − 15 = €1,35"
+      ]
+     }
+    ],
+    "ond": "mcp"
+   },
+   {
+    "nr": 8,
+    "titel": "Hoeveel btw?",
+    "tekst": "Een fiets kost in de winkel €786,50, inclusief 21% btw. Een zak chips kost €2,18, inclusief 9% btw.",
+    "p": 4,
+    "delen": [
+     {
+      "id": "a",
+      "v": "Bereken de prijs zonder btw van de fiets.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: fiets",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Een fiets kost in de winkel €786,50, inclusief 21% btw. Een zak chips kost €2,18, inclusief 9% btw. Bereken de prijs zonder btw van de fiets. Schrijf de berekening en het antwoord op.",
+        "model": "(786,50 : 121) × 100 = €650,00",
+        "g": [
+         {
+          "t": "het juiste antwoord: €650,00, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "obtw-3-01-1"
+       }
+      ],
+      "uitw": [
+       "(786,50 : 121) × 100 = €650,00"
+      ]
+     },
+     {
+      "id": "b",
+      "v": "Hoeveel btw zit er in de prijs van de fiets?",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: btw fiets",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Een fiets kost in de winkel €786,50, inclusief 21% btw. Een zak chips kost €2,18, inclusief 9% btw. Hoeveel btw zit er in de prijs van de fiets? Schrijf de berekening en het antwoord op.",
+        "model": "786,50 − 650 = €136,50",
+        "g": [
+         {
+          "t": "het juiste antwoord: €136,50, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "obtw-3-01-2"
+       }
+      ],
+      "uitw": [
+       "786,50 − 650 = €136,50"
+      ]
+     },
+     {
+      "id": "c",
+      "v": "Hoeveel procent van de consumentenprijs van de fiets is btw? Rond af op één decimaal.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: deel",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Een fiets kost in de winkel €786,50, inclusief 21% btw. Een zak chips kost €2,18, inclusief 9% btw. Hoeveel procent van de consumentenprijs van de fiets is btw? Rond af op één decimaal. Schrijf de berekening en het antwoord op.",
+        "model": "136,50 : 786,50 × 100 = 17,4%",
+        "g": [
+         {
+          "t": "het juiste antwoord: 17,4%, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "obtw-3-01-3"
+       }
+      ],
+      "uitw": [
+       "136,50 : 786,50 × 100 = 17,4%"
+      ]
+     },
+     {
+      "id": "d",
+      "v": "Bereken de prijs zonder btw van de chips.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: chips",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Een fiets kost in de winkel €786,50, inclusief 21% btw. Een zak chips kost €2,18, inclusief 9% btw. Bereken de prijs zonder btw van de chips. Schrijf de berekening en het antwoord op.",
+        "model": "(2,18 : 109) × 100 = €2,00",
+        "g": [
+         {
+          "t": "het juiste antwoord: €2,00, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "obtw-3-01-4"
+       }
+      ],
+      "uitw": [
+       "(2,18 : 109) × 100 = €2,00"
+      ]
+     }
+    ],
+    "ond": "obtw"
+   },
+   {
+    "nr": 9,
+    "titel": "De bloemenkraam",
+    "tekst": "Femke verkoopt op zaterdag 150 bossen tulpen voor €4,50 per bos en 60 bossen rozen voor €7,50 per bos. Een week later is de omzet van de tulpen €810, bij dezelfde prijs.",
+    "p": 5,
+    "delen": [
+     {
+      "id": "a",
+      "v": "Bereken de omzet van de tulpen.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: tulpen",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Femke verkoopt op zaterdag 150 bossen tulpen voor €4,50 per bos en 60 bossen rozen voor €7,50 per bos. Een week later is de omzet van de tulpen €810, bij dezelfde prijs. Bereken de omzet van de tulpen. Schrijf de berekening en het antwoord op.",
+        "model": "150 × 4,50 = €675,00",
+        "g": [
+         {
+          "t": "het juiste antwoord: €675,00, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "momzet-3-01-1"
+       }
+      ],
+      "uitw": [
+       "150 × 4,50 = €675,00"
+      ]
+     },
+     {
+      "id": "b",
+      "v": "Bereken de omzet van de rozen.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: rozen",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Femke verkoopt op zaterdag 150 bossen tulpen voor €4,50 per bos en 60 bossen rozen voor €7,50 per bos. Een week later is de omzet van de tulpen €810, bij dezelfde prijs. Bereken de omzet van de rozen. Schrijf de berekening en het antwoord op.",
+        "model": "60 × 7,50 = €450,00",
+        "g": [
+         {
+          "t": "het juiste antwoord: €450,00, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "momzet-3-01-2"
+       }
+      ],
+      "uitw": [
+       "60 × 7,50 = €450,00"
+      ]
+     },
+     {
+      "id": "c",
+      "v": "Bereken de totale omzet.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: totaal",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Femke verkoopt op zaterdag 150 bossen tulpen voor €4,50 per bos en 60 bossen rozen voor €7,50 per bos. Een week later is de omzet van de tulpen €810, bij dezelfde prijs. Bereken de totale omzet. Schrijf de berekening en het antwoord op.",
+        "model": "675 + 450 = €1.125,00",
+        "g": [
+         {
+          "t": "het juiste antwoord: €1.125,00, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "momzet-3-01-3"
+       }
+      ],
+      "uitw": [
+       "675 + 450 = €1.125,00"
+      ]
+     },
+     {
+      "id": "d",
+      "v": "Bereken de afzet van de tulpen een week later.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: afzet",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Femke verkoopt op zaterdag 150 bossen tulpen voor €4,50 per bos en 60 bossen rozen voor €7,50 per bos. Een week later is de omzet van de tulpen €810, bij dezelfde prijs. Bereken de afzet van de tulpen een week later. Schrijf de berekening en het antwoord op.",
+        "model": "810 : 4,50 = 180 bossen",
+        "g": [
+         {
+          "t": "het juiste antwoord: 180 bossen, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "momzet-3-01-4"
+       }
+      ],
+      "uitw": [
+       "810 : 4,50 = 180 bossen"
+      ]
+     },
+     {
+      "id": "e",
+      "v": "Met hoeveel procent is de afzet van de tulpen gestegen?",
+      "velden": [
+       {
+        "type": "num",
+        "ans": [
+         20.0
+        ],
+        "p": 1,
+        "eenh": "%",
+        "tol": 0.05,
+        "label": "Stijging"
+       }
+      ],
+      "uitw": [
+       "(180 − 150) : 150 × 100 = 20%"
+      ]
+     }
+    ],
+    "ond": "momzet"
+   },
+   {
+    "nr": 10,
+    "titel": "Het zwembad",
+    "tekst": "Een zwembad verkoopt in juli 6.400 kaartjes voor €5,50 per stuk. In augustus is de omzet €29.700 bij dezelfde prijs. De kosten zijn elke maand €33.000.",
+    "p": 5,
+    "delen": [
+     {
+      "id": "a",
+      "v": "Bereken de omzet in juli.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: omzet juli",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Een zwembad verkoopt in juli 6.400 kaartjes voor €5,50 per stuk. In augustus is de omzet €29.700 bij dezelfde prijs. De kosten zijn elke maand €33.000. Bereken de omzet in juli. Schrijf de berekening en het antwoord op.",
+        "model": "6.400 × 5,50 = €35.200,00",
+        "g": [
+         {
+          "t": "het juiste antwoord: €35.200,00, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "pwinst-3-01-1"
+       }
+      ],
+      "uitw": [
+       "6.400 × 5,50 = €35.200,00"
+      ]
+     },
+     {
+      "id": "b",
+      "v": "Bereken de winst in juli.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: winst juli",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Een zwembad verkoopt in juli 6.400 kaartjes voor €5,50 per stuk. In augustus is de omzet €29.700 bij dezelfde prijs. De kosten zijn elke maand €33.000. Bereken de winst in juli. Schrijf de berekening en het antwoord op.",
+        "model": "35.200 − 33.000 = €2.200,00",
+        "g": [
+         {
+          "t": "het juiste antwoord: €2.200,00, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "pwinst-3-01-2"
+       }
+      ],
+      "uitw": [
+       "35.200 − 33.000 = €2.200,00"
+      ]
+     },
+     {
+      "id": "c",
+      "v": "Bereken het resultaat in augustus. Typ een min-teken bij verlies.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: augustus",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Een zwembad verkoopt in juli 6.400 kaartjes voor €5,50 per stuk. In augustus is de omzet €29.700 bij dezelfde prijs. De kosten zijn elke maand €33.000. Bereken het resultaat in augustus. Typ een min-teken bij verlies. Schrijf de berekening en het antwoord op.",
+        "model": "29.700 − 33.000 = −€3.300: verlies",
+        "g": [
+         {
+          "t": "het juiste antwoord: €-3.300,00, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "pwinst-3-01-3"
+       }
+      ],
+      "uitw": [
+       "29.700 − 33.000 = −€3.300: verlies"
+      ]
+     },
+     {
+      "id": "d",
+      "v": "Bereken de afzet in augustus.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: afzet augustus",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Een zwembad verkoopt in juli 6.400 kaartjes voor €5,50 per stuk. In augustus is de omzet €29.700 bij dezelfde prijs. De kosten zijn elke maand €33.000. Bereken de afzet in augustus. Schrijf de berekening en het antwoord op.",
+        "model": "afzet = omzet : verkoopprijs = 29.700 : 5,50 = 5.400 kaartjes",
+        "g": [
+         {
+          "t": "het juiste antwoord: 5.400 kaartjes, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "pwinst-3-01-4"
+       }
+      ],
+      "uitw": [
+       "afzet = omzet : verkoopprijs = 29.700 : 5,50 = 5.400 kaartjes"
+      ]
+     },
+     {
+      "id": "e",
+      "v": "Met hoeveel procent is de afzet gedaald? Rond af op één decimaal.",
+      "velden": [
+       {
+        "type": "num",
+        "ans": [
+         15.6
+        ],
+        "p": 1,
+        "eenh": "%",
+        "tol": 0.0001,
+        "label": "Daling"
+       }
+      ],
+      "uitw": [
+       "(6.400 − 5.400) : 6.400 × 100 = 15,6%"
+      ]
+     }
+    ],
+    "ond": "pwinst"
+   },
+   {
+    "nr": 11,
+    "titel": "De schoenenwinkel",
+    "tekst": "Daan verkoopt in een maand 380 paar schoenen voor €95 per paar (zonder btw). Hij koopt ze in voor €45 per paar. Zijn bedrijfskosten: huur €2.400, loon €6.800, energie €650 en reclame €1.150.",
+    "p": 5,
+    "delen": [
+     {
+      "id": "a",
+      "v": "Bereken de omzet.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: omzet",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Daan verkoopt in een maand 380 paar schoenen voor €95 per paar (zonder btw). Hij koopt ze in voor €45 per paar. Zijn bedrijfskosten: huur €2.400, loon €6.800, energie €650 en reclame €1.150. Bereken de omzet. Schrijf de berekening en het antwoord op.",
+        "model": "380 × 95 = €36.100,00",
+        "g": [
+         {
+          "t": "het juiste antwoord: €36.100,00, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "mwinst-3-01-1"
+       }
+      ],
+      "uitw": [
+       "380 × 95 = €36.100,00"
+      ]
+     },
+     {
+      "id": "b",
+      "v": "Bereken de inkoopwaarde.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: inkoopwaarde",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Daan verkoopt in een maand 380 paar schoenen voor €95 per paar (zonder btw). Hij koopt ze in voor €45 per paar. Zijn bedrijfskosten: huur €2.400, loon €6.800, energie €650 en reclame €1.150. Bereken de inkoopwaarde. Schrijf de berekening en het antwoord op.",
+        "model": "380 × 45 = €17.100,00",
+        "g": [
+         {
+          "t": "het juiste antwoord: €17.100,00, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "mwinst-3-01-2"
+       }
+      ],
+      "uitw": [
+       "380 × 45 = €17.100,00"
+      ]
+     },
+     {
+      "id": "c",
+      "v": "Bereken de brutowinst.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: brutowinst",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Daan verkoopt in een maand 380 paar schoenen voor €95 per paar (zonder btw). Hij koopt ze in voor €45 per paar. Zijn bedrijfskosten: huur €2.400, loon €6.800, energie €650 en reclame €1.150. Bereken de brutowinst. Schrijf de berekening en het antwoord op.",
+        "model": "36.100 − 17.100 = €19.000,00",
+        "g": [
+         {
+          "t": "het juiste antwoord: €19.000,00, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "mwinst-3-01-3"
+       }
+      ],
+      "uitw": [
+       "36.100 − 17.100 = €19.000,00"
+      ]
+     },
+     {
+      "id": "d",
+      "v": "Bereken de bedrijfskosten.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: bedrijfskosten",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Daan verkoopt in een maand 380 paar schoenen voor €95 per paar (zonder btw). Hij koopt ze in voor €45 per paar. Zijn bedrijfskosten: huur €2.400, loon €6.800, energie €650 en reclame €1.150. Bereken de bedrijfskosten. Schrijf de berekening en het antwoord op.",
+        "model": "2.400 + 6.800 + 650 + 1.150 = €11.000,00",
+        "g": [
+         {
+          "t": "het juiste antwoord: €11.000,00, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "mwinst-3-01-4"
+       }
+      ],
+      "uitw": [
+       "2.400 + 6.800 + 650 + 1.150 = €11.000,00"
+      ]
+     },
+     {
+      "id": "e",
+      "v": "Bereken de nettowinst.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: nettowinst",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Daan verkoopt in een maand 380 paar schoenen voor €95 per paar (zonder btw). Hij koopt ze in voor €45 per paar. Zijn bedrijfskosten: huur €2.400, loon €6.800, energie €650 en reclame €1.150. Bereken de nettowinst. Schrijf de berekening en het antwoord op.",
+        "model": "19.000 − 11.000 = €8.000,00",
+        "g": [
+         {
+          "t": "het juiste antwoord: €8.000,00, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "mwinst-3-01-5"
+       }
+      ],
+      "uitw": [
+       "19.000 − 11.000 = €8.000,00"
+      ]
+     }
+    ],
+    "ond": "mwinst"
+   },
+   {
+    "nr": 12,
+    "titel": "De bestelbus",
+    "tekst": "Een hovenier koopt een bestelbus voor €34.600. Hij wil hem 5 jaar gebruiken en denkt hem dan voor €7.100 in te ruilen.",
+    "p": 4,
+    "delen": [
+     {
+      "id": "a",
+      "v": "Bereken de afschrijving per jaar.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: 5 jaar",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Een hovenier koopt een bestelbus voor €34.600. Hij wil hem 5 jaar gebruiken en denkt hem dan voor €7.100 in te ruilen. Bereken de afschrijving per jaar. Schrijf de berekening en het antwoord op.",
+        "model": "(34.600 − 7.100) : 5 = €5.500,00",
+        "g": [
+         {
+          "t": "het juiste antwoord: €5.500,00, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "pinvest-3-01-1"
+       }
+      ],
+      "uitw": [
+       "(34.600 − 7.100) : 5 = €5.500,00"
+      ]
+     },
+     {
+      "id": "b",
+      "v": "Hij gebruikt de bus toch 7 jaar en krijgt dan €3.100. Bereken de afschrijving per jaar.",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: 7 jaar",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Een hovenier koopt een bestelbus voor €34.600. Hij wil hem 5 jaar gebruiken en denkt hem dan voor €7.100 in te ruilen. Hij gebruikt de bus toch 7 jaar en krijgt dan €3.100. Bereken de afschrijving per jaar. Schrijf de berekening en het antwoord op.",
+        "model": "(34.600 − 3.100) : 7 = €4.500,00",
+        "g": [
+         {
+          "t": "het juiste antwoord: €4.500,00, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "pinvest-3-01-2"
+       }
+      ],
+      "uitw": [
+       "(34.600 − 3.100) : 7 = €4.500,00"
+      ]
+     },
+     {
+      "id": "c",
+      "v": "Hoeveel euro per jaar is de afschrijving dan lager?",
+      "velden": [
+       {
+        "type": "open",
+        "p": 1,
+        "label": "Berekening en antwoord: lager",
+        "ph": "Schrijf je berekening en je antwoord",
+        "v": "Een hovenier koopt een bestelbus voor €34.600. Hij wil hem 5 jaar gebruiken en denkt hem dan voor €7.100 in te ruilen. Hoeveel euro per jaar is de afschrijving dan lager? Schrijf de berekening en het antwoord op.",
+        "model": "5.500 − 4.500 = €1.000,00",
+        "g": [
+         {
+          "t": "het juiste antwoord: €1.000,00, met een berekening",
+          "p": 1
+         }
+        ],
+        "h": [],
+        "een": 1,
+        "nr": "pinvest-3-01-3"
+       }
+      ],
+      "uitw": [
+       "5.500 − 4.500 = €1.000,00"
+      ]
+     },
+     {
+      "id": "d",
+      "v": "Met hoeveel procent is de afschrijving per jaar lager? Rond af op één decimaal.",
+      "velden": [
+       {
+        "type": "num",
+        "ans": [
+         18.2
+        ],
+        "p": 1,
+        "eenh": "%",
+        "tol": 0.0001,
+        "label": "Lager"
+       }
+      ],
+      "uitw": [
+       "1.000 : 5.500 × 100 = 18,2%"
+      ]
+     }
+    ],
+    "ond": "pinvest"
+   }
+  ]
+ },
+ "toetsen": {
+  "t1": {
+   "n": 1,
+   "t": "1-ster oefentoets · Basis",
+   "sub": "1 ster · alle formules van jaar 2",
+   "ster": 1,
+   "min": 35,
+   "mc": "mc_s1",
+   "open": null,
+   "rek": "rek_s1"
+  },
+  "t2": {
+   "n": 2,
+   "t": "2-ster oefentoets · Toepassen",
+   "sub": "2 sterren · alle formules van jaar 2",
+   "ster": 2,
+   "min": 70,
+   "mc": "mc_s2",
+   "open": null,
+   "rek": "rek_s2"
+  },
+  "t3": {
+   "n": 3,
+   "t": "3-ster oefentoets · Uitdaging",
+   "sub": "3 sterren · alle formules van jaar 2",
+   "ster": 3,
+   "min": 70,
+   "mc": "mc_s3",
+   "open": null,
+   "rek": "rek_s3"
+  }
+ },
+ "VERS": [
+  {
+   "n": 1,
+   "min": 35,
+   "pts": 13
+  },
+  {
+   "n": 2,
+   "min": 70,
+   "pts": 25
+  },
+  {
+   "n": 3,
+   "min": 70,
+   "pts": 49
+  }
+ ],
+ "onderwerpen": {
+  "eproc": {
+   "t": "Rekenen met procenten en korting",
+   "par": "1.3",
+   "tip": "Percentage = (deel : geheel) × 100. Korting in euro's = (percentage : 100) × prijs. Verandering in procenten = (nieuw − oud) : oud × 100."
+  },
+  "fpct": {
+   "t": "Rekenen met procenten",
+   "par": "2.3",
+   "tip": "Hoeveel procent is het: deel : geheel × 100, afgerond op één decimaal. Een percentage van een bedrag: (percentage : 100) × totaal. Verandering in procenten: (nieuw − oud) : oud × 100."
+  },
+  "eloon": {
+   "t": "Weekloon en maandloon",
+   "par": "1.1",
+   "tip": "Een weekloon reken je om naar een maandloon: keer 52 (weken in een jaar), gedeeld door 12 (maanden)."
+  },
+  "fomreken": {
+   "t": "Van week naar maand rekenen",
+   "par": "2.1",
+   "tip": "Weekbedrag → maandbedrag: × 52 : 12. Maandbedrag → weekbedrag: × 12 : 52. Niet × 4: een maand is iets langer dan vier weken."
+  },
+  "esaldo": {
+   "t": "Je saldo uitrekenen",
+   "par": "1.2",
+   "tip": "Nieuw saldo = oud saldo + bij − af. Terugrekenen: oud saldo = nieuw saldo + af − bij. Een negatief saldo: je staat rood."
+  },
+  "mopslag": {
+   "t": "Brutowinstopslag en verkoopprijs",
+   "par": "5.2",
+   "tip": "Brutowinstopslag = (percentage : 100) × inkoopprijs. Verkoopprijs = inkoopprijs + brutowinstopslag (zonder btw). Met de opslag betaalt de winkelier zijn kosten en maakt hij winst."
+  },
+  "mcp": {
+   "t": "Consumentenprijs en terugrekenen",
+   "par": "5.3",
+   "tip": "Btw = (percentage : 100) × verkoopprijs. Consumentenprijs = verkoopprijs + btw. Terugrekenen: verkoopprijs = (consumentenprijs : 121) × 100, of : 109 bij 9% btw."
+  },
+  "obtw": {
+   "t": "Btw en de consumentenprijs",
+   "par": "6.3",
+   "tip": "Btw: 21% voor de meeste producten, 9% voor onder andere eten en drinken. Btw = (percentage : 100) × prijs zonder btw. Consumentenprijs = prijs zonder btw + btw. Terugrekenen: (consumentenprijs : 121) × 100, of : 109."
+  },
+  "momzet": {
+   "t": "Afzet en omzet",
+   "par": "5.4",
+   "tip": "Afzet: het aantal verkochte producten. Omzet = afzet × verkoopprijs. Afzet = omzet : verkoopprijs."
+  },
+  "pwinst": {
+   "t": "Afzet, omzet en winst",
+   "par": "4.4",
+   "tip": "Afzet: het aantal verkochte producten. Omzet = afzet × verkoopprijs. Winst = omzet − kosten; zijn de kosten hoger, dan is het verlies. Wie lang verlies lijdt en zijn schulden niet kan betalen, gaat failliet."
+  },
+  "mwinst": {
+   "t": "Brutowinst en nettowinst",
+   "par": "5.4",
+   "tip": "Inkoopwaarde: het totale bedrag van de inkoop. Brutowinst = omzet − inkoopwaarde. Bedrijfskosten: alle overige kosten, zoals huur, loon, verzekering, energie en reclame. Nettowinst = brutowinst − bedrijfskosten: het inkomen van de ondernemer."
+  },
+  "pinvest": {
+   "t": "Investeren en afschrijving",
+   "par": "4.3",
+   "tip": "Investeren: kapitaalgoederen kopen om meer, beter of goedkoper te produceren. Kapitaalgoederen slijten. Afschrijving per jaar = (aanschafprijs − restwaarde) : aantal gebruiksjaren. Restwaarde: wat het na gebruik nog oplevert. Afschrijving is een bedrijfskost."
+  }
+ }
+}
