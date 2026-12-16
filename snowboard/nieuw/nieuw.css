@@ -46,7 +46,7 @@ h1[tabindex="-1"]:focus,h2[tabindex="-1"]:focus{outline:none}
 /* telefoon: de tip boven in beeld, zodat hij niet over het veeg-geheugensteuntje valt */
 @media (pointer:coarse) and (max-width:600px){
   #tip{top:calc(env(safe-area-inset-top,0px) + 74px);bottom:auto;max-width:86vw}
-  #hud.met-slalom #tip{top:calc(env(safe-area-inset-top,0px) + 98px)}
+  #hud.met-reeks #tip{top:calc(env(safe-area-inset-top,0px) + 98px)}
   #trick{top:27%}
 }
 /* smalle telefoon: alleen het getal van de score, zodat hij niet onder de tijd schuift */
@@ -76,7 +76,18 @@ h1[tabindex="-1"]:focus,h2[tabindex="-1"]:focus{outline:none}
 .pk-antw{display:flex;gap:8px;margin:8px 0 0;padding:8px 12px;border-radius:12px;background:rgba(255,255,255,.14);font-size:18px;line-height:1.3;font-weight:600}
 .poort-kaart.doorhaal #pkAntw{text-decoration:line-through;text-decoration-thickness:2px;text-decoration-color:rgba(255,255,255,.85)}
 .pk-pijl{flex:none;color:#8fe6d3;font-weight:800}
-.pk-hint{margin:8px 0 0;font-size:14px;line-height:1.35;color:rgba(255,255,255,.88)}
+.pk-hint{display:flex;justify-content:space-between;gap:12px;margin:8px 0 0;font-size:14px;line-height:1.35;color:rgba(255,255,255,.88)}
+.pk-hint b{font-size:15.5px}
+.poort-kaart[hidden],.pk-hint[hidden]{display:none}
+/* stilstaan en lezen: grotere letters en een balk die aftelt. Daarna wordt de kaart kleiner en zie je de poorten. */
+.poort-kaart.lees{width:min(94vw,640px);padding:15px 20px 15px}
+.poort-kaart.lees .pk-vraag{font-size:clamp(18px,4.4vw,23px)}
+.poort-kaart.lees .pk-antw{font-size:clamp(18px,4.2vw,22px)}
+.pk-lees{display:none;align-items:center;gap:12px;margin:11px 0 0;font-size:14px;font-weight:600;color:rgba(255,255,255,.9)}
+.poort-kaart.lees:not(.met-knoppen) .pk-lees{display:flex}
+.pk-tijd{flex:0 0 auto;width:min(34%,180px);height:6px;border-radius:99px;background:rgba(255,255,255,.22);overflow:hidden}
+.pk-tijd i{display:block;height:100%;border-radius:inherit;background:#8fe6d3;transform-origin:left center}
+.poort-kaart.bericht .pk-antw,.poort-kaart.bericht .pk-hint,.poort-kaart.bericht .pk-lees{display:none}
 .pk-goed{color:#86e8b4}
 .pk-fout{color:#ffb3b7}
 .poort-kaart.goed{background:rgba(22,112,74,.86)}
@@ -98,43 +109,19 @@ h1[tabindex="-1"]:focus,h2[tabindex="-1"]:focus{outline:none}
 .codemelding:empty{display:none}
 .vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
-/* ---------------------------------------------------------------- ritkeuze: vrije rit, lawine of slalom */
-.ritkeuze{border:0;margin:0 0 14px;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-.ritkeuze legend{padding:0;margin-bottom:8px;font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--zacht)}
-.ritkeuze .rit{position:relative;display:block}
-.ritkeuze input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
-.rit-kaart{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;height:100%;min-height:82px;padding:12px 8px 11px;border:1.5px solid var(--lijn);border-radius:16px;text-align:center;transition:border-color .15s ease,background-color .15s ease,transform .15s ease}
-.rit-kaart svg{flex:none;color:var(--teal)}
-.rit-kaart b{font-size:15.5px;line-height:1.2}
-.ritkeuze .rit:hover .rit-kaart{border-color:var(--teal)}
-.ritkeuze input:checked+.rit-kaart{border-color:var(--groen);background:rgba(31,95,78,.08);box-shadow:inset 0 0 0 1.5px var(--groen)}
-.ritkeuze input:checked+.rit-kaart svg{color:var(--groen)}
-.ritkeuze input:focus-visible+.rit-kaart{outline:3px solid var(--koraal);outline-offset:3px}
-.rit-uitleg{grid-column:1 / -1;margin:2px 2px 0;font-size:14.5px;line-height:1.4;color:var(--zacht);min-height:1.4em}
-@media (prefers-color-scheme:dark){
-  .ritkeuze input:checked+.rit-kaart{background:rgba(127,216,190,.1);border-color:#7fd8be;box-shadow:inset 0 0 0 1.5px #7fd8be}
-  .ritkeuze input:checked+.rit-kaart svg,.rit-kaart svg{color:#7fd8be}
-}
-@media (max-width:420px){.ritkeuze{gap:8px}.rit-kaart{min-height:76px;padding:10px 4px 9px}.rit-kaart b{font-size:14.5px}}
+/* ---------------------------------------------------------------- de vragenronde: na de laatste vraag hoeveel goed en hoeveel tijd erbij */
+.ronde-som{margin:4px 0 14px;padding:10px 14px;border-radius:14px;background:rgba(47,143,134,.12);font-weight:700;font-size:16px;line-height:1.4}
+@media (prefers-color-scheme:dark){.ronde-som{background:rgba(127,216,190,.1)}}
 
-/* ---------------------------------------------------------------- de slalom */
-.sl-tijd{display:flex;align-items:center;justify-content:center;gap:12px;margin:6px 0 2px;padding:16px 14px;border-radius:18px;background:rgba(47,143,134,.1)}
-.sl-tijd svg{flex:none;color:var(--teal)}
-.sl-tijd b{font-family:var(--letter);font-weight:800;font-size:56px;line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums;min-width:1.25em;text-align:right}
-.sl-tijd span{max-width:8.5em;text-align:left;font-size:15px;font-weight:700;line-height:1.3}
-.sl-som{margin:8px 0 12px;font-size:14px;font-weight:600;color:var(--zacht)}
-#schermSlalom .intro{margin-bottom:18px}
-@media (prefers-color-scheme:dark){.sl-tijd{background:rgba(127,216,190,.09)}.sl-tijd svg{color:#7fd8be}}
-.slalom-hud{display:flex;width:max-content;margin:6px auto 0;padding:4px 13px 4px 10px;gap:6px}
-.slalom-hud .tijd-icoon{color:#ffb3b7}
-#hSlalomN{font-weight:800;font-size:19px;line-height:1;font-variant-numeric:tabular-nums}
-.slalom-hud .sl-van{font-weight:700;font-size:15px;opacity:.85;font-variant-numeric:tabular-nums}
-.slalom-hud.goed{animation:slGoed .55s ease-out}
-.slalom-hud.mis{animation:slMis .7s ease-out}
-@keyframes slGoed{0%{background:rgba(24,128,96,.92);transform:scale(1.12)}100%{background:rgba(14,36,32,.5);transform:scale(1)}}
-@keyframes slMis{0%,40%{background:rgba(176,38,46,.88)}100%{background:rgba(14,36,32,.5)}}
-@keyframes slGoedRustig{0%{background:rgba(24,128,96,.92)}100%{background:rgba(14,36,32,.5)}}
-@media (prefers-reduced-motion:reduce){.slalom-hud.goed{animation:slGoedRustig .55s linear}}
+/* ---------------------------------------------------------------- de Super G: vraag 2/6 */
+.reeks-hud{display:flex;width:max-content;margin:6px auto 0;padding:4px 13px 4px 10px;gap:6px;transition:opacity .2s ease}
+.reeks-hud.superg{background:rgba(23,63,143,.74)}
+.reeks-hud.superg .tijd-icoon{color:#b9d0ff}
+.rk-naam{font-weight:800;font-size:13px;letter-spacing:.06em;text-transform:uppercase}
+.rk-n{font-weight:800;font-size:19px;line-height:1;font-variant-numeric:tabular-nums;margin-left:2px}
+.rk-van{font-weight:700;font-size:15px;opacity:.85;font-variant-numeric:tabular-nums}
+/* staat de vraag in beeld, dan staat "vraag 2 van 6" al op de kaart */
+#hud.met-vraag .reeks-hud{opacity:0}
 
 /* ---------------------------------------------------------------- de lawine in beeld */
 .lawine-hud{gap:8px}
@@ -149,7 +136,29 @@ h1[tabindex="-1"]:focus,h2[tabindex="-1"]:focus{outline:none}
 @keyframes lwGevaar{50%{transform:scale(1.06)}}
 .lawine-waas{position:absolute;inset:0;pointer-events:none;opacity:0;background:radial-gradient(ellipse 75% 70% at 50% 55%,rgba(255,255,255,0) 35%,rgba(240,246,255,.55) 72%,rgba(248,251,255,.96) 100%);transition:opacity .25s linear}
 @media (prefers-reduced-motion:reduce){.lawine-hud.gevaar{animation:none}.lawine-hud .lw-balk i{transition:none}}
+@media (max-width:420px){.lawine-hud{gap:6px}.lawine-hud .lw-balk{display:none}}
 .lawine-waas.vol{background:#f3f7fd;transition:none}
+/* een vraag bij de lawine: alles staat stil, tik Goed (links) of Fout (rechts) */
+.keuze-knoppen{position:absolute;left:0;right:0;bottom:calc(max(18px,env(safe-area-inset-bottom)) + 6px);display:flex;justify-content:space-between;gap:16px;padding:0 max(16px,env(safe-area-inset-left)) 0 max(16px,env(safe-area-inset-right));pointer-events:none}
+.keuze-knoppen[hidden]{display:none}
+.keuze{pointer-events:auto;display:inline-flex;align-items:center;justify-content:center;gap:10px;width:min(42vw,250px);min-height:78px;padding:12px 18px;border:2px solid rgba(255,255,255,.6);border-radius:22px;font-family:var(--letter);font-weight:800;font-size:clamp(21px,5vw,27px);line-height:1;color:#fff;box-shadow:0 8px 26px rgba(10,30,40,.32);cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:transform .12s ease}
+.keuze.goed{background:#1d7a52}
+.keuze.fout{background:#b3343c}
+.keuze .kz-teken{font-size:1.15em}
+.keuze .toets{margin-left:4px;background:rgba(255,255,255,.2);color:#fff}
+.keuze:active{transform:scale(.96)}
+.keuze:focus-visible{outline:3px solid #fff;outline-offset:3px}
+@media (prefers-reduced-motion:no-preference){.keuze-knoppen:not([hidden]) .keuze{animation:kzIn .32s cubic-bezier(.2,.8,.2,1) both}.keuze-knoppen .fout{animation-delay:.05s!important}}
+@keyframes kzIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+#hud.met-keuze .knoppen,#hud.met-keuze #tip{visibility:hidden}
+/* de achteruitkijkspiegel: het spel tekent de lawine precies in dit raampje */
+.spiegel{position:absolute;left:50%;top:calc(max(12px,env(safe-area-inset-top)) + 56px);transform:translateX(-50%);width:clamp(150px,30vw,250px);border:3px solid rgba(255,255,255,.92);border-radius:6px;box-shadow:0 6px 22px rgba(10,30,40,.35),0 0 0 1px rgba(14,36,32,.45);pointer-events:none}
+.spiegel[hidden]{display:none}
+.spiegel-beeld{width:100%;aspect-ratio:16/9}
+.spiegel-label{position:absolute;left:50%;bottom:-14px;transform:translateX(-50%);padding:3px 10px;border-radius:99px;background:rgba(14,36,32,.82);color:#fff;font-size:12.5px;font-weight:800;letter-spacing:.02em;white-space:nowrap}
+.spiegel-label b{font-variant-numeric:tabular-nums}
+#hud.met-spiegel #trick{top:40%}
+@media (pointer:coarse) and (max-width:600px){#hud.met-spiegel #tip{top:calc(env(safe-area-inset-top,0px) + 56px + clamp(150px,30vw,250px) * 9 / 16 + 30px)}}
 
 /* ---------------------------------------------------------------- klassenrit (leerling) */
 .klas-knop{display:flex;align-items:center;gap:14px;width:100%;min-height:72px;margin-top:14px;padding:12px 16px;text-align:left;background:rgba(47,143,134,.08);border:1.5px solid rgba(47,143,134,.45);border-radius:16px;transition:transform .15s ease,border-color .15s ease}

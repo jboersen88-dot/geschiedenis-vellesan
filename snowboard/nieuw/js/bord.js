@@ -1,6 +1,6 @@
 // Poederrit · Klassenrit op het digibord: instellen, meedoen (code + QR), live stand en het podium.
-import { maakKamer, kamerInfo, Verbinding, tijdTekst, REDENEN } from './klas.js?v=20261215d';
-import { qrSvg } from './qr.js?v=20261215d';
+import { maakKamer, kamerInfo, Verbinding, tijdTekst, REDENEN } from './klas.js?v=20261216a';
+import { qrSvg } from './qr.js?v=20261216a';
 
 const $ = (id) => document.getElementById(id);
 const SLEUTEL = 'gv-poederrit2-bord-v1';            // sessionStorage: { code, sleutel } van de kamer op dit bord
@@ -36,12 +36,12 @@ function vulSets() {
 function gekozen() {
   const f = $('instelForm');
   return { set: (f.querySelector('input[name="set"]:checked') || {}).value || (SETS[0] && SETS[0].id) || 'g1',
-    rit: f.querySelector('input[name="rit"]:checked').value, duur: Number(f.querySelector('input[name="duur"]:checked').value) };
+    rit: 'vrij', duur: Number(f.querySelector('input[name="duur"]:checked').value) };   // er is één rit: de vrije rit (met Super G en lawine)
 }
 function zetGekozen(k) {
   const f = $('instelForm');
   const kies = (naam, w) => { const i = f.querySelector('input[name="' + naam + '"][value="' + w + '"]'); if (i) i.checked = true; };
-  kies('set', k.set); kies('rit', k.rit); kies('duur', k.duur);
+  kies('set', k.set); kies('duur', k.duur);
 }
 
 $('instelForm').addEventListener('submit', async (e) => {
@@ -119,7 +119,7 @@ function toonMeedoen() {
   c.setAttribute('aria-label', 'Code ' + kamer.code.split('').join(' '));
   $('adres').textContent = adres.replace(/^https?:\/\//, '');
   const set = SETS.find((s) => s.id === kamer.set);
-  $('samenvatting').textContent = (set ? set.titel : kamer.set) + ' · ' + (kamer.rit === 'lawine' ? 'Lawine' : 'Vrije rit') + ' · ' + Math.round(kamer.duur / 60) + ' minuten';
+  $('samenvatting').textContent = (set ? set.titel : kamer.set) + ' · ' + Math.round(kamer.duur / 60) + ' minuten';
   tekenSpelers();
 }
 function tekenNamen() {

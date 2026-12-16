@@ -1,8 +1,8 @@
 // Poederrit · meedoen aan een klassenrit (de kant van de leerling).
-// De docent start de klassenrit op het bord. Iedereen rijdt tegelijk met dezelfde vragen en dezelfde rit.
+// De docent start de klassenrit op het bord. Iedereen rijdt tegelijk met dezelfde vragen.
 // Is je rit voorbij terwijl de klassenrit nog loopt, dan start na een paar tellen vanzelf een nieuwe rit.
 // Je punten en goede antwoorden van alle ritten tellen samen. Alleen je bijnaam en die getallen gaan naar de server.
-import { Verbinding, kamerInfo, codeSchoon, CODE_TEKENS, REDENEN, tijdTekst } from './klas.js?v=20261215d';
+import { Verbinding, kamerInfo, codeSchoon, CODE_TEKENS, REDENEN, tijdTekst } from './klas.js?v=20261216a';
 
 const SESSIE = 'gv-poederrit2-klas-v1';          // sessionStorage: { code, id, naam }
 const TUSSEN_MS = 5000;                          // pauze tussen twee ritten
@@ -16,7 +16,7 @@ function nieuwId() {
 }
 
 export class KlasRit {
-  // spel: { $, toon, laadSet(id, klaar), start(rit), stop(reden), staat(), ritStand(), naarStof(), sets }
+  // spel: { $, toon, laadSet(id, klaar), start(), stop(reden), staat(), ritStand(), naarStof(), sets }
   constructor(spel) {
     this.s = spel;
     this.v = null; this.kamer = null; this.ik = null; this.plek = null;
@@ -135,7 +135,6 @@ export class KlasRit {
     $('kWachtNaam').textContent = this.ik ? this.ik.naam : '';
     const set = (this.s.sets() || []).find((x) => x.id === k.set);
     $('kWachtSet').textContent = set ? set.titel : (k.set || '');
-    $('kWachtRit').textContent = k.rit === 'lawine' ? 'Lawine' : 'Vrije rit';
     $('kWachtTijd').textContent = Math.round((k.duur || 300) / 60) + ' minuten';
     $('kWachtStatus').textContent = k.status === 'klaar' ? 'De klassenrit is klaar. Wacht op de volgende ronde.' : 'Wacht tot de docent start…';
   }
@@ -215,7 +214,7 @@ export class KlasRit {
   rijNu() {
     this.fase = 'rijden';
     this.s.$('klasAftel').hidden = true;
-    this.s.start(this.kamer.rit);
+    this.s.start();
     this.s.$('hKlas').hidden = false;
     this.hud();
   }
