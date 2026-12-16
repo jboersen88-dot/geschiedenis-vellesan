@@ -76,10 +76,10 @@ var RIJK={"jaar-4/hoofdstuk-0-rekenvaardigheden":{map:"j4h0",soort:"reken",kop:[
   intro:"Vraag en aanbod, de verkoopprijs, btw en wat een winkelier echt overhoudt: vier paragrafen over kopen en verkopen.",
   par:"Vier paragrafen over kopen en verkopen.",beeld:"Beelden: AI-illustraties, gemaakt voor deze site",reken:"Verkoopprijs, btw, consumentenprijs, omzet, brutowinst en nettowinst.",games:"Een snelle quiz, Swipe & Scoor en begrippen-memory.",
   kleur:{"5.1":["var(--coral)","var(--berry)"],"5.2":["#7fd4c9","var(--teal)"],"5.3":["#f2c46b","var(--ochre)"],"5.4":["#b9d6cb","var(--green)"]}},
-  "jaar-2/mavo/hoofdstuk-6":{map:"j2h6",kop:["Wat doet de ","overheid?"],hero:"bestuur-h",kaart:{"6.1":"lagen-k","6.2":"zekerheid-k","6.3":"belasting-k","6.4":"begroting-k"},
-  alt:"Illustratie van een overheidsgebouw met een vlag",
+  "jaar-2/mavo/hoofdstuk-6":{map:"j2h6",foto:1,kop:["Wat doet de ","overheid?"],hero:"bestuur-h",kaart:{"6.1":"lagen-k","6.2":"zekerheid-k","6.3":"belasting-k","6.4":"begroting-k"},
+  alt:"AI-illustratie: een gemeenteraadsvergadering in de historische raadszaal van een Nederlands stadhuis",
   intro:"Rijk, provincie en gemeente, sociale zekerheid, belasting en de begroting: vier paragrafen over wat de overheid regelt.",
-  par:"Vier paragrafen over de overheid.",beeld:"Beelden: gemaakt voor deze site",reken:"Btw en consumentenprijs, procenten en het saldo van de begroting.",games:"Een snelle quiz, Swipe & Scoor en begrippen-memory.",
+  par:"Vier paragrafen over de overheid.",beeld:"Beelden: AI-illustraties, gemaakt voor deze site",reken:"Btw en consumentenprijs, procenten en het saldo van de begroting.",games:"Een snelle quiz, Swipe & Scoor en begrippen-memory.",
   kleur:{"6.1":["var(--coral)","var(--berry)"],"6.2":["#7fd4c9","var(--teal)"],"6.3":["#f2c46b","var(--ochre)"],"6.4":["#b9d6cb","var(--green)"]}},
   /* jaar 4 mavo (18 nov 2026): H1 t/m H3 en H5 t/m H8 in de opzet van jaar 2 H2; H4 volgt */
   "jaar-4/hoofdstuk-1-verdien-je-genoeg":{map:"j4h1",foto:1,kop:["Verdien je ","genoeg?"],hero:"inkomen",

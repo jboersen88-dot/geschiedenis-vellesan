@@ -29,6 +29,7 @@ Gemaakt op 12 december 2026 in de Gemini-omgeving van de docent (Nano Banana 3),
 - `j2h3` (2026-12-16): werk (krantenwijk), contract, loon, ontslag, robot, sectoren (kas in het Westland), uitkering, veilig (steiger) en verdeling (villa naast flats)
 - `j2h4` (2026-12-16): maken (meubelmaker), factoren (brouwerij), investeren (nieuwe oven), kolom (zagerij), kringloop (recycling), milieu, ondernemer (fietsenmaker), productiviteit (kaaslijn) en winst (vol terras)
 - `j2h5` (2026-12-16): markt (vrijmarkt op Koningsdag), vraag (rij voor een sneakerwinkel), prijs, bon, btw, marketing, nettowinst, omzet (bakker op zaterdag) en webwinkel
+- `j2h6` (2026-12-16): bestuur (gemeenteraad), lagen (polder met provinciale weg en dorp), gemeente (bibliotheek), zekerheid (thuiszorg), belasting (aangifte), btw (kassa), begroting (ministerie), saldo (weegschaal) en sectoren (basisschool)
 
 De namen zijn gelijk aan de oude icoonplaatjes in `economie/img/<map>/`, zodat omzetten eenvoudig is. Let op: het oude `j4h6/vermogen.jpg` hoorde bij "Heffingskorting"; het nieuwe beeld heet `heffingskorting`.
 
