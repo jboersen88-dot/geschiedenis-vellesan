@@ -1,3 +1,8 @@
+## 2026-12-16 · Klassenrit: "1 speler doet mee"
+
+- **Bord** (`snowboard/nieuw/klas.html`, `js/bord.js`): bij één leerling stond er "1 speler doen mee". Nu "1 speler doet mee", en vanaf twee "spelers doen mee". Gevonden bij de controle op de echte server na het live zetten van PR 139.
+- **Getest**: de echte klassenrit op de live site met de server `poederrit-klas` (kamer maken, meedoen met een bijnaam, rit starten en stoppen) werkt. De tekst zelf getest in Chromium via Playwright met 0, 1 en 2 nep-leerlingen.
+
 ## 2026-12-16 · 3 mavo H6: eigen AI-foto's
 
 - **3 mavo H6** heeft nu eigen AI-foto's uit Gemini in `economie/img/foto/j3h6/`: productie (fietsfabriek), keten (melk van boer naar tankwagen), winst, markt, kosten, aandeel, machine, mvo en prijs. `foto:1` in RIJK, nieuwe alt-tekst, hero in oefen- en toetspagina.
