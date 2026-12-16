@@ -1,4 +1,5 @@
-// Poederrit 2.0 · dingen op de berg: schansen, bulten, rails, boxen, munten, klokjes (extra tijd), rotsen, paaltjes, hutten en de skilift.
+// Poederrit 2.0 · dingen op de berg: schansen, bulten, rails, boxen, munten, klokjes (extra tijd), rotsen, paaltjes, hutten, de skilift
+// en de bogen van de minigames (SUPER G rechts, LAWINE links). Die bogen zet het spel zelf neer, als het uitkomt (spel.js).
 // Alles komt af en toe op de berg, steeds een stukje vooruit, en verdwijnt weer als je erlangs bent.
 // De schansen en bulten veranderen de grond echt (extraHoogte), zodat beeld en beweging hetzelfde zijn.
 
@@ -6,10 +7,12 @@ import {
   BufferGeometry, BufferAttribute, Mesh, Group, InstancedMesh, MeshStandardMaterial,
   CylinderGeometry, BoxGeometry, IcosahedronGeometry, ConeGeometry, TubeGeometry, CatmullRomCurve3, TorusGeometry,
   Vector3, Matrix4, Quaternion, Color, DynamicDrawUsage, mergeGeometries
-} from './motor.js?v=20261215d';
-import { hoogte, midden, breedte, extraHoogte, zaadRng, plateauInfo, SNEEUW_TEGEL } from './wereld.js?v=20261215d';
+} from './motor.js?v=20261216a';
+import { hoogte, midden, breedte, extraHoogte, zaadRng, plateauInfo, SNEEUW_TEGEL } from './wereld.js?v=20261216a';
+import { maakBoog, boogMaat, terugveer } from './bogen.js?v=20261216a';
 
 export const SEG = 100;                 // meters per vakje (om dingen snel terug te vinden)
+export const BOOG_UIT = 15;             // zo ver van het midden van de piste staat een boog (Super G rechts, Lawine links)
 const glad = (t) => (t <= 0 ? 0 : t >= 1 ? 1 : t * t * (3 - 2 * t));
 const vak = (s) => Math.floor(s / SEG);
 
@@ -295,6 +298,7 @@ export class Dingen {
     this.rotsen = [];
     this.hutten = [];
     this.liften = [];
+    this.bogen = [];                       // bogen van de minigames: { soort, x, z, fx, fz, rx, rz, half, s }
     this.munten = new Map();               // vak -> [munt]
     this._p = {}; this._d = {};
 
@@ -413,24 +417,22 @@ export class Dingen {
   }
 
   // ---------------- nieuwe rit
-  // slalomTot: bij de slalom blijft het midden van de piste tot daar leeg (geen schansen, rails, rotsen of klokjes).
-  nieuw(zaad, slalomTot = 0) {
+  nieuw(zaad) {
     this.wisAlles();
     this.rnd = zaadRng(zaad >>> 0);
-    this.slalomTot = slalomTot;
     this.sGen = 40;
     this.hutS = 420;
     this.liftS = 520;
     this.zij = { '-1': 160, '1': 330 };
     this.paalS = 0;
-    this.klokS = slalomTot ? slalomTot + 60 : 230;
+    this.klokS = 230;
     this.huisjeKant = this.rnd() < 0.5 ? -1 : 1;
-    this.eerste = !slalomTot;
+    this.eerste = true;
   }
 
   wisAlles() {
     for (const it of this.items) { this.scene.remove(it.obj); it.obj.traverse?.((o) => { if (o.geometry && o.geometry !== this.stoel && o.geometry !== this.mast) o.geometry.dispose(); }); }
-    this.items = []; this.rails = []; this.rotsen = []; this.hutten = []; this.liften = [];
+    this.items = []; this.rails = []; this.rotsen = []; this.hutten = []; this.liften = []; this.bogen = [];
     this.vormen.clear();
     for (const lijst of this.munten.values()) for (const m of lijst) this.muntWeg(m);
     this.munten.clear();
@@ -641,6 +643,31 @@ export class Dingen {
     this._s.set(1, 1, 1);
   }
 
+  // Een grote boog van een minigame (superg, lawine of finish) op afstand s, dwars op richting h (de rijrichting bergaf).
+  // De opening is breed genoeg om er met snelheid door te rijden. Bomen eromheen gaan weg.
+  boog(soort, s, x, h, opblazen = false) {
+    const z = -s, m = boogMaat(soort);
+    const fx = Math.sin(h), fz = -Math.cos(h), rx = Math.cos(h), rz = Math.sin(h);
+    const grp = maakBoog(soort);
+    // de voeten staan op de grond; staat de ene poot hoger, dan zakt de andere iets dieper weg
+    const y = Math.min(hoogte(x - rx * m.B / 2, z - rz * m.B / 2), hoogte(x + rx * m.B / 2, z + rz * m.B / 2), hoogte(x, z));
+    grp.position.set(x, y, z);
+    grp.rotation.y = -h;
+    if (opblazen) grp.scale.set(1, 0.001, 1);
+    this.scene.add(grp);
+    for (let d = -24; d <= 24; d += 6) this.vrij(x + fx * d, z + fz * d, m.B / 2 + 4);
+    this.items.push({ obj: grp, sEind: s + 40 });
+    const b = { soort, x, z, s, fx, fz, rx, rz, half: m.half, grp, t: opblazen ? 0 : 9, dVorig: null, klaar: false };
+    this.bogen.push(b);
+    return b;
+  }
+
+  // Staat er een boog van een minigame binnen r meter van (x, z)?
+  boogBij(x, z, r) {
+    for (const b of this.bogen) if (Math.hypot(b.x - x, b.z - z) < r) return b;
+    return null;
+  }
+
   hut(s, x, groot) {
     const z = -s;
     const g = hutGroep(groot);
@@ -826,11 +853,16 @@ export class Dingen {
     grp.add(stoelen);
     grp.position.set(ax, 0, az);
     this.scene.add(grp);
-    // de grindkabel is die aan de kant van de piste, punten bergaf
-    const grind = kabels.find((k) => k.kant === binnen);
-    const r = maakRailLijn(grind.pts, 'lift', 1.9);
-    r.s = sA; r.sEind = sB;
-    this.rails.push(r);
+    // je kunt op allebei de kabels grinden (eerst die aan de kant van de piste), punten bergaf.
+    // kant: +1 = rechts van de lijn van de lift, -1 = links (gezien als je bergaf rijdt). paar: de andere kabel.
+    const lijnen = [];
+    for (const kant of [binnen, -binnen]) {
+      const r = maakRailLijn(kabels.find((k) => k.kant === kant).pts, 'lift', 1.9);
+      r.s = sA; r.sEind = sB; r.kant = kant;
+      this.rails.push(r);
+      lijnen.push(r);
+    }
+    lijnen[0].paar = lijnen[1]; lijnen[1].paar = lijnen[0];
     const lift = { sA, sB, ax, az, ux, uz, px, pz, lh, hoek, kabels, stoelen, nStoel, binnen, grp, fase: this.rnd() * 15 };
     this.liften.push(lift);
     this.items.push({ obj: grp, sEind: sB + 30 });
@@ -864,7 +896,6 @@ export class Dingen {
     while (this.sGen < tot && veilig++ < 200) {
       const s = this.sGen;
       const m = midden(s);
-      if (s < this.slalomTot) { this.sGen = this.slalomTot + 20; continue; }   // de slalombaan
       if (this.eerste) {
         // rustig begin: een golf munten en een kleine schans
         this.muntRij(s + 10, 10, 6, (ss, i) => midden(ss) + 7 * Math.sin(i * 0.55));
@@ -964,9 +995,9 @@ export class Dingen {
         } else if (k < 0.65) {
           const a = 8 + rnd() * 8;
           this.muntRij(s, 12, 7, (ss, i) => midden(ss) + (x - midden(s)) + a * Math.sin(i * 0.5));
-          // aan het eind van een muntspoor in het bos: een klokje (niet naast de slalombaan)
+          // aan het eind van een muntspoor in het bos: een klokje
           const ks = s + 12 * 7 + 6, kx = midden(ks) + (x - midden(s)) + a * Math.sin(12 * 0.5);
-          if (ks > this.slalomTot) this.klok(kx, hoogte(kx, -ks) + this.extra(kx, -ks) + 1.35, -ks);
+          this.klok(kx, hoogte(kx, -ks) + this.extra(kx, -ks) + 1.35, -ks);
         } else if (k < 0.82) {
           // een schansje met een grote rots erachter: spring eroverheen
           const k2 = this.schans(s, x, 7, 1.5, 2.2);
@@ -1048,6 +1079,7 @@ export class Dingen {
     if (n !== this.rotsen.length) this.zetRotsen();
     this.hutten = this.hutten.filter((o) => o.s > sAchter - 20);
     this.liften = this.liften.filter((l) => l.sB > sAchter - 30);
+    this.bogen = this.bogen.filter((b) => b.s > sAchter - 20);
     const p = this.palen.length;
     this.palen = this.palen.filter((o) => o.s > sAchter);
     if (p !== this.palen.length) this.zetPalen();
@@ -1085,6 +1117,12 @@ export class Dingen {
     for (const l of this.liften) {
       const dx = l.ax - cx, dz = l.az - cz;
       if (Math.hypot(dx + l.ux * l.lh * 0.5, dz + l.uz * l.lh * 0.5) < 1200) this.zetStoelen(l, dt);
+    }
+    // een boog die net neergezet is, blaast zich op
+    for (const b of this.bogen) {
+      if (b.t >= 1) continue;
+      b.t = Math.min(1, b.t + dt / 0.7);
+      b.grp.scale.set(1, Math.max(0.001, terugveer(b.t)), 1);
     }
   }
 }
