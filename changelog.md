@@ -1,3 +1,8 @@
+## 2026-12-16 · 2 mavo H1: eigen AI-foto's
+
+- **2 mavo H1** heeft nu eigen AI-foto's uit Gemini in `economie/img/foto/j2h1/`: markt (weekmarkt), keuzes (bal of schoenen), geld (portemonnee), pinnen, boodschappen, kopen (boekwinkel), reviews en shoppen, in plaats van Unsplash-foto's. `foto:1` in RIJK, nieuwe alt-tekst, hero in oefen- en toetspagina.
+- **Getest**: elk beeld dat het hoofdstuk, oefen.html en toets.html gebruiken bestaat; beelden zelf bekeken.
+
 ## 2026-12-16 · 3 mavo H2: eigen AI-foto's
 
 - **3 mavo H2** heeft nu eigen AI-foto's uit Gemini in `economie/img/foto/j3h2/`: consument (koptelefoons vergelijken), winkel (advies), keurmerk, bon (ruilen), kapot (reparatie), sleutels, huizen, plantje en afval (scheiden), in plaats van Unsplash-foto's. `foto:1` in RIJK, nieuwe alt-tekst, hero in oefen- en toetspagina.

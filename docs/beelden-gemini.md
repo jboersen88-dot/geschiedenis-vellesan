@@ -32,6 +32,7 @@ Gemaakt op 12 december 2026 in de Gemini-omgeving van de docent (Nano Banana 3),
 - `j2h6` (2026-12-16): bestuur (gemeenteraad), lagen (polder met provinciale weg en dorp), gemeente (bibliotheek), zekerheid (thuiszorg), belasting (aangifte), btw (kassa), begroting (ministerie), saldo (weegschaal) en sectoren (basisschool)
 - `j3h1` (2026-12-16): welvaart (woonstraat), wensen (etalage), vlogger, reclamebord (stationsscherm), begroting (tiener met budget), spaarvarken, munten, prijzen (supermarkt) en eten (gezinsdiner), in plaats van de Unsplash-foto's met Amerikaanse belastingformulieren; ook 3 mavo H8 hulp vervangen door lokale technici bij een waterpomp
 - `j3h2` (2026-12-16): consument (koptelefoons vergelijken), winkel (advies), keurmerk, bon (ruilen), kapot (reparatie), sleutels, huizen, plantje en afval (scheiden), in plaats van Unsplash-foto's
+- `j2h1` (2026-12-16): markt (weekmarkt), keuzes (bal of schoenen), geld (portemonnee), pinnen, boodschappen, kopen (boekwinkel), reviews en shoppen, in plaats van Unsplash-foto's
 
 De namen zijn gelijk aan de oude icoonplaatjes in `economie/img/<map>/`, zodat omzetten eenvoudig is. Let op: het oude `j4h6/vermogen.jpg` hoorde bij "Heffingskorting"; het nieuwe beeld heet `heffingskorting`.
 
