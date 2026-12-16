@@ -15,6 +15,11 @@ Joost (15 dec): "zet hier als alles af is een agent aan het werk die het spel ga
 - **Getest** (Chromium met swiftshader via Playwright): de slalom met een foutloze en een slordige automatische rijder bij 0, 3 en 6 goed; de lawine met alleen goede en alleen foute antwoorden; de winkel per tabblad op 375, 820 en 1280 px; alle bestaande tests opnieuw.
 - **Niet getest**: op een echte iPad, met echte leerlingen (zijn slalom en lawine nu goed van moeilijkheid?).
 
+## 2026-12-16 · 3 mavo H5: eigen AI-foto's
+
+- **3 mavo H5** heeft nu eigen AI-foto's uit Gemini in `economie/img/foto/j3h5/`: werk (scholier met bijbaan in de supermarkt), loon (loonstrook met "Brutoloon" en "Nettoloon"), cao, bedrijf, sectoren, markt (banenbeurs), flex, uwv (zonder logo) en robot. `foto:1` in RIJK, nieuwe alt-tekst, hero in oefen- en toetspagina.
+- **Getest**: alle beelden laden op de hoofdstukpagina, een paragraafpagina en oefen.html; opschriften op de loonstrook uitvergroot nagekeken.
+
 ## 2026-12-15 · Poederrit 3D: winkel met kennisbeloning
 
 Joost (15 dec) over "Winkel met kennisbeloning. Gewone spullen koop je met munten. Het gouden board of de vlammenhelm krijg je alleen als je een hoofdstuk beheerst": "vet idee!". Eerder die dag: "munten verzamelen en zelf jas, helm, snowboard kiezen". Alleen in de proefversie `snowboard/nieuw/`.
