@@ -1,3 +1,8 @@
+## 2026-12-16 · 2 mavo H3: eigen AI-foto's
+
+- **2 mavo H3** heeft nu eigen AI-foto's uit Gemini in `economie/img/foto/j2h3/`: werk (krantenwijk), contract, loon, ontslag, robot, sectoren (kas in het Westland), uitkering, veilig (steiger) en verdeling (villa naast flats). `foto:1` in RIJK, nieuwe alt-tekst, hero in oefen- en toetspagina.
+- **Getest**: elk beeld dat het hoofdstuk, oefen.html en toets.html gebruiken bestaat; beelden zelf bekeken.
+
 ## 2026-12-16 · 3 mavo H8: eigen AI-foto's
 
 - **3 mavo H8** heeft nu eigen AI-foto's uit Gemini in `economie/img/foto/j3h8/`: grens (open grens met Duitsland), haven (Rotterdam), protectie (douane bij staal), europa (vlaggen in Brussel), euro, handel (bloemen in een vrachtvliegtuig), welvaart (koffieboer), hulp (waterpomp) en wereld (containerschip). `foto:1` in RIJK, nieuwe alt-tekst, hero in oefen- en toetspagina.

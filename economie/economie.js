@@ -61,10 +61,10 @@ var RIJK={"jaar-4/hoofdstuk-0-rekenvaardigheden":{map:"j4h0",soort:"reken",kop:[
   kaart:{"2.2":"bankapp"},/* sparen.jpg is een drieluik */
   kleur:{"2.1":["var(--coral)","var(--berry)"],"2.2":["#7fd4c9","var(--teal)"],"2.3":["#f2c46b","var(--ochre)"],"2.4":["#b9d6cb","var(--green)"]}},
   /* jaar 2 mavo H3 t/m H6 (18 nov 2026): H3 en H4 uit de lesapps van de docent, H5 en H6 uit de PowerPoints en leerdoelen */
-  "jaar-2/mavo/hoofdstuk-3-aan-het-werk":{map:"j2h3",kop:["Aan het ","werk?"],hero:"werk-h",kaart:{"3.1":"contract-k","3.2":"sectoren-k","3.3":"veilig-k","3.4":"uitkering-k"},
-  alt:"Illustratie van twee mensen met een werktas tussen hen in",
+  "jaar-2/mavo/hoofdstuk-3-aan-het-werk":{map:"j2h3",foto:1,kop:["Aan het ","werk?"],hero:"werk-h",kaart:{"3.1":"contract-k","3.2":"sectoren-k","3.3":"veilig-k","3.4":"uitkering-k"},
+  alt:"AI-illustratie: een scholier bezorgt 's ochtends vroeg kranten op de fiets in een Nederlandse straat",
   intro:"Geld verdienen, een baan kiezen, de regels op het werk en wat er gebeurt als er geen werk is: vier paragrafen over werken.",
-  par:"Vier paragrafen over werk en loon.",beeld:"Beelden: gemaakt voor deze site",reken:"Bruto en netto, loon per week en maand, minimumjeugdloon, WW en procenten.",games:"Een snelle quiz, Swipe & Scoor en begrippen-memory.",
+  par:"Vier paragrafen over werk en loon.",beeld:"Beelden: AI-illustraties, gemaakt voor deze site",reken:"Bruto en netto, loon per week en maand, minimumjeugdloon, WW en procenten.",games:"Een snelle quiz, Swipe & Scoor en begrippen-memory.",
   kleur:{"3.1":["var(--coral)","var(--berry)"],"3.2":["#7fd4c9","var(--teal)"],"3.3":["#f2c46b","var(--ochre)"],"3.4":["#b9d6cb","var(--green)"]}},
   "jaar-2/mavo/hoofdstuk-4":{map:"j2h4",kop:["Hoe maken we ","het?"],hero:"maken-h",kaart:{"4.1":"kolom-k","4.2":"kringloop-k","4.3":"investeren-k","4.4":"winst-k"},
   alt:"Illustratie van een fabriek en een doos",
