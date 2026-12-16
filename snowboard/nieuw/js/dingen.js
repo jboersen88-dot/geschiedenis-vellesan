@@ -1,13 +1,13 @@
-// Poederrit 2.0 · dingen op de berg: schansen, bulten, rails, boxen, munten, rotsen, paaltjes, hutten en de skilift.
+// Poederrit 2.0 · dingen op de berg: schansen, bulten, rails, boxen, munten, klokjes (extra tijd), rotsen, paaltjes, hutten en de skilift.
 // Alles komt af en toe op de berg, steeds een stukje vooruit, en verdwijnt weer als je erlangs bent.
 // De schansen en bulten veranderen de grond echt (extraHoogte), zodat beeld en beweging hetzelfde zijn.
 
 import {
   BufferGeometry, BufferAttribute, Mesh, Group, InstancedMesh, MeshStandardMaterial,
-  CylinderGeometry, BoxGeometry, IcosahedronGeometry, ConeGeometry, TubeGeometry, CatmullRomCurve3,
+  CylinderGeometry, BoxGeometry, IcosahedronGeometry, ConeGeometry, TubeGeometry, CatmullRomCurve3, TorusGeometry,
   Vector3, Matrix4, Quaternion, Color, DynamicDrawUsage, mergeGeometries
-} from './motor.js';
-import { hoogte, midden, breedte, extraHoogte, zaadRng, plateauInfo, SNEEUW_TEGEL } from './wereld.js';
+} from './motor.js?v=20261215d';
+import { hoogte, midden, breedte, extraHoogte, zaadRng, plateauInfo, SNEEUW_TEGEL } from './wereld.js?v=20261215d';
 
 export const SEG = 100;                 // meters per vakje (om dingen snel terug te vinden)
 const glad = (t) => (t <= 0 ? 0 : t >= 1 ? 1 : t * t * (3 - 2 * t));
@@ -126,6 +126,22 @@ function muntGeo() {
   binnen.rotateX(Math.PI / 2);
   const g = mergeGeometries([rand, binnen]);
   return g;
+}
+
+// Een stopwatch: tealkleurige rand, witte wijzerplaat, twee wijzers en een knop bovenop. Staat rechtop, zoals een munt.
+function klokGeo() {
+  const delen = [
+    kleur(new TorusGeometry(0.5, 0.1, 10, 30), 0x22c3aa),
+    kleur(new CylinderGeometry(0.47, 0.47, 0.09, 30, 1).rotateX(Math.PI / 2), 0xf7fbff),
+    kleur(new BoxGeometry(0.07, 0.36, 0.05).translate(0, 0.15, 0.06), 0x16323a),
+    kleur(new BoxGeometry(0.26, 0.07, 0.05).translate(0.11, 0, 0.065), 0x16323a),
+    kleur(new BoxGeometry(0.07, 0.36, 0.05).translate(0, 0.15, -0.06), 0x16323a),
+    kleur(new BoxGeometry(0.26, 0.07, 0.05).translate(-0.11, 0, -0.065), 0x16323a),
+    kleur(new CylinderGeometry(0.075, 0.075, 0.2, 10).translate(0, 0.68, 0), 0x22c3aa),
+    kleur(new CylinderGeometry(0.15, 0.15, 0.08, 12).translate(0, 0.8, 0), 0x22c3aa),
+    kleur(new BoxGeometry(0.12, 0.14, 0.1).rotateZ(-0.75).translate(0.4, 0.46, 0), 0x22c3aa),
+  ];
+  return samen(delen);
 }
 
 function paalGeo() {
@@ -311,6 +327,21 @@ export class Dingen {
     scene.add(this.muntMesh);
     this.muntActief = new Set();
 
+    // klokjes: extra tijd. Zelfde werkwijze als de munten.
+    this.matKlok = new MeshStandardMaterial({ vertexColors: true, roughness: 0.32, metalness: 0.15, emissive: 0x0f5a50, emissiveIntensity: 0.55 });
+    this.klokMax = 120;
+    this.klokMesh = new InstancedMesh(klokGeo(), this.matKlok, this.klokMax);
+    this.klokMesh.instanceMatrix.setUsage(DynamicDrawUsage);
+    this.klokMesh.frustumCulled = false;
+    this.klokMesh.castShadow = true;
+    this.klokVrij = [];
+    for (let i = this.klokMax - 1; i >= 0; i--) this.klokVrij.push(i);
+    for (let i = 0; i < this.klokMax; i++) this.klokMesh.setMatrixAt(i, this.muntLeeg);
+    this.klokMesh.count = 0;
+    scene.add(this.klokMesh);
+    this.klokken = new Map();              // vak -> [klok]
+    this.klokActief = new Set();
+
     // rotsen
     this.rotsGeos = [rotsGeo(11), rotsGeo(23), rotsGeo(37)];
     this.rotsMeshes = this.rotsGeos.map((g) => {
@@ -382,16 +413,19 @@ export class Dingen {
   }
 
   // ---------------- nieuwe rit
-  nieuw(zaad) {
+  // slalomTot: bij de slalom blijft het midden van de piste tot daar leeg (geen schansen, rails, rotsen of klokjes).
+  nieuw(zaad, slalomTot = 0) {
     this.wisAlles();
     this.rnd = zaadRng(zaad >>> 0);
+    this.slalomTot = slalomTot;
     this.sGen = 40;
     this.hutS = 420;
     this.liftS = 520;
     this.zij = { '-1': 160, '1': 330 };
     this.paalS = 0;
+    this.klokS = slalomTot ? slalomTot + 60 : 230;
     this.huisjeKant = this.rnd() < 0.5 ? -1 : 1;
-    this.eerste = true;
+    this.eerste = !slalomTot;
   }
 
   wisAlles() {
@@ -403,6 +437,11 @@ export class Dingen {
     this.muntVrij.length = 0;
     for (let i = this.muntMax - 1; i >= 0; i--) this.muntVrij.push(i);
     this.muntMesh.count = 0;
+    for (const lijst of this.klokken.values()) for (const k of lijst) this.klokWeg(k);
+    this.klokken.clear();
+    this.klokVrij.length = 0;
+    for (let i = this.klokMax - 1; i >= 0; i--) this.klokVrij.push(i);
+    this.klokMesh.count = 0;
     this.palen = [];
     this.paalMesh.count = 0;
     for (const m of this.rotsMeshes) m.count = 0;
@@ -472,12 +511,12 @@ export class Dingen {
     grp.position.set(x, y0, z);
     this.scene.add(grp);
     this.items.push({ obj: grp, sEind: s + L + 10 });
-    if (metMunten) this.muntBoog(k);
+    if (metMunten) this.muntBoog(k, 21, 7, this.rnd() < (geheim ? 0.6 : 0.3));
     return k;
   }
 
   // munten langs de vlucht na een schans (met de snelheid die je daar ongeveer hebt)
-  muntBoog(k, v = 21, aantal = 7) {
+  muntBoog(k, v = 21, aantal = 7, klokOok = false) {
     const lx = k.x + k.dx * k.L, lz = k.z + k.dz * k.L;
     const ly = hoogte(lx, lz) + k.H;
     const bx = k.x + k.dx * (k.L - 0.6), bz = k.z + k.dz * (k.L - 0.6);
@@ -488,7 +527,7 @@ export class Dingen {
     while (t < 4 && gezet < aantal) {
       vy -= 22 * dt; y += vy * dt; x += k.dx * v * dt; z += k.dz * v * dt; t += dt;
       if (y < hoogte(x, z) + 0.1) break;
-      if (t >= volgende) { this.munt(x, y + 1.0, z); gezet++; volgende += 0.17; }
+      if (t >= volgende) { if (klokOok && gezet === 3) this.klok(x, y + 1.2, z); else this.munt(x, y + 1.0, z); gezet++; volgende += 0.17; }
     }
   }
 
@@ -639,6 +678,55 @@ export class Dingen {
     m.i = -1;
   }
 
+  klok(x, y, z) {
+    if (!this.klokVrij.length) return null;
+    const i = this.klokVrij.pop();
+    if (i >= this.klokMesh.count) this.klokMesh.count = i + 1;
+    const k = { x, y, z, i, weg: false, fase: (x * 0.29 + z * 0.13) % 6.28 };
+    this.vrij(x, z, 2.8);
+    const v = vak(-z);
+    let lijst = this.klokken.get(v);
+    if (!lijst) { lijst = []; this.klokken.set(v, lijst); }
+    lijst.push(k);
+    this.klokActief.add(k);
+    return k;
+  }
+
+  klokWeg(k) {
+    if (k.i < 0) return;
+    this.klokMesh.setMatrixAt(k.i, this.muntLeeg);
+    this.klokVrij.push(k.i);
+    this.klokActief.delete(k);
+    k.i = -1;
+  }
+
+  // Pak klokjes binnen straal r. Geeft het aantal terug; de laatste staat in laatsteKlok.
+  pakKlokken(x, y, z, r) {
+    const v = vak(-z);
+    let n = 0;
+    for (let i = v - 1; i <= v + 1; i++) {
+      const lijst = this.klokken.get(i);
+      if (!lijst) continue;
+      for (const k of lijst) {
+        if (k.weg) continue;
+        const dx = k.x - x, dy = k.y - y, dz = k.z - z;
+        if (dx * dx + dy * dy + dz * dz < r * r) { k.weg = true; this.klokWeg(k); n++; this.laatsteKlok = k; }
+      }
+    }
+    return n;
+  }
+
+  // het eerstvolgende klokje vóór je (voor de tip)
+  klokVoor(s, x, max) {
+    let beste = null, bd = max;
+    for (const k of this.klokActief) {
+      const d = -k.z - s;
+      if (d < 0 || d > bd || Math.abs(k.x - x) > 60) continue;
+      bd = d; beste = k;
+    }
+    return beste;
+  }
+
   // Pak munten binnen straal r van (x,y,z). Geeft het aantal terug.
   pakMunten(x, y, z, r) {
     const v = vak(-z);
@@ -776,6 +864,7 @@ export class Dingen {
     while (this.sGen < tot && veilig++ < 200) {
       const s = this.sGen;
       const m = midden(s);
+      if (s < this.slalomTot) { this.sGen = this.slalomTot + 20; continue; }   // de slalombaan
       if (this.eerste) {
         // rustig begin: een golf munten en een kleine schans
         this.muntRij(s + 10, 10, 6, (ss, i) => midden(ss) + 7 * Math.sin(i * 0.55));
@@ -875,6 +964,9 @@ export class Dingen {
         } else if (k < 0.65) {
           const a = 8 + rnd() * 8;
           this.muntRij(s, 12, 7, (ss, i) => midden(ss) + (x - midden(s)) + a * Math.sin(i * 0.5));
+          // aan het eind van een muntspoor in het bos: een klokje (niet naast de slalombaan)
+          const ks = s + 12 * 7 + 6, kx = midden(ks) + (x - midden(s)) + a * Math.sin(12 * 0.5);
+          if (ks > this.slalomTot) this.klok(kx, hoogte(kx, -ks) + this.extra(kx, -ks) + 1.35, -ks);
         } else if (k < 0.82) {
           // een schansje met een grote rots erachter: spring eroverheen
           const k2 = this.schans(s, x, 7, 1.5, 2.2);
@@ -886,6 +978,14 @@ export class Dingen {
         }
         this.zij[kant] = s + 130 + rnd() * 160;
       }
+    }
+
+    // klokjes langs de piste: elke 200 tot 300 meter extra tijd, soms op een lastige plek
+    while (this.klokS < tot) {
+      const s = this.klokS;
+      const x = midden(s) + (rnd() - 0.5) * 34;
+      this.klok(x, hoogte(x, -s) + this.extra(x, -s) + 1.35, -s);
+      this.klokS += 200 + rnd() * 100;
     }
 
     // berghutten langs de piste
@@ -938,6 +1038,9 @@ export class Dingen {
     for (const [v, lijst] of this.munten) {
       if ((v + 1) * SEG < sAchter) { for (const m of lijst) this.muntWeg(m); this.munten.delete(v); }
     }
+    for (const [v, lijst] of this.klokken) {
+      if ((v + 1) * SEG < sAchter) { for (const k of lijst) this.klokWeg(k); this.klokken.delete(v); }
+    }
     const rails = this.rails.length;
     this.rails = this.rails.filter((r) => r.sEind > sAchter);
     const n = this.rotsen.length;
@@ -965,6 +1068,20 @@ export class Dingen {
       m.gezet = true;
     }
     this.muntMesh.instanceMatrix.needsUpdate = true;
+    if (this.klokActief.size) {
+      for (const k of this.klokActief) {
+        const dx = k.x - cx, dz = k.z - cz;
+        if (dx * dx + dz * dz > 300 * 300 && k.gezet) continue;
+        this._q.setFromAxisAngle(this._y, t * 2.1 + k.fase);
+        this._v.set(k.x, k.y + Math.sin(t * 2.0 + k.fase) * 0.14, k.z);
+        this._s.set(1.5, 1.5, 1.5);
+        this._m.compose(this._v, this._q, this._s);
+        this.klokMesh.setMatrixAt(k.i, this._m);
+        k.gezet = true;
+      }
+      this._s.set(1, 1, 1);
+      this.klokMesh.instanceMatrix.needsUpdate = true;
+    }
     for (const l of this.liften) {
       const dx = l.ax - cx, dz = l.az - cz;
       if (Math.hypot(dx + l.ux * l.lh * 0.5, dz + l.uz * l.lh * 0.5) < 1200) this.zetStoelen(l, dt);

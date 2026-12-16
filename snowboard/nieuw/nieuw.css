@@ -28,12 +28,17 @@ body{background:#9fc3e6}
 .knop.aan{background:var(--teal);color:#fff}
 .knop.spring{background:var(--koraal);color:#3d1214;border-color:rgba(255,255,255,.4)}
 .toets{background:rgba(255,255,255,.16)}
+/* toetshint op een groene knop: donkerder vlak en wit, zodat hij 4,5:1 haalt (laptop) */
+.groot .toets.licht{background:rgba(6,28,23,.3);color:#fff;opacity:1}
 .veeg-hint{background:rgba(14,36,32,.5)!important;color:#fff!important}
 .veeg-hint i{color:#8fe6d3!important}
 #kompas span{background:rgba(14,36,32,.55);color:#fff}
 #kompas i{color:#8fe6d3}
 #trick{top:20%}
-#trick.fout{color:#ffd9da}
+/* melding midden in beeld: een donkere rand om de letters, zodat hij ook leesbaar is op een rode poort of witte sneeuw */
+#trick{text-shadow:0 0 2px #0d2621,0 0 3px #0d2621,1px 1px 0 #0d2621,-1px -1px 0 #0d2621,1px -1px 0 #0d2621,-1px 1px 0 #0d2621,0 3px 0 rgba(13,38,33,.7),0 8px 24px rgba(13,38,33,.5)}
+#trick.fout{color:#ffe7e8}
+#trick small{text-shadow:0 0 2px #0d2621,0 0 3px #0d2621,1px 1px 0 #0d2621,-1px -1px 0 #0d2621,0 2px 10px rgba(13,38,33,.7)}
 #tip{background:rgba(31,95,78,.92);box-shadow:0 6px 24px rgba(10,30,40,.25)}
 @media (prefers-color-scheme:dark){.knop{border-color:rgba(255,255,255,.28)}}
 /* koppen krijgen de focus voor schermlezers; een rand eromheen is daar niet nodig (knoppen houden hun rand) */
@@ -41,5 +46,239 @@ h1[tabindex="-1"]:focus,h2[tabindex="-1"]:focus{outline:none}
 /* telefoon: de tip boven in beeld, zodat hij niet over het veeg-geheugensteuntje valt */
 @media (pointer:coarse) and (max-width:600px){
   #tip{top:calc(env(safe-area-inset-top,0px) + 74px);bottom:auto;max-width:86vw}
+  #hud.met-slalom #tip{top:calc(env(safe-area-inset-top,0px) + 98px)}
   #trick{top:27%}
 }
+/* smalle telefoon: alleen het getal van de score, zodat hij niet onder de tijd schuift */
+@media (max-width:420px){.hud-score small{display:none}}
+
+/* tijd: loopt af, klokjes en goede antwoorden geven er tijd bij */
+.tijd{display:inline-flex;align-items:center;gap:7px;padding:6px 14px 6px 11px;border-radius:99px;background:rgba(14,36,32,.5);color:#fff;box-shadow:0 2px 12px rgba(10,30,40,.18);backdrop-filter:blur(10px) saturate(1.3);-webkit-backdrop-filter:blur(10px) saturate(1.3);transition:background-color .3s ease}
+.tijd-icoon{flex:none;color:#8fe6d3}
+#hTijd{font-family:var(--kop);font-weight:900;font-size:24px;line-height:1;font-variant-numeric:tabular-nums;min-width:2.55em;text-align:left}
+.tijd.laag{background:rgba(176,38,46,.8)}
+.tijd.laag .tijd-icoon{color:#fff}
+.tijd.erbij{background:rgba(24,128,96,.86)}
+@media (prefers-reduced-motion:no-preference){.tijd.laag{animation:tik 1s ease-in-out infinite}}
+@keyframes tik{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+.tijd-plus{position:absolute;left:50%;top:100%;margin-top:6px;transform:translateX(-50%);font-weight:800;font-size:17px;color:#fff;text-shadow:0 1px 3px rgba(10,30,40,.7);opacity:0;white-space:nowrap;pointer-events:none}
+.tijd-plus.min{color:#ffd9da}
+.tijd-plus.zie{animation:plus 1.2s ease-out both}
+@keyframes plus{0%{opacity:0;transform:translate(-50%,6px)}15%{opacity:1;transform:translate(-50%,0)}75%{opacity:1}100%{opacity:0;transform:translate(-50%,-10px)}}
+@media (prefers-reduced-motion:reduce){.tijd-plus.zie{animation:plusRustig 1.2s linear both}}
+@keyframes plusRustig{0%,80%{opacity:1}100%{opacity:0}}
+
+/* goed-of-fout: de vraag bovenin, de poorten staan op de piste */
+.poort-kaart{position:absolute;left:50%;top:calc(max(12px,env(safe-area-inset-top)) + 60px);transform:translateX(-50%);width:min(92vw,560px);padding:12px 16px 13px;border-radius:18px;background:rgba(14,36,32,.66);color:#fff;box-shadow:0 8px 30px rgba(10,30,40,.25);backdrop-filter:blur(12px) saturate(1.3);-webkit-backdrop-filter:blur(12px) saturate(1.3);text-align:left;transition:background-color .25s ease}
+.poort-kaart[hidden]{display:none}
+.pk-kop{margin:0 0 4px;font-size:12px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:#8fe6d3}
+.pk-vraag{margin:0;font-size:18px;line-height:1.3;font-weight:700}
+.pk-antw{display:flex;gap:8px;margin:8px 0 0;padding:8px 12px;border-radius:12px;background:rgba(255,255,255,.14);font-size:18px;line-height:1.3;font-weight:600}
+.poort-kaart.doorhaal #pkAntw{text-decoration:line-through;text-decoration-thickness:2px;text-decoration-color:rgba(255,255,255,.85)}
+.pk-pijl{flex:none;color:#8fe6d3;font-weight:800}
+.pk-hint{margin:8px 0 0;font-size:14px;line-height:1.35;color:rgba(255,255,255,.88)}
+.pk-goed{color:#86e8b4}
+.pk-fout{color:#ffb3b7}
+.poort-kaart.goed{background:rgba(22,112,74,.86)}
+.poort-kaart.fout{background:rgba(160,38,46,.84)}
+.poort-kaart.goed .pk-kop,.poort-kaart.fout .pk-kop{color:#fff}
+@media (prefers-reduced-motion:no-preference){.poort-kaart.zie{animation:pkIn .35s cubic-bezier(.2,.8,.2,1) both}}
+@keyframes pkIn{from{opacity:0;transform:translate(-50%,-8px)}to{opacity:1;transform:translate(-50%,0)}}
+#hud.met-vraag #trick{top:47%}
+#hud.met-vraag #tip{opacity:0}
+@media (max-width:600px){.pk-vraag,.pk-antw{font-size:16px}.pk-hint{font-size:13px}.poort-kaart{padding:10px 13px 11px}#hud.met-vraag .hud-combo{visibility:hidden}}
+@media (max-height:520px){.poort-kaart{top:calc(max(8px,env(safe-area-inset-top)) + 52px);padding:8px 12px 9px}.pk-hint{display:none}}
+
+/* voortgangscode op het eindscherm */
+.codedoos{margin-top:10px;padding:14px;border-radius:16px;border:1.5px solid var(--lijn);text-align:left}
+.codedoos p{margin:0 0 10px;font-size:14px;line-height:1.45;color:var(--zacht)}
+.codedoos textarea{display:block;width:100%;font:700 15px/1.4 ui-monospace,Menlo,Consolas,monospace;padding:10px;border-radius:12px;border:1.5px solid var(--lijn);background:var(--vlak);color:var(--tekst);resize:none}
+.groot.klein{min-height:48px;font-size:16px;margin-top:10px}
+.codemelding{margin:8px 0 0!important;font-weight:700;color:var(--goed)!important}
+.codemelding:empty{display:none}
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ---------------------------------------------------------------- ritkeuze: vrije rit, lawine of slalom */
+.ritkeuze{border:0;margin:0 0 14px;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.ritkeuze legend{padding:0;margin-bottom:8px;font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--zacht)}
+.ritkeuze .rit{position:relative;display:block}
+.ritkeuze input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.rit-kaart{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;height:100%;min-height:82px;padding:12px 8px 11px;border:1.5px solid var(--lijn);border-radius:16px;text-align:center;transition:border-color .15s ease,background-color .15s ease,transform .15s ease}
+.rit-kaart svg{flex:none;color:var(--teal)}
+.rit-kaart b{font-size:15.5px;line-height:1.2}
+.ritkeuze .rit:hover .rit-kaart{border-color:var(--teal)}
+.ritkeuze input:checked+.rit-kaart{border-color:var(--groen);background:rgba(31,95,78,.08);box-shadow:inset 0 0 0 1.5px var(--groen)}
+.ritkeuze input:checked+.rit-kaart svg{color:var(--groen)}
+.ritkeuze input:focus-visible+.rit-kaart{outline:3px solid var(--koraal);outline-offset:3px}
+.rit-uitleg{grid-column:1 / -1;margin:2px 2px 0;font-size:14.5px;line-height:1.4;color:var(--zacht);min-height:1.4em}
+@media (prefers-color-scheme:dark){
+  .ritkeuze input:checked+.rit-kaart{background:rgba(127,216,190,.1);border-color:#7fd8be;box-shadow:inset 0 0 0 1.5px #7fd8be}
+  .ritkeuze input:checked+.rit-kaart svg,.rit-kaart svg{color:#7fd8be}
+}
+@media (max-width:420px){.ritkeuze{gap:8px}.rit-kaart{min-height:76px;padding:10px 4px 9px}.rit-kaart b{font-size:14.5px}}
+
+/* ---------------------------------------------------------------- de slalom */
+.sl-tijd{display:flex;align-items:center;justify-content:center;gap:12px;margin:6px 0 2px;padding:16px 14px;border-radius:18px;background:rgba(47,143,134,.1)}
+.sl-tijd svg{flex:none;color:var(--teal)}
+.sl-tijd b{font-family:var(--letter);font-weight:800;font-size:56px;line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums;min-width:1.25em;text-align:right}
+.sl-tijd span{max-width:8.5em;text-align:left;font-size:15px;font-weight:700;line-height:1.3}
+.sl-som{margin:8px 0 12px;font-size:14px;font-weight:600;color:var(--zacht)}
+#schermSlalom .intro{margin-bottom:18px}
+@media (prefers-color-scheme:dark){.sl-tijd{background:rgba(127,216,190,.09)}.sl-tijd svg{color:#7fd8be}}
+.slalom-hud{display:flex;width:max-content;margin:6px auto 0;padding:4px 13px 4px 10px;gap:6px}
+.slalom-hud .tijd-icoon{color:#ffb3b7}
+#hSlalomN{font-weight:800;font-size:19px;line-height:1;font-variant-numeric:tabular-nums}
+.slalom-hud .sl-van{font-weight:700;font-size:15px;opacity:.85;font-variant-numeric:tabular-nums}
+.slalom-hud.goed{animation:slGoed .55s ease-out}
+.slalom-hud.mis{animation:slMis .7s ease-out}
+@keyframes slGoed{0%{background:rgba(24,128,96,.92);transform:scale(1.12)}100%{background:rgba(14,36,32,.5);transform:scale(1)}}
+@keyframes slMis{0%,40%{background:rgba(176,38,46,.88)}100%{background:rgba(14,36,32,.5)}}
+@keyframes slGoedRustig{0%{background:rgba(24,128,96,.92)}100%{background:rgba(14,36,32,.5)}}
+@media (prefers-reduced-motion:reduce){.slalom-hud.goed{animation:slGoedRustig .55s linear}}
+
+/* ---------------------------------------------------------------- de lawine in beeld */
+.lawine-hud{gap:8px}
+#hLawine{font-family:var(--kop);font-weight:900;font-size:24px;line-height:1;font-variant-numeric:tabular-nums;min-width:2.55em;text-align:left}
+#hLawine{min-width:3.3em}
+.lawine-hud .lw-balk{display:block;width:46px;height:6px;border-radius:99px;background:rgba(255,255,255,.22);overflow:hidden}
+.lawine-hud .lw-balk i{display:block;height:100%;width:100%;border-radius:inherit;background:#fff;transform-origin:left center;transform:scaleX(0);transition:transform .2s linear}
+.lawine-hud.let{background:rgba(160,82,18,.62)}
+.lawine-hud.let .lw-balk i{background:#ffd166}
+.lawine-hud.gevaar{background:rgba(180,40,48,.78);animation:lwGevaar .7s ease-in-out infinite}
+.lawine-hud.gevaar .lw-balk i{background:#ffe1e2}
+@keyframes lwGevaar{50%{transform:scale(1.06)}}
+.lawine-waas{position:absolute;inset:0;pointer-events:none;opacity:0;background:radial-gradient(ellipse 75% 70% at 50% 55%,rgba(255,255,255,0) 35%,rgba(240,246,255,.55) 72%,rgba(248,251,255,.96) 100%);transition:opacity .25s linear}
+@media (prefers-reduced-motion:reduce){.lawine-hud.gevaar{animation:none}.lawine-hud .lw-balk i{transition:none}}
+.lawine-waas.vol{background:#f3f7fd;transition:none}
+
+/* ---------------------------------------------------------------- klassenrit (leerling) */
+.klas-knop{display:flex;align-items:center;gap:14px;width:100%;min-height:72px;margin-top:14px;padding:12px 16px;text-align:left;background:rgba(47,143,134,.08);border:1.5px solid rgba(47,143,134,.45);border-radius:16px;transition:transform .15s ease,border-color .15s ease}
+.klas-knop:hover{border-color:var(--teal);transform:translateY(-1px)}
+.klas-knop svg{flex:none;color:var(--teal)}
+.klas-knop b{display:block;font-size:16.5px}
+.klas-knop small{display:block;margin-top:2px;font-size:13.5px;color:var(--zacht);line-height:1.35}
+@media (prefers-color-scheme:dark){.klas-knop{background:rgba(127,216,190,.07);border-color:rgba(127,216,190,.4)}.klas-knop svg{color:#7fd8be}}
+.klas-form{margin-top:18px}
+.veld{display:block;margin-bottom:14px}
+.veld span{display:block;margin-bottom:6px;font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--zacht)}
+.veld input{display:block;width:100%;min-height:56px;padding:0 16px;border:1.5px solid var(--lijn);border-radius:14px;background:var(--vlak);color:var(--tekst);font:inherit;font-size:19px;font-weight:600}
+.veld input:focus{border-color:var(--teal);outline:none;box-shadow:0 0 0 3px rgba(47,143,134,.25)}
+.veld input.code-veld{font-family:var(--letter);font-weight:800;font-size:30px;letter-spacing:.3em;text-transform:uppercase;text-align:center}
+.klas-form .groot{margin-top:6px}
+.klas-wacht{margin-top:14px}
+.wacht-naam{margin:0;font-size:18px}
+.wacht-status{display:flex;align-items:center;gap:10px;margin:14px 0 0;padding:14px 16px;border-radius:14px;background:rgba(47,143,134,.1);font-weight:700}
+.wacht-status::before{content:"";flex:none;width:10px;height:10px;border-radius:50%;background:var(--teal);animation:klasPols 1.6s ease-in-out infinite}
+@keyframes klasPols{0%,100%{opacity:.35;transform:scale(.8)}50%{opacity:1;transform:scale(1.15)}}
+.wacht-info{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:16px 0 18px}
+.wacht-info div{padding:10px 12px;border:1.5px solid var(--lijn);border-radius:14px}
+.wacht-info dt{font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--zacht)}
+.wacht-info dd{margin:3px 0 0;font-weight:700;font-size:15px;line-height:1.3}
+@media (max-width:420px){.wacht-info{grid-template-columns:1fr}}
+.klas-aftel{position:fixed;inset:0;z-index:40;display:grid;place-content:center;justify-items:center;background:rgba(14,36,32,.55);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);color:#fff;pointer-events:none}
+.klas-aftel span{font-family:var(--kop);font-weight:900;font-size:clamp(120px,32vw,240px);line-height:1;text-shadow:0 6px 30px rgba(0,0,0,.3)}
+.klas-aftel small{font-size:20px;font-weight:800;letter-spacing:.04em}
+.hud-klas{display:flex;width:max-content;align-items:baseline;gap:8px;margin-top:6px;padding:6px 12px;border-radius:99px;background:rgba(14,36,32,.5);color:#fff;font-weight:700;font-size:14px;font-variant-numeric:tabular-nums;backdrop-filter:blur(10px) saturate(1.3);-webkit-backdrop-filter:blur(10px) saturate(1.3)}
+.hud-klas b{font-family:var(--kop);font-weight:900;font-size:19px}
+.hud-klas svg{align-self:center;color:#7fd8be}
+.klas-eind{margin:14px 0 4px;padding:16px;border-radius:18px;border:1.5px solid rgba(47,143,134,.45);background:rgba(47,143,134,.08)}
+.klas-eind p{margin:0}
+.ke-kop{font-size:12.5px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--teal)}
+.ke-tekst{margin-top:4px!important;font-family:var(--kop);font-weight:900;font-size:24px;line-height:1.15}
+.ke-totaal{margin-top:4px!important;color:var(--zacht);font-weight:600}
+.ke-volgende{margin-top:8px!important;font-weight:800}
+.ke-volgende:empty{display:none}
+.klas-eind .groot{margin-top:12px}
+.klas-eind .tweede{margin-top:8px}
+@media (prefers-color-scheme:dark){.klas-eind{background:rgba(127,216,190,.07);border-color:rgba(127,216,190,.4)}.ke-kop{color:#7fd8be}}
+@media (prefers-reduced-motion:reduce){.wacht-status::before{animation:none}}
+
+/* kleine teal tekst (kopjes boven een paneel, uitslag klassenrit, lesstofkeuze): donkerder teal in licht, mint in donker, contrast minstens 4,5:1 */
+.boven,.ke-kop,.stof i{color:#1f6f68}
+@media (prefers-color-scheme:dark){.boven,.ke-kop,.stof i{color:#7fd8be}}
+/* grote knoppen in donker: iets donkerder teal, zodat witte tekst van 18 px 4,5:1 haalt */
+@media (prefers-color-scheme:dark){.groot,.chips input:checked+span{background:#24766e}.chips input:checked+span{border-color:#24766e}}
+
+/* ---------------------------------------------------------------- winkel */
+.winkel-knop{display:flex;align-items:center;gap:14px;width:100%;min-height:68px;margin-top:10px;padding:10px 14px 10px 12px;text-align:left;background:transparent;border:1.5px solid var(--lijn);border-radius:16px;transition:transform .15s ease,border-color .15s ease}
+.winkel-knop:hover{border-color:var(--teal);transform:translateY(-1px)}
+.wk-icoon{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:rgba(242,184,75,.16);color:#9a6512}
+.wk-tekst{flex:1;min-width:0}
+.wk-tekst b{display:block;font-size:16px}
+.wk-tekst small{display:block;margin-top:2px;font-size:13.5px;line-height:1.35;color:var(--zacht)}
+.wk-munten{flex:none;display:inline-flex;align-items:center;gap:6px;padding:6px 11px;border-radius:99px;background:rgba(242,184,75,.16);font-variant-numeric:tabular-nums}
+.wk-munten b{font-size:16px}
+@media (prefers-color-scheme:dark){.wk-icoon{background:rgba(242,184,75,.14);color:#f2c46b}.wk-munten{background:rgba(242,184,75,.14)}}
+
+/* het scherm zelf is doorzichtig: je ziet je snowboarder. Staand: de winkel onderin; breed: rechts. */
+#schermWinkel{background:none;align-items:flex-end;padding:0;overflow:hidden}
+.winkel-paneel{position:relative;max-width:640px;max-height:min(60vh,620px);margin:0 auto;padding:16px 20px 0;overflow-y:auto;overscroll-behavior:contain;border-radius:26px 26px 0 0;box-shadow:0 -10px 40px rgba(10,30,40,.22)}
+@media (min-width:900px) and (min-aspect-ratio:1/1){
+  #schermWinkel{align-items:stretch;justify-content:flex-end;padding:max(16px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(16px,env(safe-area-inset-bottom)) 16px}
+  .winkel-paneel{max-width:440px;max-height:none;height:100%;margin:0;border-radius:26px;box-shadow:var(--schaduw)}
+}
+.winkel-boven{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.winkel-boven .terug{margin:0 0 0 -4px}
+.beurs{display:inline-flex;align-items:center;gap:7px;margin:0;padding:6px 13px 6px 10px;border-radius:99px;background:rgba(242,184,75,.18);font-variant-numeric:tabular-nums}
+.beurs b{font-size:18px}
+.beurs .munt-icoon,.wk-munten .munt-icoon{width:16px;height:16px}
+.winkel-paneel h1{font-size:clamp(28px,6vw,36px);margin-bottom:12px}
+.winkel-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding:4px;margin-bottom:12px;border-radius:14px;background:rgba(47,143,134,.1)}
+.winkel-tabs button{min-height:40px;border:0;border-radius:10px;background:none;font-size:14.5px;font-weight:700;color:var(--zacht)}
+.winkel-tabs button[aria-selected=true]{background:var(--vlak);color:var(--tekst);box-shadow:0 1px 4px rgba(23,51,44,.12)}
+.winkel-lijst{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+@media (max-width:380px){.winkel-lijst{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.spul{position:relative;display:flex;flex-direction:column;align-items:center;gap:5px;min-height:112px;padding:12px 6px 10px;border:1.5px solid var(--lijn);border-radius:16px;background:transparent;text-align:center;transition:border-color .15s ease,background-color .15s ease}
+.spul:hover{border-color:var(--teal)}
+.spul[aria-pressed=true]{border-color:var(--groen);background:rgba(31,95,78,.07);box-shadow:inset 0 0 0 1.5px var(--groen)}
+.spul b{font-size:14px;line-height:1.2}
+.spul-prijs{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;font-weight:700;color:var(--zacht);font-variant-numeric:tabular-nums}
+.spul-prijs .munt-icoon{width:12px;height:12px}
+.spul-prijs.aan{color:var(--goed)}
+.spul-prijs.kennis{color:#8a5a00}
+.spul.op-slot .staal{filter:saturate(.35);opacity:.6}
+.spul.op-slot .staal::after{content:"";position:absolute;inset:0;margin:auto;width:18px;height:18px;background:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='4.5' y='10.5' width='15' height='10' rx='2.2' fill='%2317332c'/%3E%3Cpath d='M8 10.5V8a4 4 0 0 1 8 0v2.5' fill='none' stroke='%2317332c' stroke-width='2.2'/%3E%3C/svg%3E")}
+@media (prefers-color-scheme:dark){
+  .spul[aria-pressed=true]{background:rgba(127,216,190,.08);border-color:#7fd8be;box-shadow:inset 0 0 0 1.5px #7fd8be}
+  .spul-prijs.kennis{color:#f2c46b}.spul-prijs.aan{color:#7fd8be}
+  .winkel-tabs{background:rgba(127,216,190,.08)}
+}
+/* stalen: een rondje dat lijkt op het ding zelf */
+.staal{position:relative;display:block;width:46px;height:46px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.12)}
+.staal.jas{background:linear-gradient(170deg,var(--a) 0 58%,var(--b) 58% 72%,var(--a) 72%)}
+.staal.helm{background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.75),rgba(255,255,255,0) 32%),linear-gradient(160deg,var(--a),var(--b))}
+.staal.bril{border-radius:16px;height:28px;margin:9px 0;width:52px;background:linear-gradient(100deg,var(--a),var(--b) 70%,var(--a))}
+.staal.board{border-radius:99px;width:64px;height:20px;margin:13px 0;background:linear-gradient(90deg,var(--a),var(--b) 50%,var(--a))}
+.staal.vlam{background:radial-gradient(circle at 35% 25%,rgba(255,255,255,.35),rgba(255,255,255,0) 30%),linear-gradient(0deg,#ffe066 0%,#ff9f1c 30%,#e8432e 52%,#16181d 76%)}
+.staal.goud{background:linear-gradient(100deg,#8f6a17,#f0cf6a 40%,#fff4c4 52%,#d4a72c 64%,#8f6a17)}
+.staal.regenboog{background:linear-gradient(100deg,#7cc6ff,#b06bff 30%,#ff8d90 55%,#ffd166 78%,#7fd8be)}
+/* de knop onderin blijft staan als je door de spullen scrolt */
+.winkel-actie{position:sticky;bottom:0;z-index:1;display:flex;align-items:center;gap:12px;margin:12px -20px 0;padding:12px 20px max(14px,env(safe-area-inset-bottom));background:var(--vlak);border-top:1px solid var(--lijn)}
+.wa-tekst{flex:1;min-width:0;margin:0;font-size:14px;line-height:1.35;font-weight:600}
+.winkel-actie .groot.klein{flex:none;width:auto;margin:0;padding:0 18px;min-height:48px;font-size:15.5px}
+.winkel-actie .groot:disabled{background:var(--lijn);color:var(--zacht);cursor:default}
+@media (max-width:420px){.winkel-actie{flex-direction:column;align-items:stretch;gap:8px}.winkel-actie .groot.klein{width:100%}}
+.kennis{padding:4px 0 22px}
+.kennis h2.klein{margin-top:18px}
+.kennis-uitleg{margin:0 0 10px;font-size:14px;line-height:1.45;color:var(--zacht)}
+.kennis-lijst{list-style:none;margin:0;padding:0}
+.kennis-lijst li{display:grid;grid-template-columns:minmax(0,5.5em) 1fr auto;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--lijn);font-size:14px}
+.kennis-lijst b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.kb{display:block;height:8px;border-radius:99px;background:rgba(47,143,134,.15);overflow:hidden}
+.kb i{display:block;height:100%;border-radius:inherit;background:var(--teal);transform-origin:left center}
+.kt{font-weight:700;font-variant-numeric:tabular-nums;color:var(--zacht);white-space:nowrap}
+.kennis-lijst li.klaar .kb i{background:#d4a72c}
+.kennis-lijst li.klaar .kt{color:#8a5a00}
+@media (prefers-color-scheme:dark){.kennis-lijst li.klaar .kt{color:#f2c46b}}
+
+/* eindscherm: munten erbij en een nieuw beheerst hoofdstuk */
+.eind-munten{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 12px;margin:14px 0 12px;padding:12px 14px;border-radius:14px;background:rgba(242,184,75,.14)}
+.eind-munten p{margin:0;flex:1 1 220px;font-size:14.5px;line-height:1.4;font-weight:600}
+.tekstknop{min-height:44px;padding:0 4px;border:0;background:none;font-weight:800;font-size:15px;color:var(--groen);text-decoration:underline;text-underline-offset:3px}
+@media (prefers-color-scheme:dark){.tekstknop{color:#7fd8be}.eind-munten{background:rgba(242,184,75,.1)}}
+.eind-kennis{display:flex;align-items:center;gap:12px;margin:14px 0 4px;padding:14px 16px;border-radius:16px;background:linear-gradient(120deg,rgba(212,167,44,.2),rgba(242,184,75,.08));border:1.5px solid rgba(212,167,44,.55)}
+.eind-kennis svg{flex:none;color:#c8961f}
+.eind-kennis p{margin:0;font-weight:700;line-height:1.4}
+
+/* Tricks: eerst hoe je ze doet, dan de lijst */
+.trick-bediening{margin-bottom:10px;padding-bottom:4px;border-bottom:1px solid var(--lijn)}

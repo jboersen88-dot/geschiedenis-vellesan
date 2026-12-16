@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Klassenrit · Poederrit 3D voor het digibord</title>
+<meta name="description" content="Klassenrit in Poederrit 3D: de hele klas rijdt tegelijk en beantwoordt vragen. Op het digibord staat de live stand.">
+<meta name="theme-color" content="#1f5f4e">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"></noscript>
+<link rel="stylesheet" href="bord.css?v=20261215d">
+</head>
+<body>
+<header class="balk">
+  <a class="merk" href="index.html">
+    <svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><path d="M2 26 12.5 9l5 7.5 3.5-5L30 26z" fill="currentColor" opacity=".9"/><path d="M12.5 9 9.6 13.8l2.9-1.4 2.2 1.6z" fill="#fff"/></svg>
+    <span>Poederrit <b>Klassenrit</b></span>
+  </a>
+  <span class="balk-code" id="balkCode" hidden>Code <b id="balkCodeTekst"></b></span>
+  <button type="button" class="balk-knop" id="bScherm" aria-pressed="false">
+    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <span>Volledig scherm</span>
+  </button>
+</header>
+
+<p id="verbinding" class="verbinding" role="status" hidden></p>
+
+<!-- 1. instellen -->
+<main id="fInstel" class="fase">
+  <section class="kaart instel">
+    <p class="boven">Voor de docent</p>
+    <h1>Klassenrit</h1>
+    <p class="intro">De hele klas rijdt tegelijk. Iedereen beantwoordt vragen onderweg. Op het bord zie je live wie er voor staat.</p>
+    <form id="instelForm">
+      <fieldset class="keuze sets" id="kSets">
+        <legend>Vragen over</legend>
+      </fieldset>
+      <fieldset class="keuze ritten">
+        <legend>Rit</legend>
+        <label><input type="radio" name="rit" value="vrij" checked><span><b>Vrije rit</b><small>Tricks en vragen. Klokjes geven extra tijd.</small></span></label>
+        <label><input type="radio" name="rit" value="lawine"><span><b>Lawine</b><small>Hij komt je achterna. Een goed antwoord houdt hem tegen.</small></span></label>
+      </fieldset>
+      <fieldset class="keuze duur">
+        <legend>Hoe lang</legend>
+        <label><input type="radio" name="duur" value="180"><span>3 minuten</span></label>
+        <label><input type="radio" name="duur" value="300" checked><span>5 minuten</span></label>
+        <label><input type="radio" name="duur" value="480"><span>8 minuten</span></label>
+      </fieldset>
+      <button type="submit" class="hoofd" id="bMaak">Maak de klassenrit</button>
+      <p class="melding" id="instelMelding" role="alert" hidden></p>
+    </form>
+  </section>
+</main>
+
+<!-- 2. meedoen -->
+<main id="fMeedoen" class="fase" hidden>
+  <section class="meedoen">
+    <div class="scan">
+      <div class="qr" id="qr" aria-hidden="true"></div>
+      <p>Scan met de camera van je iPad</p>
+    </div>
+    <div class="code-blok">
+      <h1>Doe mee!</h1>
+      <p class="intro">Open <b>Poederrit 3D</b>, tik op <b>Klassenrit</b> en typ deze code:</p>
+      <p class="code" id="codeGroot" aria-label=""></p>
+      <p class="adres" id="adres"></p>
+      <p class="instellingen" id="samenvatting"></p>
+    </div>
+  </section>
+  <section class="wie">
+    <h2><span id="aantal">0</span> <span id="aantalWoord">spelers</span> doen mee</h2>
+    <ul class="namen" id="namen" aria-live="polite"></ul>
+    <p class="leeg" id="leeg">Nog niemand. Wie is de eerste?</p>
+  </section>
+  <div class="acties">
+    <button type="button" class="hoofd" id="bStart" disabled>Start de rit</button>
+    <button type="button" class="tweede" id="bInstel">Andere instellingen</button>
+  </div>
+</main>
+
+<!-- 3. de rit -->
+<main id="fRit" class="fase" hidden>
+  <section class="kop-rit">
+    <div class="klok-blok">
+      <p class="klok" id="klok" role="timer" aria-label="Tijd over">5:00</p>
+      <p class="klein" id="klokTekst">nog te gaan</p>
+    </div>
+    <div class="samen">
+      <p class="samen-getal"><span id="samenGoed">0</span><small>vragen goed</small></p>
+      <p class="samen-tekst">door de hele klas samen</p>
+    </div>
+  </section>
+  <ol class="stand" id="stand"></ol>
+  <div class="acties klein-acties">
+    <button type="button" class="tweede" id="bStop">Stop de rit</button>
+  </div>
+  <div class="aftel" id="aftel" hidden aria-live="assertive"><span id="aftelTal">5</span><small>Klaar voor de start</small></div>
+</main>
+
+<!-- 4. klaar -->
+<main id="fKlaar" class="fase" hidden>
+  <h1 class="klaar-kop">De klassenrit is klaar!</h1>
+  <section class="podium" id="podium"></section>
+  <p class="totaal" id="totaal"></p>
+  <ol class="stand compact" id="eindStand"></ol>
+  <div class="acties">
+    <button type="button" class="hoofd" id="bNogEens">Nog een ronde</button>
+    <button type="button" class="tweede" id="bInstel2">Andere instellingen</button>
+  </div>
+</main>
+
+<script src="../vragen/sets.js?v=20261215a"></script>
+<script type="module" src="js/bord.js?v=20261215d"></script>
+</body>
+</html>

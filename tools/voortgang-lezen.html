@@ -14,7 +14,7 @@ table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:left;p
 code{font-size:12.5px;overflow-wrap:anywhere}.bar{display:inline-block;height:8px;background:var(--berry);border-radius:4px;vertical-align:middle}
 </style></head><body><main>
 <h1>Voortgangscodes lezen</h1>
-<p class="muted">Alleen voor de docent, lokaal. Niets wordt opgeslagen of verstuurd. Plak de codes uit Teams of Magister, één per regel. Codes van Geschiedenis beginnen met GS; codes van de persoonlijke oefenroute (Economie) met RT en laten per leerdoel het niveau zien. Er staan geen namen in de codes: koppel zelf code en leerling.</p>
+<p class="muted">Alleen voor de docent, lokaal. Niets wordt opgeslagen of verstuurd. Plak de codes uit Teams of Magister, één per regel. Codes van Geschiedenis beginnen met GS; codes van de persoonlijke oefenroute (Economie) met RT en laten per leerdoel het niveau zien; codes van Poederrit (de snowboardgame) met PR en laten per hoofdstuk zien hoeveel poortvragen goed waren en hoe lang er die dag gereden is. Er staan geen namen in de codes: koppel zelf code en leerling.</p>
 <div id="bron" class="muted"></div>
 <div class="card"><label for="inv"><b>Codes (één per regel)</b></label><textarea id="inv" spellcheck="false" autocomplete="off"></textarea>
 <p><button id="go" type="button">Lees codes</button></p></div>
@@ -28,6 +28,11 @@ function decodeCode(txt){
   if(p[0]==="RT"){if(p.length!==5||!/^\d{6}$/.test(p[2])||!/^[0-3]+$/.test(p[3]))return {fout:"geen voortgangscode van de oefenroute"};
     if(codeCheck(p.slice(0,-1).join("-"))!==p[4])return {fout:"typefout: controlesom klopt niet"};
     return {rt:p[1].toLowerCase(),datum:"20"+p[2].slice(0,2)+"-"+p[2].slice(2,4)+"-"+p[2].slice(4),lvl:p[3].split("").map(Number)};}
+  /* PR-<SET>-<jjmmdd>-<minuten>-<goed.gesteld per deel>-<controle>: Poederrit 3D (snowboard/nieuw/js/code.js) */
+  if(p[0]==="PR"){if(p.length<6||!/^[A-Z0-9]+$/.test(p[1])||!/^\d{6}$/.test(p[2])||!/^\d+$/.test(p[3]))return {fout:"geen Poederrit-code"};
+    if(codeCheck(p.slice(0,-1).join("-"))!==p[p.length-1])return {fout:"typefout: controlesom klopt niet"};
+    var dl=[];for(var j=4;j<p.length-1;j++){var mm=/^(\d+)\.(\d+)$/.exec(p[j]);if(!mm||+mm[1]>+mm[2])return {fout:"Poederrit-code: hoofdstukdeel onleesbaar"};dl.push([+mm[1],+mm[2]]);}
+    return {pr:p[1].toLowerCase(),datum:"20"+p[2].slice(0,2)+"-"+p[2].slice(2,4)+"-"+p[2].slice(4),min:+p[3],delen:dl};}
   if(p.length<5||!/^GS\d$/.test(p[0])||!/^\d{6}$/.test(p[1]))return {fout:"geen voortgangscode"};
   if(codeCheck(p.slice(0,-1).join("-"))!==p[p.length-1])return {fout:"typefout: controlesom klopt niet"};
   var n=p.length-4,ch=[],i;
@@ -53,6 +58,26 @@ function laad(b){
 }
 var ROUTES={};
 function laadRoute(m){if(ROUTES[m])return ROUTES[m];return ROUTES[m]=fetch("../economie/"+m+"/route.json").then(function(r){if(!r.ok)throw 0;return r.json();}).catch(function(){return null;});}
+var SETS={};
+/* De delen van een Poederrit-set in dezelfde volgorde als het spel (eerste keer dat een deel voorkomt). */
+function laadSet(id){if(SETS[id])return SETS[id];return SETS[id]=fetch("../snowboard/vragen/"+id+".js").then(function(r){if(!r.ok)throw 0;return r.text();}).then(function(t){
+  var k=JSON.parse(/window\.SNOW_SET\s*=\s*(\{.*?\});/.exec(t)[1]),i=t.indexOf("window.SNOW_SET.vragen = "),v=JSON.parse(t.slice(i+25,t.lastIndexOf("]")+1)),d=[];
+  v.forEach(function(q){var h=q.h||"Alles";if(d.indexOf(h)<0)d.push(h);});return {titel:k.vak+" · "+k.titel,delen:d};}).catch(function(){return null;});}
+function pct(g,n){return n?Math.round(g/n*100)+"%":"–";}
+function toonPR(dec,klaar){
+  var prs=dec.filter(function(x){return x.d.pr;}),ids=[];prs.forEach(function(x){if(ids.indexOf(x.d.pr)<0)ids.push(x.d.pr);});
+  if(!prs.length){klaar("");return;}
+  Promise.all(ids.map(laadSet)).then(function(R){var S={};ids.forEach(function(m,i){S[m]=R[i];});var h="",som={};
+    prs.forEach(function(x){var n=dec.indexOf(x)+1,d=x.d,st=S[d.pr],delen=st?st.delen:null;
+      if(delen&&delen.length!==d.delen.length){h+='<div class="card"><b>Code '+n+'</b>: <span class="bad">aantal hoofdstukken ('+d.delen.length+') klopt niet met set '+esc(d.pr)+' ('+delen.length+')</span></div>';return;}
+      var s=som[d.pr]=som[d.pr]||{n:0,min:0,g:new Array(d.delen.length).fill(0),t:new Array(d.delen.length).fill(0)};s.n++;s.min+=d.min;
+      var G=0,T=0;d.delen.forEach(function(c,i){s.g[i]+=c[0];s.t[i]+=c[1];G+=c[0];T+=c[1];});
+      h+='<div class="card"><h2>Code '+n+' · Poederrit '+esc(st?st.titel:d.pr.toUpperCase())+' · '+d.datum+' · <span class="ok">controle klopt</span></h2><p>'+d.min+' minuten gereden · '+G+' van '+T+' poortvragen goed ('+pct(G,T)+')</p><table><tr><th>Goed</th><th>Hoofdstuk</th></tr>'
+        +d.delen.map(function(c,i){return '<tr><td>'+c[0]+' van '+c[1]+(c[1]?' ('+pct(c[0],c[1])+')':'')+'</td><td>'+esc(delen?delen[i]:"deel "+(i+1))+'</td></tr>';}).join("")+'</table></div>';});
+    ids.forEach(function(m){var s=som[m];if(!s)return;var st=S[m],r=s.t.map(function(_,i){return i;}).sort(function(a,b){return (s.t[a]?s.g[a]/s.t[a]:2)-(s.t[b]?s.g[b]/s.t[b]:2);});
+      h+='<div class="card"><h2>Samenvatting Poederrit '+esc(st?st.titel:m.toUpperCase())+' ('+s.n+' codes, samen '+s.min+' minuten) · zwakste hoofdstuk bovenaan</h2><table><tr><th>Goed</th><th>Hoofdstuk</th></tr>'
+        +r.map(function(i){return '<tr><td>'+s.g[i]+' van '+s.t[i]+(s.t[i]?' ('+pct(s.g[i],s.t[i])+') <span class="bar" style="width:'+Math.round(s.g[i]/s.t[i]*80)+'px"></span>':'')+'</td><td>'+esc(st?st.delen[i]:"deel "+(i+1))+'</td></tr>';}).join("")+'</table></div>';});
+    klaar(h+(ids.some(function(m){return !S[m];})?'<p class="bad">Hoofdstukken van Poederrit niet geladen: open deze pagina via python3 -m http.server in de repo-map.</p>':""));});}
 var STER=["nog niet gestart","★☆☆","★★☆","★★★"];
 function toonRT(dec,u,klaar){
   var rts=dec.filter(function(x){return x.d.rt;}),maps=[];rts.forEach(function(x){if(maps.indexOf(x.d.rt)<0)maps.push(x.d.rt);});
@@ -71,15 +96,15 @@ function toonRT(dec,u,klaar){
 document.getElementById("go").addEventListener("click",function(){
   var regels=document.getElementById("inv").value.split(/\n/).map(function(x){return x.trim();}).filter(Boolean),u=document.getElementById("uit");
   var dec=regels.map(function(r){return {r:r,d:decodeCode(r)};});
-  var rtHtml="";
+  var rtHtml="",prHtml="";
   var boeken=[],stat={};
-  dec.forEach(function(x){if(!x.d.fout&&boeken.indexOf(x.d.boekje)<0)boeken.push(x.d.boekje);});
+  dec.forEach(function(x){if(!x.d.fout&&x.d.boekje&&boeken.indexOf(x.d.boekje)<0)boeken.push(x.d.boekje);});
   Promise.all(boeken.map(laad)).then(function(vr){
     var q={};boeken.forEach(function(b,i){q[b]=vr[i];});
     var h="",geen=boeken.filter(function(b){return !q[b];});
     document.getElementById("bron").innerHTML=geen.length?'<span class="bad">Vraagteksten van boekje '+geen.join(", ")+' niet geladen: open deze pagina via <code>python3 -m http.server</code> in de repo-map en ga naar <code>/tools/voortgang-lezen.html</code>. Je ziet nu alleen vraagnummers.</span>':"";
     dec.forEach(function(x,n){
-      if(x.d.rt)return;
+      if(x.d.rt||x.d.pr)return;
       if(x.d.fout){h+='<div class="card"><b>Code '+(n+1)+'</b>: <span class="bad">'+esc(x.d.fout)+'</span><br><code>'+esc(x.r)+'</code></div>';return;}
       var d=x.d,vq=q[d.boekje],o=0,b=stat[d.boekje]=stat[d.boekje]||{n:0,c:new Array(d.bits.length).fill(0)};
       if(b.c.length!==d.bits.length){h+='<div class="card"><b>Code '+(n+1)+'</b>: <span class="bad">aantal vragen wijkt af van andere codes van boekje '+d.boekje+'</span></div>';return;}
@@ -92,8 +117,8 @@ document.getElementById("go").addEventListener("click",function(){
       h+='<div class="card"><h2>Samenvatting boekje '+bk+' ('+b.n+' codes) · slechtst beheerst bovenaan</h2><table><tr><th>Beheerst</th><th>Vraag</th></tr>';
       r.forEach(function(i){h+='<tr><td>'+b.c[i]+' van '+b.n+' <span class="bar" style="width:'+Math.round(b.c[i]/b.n*80)+'px"></span></td><td>'+esc(vq?vq[i].h+": "+vq[i].t:"vraag "+(i+1))+'</td></tr>';});
       h+='</table></div>';});
-    var zet=function(){u.innerHTML=(h+rtHtml)||'<p class="muted">Nog geen codes ingevoerd.</p>';};
-    if(dec.some(function(x){return x.d.rt;}))toonRT(dec,u,function(x){rtHtml=x;zet();});else zet();
+    var zet=function(){u.innerHTML=(h+rtHtml+prHtml)||'<p class="muted">Nog geen codes ingevoerd.</p>';};
+    toonRT(dec,u,function(x){rtHtml=x;toonPR(dec,function(y){prHtml=y;zet();});});
   });
 });
 </script></main></body></html>

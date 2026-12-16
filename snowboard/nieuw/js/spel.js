@@ -1,16 +1,23 @@
-// Poederrit 2.0 · het spel: besturing, tricks, munten, vragen, energie, schermen en de camera.
+// Poederrit 2.0 · het spel: besturing, tricks, munten, klokjes, goed-of-fout-poorten, tijd, de lawine, de slalom, de klassenrit, schermen en de camera.
 // Echte 3D met Three.js. De spelregels zijn dezelfde als in de eerste Poederrit (../index.html),
 // die blijft bestaan als terugval. Opslag op het apparaat gebruikt dezelfde sleutel, dus records
 // en opdrachten lopen gewoon door.
 
-import { Vector3, Quaternion, MathUtils } from './motor.js';
-import { Omgeving, kiesNiveau, bewaarNiveau, NIVEAUS } from './omgeving.js';
-import { Terrein, VerTerrein, maakSneeuwMateriaal, laadTexturen, grond, helling, midden, breedte } from './wereld.js';
-import { Bos } from './bos.js';
-import { Rijder } from './rijder.js';
-import { Spoor, Poeder } from './sneeuw.js';
-import { Dingen, valHoek, railPunt, railDichtst } from './dingen.js';
-import { Geluid } from './geluid.js';
+import { Vector3, Quaternion, MathUtils } from './motor.js?v=20261215d';
+import { Omgeving, kiesNiveau, bewaarNiveau, NIVEAUS } from './omgeving.js?v=20261215d';
+import { Terrein, VerTerrein, maakSneeuwMateriaal, laadTexturen, grond, helling, midden, breedte } from './wereld.js?v=20261215d';
+import { Bos } from './bos.js?v=20261215d';
+import { Rijder } from './rijder.js?v=20261215d';
+import { Spoor, Poeder } from './sneeuw.js?v=20261215d';
+import { Dingen, valHoek, railPunt, railDichtst } from './dingen.js?v=20261215d';
+import { Geluid } from './geluid.js?v=20261215d';
+import { Poorten, BOOG_AF, POORT_BREED } from './poorten.js?v=20261215d';
+import { Vragenrij } from './vragenrij.js?v=20261215d';
+import { telOp, maakCode } from './code.js?v=20261215d';
+import { Lawine } from './lawine.js?v=20261215d';
+import { Slalom } from './slalom.js?v=20261215d';
+import { KlasRit } from './klasrit.js?v=20261215d';
+import * as W from './winkel.js?v=20261215d';
 
 const $ = (id) => document.getElementById(id);
 const klem = (v, a, b) => (v < a ? a : v > b ? b : v);
@@ -23,17 +30,40 @@ const aanraak = !!(window.matchMedia && matchMedia('(pointer: coarse)').matches)
 
 // ---------------------------------------------------------------- instellingen
 const INST = {
-  vragenPerHut: 3,          // vragen per ronde
-  vraagElke: 60,            // seconden snowboarden tussen twee vragenrondes
-  energieVerbruik: 1.25,    // procent per seconde
-  energieHutZonderVragen: 50, // als de vragen uit staan: zoveel energie erbij bij elke berghut
+  vragenPerHut: 3,          // meerkeuzevragen per ronde (slalom)
+  startTijd: 90,            // seconden op de klok bij de start
+  maxTijd: 240,             // meer kan er niet op de klok
+  tijdPerKlok: 5,           // een klokje op de piste
+  tijdPerGoed: 10,          // een goed antwoord bij een poort
+  tijdBijVal: 3,
+  tijdBijTak: 2,
+  tijdHutZonderVragen: 20,  // als de vragen uit staan: zoveel tijd erbij bij elke berghut
+  eerstePoort: 7,           // seconden rijden voor de eerste vraag
+  poortPauze: 6,            // seconden rijden tussen twee vragen
+  poortSec: 3.3,            // de poorten verschijnen zoveel seconden rijden voor je
   boostVerbruik: 34,        // boost: procent per seconde
   boostLaden: 5,            // boost: procent per seconde vanzelf terug
-  energiePerGoed: 12,
-  energieBijVal: 9,
-  energieBijTak: 5,
-  energiePerMunt: 0.4,
   puntenPerGoed: 300,
+  // de slalom (rit "Slalom"): eerst vragen, elk goed antwoord geeft seconden voor de slalom
+  slalomVragen: 6,          // zoveel vragen vooraf
+  slalomBasis: 30,          // seconden die je altijd krijgt (een foutloze rit duurt ongeveer 33 seconden)
+  slalomPerGoed: 6,         // seconden per goed antwoord
+  slalomPoorten: 16,        // poorten in de baan
+  slalomAfstand: 38,        // meter tussen twee poorten (gemiddeld)
+  slalomUit: 6,             // zo ver om en om links en rechts van het midden van de piste (meter)
+  slalomMis: 1,             // een poort gemist: zoveel seconden eraf
+  puntenPerPoort: 150,
+  puntenPerSeconde: 50,     // bij de finish: per seconde die over is
+  puntenFinish: 1000,
+  // de lawine (rit "Lawine")
+  lawineStart: 175,         // zo ver achter je breekt hij los (meter)
+  lawineIntro: 3.4,         // seconden kijken voor je wegrijdt
+  lawineV0: 19, lawineV1: 26, lawineOpbouw: 150,   // snelheid (m/s): begin, na lawineOpbouw seconden
+  lawineTerugGoed: 22,      // goed antwoord: zoveel meter valt hij terug
+  lawineDuwFout: 24,        // fout antwoord: zoveel meter komt hij dichterbij
+  lawineTerugKlok: 15,      // een klokje: zoveel meter terug
+  lawineMaxAfstand: 95,     // verder weg: dan haalt hij snel in
+  lawineSneller: 1.025,     // hij gaat minstens zo hard als jij gemiddeld (een paar seconden), plus 2,5%
 };
 // Natuurkunde in meters en seconden. Zwaartekracht in de lucht is sterker dan echt: zo blijft het snel.
 const FYS = {
@@ -72,8 +102,25 @@ function bewaar() {
 function setData(id) { if (!data.sets[id]) data.sets[id] = { best: 0, ritten: 0, gezien: {}, fout: {} }; return data.sets[id]; }
 // Nieuwe instellingen van deze versie: eigen sleutel.
 const SLEUTEL2 = 'gv-poederrit2-v1';
-const data2 = { geluid: true };
-try { const r = JSON.parse(localStorage.getItem(SLEUTEL2) || 'null'); if (r && typeof r.geluid === 'boolean') data2.geluid = r.geluid; } catch (e) { /* */ }
+const data2 = { geluid: true, modus: 'vrij' };
+try {
+  const r = JSON.parse(localStorage.getItem(SLEUTEL2) || 'null');
+  if (r && typeof r.geluid === 'boolean') data2.geluid = r.geluid;
+  if (r && (r.modus === 'vrij' || r.modus === 'lawine' || r.modus === 'slalom')) data2.modus = r.modus;
+} catch (e) { /* */ }
+// Welke rit: vrij (met de tijdklok), lawine of slalom. ?modus=lawine of ?modus=slalom in het adres kiest hem voor deze keer.
+const MODI = ['vrij', 'lawine', 'slalom'];
+let modus = MODI.indexOf(adres.get('modus')) >= 0 ? adres.get('modus') : data2.modus;
+// Records van de lawine (meters) per set: nieuwe sleutel.
+const SLEUTEL_LAWINE = 'gv-poederrit2-lawine-v1';
+function lawineRecords() { try { const r = JSON.parse(localStorage.getItem(SLEUTEL_LAWINE) || 'null'); return r && typeof r === 'object' ? r : {}; } catch (e) { return {}; } }
+function lawineRecordZet(id, m) { try { const r = lawineRecords(); r[id] = m; localStorage.setItem(SLEUTEL_LAWINE, JSON.stringify(r)); } catch (e) { /* */ } }
+// Records van de slalom (punten) per set: nieuwe sleutel.
+const SLEUTEL_SLALOM = 'gv-poederrit2-slalom-v1';
+function slalomRecords() { try { const r = JSON.parse(localStorage.getItem(SLEUTEL_SLALOM) || 'null'); return r && typeof r === 'object' ? r : {}; } catch (e) { return {}; } }
+function slalomRecordZet(id, p) { try { const r = slalomRecords(); r[id] = p; localStorage.setItem(SLEUTEL_SLALOM, JSON.stringify(r)); } catch (e) { /* */ } }
+// De winkel: munten, gekochte spullen, wat je draagt en welke hoofdstukken je beheerst (winkel.js, eigen sleutel).
+const winkel = W.laad();
 function bewaar2() { try { localStorage.setItem(SLEUTEL2, JSON.stringify(data2)); } catch (e) { /* */ } }
 
 // ---------------------------------------------------------------- opdrachten (zelfde als de eerste Poederrit)
@@ -94,7 +141,7 @@ const OPDRACHTEN = [
   { id: 'raket', n: 5, t: 'Doe de Raket: Indy en Method tegelijk', ok: (s) => s.raket >= 0.3 },
   { id: 'sprong2500', n: 5, t: 'Scoor 2500 punten met één sprong', ok: (s) => s.sprong >= 2500 },
   { id: 's720', n: 6, t: 'Draai een 720', ok: (s) => s.spin >= 4 },
-  { id: 'foutloos', n: 6, t: 'Twee vragenrondes achter elkaar zonder fout', ok: (s) => s.foutloos >= 2 },
+  { id: 'foutloos', n: 6, t: 'Geef 6 goede antwoorden op rij', ok: (s) => s.reeks >= 6 },
   { id: 'afstand', n: 6, t: 'Rijd 3000 meter in één rit', ok: (s) => s.meter >= 3000 },
   { id: 'boardslide', n: 7, t: 'Doe een boardslide op een rail of box', ok: (s) => s.boardslide >= 0.4 },
   { id: 'switch', n: 7, t: 'Land een 180 en rijd switch verder', ok: (s) => s.switchLand >= 1 },
@@ -115,7 +162,7 @@ geluid.muziekAan = data.muziek;
 const piep = (f, d, s, v, f2) => geluid.piep(f, d, s, v, f2);
 
 // ---------------------------------------------------------------- de wereld
-let om, terrein, ver, bos, rijder, spoor, poeder, dingen;
+let om, terrein, ver, bos, rijder, spoor, poeder, dingen, poorten, slalom, lawine = null;
 const focus = new Vector3();
 
 async function bouwWereld(voortgang) {
@@ -129,12 +176,14 @@ async function bouwWereld(voortgang) {
   terrein = new Terrein(om.scene, matSneeuw, niveau);
   ver = new VerTerrein(om.scene, matSneeuw);
   bos = new Bos(om.scene, niveau);
-  rijder = new Rijder();
+  rijder = new Rijder(W.uitrusting(winkel.aan));
   om.scene.add(rijder.groep);
   spoor = new Spoor(om.scene, 2600, maakSneeuwMateriaal(tex, om.zonKleur, { geenRots: true, normaal: 0.45 }));
   poeder = new Poeder(om.scene, niveau);
   dingen = new Dingen(om.scene, { schans: matSchans }, niveau);
   dingen.ruim = (x, z, r) => bos.ruimRond(x, z, r);
+  poorten = new Poorten(om.scene, om.renderer);
+  slalom = new Slalom(om.scene);
 
   ritNieuw();
   focus.set(R.x, R.y, R.z);
@@ -163,6 +212,7 @@ async function bouwWereld(voortgang) {
 // ---------------------------------------------------------------- spelstatus
 let staat = 'laden';            // laden, stof, start, spel, vraag, pauze, eind
 let SET = null, HOOFDSTUK = '';
+let rij = null;                 // de vragen van deze rit (vragenrij.js)
 let R = {}, P = {}, ST = {}, spel = {};
 const toets = { vl: false, vr: false, l: false, r: false, spring: false, flip: false, indy: false, method: false, boost: false };
 let springBuffer = 0;
@@ -180,16 +230,23 @@ function ritNieuw() {
     val: 0, veilig: 0, takKlok: 0, grabNu: '', switch: false, railStijl: '', railBasis: '', railStuur: false,
     butter: 0, autoYaw: 0, autoPitch: 0, autoGrab: 0, autoGrabSoort: '', boostAan: false, tLand: 1, poeder: 0, inPoeder: 0,
   };
-  ST = { spin: 0, munten: 0, goed: 0, grab: 0, flip: 0, combo: 1, rail: 0, rots: 0, flipGrab: false, raket: 0, sprong: 0, foutloos: 0, meter: 0,
-    boardslide: 0, switchLand: 0, butter: 0, cork: 0, railHoog: 0, press: 0, lift: 0, geheim: 0 };
-  spel = { boost: 100, score: 0, combo: 1, comboKlok: 0, energie: 100, vraagKlok: 0, vragen: 0, goed: 0, fouten: [], gehad: {}, tips: {}, tijd: 0, nieuwKlaar: [], foutloosRij: 0, etappe: 1 };
+  ST = { spin: 0, munten: 0, goed: 0, grab: 0, flip: 0, combo: 1, rail: 0, rots: 0, flipGrab: false, raket: 0, sprong: 0, reeks: 0, meter: 0,
+    boardslide: 0, switchLand: 0, butter: 0, cork: 0, railHoog: 0, press: 0, lift: 0, geheim: 0, klokken: 0 };
+  spel = { boost: 100, score: 0, combo: 1, comboKlok: 0, klok: INST.startTijd, tik: 0, extraBoost: 0, tips: {}, tijd: 0, nieuwKlaar: [], etappe: 1 };
+  rij = SET ? new Vragenrij(SET, HOOFDSTUK, setData(SET.id)) : null;
+  vrNieuw();
   helling(x0, z0, grad);
   R.vyG = (grad.x * Math.sin(ref) - grad.y * Math.cos(ref)) * R.v;
   sprongLeeg();
   springBuffer = 0; schud = 0;
-  if (dingen) { dingen.nieuw((Date.now() ^ (Math.random() * 1e9)) >>> 0); dingen.genereer(s0 + 700); }
+  const baan = modus === 'slalom' && dingen && slalom ? slalomBaan() : null;
+  if (dingen) { dingen.nieuw((Date.now() ^ (Math.random() * 1e9)) >>> 0, baan ? baan.eind + 40 : 0); dingen.genereer(s0 + 700); }
+  slalomUit();
+  if (baan) slalomZet(baan);
   if (spoor) spoor.wis();
   if (poeder) poeder.leeg();
+  if (poorten) poorten.wisAlles();
+  lawineUit();
   camH = ref; camKlaar = false;
 }
 
@@ -230,7 +287,7 @@ function vallen(tekst) {
   if (R.val > 0) return;
   R.val = 1.15; R.veilig = 2.4; R.v = Math.max(6, R.v * 0.45); R.rail = null; R.hoekV = 0; R.butter = 0;
   if (!R.grond) { R.grond = true; R.y = grond(R.x, R.z); R.vy = 0; R.vyG = 0; }
-  spel.energie -= INST.energieBijVal; spel.combo = 1; spel.comboKlok = 0;
+  tijdErbij(-INST.tijdBijVal); spel.combo = 1; spel.comboKlok = 0;
   sprongLeeg(); schud = minderBeweging ? 0 : 0.5;
   stuif(40, 3.0, 0, 0, 0.6, 1.1);
   toonTrick(tekst || 'Gevallen!', 'combo weg', true);
@@ -238,13 +295,13 @@ function vallen(tekst) {
   spoor.breek();
 }
 
-// door een boomkruin springen: je valt niet, maar het kost energie en wat snelheid
+// door een boomkruin springen: je valt niet, maar het kost tijd en wat snelheid
 function takRaak(bx, by, bz) {
   if (R.takKlok > 0) return;
-  R.takKlok = 0.7; spel.energie -= INST.energieBijTak; R.v *= 0.82; R.vy = Math.min(R.vy, 0);
+  R.takKlok = 0.7; tijdErbij(-INST.tijdBijTak); R.v *= 0.82; R.vy = Math.min(R.vy, 0);
   P.tak++; schud = minderBeweging ? 0 : 0.25;
   poeder.stuif(minderBeweging ? 8 : 26, bx, R.y + 1.2, bz, 0, 1.5, 0, 3.5, 0.9, 1.0);
-  toonTrick('Tak geraakt!', '− energie', true);
+  toonTrick('Tak geraakt!', '− ' + INST.tijdBijTak + ' seconden', true);
   geluid.tak();
 }
 
@@ -546,10 +603,21 @@ function stap(dt, eersteStap) {
   // munten
   const nM = dingen.pakMunten(R.x, R.y + 0.9, R.z, 1.9);
   for (i = 0; i < nM; i++) {
-    ST.munten++; spel.boost = Math.min(100, spel.boost + 6); spel.score += 25 * spel.combo; spel.energie = Math.min(100, spel.energie + INST.energiePerMunt);
+    ST.munten++; spel.boost = Math.min(100, spel.boost + 6); spel.score += 25 * spel.combo;
     geluid.munt(ST.munten);
     const m = dingen.laatsteMunt;
     if (m) poeder.stuif(minderBeweging ? 2 : 6, m.x, m.y, m.z, 0, 1.2, 0, 3, 0.16, 0.45, 1);
+  }
+  // klokjes: extra tijd
+  const nK = dingen.pakKlokken(R.x, R.y + 0.9, R.z, 2.8);
+  for (i = 0; i < nK; i++) {
+    ST.klokken++; spel.score += 50 * spel.combo;
+    if (LAW.aan) lawineTerug(INST.lawineTerugKlok); else tijdErbij(INST.tijdPerKlok);
+    geluid.piep(1046, 0.08, 'sine', 0.07, 1568); geluid.piep(1568, 0.12, 'sine', 0.05, 2093);
+    const k = dingen.laatsteKlok;
+    if (k) poeder.stuif(minderBeweging ? 3 : 10, k.x, k.y, k.z, 0, 1.6, 0, 3.5, 0.2, 0.55, 1);
+    if (LAW.aan) tip('klokL', 'Een klokje: de lawine valt ' + INST.lawineTerugKlok + ' meter terug!');
+    else tip('klok', 'Een klokje: ' + INST.tijdPerKlok + ' seconden extra!');
   }
   // rotsen
   for (const o of dingen.rotsen) {
@@ -559,7 +627,7 @@ function stap(dt, eersteStap) {
     if (R.y < o.y + o.r * 0.95 && !R.rail) { if (R.veilig <= 0 && R.val <= 0) vallen('Rots geraakt!'); }
     else if (!R.grond && !R.rail && !o.klaar) { o.klaar = true; P.rots++; }
   }
-  // bomen: stam raken is vallen, door een kruin springen kost energie
+  // bomen: stam raken is vallen, door een kruin springen kost tijd
   if (R.val <= 0 && R.veilig <= 0 && !R.rail) {
     bos.dichtbij(R.x, R.z, 7, bomenBij);
     for (i = 0; i < bomenBij.length; i += 4) {
@@ -582,30 +650,29 @@ function stap(dt, eersteStap) {
     }
     if (!o.geheim && !o.klaar && -R.z > o.s) {
       o.klaar = true;
-      if (!data.vragen) { spel.energie = Math.min(100, spel.energie + INST.energieHutZonderVragen); toonTrick('Berghut', '+ energie'); }
+      if (!metVragen() && !LAW.aan && !SLA.aan) { tijdErbij(INST.tijdHutZonderVragen); toonTrick('Berghut', '+' + INST.tijdHutZonderVragen + ' seconden'); }
     }
     if (d < o.r && R.y - o.y < 4.5 && R.val <= 0 && R.veilig <= 0) vallen('Tegen de hut!');
   }
   // eerste schans in zicht: een tip
-  if (!spel.tips.schans) {
+  if (!spel.tips.schans && !SLA.aan) {
     for (const lijst of dingen.vormen.values()) for (const f of lijst) {
       if (f.soort === 'schans' && f.s > -R.z && f.s - -R.z < 45) tip('schans', aanraak ? 'Daar is een schans. Stuur erheen en veeg omhoog!' : 'Daar is een schans. Stuur erheen en druk op Spring!');
     }
   }
-  // elke minuut snowboarden: een vragenronde
-  if (data.vragen) {
-    spel.vraagKlok += dt;
-    if (spel.vraagKlok >= INST.vraagElke && R.grond && !R.rail && R.val <= 0) { spel.vraagKlok = 0; vragenStart(); return; }
-  }
-  // boost
-  R.boostAan = toets.boost && spel.boost > 0 && R.val <= 0 && !R.rail;
-  if (R.boostAan) spel.boost = Math.max(0, spel.boost - INST.boostVerbruik * dt);
-  else spel.boost = Math.min(100, spel.boost + INST.boostLaden * dt);
-  // energie
-  spel.energie -= INST.energieVerbruik * dt;
+  // boost (na een goed antwoord even vanzelf)
+  if (spel.extraBoost > 0) spel.extraBoost -= dt;
+  R.boostAan = ((toets.boost && spel.boost > 0) || spel.extraBoost > 0) && R.val <= 0 && !R.rail;
+  if (R.boostAan && spel.extraBoost <= 0) spel.boost = Math.max(0, spel.boost - INST.boostVerbruik * dt);
+  else if (!R.boostAan) spel.boost = Math.min(100, spel.boost + INST.boostLaden * dt);
+  // de tijd loopt (niet bij de lawine: daar loopt de lawine)
   ST.meter = Math.max(ST.meter, -R.z);
   geluid.mz.intens = klem((R.v - 12) / 16, 0, 1);
-  if (spel.energie <= 0 && R.grond && R.val <= 0) { spel.energie = 0; einde('Je energie is op'); return; }
+  if (!LAW.aan && !SLA.finish) {
+    spel.klok -= dt;
+    if (spel.klok < 5.5 && spel.klok > 0 && Math.ceil(spel.klok) !== spel.tik) { spel.tik = Math.ceil(spel.klok); piep(880, 0.05, 'square', 0.03); }
+    if (spel.klok <= 0 && ((R.grond && R.val <= 0) || spel.klok < -3)) { spel.klok = 0; einde('De tijd is op'); return; }
+  }
   if (schud > 0) schud -= dt;
   if (sVoor < -R.z && eersteStap) controleerOpdrachten();
 }
@@ -692,13 +759,15 @@ function cameraSpel(dt) {
     cam.position.y += Math.sin(spel.tijd * 31) * 0.012 * v01;     // klein trillen bij hoge snelheid
   }
   cam.lookAt(camKijk);
-  const fov = om.basisFov + 12 * v01 + (R.boostAan ? 6 : 0);
+  lawineCamera(cam);
+  const fov = om.basisFov + 12 * v01 + (R.boostAan ? 6 : 0) + LAW.w * 8;
   fovNu += (fov - fovNu) * Math.min(1, dt * 3);
   if (Math.abs(cam.fov - fovNu) > 0.05) { cam.fov = fovNu; cam.updateProjectionMatrix(); poeder.zetSchaal(om.renderer.domElement.clientHeight || innerHeight, fovNu); }
 }
 
 function cameraMenu(dt) {
   const cam = om.camera;
+  if (cam.view && cam.view.enabled) cam.clearViewOffset();
   if (!minderBeweging) menuT += dt;
   const a = R.h + 0.55 + Math.sin(menuT * 0.16) * 0.5;
   const r = 6.4;
@@ -737,7 +806,9 @@ function sneeuwBeeld(dt) {
 
 function beeld(dt) {
   rijderBeeld(dt);
-  if (staat === 'spel' || staat === 'vraag' || staat === 'pauze') cameraSpel(staat === 'spel' ? dt : 0);
+  // bij de slalom (vragen vooraf en klaar voor de start) kijk je al van achter de rijder de baan af
+  if (staat === 'winkel') cameraWinkel(dt);
+  else if (staat === 'spel' || staat === 'vraag' || staat === 'pauze' || staat === 'slalomKlaar') cameraSpel(staat === 'spel' ? dt : 0);
   else cameraMenu(dt);
 }
 
@@ -760,6 +831,8 @@ function wereldBij(dt) {
   if (staat !== 'vraag' && staat !== 'pauze') {
     dingen.bijwerken(dt, om.camera.position.x, om.camera.position.z);
     poeder.stap(dt);
+    poorten.bijwerken(dt, minderBeweging);
+    slalom.bijwerken(dt, minderBeweging);
   }
 }
 
@@ -800,21 +873,28 @@ function zet(id, waarde) { if (hudOud[id] !== waarde) { hudOud[id] = waarde; $(i
 function hud() {
   zet('hScore', String(Math.round(spel.score))); zet('hMunt', String(ST.munten)); zet('hAfstand', String(Math.round(Math.max(0, -R.z - 10))));
   zet('hSnel', String(Math.round(R.v * 3.6 / 5) * 5));
-  if (data.vragen) {
-    const sec = Math.max(0, Math.ceil(INST.vraagElke - spel.vraagKlok));
-    zet('hHut', sec > 0 ? 'vragen over ' + Math.floor(sec / 60) + ':' + ('0' + sec % 60).slice(-2) : 'vragen!');
+  if (hudOud.law !== LAW.aan) { hudOud.law = LAW.aan; $('hTijdDoos').hidden = LAW.aan; $('hLawineDoos').hidden = !LAW.aan; }
+  if (LAW.aan) {
+    const a = Math.max(0, Math.round(LAW.afstand));
+    zet('hLawine', a + ' m');
+    const st = a < 25 ? 2 : a < 50 ? 1 : 0;
+    if (hudOud.lst !== st) { hudOud.lst = st; $('hLawineDoos').classList.toggle('let', st === 1); $('hLawineDoos').classList.toggle('gevaar', st === 2); }
+    const bw = Math.round(klem(1 - a / 120, 0, 1) * 100);
+    if (hudOud.lbw !== bw) { hudOud.lbw = bw; $('hLawineBalk').style.transform = 'scaleX(' + (bw / 100) + ')'; }
   } else {
-    const vh = dingen.hutten.filter((o) => !o.geheim && !o.klaar && o.s > -R.z)[0];
-    const nog = vh ? Math.max(0, Math.round((vh.s + R.z) / 10) * 10) : 0;
-    zet('hHut', vh ? (nog > 0 ? 'berghut over ' + nog + ' m' : 'berghut!') : 'berghut verderop');
+    const sec = Math.max(0, Math.ceil(spel.klok));
+    zet('hTijd', Math.floor(sec / 60) + ':' + ('0' + sec % 60).slice(-2));
+    const laag = spel.klok < 15;
+    if (hudOud.laag !== laag) { hudOud.laag = laag; $('hTijdDoos').classList.toggle('laag', laag); }
   }
+  if (hudOud.sla !== SLA.aan) { hudOud.sla = SLA.aan; $('hSlalomDoos').hidden = !SLA.aan; $('hud').classList.toggle('met-slalom', SLA.aan); }
+  if (SLA.aan) { zet('hSlalomN', String(SLA.goed)); zet('hSlalomT', String(SLA.totaal)); }
   const bo = Math.round(spel.boost);
   if (hudOud.bo !== bo) { hudOud.bo = bo; $('hBoost').style.transform = 'scaleX(' + (bo / 100) + ')'; $('kBoost').classList.toggle('leeg', bo < 3); }
-  const e = Math.round(klem(spel.energie, 0, 100));
-  if (hudOud.e !== e) { hudOud.e = e; $('hEnergieBalk').style.transform = 'scaleX(' + (e / 100) + ')'; $('hEnergie').setAttribute('aria-valuenow', e); $('hEnergie').classList.toggle('laag', e < 25); }
   if (hudOud.c !== spel.combo) { hudOud.c = spel.combo; $('hCombo').hidden = spel.combo < 2; $('hComboN').textContent = spel.combo; }
 }
 let trickKlok = 0, tipKlok = 0;
+const seconden = (n) => n + (n === 1 ? ' seconde' : ' seconden');
 function toonTrick(naam, onder, fout) {
   const el = $('trick'); el.textContent = naam;
   if (onder) { const sm = document.createElement('small'); sm.textContent = onder; el.appendChild(sm); }
@@ -827,29 +907,588 @@ function tip(sleutel, tekst) {
   clearTimeout(tipKlok); tipKlok = setTimeout(() => el.classList.remove('zie'), 3200);
 }
 
-// ---------------------------------------------------------------- vragen
-const hut = { lijst: [], i: 0, fout: 0 };
+// ---------------------------------------------------------------- tijd
+let plusKlok = 0;
+function tijdErbij(sec) {
+  if (!sec || LAW.aan) return;
+  spel.klok = Math.min(INST.maxTijd, spel.klok + sec);
+  const el = $('hTijdPlus');
+  el.textContent = (sec > 0 ? '+' : '−') + Math.abs(sec) + ' s';
+  el.classList.toggle('min', sec < 0);
+  el.classList.remove('zie'); void el.offsetWidth; el.classList.add('zie');
+  if (sec > 0) { const d = $('hTijdDoos'); d.classList.add('erbij'); clearTimeout(plusKlok); plusKlok = setTimeout(() => d.classList.remove('erbij'), 650); }
+}
+
+// ---------------------------------------------------------------- goed-of-fout-poorten
+// rust (gewoon rijden) -> lees (vraag bovenin) -> poort (de bogen staan voor je) -> uitslag -> rust
+const VR = { fase: 'rust', klok: 0, q: null, poort: null, tijd: 0, dVorig: null, lVorig: 0, pogingen: 0 };
+function vrNieuw() {
+  VR.fase = 'rust'; VR.klok = INST.eerstePoort; VR.q = null; VR.poort = null; VR.dVorig = null;
+  kaartWeg();
+}
+function kaartToon(q) {
+  const k = $('poortKaart');
+  k.className = 'poort-kaart';
+  $('pkKop').textContent = 'Goed of fout?';
+  $('pkVraag').textContent = q.v.vraag;
+  $('pkAntw').textContent = q.antwoord;
+  const hint = $('pkHint');
+  hint.textContent = 'Rijd door de poort ';
+  const g = document.createElement('b'); g.className = 'pk-goed'; g.textContent = '✓ Goed';
+  const f = document.createElement('b'); f.className = 'pk-fout'; f.textContent = '✗ Fout';
+  hint.appendChild(g); hint.appendChild(document.createTextNode(' of ')); hint.appendChild(f);
+  k.hidden = false; void k.offsetWidth; k.classList.add('zie');
+  $('hud').classList.add('met-vraag');
+}
+function kaartUitslag(soort, kop, hint) {
+  const k = $('poortKaart');
+  k.classList.remove('goed', 'fout'); if (soort) k.classList.add(soort);
+  $('pkKop').textContent = kop; $('pkHint').textContent = hint;
+}
+function kaartWeg() {
+  const k = $('poortKaart'); if (k) k.hidden = true;
+  const h = $('hud'); if (h) h.classList.remove('met-vraag');
+}
+
+// Waar ben je over een paar seconden? Volg de valrichting vanaf je koers nu.
+function poortVrij(x, z) {
+  const s = -z;
+  if (dingen.vrijVanDrop(s - 14, s + 14, x, 20)) return false;
+  for (let a = -12; a <= 16; a += 7) for (let b = -10; b <= 10; b += 5) {
+    if (dingen.schansOnder(x + b, z - a)) return false;
+    if (Math.abs(dingen.extra(x + b, z - a)) > 0.08) return false;
+  }
+  for (const r of dingen.rails) {
+    if (s < r.s - 24 || s > r.sEind + 24) continue;
+    railDichtst(r, x, z, rd);
+    if (rd.lat < (r.soort === 'lift' ? 18 : 14)) return false;
+  }
+  for (const o of dingen.rotsen) if (Math.hypot(o.x - x, o.z - z) < 16) return false;
+  for (const o of dingen.hutten) if (Math.hypot(o.x - x, o.z - z) < 22) return false;
+  return true;
+}
+function plaatsPoort() {
+  const D = klem(Math.max(R.v, 12) * INST.poortSec, 50, 110);
+  let x = R.x, z = R.z, h = R.h;
+  const st = 4;
+  for (let af = 0; af <= D + 64; af += st) {
+    if (af >= D && poortVrij(x, z)) {
+      const goedLinks = Math.random() < 0.5;
+      VR.poort = poorten.maak(x, z, h, goedLinks, minderBeweging);
+      const rx = Math.cos(h), rz = Math.sin(h);
+      for (const k of [-1, 1]) bos.ruimRond(x + rx * k * BOOG_AF, z + rz * k * BOOG_AF, 7.5);
+      VR.dVorig = null; VR.tijd = 0;
+      return true;
+    }
+    h += hoekVerschil(valHoek(x, z), h) * (1 - Math.exp(-st / 22));
+    x += Math.sin(h) * st; z -= Math.cos(h) * st;
+  }
+  return false;
+}
+function poortStap(dt) {
+  if (SLA.aan || !metVragen() || !rij) return;
+  if (VR.fase === 'rust') {
+    VR.klok -= dt;
+    if (VR.klok <= 0 && R.val <= 0 && !R.rail) {
+      VR.q = rij.volgende(); kaartToon(VR.q);
+      const woorden = (VR.q.v.vraag + ' ' + VR.q.antwoord).split(/\s+/).length;
+      VR.fase = 'lees'; VR.klok = klem(1.0 + woorden * 0.18, 2.0, 4.5); VR.pogingen = 0;
+      geluid.piep(523, 0.08, 'sine', 0.05, 784);
+      tip('poort', 'Lees de vraag. Klopt het antwoord? Rijd door Goed. Klopt het niet? Door Fout.');
+    }
+  } else if (VR.fase === 'lees') {
+    VR.klok -= dt;
+    if (VR.klok <= 0) {
+      if (plaatsPoort()) VR.fase = 'poort';
+      else if (++VR.pogingen > 16) { rij.terug.push({ idx: VR.q.idx, na: rij.n }); VR.fase = 'rust'; VR.klok = 1.5; kaartWeg(); }
+      else VR.klok = 0.25;
+    }
+  } else if (VR.fase === 'poort') {
+    VR.tijd += dt;
+    const p = VR.poort, rx = R.x - p.x, rz = R.z - p.z;
+    const d = rx * p.fx + rz * p.fz, l = rx * p.rx + rz * p.rz;
+    if (VR.dVorig !== null && VR.dVorig < 0 && d >= 0) {
+      const t = VR.dVorig / (VR.dVorig - d), lx = VR.lVorig + (l - VR.lVorig) * t;
+      if (Math.abs(lx) <= POORT_BREED) poortKeuze(lx < 0);
+      else poortGemist();
+    } else if (VR.tijd > 15 || rx * rx + rz * rz > 240 * 240) poortGemist();
+    VR.dVorig = d; VR.lVorig = l;
+  } else if (VR.fase === 'uitslag') {
+    VR.klok -= dt;
+    if (VR.klok <= 0) { kaartWeg(); VR.fase = 'rust'; VR.klok = INST.poortPauze; }
+  }
+}
+function poortKeuze(links) {
+  const p = VR.poort, doorGoed = links === p.goedLinks;
+  const juist = rij.uitslag(VR.q, doorGoed);
+  poorten.kies(p, doorGoed ? 'goed' : 'fout', juist);
+  if (juist) {
+    ST.goed++; ST.reeks = Math.max(ST.reeks, rij.reeks);
+    tijdErbij(INST.tijdPerGoed); spel.score += INST.puntenPerGoed;
+    spel.extraBoost = 1.4; spel.boost = Math.min(100, spel.boost + 25); R.v = Math.max(R.v, R.v + 2);
+    const beloning = LAW.aan ? 'de lawine valt ' + INST.lawineTerugGoed + ' meter terug' : '+' + INST.tijdPerGoed + ' seconden en een boost';
+    kaartUitslag('goed', VR.q.toonGoed ? 'Goed!' : 'Goed gekozen!', (VR.q.toonGoed ? 'Dit antwoord klopt. ' : 'Dit antwoord klopt niet. ') + beloning.charAt(0).toUpperCase() + beloning.slice(1) + (rij.reeks >= 3 ? ' · ' + rij.reeks + ' op rij' : ''));
+    if (!VR.q.toonGoed) $('poortKaart').classList.add('doorhaal');
+    if (LAW.aan) lawineTerug(INST.lawineTerugGoed);
+    toonTrick('Goed!', '+' + INST.puntenPerGoed + (LAW.aan ? ' · sprint' : ' · +' + INST.tijdPerGoed + ' s'));
+    geluid.piep(660, 0.12, 'sine', 0.07, 990); geluid.piep(990, 0.18, 'sine', 0.05, 1320);
+    poorten.confetti(R.x, R.y + 2.2, R.z, R.h, R.v, minderBeweging ? 30 : 110);
+  } else if (LAW.aan) {
+    kaartUitslag('fout', 'Fout', 'De lawine komt dichterbij. Deze vraag komt later nog een keer.');
+    toonTrick('Fout', 'de lawine komt dichterbij', true);
+    geluid.piep(220, 0.22, 'triangle', 0.07, 150);
+    lawineDuw(INST.lawineDuwFout);
+  } else {
+    kaartUitslag('fout', 'Fout', 'Deze vraag komt later nog een keer.');
+    toonTrick('Fout', 'geen bonus', true);
+    geluid.piep(220, 0.22, 'triangle', 0.07, 150);
+  }
+  bewaar();
+  VR.fase = 'uitslag'; VR.klok = 1.4;
+  controleerOpdrachten();
+}
+function poortGemist() {
+  rij.uitslag(VR.q, null);
+  poorten.laatGaan(VR.poort);
+  kaartUitslag('', 'Gemist', 'Deze vraag komt later nog een keer.');
+  VR.fase = 'uitslag'; VR.klok = 1.2;
+}
+
+
+// ---------------------------------------------------------------- de lawine (rit "Lawine")
+// Hij breekt achter je los en komt je achterna. Goed antwoord of een klokje: hij valt terug.
+// Fout antwoord: hij komt dichterbij. Haalt hij je in, dan is de rit voorbij.
+const LAW = { aan: false, intro: 0, kijk: 0, kijkDuur: 1, kijkPauze: 0, gepakt: 0, duw: 0, rem: 0, t: 0, afstand: 999, dichtbij: false, w: 0, vRijder: 18 };
+function lawineMaak() {
+  if (!lawine && om) {
+    lawine = new Lawine(om.scene, om.niveau);
+    // shaders alvast klaarzetten, zodat het spel bij het losbreken niet hapert
+    lawine.begin(-R.z - 60, R.x); lawine.stap(0.1, 20, R.x); lawine.bijwerken(om.camera);
+    try { om.renderer.compile(om.scene, om.camera); } catch (e) { /* */ }
+    lawine.stop();
+  }
+  return lawine;
+}
+function lawineUit() {
+  LAW.aan = false; LAW.intro = 0; LAW.kijk = 0; LAW.gepakt = 0; LAW.duw = 0; LAW.rem = 0; LAW.w = 0;
+  if (lawine) lawine.stop();
+  geluid.lawineStop();
+  const w = $('lawineWaas'); if (w) { w.style.opacity = '0'; w.classList.remove('vol'); }
+  lawineSchaduw(0);
+}
+// De wolk komt tussen jou en de zon: het licht wordt minder en de randen van het beeld donkerder.
+function lawineSchaduw(d) {
+  if (!om) return;
+  if (LAW.zonBasis == null) {
+    LAW.zonBasis = om.zon.intensity; LAW.vignetBasis = om.vignet ? om.vignet.darkness : 0;
+    LAW.nevelBasis = om.scene.fog ? om.scene.fog.density : 0;
+  }
+  om.zon.intensity = LAW.zonBasis * (1 - 0.42 * d);
+  if (om.vignet) om.vignet.darkness = LAW.vignetBasis + 0.28 * d;
+  // de lucht zit vol sneeuwstof: de verte vervaagt
+  if (om.scene.fog) om.scene.fog.density = LAW.nevelBasis * (1 + 10 * d * d);
+}
+function lawineStart() {
+  lawineMaak();
+  LAW.aan = true; LAW.intro = INST.lawineIntro; LAW.t = 0; LAW.kijk = 0; LAW.kijkPauze = 4; LAW.gepakt = 0;
+  LAW.duw = 0; LAW.rem = 0; LAW.afstand = INST.lawineStart; LAW.dichtbij = false; LAW.vRijder = 18;
+  lawine.begin(-R.z - INST.lawineStart, R.x);
+  R.v = 0;
+  geluid.lawineStart(); geluid.kraak();
+  toonTrick('Lawine!', 'Hij komt eraan', true);
+}
+function lawineTerug(m) { LAW.rem += m; LAW.duw = Math.max(0, LAW.duw - m); }
+function lawineDuw(m) {
+  LAW.duw += m; LAW.rem = 0;
+  geluid.kraak();
+  if (!minderBeweging && LAW.kijkPauze <= 0) lawineKijk(1.25);
+}
+function lawineKijk(duur) { LAW.kijk = duur; LAW.kijkDuur = duur; LAW.kijkPauze = 9; R.veilig = Math.max(R.veilig, duur + 0.3); }
+function lawineV(dt) {
+  LAW.t += dt;
+  const opbouw = klem(LAW.t / INST.lawineOpbouw, 0, 1);
+  // je gemiddelde snelheid van de laatste seconden: rijd je snel, dan gaat hij ook snel. Zo tellen de vragen voor iedereen.
+  LAW.vRijder += (R.v - LAW.vRijder) * Math.min(1, dt / 4);
+  let v = Math.max(INST.lawineV0 + (INST.lawineV1 - INST.lawineV0) * opbouw, LAW.vRijder * INST.lawineSneller) + 0.02 * Math.max(0, LAW.t - INST.lawineOpbouw);
+  if (LAW.afstand > INST.lawineMaxAfstand) v += (LAW.afstand - INST.lawineMaxAfstand) * 0.35;
+  if (LAW.duw > 0) { const extra = Math.min(LAW.duw, 22 * dt); LAW.duw -= extra; v += extra / dt; }
+  if (LAW.rem > 0) { const min = Math.min(LAW.rem, 16 * dt); LAW.rem -= min; v -= min / dt; }
+  return Math.max(4, v);
+}
+// in elk beeld na de beweging van de rijder
+function lawineStap(dt) {
+  if (!LAW.aan || !lawine) return;
+  if (LAW.intro > 0) {
+    LAW.intro -= dt;
+    lawine.stap(dt, 8 + 18 * glad(INST.lawineIntro, INST.lawineIntro - 2, LAW.intro), R.x);
+    LAW.afstand = lawine.afstand(R.x, -R.z);
+    geluid.lawineZet(0.35);
+    if (LAW.intro <= 0) {
+      R.v = 15; spel.extraBoost = 1.2; R.veilig = 1;
+      toonTrick('Rijd!', 'Ga zo hard als je kunt');
+      tip('lawine', 'Goed antwoord of een klokje: de lawine valt terug. Fout: hij komt dichterbij.');
+    }
+    return;
+  }
+  if (LAW.gepakt > 0) {
+    LAW.gepakt -= dt;
+    lawine.stap(dt, Math.max(lawine.v || 20, R.v + 6), R.x);
+    lawine.nabij = 1;
+    lawine.stuif(dt, R.x, R.y, R.z, R.v * Math.sin(R.h), -R.v * Math.cos(R.h));
+    const ws = $('lawineWaas'); ws.classList.add('vol'); ws.style.opacity = String(klem(1 - (LAW.gepakt - 0.15) / 0.75, 0, 1));
+    lawineSchaduw(1);
+    if (LAW.gepakt <= 0) einde('De lawine heeft je ingehaald');
+    return;
+  }
+  lawine.stap(dt, lawineV(dt), R.x);
+  const a = LAW.afstand = lawine.afstand(R.x, -R.z);
+  if (LAW.kijk > 0) LAW.kijk -= dt;
+  if (LAW.kijkPauze > 0) LAW.kijkPauze -= dt;
+  const nabij = klem(1 - a / 60, 0, 1);
+  lawine.nabij = nabij;
+  lawine.stuif(dt, R.x, R.y, R.z, R.v * Math.sin(R.h), -R.v * Math.cos(R.h));
+  lawineSchaduw(glad(26, 6, a));
+  geluid.lawineZet(nabij);
+  if (!minderBeweging) schud = Math.max(schud, nabij * nabij * 0.45);
+  $('lawineWaas').style.opacity = String(klem((32 - a) / 30, 0, 0.75));
+  // even omkijken als hij heel dichtbij komt
+  if (a < 30 && !LAW.dichtbij) { LAW.dichtbij = true; if (!minderBeweging && LAW.kijkPauze <= 0) lawineKijk(1.05); tip('lawineDicht', 'De lawine is vlak achter je! Rijd door en kies de goede poort.'); }
+  else if (a > 45) LAW.dichtbij = false;
+  if (a <= 0) lawineGepakt();
+}
+function lawineGepakt() {
+  LAW.gepakt = 1.1; LAW.kijk = 0;
+  R.v *= 0.5; schud = minderBeweging ? 0 : 1;
+  geluid.kraak();
+  if (VR.fase === 'poort' && VR.poort) poorten.laatGaan(VR.poort);
+  kaartWeg(); VR.fase = 'rust'; VR.klok = 99;
+}
+// camera: omkijken naar de lawine (bij de start, als hij dichtbij komt en als hij je pakt)
+// De camera staat bergaf van de rijder en kijkt terug: de rijder onderin beeld, de lawine erboven.
+const _kp = new Vector3(), _kk = new Vector3(), _kr = new Vector3(), _kl = new Vector3();
+function lawineCamera(cam) {
+  if (!LAW.aan) return;
+  let w = 0, ver = 10, hoog = 4.5, opzij = 3, wr = 0.45, wolkH = 12;
+  if (LAW.intro > 0) {
+    const t = INST.lawineIntro - LAW.intro, k = glad(0, INST.lawineIntro - 0.4, t);
+    w = glad(0, 0.45, LAW.intro);
+    ver = 8 - k * 1.8; opzij = 1.5 - k * 0.5; hoog = 1.4 + k * 0.5; wr = 0.46; wolkH = 20 - k * 8;
+  } else if (LAW.gepakt > 0) {
+    w = glad(1.1, 0.85, LAW.gepakt); ver = 7; hoog = 2.2; opzij = 2; wr = 0.3; wolkH = 10;
+  } else if (LAW.kijk > 0) {
+    const t = LAW.kijkDuur - LAW.kijk;
+    w = Math.min(glad(0, 0.22, t), glad(0, 0.32, LAW.kijk));
+  }
+  LAW.w = w;
+  if (w <= 0.001) return;
+  const sh = Math.sin(R.h), ch = Math.cos(R.h);
+  _kp.set(R.x + sh * ver + ch * opzij, 0, R.z - ch * ver + sh * opzij);
+  _kp.y = Math.max(R.y + hoog, grond(_kp.x, _kp.z) + 1.2);
+  // kijkrichting tussen de rijder en de voorkant van de wolk in
+  const sw = lawine.voorkant(R.x) - 6, zw = -sw;
+  _kr.set(R.x, R.y + 1.1, R.z).sub(_kp).normalize();
+  _kl.set(R.x, grond(R.x, zw) + wolkH, zw).sub(_kp).normalize();
+  _kk.copy(_kr).multiplyScalar(wr).addScaledVector(_kl, 1 - wr).normalize().multiplyScalar(20).add(_kp);
+  cam.position.lerp(_kp, w);
+  _t.copy(camKijk).lerp(_kk, w);
+  cam.lookAt(_t);
+}
+function glad(a, b, x) { const t = klem((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); }
+
+// ---------------------------------------------------------------- de slalom (rit "Slalom")
+// Eerst vragen: elk goed antwoord geeft seconden. Dan de baan af door de poorten, om en om rood en blauw, naar de finish.
+// Door een poort: punten. Een poort gemist: seconden eraf. Bij de finish: punten voor elke seconde die over is.
+const SLA = { aan: false, budget: 0, goed: 0, mis: 0, reeks: 0, totaal: 0, vragenGoed: 0, finish: false, naFinish: 0, ruimKlok: 0, over: 0, bonus: 0 };
+// de richting van de piste bergaf op afstand s (lengte 1)
+function pisteRichting(s) { const dm = (midden(s + 2) - midden(s - 2)) / 4, n = Math.hypot(dm, 1); return { fx: dm / n, fz: -1 / n }; }
+// De baan: poorten om en om links en rechts van het midden van de piste. Niet op een drop: dan schuift de poort op.
+function slalomBaan() {
+  const lijst = [];
+  let s = 78;
+  for (let i = 0; i < INST.slalomPoorten; i++) {
+    const kant = i % 2 ? 1 : -1;
+    const drop = dingen.vrijVanDrop(s - 40, s + 15, midden(s) + kant * INST.slalomUit, 12);
+    if (drop) s = drop + 30;
+    const r = pisteRichting(s), uit = kant * (INST.slalomUit + (Math.random() - 0.3) * 2.5);
+    lijst.push({ x: midden(s) - r.fz * uit, z: -s + r.fx * uit, fx: r.fx, fz: r.fz });
+    s += INST.slalomAfstand + (Math.random() - 0.5) * 8;
+  }
+  const fs = s + 16, rf = pisteRichting(fs);
+  return { lijst, finish: { x: midden(fs), z: -fs, fx: rf.fx, fz: rf.fz }, eind: fs };
+}
+function slalomZet(baan) {
+  slalom.zet(baan.lijst, baan.finish);
+  SLA.totaal = slalom.aantal();
+  // een munt midden in elke poort: zo zie je waar je door moet
+  for (const p of baan.lijst) dingen.munt(p.x, grond(p.x, p.z) + 1.15, p.z);
+  slalomRuim(true);
+}
+// Bomen weg rond de poorten en de finish. Het bos groeit mee terwijl je rijdt, dus dit gebeurt steeds opnieuw.
+function slalomRuim(alles) {
+  const s = -R.z;
+  for (const p of slalom.poorten) {
+    if (!alles && (-p.z < s - 20 || -p.z > s + 260)) continue;
+    bos.ruimRond(p.x, p.z, 9);
+  }
+  const f = slalom.finish;
+  if (f && (alles || -f.z < s + 260)) bos.ruimRond(f.x, f.z, 14);
+}
+function slalomUit() {
+  SLA.aan = false; SLA.finish = false; SLA.naFinish = 0;
+  if (slalom) slalom.wis();
+}
+// Stap 1: de vragen vooraf (zelfde scherm als de vragenronde)
+function slalomVragen() {
+  if (!SET) return;
+  geluid.wakker(); geluid.muziekStop();
+  ritNieuw();
+  SLA.vragenGoed = 0; SLA.goed = 0; SLA.mis = 0; SLA.reeks = 0;
+  staat = 'vraag'; losAlles();
+  hut.lijst = kiesVragen(INST.slalomVragen); hut.i = 0; hut.fout = 0; hut.slalom = true;
+  piep(440, 0.25, 'sine', 0.06, 660); toon('schermVraag'); vraagToon();
+}
+// Stap 2: zoveel tijd heb je verdiend. De seconden tellen op, per goed antwoord.
+let slTel = 0;
+function slalomKlaarScherm() {
+  staat = 'slalomKlaar';
+  const n = hut.lijst.length, g = SLA.vragenGoed;
+  SLA.budget = INST.slalomBasis + INST.slalomPerGoed * g;
+  $('slGoed').textContent = g + ' van de ' + n + ' goed';
+  $('slSom').textContent = INST.slalomBasis + ' seconden' + (g ? ' + ' + g + ' × ' + INST.slalomPerGoed + ' seconden' : '');
+  $('slUitleg').textContent = g === n ? 'Alles goed! Zo heb je de meeste tijd.'
+    : g >= n / 2 ? 'Rijd strak door de poorten, dan haal je de finish.'
+    : 'Weinig tijd. Rijd zo ver als je kunt: elke poort geeft punten.';
+  const el = $('slTijd');
+  clearInterval(slTel);
+  if (minderBeweging || !g) el.textContent = SLA.budget;
+  else {
+    let k = 0;
+    el.textContent = INST.slalomBasis;
+    slTel = setInterval(() => {
+      k++; el.textContent = INST.slalomBasis + k * INST.slalomPerGoed;
+      piep(523 * Math.pow(2, k / 12), 0.07, 'sine', 0.05);
+      if (k >= g || staat !== 'slalomKlaar') { clearInterval(slTel); el.textContent = SLA.budget; }
+    }, 200);
+  }
+  toon('schermSlalom'); $('slGoed').focus();
+}
+// Stap 3: de slalom zelf
+function slalomGo() {
+  if (staat !== 'slalomKlaar') return;
+  geluid.wakker(); geluid.muziekStart(); geluid.ritStart();
+  hut.slalom = false;
+  staat = 'spel'; hudOud = {}; laatste = 0; toon('');
+  SLA.aan = true; SLA.finish = false; SLA.naFinish = 0; SLA.over = 0; SLA.bonus = 0; SLA.ruimKlok = 0;
+  spel.klok = SLA.budget; spel.tik = 0;
+  tip('slalom', 'Rijd tussen de vlaggen door, poort na poort. Een gemiste poort kost ' + seconden(INST.slalomMis) + '.');
+  hud();
+  $('spel').focus();
+}
+// toonladder voor poorten op rij: elke poort een toon hoger
+const SLA_TONEN = [523, 587, 659, 698, 784, 880, 988, 1047];
+function slalomStap(dt) {
+  if (!SLA.aan) return;
+  if (SLA.finish) {
+    SLA.naFinish += dt;
+    if (SLA.naFinish > 1.5) einde('Finish!');
+    return;
+  }
+  SLA.ruimKlok -= dt;
+  if (SLA.ruimKlok <= 0) { SLA.ruimKlok = 0.5; slalomRuim(false); }
+  const e = slalom.stap(R.x, R.z);
+  if (!e) return;
+  if (e.soort === 'goed') {
+    SLA.goed++; SLA.reeks++;
+    spel.score += INST.puntenPerPoort;
+    const f = SLA_TONEN[Math.min(SLA.reeks - 1, SLA_TONEN.length - 1)];
+    piep(f, 0.12, 'sine', 0.06, f * 1.5);
+    if (SLA.reeks >= 3 && SLA.reeks % 5 === 0) toonTrick(SLA.reeks + ' poorten op rij!', '+' + INST.puntenPerPoort);
+    slalomFlits('goed');
+  } else if (e.soort === 'mis') {
+    SLA.mis++; SLA.reeks = 0;
+    tijdErbij(-INST.slalomMis);
+    toonTrick('Poort gemist', '− ' + seconden(INST.slalomMis), true);
+    piep(220, 0.2, 'triangle', 0.06, 160);
+    slalomFlits('mis');
+    tip('slalomMis', 'Stuur op tijd: de volgende poort licht op.');
+  } else if (e.soort === 'finish') {
+    SLA.finish = true;
+    SLA.over = Math.max(0, Math.round(spel.klok));
+    SLA.bonus = INST.puntenFinish + SLA.over * INST.puntenPerSeconde;
+    spel.score += SLA.bonus;
+    toonTrick('Finish!', '+' + SLA.bonus + ' · ' + SLA.over + ' s over');
+    geluid.piep(659, 0.14, 'sine', 0.07, 659); geluid.piep(784, 0.16, 'sine', 0.06, 988); geluid.piep(1047, 0.35, 'sine', 0.06, 1319);
+    poorten.confetti(R.x, R.y + 2.2, R.z, R.h, R.v, minderBeweging ? 40 : 160);
+    R.veilig = 3;
+  }
+  hud();
+}
+function slalomFlits(soort) {
+  const el = $('hSlalomDoos');
+  el.classList.remove('goed', 'mis'); void el.offsetWidth; el.classList.add(soort);
+}
+
+// ---------------------------------------------------------------- de winkel (winkel.js)
+// Je ziet je snowboarder naast of boven de winkel. Tik op iets: hij draagt het meteen (voorbeeld).
+// Kopen of aanzetten met de knop eronder. Wat je niet koopt, gaat weer uit als je de winkel verlaat.
+const WK = { soort: 'jas', keuze: '', voorbeeld: null, hoek: 0, hoofd: 0 };
+function winkelOpen() {
+  if (!SET || !rijder) return;
+  staat = 'winkel'; losAlles();
+  // vanaf het eindscherm: terug naar de top, zodat hij rechtop op de piste staat en niet in een boom ligt
+  if (Math.abs(R.z + 10) > 1 || R.val > 0) ritNieuw();
+  if (W.werkKennisBij(winkel, SET, setData(SET.id)).length) W.bewaar(winkel);
+  WK.voorbeeld = { ...winkel.aan }; WK.keuze = winkel.aan[WK.soort]; WK.hoek = 0; WK.hoofd = WK.soort === 'helm' || WK.soort === 'bril' ? 1 : 0;
+  winkelTeken();
+  toon('schermWinkel'); $('wKop').focus();
+}
+function winkelDicht() {
+  rijder.zetKleuren(W.uitrusting(winkel.aan));
+  if (om) om.camera.clearViewOffset();
+  startScherm();
+  $('bWinkel').focus();
+}
+function staalStijl(el, s) {
+  el.className = 'staal ' + s.soort + (s.u.helmMotief === 'vlam' ? ' vlam' : '') + (s.u.board === 'goud' ? ' goud' : '') + (s.u.bril === 'regenboog' ? ' regenboog' : '');
+  el.style.setProperty('--a', s.staal[0]); el.style.setProperty('--b', s.staal[1]);
+}
+function winkelTeken() {
+  $('wMunten').textContent = winkel.munten;
+  document.querySelectorAll('.winkel-tabs [role="tab"]').forEach((t) => {
+    const aan = t.dataset.soort === WK.soort;
+    t.setAttribute('aria-selected', aan ? 'true' : 'false'); t.tabIndex = aan ? 0 : -1;
+    if (aan) $('wLijst').setAttribute('aria-labelledby', t.id);
+  });
+  const lijst = $('wLijst'); lijst.textContent = '';
+  W.SPULLEN.filter((s) => s.soort === WK.soort).forEach((s) => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'spul'; b.dataset.id = s.id;
+    const heeft = winkel.gekocht.indexOf(s.id) >= 0, op = !heeft && !W.vrij(winkel, s);
+    if (op) b.classList.add('op-slot');
+    b.setAttribute('aria-pressed', s.id === WK.keuze ? 'true' : 'false');
+    const st = document.createElement('span'); staalStijl(st, s); st.setAttribute('aria-hidden', 'true');
+    const n = document.createElement('b'); n.textContent = s.naam;
+    const p = document.createElement('span'); p.className = 'spul-prijs';
+    if (winkel.aan[s.soort] === s.id) { p.textContent = 'Aan'; p.classList.add('aan'); }
+    else if (heeft) p.textContent = 'Van jou';
+    else if (s.kennis) { p.textContent = op ? s.kennis + (s.kennis === 1 ? ' hoofdstuk' : ' hoofdstukken') : 'Vrij!'; p.classList.add('kennis'); }
+    else { const m = document.createElement('span'); m.className = 'munt-icoon'; m.setAttribute('aria-hidden', 'true'); p.appendChild(m); p.appendChild(document.createTextNode(s.prijs + ' munten')); }
+    b.appendChild(st); b.appendChild(n); b.appendChild(p);
+    b.addEventListener('click', () => { WK.keuze = s.id; WK.voorbeeld[s.soort] = s.id; rijder.zetKleuren(W.uitrusting(WK.voorbeeld)); winkelTeken(); });
+    lijst.appendChild(b);
+  });
+  winkelActie();
+  // kennis: hoe ver ben je per hoofdstuk van deze set?
+  const kl = $('wKennis'); kl.textContent = '';
+  for (const k of W.kennisPerHoofdstuk(SET, setData(SET.id))) {
+    const li = document.createElement('li');
+    const naam = document.createElement('b'); naam.textContent = k.h === 'Alles' ? SET.titel : k.h;
+    const balk = document.createElement('span'); balk.className = 'kb'; balk.setAttribute('aria-hidden', 'true');
+    const vul = document.createElement('i'); vul.style.transform = 'scaleX(' + Math.min(1, k.goed / k.nodig).toFixed(3) + ')'; balk.appendChild(vul);
+    const t = document.createElement('span'); t.className = 'kt';
+    const beheerst = k.klaar || winkel.beheerst[SET.id + '|' + k.h];
+    t.textContent = beheerst ? 'Beheerst' : k.goed + ' van ' + k.nodig;
+    if (beheerst) li.className = 'klaar';
+    li.appendChild(naam); li.appendChild(balk); li.appendChild(t); kl.appendChild(li);
+  }
+  const nb = W.aantalBeheerst(winkel);
+  $('wBeheerst').textContent = nb ? 'Je beheerst nu ' + nb + (nb === 1 ? ' hoofdstuk' : ' hoofdstukken') + ' (alle vakken samen).' : '';
+}
+function winkelActie() {
+  const s = W.spul(WK.keuze), knop = $('wActie'), tekst = $('wKeuze');
+  if (!s) { knop.hidden = true; tekst.textContent = ''; return; }
+  knop.hidden = false; knop.disabled = false;
+  const heeft = winkel.gekocht.indexOf(s.id) >= 0;
+  if (winkel.aan[s.soort] === s.id) { tekst.textContent = s.naam + ': je draagt dit.'; knop.textContent = 'Je draagt dit'; knop.disabled = true; }
+  else if (heeft) { tekst.textContent = s.naam + ' is van jou.'; knop.textContent = 'Zet aan'; }
+  else if (s.kennis) {
+    if (W.vrij(winkel, s)) { tekst.textContent = s.naam + ': verdiend met kennis!'; knop.textContent = 'Pak hem'; }
+    else {
+      const nog = s.kennis - W.aantalBeheerst(winkel);
+      tekst.textContent = s.naam + ': beheers nog ' + nog + (nog === 1 ? ' hoofdstuk.' : ' hoofdstukken.');
+      knop.textContent = 'Op slot'; knop.disabled = true;
+    }
+  } else if (winkel.munten >= s.prijs) { tekst.textContent = s.naam + ' kost ' + s.prijs + ' munten.'; knop.textContent = 'Koop voor ' + s.prijs + ' munten'; }
+  else { tekst.textContent = s.naam + ' kost ' + s.prijs + ' munten. Je hebt er nog ' + (s.prijs - winkel.munten) + ' nodig.'; knop.textContent = 'Te weinig munten'; knop.disabled = true; }
+}
+$('wActie').addEventListener('click', () => {
+  const s = W.spul(WK.keuze); if (!s) return;
+  const heeft = winkel.gekocht.indexOf(s.id) >= 0;
+  if (!heeft) {
+    if (s.kennis ? !W.vrij(winkel, s) : winkel.munten < s.prijs) return;
+    if (!s.kennis) winkel.munten -= s.prijs;
+    winkel.gekocht.push(s.id);
+    geluid.wakker(); piep(660, 0.1, 'sine', 0.06, 990); piep(990, 0.16, 'sine', 0.05, 1320);
+  } else piep(520, 0.08, 'sine', 0.05, 780);
+  winkel.aan[s.soort] = s.id; WK.voorbeeld[s.soort] = s.id;
+  W.bewaar(winkel);
+  rijder.zetKleuren(W.uitrusting(WK.voorbeeld));
+  winkelTeken();
+  $('wKeuze').textContent = (heeft ? 'Aangezet: ' : s.kennis ? 'Verdiend met kennis: ' : 'Gekocht: ') + s.naam + '.';
+});
+$('bWinkel').addEventListener('click', () => { geluid.wakker(); winkelOpen(); });
+$('bNaarWinkel').addEventListener('click', winkelOpen);
+$('bWinkelTerug').addEventListener('click', winkelDicht);
+document.querySelectorAll('.winkel-tabs [role="tab"]').forEach((t, i, alle) => {
+  t.addEventListener('click', () => { WK.soort = t.dataset.soort; WK.keuze = WK.voorbeeld[WK.soort]; winkelTeken(); });
+  t.addEventListener('keydown', (e) => {
+    if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+    e.preventDefault();
+    const n = alle[(i + (e.key === 'ArrowRight' ? 1 : alle.length - 1)) % alle.length];
+    n.click(); n.focus();
+  });
+});
+// De camera in de winkel: voor de rijder, die draait langzaam heen en weer. Hij staat midden in het vrije deel
+// van het scherm (links naast de winkel op een breed scherm, erboven op een staand scherm) en past daar helemaal in:
+// hoe kleiner dat deel, hoe verder de camera weg staat. Met een verschuiving van het beeld komt hij op die plek.
+// Bij Helm en Bril zoomt hij in op het hoofd, van voren: zo zie je wat je koopt.
+const _wp = new Vector3(), _wk = new Vector3(), _wh = new Vector3();
+function cameraWinkel(dt) {
+  const cam = om.camera, B = innerWidth, H = innerHeight;
+  const r0 = document.querySelector('#schermWinkel .winkel-paneel').getBoundingClientRect();
+  const naast = r0.left > B * 0.35;                       // winkel rechts: vrij deel links ervan
+  const vw = naast ? r0.left : B, vh = naast ? H : Math.max(120, r0.top);
+  const cx = vw / 2, cy = vh / 2;
+  const doel = WK.soort === 'helm' || WK.soort === 'bril' ? 1 : 0;
+  WK.hoofd = minderBeweging ? doel : WK.hoofd + (doel - WK.hoofd) * Math.min(1, dt * 4);
+  const f = WK.hoofd;
+  // wat er in beeld moet: de hele snowboarder (2 m hoog, 1,7 m breed met board) of hoofd en bovenlijf (1 m)
+  const k = Math.min(vh * 0.78 / (2 - f), vw * 0.9 / (1.7 - f * 0.6));
+  const fov = 42, r = MathUtils.clamp(H / (2 * k * Math.tan(MathUtils.degToRad(fov / 2))), 1.1, 12);
+  if (!minderBeweging) WK.hoek += dt * 0.35;
+  const a = 0.15 + f * 0.85 + (0.55 - f * 0.25) * Math.sin(WK.hoek);   // 0 = van opzij (borst), pi/2 = recht van voren
+  rijder.groep.updateMatrixWorld();
+  _wk.set(0, 0.92, 0); rijder.groep.localToWorld(_wk);
+  if (f > 0.001) { rijder.hoofd.getWorldPosition(_wh); _wk.lerp(_wh, f * 0.85); }
+  _wp.set(Math.cos(a) * r, 0.1 * r, -Math.sin(a) * r).applyQuaternion(rijder.groep.quaternion).add(_wk);
+  _wp.y = Math.max(_wp.y, grond(_wp.x, _wp.z) + 0.6);
+  cam.position.copy(_wp); cam.lookAt(_wk);
+  if (Math.abs(cam.fov - fov) > 0.05) cam.fov = fov;
+  cam.setViewOffset(B, H, Math.round(B / 2 - cx), Math.round(H / 2 - cy), B, H);
+  cam.updateProjectionMatrix();
+  fovNu = cam.fov; camKlaar = false;
+}
+
+// ---------------------------------------------------------------- vragen (meerkeuze, voor de slalom)
+const hut = { lijst: [], i: 0, fout: 0, slalom: false };
 function schud4(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); const t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
 function kiesVragen(n) {
-  const sd = setData(SET.id);
-  let pool = [];
-  SET.vragen.forEach((v, i) => { if ((!HOOFDSTUK || v.h === HOOFDSTUK) && !spel.gehad[i]) pool.push(i); });
-  if (pool.length < n) { spel.gehad = {}; pool = []; SET.vragen.forEach((v, i) => { if (!HOOFDSTUK || v.h === HOOFDSTUK) pool.push(i); }); }
-  pool.sort((a, b) => ((sd.fout[a] ? -2 : 0) + (sd.gezien[a] || 0) + Math.random() * 0.9) - ((sd.fout[b] ? -2 : 0) + (sd.gezien[b] || 0) + Math.random() * 0.9));
-  return pool.slice(0, n);
+  const uit = [];
+  for (let i = 0; i < n; i++) { const idx = rij.kies(); rij.gehad[idx] = 1; uit.push(idx); }
+  return uit;
 }
 function toon(id) {
-  ['laden', 'schermStof', 'schermStart', 'schermVraag', 'schermPauze', 'schermEind'].forEach((s) => { const el = $(s); if (el) el.hidden = s !== id; });
-  $('hud').hidden = !(staat === 'spel' || staat === 'vraag' || staat === 'pauze');
+  ['laden', 'schermStof', 'schermKlas', 'schermStart', 'schermVraag', 'schermSlalom', 'schermWinkel', 'schermPauze', 'schermEind'].forEach((s) => { const el = $(s); if (el) el.hidden = s !== id; });
+  $('hud').hidden = !(staat === 'spel' || (staat === 'vraag' && !hut.slalom) || staat === 'pauze');
 }
 function vragenStart() {
   staat = 'vraag'; losAlles(); geluid.muziekDemp(); geluid.ritZet(0, 0, false, false, 0);
-  hut.lijst = kiesVragen(INST.vragenPerHut); hut.i = 0; hut.fout = 0;
+  hut.lijst = kiesVragen(INST.vragenPerHut); hut.i = 0; hut.fout = 0; hut.slalom = false;
   piep(440, 0.25, 'sine', 0.06, 660); toon('schermVraag'); vraagToon();
 }
 function vraagToon() {
   const idx = hut.lijst[hut.i], v = SET.vragen[idx];
-  $('vKop').textContent = 'Vragenronde · vraag ' + (hut.i + 1) + ' van ' + hut.lijst.length;
+  $('vKop').textContent = (hut.slalom ? 'Slalom · vraag ' : 'Vragenronde · vraag ') + (hut.i + 1) + ' van ' + hut.lijst.length;
   $('vVraag').textContent = v.vraag; $('vNa').hidden = true;
   const doos = $('vOpties'); doos.textContent = '';
   schud4([v.goed].concat(v.fout)).forEach((tekst) => {
@@ -862,30 +1501,28 @@ function vraagToon() {
   $('vVraag').focus();
 }
 function antwoord(knop, goed, v, idx) {
-  const sd = setData(SET.id);
   Array.prototype.forEach.call($('vOpties').children, (b) => { b.disabled = true; if (b.dataset.tekst === v.goed) b.classList.add('goed'); });
-  spel.gehad[idx] = 1; sd.gezien[idx] = (sd.gezien[idx] || 0) + 1; spel.vragen++;
+  rij.meerkeuze(idx, goed);
   const o = $('vOordeel');
   if (goed) {
-    spel.goed++; ST.goed++; delete sd.fout[idx];
-    spel.energie = Math.min(100, spel.energie + INST.energiePerGoed); spel.score += INST.puntenPerGoed;
-    o.textContent = 'Goed! +' + INST.energiePerGoed + ' energie'; o.className = 'oordeel goed'; $('vUitleg').textContent = '';
+    ST.goed++; ST.reeks = Math.max(ST.reeks, rij.reeks); spel.score += INST.puntenPerGoed;
+    o.textContent = hut.slalom ? 'Goed! +' + INST.slalomPerGoed + ' seconden voor de slalom' : 'Goed!'; o.className = 'oordeel goed'; $('vUitleg').textContent = '';
+    if (hut.slalom) SLA.vragenGoed++;
     piep(660, 0.15, 'sine', 0.07, 990);
   } else {
-    knop.classList.add('fout'); sd.fout[idx] = 1; hut.fout++; spel.fouten.push(idx);
+    knop.classList.add('fout'); hut.fout++;
     o.textContent = 'Juiste antwoord: ' + v.goed; o.className = 'oordeel fout'; $('vUitleg').textContent = v.uitleg || '';
     piep(200, 0.25, 'triangle', 0.07, 140);
   }
   bewaar(); hud();
-  $('bVerder').textContent = hut.i + 1 < hut.lijst.length ? 'Volgende vraag' : 'Terug de piste op';
+  $('bVerder').textContent = hut.i + 1 < hut.lijst.length ? 'Volgende vraag' : hut.slalom ? 'Naar de slalom' : 'Terug de piste op';
   $('vNa').hidden = false; $('bVerder').focus();
 }
 $('bVerder').addEventListener('click', () => {
   hut.i++;
   if (hut.i < hut.lijst.length) { vraagToon(); return; }
-  spel.foutloosRij = hut.fout ? 0 : spel.foutloosRij + 1; ST.foutloos = Math.max(ST.foutloos, spel.foutloosRij);
-  spel.etappe++; staat = 'spel'; R.veilig = 1.2; laatste = 0; toon(''); $('spel').focus(); geluid.muziekOpen();
-  tip('', 'Etappe ' + spel.etappe + '. Het gaat steeds sneller!');
+  if (hut.slalom) { slalomKlaarScherm(); return; }
+  staat = 'spel'; R.veilig = 1.2; laatste = 0; toon(''); $('spel').focus(); geluid.muziekOpen();
   controleerOpdrachten();
 });
 
@@ -901,6 +1538,7 @@ function startScherm() {
   $('sVak').textContent = SET.vak; $('sTitel').textContent = SET.titel; $('sCheck').hidden = !!SET.gecontroleerd;
   $('sRecord').textContent = sd.best; $('sRitten').textContent = sd.ritten; $('sOpdr').textContent = aantalOpdrKlaar() + '/' + OPDRACHTEN.length;
   $('sNiveau').textContent = niveauNu(); lijstOpdr($('sOpdrLijst'), opdrachtenNu());
+  $('sMunten').textContent = winkel.munten;
   const fs = $('sHoofdstukken'), hs = [];
   SET.vragen.forEach((v) => { if (v.h && hs.indexOf(v.h) < 0) hs.push(v.h); });
   while (fs.children.length > 1) fs.removeChild(fs.lastChild);
@@ -911,31 +1549,70 @@ function startScherm() {
   });
   fs.hidden = hs.length < 2;
   $('sGeluid').checked = data2.geluid; $('sMuziek').checked = data.muziek; $('sVragen').checked = data.vragen;
+  document.querySelectorAll('input[name="modus"]').forEach((i) => { i.checked = i.value === modus; });
+  ritUitleg();
   toon('schermStart');
+  if (modus === 'lawine') setTimeout(lawineMaak, 60);
 }
 function start() {
   if (!SET) return;
+  if (modus === 'slalom' && !klas.bezig()) { slalomVragen(); return; }
+  hut.slalom = false; clearInterval(slTel);
   geluid.wakker(); geluid.muziekStart(); geluid.ritStart();
-  ritNieuw(); staat = 'spel'; hudOud = {}; laatste = 0; toon(''); hud();
-  tip('begin', aanraak ? 'Houd links of rechts van je snowboarder vast om te sturen. Veeg omhoog om te springen!' : 'Stuur met Links en Rechts. Pak de munten!');
+  ritNieuw(); staat = 'spel'; hudOud = {}; laatste = 0; toon('');
+  if (modus === 'lawine') lawineStart();
+  else tip('begin', aanraak ? 'Houd links of rechts van je snowboarder vast om te sturen. Veeg omhoog om te springen!' : 'Stuur met Links en Rechts. Pak de munten!');
+  hud();
   $('spel').focus();
 }
 function einde(reden) {
+  const wasLawine = LAW.aan, wasSlalom = SLA.aan;
   staat = 'eind'; losAlles(); geluid.muziekStop(); geluid.ritStop();
+  lawineUit();
+  SLA.aan = false; hut.slalom = false;
+  if (VR.fase === 'poort' && VR.poort) poorten.laatGaan(VR.poort);
+  kaartWeg();
   const sd = setData(SET.id), score = Math.round(spel.score), record = score > sd.best && score > 0;
   sd.ritten++; if (record) sd.best = score; bewaar();
+  if (rij && spel.tijd > 3) telOp(SET.id, spel.tijd, rij.perDeel);
+  // munten en klokjes vlak bij de rijder weg, anders hangen ze voor de camera van het eindscherm
+  dingen.pakMunten(R.x, R.y + 0.9, R.z, 10); dingen.pakKlokken(R.x, R.y + 0.9, R.z, 10);
+  $('codeDoos').hidden = true; $('bCode').setAttribute('aria-expanded', 'false');
   $('eBoven').textContent = reden || 'Rit klaar'; $('eScore').textContent = score + ' punten';
   $('eRecord').textContent = record ? 'Nieuw record!' : 'Je record is ' + sd.best + ' punten.';
-  $('eAfstand').textContent = Math.round(Math.max(0, -R.z - 10)); $('eVragen').textContent = spel.goed + '/' + spel.vragen; $('eSprong').textContent = ST.sprong;
+  if (wasLawine) {
+    const m = Math.round(Math.max(0, -R.z - 10)), lr = lawineRecords(), oud = lr[SET.id] || 0;
+    if (m > oud) lawineRecordZet(SET.id, m);
+    $('eRecord').textContent = m > oud ? 'Nieuw lawinerecord: ' + m + ' meter!' : 'Je lawinerecord is ' + oud + ' meter.';
+  }
+  if (wasSlalom) {
+    const sr = slalomRecords(), oud = sr[SET.id] || 0;
+    if (score > oud) slalomRecordZet(SET.id, score);
+    $('eRecord').textContent = score > oud ? 'Nieuw slalomrecord!' : 'Je slalomrecord is ' + oud + ' punten.';
+  }
+  $('eAfstand').textContent = wasSlalom ? SLA.goed + '/' + SLA.totaal : Math.round(Math.max(0, -R.z - 10));
+  $('eAfstandLabel').textContent = wasSlalom ? 'poorten' : 'meter';
+  $('eVragen').textContent = (rij ? rij.goed + '/' + rij.gesteld : '0/0');
+  $('eSprong').textContent = wasSlalom ? (SLA.finish ? SLA.over + ' s' : '–') : ST.sprong;
+  $('eSprongLabel').textContent = wasSlalom ? 'tijd over' : 'beste sprong';
   const n = niveauNu(), getoond = OPDRACHTEN.filter((o) => spel.nieuwKlaar.indexOf(o.id) >= 0 || o.n === n);
   lijstOpdr($('eOpdr'), getoond, spel.nieuwKlaar);
   const fl = $('eFout'); fl.textContent = ''; const gezien = {};
-  spel.fouten.forEach((idx) => {
+  (rij ? rij.fouten : []).forEach((idx) => {
     if (gezien[idx]) return; gezien[idx] = 1;
     const v = SET.vragen[idx], li = document.createElement('li'), b = document.createElement('b'), s = document.createElement('span');
     b.textContent = v.vraag; s.textContent = 'Juiste antwoord: ' + v.goed; li.appendChild(b); li.appendChild(s); fl.appendChild(li);
   });
-  $('eFoutBlok').hidden = !spel.fouten.length;
+  $('eFoutBlok').hidden = !(rij && rij.fouten.length);
+  // munten naar de winkel: opgepakte munten plus munten voor elk goed antwoord; en nieuw beheerste hoofdstukken
+  const goedNu = rij ? rij.goed : 0, erbij = ST.munten + W.MUNTEN_PER_GOED * goedNu;
+  winkel.munten += erbij;
+  const oudB = W.aantalBeheerst(winkel), nieuwH = W.werkKennisBij(winkel, SET, setData(SET.id)), vrijNu = W.nieuwVrij(oudB, W.aantalBeheerst(winkel));
+  W.bewaar(winkel);
+  $('eMunten').textContent = '+' + erbij + ' munten: ' + ST.munten + ' opgepakt' + (goedNu === 1 ? ' en ' + W.MUNTEN_PER_GOED + ' voor je goede antwoord' : goedNu ? ' en ' + W.MUNTEN_PER_GOED + ' voor elk van je ' + goedNu + ' goede antwoorden' : '') + '. Je hebt er nu ' + winkel.munten + '.';
+  $('eKennis').hidden = !nieuwH.length;
+  if (nieuwH.length) $('eKennisTekst').textContent = 'Je beheerst nu ' + nieuwH.join(' en ') + '!' + (vrijNu.length ? ' Nieuw voor jou in de winkel: ' + vrijNu.map((s) => s.naam).join(', ') + '.' : '');
+  if (!klas.ritKlaar({ punten: score, goed: rij ? rij.goed : 0, gesteld: rij ? rij.gesteld : 0 })) klas.eindGewoon();
   toon('schermEind'); $('eScore').focus();
 }
 
@@ -960,16 +1637,22 @@ function zetAdres(id) {
     history.replaceState(null, '', location.pathname + (s ? '?' + s : ''));
   } catch (e) { /* */ }
 }
-function laadSet(id, adresZetten) {
-  if (!/^[a-z0-9]+$/.test(id)) { stofScherm(); return; }
+// klaar(ok): voor de klassenrit. Dan alleen laden, zonder van scherm te wisselen.
+function laadSet(id, adresZetten, klaar) {
+  if (!/^[a-z0-9]+$/.test(id)) { if (klaar) klaar(false); else stofScherm(); return; }
+  if (klaar && SET && SET.id === id) { HOOFDSTUK = ''; klaar(true); return; }
   const s = document.createElement('script'); s.src = '../vragen/' + id + '.js?v=20261212c';
   s.onload = () => {
     if (!window.SNOW_SET || window.SNOW_SET.id !== id || !window.SNOW_SET.vragen.length) { s.onerror(); return; }
     SET = window.SNOW_SET; HOOFDSTUK = '';
+    if (klaar) { klaar(true); return; }
     if (adresZetten) zetAdres(id);
     if (staat !== 'laden') startScherm(); else wachtendeSet = true;
   };
-  s.onerror = () => { stofScherm(); $('stofFout').textContent = 'Deze vragen konden niet laden. Kies een andere set of probeer het later opnieuw.'; $('stofFout').hidden = false; };
+  s.onerror = () => {
+    if (klaar) { klaar(false); return; }
+    stofScherm(); $('stofFout').textContent = 'Deze vragen konden niet laden. Kies een andere set of probeer het later opnieuw.'; $('stofFout').hidden = false;
+  };
   document.head.appendChild(s);
 }
 let wachtendeSet = false;
@@ -979,6 +1662,37 @@ const TABS = [['tabOpdr', 'pOpdr'], ['tabUitleg', 'pUitleg'], ['tabTricks', 'pTr
 TABS.forEach((p) => { $(p[0]).addEventListener('click', () => { TABS.forEach((q2) => { const aan = q2 === p; $(q2[0]).setAttribute('aria-selected', aan ? 'true' : 'false'); $(q2[1]).hidden = !aan; }); }); });
 
 $('bStart').addEventListener('click', start);
+// getallen in "Zo speel je" komen uit de instellingen, zodat de uitleg altijd klopt
+document.querySelectorAll('[data-inst]').forEach((el) => {
+  const w = el.dataset.inst === 'muntenPerGoed' ? W.MUNTEN_PER_GOED : INST[el.dataset.inst];
+  if (w != null) el.textContent = w;
+});
+const RIT_UITLEG = {
+  vrij: 'Tricks en vragen. Pak klokjes voor extra tijd.',
+  lawine: 'Hij komt je achterna. Goed antwoord: hij valt terug.',
+  slalom: 'Eerst ' + INST.slalomVragen + ' vragen: elk goed antwoord geeft tijd. Dan door de poorten.',
+};
+function ritUitleg() { $('sRitUitleg').textContent = RIT_UITLEG[modus] || ''; }
+document.querySelectorAll('input[name="modus"]').forEach((i) => i.addEventListener('change', () => {
+  if (!i.checked) return;
+  const was = modus;
+  modus = i.value; data2.modus = modus; bewaar2(); ritUitleg();
+  if (modus === 'lawine') setTimeout(lawineMaak, 60);
+  if ((was === 'slalom') !== (modus === 'slalom') && staat === 'start') ritNieuw();   // de slalombaan tonen of weghalen
+}));
+$('bSlalomStart').addEventListener('click', slalomGo);
+$('bCode').addEventListener('click', () => {
+  const doos = $('codeDoos'), open = doos.hidden;
+  if (open) { $('codeTekst').value = maakCode(SET); $('codeMelding').textContent = ''; }
+  doos.hidden = !open; $('bCode').setAttribute('aria-expanded', open ? 'true' : 'false');
+  if (open) $('codeTekst').focus();
+});
+$('bKopieer').addEventListener('click', () => {
+  const t = $('codeTekst'), klaar = () => { $('codeMelding').textContent = 'Gekopieerd. Plak de code in Teams of Magister.'; };
+  t.select();
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t.value).then(klaar, () => { $('codeMelding').textContent = 'Kopiëren lukte niet. De code is geselecteerd: kopieer hem zelf.'; });
+  else { try { document.execCommand('copy'); klaar(); } catch (e) { $('codeMelding').textContent = 'De code is geselecteerd: kopieer hem zelf.'; } }
+});
 $('bOpnieuw').addEventListener('click', start);
 $('bNaarStart').addEventListener('click', startScherm);
 $('bAndereStof').addEventListener('click', () => { zetAdres(''); stofScherm(); });
@@ -1017,10 +1731,13 @@ Object.keys(KNOPPEN).forEach((id) => {
 });
 const KAART = { ArrowLeft: 'l', a: 'l', A: 'l', ArrowRight: 'r', d: 'r', D: 'r', ' ': 'spring', ArrowUp: 'spring', w: 'spring', W: 'spring', f: 'flip', F: 'flip', ArrowDown: 'flip', z: 'indy', Z: 'indy', x: 'method', X: 'method', Shift: 'boost', b: 'boost', B: 'boost' };
 window.addEventListener('keydown', (e) => {
-  const bezig = document.activeElement && /^(BUTTON|INPUT|A)$/.test(document.activeElement.tagName);
+  const ae = document.activeElement;
+  const bezig = ae && (/^(BUTTON|A|SELECT|TEXTAREA)$/.test(ae.tagName) || (ae.tagName === 'INPUT' && !/^(radio|checkbox)$/.test(ae.type)));
   if (staat === 'vraag' && /^[1-4]$/.test(e.key) && $('vNa').hidden) { const o = $('vOpties').children[+e.key - 1]; if (o && !o.disabled) { e.preventDefault(); o.click(); } return; }
   if (staat === 'vraag' && e.key === 'Enter' && !$('vNa').hidden && document.activeElement !== $('bVerder')) { e.preventDefault(); $('bVerder').click(); return; }
-  if ((staat === 'start' || staat === 'eind') && e.key === 'Enter' && !bezig) { e.preventDefault(); start(); return; }
+  if ((staat === 'start' || staat === 'eind') && e.key === 'Enter' && !bezig && !klas.bezig()) { e.preventDefault(); start(); return; }
+  if (staat === 'slalomKlaar' && e.key === 'Enter' && !bezig && !e.repeat) { e.preventDefault(); slalomGo(); return; }
+  if (staat === 'winkel' && e.key === 'Escape') { e.preventDefault(); winkelDicht(); return; }
   if (staat === 'pauze' && (e.key === 'p' || e.key === 'P' || e.key === 'Escape')) { e.preventDefault(); $('bDoor').click(); return; }
   if (staat === 'spel' && (e.key === 'p' || e.key === 'P' || e.key === 'Escape')) { pauze(); return; }
   if (staat !== 'spel' || !KAART[e.key] || e.repeat) { if (staat === 'spel' && KAART[e.key]) e.preventDefault(); return; }
@@ -1107,20 +1824,25 @@ let laatste = 0, frameNr = 0;
 function frame(dt) {
   frameNr++;
   if (staat === 'spel') {
+    const vast = LAW.aan && (LAW.intro > 0 || LAW.gepakt > 0);
     const n = Math.max(1, Math.ceil(dt / 0.0125));
-    for (let i = 0; i < n && staat === 'spel'; i++) stap(dt / n, i === 0);
+    if (!vast) for (let i = 0; i < n && staat === 'spel'; i++) stap(dt / n, i === 0);
+    if (staat === 'spel') lawineStap(dt);
+    if (staat === 'spel' && !vast && LAW.kijk <= 0) poortStap(dt);
+    if (staat === 'spel') slalomStap(dt);
     if (staat === 'spel') {
       sneeuwBeeld(dt);
       geluid.ritZet(R.v, klem(Math.abs(R.hoekV) / 3, 0, 1), !R.grond && !R.rail, !!R.rail, R.inPoeder);
       hud(); kompasZet();
     }
   }
-  if (staat === 'start' || staat === 'stof' || staat === 'eind') {
+  if (staat === 'start' || staat === 'stof' || staat === 'eind' || staat === 'klas' || staat === 'slalomKlaar' || staat === 'winkel') {
     // de rijder staat klaar bovenaan
     rijder.houding.hurk = 0.12 + Math.sin(menuT * 1.3) * 0.03;
   }
   wereldBij(dt);
   beeld(staat === 'vraag' || staat === 'pauze' ? 0 : dt);
+  if (lawine && lawine.actief) lawine.bijwerken(om.camera);
   om.volgZon(focus);
   om.teken(dt);
   bewaakSnelheid(dt);
@@ -1145,6 +1867,19 @@ function geenWebGL() {
   a.href = '../index.html' + location.search;
 }
 
+// ---------------------------------------------------------------- klassenrit (klasrit.js)
+function metVragen() { return data.vragen || klas.bezig(); }
+const klas = new KlasRit({
+  $, sets: () => window.SNOW_SETS || [],
+  toon: (id) => { if (id === 'schermKlas') { if (staat === 'spel' || staat === 'vraag' || staat === 'pauze' || staat === 'slalomKlaar') return; if (staat === 'winkel') { rijder.zetKleuren(W.uitrusting(winkel.aan)); om.camera.clearViewOffset(); } staat = 'klas'; losAlles(); } toon(id); },
+  laadSet: (id, klaar) => laadSet(id, false, klaar),
+  start: (rit) => { if (!SET) return; modus = rit === 'lawine' ? 'lawine' : 'vrij'; HOOFDSTUK = ''; start(); },
+  stop: (reden) => { if (staat === 'spel' || staat === 'vraag' || staat === 'pauze') einde(reden); },
+  staat: () => staat,
+  ritStand: () => ({ punten: Math.round(spel.score || 0), goed: rij ? rij.goed : 0, gesteld: rij ? rij.gesteld : 0 }),
+  naarStof: () => { if (SET) startScherm(); else stofScherm(); },
+});
+
 async function begin() {
   const gekozen = (location.search.match(/[?&]set=([a-z0-9]+)/) || [])[1];
   if (gekozen) laadSet(gekozen, false);
@@ -1160,7 +1895,9 @@ async function begin() {
     return;
   }
   staat = 'stof';
-  if (gekozen && SET) startScherm();
+  const klasCode = adres.get('klas');
+  if (klasCode) { stofScherm(); klas.open(klasCode, true); }
+  else if (gekozen && SET) startScherm();
   else if (gekozen && !SET) { staat = 'start'; toon(''); wachtendeSet = true; const wacht = setInterval(() => { if (SET) { clearInterval(wacht); startScherm(); } }, 50); setTimeout(() => { if (!SET) { clearInterval(wacht); stofScherm(); } }, 8000); }
   else stofScherm();
   window.__klaar = true;
@@ -1172,8 +1909,11 @@ async function begin() {
 window.__poederrit = {
   R: () => R, P: () => P, spel: () => spel, ST: () => ST, staat: () => staat, toets, druk, veegTrick, start, einde,
   frame: (dt = 1 / 60, n = 1) => { for (let i = 0; i < n; i++) frame(dt); },
-  stap: (dt = 1 / 60, n = 1) => { for (let i = 0; i < n; i++) { stap(dt, true); wereldBij(dt); } },
+  stap: (dt = 1 / 60, n = 1) => { for (let i = 0; i < n; i++) { if (staat !== 'spel') break; stap(dt, true); if (staat === 'spel') poortStap(dt); if (staat === 'spel') slalomStap(dt); wereldBij(dt); } },
   dingen: () => dingen, om: () => om, rijder: () => rijder, terrein: () => terrein, bos: () => bos, poeder: () => poeder,
+  poorten: () => poorten, VR, rij: () => rij, tijdErbij, maakCode: () => maakCode(SET),
+  lawine: () => lawine, LAW, lawineMaak, zetModus: (m) => { modus = m; }, klas: () => klas,
+  slalom: () => slalom, SLA, slalomGo, slalomVragen, winkel: () => winkel, sd: () => setData(SET.id),
   zet: (x, z, h, v) => {
     R.x = x; R.z = z; R.y = grond(x, z); R.h = h; R.ref = h; R.hoek = 0; R.hoekV = 0; R.v = v; R.grond = true; R.vy = 0; R.rail = null;
     helling(x, z, grad); R.vyG = (grad.x * Math.sin(h) - grad.y * Math.cos(h)) * v; camKlaar = false; spoor.breek();

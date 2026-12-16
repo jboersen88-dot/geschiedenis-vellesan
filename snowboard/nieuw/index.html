@@ -4,15 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Poederrit 3D · snowboarden en je stof herhalen</title>
-<meta name="description" content="Poederrit 3D: snowboard een echte berg af, doe tricks, pak munten en herhaal je stof: na elke minuut snowboarden een paar vragen.">
+<meta name="description" content="Poederrit 3D: snowboard een echte berg af, doe tricks, pak munten en klokjes en herhaal je stof: rijd onderweg door de poort Goed of Fout.">
 <meta name="theme-color" content="#1f5f4e">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <noscript><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"></noscript>
 <link rel="stylesheet" href="../spel.css?v=20261215a">
-<link rel="stylesheet" href="nieuw.css?v=20261215a">
-<link rel="modulepreload" href="js/motor.js">
+<link rel="stylesheet" href="nieuw.css?v=20261215d">
+<link rel="modulepreload" href="js/motor.js?v=20261215d">
 </head>
 <body>
 
@@ -31,13 +31,27 @@
 
 <!-- Tijdens de rit -->
 <div id="hud" hidden>
+  <div id="lawineWaas" class="lawine-waas" aria-hidden="true"></div>
   <div class="hud-links">
     <div class="hud-score"><span id="hScore">0</span><small>punten</small></div>
     <div class="hud-combo" id="hCombo" hidden>combo ×<span id="hComboN">2</span></div>
+    <div class="hud-klas" id="hKlas" hidden><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M5 21V3.5M5 4h12.5l-2.6 3.8 2.6 3.7H5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="vh">Klassenrit, jouw plek:</span><b id="hKlasPlek">–</b><span class="vh">Klassenrit, tijd over:</span><span id="hKlasTijd">5:00</span></div>
   </div>
   <div class="hud-midden">
-    <div class="energie" role="progressbar" aria-label="Energie" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100" id="hEnergie"><i id="hEnergieBalk"></i></div>
-    <small><span class="smal-weg">energie · </span><span id="hHut">berghut</span></small>
+    <div class="tijd" id="hTijdDoos" role="timer" aria-label="Tijd over">
+      <svg class="tijd-icoon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="13.5" r="7.6" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M12 13.5V9.2M9.6 2.8h4.8M12 3v2.6M18.2 6.4l1.5-1.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+      <span id="hTijd">1:30</span>
+    </div>
+    <div class="tijd lawine-hud" id="hLawineDoos" hidden>
+      <svg class="tijd-icoon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M2.5 19.5c1.6-4.6 3.6-7.4 6.4-8.6.4-2.6 2.2-4.4 4.6-4.4 2 0 3.5 1.2 4.1 2.9 2.3.4 3.9 2.3 3.9 4.6 0 .5-.1 1-.2 1.4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M2 21.5h20" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+      <span class="vh">Afstand tot de lawine:</span><span id="hLawine">175 m</span>
+      <span class="lw-balk" aria-hidden="true"><i id="hLawineBalk"></i></span>
+    </div>
+    <div class="tijd slalom-hud" id="hSlalomDoos" hidden>
+      <svg class="tijd-icoon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 21.5V3" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/><path d="M6 3.6h11.2l-2.6 3.9 2.6 3.9H6" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round"/></svg>
+      <span class="vh">Poorten gehaald:</span><span id="hSlalomN">0</span><span class="sl-van" aria-hidden="true">/</span><span class="vh">van</span><span id="hSlalomT" class="sl-van">16</span>
+    </div>
+    <span id="hTijdPlus" class="tijd-plus" aria-hidden="true"></span>
   </div>
   <div class="hud-rechts">
     <div class="hud-munt"><span class="munt-icoon" aria-hidden="true"></span><span id="hMunt">0</span></div>
@@ -46,6 +60,12 @@
     <button type="button" class="rond" id="bPauze" aria-label="Pauze">
       <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="5" y="4" width="5" height="16" rx="1.5" fill="currentColor"/><rect x="14" y="4" width="5" height="16" rx="1.5" fill="currentColor"/></svg>
     </button>
+  </div>
+  <div id="poortKaart" class="poort-kaart" aria-live="polite" hidden>
+    <p class="pk-kop" id="pkKop">Goed of fout?</p>
+    <p class="pk-vraag" id="pkVraag"></p>
+    <p class="pk-antw"><span class="pk-pijl" aria-hidden="true">→</span><span id="pkAntw"></span></p>
+    <p class="pk-hint" id="pkHint">Rijd door de poort <b class="pk-goed">✓ Goed</b> of <b class="pk-fout">✗ Fout</b></p>
   </div>
   <div id="trick" aria-hidden="true"></div>
   <div id="tip" role="status"></div>
@@ -58,22 +78,22 @@
   <div id="railTik" aria-hidden="true">Tik om eraf te springen</div>
 
   <div class="knoppen links">
-    <button type="button" class="knop boost" id="kBoost" aria-label="Boost: extra vaart"><span class="boost-balk" aria-hidden="true"><i id="hBoost"></i></span>Boost<kbd class="toets">shift</kbd></button>
-    <button type="button" class="knop draai" id="kLinks" aria-label="Naar links sturen. In de lucht: naar links draaien">
+    <button type="button" class="knop boost" id="kBoost" aria-label="Boost shift: extra vaart"><span class="boost-balk" aria-hidden="true"><i id="hBoost"></i></span>Boost <kbd class="toets" aria-hidden="true">shift</kbd></button>
+    <button type="button" class="knop draai" id="kLinks" aria-label="Links: sturen, in de lucht draaien">
       <svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      <span>Links</span><kbd class="toets">←</kbd>
+      <span>Links</span> <kbd class="toets" aria-hidden="true">←</kbd>
     </button>
-    <button type="button" class="knop draai" id="kRechts" aria-label="Naar rechts sturen. In de lucht: naar rechts draaien">
+    <button type="button" class="knop draai" id="kRechts" aria-label="Rechts: sturen, in de lucht draaien">
       <svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      <span>Rechts</span><kbd class="toets">→</kbd>
+      <span>Rechts</span> <kbd class="toets" aria-hidden="true">→</kbd>
     </button>
   </div>
   <div class="knoppen rechts">
-    <button type="button" class="knop grab" id="kIndy" aria-label="Grab: Indy">Indy<kbd class="toets">Z</kbd></button>
-    <button type="button" class="knop grab" id="kMethod" aria-label="Grab: Method">Method<kbd class="toets">X</kbd></button>
-    <button type="button" class="knop grab hoog" id="kFlip" aria-label="Backflip">Flip<kbd class="toets">↓</kbd></button>
+    <button type="button" class="knop grab" id="kIndy" aria-label="Indy Z: board vastpakken">Indy <kbd class="toets" aria-hidden="true">Z</kbd></button>
+    <button type="button" class="knop grab" id="kMethod" aria-label="Method X: board vastpakken">Method <kbd class="toets" aria-hidden="true">X</kbd></button>
+    <button type="button" class="knop grab hoog" id="kFlip" aria-label="Flip: backflip">Flip <kbd class="toets" aria-hidden="true">↓</kbd></button>
     <div class="veeg-hint" aria-hidden="true"><b>Veeg</b><span><i>↑</i>spring · flip</span><span><i>↗</i>cork</span><span><i>←→</i>360</span><span><i>↓</i>grab</span></div>
-    <button type="button" class="knop spring" id="kSpring" aria-label="Springen">Spring<kbd class="toets">spatie</kbd></button>
+    <button type="button" class="knop spring" id="kSpring">Spring <kbd class="toets" aria-hidden="true">spatie</kbd></button>
   </div>
 </div>
 
@@ -83,13 +103,45 @@
     <a class="terug" href="../../index.html" data-terug data-terug-tx="← Terug naar de les">← Terug naar de lessite</a>
     <p class="boven">Snowboardgame <span class="nieuw-label">3D</span></p>
     <h1>Poederrit</h1>
-    <p class="intro">Rijd een echte berg af. Doe tricks. Na elke minuut krijg je een paar vragen.</p>
+    <p class="intro">Rijd een echte berg af. Doe tricks. Kies onderweg de poort Goed of Fout.</p>
     <h2 class="klein">Kies je stof</h2>
     <div id="stofLijst" class="stoflijst"></div>
     <p id="stofFout" class="melding" hidden></p>
+    <button type="button" class="klas-knop" id="bKlas">
+      <svg viewBox="0 0 32 32" width="34" height="34" aria-hidden="true"><path d="M7 28V5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><path d="M7 5.5h17l-3.6 5.2L24 16H7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/><path d="M11.5 5.5v10.4M16 5.5v10.4M20.5 5.5v10.4" stroke="currentColor" stroke-width="1.4" opacity=".55"/></svg>
+      <span><b>Klassenrit</b><small>Rij tegelijk met je klas. Je docent geeft je de code.</small></span>
+    </button>
     <p class="oud"><a href="../index.html">Gaat het haperen? Speel de gewone versie</a></p>
   </div>
 </main>
+
+<!-- Klassenrit: meedoen met de code van het bord -->
+<main id="schermKlas" class="scherm" hidden>
+  <div class="paneel smal">
+    <button type="button" class="terug" id="bKlasTerug">← Terug</button>
+    <p class="boven">Klassenrit</p>
+    <h1 id="kKop" tabindex="-1">Doe mee met de klassenrit</h1>
+    <form id="klasForm" class="klas-form" novalidate>
+      <label class="veld"><span>Code van het bord</span>
+        <input id="kCode" class="code-veld" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" maxlength="4" enterkeyhint="next" aria-describedby="kMelding"></label>
+      <label class="veld"><span>Je bijnaam</span>
+        <input id="kNaam" autocomplete="nickname" autocorrect="off" spellcheck="false" maxlength="16" enterkeyhint="go" aria-describedby="kMelding"></label>
+      <button type="submit" class="groot" id="bKlasMee">Doe mee</button>
+      <p class="melding" id="kMelding" role="alert" hidden></p>
+    </form>
+    <div id="kWacht" class="klas-wacht" hidden>
+      <p class="wacht-naam">Je rijdt mee als <b id="kWachtNaam"></b></p>
+      <p class="wacht-status" id="kWachtStatus" role="status">Wacht tot de docent start…</p>
+      <dl class="wacht-info">
+        <div><dt>Vragen over</dt><dd id="kWachtSet"></dd></div>
+        <div><dt>Rit</dt><dd id="kWachtRit"></dd></div>
+        <div><dt>Duur</dt><dd id="kWachtTijd"></dd></div>
+      </dl>
+      <button type="button" class="tweede" id="bKlasUit">Stop met de klassenrit</button>
+    </div>
+  </div>
+</main>
+<div id="klasAftel" class="klas-aftel" hidden aria-live="assertive"><span id="kAftelTal">5</span><small>Klaar voor de start</small></div>
 
 <!-- Stap 2: klaar voor de start -->
 <main id="schermStart" class="scherm" hidden>
@@ -106,7 +158,19 @@
     <fieldset class="chips" id="sHoofdstukken">
       <legend>Vragen over</legend>
     </fieldset>
+    <fieldset class="ritkeuze" id="sModi">
+      <legend>Kies je rit</legend>
+      <label class="rit"><input type="radio" name="modus" value="vrij"><span class="rit-kaart"><svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><circle cx="16" cy="17.5" r="10" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M16 17.5V12M12.8 4h6.4M16 4.3v3.2M24.2 8.7l2-2" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg><b>Vrije rit</b></span></label>
+      <label class="rit"><input type="radio" name="modus" value="lawine"><span class="rit-kaart"><svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><path d="M3 26c2.2-6.2 5-9.9 8.7-11.5.6-3.6 3-6 6.3-6 2.7 0 4.8 1.6 5.6 3.9 3.1.6 5.4 3.2 5.4 6.3 0 .7-.1 1.4-.3 2" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M2.5 28.5h27" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg><b>Lawine</b></span></label>
+      <label class="rit"><input type="radio" name="modus" value="slalom"><span class="rit-kaart"><svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><path d="M6 18.5V3M26 29V13.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><path d="M6 3.9h8.8l-2.3 3.4 2.3 3.4H6M26 14.4h-8.8l2.3 3.4-2.3 3.4H26" fill="currentColor" fill-opacity=".22" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/></svg><b>Slalom</b></span></label>
+      <p class="rit-uitleg" id="sRitUitleg" aria-live="polite"></p>
+    </fieldset>
     <button type="button" class="groot" id="bStart">Start de rit<kbd class="toets licht">Enter</kbd></button>
+    <button type="button" class="winkel-knop" id="bWinkel">
+      <span class="wk-icoon" aria-hidden="true"><svg viewBox="0 0 32 32" width="30" height="30"><path d="M6.5 11.5h19l-1.6 15.2a2 2 0 0 1-2 1.8H10.1a2 2 0 0 1-2-1.8z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M11.5 14V9.5a4.5 4.5 0 0 1 9 0V14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></span>
+      <span class="wk-tekst"><b>Winkel</b><small>Een nieuwe jas, helm, bril of board</small></span>
+      <span class="wk-munten"><span class="munt-icoon" aria-hidden="true"></span><b id="sMunten">0</b><span class="vh"> munten</span></span>
+    </button>
     <div class="tabs" role="tablist" aria-label="Meer">
       <button type="button" role="tab" id="tabOpdr" aria-controls="pOpdr" aria-selected="true">Opdrachten</button>
       <button type="button" role="tab" id="tabUitleg" aria-controls="pUitleg" aria-selected="false">Zo speel je</button>
@@ -118,18 +182,22 @@
     </div>
     <div id="pUitleg" role="tabpanel" aria-labelledby="tabUitleg" hidden>
       <ul class="uitleg">
-        <li><b>iPad</b>: houd je vinger links of rechts van je snowboarder om te sturen, ook in de lucht. <b>Veeg</b> omhoog om te springen. In de lucht verschijnen pijlen: veeg omhoog voor een backflip, schuin omhoog voor een cork, opzij voor een 360 en omlaag voor een grab (nog eens omlaag: Method, daarna Raket). Veeg vaker voor een dubbele trick. Op een rail of de liftkabel: tik om eraf te springen.</li>
-        <li><b>Links</b> en <b>Rechts</b>: carven. Houd vast voor een scherpe bocht. Dwars remt. De berg is open: ga ook eens naar links of rechts, het bos in.</li>
-        <li><b>Spring</b> bij een schans. Houd vast: dan zweef je langer.</li>
-        <li>In de lucht: <b>Links</b> of <b>Rechts</b> is draaien en bijsturen, <b>Flip</b> is een backflip. Samen is een cork.</li>
-        <li><b>Indy</b> en <b>Method</b> in de lucht: je pakt je board vast. Lang vasthouden is een tweak.</li>
-        <li>Land op een rail, box of de kabel van de skilift en glij. Rijd je recht op een box af, dan spring je er vanzelf op. <b>Links/Rechts</b> wisselt, <b>Indy</b> en <b>Method</b> zijn nose en tail press.</li>
-        <li><b>Flip</b> op de grond: butter. Je combo blijft dan staan.</li>
-        <li>Land je na een 180, dan rijd je <b>switch</b> (andersom). Tricks tellen dan extra.</li>
-        <li>Je <b>energie</b> loopt leeg. Munten, de berghut en goede antwoorden vullen haar bij. Bomen en rotsen raken kost energie.</li>
+        <li><b>Sturen</b>: op de iPad houd je je vinger links of rechts van je snowboarder. Op de laptop: de pijltjes. Dat werkt ook in de lucht.</li>
+        <li><b>Springen</b>: veeg omhoog, of druk op de spatiebalk. Bij een schans vlieg je hoog.</li>
+        <li><b>Vragen</b>: bovenin staat een vraag met een antwoord. Klopt het? Rijd door de groene poort <b>Goed</b>. Klopt het niet? Rijd door de rode poort <b>Fout</b>. Een fout komt later terug.</li>
+        <li><b>Tijd</b>: je tijd loopt af. Een goed antwoord geeft <span data-inst="tijdPerGoed">10</span> seconden. Een klokje geeft <span data-inst="tijdPerKlok">5</span> seconden. Vallen kost tijd.</li>
+        <li><b>Munten</b>: pak de munten. Elk goed antwoord geeft er ook <span data-inst="muntenPerGoed">5</span>. Koop er spullen voor in de winkel.</li>
+        <li><b>Slalom</b>: eerst <span data-inst="slalomVragen">6</span> vragen. Elk goed antwoord geeft <span data-inst="slalomPerGoed">6</span> seconden. Rijd dan door de poorten naar de finish.</li>
+        <li><b>Lawine</b>: hij komt achter je aan. Goed antwoord: hij valt terug. Fout: hij komt dichterbij.</li>
+        <li><b>Tricks</b>: elke trick geeft punten. Kijk bij Tricks hoe je ze doet.</li>
       </ul>
     </div>
     <div id="pTricks" role="tabpanel" aria-labelledby="tabTricks" hidden>
+      <ul class="uitleg trick-bediening">
+        <li><b>iPad</b>: veeg in de lucht. Omhoog: backflip. Schuin omhoog: cork. Opzij: 360. Omlaag: grab.</li>
+        <li><b>Laptop</b>: in de lucht draai je met de pijltjes. ↓ is een flip. Z en X: je pakt je board vast.</li>
+        <li><b>Rails</b>: land op een rail, box of de kabel van de skilift en glij. Tik of spring om eraf te gaan.</li>
+      </ul>
       <ul class="tricks">
         <li><b>180 tot 1080</b><span>Draaien in de lucht</span><i>200+</i></li>
         <li><b>Backflip</b><span>Flip in de lucht</span><i>500</i></li>
@@ -149,7 +217,7 @@
     <div class="schakels">
       <label class="schakel"><input type="checkbox" id="sMuziek"> Muziek</label>
       <label class="schakel"><input type="checkbox" id="sGeluid"> Geluidjes</label>
-      <label class="schakel"><input type="checkbox" id="sVragen"> Vragen na elke minuut</label>
+      <label class="schakel"><input type="checkbox" id="sVragen"> Vragen onderweg</label>
     </div>
     <p class="oud"><a href="../index.html" id="oudStart">Gaat het haperen? Speel de gewone versie</a></p>
   </div>
@@ -169,6 +237,49 @@
   </div>
 </div>
 
+<!-- Winkel: munten omruilen voor uitrusting, de mooiste spullen alleen met kennis -->
+<main id="schermWinkel" class="scherm" hidden>
+  <div class="paneel winkel-paneel">
+    <div class="winkel-boven">
+      <button type="button" class="terug" id="bWinkelTerug">← Terug</button>
+      <p class="beurs"><span class="munt-icoon" aria-hidden="true"></span><b id="wMunten">0</b><span class="vh"> munten</span></p>
+    </div>
+    <p class="boven">Winkel</p>
+    <h1 id="wKop" tabindex="-1">Kies je uitrusting</h1>
+    <div class="winkel-tabs" role="tablist" aria-label="Soort spullen">
+      <button type="button" role="tab" id="wtJas" data-soort="jas" aria-controls="wLijst" aria-selected="true">Jas</button>
+      <button type="button" role="tab" id="wtHelm" data-soort="helm" aria-controls="wLijst" aria-selected="false" tabindex="-1">Helm</button>
+      <button type="button" role="tab" id="wtBril" data-soort="bril" aria-controls="wLijst" aria-selected="false" tabindex="-1">Bril</button>
+      <button type="button" role="tab" id="wtBoard" data-soort="board" aria-controls="wLijst" aria-selected="false" tabindex="-1">Board</button>
+    </div>
+    <div id="wLijst" class="winkel-lijst" role="tabpanel" aria-labelledby="wtJas"></div>
+    <div class="winkel-actie">
+      <p id="wKeuze" class="wa-tekst" aria-live="polite"></p>
+      <button type="button" class="groot klein" id="wActie">Zet aan</button>
+    </div>
+    <section class="kennis" aria-labelledby="wKennisKop">
+      <h2 class="klein" id="wKennisKop">Kennisbeloning</h2>
+      <p class="kennis-uitleg">Spullen met een slot koop je niet. Je krijgt ze als je hoofdstukken beheerst. Een hoofdstuk beheers je als 8 van de 10 vragen goed zijn. <span id="wBeheerst"></span></p>
+      <ul id="wKennis" class="kennis-lijst"></ul>
+    </section>
+  </div>
+</main>
+
+<!-- Slalom: zoveel tijd heb je verdiend met de vragen -->
+<div id="schermSlalom" class="scherm laag" role="dialog" aria-modal="true" aria-labelledby="slGoed" hidden>
+  <div class="paneel smal midden">
+    <p class="boven">Slalom</p>
+    <h2 id="slGoed" tabindex="-1">0 van de 6 goed</h2>
+    <div class="sl-tijd">
+      <svg viewBox="0 0 24 24" width="34" height="34" aria-hidden="true"><circle cx="12" cy="13.5" r="7.6" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M12 13.5V9.2M9.6 2.8h4.8M12 3v2.6M18.2 6.4l1.5-1.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+      <b id="slTijd">24</b><span>seconden voor de slalom</span>
+    </div>
+    <p class="sl-som" id="slSom"></p>
+    <p class="intro" id="slUitleg"></p>
+    <button type="button" class="groot" id="bSlalomStart">Start de slalom<kbd class="toets licht">Enter</kbd></button>
+  </div>
+</div>
+
 <!-- Pauze -->
 <div id="schermPauze" class="scherm laag" role="dialog" aria-modal="true" aria-labelledby="pKop" hidden>
   <div class="paneel smal midden">
@@ -185,14 +296,39 @@
     <p class="boven" id="eBoven">Rit klaar</p>
     <h1 id="eScore" tabindex="-1">0</h1>
     <p class="intro" id="eRecord"></p>
+    <div class="klas-eind" id="eKlas" hidden>
+      <p class="ke-kop" id="eKlasKop">Klassenrit</p>
+      <p class="ke-tekst" id="eKlasTekst"></p>
+      <p class="ke-totaal" id="eKlasTotaal"></p>
+      <p class="ke-volgende" id="eKlasVolgende" role="status"></p>
+      <button type="button" class="groot" id="bKlasNu">Rij meteen</button>
+      <button type="button" class="groot" id="bKlasWacht">Terug naar de klassenrit</button>
+      <button type="button" class="tweede" id="bKlasUit2">Stop met de klassenrit</button>
+    </div>
     <div class="cijfers">
-      <div><b id="eAfstand">0</b><span>meter</span></div>
+      <div><b id="eAfstand">0</b><span id="eAfstandLabel">meter</span></div>
       <div><b id="eVragen">0</b><span>vragen goed</span></div>
-      <div><b id="eSprong">0</b><span>beste sprong</span></div>
+      <div><b id="eSprong">0</b><span id="eSprongLabel">beste sprong</span></div>
+    </div>
+    <div class="eind-kennis" id="eKennis" role="status" hidden>
+      <svg viewBox="0 0 32 32" width="34" height="34" aria-hidden="true"><path d="M16 3.5l3.6 7.4 8.1 1.2-5.9 5.7 1.4 8.1L16 22.1l-7.2 3.8 1.4-8.1-5.9-5.7 8.1-1.2z" fill="currentColor"/></svg>
+      <p id="eKennisTekst"></p>
     </div>
     <ul id="eOpdr" class="opdr"></ul>
+    <div class="eind-munten">
+      <p id="eMunten"></p>
+      <button type="button" class="tekstknop" id="bNaarWinkel">Naar de winkel</button>
+    </div>
     <button type="button" class="groot" id="bOpnieuw">Nog een rit<kbd class="toets licht">Enter</kbd></button>
     <button type="button" class="tweede" id="bNaarStart">Terug naar de start</button>
+    <button type="button" class="tweede" id="bCode" aria-expanded="false" aria-controls="codeDoos">Mijn voortgangscode</button>
+    <div id="codeDoos" class="codedoos" hidden>
+      <p>Lever deze code in bij je docent. Er staat geen naam in: alleen hoe lang je vandaag reed en hoeveel vragen goed waren.</p>
+      <label for="codeTekst" class="vh">Jouw voortgangscode</label>
+      <textarea id="codeTekst" rows="2" readonly></textarea>
+      <button type="button" class="groot klein" id="bKopieer">Kopieer de code</button>
+      <p id="codeMelding" class="codemelding" role="status"></p>
+    </div>
     <div id="eFoutBlok" hidden>
       <h2 class="klein">Nog even oefenen</h2>
       <ul id="eFout" class="foutlijst"></ul>
@@ -202,7 +338,7 @@
 
 <noscript><p style="padding:24px;font-family:sans-serif">Dit spel heeft JavaScript nodig.</p></noscript>
 <script src="../vragen/sets.js?v=20261215a"></script>
-<script type="module" src="js/spel.js?v=20261215a"></script>
+<script type="module" src="js/spel.js?v=20261215d"></script>
 <script nomodule>document.getElementById('laden').querySelector('h2').textContent='Deze versie werkt niet in deze browser';document.getElementById('oudLink').hidden=false;</script>
 <script src="../../terug.js"></script>
 </body>
