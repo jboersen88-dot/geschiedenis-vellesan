@@ -1,3 +1,8 @@
+## 2026-12-16 · 2 mavo H4: eigen AI-foto's
+
+- **2 mavo H4** heeft nu eigen AI-foto's uit Gemini in `economie/img/foto/j2h4/`: maken (meubelmaker), factoren (brouwerij), investeren (nieuwe oven), kolom (zagerij), kringloop (recycling), milieu, ondernemer (fietsenmaker), productiviteit (kaaslijn) en winst (vol terras). `foto:1` in RIJK, nieuwe alt-tekst, hero in oefen- en toetspagina.
+- **Getest**: elk beeld dat het hoofdstuk, oefen.html en toets.html gebruiken bestaat; beelden zelf bekeken.
+
 ## 2026-12-16 · 2 mavo H3: eigen AI-foto's
 
 - **2 mavo H3** heeft nu eigen AI-foto's uit Gemini in `economie/img/foto/j2h3/`: werk (krantenwijk), contract, loon, ontslag, robot, sectoren (kas in het Westland), uitkering, veilig (steiger) en verdeling (villa naast flats). `foto:1` in RIJK, nieuwe alt-tekst, hero in oefen- en toetspagina.
