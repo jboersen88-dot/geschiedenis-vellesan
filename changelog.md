@@ -1,3 +1,8 @@
+## 2026-12-16 · 3 mavo H1: eigen AI-foto's
+
+- **3 mavo H1** heeft nu eigen AI-foto's uit Gemini in `economie/img/foto/j3h1/`: welvaart (woonstraat), wensen (etalage), vlogger, reclamebord (stationsscherm), begroting (tiener met budget), spaarvarken, munten, prijzen (supermarkt) en eten (gezinsdiner), in plaats van de Unsplash-foto's met Amerikaanse belastingformulieren; ook 3 mavo H8 hulp vervangen door lokale technici bij een waterpomp. `foto:1` in RIJK, nieuwe alt-tekst, hero in oefen- en toetspagina.
+- **Getest**: elk beeld dat het hoofdstuk, oefen.html en toets.html gebruiken bestaat; beelden zelf bekeken.
+
 ## 2026-12-16 · 2 mavo H6: eigen AI-foto's
 
 - **2 mavo H6** heeft nu eigen AI-foto's uit Gemini in `economie/img/foto/j2h6/`: bestuur (gemeenteraad), lagen (polder met provinciale weg en dorp), gemeente (bibliotheek), zekerheid (thuiszorg), belasting (aangifte), btw (kassa), begroting (ministerie), saldo (weegschaal) en sectoren (basisschool). `foto:1` in RIJK, nieuwe alt-tekst, hero in oefen- en toetspagina.
