@@ -1,3 +1,8 @@
+## 2026-12-16 · 3 mavo H5: eigen AI-foto's
+
+- **3 mavo H5** heeft nu eigen AI-foto's uit Gemini in `economie/img/foto/j3h5/`: werk (scholier met bijbaan in de supermarkt), loon (loonstrook met "Brutoloon" en "Nettoloon"), cao, bedrijf, sectoren, markt (banenbeurs), flex, uwv (zonder logo) en robot. `foto:1` in RIJK, nieuwe alt-tekst, hero in oefen- en toetspagina.
+- **Getest**: alle beelden laden op de hoofdstukpagina, een paragraafpagina en oefen.html; opschriften op de loonstrook uitvergroot nagekeken.
+
 ## 2026-12-15 · 2 mavo H5 en H6: vragenbank, toets op maat en oefentoetsen van 1, 2 en 3 sterren
 
 - **2 mavo H5** `economie/j2h5/vragenbank.json` (104 vragen, 8 onderwerpen die met "m" beginnen), bron `economie/j2h5/bron/vragen.py`: vraag en aanbod, invloed en de vier P's, groothandel en webwinkel, brutowinstopslag, btw, consumentenprijs en terugrekenen, omzet, bruto- en nettowinst. Sterrentoetsen van 19, 32 en 36 punten.
