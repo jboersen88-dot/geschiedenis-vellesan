@@ -123,10 +123,10 @@ var RIJK={"jaar-4/hoofdstuk-0-rekenvaardigheden":{map:"j4h0",soort:"reken",kop:[
   intro:"Waarom is het ene land rijk en het andere arm, en wat kun je daaraan doen? Vier paragrafen over welvaart, ontwikkelingslanden, hulp en eerlijke handel.",
   par:"Vier paragrafen over arm en rijk in de wereld.",beeld:"Beelden: gemaakt voor deze site",reken:"Inkomen per hoofd, inkomensverdeling, de norm van 0,7% en de fairtradeprijs.",games:"Een snelle quiz, Swipe & Scoor en begrippen-memory.",
   kleur:{"8.1":["var(--coral)","var(--berry)"],"8.2":["#7fd4c9","var(--teal)"],"8.3":["#f2c46b","var(--ochre)"],"8.4":["#b9d6cb","var(--green)"]}},
-  "jaar-3/mavo/hoofdstuk-7-de-overheid-voor-ons-allemaal":{map:"j3h7",kop:["De overheid voor ons ","allemaal"],hero:"bestuur-h",kaart:{"7.1":"overheid-k","7.2":"zekerheid-k","7.3":"sectoren-k","7.4":"begroting-k"},
-  alt:"Illustratie van een overheidsgebouw met zuilen en een vlag",
+  "jaar-3/mavo/hoofdstuk-7-de-overheid-voor-ons-allemaal":{map:"j3h7",foto:1,kop:["De overheid voor ons ","allemaal"],hero:"bestuur-h",kaart:{"7.1":"overheid-k","7.2":"zekerheid-k","7.3":"sectoren-k","7.4":"begroting-k"},
+  alt:"AI-illustratie: de regeringsgebouwen in Den Haag aan de vijver, met fietsers op de voorgrond",
   intro:"Wie bestuurt ons land, wie krijgt een uitkering en hoe komt het Rijk aan zijn geld? Vier paragrafen over de overheid.",
-  par:"Vier paragrafen over de overheid.",beeld:"Beelden: gemaakt voor deze site",reken:"Procenten, WW-uitkering, belasting in een prijs en het begrotingssaldo.",games:"Een snelle quiz, Swipe & Scoor en begrippen-memory.",
+  par:"Vier paragrafen over de overheid.",beeld:"Beelden: AI-illustraties, gemaakt voor deze site",reken:"Procenten, WW-uitkering, belasting in een prijs en het begrotingssaldo.",games:"Een snelle quiz, Swipe & Scoor en begrippen-memory.",
   kleur:{"7.1":["var(--coral)","var(--berry)"],"7.2":["#7fd4c9","var(--teal)"],"7.3":["#f2c46b","var(--ochre)"],"7.4":["#b9d6cb","var(--green)"]}},
   /* jaar 3 mavo in de nieuwe opzet (18 nov 2026) */
   "jaar-3/mavo/hoofdstuk-3-de-bank-en-jouw-geld":{map:"j3h3",foto:1,kop:["De bank en jouw ","geld"],hero:"bank-h",kaart:{"3.1":"betalen-k","3.2":"sparen-k","3.3":"lenen-k","3.4":"beleggen-k"},

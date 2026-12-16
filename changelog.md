@@ -1,3 +1,7 @@
+## 2026-12-16 · 3 mavo H7: eigen AI-foto's
+
+- **3 mavo H7** heeft nu eigen AI-foto's uit Gemini in `economie/img/foto/j3h7/`: bestuur (Den Haag), overheid (balie in het gemeentehuis), gemeente, zekerheid (AOW-brief), uitkering, sectoren (politie, brandweer, zorg), sturen (subsidie zonnepanelen), tanken (accijns) en begroting. `foto:1` in RIJK, nieuwe alt-tekst, hero in oefen- en toetspagina.
+- **Getest**: elk beeld dat het hoofdstuk, oefen.html en toets.html gebruiken bestaat; beelden zelf bekeken.
 ## 2026-12-16 · Klassenrit: "1 speler doet mee"
 
 - **Bord** (`snowboard/nieuw/klas.html`, `js/bord.js`): bij één leerling stond er "1 speler doen mee". Nu "1 speler doet mee", en vanaf twee "spelers doen mee". Gevonden bij de controle op de echte server na het live zetten van PR 139.

@@ -200,6 +200,8 @@ body.ovz-open .tnav{display:none}
   .tkant{grid-column:1/-1;justify-content:space-between;flex-direction:row-reverse;margin-top:6px}.pk .go{flex:1;justify-content:center}.tcijfer{width:44px;height:44px;font-size:15px}
   .tpers.mijn{flex-direction:column;align-items:stretch}.tpers .go{justify-content:center}
   .tnav .btn{min-width:0;padding:10px 14px}.tovz-knop .btn{flex:1 1 100%}}
+.thero-img{background-image:url(../img/foto/j3h7/bestuur.webp)}
+@media(max-width:600px){.thero-img{background-image:url(../img/foto/j3h7/bestuur-s.webp)}}
 /* ---------- toets op maat uit de vragenbank (12 dec 2026) ---------- */
 .tbintro{margin:-6px 0 16px;max-width:60ch;color:var(--muted)}
 .tbank{margin-top:40px;padding:clamp(18px,3.6vw,30px);border-radius:26px;background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow)}
@@ -325,7 +327,7 @@ function home(){
       +'<span class="ttx">'+(isNu?'<span class="tnu">'+(bezig?"Ga hier verder":"Aan de beurt")+'</span>':'')+'<b>'+esc(nm)+'</b>'+(ster?'<span class="tster">'+ster+(ster>1?" sterren":" ster")+'</span>':"")+(niv?'<span class="tniv">'+niv+'</span>':"")
       +'<small>'+maxPts(k)+' punten · '+d.min+' minuten · '+nv+' vragen</small></span>'
       +'<span class="tkant">'+stand+'<span class="go">'+(a?(a.done?"Resultaat":"Verder"):"Start")+' <i aria-hidden="true">→</i></span></span></button>';});
-  app.innerHTML=h+'</div></section>'+bankKaart()+(mijn?'':persKaart(null))+maatKaart()+'<p class="tnoot">Je antwoorden blijven op dit apparaat bewaard. Foto: Unsplash.</p>';
+  app.innerHTML=h+'</div></section>'+bankKaart()+(mijn?'':persKaart(null))+maatKaart()+'<p class="tnoot">Je antwoorden blijven op dit apparaat bewaard. Beeld: AI-illustratie.</p>';
 }
 app.addEventListener("click",function(e){var c=e.target.closest(".tcta");if(c){open(c.dataset.k);window.scrollTo(0,0);}});
 function maatKaart(){return "";}
