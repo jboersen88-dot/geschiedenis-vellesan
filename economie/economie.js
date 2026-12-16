@@ -44,10 +44,10 @@ var RIJK={"jaar-4/hoofdstuk-0-rekenvaardigheden":{map:"j4h0",soort:"reken",kop:[
   par:"Drie paragrafen over geld.",beeld:"Beelden: gemaakt voor deze site",reken:"Geldhoeveelheid, procenten, indexcijfers, reëel inkomen en reële rente.",games:"Swipe & Scoor en begrippen-memory.",
   kaart:{"2.2":"kruiwagen"},/* cash-digitaal.jpg heeft tekst in beeld, die door de kaarttekst heen loopt */
   kleur:{"2.1":["var(--coral)","var(--berry)"],"2.2":["#7fd4c9","var(--teal)"],"2.3":["#f2c46b","var(--ochre)"]}},
-  "jaar-2/mavo/hoofdstuk-1":{map:"j2h1",kop:["Wat heb je ","nodig?"],hero:"markt",
-  alt:"Een overdekte markt met kraampjes vol groente en fruit, waar mensen boodschappen doen",
+  "jaar-2/mavo/hoofdstuk-1":{map:"j2h1",foto:1,kop:["Wat heb je ","nodig?"],hero:"markt",
+  alt:"AI-illustratie: een drukke Nederlandse weekmarkt met kramen vol groente en fruit",
   intro:"Keuzes maken, geld en betalen, behoeften en slim kopen: vier paragrafen over jou als consument.",
-  par:"Vier paragrafen over keuzes en geld.",beeld:"Foto's: Unsplash (gratis licentie)",reken:"Saldo, afronden, week naar maand, gemiddelde en procenten.",games:"Edu-Racer, Swipe & Scoor en begrippen-memory.",
+  par:"Vier paragrafen over keuzes en geld.",beeld:"Beelden: AI-illustraties, gemaakt voor deze site",reken:"Saldo, afronden, week naar maand, gemiddelde en procenten.",games:"Edu-Racer, Swipe & Scoor en begrippen-memory.",
   kleur:{"1.1":["var(--coral)","var(--berry)"],"1.2":["#7fd4c9","var(--teal)"],"1.3":["#b9d6cb","var(--green)"],"1.4":["#f2c46b","var(--ochre)"]}},
   "jaar-2/mavo/kopie-van-hoofdstuk-1":{map:"j2h1gl",kop:["Wat heb je ","nodig?"],versie:"GL-versie",van:"jaar-2/mavo/hoofdstuk-1",/* tweede versie: niet als eigen hoofdstuk op de jaarpagina, wel via een knop op het hoofdstuk */hero:"../j2h1/shoppen",
   alt:"Een meisje zoekt in een kledingwinkel tussen de jurken aan het rek",
