@@ -121,5 +121,38 @@ def bouw(name):
     print("%s/route.json: %d leerdoelen, %d vragen uit de bank en toetsen, %d generatoren; niet gebruikt uit de bank: %s" % (name, len(doelen), nq, sum(1 for d in doelen if d.get("gen")), rest))
 
 
-for n in (sys.argv[1:] or list(SPEC)):
-    bouw(n)
+# jaar 2 mavo H3 t/m H6 (16 dec 2026): geen lesapp-bank met indexen, dus de route komt uit de vragenbank (<map>/vragenbank.json).
+# Per onderwerp een leerdoel; 1 en 2 sterren: de meerkeuzevragen van dat niveau; 3 sterren: de uitlegvragen (open, met antwoordmodel).
+# Rekenen zit niet in de route (die oefen je in de Rekentrainer); een onderwerp zonder meerkeuze- of uitlegvragen valt weg.
+VB = {"j2h3": "Aan het werk?", "j2h4": "Hoe maken we het?", "j2h5": "Is handel iets voor jou?", "j2h6": "Wat doet de overheid?"}
+
+
+def bouw_vb(name):
+    B = json.load(open(os.path.join(ECO, name, "vragenbank.json"), encoding="utf-8"))
+    doelen = []
+    for o in B["onderwerpen"]:
+        per = {}
+        for q in B["vragen"]:
+            if q["ond"] != o["id"]:
+                continue
+            if q["soort"] == "mc" and q["s"] in (1, 2):
+                opt = [q["o"][q["j"]]] + [x for i, x in enumerate(q["o"]) if i != q["j"]]  # route.js: o[0] is het goede antwoord
+                assert len(opt) == 4, q["id"]
+                per.setdefault(str(q["s"]), []).append(dict(t="mc", v=q["v"], o=opt, u=q["u"]))
+            elif q["soort"] == "uitleg":
+                for dl in q["delen"]:
+                    for f in dl["velden"]:
+                        if f["type"] == "open":
+                            item = dict(t="open", v=f.get("v") or dl["v"], model=f["model"], g=[dict(t=g["t"], p=g["p"]) for g in f.get("g", [])] or [dict(t=f["model"], p=f["p"])], p=f["p"])
+                            if q.get("tekst"):
+                                item["bron"] = q["tekst"]
+                            per.setdefault("3", []).append(item)
+        if per:
+            doelen.append(dict(id=o["id"], par=o["par"], t=o["t"], bank=per))
+    json.dump(dict(map=name, titel=VB[name], doelen=doelen), open(os.path.join(ECO, name, "route.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+    print("%s/route.json: %d leerdoelen, %d vragen" % (name, len(doelen), sum(len(v) for d in doelen for v in d["bank"].values())),
+          "| zonder 3 sterren:", [d["id"] for d in doelen if "3" not in d["bank"]], "| zonder 1 ster:", [d["id"] for d in doelen if "1" not in d["bank"]])
+
+
+for n in (sys.argv[1:] or list(SPEC) + list(VB)):
+    bouw_vb(n) if n in VB else bouw(n)
