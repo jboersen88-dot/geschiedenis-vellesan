@@ -14,6 +14,21 @@
 - **Niet getest**: op een echte iPad in Safari (tikken op de kabel, de knoppen Goed en Fout, hoe snel het loopt), en met een echte klas.
 - **Docent controleren**: of 5 vragen na elke minuut goed voelt, of de bogen vaak genoeg komen (nu 20 seconden na de vorige), of 45 seconden lawine met een vraag per 10 seconden spannend genoeg is, en of de sprongen nu goed zijn.
 
+## 2026-12-16 · Jaar 2 mavo H3 t/m H6: Mijn route
+
+- **Wat**: de oefenomgevingen van H3, H4, H5 en H6 krijgen het tabblad Mijn route (zoals H1 en H2): een korte instaptoets en daarna vragen op jouw niveau per leerdoel, van één naar drie sterren.
+- **Bron**: de vragenbanken van die hoofdstukken (`<map>/vragenbank.json`). Per onderwerp een leerdoel; 1 en 2 sterren zijn de meerkeuzevragen van dat niveau, 3 sterren de uitlegvragen met antwoordmodel. Rekenen zit niet in de route (dat oefen je in de Rekentrainer); heeft een leerdoel geen vraag van 3 sterren, dan krijg je die van 2 sterren.
+- **Hoe**: `bouw_vb` in `economie/bouw-route.py`, daarna `bouw-oefen.py` voor j2h3 t/m j2h6. Geen nieuwe sleutels behalve wat route.js al per hoofdstuk gebruikt; geen links veranderd.
+- **Getest** (Chrome via Playwright, 375 en 820 px, licht en donker): de route laadt in alle vier, de instaptoets start, geen horizontaal scrollen, geen JS-fouten. vragencheck, linkcheck en a11ycheck op 0.
+
+## 2026-12-16 · Jaar 2 mavo: jaarpagina in de nieuwe opmaak, proefwerkweek met oefentoetsen rekenen, hoofdstuk 0 vernieuwd
+
+- **Wat**: jaar 2 mavo krijgt dezelfde jaarpagina als jaar 3 mavo: Leren, Oefenen en Toetsen. Onder Toetsen staat de proefwerkweek. De proefwerkweekpagina is nu een toetspagina (zoals het eindexamen van jaar 4): per hoofdstuk leren en oefenen, drie oefentoetsen rekenen (1, 2 en 3 sterren), een toets op maat over H1 t/m H6, de formulekaart en het papieren werk van de oude pagina (oefenstof, nakijkblad, PowerPoint, Socrative). Hoofdstuk 0 rekenvaardigheden heeft nu dezelfde opmaak als in jaar 3: keuzehulp, formulekaart, instructiefilms en oefenstof.
+- **Bron**: alleen wat op de oude pagina's stond (de formules, de films en de bestanden van de docent). De oefentoetsen rekenen kiest `economie/j2pw/bron/toetsen.py` uit de rekenvragen van de vragenbanken van H1 t/m H6 (12 onderwerpen per toets). Geen weging, duur of datum verzonnen: bij de toets staat alleen "Rekentoets" en "In de proefwerkweek".
+- **Hoe**: `pta:1` bij jaar 2 mavo; `jaarPta` kent nu ook een niveau waar de toets een proefwerk is (`lab` in `SE`, dan "Toetsen" in plaats van "Schoolexamens"); `ptaFeiten` laat weg wat niet bekend is; de GL-versie van H1 staat niet dubbel bij Leren. Nieuw: `economie/j2h0/data.json`, `economie/j2pw/` en `CONFIG["j2pw"]` in `bouw-toets.py`. Een extra regel op een SE-pagina mag een eigen etiket hebben (vierde veld). Nieuwe sleutels: `eco-j2h0-v1`, `eco-j2pw-toets-v1`, `eco-maat-j2pw-v1`. Bestaande sleutels en links niet veranderd. Versie `?v=20261216a`.
+- **Getest** (Chrome via Playwright, 375 px licht en 820 px donker): jaarpagina, Leren, Oefenen, de proefwerkweek, hoofdstuk 0, de oefentoetsen (start) en de toets op maat (starttoets klaargezet); geen horizontaal scrollen, geen JS-fouten. vragencheck, linkcheck en a11ycheck op 0.
+- **Niet getest**: op een echte iPad. **Docent controleren**: klopt het dat de proefwerkweek alleen over rekenen gaat (zo heette de oude pagina)?
+
 ## 2026-12-16 · 2 mavo H1 GL-versie: AI-foto's
 
 - **2 mavo H1 GL-versie** gebruikt nu ook de AI-foto's (`foto:1`): hero `j2h1/shoppen`, paragraafbeelden uit `j3h1` en `j3h2`. Geen Unsplash-foto's meer in de economiehoofdstukken.
