@@ -1,3 +1,8 @@
+## 2026-12-16 · 2 mavo H5: eigen AI-foto's
+
+- **2 mavo H5** heeft nu eigen AI-foto's uit Gemini in `economie/img/foto/j2h5/`: markt (vrijmarkt op Koningsdag), vraag (rij voor een sneakerwinkel), prijs, bon, btw, marketing, nettowinst, omzet (bakker op zaterdag) en webwinkel. `foto:1` in RIJK, nieuwe alt-tekst, hero in oefen- en toetspagina.
+- **Getest**: elk beeld dat het hoofdstuk, oefen.html en toets.html gebruiken bestaat; beelden zelf bekeken.
+
 ## 2026-12-16 · 2 mavo H4: eigen AI-foto's
 
 - **2 mavo H4** heeft nu eigen AI-foto's uit Gemini in `economie/img/foto/j2h4/`: maken (meubelmaker), factoren (brouwerij), investeren (nieuwe oven), kolom (zagerij), kringloop (recycling), milieu, ondernemer (fietsenmaker), productiviteit (kaaslijn) en winst (vol terras). `foto:1` in RIJK, nieuwe alt-tekst, hero in oefen- en toetspagina.
