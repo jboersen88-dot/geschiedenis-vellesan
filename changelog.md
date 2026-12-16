@@ -1,3 +1,8 @@
+## 2026-12-16 · Klassenrit: "1 speler doet mee"
+
+- **Bord** (`snowboard/nieuw/klas.html`, `js/bord.js`): bij één leerling stond er "1 speler doen mee". Nu "1 speler doet mee", en vanaf twee "spelers doen mee". Gevonden bij de controle op de echte server na het live zetten van PR 139.
+- **Getest**: de echte klassenrit op de live site met de server `poederrit-klas` (kamer maken, meedoen met een bijnaam, rit starten en stoppen) werkt. De tekst zelf getest in Chromium via Playwright met 0, 1 en 2 nep-leerlingen.
+
 ## 2026-12-16 · Poederrit 3D: verbeteringen na de speeltest
 
 Joost (15 dec): "zet hier als alles af is een agent aan het werk die het spel gaat spelen en daar alle fouten uit haalt en inspiratie opdoet om het spel te verbeteren". Een speel-agent (Claude Sonnet) heeft de proefversie anderhalf uur gespeeld met automatische rijders: ruim 65 goed-of-fout-poorten, 11 slaloms, de lawine, de hele winkel, alle schermen op 375, 820, 1180 en 1280 px. Geen JS-fouten gevonden. Wat hij wel vond, is opgelost:

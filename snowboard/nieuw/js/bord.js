@@ -140,7 +140,7 @@ function tekenNamen() {
     li.classList.toggle('uit', !s.online);
   });
   const n = spelers.length;
-  $('aantal').textContent = n; $('aantalWoord').textContent = n === 1 ? 'speler' : 'spelers';
+  $('aantal').textContent = n; $('aantalWoord').textContent = n === 1 ? 'speler doet' : 'spelers doen';
   $('leeg').hidden = n > 0;
   $('bStart').disabled = n === 0;
   $('bStart').textContent = 'Start de rit (' + Math.round((kamer ? kamer.duur : 300) / 60) + ' min.)';
