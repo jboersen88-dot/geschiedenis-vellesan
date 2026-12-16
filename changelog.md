@@ -1,3 +1,8 @@
+## 2026-12-16 · 2 mavo H1 GL-versie: AI-foto's
+
+- **2 mavo H1 GL-versie** gebruikt nu ook de AI-foto's (`foto:1`): hero `j2h1/shoppen`, paragraafbeelden uit `j3h1` en `j3h2`. Geen Unsplash-foto's meer in de economiehoofdstukken.
+- **Getest**: pagina lokaal geladen, alle 4 kaartbeelden en de hero laden.
+
 ## 2026-12-16 · 2 mavo H1: eigen AI-foto's
 
 - **2 mavo H1** heeft nu eigen AI-foto's uit Gemini in `economie/img/foto/j2h1/`: markt (weekmarkt), keuzes (bal of schoenen), geld (portemonnee), pinnen, boodschappen, kopen (boekwinkel), reviews en shoppen, in plaats van Unsplash-foto's. `foto:1` in RIJK, nieuwe alt-tekst, hero in oefen- en toetspagina.
