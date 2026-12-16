@@ -1,3 +1,8 @@
+## 2026-12-16 · 3 mavo H6: eigen AI-foto's
+
+- **3 mavo H6** heeft nu eigen AI-foto's uit Gemini in `economie/img/foto/j3h6/`: productie (fietsfabriek), keten (melk van boer naar tankwagen), winst, markt, kosten, aandeel, machine, mvo en prijs. `foto:1` in RIJK, nieuwe alt-tekst, hero in oefen- en toetspagina.
+- **Getest**: elk beeld dat het hoofdstuk, oefen.html en toets.html gebruiken bestaat; beelden zelf bekeken.
+
 ## 2026-12-16 · Poederrit 3D: verbeteringen na de speeltest
 
 Joost (15 dec): "zet hier als alles af is een agent aan het werk die het spel gaat spelen en daar alle fouten uit haalt en inspiratie opdoet om het spel te verbeteren". Een speel-agent (Claude Sonnet) heeft de proefversie anderhalf uur gespeeld met automatische rijders: ruim 65 goed-of-fout-poorten, 11 slaloms, de lawine, de hele winkel, alle schermen op 375, 820, 1180 en 1280 px. Geen JS-fouten gevonden. Wat hij wel vond, is opgelost:
