@@ -15,6 +15,7 @@ Gemaakt op 12 december 2026 in de Gemini-omgeving van de docent (Nano Banana 3),
 - `j4h5`: overheid, begroting, belastingen, groei, sectoren, solidair, sturen, systemen, zekerheid, flexwerk, se-overheid-belasting (hero voor de SE over H5 en H6, gemaakt in Flow)
 - `j4h6`: belasting, aangifte, draagkracht, loonstrook, profijt, schijven, verdelen, vergrijzing, heffingskorting, box1, box3, belastbaar-inkomen
 - `j3h4` (15 dec 2026): verzekeren, polis, inboedel, opstal, auto, ladder, zorg, samen
+- `j3h5` (16 dec 2026): werk, loon, cao, bedrijf, sectoren, markt, flex, uwv, robot
 - `j3h3`: bank, betalen, saldo, sparen, rente, lenen, hypotheek, beleggen, valuta, toets
 - `j4h3` (15 dec 2026): winst, kosten, kostprijs, omzet, productie, markt, prijs, macht, toezicht
 - `j4h7` (15 dec 2026): handel, haven, quote, wereld, grens, europa, euro, globaal, verdrag
