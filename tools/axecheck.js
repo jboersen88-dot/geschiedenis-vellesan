@@ -27,6 +27,7 @@ const PAGINAS = [
   "economie/h.html?p=jaar-2/mavo/hoofdstuk-2",
   "economie/h.html?p=jaar-2/mavo/hoofdstuk-2&par=2.1",
   "economie/j2h2/oefen.html",
+  "economie/j4h6/abc.html",
   "economie/h.html?p=jaar-4/mavo/se-2",
   "snowboard/nieuw/klas.html",
 ];

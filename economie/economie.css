@@ -662,6 +662,14 @@ html:has(body.rijk){scroll-behavior:smooth}
 .rlabk.rkk button small{font-size:13px;font-weight:600;color:var(--rk-zacht)}
 .rlabk.rkk button[aria-pressed=true]{box-shadow:0 16px 30px -20px rgba(0,0,0,.55)}
 .rlabk.rkk button[aria-pressed=true] small{color:#3f5f55}
+.rk-abc{position:relative;display:block;margin:0 0 18px;padding:20px 56px 20px 22px;border-radius:22px;background:#f6f0e6;color:#201a14;text-decoration:none;box-shadow:0 10px 28px rgba(0,0,0,.18);transition:transform .2s var(--ease-out)}
+.rk-abc small{display:block;font-size:12px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:#b44147}
+.rk-abc h3{font-size:22px;color:#1f5f4e;margin:4px 0 6px}
+.rk-abc p{margin:0;max-width:60ch}
+.rk-abc .rk-abc-let{display:inline-block;margin-top:10px;font-size:14px;font-weight:600;background:#fbf0d6;color:#5c4100;border-radius:99px;padding:4px 12px}
+.rk-abc .arr{position:absolute;right:20px;top:50%;transform:translateY(-50%);font-size:22px;color:#b44147}
+.rk-abc:active{transform:scale(.99)}
+@media (hover:hover) and (pointer:fine){.rk-abc:hover{transform:translateY(-2px)}}
 .rkp>.rk-tx{margin:0 0 18px;max-width:62ch;font-size:17px;line-height:1.5;color:var(--green-fg)}
 .roef.lab.rk3{grid-template-columns:repeat(3,minmax(0,1fr))}
 /* de kleine tekst op de tegels iets lichter dan --green-mu: beter leesbaar, vooral op de lichte starttegels */
