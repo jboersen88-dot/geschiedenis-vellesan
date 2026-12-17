@@ -432,6 +432,7 @@ nav.tabs button span{display:flex!important;flex-direction:column;line-height:1.
   .otabs nav.tabs{gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:0 16px}.otabs nav.tabs::-webkit-scrollbar{display:none}.otabs nav.tabs button,.ostart .otabs nav.tabs button{flex:1 0 auto;justify-content:center;padding:8px 10px;font-size:14px;gap:6px;border-radius:14px}
   .otabs nav.tabs button .i{width:30px;height:30px;padding:6px;border-radius:9px}}
 @media (max-width:400px){.otabs nav.tabs button .i{display:none}}
+.gtile.gsneeuw{background:linear-gradient(135deg,#173f73,#1f5f4e);text-decoration:none}
 </style>
 </head>
 <body class="ostart">
@@ -960,6 +961,7 @@ stopSwipe();MEM=null;
 gWrap.innerHTML='<div class="gpick">'+
 '<button class="gtile" data-game="swipe"><span class="gico">👆</span><b>Swipe &amp; Scoor</b><span>Veeg elk kaartje naar de juiste kant. Hoe meer goed op rij, hoe meer punten!</span><em>Highscore: '+hs("swipe")+'</em></button>'+
 '<button class="gtile" data-game="memory"><span class="gico">🧠</span><b>Begrippen-memory</b><span>Zoek bij elk begrip de juiste uitleg. Lukt het in zo weinig mogelijk beurten?</span><em>Beste: '+(hs("memory")?hs("memory")+' beurten':'nog geen')+'</em></button>'+
+'<a class="gtile gsneeuw" href="../../snowboard/nieuw/index.html?set=e4se2&h=H7"><span class="gico" aria-hidden="true">🏂</span><b>Poederrit 3D</b><span>Snowboard over de berg. Na elke minuut 5 vragen over dit hoofdstuk, en onderweg de Super G en de lawine.</span><em>3D-game</em></a>'+
 '</div>';
 }
 gWrap.addEventListener("click",function(e){var t=e.target.closest("[data-game]");if(t){if(t.dataset.game==="swipe")startSwipe();else if(t.dataset.game==="racer")startRacer();else startMemory();}

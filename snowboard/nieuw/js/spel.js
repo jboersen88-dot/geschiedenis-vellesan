@@ -212,7 +212,7 @@ async function bouwWereld(voortgang) {
 
 // ---------------------------------------------------------------- spelstatus
 let staat = 'laden';            // laden, stof, klas, start, spel, pauze, winkel, eind
-let SET = null, HOOFDSTUK = '';
+let SET = null, HOOFDSTUK = '', H_LINK = adres.get('h') || '';
 let rij = null;                 // de vragen van deze rit (vragenrij.js)
 let R = {}, P = {}, ST = {}, spel = {};
 const toets = { vl: false, vr: false, l: false, r: false, spring: false, flip: false, indy: false, method: false, boost: false };
@@ -1922,6 +1922,9 @@ function laadSet(id, adresZetten, klaar) {
     if (!window.SNOW_SET || window.SNOW_SET.id !== id || !window.SNOW_SET.vragen.length) { s.onerror(); return; }
     SET = window.SNOW_SET; HOOFDSTUK = '';
     if (klaar) { klaar(true); return; }
+    // een link van een hoofdstuk op de site (?set=...&h=H5): meteen alleen de vragen van dat hoofdstuk
+    if (H_LINK && SET.vragen.some((v) => v.h === H_LINK)) HOOFDSTUK = H_LINK;
+    H_LINK = '';
     if (adresZetten) zetAdres(id);
     if (staat !== 'laden') startScherm(); else wachtendeSet = true;
   };

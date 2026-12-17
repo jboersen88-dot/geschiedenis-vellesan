@@ -27,5 +27,33 @@ window.SNOW_SETS = [
   "titel": "H2 Jij en je geld",
   "aantal": 116,
   "gecontroleerd": false
+ },
+ {
+  "id": "e2h3",
+  "vak": "Economie 2 mavo",
+  "titel": "H3 Aan het werk",
+  "aantal": 110,
+  "gecontroleerd": false
+ },
+ {
+  "id": "e3h3",
+  "vak": "Economie 3 mavo",
+  "titel": "SE 3.13: H3 De bank en jouw geld",
+  "aantal": 59,
+  "gecontroleerd": false
+ },
+ {
+  "id": "e4se2",
+  "vak": "Economie 4 mavo",
+  "titel": "SE H5, H6 en H7: overheid en belasting",
+  "aantal": 287,
+  "gecontroleerd": false
+ },
+ {
+  "id": "e3vh2",
+  "vak": "Economie 3 havo/vwo",
+  "titel": "H2 De rol van geld",
+  "aantal": 49,
+  "gecontroleerd": false
  }
 ];
