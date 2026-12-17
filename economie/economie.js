@@ -184,6 +184,8 @@ var SE={"jaar-4/se-h1-h2-h8":{nr:1,noem:"H1 en H2",nrKort:"H1-2",naam:"Hoofdstuk
        toets:"Een kant-en-klare oefentoets over het hele hoofdstuk. Je ziet daarna wat je nog moet oefenen.",
        maat:"Kies zelf de onderwerpen van hoofdstuk 5 en het niveau: 1, 2 of 3 sterren."},
       {soort:"Vooral rekenen",tx:"Oefen per onderdeel, van belastbaar inkomen tot geld terug of bijbetalen.",
+       /* abc: een losse oefentoets bovenaan het paneel [link, kop, tekst, kleine regel] (17 dec 2026: A, B en C over 6.1 t/m 6.3) */
+       abc:["j4h6/abc.html","Oefentoetsen 6.1 tot en met 6.3","Kies versie A (1 ster) of versie B (2 sterren). Haal je een 7 of hoger? Dan gaat versie C open: rekenen met de emmer.","Let op: alleen paragraaf 6.1, 6.2 en 6.3. Niet de rest van het SE."],
        toets:"Een kant-en-klare oefentoets over hoofdstuk 6, met klok. Per onderdeel oefen je met de toets op maat.",
        stappen:[{t:"Belastbaar inkomen",tx:"Loon, eigen woning en aftrekposten.",par:"6.1",mode:"belastbaar",ond:"belastbaar"},
          {t:"Box 1",tx:"Belasting berekenen met de schijven.",par:"6.2",mode:"box1",ond:"box1"},
@@ -891,7 +893,8 @@ function seKies(s,D){var k=s.kies,N=D.length,st=seKiesStand(k,D),aan=st.h==="sam
       if(R)R.push({t:x.t,k:kn.map(function(g){return [g[1],g[0]];})});var af=odGedaan()[x.t];
       return '<li'+(af?' class="af"':'')+'><b aria-hidden="true">'+(af?'✓':i+1)+'</b><div class="rk-o"><h4>'+esc(x.t)+(af?'<span class="rk-af">gedaan</span>':'')+'</h4><p>'+esc(x.tx)+'</p></div><div class="rk-k'+(kn.length>3?' vier':'')+'">'
         +kn.map(function(g,j){return '<a'+(g[3]?' class="doe"':'')+' href="'+esc(odLink(g[0],"od="+i+"."+j))+'" aria-label="'+esc((g[2]||g[1])+": "+x.t)+'">'+g[1]+'</a>';}).join("")+'</div></li>';},
-    hoofdstuk=function(d,i){var c=k.h[i]||{},tx=c.tx?'<p class="rk-tx">'+esc(c.tx)+'</p>':'';
+    hoofdstuk=function(d,i){var c=k.h[i]||{},tx=(c.tx?'<p class="rk-tx">'+esc(c.tx)+'</p>':'')
+        +(c.abc?'<a class="rk-abc" href="'+esc(c.abc[0])+'"><small>Oefentoets · A, B en C</small><h3>'+esc(c.abc[1])+'</h3><p>'+esc(c.abc[2])+'</p><span class="rk-abc-let">'+esc(c.abc[3])+'</span><span class="arr" aria-hidden="true">→</span></a>':'');
       if(c.stappen){var R=SECTX.r[i]=[];return tx+'<div class="rk-route" data-odr="'+i+'"><h3>De '+(TEL[c.stappen.length]||c.stappen.length)+' onderdelen</h3><p class="rk-uit">Tik op een knop. Je oefent dan alleen dat onderdeel, en met <b>‹ Oefenlab</b> kom je hier terug.</p><ol role="list">'+c.stappen.map(function(x,m){return stap(d,x,m,R);}).join("")+'</ol></div>'
         +'<details class="rk-meer"><summary><span>Meer oefenen bij hoofdstuk '+d.nr+'<small>'+(c.weg?'Je volgende stap, alle sommen, leg uit, games en de oefentoets.':'Begrippen, leg uit, quiz, games en de oefentoets.')+'</small></span><i aria-hidden="true"></i></summary><div class="roef lab">'+labTegels(d,false,c)+'</div></details>';}
       return tx+'<div class="roef lab rk3">'+seTeg(d.c.map+'/toets.html?van=se','','Test jezelf','Oefentoetsen hoofdstuk '+d.nr,esc(c.toets||'Kant-en-klare toetsen. Je ziet daarna wat je nog moet oefenen.'),'start')
