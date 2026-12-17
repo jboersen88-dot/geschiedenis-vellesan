@@ -1,3 +1,13 @@
+## 2026-12-17 · Poederrit 3D bij vier hoofdstukken, met vragen over die stof
+
+- **Wat**: Poederrit 3D staat nu als game bij 2 mavo H3, 3 mavo SE 3.13 (H3), 4 mavo SE 2 (H5, H6 en H7 uit 3 mavo) en 3 havo/vwo H2. De vragen in het spel gaan over de stof van dat hoofdstuk. Wens van de docent.
+- **3 havo/vwo**: de docent vroeg om H3. Op de site staat voor 3 havo/vwo alleen H2 "De rol van geld", dus het spel gebruikt de vragen van H2. Komt H3 erbij, voeg dan `j3vh3` toe aan `BANKEN` in `snowboard/bouw.py`.
+- **Vragen**: `snowboard/bouw.py` maakt nu ook sets uit de vragenbanken (`economie/<map>/vragenbank.json`, alleen de meerkeuzevragen): `e2h3` (110 vragen, per paragraaf 3.1 t/m 3.4), `e3h3` (59, per paragraaf), `e4se2` (287, per hoofdstuk H5, H6, H7) en `e3vh2` (49, per paragraaf). Op het startscherm kies je bij "Vragen over" één paragraaf of hoofdstuk, of alles. Nog niet door de docent gecontroleerd.
+- **Plekken**: een tegel Poederrit 3D bij de games van het Oefenlab van j2h3, j3h3, j4h5, j4h6, j3h7 en j3vh2 (`bouw-oefen.py`); een tegel in het leerlab van de SE-pagina's van 3 en 4 mavo (`labTegels` in `economie.js`); op de SE-pagina van 4 mavo SE 2 ook een tegel voor alle drie hoofdstukken samen. In de stap "Quiz en games" van de hoofdstukpagina staat "Nieuw: Poederrit 3D".
+- **Link per hoofdstuk**: `?set=e4se2&h=H6` opent het spel met alleen de vragen van H6 al gekozen (`spel.js`). Bestaande links en sleutels niet veranderd. Versies `?v=20261217a`.
+- **Getest** (Chromium met Playwright): alle zes oefenpagina's tonen de tegel en die opent de goede set; de SE-pagina's tonen de tegels; het spel laadt elke set, de keuze per paragraaf of hoofdstuk werkt en een vragenronde geeft vragen van het gekozen hoofdstuk met 4 opties. Tegel bekeken op 1280 px licht en 375 px donker. vragencheck, linkcheck, a11ycheck en axecheck op 0.
+- **Niet getest**: op een echte iPad. **Docent controleren**: of de vragen in het spel goed zijn, en of 3 havo/vwo H2 klopt.
+
 ## 2026-12-16 · Poederrit 3D: alles in één vrije rit
 
 - **Eén rit** (`snowboard/nieuw/`): de keuze tussen Vrije rit, Lawine en Slalom is weg, op het startscherm en op het klassenbord. Je rijdt altijd de vrije rit; de Super G en de lawine zitten erin. Wens van de docent.

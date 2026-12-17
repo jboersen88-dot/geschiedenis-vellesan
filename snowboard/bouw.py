@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Bouwt de vragensets voor de snowboardgame (snowboard/vragen/*.js en sets.js).
 
-De vragen komen uit de bestaande racers, zodat er maar één vragenbank per onderdeel is:
-  racer.html, boekje-2/racer.html en de Edu-Racer in economie/<map>/oefen.html.
+De vragen komen uit de bestaande vragen van de site, zodat er maar één vragenbank per onderdeel is:
+  racer.html, boekje-2/racer.html en de Edu-Racer in economie/<map>/oefen.html (SETS), en de
+  meerkeuzevragen uit economie/<map>/vragenbank.json (BANKEN).
 Pas de bestanden in snowboard/vragen/ nooit met de hand aan.
 
     python3 -I snowboard/bouw.py     (na elke wijziging aan een van die vragenbanken)
@@ -19,6 +20,31 @@ SETS = [
     ("e2h1", "Economie 2 mavo", "H1 Wat heb je nodig?", "economie/j2h1/oefen.html", True, False),
     ("e2h2", "Economie 2 mavo", "H2 Jij en je geld", "economie/j2h2/oefen.html", True, False),
 ]
+
+# Sets uit de vragenbanken van economie (alleen de meerkeuzevragen). id, vak, titel, mappen.
+# Eén map: de keuze "Vragen over" gaat per paragraaf. Meer mappen: per hoofdstuk (H5, H6, H7).
+BANKEN = [
+    ("e2h3", "Economie 2 mavo", "H3 Aan het werk", ["j2h3"]),
+    ("e3h3", "Economie 3 mavo", "SE 3.13: H3 De bank en jouw geld", ["j3h3"]),
+    ("e4se2", "Economie 4 mavo", "SE H5, H6 en H7: overheid en belasting", ["j4h5", "j4h6", "j3h7"]),
+    ("e3vh2", "Economie 3 havo/vwo", "H2 De rol van geld", ["j3vh2"]),
+]
+
+
+def uit_bank(mappen):
+    vragen = []
+    for m in mappen:
+        bank = json.load(open(os.path.join(ROOT, "economie", m, "vragenbank.json"), encoding="utf-8"))
+        par = {o["id"]: o["par"] for o in bank["onderwerpen"]}
+        for v in bank["vragen"]:
+            if v.get("soort") != "mc" or v["v"] in WEG:
+                continue
+            o = v["o"]
+            assert len(o) == 4 and 0 <= v["j"] < 4, v["id"]
+            h = par[v["ond"]] if len(mappen) == 1 else "H%s" % bank["hoofdstuk"]
+            vragen.append({"h": h, "n": int(v.get("s", 1)), "vraag": v["v"], "goed": o[v["j"]],
+                           "fout": [x for k, x in enumerate(o) if k != v["j"]], "uitleg": v.get("u", "")})
+    return vragen
 
 
 def spelbron(pad, ingebed):
@@ -54,18 +80,26 @@ ANDERS = {
 WEG = {"Hoe bereken je het rentebedrag per jaar?"}
 
 
+def uit_racer(pad, ingebed):
+    vragen = []
+    for v in vragen_uit(spelbron(pad, ingebed)):
+        if v["vraag"] in WEG:
+            continue
+        v["fout"] = [ANDERS.get(f, f) for f in v["fout"]]
+        assert len(v["fout"]) == 3 and v["goed"], v["vraag"]
+        vragen.append({"h": str(v.get("hoofdstuk", "")), "n": int(v.get("niveau", 1)), "vraag": v["vraag"],
+                       "goed": v["goed"], "fout": v["fout"], "uitleg": v.get("uitleg", "")})
+    return vragen
+
+
 def main():
     os.makedirs(UIT, exist_ok=True)
     lijst = []
-    for sid, vak, titel, pad, ingebed, ok in SETS:
-        vragen = []
-        for v in vragen_uit(spelbron(pad, ingebed)):
-            if v["vraag"] in WEG:
-                continue
-            v["fout"] = [ANDERS.get(f, f) for f in v["fout"]]
-            assert len(v["fout"]) == 3 and v["goed"], v["vraag"]
-            vragen.append({"h": str(v.get("hoofdstuk", "")), "n": int(v.get("niveau", 1)), "vraag": v["vraag"],
-                           "goed": v["goed"], "fout": v["fout"], "uitleg": v.get("uitleg", "")})
+    alle = [(sid, vak, titel, pad, ok, lambda pad=pad, ing=ingebed: uit_racer(pad, ing)) for sid, vak, titel, pad, ingebed, ok in SETS]
+    alle += [(sid, vak, titel, ", ".join("economie/%s/vragenbank.json" % m for m in mappen), False, lambda mappen=mappen: uit_bank(mappen))
+             for sid, vak, titel, mappen in BANKEN]
+    for sid, vak, titel, pad, ok, maak in alle:
+        vragen = maak()
         data = {"id": sid, "vak": vak, "titel": titel, "gecontroleerd": ok, "vragen": vragen}
         kop = "// GEBOUWD door snowboard/bouw.py uit %s. Niet met de hand aanpassen.\n" % pad
         regels = ",\n".join("  " + json.dumps(v, ensure_ascii=False) for v in vragen)
