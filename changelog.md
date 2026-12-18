@@ -1,3 +1,9 @@
+## 2026-12-18 · EduRacer 3D: achterlichten, koplampen en kenteken weer zichtbaar
+
+- **Wat**: de lampen, bumpers en het kenteken zaten bij de gewone auto's net binnen de romp, omdat de afronding van de romp 7 centimeter buiten de vorm uitsteekt. Daardoor zag je 's nachts geen rode achterlichten en in de garage geen koplampen. Ze staan nu net buiten de romp (`racer3d/autos.js`).
+- **Versies**: de modules van `racer3d/` en de module-regel in `racer.html` en `economie/racer/sjabloon.html` naar `?v=20261218b`, de racers opnieuw gebouwd. `motor.js` is niet veranderd en houdt `?v=20261218a`, zodat de iPads dat grote bestand niet opnieuw hoeven te laden.
+- **Getest** (Chromium met Playwright): in het nachtgebied van achteren (rode achterlichten en kenteken bij je eigen auto en de auto's op de weg), de garage met alle auto's (koplampen en bumpers zichtbaar), knipperlichten en botsingen. vragencheck, linkcheck, a11ycheck en axecheck op 0. **Niet getest**: op een echte iPad.
+
 ## 2026-12-18 · EduRacer in 3D: hetzelfde spel, veel mooier
 
 - **Wat** (wens van de docent): alle EduRacers tekenen het spel nu in 3D, net zo vet als Poederrit 3D. Dat zijn de racer van geschiedenis (`racer.html`), die van boekje 2, de economie-racers van j3h3, j4h5 en j4h6 en de ingebouwde Edu-Racer van j2h1 en j2h2. Het idee blijft: om auto's, pionnen en overstekers heen rijden, munten en benzine pakken en bij elke tankstop vragen beantwoorden. Vragen, sorteersets, minigames, instellingen, garage, opslag en codes zijn niet veranderd.

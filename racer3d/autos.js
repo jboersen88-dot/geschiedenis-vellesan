@@ -2,7 +2,7 @@
 // Een auto staat met de wielen op y = 0, de neus wijst naar -z (vooruit).
 
 import * as T from './motor.js?v=20261218a';
-import { doek, schaduwTextuur, vlekTextuur } from './wereld.js?v=20261218a';
+import { doek, schaduwTextuur, vlekTextuur } from './wereld.js?v=20261218b';
 
 // ---------------------------------------------------------------------------------------------
 // Maten per model. L lengte, B breedte, r wielstraal, wx afstand van de wielen tot het midden,
@@ -225,16 +225,17 @@ export function maakAuto(id, lak, opties = {}) {
       const stuur = new T.Mesh(new T.TorusGeometry(0.17, 0.03, 6, 16), M.zwart); stuur.position.set(-0.42, c.yB + 0.28, -(c.a + 0.95)); stuur.rotation.x = -0.9; lijf.add(stuur);
       extra.mensen = true;
     }
-    // lampen, bumpers, kenteken
-    const yKop = m.yV - 0.16, yAchter = m.yA - 0.17;
+    // lampen, bumpers, kenteken: net buiten de romp, want de afronding van de romp steekt 0,072 m buiten de vorm uit
+    // (anders zitten de achterlichten in de auto en zie je 's nachts geen rode lichten)
+    const yKop = m.yV - 0.16, yAchter = m.yA - 0.17, buiten = m.L / 2 + 0.09 * 0.8;
     for (const k of [-1, 1]) {
-      const kl = rondeDoos(0.42, 0.14, 0.1, 0.04, M.koplamp, k * (m.B / 2 - 0.36), yKop, -m.L / 2 + 0.02); lijf.add(kl);
-      const al = rondeDoos(0.46, 0.13, 0.1, 0.04, M.achterlicht, k * (m.B / 2 - 0.32), yAchter, m.L / 2 - 0.02); lijf.add(al);
-      if (!speler) { const kn = doos(0.14, 0.1, 0.06, M.knipper, k * (m.B / 2 - 0.08), yAchter, m.L / 2 + 0.02); lijf.add(kn); }
+      const kl = rondeDoos(0.42, 0.14, 0.1, 0.04, M.koplamp, k * (m.B / 2 - 0.36), yKop, -(buiten - 0.03)); lijf.add(kl);
+      const al = rondeDoos(0.46, 0.13, 0.1, 0.04, M.achterlicht, k * (m.B / 2 - 0.32), yAchter, buiten - 0.03); lijf.add(al);
+      if (!speler) { const kn = doos(0.14, 0.1, 0.06, M.knipper, k * (m.B / 2 - 0.08), yAchter, buiten); lijf.add(kn); }
     }
-    lijf.add(doos(m.B - 0.1, 0.16, 0.16, M.zwart, 0, m.y0 + 0.1, m.L / 2 - 0.02));
-    lijf.add(doos(m.B - 0.1, 0.16, 0.16, M.zwart, 0, m.y0 + 0.1, -m.L / 2 + 0.02));
-    const kent = new T.Mesh(new T.PlaneGeometry(0.52, 0.12), M.kenteken); kent.position.set(0, m.y0 + 0.32, m.L / 2 + 0.051); lijf.add(kent);
+    lijf.add(doos(m.B - 0.1, 0.16, 0.16, M.zwart, 0, m.y0 + 0.1, buiten - 0.05));
+    lijf.add(doos(m.B - 0.1, 0.16, 0.16, M.zwart, 0, m.y0 + 0.1, -(buiten - 0.05)));
+    const kent = new T.Mesh(new T.PlaneGeometry(0.52, 0.12), M.kenteken); kent.position.set(0, m.y0 + 0.32, buiten + 0.012); lijf.add(kent);
     // wielen
     const spoor = m.spoor || (m.B / 2 - 0.2);
     const wb = id === 'monster' ? 0.62 : 0.3;
