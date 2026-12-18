@@ -6,15 +6,16 @@ import {
   Group, Mesh, MeshStandardMaterial, TubeGeometry, CatmullRomCurve3, Vector3, BoxGeometry,
   CylinderGeometry, CanvasTexture, SRGBColorSpace, BufferAttribute, InstancedMesh, DynamicDrawUsage,
   Matrix4, Quaternion, Color
-} from './motor.js?v=20261216a';
-import { grond } from './wereld.js?v=20261216a';
+} from './motor.js?v=20261218a';
+import { grond } from './wereld.js?v=20261218a';
 
 const B = 7.6;            // breedte van één boog, gemeten tussen het hart van de buizen
 const H = 5.8;            // hoogte tot het hart van de bovenste buis
 const RH = 1.7;           // straal van de afgeronde hoeken
 const BUIS = 0.46;        // dikte van de buis
 const TEKEN_Y = H + 2.3;  // hoogte van het grote teken (vinkje of kruis) boven de boog
-export const BOOG_AF = B / 2 + BUIS + 0.06;   // afstand van het midden van het paar tot het midden van een boog
+export const BOOG_AF = B / 2 + BUIS + 2.2;    // afstand van het midden van het paar tot het midden van een boog (4,4 m tussen de bogen)
+export const MIDDEN_VRIJ = 1.4;               // recht door het midden, tussen de bogen door: geen keuze
 export const POORT_BREED = BOOG_AF + B / 2 + BUIS + 0.9;   // tot hier telt een keuze (halve breedte van het paar)
 
 const glad = (t) => (t <= 0 ? 0 : t >= 1 ? 1 : t * t * (3 - 2 * t));

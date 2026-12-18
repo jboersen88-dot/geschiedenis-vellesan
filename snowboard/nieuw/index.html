@@ -11,8 +11,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <noscript><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"></noscript>
 <link rel="stylesheet" href="../spel.css?v=20261215a">
-<link rel="stylesheet" href="nieuw.css?v=20261216a">
-<link rel="modulepreload" href="js/motor.js?v=20261216a">
+<link rel="stylesheet" href="nieuw.css?v=20261218a">
+<link rel="modulepreload" href="js/motor.js?v=20261218a">
 </head>
 <body>
 
@@ -64,8 +64,8 @@
   <div id="poortKaart" class="poort-kaart" aria-live="polite" hidden>
     <p class="pk-kop" id="pkKop">Goed of fout?</p>
     <p class="pk-vraag" id="pkVraag"></p>
-    <p class="pk-antw"><span class="pk-pijl" aria-hidden="true">→</span><span id="pkAntw"></span></p>
-    <p class="pk-hint" id="pkHint">Rijd door de poort <b class="pk-goed">✓ Goed</b> of <b class="pk-fout">✗ Fout</b></p>
+    <p class="pk-antw"><span class="pk-label" id="pkLabel"></span><span id="pkAntw"></span></p>
+    <p class="pk-hint" id="pkHint"></p>
     <p class="pk-lees"><span class="pk-tijd" aria-hidden="true"><i id="pkTijd"></i></span><span id="pkKlaar"></span></p>
   </div>
   <!-- bij een vraag van de lawine: tik Goed of Fout -->
@@ -79,6 +79,7 @@
     <span class="spiegel-label">Lawine <b id="hSpiegel">0 m</b></span>
   </div>
   <div id="trick" aria-hidden="true"></div>
+  <div id="laadMeter" class="laad-meter" aria-hidden="true"><i id="springBalk"></i></div>
   <div id="tip" role="status"></div>
   <div id="kompas" aria-hidden="true">
     <span class="k-op"><i>↑</i>Backflip</span>
@@ -147,6 +148,13 @@
         <div><dt>Vragen over</dt><dd id="kWachtSet"></dd></div>
         <div><dt>Duur</dt><dd id="kWachtTijd"></dd></div>
       </dl>
+      <fieldset class="chips rijniveau">
+        <legend>Hoe wil je rijden?</legend>
+        <label><input type="radio" name="rijniveauK" value="rustig"><span>Rustig</span></label>
+        <label><input type="radio" name="rijniveauK" value="normaal" checked><span>Normaal</span></label>
+        <label><input type="radio" name="rijniveauK" value="snel"><span>Snel</span></label>
+        <p class="rij-uitleg"></p>
+      </fieldset>
       <button type="button" class="tweede" id="bKlasUit">Stop met de klassenrit</button>
     </div>
   </div>
@@ -168,6 +176,13 @@
     <fieldset class="chips" id="sHoofdstukken">
       <legend>Vragen over</legend>
     </fieldset>
+    <fieldset class="chips rijniveau" id="sRijniveau">
+      <legend>Hoe wil je rijden?</legend>
+      <label><input type="radio" name="rijniveau" value="rustig"><span>Rustig</span></label>
+      <label><input type="radio" name="rijniveau" value="normaal" checked><span>Normaal</span></label>
+      <label><input type="radio" name="rijniveau" value="snel"><span>Snel</span></label>
+      <p class="rij-uitleg"></p>
+    </fieldset>
     <button type="button" class="groot" id="bStart">Start de rit<kbd class="toets licht">Enter</kbd></button>
     <button type="button" class="winkel-knop" id="bWinkel">
       <span class="wk-icoon" aria-hidden="true"><svg viewBox="0 0 32 32" width="30" height="30"><path d="M6.5 11.5h19l-1.6 15.2a2 2 0 0 1-2 1.8H10.1a2 2 0 0 1-2-1.8z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M11.5 14V9.5a4.5 4.5 0 0 1 9 0V14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></span>
@@ -186,13 +201,14 @@
     <div id="pUitleg" role="tabpanel" aria-labelledby="tabUitleg" hidden>
       <ul class="uitleg">
         <li><b>Sturen</b>: op de iPad houd je je vinger links of rechts van je snowboarder. Op de laptop: de pijltjes. Dat werkt ook in de lucht.</li>
-        <li><b>Springen</b>: veeg omhoog, of druk op de spatiebalk. Bij een schans vlieg je hoog.</li>
+        <li><b>Springen</b>: veeg omhoog of druk op de spatiebalk. Kort: een klein sprongetje. Houd je vinger of de spatiebalk even vast: dan spring je hoger. Bij een schans vlieg je hoog.</li>
         <li><b>Vragen</b>: na elke minuut rijden krijg je <span data-inst="rondeVragen">5</span> vragen op een rij. Kies het goede antwoord. Een fout komt later terug.</li>
+        <li><b>Punten</b>: een goed antwoord is <b>25.000</b> punten waard. Meer goed op rij? Dan nog meer. Vragen tellen het zwaarst.</li>
         <li><b>Tijd</b>: je tijd loopt af. Een goed antwoord geeft <span data-inst="tijdPerGoed">10</span> seconden. Een klokje geeft <span data-inst="tijdPerKlok">5</span> seconden. Vallen kost tijd.</li>
         <li><b>Munten</b>: pak de munten. Elk goed antwoord geeft er ook <span data-inst="muntenPerGoed">5</span>. Koop er spullen voor in de winkel.</li>
-        <li><b>Super G</b>: rijd door de blauwe boog rechts op de piste. Je krijgt <span data-inst="superGVragen">6</span> vragen. Bij elke vraag stop je en lees je. Klopt het? Rijd links door <b>Goed</b>. Klopt het niet? Rijd rechts door <b>Fout</b>. Daarna de finish.</li>
+        <li><b>Super G</b>: rijd door de blauwe boog rechts op de piste. Je krijgt <span data-inst="superGVragen">6</span> zinnen. Bij elke zin stop je en lees je rustig. Klopt de zin? Kies links <b>Goed</b>. Klopt hij niet? Kies rechts <b>Fout</b>. Daarna de finish.</li>
         <li><b>Lawine</b>: rijd door de oranje boog links op de piste. De lawine komt achter je aan. Hou <span data-inst="lawineDuur">45</span> seconden vol. Elke <span data-inst="lawineVraagElke">10</span> seconden een vraag: goed is een boost.</li>
-        <li><b>Tricks</b>: elke trick geeft punten. Kijk bij Tricks hoe je ze doet.</li>
+        <li><b>Tricks</b>: elke trick geeft punten. Steeds dezelfde trick levert steeds minder op. Kijk bij Tricks hoe je ze doet.</li>
       </ul>
     </div>
     <div id="pTricks" role="tabpanel" aria-labelledby="tabTricks" hidden>
@@ -216,13 +232,12 @@
         <li><b>Kabelsprong</b><span>Naar de andere liftkabel springen</span><i>350</i></li>
         <li><b>Butter</b><span>Op je tail over de sneeuw</span><i>220/sec.</i></li>
         <li><b>Switch</b><span>Andersom rijden</span><i>×1,25</i></li>
-        <li><b>Combo</b><span>Elke gelande trick telt zwaarder</span><i>tot ×8</i></li>
+        <li><b>Combo</b><span>Elke gelande trick telt zwaarder</span><i>tot ×4</i></li>
       </ul>
     </div>
     <div class="schakels">
       <label class="schakel"><input type="checkbox" id="sMuziek"> Muziek</label>
       <label class="schakel"><input type="checkbox" id="sGeluid"> Geluidjes</label>
-      <label class="schakel"><input type="checkbox" id="sVragen"> Vragen onderweg</label>
     </div>
     <p class="oud"><a href="../index.html" id="oudStart">Gaat het haperen? Speel de gewone versie</a></p>
   </div>
@@ -276,6 +291,12 @@
   <div class="paneel smal midden">
     <h2 id="pKop">Pauze</h2>
     <button type="button" class="groot" id="bDoor">Verder rijden</button>
+    <fieldset class="chips rijniveau midden">
+      <legend>Hoe wil je rijden?</legend>
+      <label><input type="radio" name="rijniveauP" value="rustig"><span>Rustig</span></label>
+      <label><input type="radio" name="rijniveauP" value="normaal" checked><span>Normaal</span></label>
+      <label><input type="radio" name="rijniveauP" value="snel"><span>Snel</span></label>
+    </fieldset>
     <label class="schakel midden"><input type="checkbox" id="pMuziek"> Muziek</label>
     <button type="button" class="tweede" id="bStop">Stop de rit</button>
   </div>
@@ -328,8 +349,8 @@
 </main>
 
 <noscript><p style="padding:24px;font-family:sans-serif">Dit spel heeft JavaScript nodig.</p></noscript>
-<script src="../vragen/sets.js?v=20261217a"></script>
-<script type="module" src="js/spel.js?v=20261217a"></script>
+<script src="../vragen/sets.js?v=20261218a"></script>
+<script type="module" src="js/spel.js?v=20261218a"></script>
 <script nomodule>document.getElementById('laden').querySelector('h2').textContent='Deze versie werkt niet in deze browser';document.getElementById('oudLink').hidden=false;</script>
 <script src="../../terug.js"></script>
 </body>

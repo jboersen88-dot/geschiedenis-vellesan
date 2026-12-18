@@ -2,7 +2,7 @@
 // De docent start de klassenrit op het bord. Iedereen rijdt tegelijk met dezelfde vragen.
 // Is je rit voorbij terwijl de klassenrit nog loopt, dan start na een paar tellen vanzelf een nieuwe rit.
 // Je punten en goede antwoorden van alle ritten tellen samen. Alleen je bijnaam en die getallen gaan naar de server.
-import { Verbinding, kamerInfo, codeSchoon, CODE_TEKENS, REDENEN, tijdTekst } from './klas.js?v=20261216a';
+import { Verbinding, kamerInfo, codeSchoon, CODE_TEKENS, REDENEN, tijdTekst } from './klas.js?v=20261218a';
 
 const SESSIE = 'gv-poederrit2-klas-v1';          // sessionStorage: { code, id, naam }
 const TUSSEN_MS = 5000;                          // pauze tussen twee ritten

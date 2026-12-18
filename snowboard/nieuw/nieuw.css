@@ -50,7 +50,7 @@ h1[tabindex="-1"]:focus,h2[tabindex="-1"]:focus{outline:none}
   #trick{top:27%}
 }
 /* smalle telefoon: alleen het getal van de score, zodat hij niet onder de tijd schuift */
-@media (max-width:420px){.hud-score small{display:none}}
+@media (max-width:420px){.hud-score small{display:none}.hud-score{padding:6px 10px}.hud-score span{font-size:clamp(16px,5vw,21px)}}
 
 /* tijd: loopt af, klokjes en goede antwoorden geven er tijd bij */
 .tijd{display:inline-flex;align-items:center;gap:7px;padding:6px 14px 6px 11px;border-radius:99px;background:rgba(14,36,32,.5);color:#fff;box-shadow:0 2px 12px rgba(10,30,40,.18);backdrop-filter:blur(10px) saturate(1.3);-webkit-backdrop-filter:blur(10px) saturate(1.3);transition:background-color .3s ease}
@@ -69,20 +69,28 @@ h1[tabindex="-1"]:focus,h2[tabindex="-1"]:focus{outline:none}
 @keyframes plusRustig{0%,80%{opacity:1}100%{opacity:0}}
 
 /* goed-of-fout: de vraag bovenin, de poorten staan op de piste */
-.poort-kaart{position:absolute;left:50%;top:calc(max(12px,env(safe-area-inset-top)) + 60px);transform:translateX(-50%);width:min(92vw,560px);padding:12px 16px 13px;border-radius:18px;background:rgba(14,36,32,.66);color:#fff;box-shadow:0 8px 30px rgba(10,30,40,.25);backdrop-filter:blur(12px) saturate(1.3);-webkit-backdrop-filter:blur(12px) saturate(1.3);text-align:left;transition:background-color .25s ease}
+.poort-kaart{position:absolute;left:50%;top:calc(max(12px,env(safe-area-inset-top)) + 60px);transform:translateX(-50%);width:min(92vw,560px);padding:12px 16px 13px;border-radius:18px;background:rgba(12,34,30,.9);color:#fff;box-shadow:0 8px 30px rgba(10,30,40,.25);backdrop-filter:blur(12px) saturate(1.3);-webkit-backdrop-filter:blur(12px) saturate(1.3);text-align:left;transition:background-color .25s ease}
 .poort-kaart[hidden]{display:none}
 .pk-kop{margin:0 0 4px;font-size:12px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:#8fe6d3}
 .pk-vraag{margin:0;font-size:18px;line-height:1.3;font-weight:700}
-.pk-antw{display:flex;gap:8px;margin:8px 0 0;padding:8px 12px;border-radius:12px;background:rgba(255,255,255,.14);font-size:18px;line-height:1.3;font-weight:600}
+.pk-antw{display:flex;flex-wrap:wrap;gap:0 8px;margin:8px 0 0;padding:8px 12px;border-radius:12px;background:rgba(255,255,255,.13);font-size:18px;line-height:1.3;font-weight:600}
+.pk-label{flex:none;color:#8fe6d3;font-weight:800}
+.pk-label:empty{display:none}
 .poort-kaart.doorhaal #pkAntw{text-decoration:line-through;text-decoration-thickness:2px;text-decoration-color:rgba(255,255,255,.85)}
-.pk-pijl{flex:none;color:#8fe6d3;font-weight:800}
-.pk-hint{display:flex;justify-content:space-between;gap:12px;margin:8px 0 0;font-size:14px;line-height:1.35;color:rgba(255,255,255,.88)}
+.pk-hint{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:10px 0 0;font-size:14px;line-height:1.35;color:rgba(255,255,255,.92)}
 .pk-hint b{font-size:15.5px}
+/* Goed links, Fout rechts: twee duidelijke vakken, net als de poorten */
+.pk-hint .pk-goed,.pk-hint .pk-fout{flex:none;display:inline-flex;align-items:center;min-height:38px;padding:0 14px;border-radius:99px;font-size:17px;font-weight:800;color:#fff;transition:transform .15s ease,opacity .15s ease}
+.pk-hint .pk-goed{background:#1d7a52}
+.pk-hint .pk-fout{background:#b3343c}
+.pk-zin{flex:1;text-align:center;font-weight:600}
+.poort-kaart.kies-goed .pk-hint .pk-goed,.poort-kaart.kies-fout .pk-hint .pk-fout{transform:scale(1.08);box-shadow:0 0 0 3px #fff}
+.poort-kaart.kies-goed .pk-hint .pk-fout,.poort-kaart.kies-fout .pk-hint .pk-goed{opacity:.4}
 .poort-kaart[hidden],.pk-hint[hidden]{display:none}
 /* stilstaan en lezen: grotere letters en een balk die aftelt. Daarna wordt de kaart kleiner en zie je de poorten. */
-.poort-kaart.lees{width:min(94vw,640px);padding:15px 20px 15px}
-.poort-kaart.lees .pk-vraag{font-size:clamp(18px,4.4vw,23px)}
-.poort-kaart.lees .pk-antw{font-size:clamp(18px,4.2vw,22px)}
+.poort-kaart.lees{width:min(94vw,680px);padding:15px 20px 16px}
+.poort-kaart.lees .pk-vraag{font-size:clamp(16px,3.6vw,19px);font-weight:600;color:rgba(255,255,255,.86)}
+.poort-kaart.lees .pk-antw{padding:12px 15px;font-size:clamp(20px,4.9vw,28px);font-weight:700;line-height:1.28}
 .pk-lees{display:none;align-items:center;gap:12px;margin:11px 0 0;font-size:14px;font-weight:600;color:rgba(255,255,255,.9)}
 .poort-kaart.lees:not(.met-knoppen) .pk-lees{display:flex}
 .pk-tijd{flex:0 0 auto;width:min(34%,180px);height:6px;border-radius:99px;background:rgba(255,255,255,.22);overflow:hidden}
@@ -97,8 +105,8 @@ h1[tabindex="-1"]:focus,h2[tabindex="-1"]:focus{outline:none}
 @keyframes pkIn{from{opacity:0;transform:translate(-50%,-8px)}to{opacity:1;transform:translate(-50%,0)}}
 #hud.met-vraag #trick{top:47%}
 #hud.met-vraag #tip{opacity:0}
-@media (max-width:600px){.pk-vraag,.pk-antw{font-size:16px}.pk-hint{font-size:13px}.poort-kaart{padding:10px 13px 11px}#hud.met-vraag .hud-combo{visibility:hidden}}
-@media (max-height:520px){.poort-kaart{top:calc(max(8px,env(safe-area-inset-top)) + 52px);padding:8px 12px 9px}.pk-hint{display:none}}
+@media (max-width:600px){.pk-vraag,.pk-antw{font-size:16px}.pk-hint{font-size:13px}.pk-hint .pk-goed,.pk-hint .pk-fout{min-height:34px;padding:0 11px;font-size:15px}.poort-kaart{padding:10px 13px 11px}#hud.met-vraag .hud-combo{visibility:hidden}}
+@media (max-height:520px){.poort-kaart{top:calc(max(8px,env(safe-area-inset-top)) + 52px);padding:8px 12px 9px}.poort-kaart.lees .pk-vraag{display:none}.poort-kaart.lees .pk-antw{font-size:18px;padding:8px 12px}.pk-hint{margin-top:6px;font-size:12.5px}.pk-hint .pk-goed,.pk-hint .pk-fout{min-height:30px;font-size:14px}}
 
 /* voortgangscode op het eindscherm */
 .codedoos{margin-top:10px;padding:14px;border-radius:16px;border:1.5px solid var(--lijn);text-align:left}
@@ -291,3 +299,16 @@ h1[tabindex="-1"]:focus,h2[tabindex="-1"]:focus{outline:none}
 
 /* Tricks: eerst hoe je ze doet, dan de lijst */
 .trick-bediening{margin-bottom:10px;padding-bottom:4px;border-bottom:1px solid var(--lijn)}
+
+/* Rijniveau (Rustig, Normaal, Snel): de leerling kiest zelf */
+.chips.rijniveau{margin-bottom:14px}
+.rij-uitleg{flex-basis:100%;margin:2px 0 0;font-size:14px;line-height:1.4;color:var(--zacht)}
+.chips.rijniveau.midden{justify-content:center;margin:14px 0 0}
+.chips.rijniveau.midden legend{width:100%;text-align:center}
+.klas-wacht .chips.rijniveau{margin:16px 0 0;text-align:left}
+
+/* Laadmeter: hoe langer je Spring vasthoudt, hoe hoger je springt */
+.laad-meter{position:absolute;left:50%;bottom:calc(max(18px,env(safe-area-inset-bottom)) + 122px);width:120px;height:12px;margin-left:-60px;padding:2px;border-radius:99px;background:rgba(13,38,33,.78);box-shadow:0 0 0 2px #fff,0 4px 14px rgba(13,38,33,.35);opacity:0;transition:opacity .1s ease}
+.laad-meter.zie{opacity:1}
+.laad-meter i{display:block;height:100%;border-radius:99px;background:#ffc845;transform:scaleX(0);transform-origin:left center}
+.laad-meter.vol i{background:#fff}

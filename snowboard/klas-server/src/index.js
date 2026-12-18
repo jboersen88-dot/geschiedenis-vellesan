@@ -222,7 +222,8 @@ export class Klas extends DurableObject {
       const getal = (v, max) => Math.max(0, Math.min(Math.floor(max), Math.round(Number(v) || 0)));
       s.gesteld = getal(b.gesteld, sec / 1.2 + 6);
       s.goed = Math.min(s.gesteld, getal(b.goed, s.gesteld));
-      s.punten = getal(b.punten, sec * 4000 + 6000);
+      // ruim boven wat je eerlijk kunt halen (een goed antwoord is 25.000 punten of meer), zodat niemand tegen een plafond loopt
+      s.punten = getal(b.punten, sec * 30000 + 500000);
       s.ritten = getal(b.ritten, 200);
       s.online = true;
       await this.bewaar(false);

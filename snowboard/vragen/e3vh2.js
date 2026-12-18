@@ -51,3 +51,20 @@ window.SNOW_SET.vragen = [
   {"h": "2.3", "n": 1, "vraag": "Je spaarrente is 1,25% en de inflatie is 3,1%. Wat is de reële rente?", "goed": "−1,85%", "fout": ["4,35%", "1,85%", "−4,35%"], "uitleg": "Reële rente ≈ rente − inflatie = 1,25 − 3,1 = −1,85%. Je spaargeld kan minder kopen."},
   {"h": "2.3", "n": 2, "vraag": "Wanneer verliest je spaargeld koopkracht?", "goed": "Als de inflatie hoger is dan de spaarrente", "fout": ["Als de spaarrente hoger is dan de inflatie", "Als de spaarrente en de inflatie gelijk zijn", "Als je spaargeld op een deposito staat"], "uitleg": "Bij een negatieve reële rente stijgen de prijzen harder dan je spaargeld groeit."}
 ];
+// goed of fout (Super G en lawine): de stellingen van de docent
+window.SNOW_SET.stellingen = [
+  {"h": "2.1", "t": "Bij directe ruil is geld de tussenstap.", "goed": false, "n": 2},
+  {"h": "2.1", "t": "Bij indirecte ruil verkoop je iets voor geld en koop je met dat geld iets anders.", "goed": true, "n": 2},
+  {"h": "2.1", "t": "Het grootste probleem van ruilhandel was de waardebepaling.", "goed": true, "n": 2},
+  {"h": "2.1", "t": "Zout en schelpen werden vroeger als geld gebruikt.", "goed": true, "n": 1},
+  {"h": "2.1", "t": "Goud en zilver gaan snel kapot.", "goed": false, "n": 1},
+  {"h": "2.1", "t": "De gouden standaard werd in 1971 losgelaten.", "goed": true, "n": 1},
+  {"h": "2.1", "t": "Met een wisselbrief moest een koopman zijn goud meenemen op reis.", "goed": false, "n": 1},
+  {"h": "2.2", "t": "Het watermerk zie je als je het biljet tegen het licht houdt.", "goed": true, "n": 1},
+  {"h": "2.2", "t": "Het hologram controleer je door aan het biljet te ruiken.", "goed": false, "n": 1},
+  {"h": "2.2", "t": "Geld moet algemeen aanvaard zijn.", "goed": true, "n": 1},
+  {"h": "2.2", "t": "Geld hoeft niet lang mee te gaan.", "goed": false, "n": 1},
+  {"h": "2.3", "t": "Inflatie is een stijging van het gemiddelde prijspeil.", "goed": true, "n": 1},
+  {"h": "2.3", "t": "Het CBS meet de inflatie in Nederland.", "goed": true, "n": 1},
+  {"h": "2.3", "t": "Bij hyperinflatie stijgen de prijzen heel langzaam.", "goed": false, "n": 1}
+];

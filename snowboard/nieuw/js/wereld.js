@@ -4,8 +4,8 @@
 import {
   createNoise2D, BufferGeometry, BufferAttribute, Mesh, MeshStandardMaterial, MeshLambertMaterial,
   Vector2, Vector3, Color, TextureLoader, RepeatWrapping, SRGBColorSpace, LinearMipmapLinearFilter
-} from './motor.js?v=20261216a';
-import { ZON } from './omgeving.js?v=20261216a';
+} from './motor.js?v=20261218a';
+import { ZON } from './omgeving.js?v=20261218a';
 
 // ---------- toeval dat elke keer hetzelfde is ----------
 export function zaadRng(a) {
@@ -38,7 +38,8 @@ export function basis(s) { return -0.30 * s + 53 * Math.cos(s / 530) + 12.6 * Ma
 // Het dal slingert zachtjes heen en weer.
 const M0 = Math.sin(1.7);
 export function midden(s) { return 170 * Math.sin(s / 1150) + 65 * (Math.sin(s / 430 + 1.7) - M0); }
-export function breedte(s) { return 320 + 55 * ruis1(s / 900, 7.7); }
+// Halve breedte van het dal tot de bergwand. Joost (18 dec): breder, verder naar links en rechts (was 320).
+export function breedte(s) { return 400 + 55 * ruis1(s / 900, 7.7); }
 
 // Plateaus met een rand: natuurlijke drops van 5 tot 13 meter.
 const CEL = 380;

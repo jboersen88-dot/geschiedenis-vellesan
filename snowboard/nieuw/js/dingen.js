@@ -7,12 +7,12 @@ import {
   BufferGeometry, BufferAttribute, Mesh, Group, InstancedMesh, MeshStandardMaterial,
   CylinderGeometry, BoxGeometry, IcosahedronGeometry, ConeGeometry, TubeGeometry, CatmullRomCurve3, TorusGeometry,
   Vector3, Matrix4, Quaternion, Color, DynamicDrawUsage, mergeGeometries
-} from './motor.js?v=20261216a';
-import { hoogte, midden, breedte, extraHoogte, zaadRng, plateauInfo, SNEEUW_TEGEL } from './wereld.js?v=20261216a';
-import { maakBoog, boogMaat, terugveer } from './bogen.js?v=20261216a';
+} from './motor.js?v=20261218a';
+import { hoogte, midden, breedte, extraHoogte, zaadRng, plateauInfo, SNEEUW_TEGEL } from './wereld.js?v=20261218a';
+import { maakBoog, boogMaat, terugveer } from './bogen.js?v=20261218a';
 
 export const SEG = 100;                 // meters per vakje (om dingen snel terug te vinden)
-export const BOOG_UIT = 15;             // zo ver van het midden van de piste staat een boog (Super G rechts, Lawine links)
+export const BOOG_UIT = 22;             // zo ver van het midden van de piste staat een boog (Super G rechts, Lawine links)
 const glad = (t) => (t <= 0 ? 0 : t >= 1 ? 1 : t * t * (3 - 2 * t));
 const vak = (s) => Math.floor(s / SEG);
 
@@ -424,6 +424,7 @@ export class Dingen {
     this.hutS = 420;
     this.liftS = 520;
     this.zij = { '-1': 160, '1': 330 };
+    this.mid = { '-1': 250, '1': 190 };
     this.paalS = 0;
     this.klokS = 230;
     this.huisjeKant = this.rnd() < 0.5 ? -1 : 1;
@@ -907,7 +908,7 @@ export class Dingen {
       }
       // skilift, ongeveer elke 900 meter
       if (s - this.liftS > 900 && s > 600) {
-        const kant = rnd() < 0.5 ? -1 : 1, off = kant * 40, lengte = 380 + rnd() * 140;
+        const kant = rnd() < 0.5 ? -1 : 1, off = kant * 46, lengte = 380 + rnd() * 140;
         const sA = s + 40;
         const p = this.vrijVanDrop(sA - 35, sA + lengte, midden(sA) + off, 40);
         if (!p) {
@@ -925,7 +926,7 @@ export class Dingen {
         this.liftS = s - 600;
       }
       const k = rnd();
-      const off = (rnd() - 0.5) * 22;
+      const off = (rnd() - 0.5) * 34;
       let x = m + off;
       let lengte = 0;
       // niet vlak voor of op een grote drop
@@ -987,7 +988,7 @@ export class Dingen {
         const s = this.zij[kant];
         const b = breedte(s);
         const k = rnd();
-        const x = midden(s) + kant * (70 + rnd() * Math.max(10, b - 130));
+        const x = midden(s) + kant * (95 + rnd() * Math.max(10, b - 155));
         const drop = this.vrijVanDrop(s, s + 70, x);
         if (drop) { this.zij[kant] = drop; continue; }
         if (k < 0.4) {
@@ -1011,10 +1012,41 @@ export class Dingen {
       }
     }
 
+    // de middenbanen: links en rechts van de hoofdlijn ook schansjes, rails, bulten en munten
+    // (Joost, 18 dec: de ruimte om te spelen moet breder). Niet onder een skilift, niet vlak voor een drop.
+    for (const kant of [-1, 1]) {
+      let veilig3 = 0;
+      while (this.mid[kant] < tot && veilig3++ < 50) {
+        const s = this.mid[kant];
+        const x = midden(s) + kant * (34 + rnd() * 22);
+        if (this.liften.some((l) => -l.binnen === kant && s > l.sA - 70 && s < l.sB + 30)) { this.mid[kant] = s + 70; continue; }
+        const drop = this.vrijVanDrop(s, s + 55, x);
+        if (drop) { this.mid[kant] = drop; continue; }
+        const k = rnd();
+        if (k < 0.3) {
+          this.schans(s, x, 8, 1.7, 2.6);
+          this.muntRij(s + 22, 6, 5, (ss) => midden(ss) + (x - midden(s)));
+        } else if (k < 0.55) {
+          if (rnd() < 0.5) this.railNa(this.schans(s, x, 5.5, 0.75, 1.6, undefined, false, false, 0), 'box', 2, 16 + rnd() * 8, 0.62);
+          else this.railNa(this.schans(s, x, 6, 0.95, 1.6, undefined, false, false, 0), 'rail', 2, 20 + rnd() * 8, 0.95);
+        } else if (k < 0.8) {
+          const a = 5 + rnd() * 6, f = rnd() * 6;
+          this.muntRij(s, 10, 6, (ss, i) => midden(ss) + (x - midden(s)) + a * Math.sin(i * 0.5 + f));
+        } else {
+          for (let i = 0; i < 2; i++) {
+            const bs = s + 8 + i * 13;
+            this.bult(bs, x, 1.0 + rnd() * 0.4, 5.5);
+            this.munt(x, hoogte(x, -bs) + 2.6, -bs);
+          }
+        }
+        this.mid[kant] = s + 95 + rnd() * 95;
+      }
+    }
+
     // klokjes langs de piste: elke 200 tot 300 meter extra tijd, soms op een lastige plek
     while (this.klokS < tot) {
       const s = this.klokS;
-      const x = midden(s) + (rnd() - 0.5) * 34;
+      const x = midden(s) + (rnd() - 0.5) * 64;
       this.klok(x, hoogte(x, -s) + this.extra(x, -s) + 1.35, -s);
       this.klokS += 200 + rnd() * 100;
     }
@@ -1023,7 +1055,7 @@ export class Dingen {
     while (this.hutS < tot) {
       const s = this.hutS;
       const kant = rnd() < 0.5 ? -1 : 1;
-      this.hut(s, midden(s) + kant * 52, true);
+      this.hut(s, midden(s) + kant * 84, true);
       this.hutS += 950 + rnd() * 250;
     }
 
@@ -1032,7 +1064,7 @@ export class Dingen {
     while (this.paalS < tot) {
       const s = this.paalS;
       for (const kant of [-1, 1]) {
-        const x = midden(s) + kant * 30;
+        const x = midden(s) + kant * 66;
         this.palen.push({ x, y: hoogte(x, -s) - 0.15, z: -s, s, hoek: kant });
       }
       this.paalS += 26;

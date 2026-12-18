@@ -108,3 +108,27 @@ window.SNOW_SET.vragen = [
   {"h": "H4", "n": 1, "vraag": "Wat betekent 'Participatiesamenleving'?", "goed": "Zelf en samen zorgen", "fout": ["Geen vast contract", "Steeds meer ouderen", "Controleert uitkeringen"], "uitleg": "Participatiesamenleving: Een samenleving waarin mensen zelf verantwoordelijk zijn voor hun leven en hun omgeving, zonder hulp van de overheid."},
   {"h": "H4", "n": 1, "vraag": "Wat betekent 'Flexwerker'?", "goed": "Geen vast contract", "fout": ["Steeds meer ouderen", "Controleert uitkeringen", "Kijkt wat je nog kunt"], "uitleg": "Flexwerker: Iemand die tijdelijk werk doet voor een organisatie zonder vast contract."}
 ];
+// goed of fout (Super G en lawine): de stellingen van de docent
+window.SNOW_SET.stellingen = [
+  {"h": "H3", "t": "In 1947 kregen voor het eerst mensen die niet meer konden werken een uitkering van de overheid.", "goed": true},
+  {"h": "H3", "t": "De Noodwet was alleen voor ouderen die vroeger hard hadden gewerkt.", "goed": false},
+  {"h": "H3", "t": "Veel ouderen hadden door de crisis en de oorlog geen spaargeld meer.", "goed": true},
+  {"h": "H3", "t": "Kees dacht eerst dat meneer Drees het geld uit eigen zak betaalde.", "goed": true},
+  {"h": "H3", "t": "De Noodwet werd in 1957 vervangen door de AOW.", "goed": true},
+  {"h": "H3", "t": "George Marshall was een Amerikaanse minister.", "goed": true},
+  {"h": "H3", "t": "Alleen Nederland kreeg geld uit Amerika.", "goed": false},
+  {"h": "H3", "t": "Met het geld werden onder andere wegen en bruggen hersteld.", "goed": true},
+  {"h": "H3", "t": "Nederland kreeg ruim 1 miljard dollar.", "goed": true},
+  {"h": "H3", "t": "De PvdA wilde dat het geld ook naar de zwakkeren in Nederland ging.", "goed": true},
+  {"h": "H3", "t": "De Marshallhulp maakte de economie van Nederland zwakker.", "goed": false},
+  {"h": "H3", "t": "Halverwege de jaren zestig stegen de lonen soms wel met tien procent.", "goed": true},
+  {"h": "H3", "t": "Na de loongolf hadden mensen alleen geld voor hun dagelijkse levensbehoeften.", "goed": false},
+  {"h": "H3", "t": "De uitkeringen groeiden mee met de lonen.", "goed": true},
+  {"h": "H3", "t": "Werkenden staan een deel van hun loon af via belastingen en premies.", "goed": true},
+  {"h": "H3", "t": "In 1959 werd in Nederland aardgas ontdekt.", "goed": true},
+  {"h": "H3", "t": "De overheid verdiende bijna niets aan het aardgas.", "goed": false},
+  {"h": "H4", "t": "De uitkeringen stegen mee met de lonen.", "goed": true},
+  {"h": "H4", "t": "Er was veel controle of iemand echt niet meer kon werken.", "goed": false},
+  {"h": "H4", "t": "Een uitkering was soms hoger dan het loon.", "goed": true},
+  {"h": "H4", "t": "Door de vergrijzing waren er minder AOW-uitkeringen nodig.", "goed": false}
+];

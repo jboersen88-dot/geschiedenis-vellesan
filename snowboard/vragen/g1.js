@@ -160,3 +160,26 @@ window.SNOW_SET.vragen = [
   {"h": "H4", "n": 1, "vraag": "Wat betekent 'Consumptiemaatschappij'?", "goed": "Een samenleving waarin mensen veel (luxe) spullen kopen", "fout": ["Snelle bevolkingsgroei doordat er minder mensen sterven", "Iedereen krijgt bonnen; je mag alleen kopen met een bon", "Amerikaanse hulp aan Europa om de economie te herstellen"], "uitleg": "Consumptiemaatschappij: Een samenleving waarin mensen veel (luxe) spullen kopen."},
   {"h": "H4", "n": 1, "vraag": "Wat betekent 'Oliecrisis'?", "goed": "In 1973 leverden enkele Arabische landen tijdelijk geen olie", "fout": ["Snelle bevolkingsgroei doordat er minder mensen sterven", "Amerikaanse hulp aan Europa om de economie te herstellen", "Een samenleving waarin mensen veel (luxe) spullen kopen"], "uitleg": "Oliecrisis: In 1973 leverden enkele Arabische landen tijdelijk geen olie."}
 ];
+// goed of fout (Super G en lawine): de stellingen van de docent
+window.SNOW_SET.stellingen = [
+  {"h": "H1", "t": "Demografie gaat over de bevolking.", "goed": true, "kop": "De demografische revolutie"},
+  {"h": "H1", "t": "Door beter eten en betere hygiëne gingen er veel minder mensen dood.", "goed": true, "kop": "De demografische revolutie"},
+  {"h": "H1", "t": "De bevolking groeide doordat er veel meer kinderen geboren werden.", "goed": false, "kop": "De demografische revolutie"},
+  {"h": "H1", "t": "Door het waterrad heb je veel meer kracht.", "goed": true, "kop": "Het waterrad"},
+  {"h": "H1", "t": "Je kunt meerdere Spinning Jenny's aan elkaar koppelen.", "goed": true, "kop": "Het waterrad"},
+  {"h": "H1", "t": "Bij laag water draait het waterrad juist beter.", "goed": false, "kop": "Het waterrad"},
+  {"h": "H1", "t": "Er waren veel te weinig arbeiders.", "goed": false, "kop": "Werken in de fabriek"},
+  {"h": "H1", "t": "De lonen waren laag.", "goed": true, "kop": "Werken in de fabriek"},
+  {"h": "H1", "t": "De machines draaiden dag en nacht.", "goed": true, "kop": "Werken in de fabriek"},
+  {"h": "H1", "t": "Een werkdag duurde 12 uur.", "goed": true, "kop": "Werken in de fabriek"},
+  {"h": "H2", "t": "Nederland kon nog goed handelen.", "goed": true},
+  {"h": "H2", "t": "De boeren hadden te weinig werk en inkomen.", "goed": false},
+  {"h": "H2", "t": "Bedrijven hadden een reden nodig om te innoveren.", "goed": true},
+  {"h": "H3", "t": "Op het platteland werkten kinderen gewoon door.", "goed": true, "kop": "Het Kinderwetje was een goed idee, maar…"},
+  {"h": "H3", "t": "In winkels mochten kinderen niet meer werken.", "goed": false, "kop": "Het Kinderwetje was een goed idee, maar…"},
+  {"h": "H3", "t": "Er werd streng gecontroleerd en gestraft.", "goed": false, "kop": "Het Kinderwetje was een goed idee, maar…"},
+  {"h": "H3", "t": "Ouders konden het geld van hun kinderen niet missen.", "goed": true, "kop": "Het Kinderwetje was een goed idee, maar…"},
+  {"h": "H3", "t": "Rijke mensen mochten hun bezit houden.", "goed": false, "kop": "De communisten grepen de macht in Rusland"},
+  {"h": "H3", "t": "Al het bezit werd van de staat.", "goed": true, "kop": "De communisten grepen de macht in Rusland"},
+  {"h": "H3", "t": "Iedereen verdiende evenveel.", "goed": true, "kop": "De communisten grepen de macht in Rusland"}
+];

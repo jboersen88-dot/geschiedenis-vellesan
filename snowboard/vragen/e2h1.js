@@ -137,3 +137,32 @@ window.SNOW_SET.vragen = [
   {"h": "Rekenen", "n": 1, "vraag": "Hoe reken je een gemiddelde uit?", "goed": "Alles optellen, delen door het aantal", "fout": ["Het hoogste getal min het laagste getal", "Alles optellen, delen door 100", "Het middelste getal kiezen"], "uitleg": "Gemiddelde = totaal : aantal. Je telt alles op en deelt door het aantal getallen."},
   {"h": "Rekenen", "n": 3, "vraag": "Een toets telt 1 keer, een proefwerk telt 3 keer. Hoe reken je je gemiddelde uit?", "goed": "(toets × 1 + proefwerk × 3) : 4", "fout": ["(toets + proefwerk) : 2", "(toets × 1 + proefwerk × 3) : 2", "toets × 1 + proefwerk × 3"], "uitleg": "Het proefwerk telt 3 keer mee. Je deelt dus door 1 + 3 = 4."}
 ];
+// goed of fout (Super G en lawine): de stellingen van de docent
+window.SNOW_SET.stellingen = [
+  {"h": "1.1", "t": "Schaarste betekent dat je te weinig geld, tijd of spullen hebt voor al je behoeften.", "goed": true, "n": 2},
+  {"h": "1.1", "t": "Alleen mensen met weinig geld hebben met schaarste te maken.", "goed": false, "n": 2},
+  {"h": "1.1", "t": "Ook bedrijven moeten keuzes maken.", "goed": true, "n": 2},
+  {"h": "1.2", "t": "Geld is ontstaan omdat ruilen zonder geld lastig was.", "goed": true, "n": 2},
+  {"h": "1.2", "t": "Na de gouden en zilveren munten kwam eerst het giraal geld en daarna het papiergeld.", "goed": false, "n": 2},
+  {"h": "1.2", "t": "Goud en zilver werden als geld gebruikt omdat ze zeldzaam en waardevol waren.", "goed": true, "n": 2},
+  {"h": "1.2", "t": "Als je geld pint bij een geldautomaat, wordt giraal geld chartaal geld.", "goed": true, "n": 2},
+  {"h": "1.2", "t": "Ongeveer de helft van al het geld is chartaal geld.", "goed": false, "n": 2},
+  {"h": "1.2", "t": "Een nadeel van digitaal betalen is dat je makkelijker het overzicht verliest.", "goed": true, "n": 2},
+  {"h": "1.2", "t": "Bij contant betalen mag een winkel het bedrag afronden op 5 cent.", "goed": true, "n": 2},
+  {"h": "1.3", "t": "Zelf je band plakken is zelfvoorziening.", "goed": true, "n": 1},
+  {"h": "1.3", "t": "Bij zelfvoorziening koop je iets in een winkel.", "goed": false, "n": 1},
+  {"h": "1.3", "t": "Een voordeel van zelfvoorziening is dat het minder geld kost.", "goed": true, "n": 1},
+  {"h": "1.4", "t": "'Beste koop' betekent: goede kwaliteit voor een lage prijs.", "goed": true, "n": 2},
+  {"h": "1.4", "t": "'Beste uit de test' betekent: het goedkoopste product.", "goed": false, "n": 2},
+  {"h": "1.4", "t": "De Consumentenbond wordt betaald door de merken die ze testen.", "goed": false, "n": 2},
+  {"h": "1.4", "t": "Bij een vergelijkend warenonderzoek testen deskundigen producten van verschillende merken.", "goed": true, "n": 2},
+  {"h": "1.4", "t": "In de EU heb je minstens 2 jaar garantie op elektronica.", "goed": true, "n": 1},
+  {"h": "1.4", "t": "Fabrieksgarantie is extra garantie die het merk zelf geeft.", "goed": true, "n": 1},
+  {"h": "1.4", "t": "Als je een product laat vallen, heb je altijd recht op een nieuw product.", "goed": false, "n": 1},
+  {"h": "1.4", "t": "De NVWA controleert of de Warenwet wordt nageleefd.", "goed": true, "n": 1},
+  {"h": "1.4", "t": "De Warenwet zorgt ervoor dat producten, zoals eten, veilig zijn.", "goed": true, "n": 1},
+  {"h": "1.4", "t": "De NVWA is een merk dat eten maakt.", "goed": false, "n": 1},
+  {"h": "1.4", "t": "Een houdbaarheidsdatum laat zien tot wanneer eten veilig en goed is.", "goed": true, "n": 2},
+  {"h": "1.4", "t": "De NVWA controleert de hygiëne in restaurants.", "goed": true, "n": 2},
+  {"h": "1.4", "t": "De Warenwet regelt hoeveel garantie je op een telefoon krijgt.", "goed": false, "n": 2}
+];
