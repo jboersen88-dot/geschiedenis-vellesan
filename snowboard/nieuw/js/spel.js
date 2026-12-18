@@ -598,6 +598,7 @@ function grind(r, d, y, stuur) {
 function stap(dt, eersteStap) {
   spel.tijd += dt;
   if (R.zwaar > 0) R.zwaar -= dt;
+  if (R.para && (R.grond || R.rail)) paraDicht();     // vangnet: op de sneeuw of een rail is je parachute altijd dicht
   if (sneeuwT > 0) { sneeuwT -= dt; if (sneeuwT <= 0) $('sneeuwbal').classList.remove('zie'); }
   if (springBuffer > 0) springBuffer -= dt;
   if (R.veilig > 0) R.veilig -= dt;
