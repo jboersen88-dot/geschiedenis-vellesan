@@ -485,6 +485,24 @@ if name in POEDERRIT and 'class="gtile gsneeuw"' not in s:
     s = s[:m.end()] + tegel + s[m.end():]
     s = rep(s, "</style>", ".gtile.gsneeuw{background:linear-gradient(135deg,#173f73,#1f5f4e);text-decoration:none}\n</style>")
 
+# Edu-Racer die in de pagina zelf zit (window.EDU_RACER_HTML, j2h1 en j2h2): de motor komt altijd uit racer/sjabloon.html,
+# zodat dit spel dezelfde verbeteringen krijgt als de andere racers (3D-beeld uit racer3d/, schansen; 18 dec 2026).
+# De vragen, sorteersets en instellingen bovenin het spel blijven zoals de docent ze maakte. Het 3D-beeld laadt met
+# ../../racer3d/: een srcdoc-frame zoekt paden vanaf deze pagina (economie/<map>/oefen.html).
+m = re.search(r'window\.EDU_RACER_HTML=("(?:[^"\\]|\\.)*")', s)
+if m:
+    spel = json.loads(m.group(1))
+    sj = open(os.path.join(ECO, "racer", "sjabloon.html"), encoding="utf-8").read()
+    MOTOR = "// ===== VANAF HIER NIETS AANPASSEN ====="
+    i = spel.index(MOTOR); j = spel.index("</script>", i)
+    a = sj.index(MOTOR); b = sj.index("</script>", a)
+    spel = spel[:i] + sj[a:b] + spel[j:]
+    MOD = re.compile(r'<script type="module" src="[^"]*racer3d/racer3d\.js[^"]*"></script>\n')
+    spel = MOD.sub("", spel)
+    k = spel.rindex("</body>")
+    spel = spel[:k] + MOD.search(sj).group(0) + spel[k:]
+    s = s[:m.start(1)] + json.dumps(spel, ensure_ascii=False).replace("<", "\\u003c") + s[m.end(1):]
+
 for gone in ["Plus+Jakarta", 'data-tab="les"', 'data-tab="films"', 'class="top"']:
     assert gone not in s, gone
 # onderdeel.js: vaste balk terug naar het Oefenlab als de leerling via een SE-pagina komt (?od= of ?vse=)

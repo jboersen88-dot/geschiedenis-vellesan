@@ -1,0 +1,34 @@
+// Zo maak je racer3d/motor.js opnieuw (alleen nodig als het 3D-beeld een nieuw onderdeel van een bibliotheek gebruikt):
+//   npm install three@0.187.0 postprocessing@6.39.6 simplex-noise@4.0.3 three.quarks@0.18.0 troika-three-text@0.54.0 \
+//               cannon-es@0.20.0 maath@0.10.8 n8ao@2.1.2 esbuild
+//   zet de tekst hieronder in motor-entry.js (zonder deze uitleg) en voeg de nieuwe naam toe
+//   npx esbuild motor-entry.js --bundle --format=esm --minify --target=es2020 --legal-comments=eof --outfile=racer3d/motor.js
+// Hoog daarna in alle racer3d-bestanden en in de racers (racer.html, economie/racer/sjabloon.html) het versienummer op
+// (?v=JJJJMMDD), en bouw de racers opnieuw (zie docs/OVERZICHT.md).
+// EduRacer 3D-motor: alleen de delen van de bibliotheken die het 3D-beeld van de racer gebruikt.
+// Three.js r187 (MIT), postprocessing 6.39.6 (Zlib), simplex-noise 4.0.3 (MIT),
+// three.quarks 0.18.0 (MIT), troika-three-text 0.54.0 (MIT), cannon-es 0.20.0 (MIT),
+// maath 0.10.8 (MIT), n8ao 2.1.2 (CC0). Zie LICENTIES.txt.
+export { AdditiveBlending, BackSide, BoxGeometry, BufferAttribute, BufferGeometry, CanvasTexture, CapsuleGeometry, CircleGeometry,
+  ClampToEdgeWrapping, Color, ConeGeometry, CylinderGeometry, DirectionalLight, DoubleSide, DynamicDrawUsage, Euler, ExtrudeGeometry,
+  Float32BufferAttribute, Fog, Group, HalfFloatType, HemisphereLight, IcosahedronGeometry, InstancedMesh, MathUtils, Matrix4, Mesh,
+  MeshBasicMaterial, MeshLambertMaterial, MeshPhysicalMaterial, MeshStandardMaterial, NeutralToneMapping, NoToneMapping, NormalBlending,
+  PMREMGenerator, PerspectiveCamera, PlaneGeometry, Quaternion, RepeatWrapping, SRGBColorSpace, Scene, ShaderMaterial, Shape,
+  SphereGeometry, TorusGeometry, Vector2, Vector3, WebGLRenderer } from 'three';
+export { mergeGeometries, toCreasedNormals } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
+export { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
+export { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
+export { EffectComposer, RenderPass, EffectPass, BloomEffect, VignetteEffect, ToneMappingEffect, ToneMappingMode,
+  SMAAEffect, SMAAPreset, HueSaturationEffect, BrightnessContrastEffect } from 'postprocessing';
+export { createNoise2D } from 'simplex-noise';
+import { ApplyForce, BatchedRenderer, Bezier, CircleEmitter, ColorOverLife, ColorRange, ConeEmitter, ConstantColor, ConstantValue,
+  Gradient, IntervalValue, ParticleSystem, PiecewiseBezier, PointEmitter, RandomColor, RenderMode, RotationOverLife, SizeOverLife,
+  SphereEmitter, Vector3 as QVector3, Vector4 as QVector4 } from 'three.quarks';
+export const Q = { ApplyForce, BatchedRenderer, Bezier, CircleEmitter, ColorOverLife, ColorRange, ConeEmitter, ConstantColor, ConstantValue,
+  Gradient, IntervalValue, ParticleSystem, PiecewiseBezier, PointEmitter, RandomColor, RenderMode, RotationOverLife, SizeOverLife,
+  SphereEmitter, Vector3: QVector3, Vector4: QVector4 };
+import { Body, Box, Plane, Vec3, World } from 'cannon-es';
+export const CANNON = { Body, Box, Plane, Vec3, World };
+export { Text as TroikaText } from 'troika-three-text';
+export { easing } from 'maath';
+export { N8AOPostPass } from 'n8ao';
