@@ -4,8 +4,8 @@
 import {
   BufferGeometry, BufferAttribute, InstancedMesh, MeshStandardMaterial, Matrix4, Quaternion, Vector3, Color,
   DynamicDrawUsage
-} from './motor.js?v=20261216a';
-import { hoogte, midden, breedte, hash2, ruisBos, BROK, zaadRng } from './wereld.js?v=20261216a';
+} from './motor.js?v=20261218a';
+import { hoogte, midden, breedte, hash2, ruisBos, BROK, zaadRng } from './wereld.js?v=20261218a';
 
 const GROEN = [new Color(0x1d3b2a), new Color(0x22442e), new Color(0x1a3526), new Color(0x2a4a32)];
 const STAM = new Color(0x4a3a2e);
@@ -123,13 +123,16 @@ export class Bos {
         const d = x - midden(s);
         const e = Math.abs(d) - breedte(s);
         if (e > 760) continue;                          // boomgrens
-        // bosvlekken, dichter naar de randen, open in het midden van het dal
+        // bosvlekken, dichter naar de randen, breed open in het midden van het dal
+        // (Joost, 18 dec: meer ruimte naar links en rechts, en op sommige plekken de bomen verder uit elkaar)
         let dicht = 0.55 * ruisBos(x / 260, z / 260) + 0.3 * ruisBos(x / 70 + 13, z / 70) + 0.15 * ruisBos(x / 23, z / 23 + 7);
-        dicht += 0.5 * Math.min(1, Math.max(0, (Math.abs(d) - 70) / 260));
-        dicht -= 0.35 * Math.max(0, 1 - Math.abs(d) / 55);
+        dicht += 0.5 * Math.min(1, Math.max(0, (Math.abs(d) - 150) / 320));
+        dicht -= 0.35 * Math.max(0, 1 - Math.abs(d) / 120);
         dicht -= Math.max(0, (e - 350) / 500);
         const drempel = 0.45 + (1 - this.dichtheid) * 0.35;
-        if (dicht < drempel && h3 > 0.012) continue;      // een paar losse bomen overal
+        if (dicht < drempel && h3 > 0.008) continue;      // een paar losse bomen overal
+        // open bos: hier staat maar een op de drie bomen, dus ruim uit elkaar (je kunt ertussendoor slalommen)
+        if (ruisBos(x / 150 + 71, z / 150 - 29) > 0.1 && hash2(gi, gj, 77) > 0.34) continue;
         const y = hoogte(x, z);
         // niet op steile rotsen
         const hx = hoogte(x + 2, z) - hoogte(x - 2, z), hz = hoogte(x, z + 2) - hoogte(x, z - 2);

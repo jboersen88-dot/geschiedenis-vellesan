@@ -118,3 +118,18 @@ window.SNOW_SET.vragen = [
   {"h": "Rekenen", "n": 3, "vraag": "Je hebt elke week €20 zakgeld. Welke som geeft je zakgeld per maand?", "goed": "€20 × 52 : 12", "fout": ["€20 × 4", "€20 × 12 : 52", "€20 : 52 × 12"], "uitleg": "Eerst naar een jaar (× 52), dan naar een maand (: 12)."},
   {"h": "Rekenen", "n": 2, "vraag": "Een percentage van 6,48 rond je af op …", "goed": "6,5%", "fout": ["6%", "6,4%", "6,48%"], "uitleg": "Een percentage rond je af op één decimaal. Na de 4 komt een 8, dus omhoog."}
 ];
+// goed of fout (Super G en lawine): de stellingen van de docent
+window.SNOW_SET.stellingen = [
+  {"h": "2.1", "t": "Kinderbijslag is een uitkering.", "goed": true, "n": 1},
+  {"h": "2.1", "t": "Iemand met een eigen kapperszaak krijgt loon.", "goed": false, "n": 1},
+  {"h": "2.1", "t": "Een uitkering krijg je van de overheid.", "goed": true, "n": 1},
+  {"h": "2.3", "t": "Bij een bank kun je geld lenen vanaf 18 jaar.", "goed": true, "n": 1},
+  {"h": "2.3", "t": "Voordat je mag lenen, kijkt een bank of je genoeg inkomen hebt.", "goed": true, "n": 1},
+  {"h": "2.3", "t": "Lenen bij je ouders is meestal duurder dan lenen bij een bank.", "goed": false, "n": 1},
+  {"h": "2.4", "t": "De verzekeraar betaalt de financiële gevolgen van schade.", "goed": true, "n": 1},
+  {"h": "2.4", "t": "Risico is de kans dat je schade hebt.", "goed": true, "n": 1},
+  {"h": "2.4", "t": "Een verzekeraar kan alle schades betalen, omdat bijna iedereen elk jaar schade heeft.", "goed": false, "n": 1},
+  {"h": "2.4", "t": "In de polisvoorwaarden staat waar je wel of geen recht op hebt.", "goed": true, "n": 2},
+  {"h": "2.4", "t": "De verzekerde is het bedrijf waar je een verzekering afsluit.", "goed": false, "n": 2},
+  {"h": "2.4", "t": "Een verzekering zonder eigen risico heeft een lagere premie.", "goed": false, "n": 2}
+];

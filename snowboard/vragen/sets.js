@@ -5,6 +5,7 @@ window.SNOW_SETS = [
   "vak": "Geschiedenis 3",
   "titel": "De industriële samenleving",
   "aantal": 158,
+  "stellingen": 20,
   "gecontroleerd": true
  },
  {
@@ -12,6 +13,7 @@ window.SNOW_SETS = [
   "vak": "Geschiedenis 3",
   "titel": "Sociale zekerheid en verzorgingsstaat",
   "aantal": 106,
+  "stellingen": 21,
   "gecontroleerd": true
  },
  {
@@ -19,6 +21,7 @@ window.SNOW_SETS = [
   "vak": "Economie 2 mavo",
   "titel": "H1 Wat heb je nodig?",
   "aantal": 135,
+  "stellingen": 26,
   "gecontroleerd": false
  },
  {
@@ -26,6 +29,7 @@ window.SNOW_SETS = [
   "vak": "Economie 2 mavo",
   "titel": "H2 Jij en je geld",
   "aantal": 116,
+  "stellingen": 12,
   "gecontroleerd": false
  },
  {
@@ -33,6 +37,7 @@ window.SNOW_SETS = [
   "vak": "Economie 2 mavo",
   "titel": "H3 Aan het werk",
   "aantal": 110,
+  "stellingen": 26,
   "gecontroleerd": false
  },
  {
@@ -40,6 +45,7 @@ window.SNOW_SETS = [
   "vak": "Economie 3 mavo",
   "titel": "SE 3.13: H3 De bank en jouw geld",
   "aantal": 59,
+  "stellingen": 66,
   "gecontroleerd": false
  },
  {
@@ -47,6 +53,7 @@ window.SNOW_SETS = [
   "vak": "Economie 4 mavo",
   "titel": "SE H5, H6 en H7: overheid en belasting",
   "aantal": 287,
+  "stellingen": 239,
   "gecontroleerd": false
  },
  {
@@ -54,6 +61,7 @@ window.SNOW_SETS = [
   "vak": "Economie 3 havo/vwo",
   "titel": "H2 De rol van geld",
   "aantal": 49,
+  "stellingen": 14,
   "gecontroleerd": false
  }
 ];

@@ -112,3 +112,32 @@ window.SNOW_SET.vragen = [
   {"h": "3.3", "n": 1, "vraag": "Wat is automatisering?", "goed": "Machines nemen werk over van mensen", "fout": ["Mensen gaan meer uren werken", "Het minimumloon stijgt automatisch", "Je cao wordt automatisch verlengd"], "uitleg": "Robotisering is een vorm daarvan."},
   {"h": "3.4", "n": 1, "vraag": "Hoe helpt het UWV werklozen bij het vinden van een baan?", "goed": "Met hulp bij solliciteren en het aanbieden van vacatures", "fout": ["Door de schulden van werklozen voor hen af te betalen", "Door werklozen een eigen bedrijf cadeau te geven", "Door samen met de vakbond de cao te veranderen"], "uitleg": "Werklozen moeten ook zelf solliciteren."}
 ];
+// goed of fout (Super G en lawine): de stellingen van de docent
+window.SNOW_SET.stellingen = [
+  {"h": "3.1", "t": "Met een eigen bedrijf is de winst je inkomen.", "goed": true, "n": 2},
+  {"h": "3.1", "t": "Een zelfstandige schilder heeft ook zonder opdrachten elke maand een inkomen.", "goed": false, "n": 2},
+  {"h": "3.1", "t": "De meeste mensen in Nederland verdienen hun inkomen als werknemer.", "goed": true, "n": 2},
+  {"h": "3.1", "t": "Een vacature is een baan waarvoor een bedrijf iemand zoekt.", "goed": true, "n": 1},
+  {"h": "3.1", "t": "Als je solliciteert, stuur je een sollicitatiebrief en je cv.", "goed": true, "n": 1},
+  {"h": "3.1", "t": "Tijdens de proeftijd mag alleen de werknemer meteen stoppen.", "goed": false, "n": 1},
+  {"h": "3.1", "t": "Cao betekent collectieve arbeidsovereenkomst.", "goed": true, "n": 2},
+  {"h": "3.1", "t": "Een cao geldt voor één werknemer.", "goed": false, "n": 2},
+  {"h": "3.1", "t": "Een cao moet zich aan de wet houden.", "goed": true, "n": 2},
+  {"h": "3.1", "t": "In een cao staan afspraken over arbeidsvoorwaarden, zoals loon.", "goed": true, "n": 2},
+  {"h": "3.2", "t": "Bij arbeidsverdeling heeft iedereen in een bedrijf precies dezelfde taak.", "goed": false, "n": 2},
+  {"h": "3.2", "t": "Een loodgieter die alleen cv-ketels repareert, is gespecialiseerd.", "goed": true, "n": 2},
+  {"h": "3.2", "t": "Werk waar je goed in bent, doe je beter en sneller.", "goed": true, "n": 2},
+  {"h": "3.3", "t": "Arbo betekent arbeidsomstandigheden.", "goed": true, "n": 2},
+  {"h": "3.3", "t": "Een cao mag minder bescherming geven dan de Arbowet.", "goed": false, "n": 2},
+  {"h": "3.3", "t": "Voor jongeren gelden in de Arbeidstijdenwet extra regels.", "goed": true, "n": 2},
+  {"h": "3.3", "t": "Door robots verdwijnen sommige banen.", "goed": true, "n": 2},
+  {"h": "3.3", "t": "Door nieuwe techniek ontstaan ook nieuwe banen, zoals dronepiloot.", "goed": true, "n": 2},
+  {"h": "3.3", "t": "Bijscholing doe je voordat je ooit gewerkt hebt.", "goed": false, "n": 2},
+  {"h": "3.4", "t": "Ontslag is het einde van je arbeidsovereenkomst.", "goed": true, "n": 1},
+  {"h": "3.4", "t": "Je kunt ook zelf ontslag nemen.", "goed": true, "n": 1},
+  {"h": "3.4", "t": "Een opzegtermijn duurt meestal een jaar.", "goed": false, "n": 1},
+  {"h": "3.4", "t": "Bij een economische crisis stijgt de werkloosheid vaak.", "goed": true, "n": 2},
+  {"h": "3.4", "t": "Als werkgevers meer personeel nodig hebben, stijgt de werkloosheid.", "goed": false, "n": 2},
+  {"h": "3.4", "t": "Werkloosheid heeft ook gevolgen die niet over geld gaan, zoals minder contact met collega's.", "goed": true, "n": 2},
+  {"h": "3.4", "t": "Het UWV helpt werklozen bij het solliciteren.", "goed": true, "n": 2}
+];

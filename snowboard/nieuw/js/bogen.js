@@ -5,7 +5,7 @@
 import {
   Group, Mesh, MeshStandardMaterial, TubeGeometry, CatmullRomCurve3, Vector3, BoxGeometry,
   CylinderGeometry, CanvasTexture, SRGBColorSpace, BufferAttribute
-} from './motor.js?v=20261216a';
+} from './motor.js?v=20261218a';
 
 // B = breedte tussen het hart van de buizen, H = hoogte tot het hart van de bovenste buis, R = straal van de hoeken.
 export const BOOG = {
