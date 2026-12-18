@@ -80,7 +80,7 @@ Houd leren en oefenen gescheiden. Geen lesstof in de oefenomgeving, geen oefenin
 
 ## Techniek
 
-- Gewone HTML, CSS en JavaScript. Geen framework, geen build-stap voor de site, geen externe bibliotheken. Enige uitzondering: Poederrit 3D in `snowboard/nieuw/` (Three.js, besluit 9 in `docs/besluiten.md`).
+- Gewone HTML, CSS en JavaScript. Geen framework, geen build-stap voor de site, geen externe bibliotheken. Uitzonderingen: Poederrit 3D in `snowboard/nieuw/` (Three.js, besluit 9 in `docs/besluiten.md`) en het 3D-beeld van de EduRacer in `racer3d/` (besluit 11).
 - Inhoud staat in databestanden, pagina's komen uit bouwscripts. Pas nooit een gebouwd bestand met de hand aan:
   - `boekje-2/app.html`: `python3 -I boekje-2/bouw.py` (ook na elke wijziging aan `app.html`)
   - `economie/<map>/oefen.html`, `route.json`, `toets.html`: `bouw-oefen.py`, `bouw-route.py`, `bouw-toets.py`

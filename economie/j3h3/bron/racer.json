@@ -20,6 +20,7 @@
   "verbeteringen": ["rekenAlleenQuizEnVallen", "uitlegBlijftStaan", "denkfout"],
 
   "vragenbank": {
+    "weg": ["afweging-1-02", "hypo-1-01"],
     "uitleg": {
       "ruil-3-02": "Youssef ruilt een dienst (de fiets maken) voor geld. Daarna ruilt hij geld voor een pizza: twee keer zit er geld tussen.",
       "motief-3-02": "Mila spaart voor een doel en heeft het geld over 4 jaar nodig. Een spaardeposito van 4 jaar geeft een vaste rente, en het geld komt op tijd vrij.",

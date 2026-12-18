@@ -84,5 +84,8 @@ for a, b in [('spelId: "gesch3-H1H4",', 'spelId: "gesch3-SZ",     '),
 src = src.replace("<html lang=\"nl\">", "<!-- GEBOUWD door boekje-2/bouw-racer.py uit racer.html en boekje-2/data-bron.py. Niet met de hand aanpassen. -->\n<html lang=\"nl\">", 1)
 # terug.js staat in de root; in boekje 2 is de terugweg zonder verwijzer de startpagina van boekje 2
 src = src.replace('<script src="terug.js" data-terug-in="#s-start,#s-kies" data-terug-href="boekje-1.html">', '<script src="../terug.js" data-terug-in="#s-start,#s-kies" data-terug-href="index.html">')
+# het 3D-beeld (racer3d/) staat ook in de root
+assert src.count('<script type="module" src="racer3d/racer3d.js') == 1
+src = src.replace('<script type="module" src="racer3d/racer3d.js', '<script type="module" src="../racer3d/racer3d.js')
 open(os.path.join(ROOT, "boekje-2", "racer.html"), "w", encoding="utf-8").write(src)
 print("boekje-2/racer.html: %d vragen (%d met korte versie), %d sorteersets" % (len(vragen), sum("kort" in v for v in vragen), len(sets)))
