@@ -11,8 +11,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <noscript><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"></noscript>
 <link rel="stylesheet" href="../spel.css?v=20261215a">
-<link rel="stylesheet" href="nieuw.css?v=20261218a">
-<link rel="modulepreload" href="js/motor.js?v=20261218a">
+<link rel="stylesheet" href="nieuw.css?v=20261218b">
+<link rel="modulepreload" href="js/motor.js?v=20261218b">
 </head>
 <body>
 
@@ -78,6 +78,7 @@
     <div id="spiegelBeeld" class="spiegel-beeld"></div>
     <span class="spiegel-label">Lawine <b id="hSpiegel">0 m</b></span>
   </div>
+  <div id="comboFlits" class="combo-flits" aria-hidden="true"></div>
   <div id="trick" aria-hidden="true"></div>
   <div id="laadMeter" class="laad-meter" aria-hidden="true"><i id="springBalk"></i></div>
   <div id="tip" role="status"></div>
@@ -103,6 +104,7 @@
   <div class="knoppen rechts">
     <button type="button" class="knop grab" id="kIndy" aria-label="Indy Z: board vastpakken">Indy <kbd class="toets" aria-hidden="true">Z</kbd></button>
     <button type="button" class="knop grab" id="kMethod" aria-label="Method X: board vastpakken">Method <kbd class="toets" aria-hidden="true">X</kbd></button>
+    <button type="button" class="knop grab" id="kNose" aria-label="Nose C: neus of staart van je board vastpakken">Nose <kbd class="toets" aria-hidden="true">C</kbd></button>
     <button type="button" class="knop grab hoog" id="kFlip" aria-label="Flip: backflip">Flip <kbd class="toets" aria-hidden="true">↓</kbd></button>
     <div class="veeg-hint" aria-hidden="true"><b>Veeg</b><span><i>↑</i>spring · flip</span><span><i>↗</i>cork</span><span><i>←→</i>360</span><span><i>↓</i>grab</span></div>
     <button type="button" class="knop spring" id="kSpring">Spring <kbd class="toets" aria-hidden="true">spatie</kbd></button>
@@ -195,7 +197,7 @@
       <button type="button" role="tab" id="tabTricks" aria-controls="pTricks" aria-selected="false">Tricks</button>
     </div>
     <div id="pOpdr" role="tabpanel" aria-labelledby="tabOpdr">
-      <p class="niveau">Niveau <span id="sNiveau">1</span> van 8</p>
+      <p class="niveau">Niveau <span id="sNiveau">1</span> van 9</p>
       <ul id="sOpdrLijst" class="opdr"></ul>
     </div>
     <div id="pUitleg" role="tabpanel" aria-labelledby="tabUitleg" hidden>
@@ -209,12 +211,17 @@
         <li><b>Super G</b>: rijd door de blauwe boog rechts op de piste. Je krijgt <span data-inst="superGVragen">6</span> zinnen. Bij elke zin stop je en lees je rustig. Klopt de zin? Kies links <b>Goed</b>. Klopt hij niet? Kies rechts <b>Fout</b>. Daarna de finish.</li>
         <li><b>Lawine</b>: rijd door de oranje boog links op de piste. De lawine komt achter je aan. Hou <span data-inst="lawineDuur">45</span> seconden vol. Elke <span data-inst="lawineVraagElke">10</span> seconden een vraag: goed is een boost.</li>
         <li><b>Tricks</b>: elke trick geeft punten. Steeds dezelfde trick levert steeds minder op. Kijk bij Tricks hoe je ze doet.</li>
+        <li><b>Halfpipe</b>: rijd erin en stuur naar links en rechts. Dan rijd je tegen de wanden op en vlieg je erboven uit. Doe daar je tricks.</li>
+        <li><b>Pinguïns</b>: zie je het bord? Daar zitten boze pinguïns. Ze vallen je aan. Spring over ze heen of rijd eromheen.</li>
+        <li><b>Yeti</b>: een groot wit monster in het bos. Hij pakt je en gooit je de lucht in. Doe dan snel een trick.</li>
+        <li><b>Zoeken</b>: spring over de rendieren en zoek het ananashuisje. Dat geeft extra punten.</li>
       </ul>
     </div>
     <div id="pTricks" role="tabpanel" aria-labelledby="tabTricks" hidden>
       <ul class="uitleg trick-bediening">
-        <li><b>iPad</b>: veeg in de lucht. Omhoog: backflip. Schuin omhoog: cork. Opzij: 360. Omlaag: grab.</li>
-        <li><b>Laptop</b>: in de lucht draai je met de pijltjes. ↓ is een flip. Z en X: je pakt je board vast.</li>
+        <li><b>iPad</b>: veeg in de lucht. Omhoog: backflip. Schuin omhoog: cork. Opzij: 360. Omlaag: grab. Veeg nog eens omlaag: een andere grab.</li>
+        <li><b>Laptop</b>: in de lucht draai je met de pijltjes. ↓ is een flip. Z, X en C: je pakt je board vast. Druk nog eens: een andere grab.</li>
+        <li><b>Halfpipe</b>: stuur naar links en rechts. Hoe harder je de wand op rijdt, hoe hoger je vliegt.</li>
         <li><b>Rails</b>: land op een rail, box of de kabel van de skilift en glij. Tik of spring om eraf te gaan.</li>
         <li><b>Skilift</b>: spring van de ene kabel naar de andere. iPad: tik aan de kant van de andere kabel. Laptop: spatie met het pijltje.</li>
       </ul>
@@ -222,9 +229,14 @@
         <li><b>180 tot 1080</b><span>Draaien in de lucht</span><i>200+</i></li>
         <li><b>Backflip</b><span>Flip in de lucht</span><i>500</i></li>
         <li><b>Cork</b><span>Flip en draaien tegelijk</span><i>1000+</i></li>
-        <li><b>Indy, Method</b><span>Board vastpakken (Z, X)</span><i>150+</i></li>
-        <li><b>Raket</b><span>Indy en Method tegelijk</span><i>250+</i></li>
+        <li><b>Rodeo</b><span>Backflip met een 180</span><i>950</i></li>
+        <li><b>Indy, Mute, Japan</b><span>Grabs met Z</span><i>150+</i></li>
+        <li><b>Method, Melon, Stalefish</b><span>Grabs met X</span><i>170+</i></li>
+        <li><b>Nose grab, Tail grab, Crail</b><span>Grabs met C</span><i>160+</i></li>
+        <li><b>Raket</b><span>Z en X tegelijk</span><i>250+</i></li>
+        <li><b>Meer grabs</b><span>Twee of drie grabs in één sprong</span><i>+300</i></li>
         <li><b>Tweak</b><span>Een grab lang vasthouden</span><i>+250</i></li>
+        <li><b>Halfpipe</b><span>Frontside air, Backside air, McTwist</span><i>300+</i></li>
         <li><b>50-50</b><span>Recht over een rail</span><i>280/sec.</i></li>
         <li><b>Boardslide</b><span>Dwars over een rail</span><i>380/sec.</i></li>
         <li><b>Press</b><span>Op je neus of tail over de rail</span><i>460/sec.</i></li>
@@ -232,7 +244,7 @@
         <li><b>Kabelsprong</b><span>Naar de andere liftkabel springen</span><i>350</i></li>
         <li><b>Butter</b><span>Op je tail over de sneeuw</span><i>220/sec.</i></li>
         <li><b>Switch</b><span>Andersom rijden</span><i>×1,25</i></li>
-        <li><b>Combo</b><span>Elke gelande trick telt zwaarder</span><i>tot ×4</i></li>
+        <li><b>Combo</b><span>Elke gelande trick telt zwaarder, met vonken en licht</span><i>tot ×4</i></li>
       </ul>
     </div>
     <div class="schakels">
@@ -349,8 +361,8 @@
 </main>
 
 <noscript><p style="padding:24px;font-family:sans-serif">Dit spel heeft JavaScript nodig.</p></noscript>
-<script src="../vragen/sets.js?v=20261218a"></script>
-<script type="module" src="js/spel.js?v=20261218a"></script>
+<script src="../vragen/sets.js?v=20261218b"></script>
+<script type="module" src="js/spel.js?v=20261218b"></script>
 <script nomodule>document.getElementById('laden').querySelector('h2').textContent='Deze versie werkt niet in deze browser';document.getElementById('oudLink').hidden=false;</script>
 <script src="../../terug.js"></script>
 </body>
