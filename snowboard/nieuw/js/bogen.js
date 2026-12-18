@@ -1,17 +1,20 @@
-// Poederrit 3D · de grote bogen op de piste: SUPER G (rechts), LAWINE (links) en de FINISH van de Super G.
+// Poederrit 3D · de grote bogen op de piste: SUPER G (rechts), LAWINE (links), de FINISH, en de rode boog van de race
+// tegen de Kerstman (KERST, aan het begin van zijn baan, zie kerst.js).
 // Rijd door SUPER G of LAWINE en de minigame begint, midden in je vrije rit.
 // Dit bestand maakt alleen het beeld. dingen.js zet de bogen op de berg, spel.js regelt de minigames.
 
 import {
   Group, Mesh, MeshStandardMaterial, TubeGeometry, CatmullRomCurve3, Vector3, BoxGeometry,
   CylinderGeometry, CanvasTexture, SRGBColorSpace, BufferAttribute
-} from './motor.js?v=20261218a';
+} from './motor.js?v=20261218d';
 
 // B = breedte tussen het hart van de buizen, H = hoogte tot het hart van de bovenste buis, R = straal van de hoeken.
 export const BOOG = {
   superg: { B: 12, H: 7.6, R: 2.0, buis: 0.52, kleur: 0x2b63cf, gloed: 0x10306e, rand: 0x173f8f, voet: 0x1d2433 },
   lawine: { B: 17, H: 10, R: 2.8, buis: 0.72, kleur: 0xff7a1a, gloed: 0x8a3000, rand: 0xb83c0c, voet: 0x2a1a12 },
   finish: { B: 18, H: 6.6, R: 2.2, buis: 0.55, kleur: 0x2f8f86, gloed: 0x0d3a36, rand: 0x17473b, voet: 0x24303a },
+  // rood en wit gestreept, zoals een zuurstok
+  kerst: { B: 13, H: 7.2, R: 2.0, buis: 0.55, kleur: 0xffffff, gloed: 0x3a0a10, rand: 0x8f1724, voet: 0x2a1418, strepen: [0xd62839, 0xf7f4ee] },
 };
 
 const LETTER = '800 {g}px Inter, "Segoe UI", system-ui, -apple-system, sans-serif';
@@ -31,9 +34,12 @@ function boogGeo(b) {
   const nT = 160, nR = 14;
   const g = new TubeGeometry(new CatmullRomCurve3(pts, false, 'centripetal'), nT, b.buis, nR, false);
   const n = g.attributes.position.count, kl = new Float32Array(n * 3);
+  const st = b.strepen ? b.strepen.map((c) => [((c >> 16) & 255) / 255, ((c >> 8) & 255) / 255, (c & 255) / 255]) : null;
   for (let i = 0; i <= nT; i++) {
     const f = i % 8 === 0 ? 0.78 : 1;
-    for (let j = 0; j <= nR; j++) { const k = i * (nR + 1) + j; kl[k * 3] = f; kl[k * 3 + 1] = f; kl[k * 3 + 2] = f; }
+    // strepen: om de 6 ringen een andere kleur (de kleur van het materiaal is dan wit)
+    const k3 = st ? st[Math.floor(i / 6) % 2].map((c) => c * Math.pow(c, 1.2) * f) : [f, f, f];
+    for (let j = 0; j <= nR; j++) { const k = i * (nR + 1) + j; kl[k * 3] = k3[0]; kl[k * 3 + 1] = k3[1]; kl[k * 3 + 2] = k3[2]; }
   }
   g.setAttribute('color', new BufferAttribute(kl, 3));
   return g;
@@ -83,6 +89,14 @@ function bordTextuur(soort) {
     x.fillStyle = '#ffffff';
     x.font = LETTER.replace('{g}', '150'); x.fillText('LAWINE', 590, 104);
     x.font = LETTER.replace('{g}', '48'); x.fillStyle = '#ffe3c2'; x.fillText('DURF JIJ? ONTSNAP!', 590, 202);
+  } else if (soort === 'kerst') {
+    x.fillStyle = '#b3162b'; x.fillRect(0, 0, W, H);
+    // sneeuwvlokjes in de hoeken
+    x.fillStyle = 'rgba(255,255,255,.22)';
+    for (let i = 0; i < 26; i++) { const px = (i * 157) % W, py = (i * 71) % H; if (px > 150 && px < W - 150) continue; x.beginPath(); x.arc(px, py, 4 + (i % 3) * 3, 0, Math.PI * 2); x.fill(); }
+    x.fillStyle = '#ffffff';
+    x.font = LETTER.replace('{g}', '112'); x.fillText('KERSTMAN-RACE', W / 2, 104);
+    x.font = LETTER.replace('{g}', '44'); x.fillStyle = '#ffe1e5'; x.fillText('3 VRAGEN · DAN RACEN', W / 2, 200);
   } else {
     x.fillStyle = '#1f5f4e'; x.fillRect(0, 0, W, H);
     blokjes(x, 0, 0, 8, 32); blokjes(x, W - 8 * 32, 0, 8, 32);

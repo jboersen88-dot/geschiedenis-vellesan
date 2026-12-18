@@ -81,7 +81,12 @@ export class Geluid {
     this.piep(95 + k * 20, 0.22, 'sine', 0.18 * k + 0.05, 45);
   }
   munt(n) { this.piep(880 + (n % 5) * 70, 0.07, 'sine', 0.05, 1320); this.piep(1760 + (n % 5) * 140, 0.05, 'triangle', 0.02); }
-  trick() { this.piep(520, 0.12, 'sine', 0.07, 780); this.piep(780, 0.16, 'triangle', 0.03, 1170); }
+  // een gelande trick: hoe hoger de combo, hoe hoger het belletje; vanaf ×3 een akkoordje
+  trick(niveau = 1) {
+    const k = Math.pow(2, (Math.max(1, Math.min(4, niveau)) - 1) * 4 / 12);
+    this.piep(520 * k, 0.12, 'sine', 0.07, 780 * k); this.piep(780 * k, 0.16, 'triangle', 0.03, 1170 * k);
+    if (niveau >= 3) this.piep(1040 * k, 0.22, 'sine', 0.035, 1560 * k);
+  }
   sprong() { this.ruisStoot(0.18, 0.18, 'bandpass', 900, 0.9, 2400); this.piep(300, 0.1, 'square', 0.025, 520); }
   val() { this.ruisStoot(0.5, 0.5, 'lowpass', 1200, 0.7, 160); this.piep(140, 0.3, 'sawtooth', 0.06, 60); }
   tak() { this.ruisStoot(0.3, 0.3, 'bandpass', 1800, 1.2, 600); this.piep(220, 0.15, 'triangle', 0.05, 110); }

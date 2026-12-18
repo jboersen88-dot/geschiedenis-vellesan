@@ -1,6 +1,7 @@
 // Poederrit · Klassenrit op het digibord: instellen, meedoen (code + QR), live stand en het podium.
-import { maakKamer, kamerInfo, Verbinding, tijdTekst, REDENEN } from './klas.js?v=20261218a';
-import { qrSvg } from './qr.js?v=20261218a';
+// Elke speler heeft een poppetje in de kleuren uit de winkel. Tijdens de rit zie je wie wie pest.
+import { maakKamer, kamerInfo, Verbinding, tijdTekst, REDENEN } from './klas.js?v=20261218d';
+import { qrSvg } from './qr.js?v=20261218d';
 
 const $ = (id) => document.getElementById(id);
 const SLEUTEL = 'gv-poederrit2-bord-v1';            // sessionStorage: { code, sleutel } van de kamer op dit bord
@@ -10,7 +11,50 @@ const SETS = window.SNOW_SETS || [];
 let kamer = null, verbinding = null, spelers = [], klokKlok = 0, aftelOud = -1, instellen = false;
 // getallen van de server altijd als hele getallen tonen (ook als er ooit iets geks binnenkomt)
 const heel = (x) => Math.max(0, Math.round(Number(x) || 0));
-const heleGetallen = (s) => ({ ...s, naam: String(s.naam || 'Speler'), punten: heel(s.punten), goed: heel(s.goed), gesteld: heel(s.gesteld), ritten: heel(s.ritten) });
+const heleGetallen = (s) => ({ ...s, naam: String(s.naam || 'Speler'), punten: heel(s.punten), goed: heel(s.goed), gesteld: heel(s.gesteld), ritten: heel(s.ritten), schild: !!s.schild });
+
+// ---------------------------------------------------------------- het poppetje: jas, helm, bril en board in de kleuren uit de winkel
+const kleur = (c, d) => (typeof c === 'string' && /^#[0-9a-fA-F]{6}$/.test(c) ? c : d);
+function poppetje(u) {
+  u = u || {};
+  const jas = kleur(u.jas, '#ff6f61'), acc = kleur(u.accent, '#ffd166'), helm = kleur(u.helm, '#f4f6fb'), bril = kleur(u.bril, '#ff8a2a'), board = kleur(u.board, '#0f6b63');
+  return '<svg viewBox="0 0 32 32" aria-hidden="true">'
+    + '<rect x="3" y="27.2" width="26" height="3.4" rx="1.7" fill="' + board + '"/>'
+    + '<path d="M8.4 27.6V20a7.6 7.6 0 0 1 15.2 0v7.6z" fill="' + jas + '" stroke="rgba(15,40,34,.3)" stroke-width=".8"/>'
+    + '<rect x="8.4" y="21.2" width="15.2" height="2.6" fill="' + acc + '"/>'
+    + '<circle cx="16" cy="10.2" r="6.7" fill="' + helm + '" stroke="rgba(15,40,34,.3)" stroke-width=".8"/>'
+    + '<rect x="10.3" y="8.7" width="11.4" height="3.8" rx="1.9" fill="' + bril + '" stroke="rgba(15,40,34,.45)" stroke-width=".7"/>'
+    + '</svg>';
+}
+function zetPoppetje(el, u) {
+  const sleutel = JSON.stringify(u || null);
+  if (el.dataset.u === sleutel) return;
+  el.dataset.u = sleutel; el.innerHTML = poppetje(u);
+}
+
+// ---------------------------------------------------------------- wie pest wie (tijdens de rit)
+const PEST_TEKST = {
+  sneeuwbal: (v, n) => [v, ' gooit een sneeuwbal naar ', n],
+  benen: (v, n) => [v, ' geeft ', n, ' zware benen'],
+  punten: (v, n) => [v, ' pakt 10.000 punten van ', n, ' af'],
+  geblokt: (v, n) => ['Het schild van ', n, ' houdt ', v, ' tegen'],
+  schild: (v) => [v, ' staat eerste en pakt een schild'],
+};
+const gepestOp = new Map();          // naam -> tijd: die rij licht even paars op
+function pestBericht(b) {
+  const maak = PEST_TEKST[b.soort];
+  if (!maak || !kamer || kamer.pesten === false) return;
+  const ol = $('pestLijst'), li = document.createElement('li');
+  li.className = b.soort === 'schild' || b.soort === 'geblokt' ? 'schild' : 'pest';
+  const delen = maak(String(b.van || ''), String(b.naar || ''));
+  // namen vet, de rest gewone tekst
+  const namen = new Set([String(b.van || ''), String(b.naar || '')]);
+  delen.forEach((d) => { if (namen.has(d) && d) { const x = document.createElement('b'); x.textContent = d; li.appendChild(x); } else li.appendChild(document.createTextNode(d)); });
+  ol.prepend(li);
+  while (ol.children.length > 4) ol.lastElementChild.remove();
+  setTimeout(() => li.remove(), 9000);
+  if (b.naar && b.soort !== 'geblokt') { gepestOp.set(String(b.naar), Date.now()); tekenSpelers(); setTimeout(tekenSpelers, 6100); }
+}
 
 // ---------------------------------------------------------------- schermen
 const FASEN = ['fInstel', 'fMeedoen', 'fRit', 'fKlaar'];
@@ -36,12 +80,13 @@ function vulSets() {
 function gekozen() {
   const f = $('instelForm');
   return { set: (f.querySelector('input[name="set"]:checked') || {}).value || (SETS[0] && SETS[0].id) || 'g1',
-    rit: 'vrij', duur: Number(f.querySelector('input[name="duur"]:checked').value) };   // er is één rit: de vrije rit (met Super G en lawine)
+    rit: 'vrij', duur: Number(f.querySelector('input[name="duur"]:checked').value),   // er is één rit: de vrije rit (met Super G en lawine)
+    pesten: (f.querySelector('input[name="pesten"]:checked') || {}).value !== 'uit' };
 }
 function zetGekozen(k) {
   const f = $('instelForm');
   const kies = (naam, w) => { const i = f.querySelector('input[name="' + naam + '"][value="' + w + '"]'); if (i) i.checked = true; };
-  kies('set', k.set); kies('duur', k.duur);
+  kies('set', k.set); kies('duur', k.duur); kies('pesten', k.pesten === false ? 'uit' : 'aan');
 }
 
 $('instelForm').addEventListener('submit', async (e) => {
@@ -86,14 +131,16 @@ function verbind(instel) {
     bericht(b) {
       if (b.t === 'welkom' || b.t === 'kamer') kamerBericht(b);
       else if (b.t === 'lijst') { spelers = (b.spelers || []).map(heleGetallen); tekenSpelers(); }
+      else if (b.t === 'pest') pestBericht(b);
     },
   });
 }
 
 function kamerBericht(b) {
   const oud = kamer ? kamer.status : '';
-  kamer = { ...kamer, code: b.code, status: b.status, set: b.set, rit: b.rit, duur: b.duur, start: b.start, eind: b.eind, ronde: b.ronde };
+  kamer = { ...kamer, code: b.code, status: b.status, set: b.set, rit: b.rit, duur: b.duur, start: b.start, eind: b.eind, ronde: b.ronde, pesten: b.pesten !== false };
   zetGekozen(kamer);
+  $('pestLijst').hidden = !kamer.pesten;
   $('balkCodeTekst').textContent = kamer.code;
   if (kamer.status === 'wacht') { if (!instellen && (oud !== 'wacht' || $('fMeedoen').hidden)) toonMeedoen(); }
   else if (kamer.status === 'loopt') toonRit();
@@ -119,7 +166,7 @@ function toonMeedoen() {
   c.setAttribute('aria-label', 'Code ' + kamer.code.split('').join(' '));
   $('adres').textContent = adres.replace(/^https?:\/\//, '');
   const set = SETS.find((s) => s.id === kamer.set);
-  $('samenvatting').textContent = (set ? set.titel : kamer.set) + ' · ' + Math.round(kamer.duur / 60) + ' minuten';
+  $('samenvatting').textContent = (set ? set.titel : kamer.set) + ' · ' + Math.round(kamer.duur / 60) + ' minuten' + (kamer.pesten === false ? ' · pesten uit' : ' · pesten aan');
   tekenSpelers();
 }
 function tekenNamen() {
@@ -130,12 +177,14 @@ function tekenNamen() {
     let li = oud.get(s.id);
     if (!li) {
       li = document.createElement('li'); li.dataset.id = s.id;
-      const n = document.createElement('span'), x = document.createElement('button');
+      const pop = document.createElement('span'), n = document.createElement('span'), x = document.createElement('button');
+      pop.className = 'pop';
       x.type = 'button'; x.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>';
       x.addEventListener('click', () => { if (verbinding) verbinding.stuur({ t: 'weg', id: s.id }); });
-      li.appendChild(n); li.appendChild(x); ul.appendChild(li);
+      li.appendChild(pop); li.appendChild(n); li.appendChild(x); ul.appendChild(li);
     }
-    li.firstChild.textContent = s.naam;
+    zetPoppetje(li.children[0], s.u);
+    li.children[1].textContent = s.naam;
     li.lastChild.setAttribute('aria-label', 'Haal ' + s.naam + ' uit de klassenrit');
     li.classList.toggle('uit', !s.online);
   });
@@ -202,15 +251,19 @@ function tekenStand(ol, schuif) {
     let li = bestaand.get(s.id);
     if (!li) {
       li = document.createElement('li'); li.dataset.id = s.id;
-      li.innerHTML = '<span class="nr"></span><span class="naam"></span><span class="goed"></span><span class="pt"></span>';
+      li.innerHTML = '<span class="nr"></span><span class="pop"></span><span class="naam"></span><span class="goed"></span><span class="pt"></span>';
     }
     ol.appendChild(li);           // volgorde = plek
     li.className = i < 3 && s.punten > 0 ? 'p' + (i + 1) : '';
     if (!s.online && kamer && kamer.status === 'loopt') li.classList.add('uit');   // alleen tijdens de rit
+    if (schuif && s.schild) li.classList.add('schild');
+    if (schuif && Date.now() - (gepestOp.get(s.naam) || 0) < 6000) li.classList.add('gepest');
     li.children[0].textContent = i + 1;
-    li.children[1].textContent = s.naam;
-    li.children[2].textContent = s.goed + ' goed';
-    li.children[3].textContent = s.punten.toLocaleString('nl-NL');
+    zetPoppetje(li.children[1], s.u);
+    li.children[2].textContent = s.naam;
+    if (schuif && s.schild) { const vh = document.createElement('span'); vh.className = 'vh'; vh.textContent = ', heeft een schild'; li.children[2].appendChild(vh); }
+    li.children[3].textContent = s.goed + ' goed';
+    li.children[4].textContent = s.punten.toLocaleString('nl-NL');
     if (schuif && oudPt.has(s.id) && oudPt.get(s.id) !== String(s.punten) && !minderBeweging) {
       li.classList.remove('flits'); void li.offsetWidth; li.classList.add('flits');
     }
@@ -236,18 +289,19 @@ function toonKlaar() {
 }
 function tekenPodium() {
   const p = $('podium'), top = spelers.slice(0, 3).filter((s) => s.punten > 0);
-  const sleutel = top.map((s) => s.id + ':' + s.punten).join('|');
+  const sleutel = top.map((s) => s.id + ':' + s.punten + ':' + JSON.stringify(s.u || null)).join('|');
   if (p.dataset.sleutel === sleutel) return;
   p.dataset.sleutel = sleutel; p.textContent = '';
   [1, 0, 2].forEach((i) => {
     const s = top[i], d = document.createElement('div');
     d.className = 'trede p' + (i + 1);
     if (!s) { d.style.visibility = 'hidden'; d.innerHTML = '<span class="blok"></span>'; p.appendChild(d); return; }
-    const n = document.createElement('span'), pt = document.createElement('span'), b = document.createElement('span');
+    const pop = document.createElement('span'), n = document.createElement('span'), pt = document.createElement('span'), b = document.createElement('span');
+    pop.className = 'pop'; zetPoppetje(pop, s.u);
     n.className = 'wie-n'; n.textContent = s.naam;
     pt.className = 'wie-p'; pt.textContent = s.punten.toLocaleString('nl-NL') + ' punten · ' + s.goed + ' goed';
     b.className = 'blok'; b.textContent = i + 1;
-    d.appendChild(n); d.appendChild(pt); d.appendChild(b); p.appendChild(d);
+    d.appendChild(pop); d.appendChild(n); d.appendChild(pt); d.appendChild(b); p.appendChild(d);
   });
   const goed = spelers.reduce((s, x) => s + x.goed, 0), gesteld = spelers.reduce((s, x) => s + x.gesteld, 0);
   const ritten = spelers.reduce((s, x) => s + x.ritten, 0);

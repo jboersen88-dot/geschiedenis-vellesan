@@ -4,20 +4,24 @@
 // die blijft bestaan als terugval. Opslag op het apparaat gebruikt dezelfde sleutel, dus records
 // en opdrachten lopen gewoon door.
 
-import { Vector3, Quaternion, MathUtils, PerspectiveCamera } from './motor.js?v=20261218a';
-import { Omgeving, kiesNiveau, bewaarNiveau, NIVEAUS } from './omgeving.js?v=20261218a';
-import { Terrein, VerTerrein, maakSneeuwMateriaal, laadTexturen, grond, helling, midden } from './wereld.js?v=20261218a';
-import { Bos } from './bos.js?v=20261218a';
-import { Rijder } from './rijder.js?v=20261218a';
-import { Spoor, Poeder } from './sneeuw.js?v=20261218a';
-import { Dingen, valHoek, railPunt, railDichtst, BOOG_UIT } from './dingen.js?v=20261218a';
-import { Geluid } from './geluid.js?v=20261218a';
-import { Poorten, BOOG_AF, POORT_BREED, MIDDEN_VRIJ } from './poorten.js?v=20261218a';
-import { Vragenrij } from './vragenrij.js?v=20261218a';
-import { telOp, maakCode } from './code.js?v=20261218a';
-import { Lawine } from './lawine.js?v=20261218a';
-import { KlasRit } from './klasrit.js?v=20261218a';
-import * as W from './winkel.js?v=20261218a';
+import { Vector3, Quaternion, MathUtils, PerspectiveCamera } from './motor.js?v=20261218d';
+import { Omgeving, kiesNiveau, bewaarNiveau, NIVEAUS } from './omgeving.js?v=20261218d';
+import { Terrein, VerTerrein, maakSneeuwMateriaal, laadTexturen, grond, helling, midden, hoogte } from './wereld.js?v=20261218d';
+import { Bos } from './bos.js?v=20261218d';
+import { Rijder } from './rijder.js?v=20261218d';
+import { Spoor, Poeder } from './sneeuw.js?v=20261218d';
+import { Dingen, valHoek, railPunt, railDichtst, BOOG_UIT } from './dingen.js?v=20261218d';
+import { Geluid } from './geluid.js?v=20261218d';
+import { Poorten, BOOG_AF, POORT_BREED, MIDDEN_VRIJ } from './poorten.js?v=20261218d';
+import { Vragenrij } from './vragenrij.js?v=20261218d';
+import { telOp, maakCode } from './code.js?v=20261218d';
+import { Lawine } from './lawine.js?v=20261218d';
+import { KlasRit } from './klasrit.js?v=20261218d';
+import { Effecten } from './effecten.js?v=20261218d';
+import { Dieren } from './dieren.js?v=20261218d';
+import { Kerstman, baanMaat, overLip, lipSprong } from './kerst.js?v=20261218d';
+import * as W from './winkel.js?v=20261218d';
+import * as X from './extra.js?v=20261218d';
 
 const $ = (id) => document.getElementById(id);
 const klem = (v, a, b) => (v < a ? a : v > b ? b : v);
@@ -61,6 +65,40 @@ const INST = {
   laadMax: 0.55,            // zo lang vasthouden voor de hoogste sprong (seconden)
   ollie: 4.6,               // snelheid omhoog bij een tik (m/s); volle lading: FYS.spring + 1
   springPauze: 0.25,        // na een landing zo lang op de sneeuw voor je weer kunt springen (niet hup-hup-hup)
+  // de halfpipe (Joost, 18 dec): sturen geeft vaart opzij, de zwaartekracht trekt je van de wand terug
+  pipeStuur: 6,             // m/s² opzij als je stuurt (op de bodem en onderaan de wand): zo pomp je vaart
+  pipeZwaar: 10,            // m/s² terug naar de bodem, bovenaan de wand
+  pipeMax: 17,              // hoogste snelheid opzij (m/s)
+  pipePop: 1.8,             // vanzelf een beetje afzetten bij de rand (m/s omhoog)
+  pipeVyMax: 15,            // hooguit zo hard omhoog uit de pipe (ongeveer 5 meter boven de rand)
+  pipeHoud: 0.92,           // na een sprong uit de pipe hou je zoveel van je vaart over
+  pipeBinnen: 0.6,          // na de rand: zo hard (m/s) naar binnen, zodat je weer op de wand landt
+  // dieren en het ananashuisje (Joost en de klas, 18 dec)
+  pinguinPunten: 2500,      // langs de boze pinguïns zonder te vallen
+  yetiPunten: 3000,         // de yeti gooit je de lucht in
+  yetiGooi: 17,             // zo hard gooit hij je omhoog (m/s)
+  yetiHoud: 0.6,            // zo lang houdt hij je boven zijn kop (seconden)
+  rendierPunten: 1500,      // over een rendier gesprongen
+  ananasPunten: 5000,       // het ananashuisje gevonden
+  // de race tegen de Kerstman (Joost, 18 dec): eerst vragen, elk goed antwoord is voorsprong, dan racen op een afgezette baan
+  kerstVragen: 3,
+  kerstVoorsprong: 1.5,     // seconden voorsprong per goed antwoord
+  kerstPunten: 20000,       // de Kerstman verslagen
+  kerstPuntenMee: 5000,     // wel gefinisht, maar hij was eerst
+  kerstTijd: 10,            // seconden rijtijd erbij als je wint
+  kerstV: 1.05,             // zo hard rijdt de Kerstman: keer jouw snelheid op die helling (zonder voorsprong verlies je net)
+  // extra's uit de winkel (Joost, 18 dec): parachute, springveren en luchtsprongen (extra.js)
+  paraVal: 2.6,             // met de parachute open zak je hooguit zo snel naar de sneeuw onder je (m/s)
+  paraRem: 0.12,            // en verlies je zoveel van je vaart per seconde
+  paraMinV: 9,              // maar niet onder deze vaart (m/s)
+  verenSprong: 1.12,        // springveren: zoveel harder omhoog (ongeveer 25% hoger)
+  luchtSprong: 7.5,         // een luchtsprong: zo hard omhoog (m/s)
+  // pesten in de klassenrit (Joost, 18 dec: "iemand te kunnen pesten. Dus saboteren"). De Worker kiest wie en wat.
+  pestGoed: 3,              // zoveel goed in een vragenronde: een pestmunt op de piste (alles goed: twee)
+  pestAf: 70,               // zo ver voor je ligt de pestmunt (meter); de tweede nog eens zo ver
+  zwaarDuur: 12,            // zware benen: zo lang (seconden)
+  zwaarSprong: 0.75,        // zware benen: zoveel minder hard omhoog (ongeveer half zo hoog)
+  sneeuwbalDuur: 3.2,       // een sneeuwbal: zo lang sneeuw voor je ogen (seconden)
   // de bogen van de minigames: om en om SUPER G (rechts) en LAWINE (links), een stuk voor je op de piste
   boogEerste: 8,            // seconden rijden tot de eerste boog
   boogElke: 20,             // seconden vrij rijden na een boog (of na de minigame) tot de volgende
@@ -119,6 +157,8 @@ function zetRijniveau(n) {
   document.querySelectorAll('.rij-uitleg').forEach((p) => { p.textContent = RN.uitleg; });
 }
 const fmt = (n) => Math.round(n).toLocaleString('nl-NL');
+const fmt1 = (n) => (Math.round(n * 10) / 10).toLocaleString('nl-NL');
+const secTekst = (n) => { const t = fmt1(n); return t + (t === '1' ? ' seconde' : ' seconden'); };
 
 // ---------------------------------------------------------------- opslag (alleen op dit apparaat)
 const SLEUTEL = 'gv-snowboard-v1';                 // dezelfde als de eerste Poederrit
@@ -159,6 +199,8 @@ try {
 const DIRECT = adres.get('modus') === 'lawine' ? 'lawine' : adres.get('modus') === 'slalom' ? 'superg' : '';
 // De winkel: munten, gekochte spullen, wat je draagt en welke hoofdstukken je beheerst (winkel.js, eigen sleutel).
 const winkel = W.laad();
+// Extra's uit de winkel: parachutes, springveren en luchtsprongen (extra.js, eigen sleutel).
+const extra = X.laadExtra();
 function bewaar2() { try { localStorage.setItem(SLEUTEL2, JSON.stringify(data2)); } catch (e) { /* */ } }
 
 // ---------------------------------------------------------------- opdrachten (zelfde als de eerste Poederrit)
@@ -188,8 +230,14 @@ const OPDRACHTEN = [
   { id: 'hoog', n: 8, t: 'Grind een hoge rail een seconde lang', ok: (s) => s.railHoog >= 1 },
   { id: 'cork', n: 8, t: 'Doe een cork (Flip en draaien tegelijk)', ok: (s) => s.cork >= 1 },
   { id: 'lift', n: 8, t: 'Grind over de kabel van de skilift', ok: (s) => s.lift >= 0.5 },
+  // niveau 9 (18 dec): de nieuwe dingen op de berg
+  { id: 'grabs3', n: 9, t: 'Doe 3 verschillende grabs in één sprong', ok: (s) => s.grabsSprong >= 3 },
+  { id: 'pipe2', n: 9, t: 'Vlieg 2 meter boven de halfpipe uit', ok: (s) => s.pipeHoog >= 2 },
+  { id: 'ananas', n: 9, t: 'Vind het ananashuisje', ok: (s) => s.ananas >= 1 },
+  { id: 'kerst', n: 9, t: 'Versla de Kerstman', ok: (s) => s.kerst >= 1 },
 ];
-function niveauNu() { for (let n = 1; n <= 8; n++) { if (OPDRACHTEN.some((o) => o.n === n && !data.opdr[o.id])) return n; } return 8; }
+const NIVEAU_MAX = 9;
+function niveauNu() { for (let n = 1; n <= NIVEAU_MAX; n++) { if (OPDRACHTEN.some((o) => o.n === n && !data.opdr[o.id])) return n; } return NIVEAU_MAX; }
 function opdrachtenNu() { const n = niveauNu(); return OPDRACHTEN.filter((o) => o.n === n); }
 function aantalOpdrKlaar() { return OPDRACHTEN.filter((o) => data.opdr[o.id]).length; }
 
@@ -200,7 +248,7 @@ geluid.muziekAan = data.muziek;
 const piep = (f, d, s, v, f2) => geluid.piep(f, d, s, v, f2);
 
 // ---------------------------------------------------------------- de wereld
-let om, terrein, ver, bos, rijder, spoor, poeder, dingen, poorten, lawine = null;
+let om, terrein, ver, bos, rijder, spoor, poeder, dingen, poorten, effecten, dieren, kerstman, parachute, pestMunten, lawine = null;
 const focus = new Vector3();
 
 async function bouwWereld(voortgang) {
@@ -221,6 +269,11 @@ async function bouwWereld(voortgang) {
   dingen = new Dingen(om.scene, { schans: matSchans }, niveau);
   dingen.ruim = (x, z, r) => bos.ruimRond(x, z, r);
   poorten = new Poorten(om.scene, om.renderer);
+  effecten = new Effecten(om.scene, minderBeweging || niveau.naam === 'laag');
+  dieren = new Dieren(om.scene, dingen, grond, niveau);
+  kerstman = new Kerstman(om.scene, grond);
+  parachute = new X.Parachute(om.scene);
+  pestMunten = new X.PestMunten(om.scene);
 
   ritNieuw();
   focus.set(R.x, R.y, R.z);
@@ -251,12 +304,14 @@ let staat = 'laden';            // laden, stof, klas, start, spel, pauze, winkel
 let SET = null, HOOFDSTUK = '', H_LINK = adres.get('h') || '';
 let rij = null;                 // de vragen van deze rit (vragenrij.js)
 let R = {}, P = {}, ST = {}, spel = {};
-const toets = { vl: false, vr: false, l: false, r: false, spring: false, flip: false, indy: false, method: false, boost: false };
+const toets = { vl: false, vr: false, l: false, r: false, spring: false, flip: false, indy: false, method: false, nose: false, boost: false };
 let springBuffer = 0;
 let schud = 0;
 
 function sprongLeeg() {
-  P = { yaw: 0, pitch: 0, indy: 0, method: 0, raket: 0, rots: 0, lucht: 0, cork: 0, r5050: 0, rbs: 0, rnose: 0, rtail: 0, wissel: 0, railHoog: 0, railBox: 0, lift: 0, kabel: 0, butter: 0, tweak: 0, hert: 0, tak: 0, wasSwitch: false, hoogste: 0 };
+  P = { yaw: 0, pitch: 0, indy: 0, method: 0, raket: 0, rots: 0, lucht: 0, cork: 0, r5050: 0, rbs: 0, rnose: 0, rtail: 0, wissel: 0, railHoog: 0, railBox: 0, lift: 0, kabel: 0, butter: 0, tweak: 0, hert: 0, tak: 0, wasSwitch: false, hoogste: 0,
+    grabs: {}, grabVolg: [], fam: { indy: -1, method: -1, nose: -1 },   // welke grabs (seconden), in welke volgorde, welke van de familie
+    pipe: 0, pipeLip: 0 };                                               // vanaf een wand van de halfpipe (−1 links, 1 rechts) en de hoogte van de rand
 }
 function ritNieuw() {
   const s0 = 10, x0 = midden(s0), z0 = -s0;
@@ -270,9 +325,14 @@ function ritNieuw() {
     liftKeuze: null, liftSprong: 0, tikKant: 0,   // springen op de liftkabels: naar welke kabel (of eraf)
     laad: -1, zweef: false,                      // springen opladen (seconden vastgehouden, -1 = niet), zweven na een schans
     laadBlok: false, grondTijd: 1,               // eerst loslaten na een landing; hoe lang je al op de sneeuw staat
+    pipe: null, pipeLucht: null, pQ: 0, pU: 0, pVs: 0, landVy: 0, pipeLosU: 0,   // in de halfpipe: plek en vaart dwars, vaart langs
+    grijp: null,                                 // de yeti houdt je vast: { y, t }
+    baanKant: 0, hekKlok: 0,                     // de Kerstman-baan: binnen (1) of buiten (-1) het hek
+    para: 0, luchtGehad: false, veren: false, zwaar: 0,   // extra's: parachute open (seconden), luchtsprong gedaan, springveren; zware benen (seconden)
   };
   ST = { spin: 0, munten: 0, goed: 0, grab: 0, flip: 0, combo: 1, rail: 0, rots: 0, flipGrab: false, raket: 0, sprong: 0, reeks: 0, meter: 0,
-    boardslide: 0, switchLand: 0, butter: 0, cork: 0, railHoog: 0, press: 0, lift: 0, geheim: 0, klokken: 0, superG: 0, ontsnapt: 0, kabel: 0 };
+    boardslide: 0, switchLand: 0, butter: 0, cork: 0, railHoog: 0, press: 0, lift: 0, geheim: 0, klokken: 0, superG: 0, ontsnapt: 0, kabel: 0,
+    grabsSprong: 0, pipeHoog: 0, pinguin: 0, yeti: 0, rendier: 0, ananas: 0, kerst: 0, kerstRit: 0 };
   spel = { boost: 100, score: 0, combo: 1, comboKlok: 0, trucs: [], klok: INST.startTijd, tik: 0, extraBoost: 0, tips: {}, tijd: 0, nieuwKlaar: [], etappe: 1 };
   rij = SET ? new Vragenrij(SET, HOOFDSTUK, setData(SET.id)) : null;
   vrNieuw();
@@ -280,11 +340,19 @@ function ritNieuw() {
   R.vyG = (grad.x * Math.sin(ref) - grad.y * Math.cos(ref)) * R.v;
   sprongLeeg();
   springBuffer = 0; schud = 0;
-  if (dingen) { dingen.nieuw((Date.now() ^ (Math.random() * 1e9)) >>> 0); dingen.genereer(s0 + 700); }
-  superGUit();
+  if (dingen) {
+    const zaad = (Date.now() ^ (Math.random() * 1e9)) >>> 0;
+    dingen.nieuw(zaad); dingen.genereer(s0 + 700);
+    if (dieren) { dieren.nieuw(zaad); dieren.genereer(s0 + 600); }
+  }
+  superGUit(); krUit(); tipLater = null;
+  if (parachute) parachute.weg();
+  if (pestMunten) pestMunten.wis();
+  pestUit();
   if (spoor) spoor.wis();
   if (poeder) poeder.leeg();
   if (poorten) poorten.wisAlles();
+  if (effecten) effecten.wis();
   lawineUit();
   camH = ref; camKlaar = false;
 }
@@ -328,7 +396,8 @@ function stuif(n, kracht, kant, achter, groot = 0.75, leef = 0.95) {
 
 function vallen(tekst) {
   if (R.val > 0) return;
-  R.val = 1.15; R.veilig = 2.4; R.v = Math.max(6, R.v * 0.45); R.rail = null; R.hoekV = 0; R.butter = 0;
+  paraDicht();
+  R.val = 1.15; R.veilig = 2.4; R.v = Math.max(6, R.v * 0.45); R.rail = null; R.hoekV = 0; R.butter = 0; R.pipe = null; R.pipeLucht = null;
   if (!R.grond) { R.grond = true; R.y = grond(R.x, R.z); R.vy = 0; R.vyG = 0; }
   tijdErbij(-INST.tijdBijVal); spel.combo = 1; spel.comboKlok = 0;
   sprongLeeg(); schud = minderBeweging ? 0 : 0.5;
@@ -354,15 +423,29 @@ function sprongKracht() {
   R.laad = -1;
   return INST.ollie + (FYS.spring + 1 - INST.ollie) * Math.sqrt(k);
 }
-function opstijgen(vy) {
+// eigen = je springt zelf (niet uit de halfpipe of door de yeti): dan tellen springveren en zware benen mee
+function opstijgen(vy, eigen = true) {
   R.laad = -1;
   R.autoYaw = 0; R.autoPitch = 0; R.autoGrab = 0; R.grond = false; R.rail = null; R.railStijl = '';
-  R.vy = vy > 0 ? vy * SPRONG : vy; R.yawV = 0; R.pitchV = 0; R.butter = 0; P.hoogste = R.y;
+  const f = eigen && vy > 0 ? (R.veren ? INST.verenSprong : 1) * (R.zwaar > 0 ? INST.zwaarSprong : 1) : 1;
+  R.vy = vy > 0 ? vy * SPRONG * f : vy; R.yawV = 0; R.pitchV = 0; R.butter = 0; P.hoogste = R.y; R.luchtGehad = false;
   spoor.breek();
 }
 
 const SPRONG = Math.sqrt(FYS.hoogte);      // 10% minder hoog = 5% minder snelheid omhoog
 const SPINNAAM = { 1: '180', 2: '360', 3: '540', 4: '720', 5: '900', 6: '1080', 7: '1260', 8: '1440' };
+// Grabs (Joost, 18 dec: "te weinig trucs ... Denk ook aan een grep"). De echte namen uit het snowboarden:
+// met welke hand je welke kant van je board pakt. p = punten als je hem kort pakt (langer vasthouden: meer).
+const GRABS = {
+  indy: { naam: 'Indy', p: 150 }, mute: { naam: 'Mute', p: 170 }, japan: { naam: 'Japan', p: 300 },
+  method: { naam: 'Method', p: 180 }, melon: { naam: 'Melon', p: 170 }, stalefish: { naam: 'Stalefish', p: 220 },
+  nose: { naam: 'Nose grab', p: 200 }, tail: { naam: 'Tail grab', p: 160 }, crail: { naam: 'Crail', p: 280 },
+  raket: { naam: 'Raket', p: 250 },
+};
+// Elke grabtoets heeft drie grabs: nog een keer drukken in dezelfde sprong geeft de volgende (Z, X en C).
+const GRAB_FAMILIE = { indy: ['indy', 'mute', 'japan'], method: ['method', 'melon', 'stalefish'], nose: ['nose', 'tail', 'crail'] };
+// Vegen op de iPad: elke veeg omlaag is de volgende grab uit deze rij (ook in je volgende sprong).
+const GRAB_VEEG = ['indy', 'method', 'mute', 'nose', 'raket', 'melon', 'tail', 'stalefish', 'japan', 'crail'];
 function railNamen(namen, plus) {
   let p = 0;
   const d = [['r5050', '50-50', 280], ['rbs', 'Boardslide', 380], ['rnose', 'Nose press', 460], ['rtail', 'Tail press', 460]];
@@ -382,14 +465,14 @@ function landen(impact) {
   const pitchFout = Math.abs(R.pitch - Math.round(R.pitch / TAU) * TAU);
   const n180 = Math.round(Math.abs(P.yaw) / Math.PI), flips = Math.round(Math.abs(P.pitch) / TAU);
   R.railWeg = null; R.grond = true; R.vy = 0; R.vyG = 0; R.hurk = 1; R.grabNu = ''; R.autoGrab = 0; R.liftKeuze = null; R.liftSprong = 0; R.vorigeKabel = null;
-  R.laad = -1; R.laadBlok = toets.spring; R.grondTijd = 0; R.zweef = false;
+  R.laad = -1; R.laadBlok = toets.spring; R.grondTijd = 0; R.zweef = false; R.pipeLucht = null;
   const k = klem((impact || 0) / 16, 0, 1);
   // landingswolk
   const n = Math.round(10 + 50 * k + 30 * klem(P.lucht - 0.4, 0, 1));
   if (P.lucht > 0.25) {
     stuif(n, 1.4 + k * 2.6, 0, 0, 0.5 + k * 0.35, 1.0);
     geluid.land(k * 0.8 + klem(P.lucht / 2, 0, 0.4));
-    if (!minderBeweging) schud = Math.max(schud, 0.12 + k * 0.35);
+    if (!minderBeweging) schud = Math.max(schud, P.pipe ? 0.04 + k * 0.08 : 0.12 + k * 0.35);
   }
   if (yawFout > 0.95 || pitchFout > 1.05) { R.yaw = 0; R.pitch = 0; vallen('Scheef geland!'); return; }
   const halve = Math.round(R.yaw / Math.PI);
@@ -399,20 +482,39 @@ function landen(impact) {
   const cork = P.cork > 0.4 && flips > 0 && n180 >= 2;
   const plus = (p) => { punten += p; };
   if (P.wasSwitch && (n180 > 0 || flips > 0)) namen.push('Switch');
-  if (cork) { namen.push((flips > 1 ? 'Dubbele cork ' : 'Cork ') + (SPINNAAM[n180] || n180 * 180)); punten += 650 * flips + 220 * n180 + 300; }
-  else {
+  if (cork && P.pipe && flips === 1 && (n180 === 3 || n180 === 4)) {
+    // in de halfpipe heten ze anders: een McTwist (flip met een 540) en een Haakon flip (flip met een 720)
+    namen.push(n180 === 3 ? 'McTwist' : 'Haakon flip'); punten += 650 + 220 * n180 + 300 + (n180 === 3 ? 600 : 900);
+  } else if (cork) { namen.push((flips > 1 ? 'Dubbele cork ' : 'Cork ') + (SPINNAAM[n180] || n180 * 180)); punten += 650 * flips + 220 * n180 + 300; }
+  else if (flips === 1 && n180 % 2 === 1) {
+    // een backflip met een halve draai erbij: een Rodeo
+    namen.push(n180 === 1 ? 'Rodeo' : 'Rodeo ' + (SPINNAAM[n180] || n180 * 180)); punten += 500 + 200 * n180 + 250;
+  } else {
     if (flips > 0) { namen.push(flips === 1 ? 'Backflip' : flips === 2 ? 'Dubbele backflip' : flips + '× backflip'); punten += 500 * flips * (flips > 1 ? 1.2 : 1); }
     if (n180 > 0) { namen.push(SPINNAAM[n180] || String(n180 * 180)); punten += 200 * n180 + (n180 > 2 ? 120 * (n180 - 2) : 0); }
   }
-  const tw = P.tweak >= 0.7 ? 'Getweakte ' : '';
-  if (P.raket >= 0.25) { namen.push(tw + 'Raket'); punten += 250 + 420 * P.raket; }
-  else if (P.indy >= 0.25) { namen.push(tw + 'Indy'); punten += 150 + 400 * P.indy; }
-  if (P.method >= 0.25 && P.raket < 0.25) { namen.push(tw + 'Method'); punten += 150 + 400 * P.method; }
-  if (tw) punten += 250;
+  // grabs: elke grab die je minstens een kwart seconde vasthield, in de volgorde waarin je ze deed.
+  // De langste heet "getweakt" als je hem lang vasthield. Meer grabs in één sprong: extra punten.
+  const grabs = P.grabVolg.filter((g) => P.grabs[g] >= 0.25);
+  let langste = '';
+  for (const g of grabs) if (!langste || P.grabs[g] > P.grabs[langste]) langste = g;
+  const tweak = !!langste && P.grabs[langste] >= 0.7;
+  grabs.forEach((g, i) => {
+    namen.push((tweak && g === langste ? 'Getweakte ' : '') + GRABS[g].naam);
+    punten += (GRABS[g].p + (g === 'raket' ? 420 : 400) * Math.min(P.grabs[g], 1.2)) * (i ? 0.8 : 1);
+  });
+  if (tweak) punten += 250;
+  if (grabs.length >= 2) punten += 300 * (grabs.length - 1);
+  // een sprong vanaf de wand van de halfpipe: hoe hoger boven de rand, hoe meer punten
+  if (P.pipe) {
+    const boven = Math.max(0, P.hoogste - P.pipeLip);
+    const fs = (P.pipe > 0) !== P.wasSwitch;          // de wand aan de kant van je tenen: frontside
+    if (boven > 0.5) { namen.unshift(fs ? 'Frontside air' : 'Backside air'); punten += 300 + 120 * boven; ST.pipeHoog = Math.max(ST.pipeHoog, boven); }
+  }
   railNamen(namen, plus);
   if (P.butter >= 0.4) { namen.unshift('Butter'); punten += 220 * P.butter; }
   if (P.rots > 0) { namen.push(P.rots > 1 ? 'Rotssprong ×' + P.rots : 'Rotssprong'); punten += 100 * P.rots; }
-  const grabMax = Math.max(P.indy, P.method, P.raket);
+  const grabMax = Math.max(0, ...Object.values(P.grabs));
   // een grote, schone sprong telt ook (zonder trick)
   const hoog = P.hoogste - R.y;
   if (!namen.length && P.lucht > 1.4 && hoog > 6) { namen.push(hoog > 14 ? 'Mega air' : 'Big air'); punten += 60 * P.lucht + 8 * hoog; }
@@ -440,7 +542,9 @@ function landen(impact) {
     if (flips > 0 && grabMax >= 0.25) ST.flipGrab = true;
     if (!wiebel) { spel.combo = Math.min(INST.comboMax, spel.combo + 1); R.v += 2; spel.boost = Math.min(100, spel.boost + 15); }
     ST.combo = Math.max(ST.combo, spel.combo); spel.comboKlok = 5.5;
-    geluid.trick();
+    ST.grabsSprong = Math.max(ST.grabsSprong, grabs.length);
+    geluid.trick(spel.combo);
+    comboEffect(namen.length, wiebel);
   }
   ST.rots += P.rots;
   sprongLeeg();
@@ -450,8 +554,10 @@ function landen(impact) {
 function tijdTotLanden() {
   let x = R.x, y = R.y, z = R.z, vy = R.vy, t = 0;
   const vx = Math.sin(R.h) * R.v, vz = -Math.cos(R.h) * R.v, d = 0.03;
-  while (t < 5) {
-    vy -= FYS.gLucht * (R.zweef && toets.spring && vy > 0 ? 0.6 : 1) * d;
+  const max = R.para ? 9 : 5;
+  while (t < max) {
+    if (R.para) { vy -= FYS.gLucht * (vy > 0 ? 1.5 : 0.8) * d; vy = Math.max(vy, paraDoel(x, z, vx, vz)); }
+    else vy -= FYS.gLucht * (R.zweef && toets.spring && vy > 0 ? 0.6 : 1) * d;
     y += vy * d; x += vx * d; z += vz * d; t += d;
     if (y <= grond(x, z)) return t;
   }
@@ -473,6 +579,7 @@ function grind(r, d, y, stuur) {
   const lift = r.soort === 'lift';
   const pf = Math.abs(R.pitch - Math.round(R.pitch / TAU) * TAU);
   if (pf > 1.05 && !lift && !R.autoPitch) return false;
+  paraDicht();
   R.autoYaw = 0; R.autoPitch = 0; P.pitch = Math.round(P.pitch / TAU) * TAU; R.pitch = Math.round(R.pitch / TAU) * TAU;
   const ym = ((R.yaw % Math.PI) + Math.PI) % Math.PI, dwars = Math.abs(ym - Math.PI / 2) < 0.7;
   if (Math.round(R.yaw / Math.PI) % 2 && !dwars) R.switch = !R.switch;
@@ -490,6 +597,9 @@ function grind(r, d, y, stuur) {
 
 function stap(dt, eersteStap) {
   spel.tijd += dt;
+  if (R.zwaar > 0) R.zwaar -= dt;
+  if (R.para && (R.grond || R.rail)) paraDicht();     // vangnet: op de sneeuw of een rail is je parachute altijd dicht
+  if (sneeuwT > 0) { sneeuwT -= dt; if (sneeuwT <= 0) $('sneeuwbal').classList.remove('zie'); }
   if (springBuffer > 0) springBuffer -= dt;
   if (R.veilig > 0) R.veilig -= dt;
   if (R.takKlok > 0) R.takKlok -= dt;
@@ -500,7 +610,15 @@ function stap(dt, eersteStap) {
   let i;
   if (!R.stop && R.dwars) { R.dwars += (0 - R.dwars) * Math.min(1, dt * 7); if (Math.abs(R.dwars) < 0.01) R.dwars = 0; }
 
-  if (R.stop) {                                      // stoppen voor een vraag: een hockeystop, dan stilstaan
+  if (R.grijp) {                                     // de yeti houdt je boven zijn kop, dan gooit hij je de lucht in
+    const g = R.grijp, k = Math.min(1, dt * 12);
+    g.t -= dt;
+    dieren.yetiHand(g.y, yh);
+    R.x += (yh.x - R.x) * k; R.z += (yh.z - R.z) * k; R.y += (yh.y - R.y) * k;
+    R.grond = false; R.vy = 0; R.v = Math.max(4, R.v * Math.exp(-dt * 3)); R.veilig = Math.max(R.veilig, 0.6);
+    R.hurk += (0.85 - R.hurk) * Math.min(1, dt * 8); R.lean *= 0.9; P.lucht = 0;
+    if (g.t <= 0) yetiGooi();
+  } else if (R.stop) {                               // stoppen voor een vraag: een hockeystop, dan stilstaan
     R.veilig = Math.max(R.veilig, 0.3);
     const vOud = R.v;
     R.v = Math.max(0, R.v - INST.remKracht * dt * (0.55 + 0.45 * klem(R.v / 12, 0, 1)));
@@ -569,7 +687,10 @@ function stap(dt, eersteStap) {
       R.railWeg = rl; R.railWegKlok = 0.6;
       opstijgen(1.5);
     }
+  } else if (R.grond && (pipeNu = dingen.pipeBij(R.x, R.z, pm, R.pipe)) && pm.Rf > 0.35) {
+    pipeStap(dt, stuur, pipeNu);                     // in de halfpipe
   } else if (R.grond) {
+    R.pipe = null; R.pipeLosU = 0;
     // carven: sturen draait je rijrichting. Hoe scherper de bocht, hoe meer je board op de kant staat.
     // Het rijniveau bepaalt hoe snel het sturen op gang komt en hoe scherp de bocht wordt.
     if (VR.fase === 'poort' && VR.hulp) poortHulp(dt, stuur);
@@ -609,13 +730,19 @@ function stap(dt, eersteStap) {
     const nx = R.x + sh * R.v * dt, nz = R.z - ch * R.v * dt;
     const g1 = grond(nx, nz);
     const yb = R.y + (R.vyG - FYS.gPlak * dt) * dt;
+    const lip = dingen.banen.length ? baanLip(R.z, nx, nz) : null;   // de lip van een schans op de Kerstman-baan
     R.x = nx; R.z = nz;
-    if (g1 < yb - FYS.los) {
+    if (g1 < yb - FYS.los || lip) {
       // van een schans of bult af: was je aan het opladen, dan zet je meteen af met wat je hebt
-      R.y = yb; P.wasSwitch = R.switch;
+      R.y = Math.max(yb, g1); P.wasSwitch = R.switch;
       const pop = R.laad >= 0 ? sprongKracht() : 0;
       if (pop) { R.zweef = toets.spring; geluid.sprong(); }
-      opstijgen(R.vyG - FYS.gPlak * dt + pop * 0.7);
+      if (lip) {
+        // de schansen van de Kerstman-baan: je landt altijd op de landing (met een opgeladen sprong vlieg je verder)
+        const x0 = R.x, z0 = R.z, sh2 = Math.sin(R.h), ch2 = Math.cos(R.h);
+        const ls = lipSprong(lip, R.v, R.y, (D) => grond(x0 + sh2 * D, z0 - ch2 * D));
+        opstijgen(0); R.vy = ls.vy + pop * 0.7 * SPRONG;
+      } else opstijgen(R.vyG - FYS.gPlak * dt + pop * 0.7);
     } else {
       R.vyG = klem((g1 - R.y) / dt, -40, 14);
       R.y = g1;
@@ -644,36 +771,52 @@ function stap(dt, eersteStap) {
     P.lucht += dt;
     const yVoor = R.y;
     if (R.zweef && !toets.spring) R.zweef = false;
-    R.vy -= FYS.gLucht * (R.zweef && R.vy > 0 ? 0.6 : 1) * dt;
+    if (R.para) {
+      // de parachute: je zakt langzaam naar de sneeuw onder je (ook boven een steile helling) en verliest wat vaart
+      R.para += dt;
+      R.vy -= FYS.gLucht * (R.vy > 0 ? 1.5 : 0.8) * dt;
+      const doel = paraDoel(R.x, R.z, Math.sin(R.h) * R.v, -Math.cos(R.h) * R.v);
+      if (R.vy < doel) R.vy += (doel - R.vy) * Math.min(1, dt * 30);
+      if (R.v > INST.paraMinV) R.v = Math.max(INST.paraMinV, R.v - R.v * INST.paraRem * dt);
+    } else R.vy -= FYS.gLucht * (R.zweef && R.vy > 0 ? 0.6 : 1) * dt;
     R.y += R.vy * dt;
     if (R.y > P.hoogste) P.hoogste = R.y;
     // een kabelsprong of een hup op de liftkabel: je blijft in de richting van de kabel, sturen draait je niet weg
     if (R.liftKeuze && R.liftKeuze !== 'geen') R.hoek += (0 - R.hoek) * Math.min(1, dt * 5);
+    else if (R.pipeLucht) { /* halfpipe: je vliegt recht omhoog en komt op dezelfde wand terug */ }
     else if (stuur) R.hoek = klem(R.hoek + stuur * RN.lucht * dt, -RN.maxHoek, RN.maxHoek);
     else R.hoek += (0 - R.hoek) * Math.min(1, dt * 0.6);
     R.h = R.ref + R.hoek;
     R.v -= 0.0012 * R.v * R.v * dt;
     R.x += Math.sin(R.h) * R.v * dt; R.z -= Math.cos(R.h) * R.v * dt;
-    R.lean += (0 - R.lean) * Math.min(1, dt * 6); R.hurk += (0.25 - R.hurk) * Math.min(1, dt * 6);
+    R.lean += (0 - R.lean) * Math.min(1, dt * 6); R.hurk += ((R.grabNu ? 0.72 : 0.25) - R.hurk) * Math.min(1, dt * 7);   // bij een grab: knieën op
     // veeg-tricks draaien vanzelf af, net op tijd voor de landing
     if (eersteStap) R.tLand = tijdTotLanden();
     const tLand = R.tLand;
-    const corkNu = (toets.flip || R.autoPitch) && (draaiK !== 0 || R.autoYaw);
+    const flipNu = toets.flip && !R.para;            // met de parachute open: geen flips (wel draaien en grabs)
+    const corkNu = (flipNu || R.autoPitch) && (draaiK !== 0 || R.autoYaw);
     if (R.autoYaw) { const ry = Math.min(24, Math.max(10.5, Math.abs(R.autoYaw) / Math.max(0.15, tLand - 0.08))), dyA = Math.sign(R.autoYaw) * Math.min(Math.abs(R.autoYaw), ry * dt); R.yaw += dyA; P.yaw += dyA; R.autoYaw -= dyA; if (Math.abs(R.autoYaw) < 1e-4) R.autoYaw = 0; R.yawV = 0; }
     else R.yawV += (draaiK * 10.5 - R.yawV) * Math.min(1, dt * 12);
     if (R.autoPitch) { const rpch = Math.min(22, Math.max(8.6, R.autoPitch / Math.max(0.15, tLand - 0.08))), dpA = Math.min(R.autoPitch, rpch * dt); R.pitch += dpA; P.pitch += dpA; R.autoPitch -= dpA; if (R.autoPitch < 1e-4) R.autoPitch = 0; R.pitchV = 0; }
-    else R.pitchV += ((toets.flip ? (corkNu ? 5.25 : 8.6) : 0) - R.pitchV) * Math.min(1, dt * 12);
+    else R.pitchV += ((flipNu ? (corkNu ? 5.25 : 8.6) : 0) - R.pitchV) * Math.min(1, dt * 12);
     if (corkNu) P.cork += dt;
     R.yaw += R.yawV * dt; P.yaw += R.yawV * dt; R.pitch += R.pitchV * dt; P.pitch += R.pitchV * dt;
     tLandMin(dt);
     if (R.autoGrab > 0) R.autoGrab -= dt;
     if (!draaiK && !R.autoYaw) { const dy = Math.round(R.yaw / Math.PI) * Math.PI - R.yaw; R.yaw += klem(dy, -5 * dt, 5 * dt); P.yaw += klem(dy, -5 * dt, 5 * dt); }
-    if (!toets.flip && !R.autoPitch) { const dp = Math.round(R.pitch / TAU) * TAU - R.pitch; if (Math.abs(dp) < 1.3) { R.pitch += klem(dp, -5 * dt, 5 * dt); P.pitch += klem(dp, -5 * dt, 5 * dt); } }
+    if (!flipNu && !R.autoPitch) { const dp = Math.round(R.pitch / TAU) * TAU - R.pitch; if (Math.abs(dp) < 1.3 || R.para) { R.pitch += klem(dp, -5 * dt, 5 * dt); P.pitch += klem(dp, -5 * dt, 5 * dt); } }
     R.grabNu = '';
     if (P.lucht > 0.1) {
-      if ((toets.indy && toets.method) || (R.autoGrab > 0 && R.autoGrabSoort === 'raket')) { P.raket += dt; R.grabNu = 'raket'; P.tweak += dt; }
-      else if (toets.indy || (R.autoGrab > 0 && R.autoGrabSoort === 'indy')) { P.indy += dt; R.grabNu = 'indy'; P.tweak += dt; }
-      else if (toets.method || (R.autoGrab > 0 && R.autoGrabSoort === 'method')) { P.method += dt; R.grabNu = 'method'; P.tweak += dt; }
+      // welke grab: Z en X samen is de Raket; een veeg omlaag; anders de grab van de toets die je vasthoudt
+      let g = '';
+      if ((toets.indy && toets.method) || (R.autoGrab > 0 && R.autoGrabSoort === 'raket')) g = 'raket';
+      else if (R.autoGrab > 0 && R.autoGrabSoort) g = R.autoGrabSoort;
+      else for (const f of ['indy', 'method', 'nose']) { if (toets[f]) { if (P.fam[f] < 0) P.fam[f] = 0; g = GRAB_FAMILIE[f][P.fam[f]]; break; } }
+      if (g) {
+        if (!P.grabs[g]) { P.grabs[g] = 0; P.grabVolg.push(g); }
+        P.grabs[g] += dt; R.grabNu = g; P.tweak = Math.max(P.tweak, P.grabs[g]);
+        if (g === 'raket') P.raket += dt; else if (g === 'indy') P.indy += dt; else if (g === 'method') P.method += dt;
+      }
     }
     if (R.liftSprong > 0) { R.liftSprong -= dt; if (stuur && R.liftVan) liftKies(R.liftVan, Math.sign(stuur)); }
     if (P.lucht > 0.35) tip('lucht', aanraak ? 'Veeg in de lucht! Kijk naar de pijlen voor de tricks.' : 'In de lucht: Links of Rechts is draaien. Laat op tijd los!');
@@ -715,8 +858,9 @@ function stap(dt, eersteStap) {
       if (R.y <= g) {
         helling(R.x, R.z, grad);
         const daal = -(grad.x * Math.sin(R.h) - grad.y * Math.cos(R.h));
-        const impact = Math.max(0, -(R.vy + daal * R.v));
-        R.y = g;
+        let impact = Math.max(0, -(R.vy + daal * R.v));
+        if (R.para) { paraLand(); impact = Math.min(impact, 3); }   // met de parachute land je altijd goed
+        R.y = g; R.landVy = R.vy;           // in de halfpipe rijd je met deze vaart de wand weer af
         landen(impact);
         R.vyG = -daal * R.v;          // meteen de helling volgen, anders stuiter je
         if (impact > 13) R.v *= 0.9;
@@ -743,6 +887,8 @@ function stap(dt, eersteStap) {
     if (LAW.aan) tip('klokL', 'Een klokje: de lawine valt ' + INST.lawineTerugKlok + ' meter terug!');
     else tip('klok', 'Een klokje: ' + INST.tijdPerKlok + ' seconden extra!');
   }
+  // de pestmunt (klassenrit): pak hem en je pest wie net boven je staat
+  if (pestMunten.lijst.length && pestMunten.pak(R.x, R.y + 0.9, R.z, 2.7)) pestPak();
   // rotsen
   for (const o of dingen.rotsen) {
     if (Math.abs(o.z - R.z) > o.r + 2) continue;
@@ -751,6 +897,8 @@ function stap(dt, eersteStap) {
     if (R.y < o.y + o.r * 0.95 && !R.rail) { if (R.veilig <= 0 && R.val <= 0) vallen('Rots geraakt!'); }
     else if (!R.grond && !R.rail && !o.klaar) { o.klaar = true; P.rots++; }
   }
+  if (R.hekKlok > 0) R.hekKlok -= dt;
+  hekStap();
   // bomen: stam raken is vallen, door een kruin springen kost tijd
   if (R.val <= 0 && R.veilig <= 0 && !R.rail) {
     bos.dichtbij(R.x, R.z, 7, bomenBij);
@@ -772,11 +920,19 @@ function stap(dt, eersteStap) {
       o.gevonden = true; ST.geheim++; spel.score += INST.geheimPunten;
       toonTrick('Verborgen huisje!', '+' + fmt(INST.geheimPunten)); piep(660, 0.25, 'sine', 0.07, 1320);
     }
+    if (o.ananas && !o.gevonden && d < 34) {
+      o.gevonden = true; ST.ananas++; spel.score += INST.ananasPunten;
+      toonTrick('Ananashuisje gevonden!', '+' + fmt(INST.ananasPunten)); piep(784, 0.18, 'sine', 0.07, 1175); piep(1175, 0.22, 'triangle', 0.04, 1568);
+    }
     if (!o.geheim && !o.klaar && -R.z > o.s) {
       o.klaar = true;
-      if (!metVragen() && !LAW.aan && !SG.aan) { tijdErbij(INST.tijdHutZonderVragen); toonTrick('Berghut', '+' + INST.tijdHutZonderVragen + ' seconden'); }
+      if (!metVragen() && !LAW.aan && !SG.aan && !KR.aan) { tijdErbij(INST.tijdHutZonderVragen); toonTrick('Berghut', '+' + INST.tijdHutZonderVragen + ' seconden'); }
     }
-    if (d < o.r && R.y - o.y < 4.5 && R.val <= 0 && R.veilig <= 0) vallen('Tegen de hut!');
+    if (d < o.r && R.y - o.y < 4.5 && R.val <= 0 && R.veilig <= 0) vallen(o.ananas ? 'Tegen het ananashuisje!' : 'Tegen de hut!');
+  }
+  // een halfpipe in zicht: een tip
+  if (!spel.tips.pipeZie) {
+    for (const f of dingen.pipes) if (f.s > -R.z && f.s - -R.z < 70) tip('pipeZie', 'Een halfpipe! Rijd erin en stuur links en rechts.');
   }
   // eerste schans in zicht: een tip
   if (!spel.tips.schans) {
@@ -786,14 +942,17 @@ function stap(dt, eersteStap) {
   }
   // boost (na een goed antwoord even vanzelf)
   if (spel.extraBoost > 0) spel.extraBoost -= dt;
-  R.boostAan = ((toets.boost && spel.boost > 0) || spel.extraBoost > 0) && R.val <= 0 && !R.rail;
+  // in de race tegen de Kerstman geen boost: daar tellen alleen je vragen (voorsprong) en je techniek
+  const krRace = KR.aan && KR.fase === 'race';
+  if (krRace && toets.boost) tip('krBoost', 'Geen boost in de race tegen de Kerstman. Stuur strak en land goed!');
+  R.boostAan = ((toets.boost && spel.boost > 0) || spel.extraBoost > 0) && R.val <= 0 && !R.rail && !krRace;
   if (R.boostAan && spel.extraBoost <= 0) spel.boost = Math.max(0, spel.boost - INST.boostVerbruik * dt);
   else if (!R.boostAan) spel.boost = Math.min(100, spel.boost + INST.boostLaden * dt);
   // de tijd loopt (niet bij de lawine: daar loopt de lawine)
   ST.meter = Math.max(ST.meter, -R.z);
   geluid.mz.intens = klem((R.v - 12) / 16, 0, 1);
   // (stilstaan om een vraag te lezen kost geen tijd)
-  if (!LAW.aan && !R.stop) {
+  if (!LAW.aan && !R.stop && !(KR.aan && KR.fase === 'race')) {
     spel.klok -= dt;
     if (spel.klok < 5.5 && spel.klok > 0 && Math.ceil(spel.klok) !== spel.tik) { spel.tik = Math.ceil(spel.klok); piep(880, 0.05, 'square', 0.03); }
     if (spel.klok <= 0 && ((R.grond && R.val <= 0) || spel.klok < -3)) { spel.klok = 0; einde('De tijd is op'); return; }
@@ -804,6 +963,130 @@ function stap(dt, eersteStap) {
 
 // tijdens een sprong: een trick die te laat komt, kan niet meer
 function tLandMin(dt) { R.tLand = Math.max(0, R.tLand - dt); }
+
+// ---------------------------------------------------------------- de halfpipe (dingen.js: pipeHoogte)
+// Je plek dwars in de pipe is q: meters langs de sneeuw vanaf het midden. |q| <= B is de bodem, daarboven de wand:
+// φ = (|q| − B) / Rf, met Rf de straal van de wand hier. Bij φ = 90° ben je bij de rand. Rijd je daar nog omhoog,
+// dan vlieg je recht omhoog en kom je op dezelfde wand terug. Sturen geeft vaart opzij: links, rechts, links ...
+const PI2 = Math.PI / 2;
+const pm = {};
+let pipeNu = null;
+function pipeStap(dt, stuur, f) {
+  const Rf = pm.Rf;
+  if (R.pipe !== f) {
+    // erin: je vaart verdelen over langs de pipe en dwars
+    const vx = Math.sin(R.h) * R.v, vz = -Math.cos(R.h) * R.v, lat = vx * f.bx + vz * f.bz;
+    R.pipe = f; R.pVs = klem(vx * f.ax + vz * f.az, 6, 30); R.butter = 0;
+    const aw = Math.abs(pm.w), phi0 = aw > f.B ? Math.asin(Math.min(1, (aw - f.B) / Rf)) : 0;
+    R.pQ = aw > f.B ? Math.sign(pm.w) * (f.B + Rf * phi0) : pm.w;
+    if (R.pipeLosU > 0 && phi0 > 0) {
+      // terug uit de lucht op de wand: je rijdt de wand af met de vaart die je bij de rand had (min een beetje)
+      const hier = Rf * (1 - Math.cos(phi0)), u = INST.pipeHoud * R.pipeLosU;
+      R.pU = -Math.sign(R.pQ) * Math.sqrt(u * u + 2 * INST.pipeZwaar * Math.max(0, Rf - hier));
+    } else R.pU = lat * Math.cos(phi0) + R.landVy * Math.sign(R.pQ) * Math.sin(phi0);
+    R.pipeLosU = 0;
+    tip('pipe', aanraak ? 'De halfpipe! Houd je vinger links, dan rechts, dan links: zo rijd je tegen de wanden op.' : 'De halfpipe! Stuur links, dan rechts, dan links: zo rijd je tegen de wanden op.');
+  }
+  R.landVy = 0;
+  const kant = Math.sign(R.pQ) || 1, aq = Math.abs(R.pQ);
+  const phi = aq > f.B ? Math.min(PI2, (aq - f.B) / Rf) : 0;
+  // langs de pipe: rustig bergaf (met boost iets harder)
+  R.pVs += (16 * RN.v + (R.boostAan ? 5 : 0) - R.pVs) * Math.min(1, dt * 0.9);
+  // dwars: sturen geeft vaart; op de wand trekt de zwaartekracht je terug naar de bodem
+  if (phi < 0.9) R.pU += stuur * INST.pipeStuur * dt;
+  if (phi > 0) R.pU -= kant * INST.pipeZwaar * Math.sin(phi) * dt;
+  R.pU = klem(R.pU, -INST.pipeMax, INST.pipeMax);
+  // springen opladen: loslaten op de bodem is een gewone sprong, vasthouden tot de rand: je vliegt hoger
+  R.grondTijd += dt;
+  if (!toets.spring) R.laadBlok = false;
+  if (toets.spring && !R.laadBlok) { if (R.laad < 0) R.laad = 0; R.laad = Math.min(INST.laadMax, R.laad + dt); }
+  else if (springBuffer > 0 && R.laad < 0 && !R.laadBlok) R.laad = 0;
+  springBuffer = 0;
+  R.pQ += R.pU * dt;
+  const lipQ = f.B + Rf * PI2;
+  if (Math.abs(R.pQ) >= lipQ) {
+    if (R.pU * kant > 0 && Rf > 1.6) { R.pQ = kant * lipQ; pipeZet(f, Rf, dt); pipeLos(f, kant); return; }
+    R.pQ = kant * lipQ; if (R.pU * kant > 0) R.pU = 0;
+  }
+  pipeZet(f, Rf, dt);
+  if (R.laad >= 0 && !toets.spring && R.grondTijd >= INST.springPauze && phi < 0.5) {   // een sprong op de bodem
+    P.wasSwitch = R.switch; R.pipe = null;
+    const k = R.laad / INST.laadMax;
+    opstijgen(Math.max(R.vyG, 0) * 0.9 + sprongKracht());
+    stuif(6 + Math.round(8 * k), 1.4 + k, 0, 0.4, 0.7, 0.9); geluid.sprong();
+    return;
+  }
+  if (pm.u >= f.L - 3) R.pipe = null;              // het eind: gewoon verder rijden
+  // houding: op de wand iets door je knieën, leunen in de richting van je sturen
+  R.lean += (klem(stuur * 0.45, -0.7, 0.7) - R.lean) * Math.min(1, dt * 8);
+  const hurkDoel = R.laad >= 0 ? 0.6 + 0.4 * (R.laad / INST.laadMax) : 0.3 + 0.3 * Math.sin(phi);
+  R.hurk += (hurkDoel - R.hurk) * Math.min(1, dt * 10);
+  R.inPoeder += (0 - R.inPoeder) * Math.min(1, dt * 3);
+  R.pitch += (0 - R.pitch) * Math.min(1, dt * 12);
+  if (spel.combo > 1) { spel.comboKlok -= dt; if (spel.comboKlok <= 0) spel.combo = 1; }
+}
+// Zet de rijder op zijn plek in de pipe (langs: een stukje verder; dwars: q).
+function pipeZet(f, Rf, dt) {
+  const u = pm.u + R.pVs * dt;
+  const aq = Math.abs(R.pQ), phi = aq > f.B ? Math.min(PI2, (aq - f.B) / Math.max(Rf, 0.01)) : 0;
+  const w = aq <= f.B ? R.pQ : Math.sign(R.pQ) * (f.B + Rf * Math.sin(phi));
+  R.x = f.x + f.ax * u + f.bx * w; R.z = f.z + f.az * u + f.bz * w;
+  const y = grond(R.x, R.z);
+  R.vyG = klem((y - R.y) / dt, -40, 40); R.y = y;
+  const lat = R.pU * Math.cos(phi);
+  R.ref = f.hoek; R.h = f.hoek + Math.atan2(lat, R.pVs); R.hoek = R.h - R.ref; R.hoekV = 0;
+  R.v = Math.hypot(R.pVs, lat);
+}
+// Over de rand: recht omhoog, met een klein beetje naar binnen.
+function pipeLos(f, kant) {
+  const pop = R.laad >= 0 ? sprongKracht() * 0.5 : INST.pipePop;
+  const vy = Math.min(INST.pipeVyMax, Math.abs(R.pU) + pop), lat = -kant * INST.pipeBinnen;
+  R.pipeLosU = Math.abs(R.pU);
+  R.pipe = null; R.pipeLucht = f; P.wasSwitch = R.switch;
+  R.v = Math.hypot(R.pVs, lat); R.ref = f.hoek; R.h = f.hoek + Math.atan2(lat, R.pVs); R.hoek = R.h - R.ref; R.hoekV = 0;
+  opstijgen(vy / SPRONG, false);
+  P.pipe = kant; P.pipeLip = R.y;
+  stuif(12, 2.4, 0, 0, 0.6, 0.9); geluid.sprong();
+  tip('pipeLucht', aanraak ? 'Hoog! Veeg nu voor een trick.' : 'Hoog! Doe nu een trick.');
+}
+
+// ---------------------------------------------------------------- dieren (dieren.js)
+const yh = {};
+function dierGebeurd(e) {
+  if (e.soort === 'pinguin-aan') {
+    tip('pinguin', aanraak ? 'Boze pinguïns! Veeg omhoog om over ze heen te springen.' : 'Boze pinguïns! Spring over ze heen of rijd eromheen.');
+    piep(1250, 0.07, 'square', 0.03, 760); setTimeout(() => piep(1180, 0.07, 'square', 0.03, 700), 110);
+  } else if (e.soort === 'pinguin-raak') {
+    vallen('Een boze pinguïn viel je aan!');
+  } else if (e.soort === 'pinguin-langs') {
+    ST.pinguin++; spel.score += INST.pinguinPunten;
+    toonTrick('Langs de pinguïns!', '+' + fmt(INST.pinguinPunten)); piep(660, 0.18, 'sine', 0.06, 990);
+  } else if (e.soort === 'yeti-ren') {
+    tip('yeti', 'Pas op, de yeti! Hij pakt je en gooit je de lucht in.');
+    piep(110, 0.45, 'sawtooth', 0.06, 70);
+  } else if (e.soort === 'yeti-pak') {
+    R.grijp = { y: e.y, t: INST.yetiHoud };
+    paraDicht();
+    R.rail = null; R.pipe = null; R.pipeLucht = null; R.butter = 0; R.laad = -1; R.autoYaw = 0; R.autoPitch = 0; R.autoGrab = 0;
+    R.yaw = 0; R.pitch = 0; sprongLeeg();
+    toonTrick('De yeti pakt je!', '', true);
+    piep(95, 0.6, 'sawtooth', 0.07, 60); schud = minderBeweging ? 0 : 0.3;
+  } else if (e.soort === 'rendier-sprong') {
+    ST.rendier++; spel.score += INST.rendierPunten;
+    toonTrick('Rendiersprong!', '+' + fmt(INST.rendierPunten)); piep(880, 0.12, 'sine', 0.05, 1320);
+  }
+}
+function yetiGooi() {
+  const g = R.grijp; R.grijp = null;
+  dieren.yetiGooi(g.y);
+  const h = valHoek(R.x, R.z);
+  R.ref = h; R.h = h; R.hoek = 0; R.hoekV = 0; R.v = Math.max(R.v, 20);
+  P.wasSwitch = R.switch;
+  opstijgen(INST.yetiGooi / SPRONG, false);
+  ST.yeti++; spel.score += INST.yetiPunten;
+  toonTrick('De yeti gooit je de lucht in!', '+' + fmt(INST.yetiPunten) + ' · doe snel een trick');
+  stuif(18, 3, 0, 0, 0.7, 1); geluid.sprong();
+}
 
 function controleerOpdrachten() {
   const lijst = opdrachtenNu();
@@ -852,6 +1135,7 @@ function rijderBeeld(dt) {
   if (R.grabNu) h.grabSoort = R.grabNu;
   h.grab = grabNu;
   if (R.val > 0) { h.hurk = 0.8; h.armen = 1; }
+  if (R.para) { h.armen = 1.9; h.hurk = Math.max(h.hurk, 0.35); }      // aan de lijnen van je parachute
   rijder.pose(dt);
 }
 
@@ -861,10 +1145,12 @@ const camPos = new Vector3(), camKijk = new Vector3(), _t = new Vector3();
 function cameraSpel(dt) {
   const cam = om.camera;
   const v01 = klem((R.v - 8) / 24, 0, 1);
-  const doelH = R.h;
+  const pf = R.pipe || R.pipeLucht;            // in de halfpipe kijk je de pipe in, niet tegen de wand
+  const doelH = pf ? pf.hoek + hoekVerschil(R.h, pf.hoek) * 0.2 : R.h;
   camH += hoekVerschil(doelH, camH) * Math.min(1, dt * (R.grond ? 3.2 : 1.6));
-  const achter = 5.2 + v01 * 1.0 + (R.boostAan ? 0.5 : 0);
-  const boven = 1.75 + v01 * 0.3;
+  const vast = R.grijp ? 1 : 0;                 // de yeti houdt je vast: de camera gaat wat verder weg, dan zie je hem helemaal
+  const achter = 5.2 + v01 * 1.0 + (R.boostAan ? 0.5 : 0) + vast * 4;
+  const boven = 1.75 + v01 * 0.3 + vast * 0.6;
   const tx = R.x - Math.sin(camH) * achter, tz = R.z + Math.cos(camH) * achter;
   const lucht = !R.grond && !R.rail;
   let ty = R.y + boven + (lucht ? 0.6 : 0);
@@ -875,7 +1161,7 @@ function cameraSpel(dt) {
   camPos.y += (ty - camPos.y) * Math.min(1, dt * (lucht ? 4 : 9));
   camPos.y = Math.max(camPos.y, grond(camPos.x, camPos.z) + 0.8);
   const vooruit = 9 + v01 * 3;
-  camKijk.set(R.x + Math.sin(camH) * vooruit, R.y + 0.55 - (lucht ? 0.8 : 0), R.z - Math.cos(camH) * vooruit);
+  camKijk.set(R.x + Math.sin(camH) * vooruit, R.y + 0.55 - (lucht ? 0.8 : 0) - vast * 1.6, R.z - Math.cos(camH) * vooruit);
   cam.position.copy(camPos);
   if (schud > 0 && !minderBeweging) {
     const a = schud * 0.35, t = spel.tijd * 37;
@@ -906,8 +1192,14 @@ function cameraMenu(dt) {
 }
 
 // sneeuw: spoor en poeder
+let spoorKlok = 0;
 function sneeuwBeeld(dt) {
   if (staat !== 'spel') return;
+  if (effecten) {
+    effecten.stap(dt);
+    // een spoor van sterretjes achter je aan, zolang je combo ×3 of meer is en je in de lucht bent
+    if (!R.grond && !R.rail && spel.combo >= 3 && (spoorKlok -= dt) <= 0) { spoorKlok = 0.035; effecten.spoor(R.x, R.y, R.z, spel.combo); }
+  }
   const sh = Math.sin(R.h), ch = Math.cos(R.h);
   if (R.grond && R.val <= 0) {
     helling(R.x, R.z, grad);
@@ -931,6 +1223,7 @@ function sneeuwBeeld(dt) {
 
 function beeld(dt) {
   rijderBeeld(dt);
+  parachute.stap(dt, R.x, R.y, R.z, R.h, minderBeweging);
   if (staat === 'winkel') cameraWinkel(dt);
   else if (staat === 'spel' || staat === 'vraag' || staat === 'pauze') cameraSpel(staat === 'spel' ? dt : 0);
   else cameraMenu(dt);
@@ -950,10 +1243,15 @@ function wereldBij(dt) {
   ver.werk(focus, 1);
   if (staat === 'spel' || staat === 'vraag' || staat === 'pauze') {
     dingen.genereer(-R.z + 650);
-    if ((frameNr & 31) === 0) dingen.ruimOp(-R.z - 120);
+    dieren.genereer(-R.z + 600);
+    if ((frameNr & 31) === 0) { dingen.ruimOp(-R.z - 120); dieren.ruimOp(-R.z - 120); }
   }
   if (staat !== 'vraag' && staat !== 'pauze') {
+    // de dieren: in de Super G en bij een vraag van de lawine doen ze niets (dan moet je lezen)
+    const ev = dieren.bijwerken(dt, R, staat === 'spel' && !SG.aan && !R.stop && !LAW.vraag && !R.grijp, minderBeweging);
+    if (staat === 'spel') for (const e of ev) dierGebeurd(e);
     dingen.bijwerken(dt, om.camera.position.x, om.camera.position.z);
+    pestMunten.stap(dt, -R.z, minderBeweging);
     poeder.stap(dt);
     poorten.bijwerken(dt, minderBeweging);
   }
@@ -994,6 +1292,7 @@ function verlaagNiveau() {
 let hudOud = {};
 function zet(id, waarde) { if (hudOud[id] !== waarde) { hudOud[id] = waarde; $(id).textContent = waarde; } }
 function hud() {
+  if (tipLater && staat === 'spel' && $('poortKaart').hidden) { const [k, t] = tipLater; tipLater = null; tip(k, t); }
   zet('hScore', fmt(spel.score)); zet('hMunt', String(ST.munten)); zet('hAfstand', String(Math.round(Math.max(0, -R.z - 10))));
   zet('hSnel', String(Math.round(R.v * 3.6 / 5) * 5));
   if (hudOud.law !== LAW.aan) { hudOud.law = LAW.aan; $('hTijdDoos').hidden = LAW.aan; $('hLawineDoos').hidden = !LAW.aan; }
@@ -1011,12 +1310,40 @@ function hud() {
     const laag = spel.klok < 15;
     if (hudOud.laag !== laag) { hudOud.laag = laag; $('hTijdDoos').classList.toggle('laag', laag); }
   }
+  // de race tegen de Kerstman: hoe ver hij voor of achter je is (de rijtijd staat dan stil)
+  const kr = KR.aan && KR.fase === 'race';
+  if (hudOud.kr !== kr) { hudOud.kr = kr; $('hKerstDoos').hidden = !kr; $('hTijdDoos').hidden = kr || LAW.aan; $('hud').classList.toggle('met-kerst', kr); }
+  if (kr) {
+    const d = Math.round(KR.ru - kerstman.u), wacht = kerstman.wacht > 0;
+    zet('hKerst', wacht ? 'start over ' + Math.ceil(kerstman.wacht) + ' s' : d >= 0 ? d + ' m achter je' : -d + ' m voor je');
+    const voor = wacht || d >= 0;
+    if (hudOud.krv !== voor) { hudOud.krv = voor; $('hKerstDoos').classList.toggle('achter', !voor); }
+  }
   // de Super G: welke vraag van hoeveel
   if (hudOud.sg !== SG.aan) { hudOud.sg = SG.aan; $('hReeksDoos').hidden = !SG.aan; $('hud').classList.toggle('met-reeks', SG.aan); }
   if (SG.aan) { zet('hReeksN', String(Math.min(SG.n + 1, SG.totaal))); zet('hReeksT', String(SG.totaal)); }
   const bo = Math.round(spel.boost);
   if (hudOud.bo !== bo) { hudOud.bo = bo; $('hBoost').style.transform = 'scaleX(' + (bo / 100) + ')'; $('kBoost').classList.toggle('leeg', bo < 3); }
-  if (hudOud.c !== spel.combo) { hudOud.c = spel.combo; $('hCombo').hidden = spel.combo < 2; $('hComboN').textContent = spel.combo; }
+  if (hudOud.c !== spel.combo) {
+    const omhoog = spel.combo > (hudOud.c || 1), el = $('hCombo');
+    hudOud.c = spel.combo; el.hidden = spel.combo < 2; $('hComboN').textContent = spel.combo; el.dataset.n = spel.combo;
+    if (omhoog && !minderBeweging) { el.classList.remove('pof'); void el.offsetWidth; el.classList.add('pof'); }
+  }
+  // extra's uit de winkel en pesten in de klassenrit
+  const pz = extra.para > 0 || R.para > 0;
+  if (hudOud.pz !== pz) { hudOud.pz = pz; $('kPara').hidden = !pz; $('hud').classList.toggle('met-para', pz); }
+  if (pz) {
+    zet('hParaN', String(extra.para));
+    const kan = !R.para && extra.para > 0 && paraKan();
+    if (hudOud.pk !== kan) { hudOud.pk = kan; $('kPara').classList.toggle('klaar', kan); $('kPara').setAttribute('aria-label', 'Parachute openen, E. Je hebt er ' + extra.para + '.'); }
+  }
+  if (hudOud.ln !== extra.lucht) { hudOud.ln = extra.lucht; $('hLuchtN').hidden = !extra.lucht; $('hLuchtN').textContent = extra.lucht ? '+' + extra.lucht : ''; }
+  if (hudOud.ve !== R.veren) { hudOud.ve = R.veren; $('hVeren').hidden = !R.veren; }
+  const zw = R.zwaar > 0 ? Math.ceil(R.zwaar) : 0;
+  if (hudOud.zw !== zw) { hudOud.zw = zw; $('hZwaar').hidden = !zw; if (zw) $('hZwaarT').textContent = zw; }
+  const sc = klas.bezig() && klas.schild;
+  if (hudOud.sc !== sc) { hudOud.sc = sc; $('hSchild').hidden = !sc; }
+  if (spel.sneeuwLater && staat === 'spel') { spel.sneeuwLater = false; sneeuwbal(); }
   // de laadmeter: zichtbaar zolang je Spring vasthoudt op de sneeuw
   const lk = R.grond && R.laad > 0.06 ? Math.round(klem(R.laad / INST.laadMax, 0, 1) * 20) : -1;
   if (hudOud.lk !== lk) {
@@ -1025,15 +1352,33 @@ function hud() {
     if (lk >= 0) { $('springBalk').style.transform = 'scaleX(' + (lk / 20) + ')'; $('laadMeter').classList.toggle('vol', lk >= 20); }
   }
 }
-let trickKlok = 0, tipKlok = 0;
+let trickKlok = 0, tipKlok = 0, tipLater = null;
 function toonTrick(naam, onder, fout) {
   const el = $('trick'); el.textContent = naam;
   if (onder) { const sm = document.createElement('small'); sm.textContent = onder; el.appendChild(sm); }
   el.classList.toggle('fout', !!fout); el.classList.add('zie');
   clearTimeout(trickKlok); trickKlok = setTimeout(() => el.classList.remove('zie'), 1700);
 }
+// Effecten bij een gelande trick (Joost, 18 dec: "meerdere trucs achter elkaar ... special effects").
+// Hoe hoger de combo, hoe meer en hoe feller: ×2 mint, ×3 goud met een ring van licht, ×4 alle kleuren en een gloed.
+let flitsKlok = 0;
+function comboEffect(nTricks, wiebel) {
+  if (!effecten || wiebel) return;
+  const c = spel.combo;
+  effecten.vonken(R.x, R.y, R.z, 8 + nTricks * 7 + c * 6, c, 0.75 + 0.15 * c);
+  if (c >= 3 || nTricks >= 3) effecten.ring(R.x, R.y, R.z, c);
+  if (c >= INST.comboMax && !minderBeweging) {
+    const el = $('comboFlits'); el.classList.remove('zie'); void el.offsetWidth; el.classList.add('zie');
+    clearTimeout(flitsKlok); flitsKlok = setTimeout(() => el.classList.remove('zie'), 700);
+  }
+  if (c >= 3) tip('combo3', 'Combo ×' + c + '! Blijf tricks doen voor je combo weg is.');
+}
 function tip(sleutel, tekst) {
-  if (sleutel) { if (spel.tips[sleutel]) return; spel.tips[sleutel] = 1; }
+  if (sleutel) {
+    if (spel.tips[sleutel]) return;
+    if (!$('poortKaart').hidden) { tipLater = [sleutel, tekst]; return; }   // er staat al een kaart in beeld: deze tip komt straks
+    spel.tips[sleutel] = 1;
+  }
   const el = $('tip'); el.textContent = tekst; el.classList.add('zie');
   clearTimeout(tipKlok); tipKlok = setTimeout(() => el.classList.remove('zie'), 3200);
 }
@@ -1106,6 +1451,7 @@ function kaartUitslag(soort, kop, hint) {
 function kaartBericht(kop, tekst, soort) {
   const k = $('poortKaart');
   clearTimeout(berichtKlok);
+  clearTimeout(tipKlok); $('tip').classList.remove('zie');      // één ding tegelijk: de kaart gaat voor
   k.className = 'poort-kaart bericht' + (soort ? ' ' + soort : '');
   $('pkKop').textContent = kop; $('pkVraag').textContent = tekst; $('pkVraag').hidden = false;
   k.hidden = false; void k.offsetWidth; k.classList.add('zie');
@@ -1146,6 +1492,7 @@ function poortVrij(x, z) {
   for (const o of dingen.rotsen) if (Math.hypot(o.x - x, o.z - z) < 22) return false;
   for (const o of dingen.hutten) if (Math.hypot(o.x - x, o.z - z) < 28) return false;
   if (dingen.boogBij(x, z, 38)) return false;
+  if (dingen.baanDichtbij(s, x, 16)) return false;
   for (const p of poorten.lijst) if (Math.hypot(p.x - x, p.z - z) < 34) return false;
   return true;
 }
@@ -1163,8 +1510,9 @@ function zoekPoort(x, z, h, D) {
 }
 // Kan de rijder hier stoppen? Op de grond en op de piste, niet op een schans, bult, rail of in het poeder.
 function magStoppen() {
-  if (!R.grond || R.rail || R.val > 0 || R.butter > 0 || R.v > 45) return false;
+  if (!R.grond || R.rail || R.val > 0 || R.butter > 0 || R.v > 45 || R.pipe) return false;
   if (dingen.schansOnder(R.x, R.z) || Math.abs(dingen.extra(R.x, R.z)) > 0.05) return false;
+  if (dingen.baanBij(R.x, R.z, bm2)) return false;
   return Math.abs(R.x - midden(-R.z)) < PISTE;
 }
 // Is het stuk tot de plek waar je stilstaat vrij van bomen, rotsen en hutten?
@@ -1247,7 +1595,7 @@ function poortStap(dt) {
       return;
     }
     // vrij rijden: na elke minuut de vragenronde (zodra je weer met je board op de sneeuw staat)
-    if (!metVragen()) return;
+    if (!metVragen() || KR.aan) return;
     VR.ronde -= dt;
     if (VR.ronde <= 0 && R.grond && !R.rail && R.val <= 0) rondeStart();
   } else if (VR.fase === 'stop') {
@@ -1371,7 +1719,7 @@ const BP = { klok: 0, soort: '' };
 // Staat er nog een boog voor je (binnen m meter) waar je niet langs bent?
 function boogVoor(m) { const s = -R.z; return dingen.bogen.some((b) => !b.klaar && b.soort !== 'finish' && b.s > s - 5 && b.s < s + m); }
 function bogenPlan(dt) {
-  if (SG.aan || LAW.aan || LAW.uitloop > 0 || VR.fase !== 'rust' || R.val > 0) return;
+  if (SG.aan || LAW.aan || KR.aan || LAW.uitloop > 0 || VR.fase !== 'rust' || R.val > 0) return;
   if (boogVoor(INST.boogVoor + 200)) return;
   BP.klok -= dt;
   if (BP.klok > 0) return;
@@ -1407,6 +1755,7 @@ function boogVrij(x, z) {
   for (const o of dingen.rotsen) if (Math.hypot(o.x - x, o.z - z) < 20) return false;
   for (const o of dingen.hutten) if (Math.hypot(o.x - x, o.z - z) < 28) return false;
   if (dingen.boogBij(x, z, 90)) return false;
+  if (dingen.baanDichtbij(s, x, 22)) return false;
   for (const p of poorten.lijst) if (Math.hypot(p.x - x, p.z - z) < 30) return false;
   return true;
 }
@@ -1428,14 +1777,16 @@ function bogenStap() {
   }
 }
 function boogMeld(b) {
-  if (SG.aan || LAW.aan) return;
+  if (SG.aan || LAW.aan || KR.aan) return;
   const sl = 'boog-' + b.soort, eerst = !spel.tips[sl];
   spel.tips[sl] = 1;
-  if (b.soort === 'superg') tip('', eerst ? 'Rechts staat de Super G. Rijd door de blauwe boog: ' + INST.superGVragen + ' vragen, dan de finish.' : 'Super G! Rechts, door de blauwe boog.');
+  if (b.soort === 'kerst') tip('', eerst ? 'Race tegen de Kerstman! Rijd door de rode boog: ' + INST.kerstVragen + ' vragen, dan racen.' : 'Kerstman-race! Door de rode boog.');
+  else if (b.soort === 'superg') tip('', eerst ? 'Rechts staat de Super G. Rijd door de blauwe boog: ' + INST.superGVragen + ' vragen, dan de finish.' : 'Super G! Rechts, door de blauwe boog.');
   else tip('', eerst ? 'Links staat de lawine. Rijd door de oranje boog en ontsnap ' + INST.lawineDuur + ' seconden!' : 'Lawine! Links, door de oranje boog.');
 }
 function boogDoor(b) {
-  if (SG.aan || LAW.aan) return;
+  if (b.soort === 'kerst') { krStart(b.baan); return; }
+  if (SG.aan || LAW.aan || KR.aan) return;
   if (b.soort === 'superg') {
     if (!metVragen() || !rij) { tip('sgVragen', 'De Super G gaat met vragen. Deze keer zijn de vragen uit.'); return; }
     superGStart();
@@ -1694,17 +2045,139 @@ function lawineCamera(cam) {
   _t.copy(camKijk).lerp(_kk, w);
   cam.lookAt(_t);
 }
+// ---------------------------------------------------------------- de race tegen de Kerstman (rode boog, afgezette baan)
+// Rijd door de rode boog: eerst vragen (elk goed antwoord = voorsprong), dan staat de Kerstman naast je en race je naar
+// de finish. De hekken houden je op de baan (hekStap). Tijdens de race staat je rijtijd stil en komt er geen vragenronde.
+const KR = { aan: false, fase: '', baan: null, voorsprong: 0, t: 0, kerstT: 0, ru: 0, hek: 0, na: 0 };
+const bm = {}, bm2 = {}, bmL = {};
+// Rij je nu (van z0 naar x1, z1) over de lip van een schans op de Kerstman-baan? Dan kom je altijd los.
+function baanLip(z0, x1, z1) {
+  const f = dingen.baanBij(x1, z1, bmL);
+  return f && bmL.a < f.half + 0.3 ? overLip(f, -z0 - f.s, bmL.u) : null;
+}
+function krStart(f) {
+  if (!f || !kerstman) return;
+  if (SG.aan || LAW.aan || LAW.uitloop > 0 || KR.aan || VR.fase !== 'rust') { tip('', 'De Kerstman wacht wel. Maak eerst af waar je mee bezig bent.'); return; }
+  KR.aan = true; KR.fase = 'vragen'; KR.baan = f; KR.voorsprong = 0; KR.t = 0; KR.kerstT = 0; KR.hek = 0; KR.na = 0;
+  ST.kerstRit++;
+  if (metVragen() && rij) rondeStart('kerst');
+  else krAf();
+}
+// Na de vragen: de Kerstman staat naast je en wacht je voorsprong af. Dan gaat hij.
+function krAf() {
+  const f = KR.baan;
+  if (!f || !baanMaat(f, R.x, R.z, bm)) { krUit(); return; }
+  // hij staat 8 meter voor je, opzij: je rijdt langs hem heen. Die 8 meter wacht hij er extra voor.
+  const w = klem(bm.wn + (bm.wn > 0 ? -2.6 : 2.6), -f.half + 0.8, f.half - 0.8), voor = 8;
+  kerstman.start(f, Math.min(f.L - 20, bm.u + voor), w, KR.voorsprong + 0.5 + voor / Math.max(10, R.v));
+  KR.fase = 'race'; KR.t = 0; KR.ru = bm.u;
+  toonTrick('Race tegen de Kerstman!', KR.voorsprong > 0 ? secTekst(KR.voorsprong) + ' voorsprong' : 'Ho ho ho! Wie is er eerst beneden?');
+  piep(392, 0.12, 'sine', 0.06, 392); piep(523, 0.18, 'sine', 0.06, 659);
+  hudOud = {};
+}
+// Hoe hard de Kerstman gaat: zo hard als jij op dit stuk van de helling kunt (rijniveau en steilte tellen mee),
+// keer INST.kerstV. Ligt hij ver voor, dan gaat hij iets zachter (dan blijft het spannend). Ligt hij achter,
+// dan gaat hij niet harder: je voorsprong van de vragen blijft van jou.
+function krSnelheid() {
+  const f = KR.baan, u = klem(kerstman.u, 3, f.L - 3);
+  const i0 = Math.floor(u - 3), i1 = Math.floor(u + 3);
+  const xa = f.xc[i0], za = -(f.s + i0), xb = f.xc[i1], zb = -(f.s + i1);
+  const daal = (hoogte(xa, za) - hoogte(xb, zb)) / Math.hypot(xb - xa, zb - za);
+  // net als bij jou: de topsnelheid plus wat de helling je extra duwt (zie stap(): duw + hellingKracht tegen de rem van 1,5)
+  const vm = (FYS.vBasis + FYS.vExtra * klem((f.s + u) / 4000, 0, 1) + klem((daal - 0.3) * 12, -4, 6)) * RN.v;
+  const v = (vm + Math.max(0, FYS.duw + FYS.hellingKracht * klem(daal, -0.6, 0.9)) / 1.5) * INST.kerstV;
+  return v * (1 - klem((kerstman.u - KR.ru) / 3000, 0, 0.05));
+}
+function krStap(dt) {
+  if (!kerstman) return;
+  if (!KR.aan) {
+    // na de race rijdt de Kerstman nog even door, dan is hij weg
+    if (KR.na > 0) { KR.na -= dt; kerstman.stap(dt, 14); if (KR.na <= 0 || kerstman.klaar) kerstman.weg(); }
+    return;
+  }
+  if (KR.fase !== 'race') return;
+  const f = KR.baan;
+  KR.t += dt;
+  KR.ru = baanMaat(f, R.x, R.z, bm) ? bm.u : -R.z - f.s;
+  const wachtte = kerstman.wacht > 0;
+  kerstman.stap(dt, krSnelheid());
+  if (wachtte && kerstman.wacht <= 0) { piep(1568, 0.07, 'sine', 0.05, 1568); piep(2093, 0.12, 'sine', 0.05, 1760); }   // daar gaat hij
+  if (!KR.kerstT && kerstman.u >= f.L - 5) { KR.kerstT = KR.t; geluid.trick(1); }
+  if (KR.ru >= f.L - 5) krKlaar(!KR.kerstT);
+  else if (KR.ru < -40 || KR.t > 150) krKlaar(false, true);
+}
+function krKlaar(gewonnen, weg) {
+  const f = KR.baan;
+  if (weg) kaartBericht('Race gestopt', 'Je bent van de baan.', 'fout');
+  else if (gewonnen) {
+    const sec = Math.max(0.1, (f.L - 5 - kerstman.u) / Math.max(6, kerstman.v || krSnelheid()));
+    spel.score += INST.kerstPunten; ST.kerst++;
+    tijdErbij(INST.kerstTijd);
+    kaartBericht('Je was eerder dan de Kerstman!', 'Jij was ' + secTekst(sec) + ' eerder. +' + fmt(INST.kerstPunten) + ' punten en +' + INST.kerstTijd + ' seconden.', 'goed');
+    toonTrick('Gewonnen van de Kerstman!', '+' + fmt(INST.kerstPunten));
+    piep(659, 0.14, 'sine', 0.07, 659); piep(784, 0.16, 'sine', 0.06, 988); piep(1047, 0.35, 'sine', 0.06, 1319);
+    poorten.confetti(R.x, R.y + 2.2, R.z, R.h, R.v, minderBeweging ? 40 : 160);
+  } else {
+    const sec = Math.max(0.1, KR.t - KR.kerstT);
+    spel.score += INST.kerstPuntenMee;
+    kaartBericht('De Kerstman was eerst', 'Hij was ' + secTekst(sec) + ' eerder. Meer vragen goed is meer voorsprong. +' + fmt(INST.kerstPuntenMee) + ' punten.');
+    toonTrick('Finish!', '+' + fmt(INST.kerstPuntenMee));
+  }
+  KR.aan = false; KR.fase = ''; KR.na = 5;
+  VR.ronde = Math.max(VR.ronde, 15);              // de vragenronde niet meteen erachteraan
+  hudOud = {};
+  controleerOpdrachten();
+}
+function krUit() { KR.aan = false; KR.fase = ''; KR.baan = null; KR.voorsprong = 0; KR.t = 0; KR.kerstT = 0; KR.na = 0; if (kerstman) kerstman.weg(); }
+
+// De hekken van de Kerstman-baan: je rijdt er niet doorheen. Alleen bij de start en de finish is de baan open.
+function hekStap() {
+  const f = dingen.baanBij(R.x, R.z, bm2);
+  if (!f) { R.baanKant = 0; return; }
+  const binnen = bm2.a <= f.half - 0.2, buiten = bm2.a >= f.half + 0.9;
+  if (bm2.u < 3 || bm2.u > f.L - 3 || R.rail || R.grijp) { R.baanKant = binnen ? 1 : buiten ? -1 : R.baanKant; return; }
+  const k = Math.sign(bm2.wn) || 1;
+  if (R.baanKant === 1 && !binnen) {
+    // tegen het hek: terug op de baan, langs het hek, met wat minder vaart
+    R.x = bm2.xc + k * (f.half - 0.25) / bm2.c;
+    const doelH = bm2.hk - k * 0.12, schuin = Math.abs(hoekVerschil(R.h, doelH));
+    R.hoek = klem(hoekVerschil(doelH, R.ref), -RN.maxHoek, RN.maxHoek); R.hoekV = 0; R.h = R.ref + R.hoek;
+    R.v *= 1 - klem(schuin * 0.6, 0.04, 0.25);
+    if (R.hekKlok <= 0) {
+      R.hekKlok = 0.6; schud = Math.max(schud, 0.12); KR.hek++;
+      piep(150, 0.12, 'triangle', 0.05, 110);
+      tip('hek', 'Au, het hek! Stuur op tijd. In de bocht gaat de buitenkant omhoog: daar kun je tegenaan leunen.');
+    }
+  } else if (R.baanKant === -1 && !buiten) {
+    R.x = bm2.xc + k * (f.half + 0.95) / bm2.c;
+    R.v *= 0.92;
+  } else R.baanKant = binnen ? 1 : buiten ? -1 : R.baanKant;
+}
+
 function glad(a, b, x) { const t = klem((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); }
 
-// ---------------------------------------------------------------- de achteruitkijkspiegel (alleen bij de lawine)
-// Een klein beeld bovenin: de camera staat voor je en kijkt terug. Zo zie je de lawine aankomen.
+// ---------------------------------------------------------------- de achteruitkijkspiegel (lawine en Kerstman-race)
+// Een klein beeld bovenin: de camera staat voor je en kijkt terug. Zo zie je de lawine aankomen,
+// of de Kerstman die achter je zit (alleen als hij dichtbij is).
 const ACES = 4;                       // ACESFilmicToneMapping in Three.js: dezelfde kleuren als het grote beeld
-let spiegelCam = null, spiegelRect = null, spiegelOud = false;
+let spiegelCam = null, spiegelRect = null, spiegelOud = '';
 const _sp = new Vector3(), _sk = new Vector3();
-function spiegelAan() { return staat === 'spel' && LAW.aan && LAW.intro <= 0 && LAW.gepakt <= 0 && !LAW.vraag && LAW.w < 0.05 && !!lawine; }
+function spiegelSoort() {
+  if (staat !== 'spel') return '';
+  if (LAW.aan && LAW.intro <= 0 && LAW.gepakt <= 0 && !LAW.vraag && LAW.w < 0.05 && lawine) return 'lawine';
+  if (KR.aan && KR.fase === 'race' && kerstman && kerstman.f && kerstman.wacht <= 0) {
+    const d = KR.ru - kerstman.u;
+    if (d > 4 && d < 70) return 'kerst';
+  }
+  return '';
+}
 function spiegelTeken() {
-  const aan = spiegelAan();
-  if (aan !== spiegelOud) { spiegelOud = aan; $('spiegel').hidden = !aan; $('hud').classList.toggle('met-spiegel', aan); spiegelRect = null; }
+  const soort = spiegelSoort(), aan = !!soort;
+  if (soort !== spiegelOud) {
+    if (!!spiegelOud !== aan) { $('spiegel').hidden = !aan; $('hud').classList.toggle('met-spiegel', aan); spiegelRect = null; }
+    spiegelOud = soort;
+    if (aan) { zet('spiegelNaam', soort === 'kerst' ? 'Kerstman' : 'Lawine'); $('hSpiegel').hidden = soort === 'kerst'; }
+  }
   if (!aan) return;
   const el = $('spiegelBeeld');
   if (!spiegelRect) { const r = el.getBoundingClientRect(); spiegelRect = { x: r.left, y: r.top, w: r.width, h: r.height }; }
@@ -1712,15 +2185,24 @@ function spiegelTeken() {
   if (r.w < 20 || r.h < 20) return;
   if (!spiegelCam) spiegelCam = new PerspectiveCamera(46, 2, 0.5, 9000);
   const cam = spiegelCam, sh = Math.sin(R.h), ch = Math.cos(R.h);
-  _sp.set(R.x + sh * 8, 0, R.z - ch * 8);
-  _sp.y = Math.max(R.y + 3.4, grond(_sp.x, _sp.z) + 1.5);
-  const zw = -(lawine.voorkant(R.x) - 4);
-  _sk.set(R.x, R.y + 1, R.z).multiplyScalar(0.55).addScaledVector(_t.set(R.x, grond(R.x, zw) + 13, zw), 0.45);
+  const fov = soort === 'kerst' ? 34 : 46;
+  if (cam.fov !== fov) { cam.fov = fov; cam.updateProjectionMatrix(); }
+  if (soort === 'kerst') {
+    // een echte spiegel: vanaf je helm naar achteren, recht op de Kerstman (jezelf zie je niet)
+    _sp.set(R.x + sh * 0.6, R.y + 2.3, R.z - ch * 0.6);
+    _sk.set(kerstman.x, kerstman.y + 1.0, kerstman.z);
+  } else {
+    // bij de lawine staat de camera voor je: dan zie je jezelf en de wolk achter je
+    _sp.set(R.x + sh * 8, 0, R.z - ch * 8);
+    _sp.y = Math.max(R.y + 3.4, grond(_sp.x, _sp.z) + 1.5);
+    const zw = -(lawine.voorkant(R.x) - 4);
+    _sk.set(R.x, R.y + 1, R.z).multiplyScalar(0.55).addScaledVector(_t.set(R.x, grond(R.x, zw) + 13, zw), 0.45);
+  }
   cam.position.copy(_sp); cam.lookAt(_sk);
   if (Math.abs(cam.aspect - r.w / r.h) > 0.01) { cam.aspect = r.w / r.h; cam.updateProjectionMatrix(); }
   cam.updateMatrixWorld();
   const ren = om.renderer, H = innerHeight;
-  lawine.bijwerken(cam);
+  if (soort === 'lawine') lawine.bijwerken(cam);
   const tm = ren.toneMapping, au = ren.shadowMap.autoUpdate;
   ren.toneMapping = ACES; ren.shadowMap.autoUpdate = false;
   ren.setScissorTest(true);
@@ -1730,29 +2212,167 @@ function spiegelTeken() {
   ren.render(om.scene, cam);
   ren.setScissorTest(false); ren.setViewport(0, 0, innerWidth, H);
   ren.toneMapping = tm; ren.shadowMap.autoUpdate = au;
-  zet('hSpiegel', Math.max(0, Math.round(LAW.afstand)) + ' m');
+  if (soort === 'lawine') zet('hSpiegel', Math.max(0, Math.round(LAW.afstand)) + ' m');
 }
 addEventListener('resize', () => { spiegelRect = null; });
+
+// ---------------------------------------------------------------- extra's uit de winkel (extra.js)
+// Parachute: open hem in de lucht (knop of E). Je zakt langzaam, draaien en grabs kan, en je landt altijd goed.
+function paraKan() { return staat === 'spel' && !R.grond && !R.rail && !R.grijp && !R.pipeLucht && !(KR.aan && KR.fase === 'race') && R.val <= 0 && !R.stop && P.lucht > 0.12 && R.y - grond(R.x, R.z) > 1.2; }
+// Hoe snel je met de parachute hooguit zakt: de helling onder je (een kwart seconde vooruit) plus paraVal.
+// Zo kom je op een steile berg ook neer, en hang je toch lang in de lucht.
+function paraDoel(x, z, vx, vz) {
+  const g0 = grond(x, z), g1 = grond(x + vx * 0.25, z + vz * 0.25);
+  return Math.min(0, (g1 - g0) / 0.25) - INST.paraVal;
+}
+function paraOpen() {
+  if (R.para || !extra.para) return false;
+  if (!paraKan()) {
+    if (staat === 'spel' && KR.aan && KR.fase === 'race') tip('paraKerst', 'In de race tegen de Kerstman blijft je parachute dicht.');
+    else if (staat === 'spel' && (R.grond || R.rail)) tip('paraGrond', 'Open je parachute in de lucht: spring eerst.');
+    return false;
+  }
+  extra.para--; X.bewaarExtra(extra);
+  R.para = 0.001; R.zweef = false; R.autoPitch = 0;
+  parachute.open();
+  geluid.wakker(); piep(300, 0.28, 'triangle', 0.05, 900); piep(900, 0.18, 'sine', 0.03, 600);
+  toonTrick('Parachute!', extra.para ? 'nog ' + X.aantalTekst('para', extra.para) : 'je laatste');
+  tip('paraOpen', 'Je zweeft! Draai en grab zoveel je wilt. Je landt altijd goed.');
+  R.tLand = tijdTotLanden();
+  hud();
+  return true;
+}
+function paraDicht() { if (R.para) { R.para = 0; if (parachute) parachute.dicht(); } }
+// landen met de parachute: hij zet je recht neer, een draai of flip die bijna af was, maak je af
+function paraLand() {
+  const y0 = Math.round(R.yaw / Math.PI) * Math.PI, p0 = Math.round(R.pitch / TAU) * TAU;
+  P.yaw += y0 - R.yaw; P.pitch += p0 - R.pitch; R.yaw = y0; R.pitch = p0; R.autoYaw = 0; R.autoPitch = 0;
+  paraDicht();
+}
+// Luchtsprong: in de lucht nog een keer Spring. Niet vlak voor de landing: dan is Spring gewoon je volgende sprong.
+function luchtSprong() {
+  if (staat !== 'spel' || !extra.lucht || R.grond || R.rail || R.grijp || R.val > 0 || R.stop || R.luchtGehad || R.pipeLucht) return false;
+  if (KR.aan && KR.fase === 'race') return false;           // de race tegen de Kerstman gaat op techniek
+  if (P.lucht < 0.12 || R.tLand < 0.35) return false;
+  extra.lucht--; X.bewaarExtra(extra);
+  R.luchtGehad = true; R.zweef = false;
+  const f = (R.veren ? INST.verenSprong : 1) * (R.zwaar > 0 ? INST.zwaarSprong : 1);
+  R.vy = Math.max(R.vy, 0) * 0.3 + INST.luchtSprong * SPRONG * f;
+  poeder.stuif(minderBeweging ? 6 : 18, R.x, R.y, R.z, 0, 0.6, 0, 2.4, 0.55, 0.75);
+  geluid.sprong();
+  toonTrick('Luchtsprong!', extra.lucht ? 'nog ' + X.aantalTekst('lucht', extra.lucht) : 'je laatste');
+  R.tLand = tijdTotLanden();
+  return true;
+}
+
+// ---------------------------------------------------------------- pesten in de klassenrit (klasrit.js; de Worker kiest wie en wat)
+// 3 of meer goed in een vragenronde: een paarse pestmunt op de piste (alles goed: twee). Pak je hem, dan pest je
+// wie in de stand net boven je staat: een sneeuwbal in beeld, zware benen (lager springen) of 10.000 punten eraf.
+// Sta je eerste, dan krijg je een schild: de volgende pesterij ketst af.
+const PEST_NAAM = { sneeuwbal: 'een sneeuwbal', benen: 'zware benen', punten: '10.000 punten eraf' };
+let pestKlok = 0, sneeuwT = 0;
+function pestMuntZet(goed, van) {
+  if (!klas.magPesten() || goed < INST.pestGoed) return;
+  const n = goed >= van ? 2 : 1, s0 = -R.z, kant = klem(R.x - midden(s0), -PISTE + 6, PISTE - 6);
+  for (let i = 1; i <= n; i++) {
+    const s = s0 + INST.pestAf * i, z = -s;
+    let x = midden(s) + kant;
+    // niet in een boom of tegen een rots
+    for (let p = 1; p <= 6; p++) {
+      bos.dichtbij(x, z, 3.2, bomenBij);
+      const rots = dingen.rotsen.some((o) => Math.hypot(o.x - x, o.z - z) < o.r + 3);
+      if (!bomenBij.length && !rots) break;
+      x += (p % 2 ? 1 : -1) * 4.5 * p;
+    }
+    bos.ruimRond(x, z, 3);
+    pestMunten.zet(x, grond(x, z), z, s);
+  }
+  const eerste = klas.plek && klas.plek.plek === 1;
+  tip(eerste ? 'pestmunt1' : 'pestmunt', n > 1 ? 'Twee pestmunten op de piste! ' + (eerste ? 'Je staat eerste: pak er een voor een schild.' : 'Pak ze en pest wie net boven je staat.')
+    : eerste ? 'Een pestmunt op de piste! Je staat eerste: pak hem voor een schild.' : 'Een pestmunt op de piste! Pak hem en pest wie net boven je staat.');
+}
+function pestPak() {
+  geluid.wakker(); piep(392, 0.12, 'square', 0.04, 784); piep(784, 0.2, 'sine', 0.05, 1175);
+  if (effecten) effecten.vonken(R.x, R.y, R.z, 26, 4, 1.1);
+  const eerste = klas.plek && klas.plek.plek === 1;
+  toonTrick('Pestmunt!', eerste ? 'je krijgt een schild' : 'je pest wie net boven je staat');
+  if (!klas.pest()) pestMeld('Pesten kan nu niet.', '');
+}
+function pestMeld(tekst, soort) {
+  const el = $('pestMelding');
+  el.textContent = tekst; el.className = 'pest-melding zie' + (soort ? ' ' + soort : '');
+  $('hud').classList.add('met-pest');
+  clearTimeout(pestKlok); pestKlok = setTimeout(() => { el.classList.remove('zie'); $('hud').classList.remove('met-pest'); }, 3800);
+}
+function sneeuwbal() {
+  const el = $('sneeuwbal');
+  el.classList.remove('zie'); void el.offsetWidth; el.classList.add('zie');
+  piep(150, 0.2, 'triangle', 0.08, 70);
+  sneeuwT = INST.sneeuwbalDuur;            // telt af in speltijd (spelStap)
+}
+function pestUit() {
+  clearTimeout(pestKlok); sneeuwT = 0;
+  const m = $('pestMelding'); if (m) m.className = 'pest-melding';
+  const s = $('sneeuwbal'); if (s) s.classList.remove('zie');
+  $('hud').classList.remove('met-pest');
+  if (spel) spel.sneeuwLater = false;
+}
+function gepest(b) {
+  const door = String(b.door || 'Iemand'), rijdt = staat === 'spel' || staat === 'vraag' || staat === 'pauze';
+  if (b.soort === 'geblokt') { pestMeld('Je schild houdt ' + door + ' tegen!', 'schild'); piep(880, 0.12, 'sine', 0.05, 1320); hud(); return; }
+  if (b.soort === 'sneeuwbal') {
+    if (staat === 'spel') sneeuwbal(); else if (rijdt) spel.sneeuwLater = true;     // tijdens een vraag: straks
+    pestMeld(door + ' gooit een sneeuwbal naar je!', 'pest');
+  } else if (b.soort === 'benen') {
+    if (rijdt) R.zwaar = INST.zwaarDuur;
+    pestMeld(door + ' geeft je zware benen: ' + INST.zwaarDuur + ' seconden lager springen.', 'pest');
+  } else if (b.soort === 'punten') pestMeld(door + ' pakt ' + fmt(b.punten || 10000) + ' punten van je af!', 'pest');
+  else return;
+  piep(240, 0.16, 'sawtooth', 0.04, 160);
+}
+function pestOk(b) {
+  const naar = String(b.naar || '');
+  if (b.soort === 'schild') pestMeld('Je staat eerste. Je krijgt een schild: de volgende pesterij ketst af.', 'schild');
+  else if (b.soort === 'geblokt') pestMeld(naar + ' had een schild. Jammer!', 'pest');
+  else pestMeld('Je pest ' + naar + ': ' + (PEST_NAAM[b.soort] || 'gepest') + '!', 'pest');
+  hud();
+}
+function pestNiet(b) { if (b.reden === 'uit') pestMeld('Pesten staat uit in deze klassenrit.', ''); }
+// de kleuren van je snowboarder voor je poppetje op het bord van de klassenrit
+function uiterlijkNu() {
+  const it = (k) => W.spul(winkel.aan[k]) || {};
+  const jas = it('jas'), helm = it('helm'), bril = it('bril'), board = it('board');
+  return { jas: jas.u && jas.u.jas, accent: jas.u && jas.u.jasAccent, helm: helm.u && helm.u.helm, bril: bril.staal && bril.staal[0], board: board.staal && board.staal[0] };
+}
 
 // ---------------------------------------------------------------- de winkel (winkel.js)
 // Je ziet je snowboarder naast of boven de winkel. Tik op iets: hij draagt het meteen (voorbeeld).
 // Kopen of aanzetten met de knop eronder. Wat je niet koopt, gaat weer uit als je de winkel verlaat.
-const WK = { soort: 'jas', keuze: '', voorbeeld: null, hoek: 0, hoofd: 0 };
+const WK = { soort: 'jas', keuze: '', voorbeeld: null, hoek: 0, hoofd: 0, extra: 'para1', para: 0, terug: 'start' };
+const extraParaNu = () => WK.soort === 'extra' && (X.extraSpul(WK.extra) || {}).soort === 'para';
 function winkelOpen() {
   if (!SET || !rijder) return;
+  WK.terug = klas.bezig() ? 'klas' : 'start';
   staat = 'winkel'; losAlles();
   // vanaf het eindscherm: terug naar de top, zodat hij rechtop op de piste staat en niet in een boom ligt
   if (Math.abs(R.z + 10) > 1 || R.val > 0) ritNieuw();
   if (W.werkKennisBij(winkel, SET, setData(SET.id)).length) W.bewaar(winkel);
-  WK.voorbeeld = { ...winkel.aan }; WK.keuze = winkel.aan[WK.soort]; WK.hoek = 0; WK.hoofd = WK.soort === 'helm' || WK.soort === 'bril' ? 1 : 0;
+  WK.voorbeeld = { ...winkel.aan }; WK.keuze = WK.soort === 'extra' ? WK.extra : winkel.aan[WK.soort]; WK.hoek = 0; WK.hoofd = WK.soort === 'helm' || WK.soort === 'bril' ? 1 : 0;
+  parachute.toonWinkel(extraParaNu()); WK.para = extraParaNu() ? 1 : 0;
   winkelTeken();
   toon('schermWinkel'); $('wKop').focus();
 }
 function winkelDicht() {
-  rijder.zetKleuren(W.uitrusting(winkel.aan));
-  if (om) om.camera.clearViewOffset();
+  winkelWeg();
+  if (WK.terug === 'klas' && klas.bezig()) { klas.naWinkel(); return; }
   startScherm();
   $('bWinkel').focus();
+}
+// de winkel opruimen: je eigen spullen weer aan, de camera weer gewoon, de parachute weg
+function winkelWeg() {
+  rijder.zetKleuren(W.uitrusting(winkel.aan));
+  if (om) om.camera.clearViewOffset();
+  if (parachute) parachute.toonWinkel(false);
 }
 function staalStijl(el, s) {
   el.className = 'staal ' + s.soort + (s.u.helmMotief === 'vlam' ? ' vlam' : '') + (s.u.board === 'goud' ? ' goud' : '') + (s.u.bril === 'regenboog' ? ' regenboog' : '');
@@ -1766,7 +2386,9 @@ function winkelTeken() {
     if (aan) $('wLijst').setAttribute('aria-labelledby', t.id);
   });
   const lijst = $('wLijst'); lijst.textContent = '';
-  W.SPULLEN.filter((s) => s.soort === WK.soort).forEach((s) => {
+  lijst.classList.toggle('vier', WK.soort === 'extra');      // de 4 extra's: 4 naast elkaar, of 2 bij 2
+  if (WK.soort === 'extra') extraTeken(lijst);
+  else W.SPULLEN.filter((s) => s.soort === WK.soort).forEach((s) => {
     const b = document.createElement('button');
     b.type = 'button'; b.className = 'spul'; b.dataset.id = s.id;
     const heeft = winkel.gekocht.indexOf(s.id) >= 0, op = !heeft && !W.vrij(winkel, s);
@@ -1800,7 +2422,24 @@ function winkelTeken() {
   const nb = W.aantalBeheerst(winkel);
   $('wBeheerst').textContent = nb ? 'Je beheerst nu ' + nb + (nb === 1 ? ' hoofdstuk' : ' hoofdstukken') + ' (alle vakken samen).' : '';
 }
+// de extra's: een eigen rondje met een plaatje, de prijs en hoeveel je er al hebt
+function extraTeken(lijst) {
+  X.EXTRA.forEach((e) => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'spul extra'; b.dataset.id = e.id;
+    b.setAttribute('aria-pressed', e.id === WK.extra ? 'true' : 'false');
+    const ic = document.createElement('span'); ic.className = 'staal extra-icoon ' + e.soort; ic.setAttribute('aria-hidden', 'true');
+    const n = document.createElement('b'); n.textContent = e.naam;
+    const p = document.createElement('span'); p.className = 'spul-prijs';
+    const m = document.createElement('span'); m.className = 'munt-icoon'; m.setAttribute('aria-hidden', 'true');
+    p.appendChild(m); p.appendChild(document.createTextNode(e.prijs + ' munten'));
+    b.appendChild(ic); b.appendChild(n); b.appendChild(p);
+    b.addEventListener('click', () => { WK.extra = e.id; WK.keuze = e.id; parachute.toonWinkel(extraParaNu()); winkelTeken(); });
+    lijst.appendChild(b);
+  });
+}
 function winkelActie() {
+  if (WK.soort === 'extra') { extraActie(); return; }
   const s = W.spul(WK.keuze), knop = $('wActie'), tekst = $('wKeuze');
   if (!s) { knop.hidden = true; tekst.textContent = ''; return; }
   knop.hidden = false; knop.disabled = false;
@@ -1817,7 +2456,25 @@ function winkelActie() {
   } else if (winkel.munten >= s.prijs) { tekst.textContent = s.naam + ' kost ' + s.prijs + ' munten.'; knop.textContent = 'Koop voor ' + s.prijs + ' munten'; }
   else { tekst.textContent = s.naam + ' kost ' + s.prijs + ' munten. Je hebt er nog ' + (s.prijs - winkel.munten) + ' nodig.'; knop.textContent = 'Te weinig munten'; knop.disabled = true; }
 }
+function extraActie() {
+  const e = X.extraSpul(WK.extra), knop = $('wActie'), tekst = $('wKeuze');
+  if (!e) { knop.hidden = true; tekst.textContent = ''; return; }
+  knop.hidden = false; knop.disabled = false;
+  const heb = extra[e.soort];
+  tekst.textContent = e.naam + ': ' + e.uitleg + (heb ? ' Je hebt nu ' + X.aantalTekst(e.soort, heb) + '.' : '');
+  if (winkel.munten >= e.prijs) knop.textContent = 'Koop voor ' + e.prijs + ' munten';
+  else { knop.textContent = 'Te weinig munten'; knop.disabled = true; tekst.textContent += ' Je hebt er nog ' + (e.prijs - winkel.munten) + ' nodig.'; }
+}
 $('wActie').addEventListener('click', () => {
+  if (WK.soort === 'extra') {
+    const e = X.extraSpul(WK.extra); if (!e || winkel.munten < e.prijs) return;
+    winkel.munten -= e.prijs; W.bewaar(winkel);
+    X.koopExtra(extra, e); X.bewaarExtra(extra);
+    geluid.wakker(); piep(660, 0.1, 'sine', 0.06, 990); piep(990, 0.16, 'sine', 0.05, 1320);
+    winkelTeken();
+    $('wKeuze').textContent = 'Gekocht: ' + e.naam + '. Je hebt nu ' + X.aantalTekst(e.soort, extra[e.soort]) + '.';
+    return;
+  }
   const s = W.spul(WK.keuze); if (!s) return;
   const heeft = winkel.gekocht.indexOf(s.id) >= 0;
   if (!heeft) {
@@ -1836,7 +2493,7 @@ $('bWinkel').addEventListener('click', () => { geluid.wakker(); winkelOpen(); })
 $('bNaarWinkel').addEventListener('click', winkelOpen);
 $('bWinkelTerug').addEventListener('click', winkelDicht);
 document.querySelectorAll('.winkel-tabs [role="tab"]').forEach((t, i, alle) => {
-  t.addEventListener('click', () => { WK.soort = t.dataset.soort; WK.keuze = WK.voorbeeld[WK.soort]; winkelTeken(); });
+  t.addEventListener('click', () => { WK.soort = t.dataset.soort; WK.keuze = WK.soort === 'extra' ? WK.extra : WK.voorbeeld[WK.soort]; parachute.toonWinkel(extraParaNu()); winkelTeken(); });
   t.addEventListener('keydown', (e) => {
     if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
     e.preventDefault();
@@ -1858,13 +2515,17 @@ function cameraWinkel(dt) {
   const doel = WK.soort === 'helm' || WK.soort === 'bril' ? 1 : 0;
   WK.hoofd = minderBeweging ? doel : WK.hoofd + (doel - WK.hoofd) * Math.min(1, dt * 4);
   const f = WK.hoofd;
+  // de parachute (bij de extra's): hij hangt boven je snowboarder, dus dan moet er meer in beeld
+  const pDoel = parachute.winkel ? 1 : 0;
+  WK.para = minderBeweging ? pDoel : WK.para + (pDoel - WK.para) * Math.min(1, dt * 4);
+  const q = WK.para;
   // wat er in beeld moet: de hele snowboarder (2 m hoog, 1,7 m breed met board) of hoofd en bovenlijf (1 m)
-  const k = Math.min(vh * 0.78 / (2 - f), vw * 0.9 / (1.7 - f * 0.6));
-  const fov = 42, r = MathUtils.clamp(H / (2 * k * Math.tan(MathUtils.degToRad(fov / 2))), 1.1, 12);
+  const k = Math.min(vh * 0.78 / (2 - f + q * 3.4), vw * 0.9 / (1.7 - f * 0.6 + q * 3.4));
+  const fov = 42, r = MathUtils.clamp(H / (2 * k * Math.tan(MathUtils.degToRad(fov / 2))), 1.1, 12 + q * 14);
   if (!minderBeweging) WK.hoek += dt * 0.35;
   const a = 0.15 + f * 0.85 + (0.55 - f * 0.25) * Math.sin(WK.hoek);   // 0 = van opzij (borst), pi/2 = recht van voren
   rijder.groep.updateMatrixWorld();
-  _wk.set(0, 0.92, 0); rijder.groep.localToWorld(_wk);
+  _wk.set(0, 0.92 + q * 1.8, 0); rijder.groep.localToWorld(_wk);
   if (f > 0.001) { rijder.hoofd.getWorldPosition(_wh); _wk.lerp(_wh, f * 0.85); }
   _wp.set(Math.cos(a) * r, 0.1 * r, -Math.sin(a) * r).applyQuaternion(rijder.groep.quaternion).add(_wk);
   _wp.y = Math.max(_wp.y, grond(_wp.x, _wp.z) + 0.6);
@@ -1878,22 +2539,24 @@ function cameraWinkel(dt) {
 // ---------------------------------------------------------------- de vragenronde: na elke minuut rijden 5 vragen op een rij
 // Het spel staat even stil. Kies het goede antwoord. Elk goed antwoord geeft tijd erbij: hoe meer goed, hoe langer je rijdt.
 // Daarna rijd je meteen verder. (Goed of fout met poorten zit alleen in de Super G.)
-const VRG = { lijst: [], i: 0, goed: 0 };
+const VRG = { lijst: [], i: 0, goed: 0, soort: 'ronde' };
 function schud4(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); const t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
 function kiesVragen(n) {
   const uit = [];
   for (let i = 0; i < n; i++) { const idx = rij.kies(); rij.gehad[idx] = 1; uit.push(idx); }
   return uit;
 }
-function rondeStart() {
+// soort 'ronde' = de vragenronde na elke minuut; 'kerst' = de vragen voor de race tegen de Kerstman (goed = voorsprong)
+function rondeStart(soort = 'ronde') {
   staat = 'vraag'; losAlles(); geluid.muziekDemp(); geluid.ritZet(0, 0, false, false, 0);
   clearTimeout(tipKlok); $('tip').classList.remove('zie');      // geen tip boven de vraag
-  VRG.lijst = kiesVragen(INST.rondeVragen); VRG.i = 0; VRG.goed = 0;
+  VRG.soort = soort;
+  VRG.lijst = kiesVragen(soort === 'kerst' ? INST.kerstVragen : INST.rondeVragen); VRG.i = 0; VRG.goed = 0;
   piep(440, 0.25, 'sine', 0.06, 660); toon('schermVraag'); vraagToon();
 }
 function vraagToon() {
   const idx = VRG.lijst[VRG.i], v = SET.vragen[idx];
-  $('vKop').textContent = 'Vragenronde · vraag ' + (VRG.i + 1) + ' van ' + VRG.lijst.length;
+  $('vKop').textContent = (VRG.soort === 'kerst' ? 'Race tegen de Kerstman' : 'Vragenronde') + ' · vraag ' + (VRG.i + 1) + ' van ' + VRG.lijst.length;
   $('vVraag').textContent = v.vraag; $('vNa').hidden = true; $('vRonde').hidden = true;
   const doos = $('vOpties'); doos.textContent = '';
   schud4([v.goed].concat(v.fout)).forEach((tekst) => {
@@ -1912,7 +2575,11 @@ function antwoord(knop, goed, v, idx) {
   if (goed) {
     ST.goed++; ST.reeks = Math.max(ST.reeks, rij.reeks); const pt = goedPunten(); VRG.goed++;
     tijdErbij(INST.tijdPerGoed);
-    o.textContent = 'Goed! +' + fmt(pt) + ' punten en +' + INST.tijdPerGoed + ' seconden' + (rij.reeks >= 2 ? ' · ' + rij.reeks + ' op rij' : ''); o.className = 'oordeel goed'; $('vUitleg').textContent = '';
+    if (VRG.soort === 'kerst') {
+      KR.voorsprong += INST.kerstVoorsprong;
+      o.textContent = 'Goed! +' + fmt(pt) + ' punten, +' + INST.tijdPerGoed + ' seconden en ' + secTekst(INST.kerstVoorsprong) + ' voorsprong';
+    } else o.textContent = 'Goed! +' + fmt(pt) + ' punten en +' + INST.tijdPerGoed + ' seconden' + (rij.reeks >= 2 ? ' · ' + rij.reeks + ' op rij' : '');
+    o.className = 'oordeel goed'; $('vUitleg').textContent = '';
     piep(660, 0.15, 'sine', 0.07, 990);
   } else {
     knop.classList.add('fout');
@@ -1920,7 +2587,10 @@ function antwoord(knop, goed, v, idx) {
     piep(200, 0.25, 'triangle', 0.07, 140);
   }
   const isLaatste = VRG.i + 1 >= VRG.lijst.length;
-  if (isLaatste) {
+  if (isLaatste && VRG.soort === 'kerst') {
+    $('vRonde').textContent = VRG.goed + ' van de ' + VRG.lijst.length + ' goed: ' + (KR.voorsprong > 0 ? secTekst(KR.voorsprong) + ' voorsprong op de Kerstman.' : 'geen voorsprong. Rij snel!');
+    $('vRonde').hidden = false;
+  } else if (isLaatste) {
     // de hele ronde: hoeveel goed en hoeveel tijd erbij
     const alles = VRG.goed === VRG.lijst.length;
     if (alles) spel.score += INST.rondePuntenAlles;
@@ -1928,14 +2598,16 @@ function antwoord(knop, goed, v, idx) {
     $('vRonde').hidden = false;
   }
   bewaar(); hud();
-  $('bVerder').textContent = isLaatste ? 'Verder snowboarden' : 'Volgende vraag';
+  $('bVerder').textContent = isLaatste ? (VRG.soort === 'kerst' ? 'Start de race' : 'Verder snowboarden') : 'Volgende vraag';
   $('vNa').hidden = false; $('bVerder').focus();
 }
 $('bVerder').addEventListener('click', () => {
   VRG.i++;
   if (VRG.i < VRG.lijst.length) { vraagToon(); return; }
   staat = 'spel'; R.veilig = 1.2; laatste = 0; toon(''); $('spel').focus(); geluid.muziekOpen();
+  if (VRG.soort === 'kerst') { krAf(); return; }
   VR.ronde = INST.rondeElke; hudOud = {};
+  pestMuntZet(VRG.goed, VRG.lijst.length);
   controleerOpdrachten();
 });
 
@@ -1972,8 +2644,14 @@ function startScherm() {
 }
 function start() {
   if (!SET) return;
+  if (staat === 'winkel') winkelWeg();      // de klassenrit begint terwijl je in de winkel staat
   geluid.wakker(); geluid.muziekStart(); geluid.ritStart();
   ritNieuw(); staat = 'spel'; hudOud = {}; laatste = 0; toon('');
+  // springveren uit de winkel: deze rit spring je hoger
+  if (extra.veren > 0) {
+    extra.veren--; X.bewaarExtra(extra); R.veren = true;
+    toonTrick('Springveren aan!', 'deze rit spring je hoger' + (extra.veren ? ' · nog ' + X.aantalTekst('veren', extra.veren) : ''));
+  }
   // een oude link met ?modus=lawine of ?modus=slalom: meteen die minigame (niet in de klassenrit)
   const direct = klas.bezig() ? '' : DIRECT;
   if (direct === 'lawine') lawineStart();
@@ -1984,7 +2662,8 @@ function start() {
 }
 function einde(reden) {
   staat = 'eind'; losAlles(); geluid.muziekStop(); geluid.ritStop();
-  lawineUit(); poortAf(); superGUit();
+  lawineUit(); poortAf(); superGUit(); krUit(); tipLater = null;
+  paraDicht(); parachute.weg(); pestMunten.wis(); pestUit();
   R.dwars = 0;
   const sd = setData(SET.id), score = Math.round(spel.score), record = score > sd.best && score > 0;
   sd.ritten++; if (record) sd.best = score; bewaar();
@@ -2049,7 +2728,7 @@ function zetAdres(id) {
 function laadSet(id, adresZetten, klaar) {
   if (!/^[a-z0-9]+$/.test(id)) { if (klaar) klaar(false); else stofScherm(); return; }
   if (klaar && SET && SET.id === id) { HOOFDSTUK = ''; klaar(true); return; }
-  const s = document.createElement('script'); s.src = '../vragen/' + id + '.js?v=20261218a';
+  const s = document.createElement('script'); s.src = '../vragen/' + id + '.js?v=20261218d';
   s.onload = () => {
     if (!window.SNOW_SET || window.SNOW_SET.id !== id || !window.SNOW_SET.vragen.length) { s.onerror(); return; }
     SET = window.SNOW_SET; HOOFDSTUK = '';
@@ -2109,8 +2788,13 @@ $('bStop').addEventListener('click', () => einde('Rit gestopt'));
 document.addEventListener('visibilitychange', () => { if (document.hidden) { pauze(); geluid.slaap(); } else geluid.verder(); });
 
 // ---------------------------------------------------------------- besturing
-const KNOPPEN = { kBoost: 'boost', kLinks: 'l', kRechts: 'r', kSpring: 'spring', kFlip: 'flip', kIndy: 'indy', kMethod: 'method' };
-function druk(naam, aan) { if (aan && naam === 'spring' && !toets.spring) springBuffer = 0.14; toets[naam] = aan; }
+const KNOPPEN = { kBoost: 'boost', kLinks: 'l', kRechts: 'r', kSpring: 'spring', kFlip: 'flip', kIndy: 'indy', kMethod: 'method', kNose: 'nose' };
+function druk(naam, aan) {
+  if (aan && naam === 'spring' && !toets.spring && !luchtSprong()) springBuffer = 0.14;
+  // een grabtoets nog eens indrukken in dezelfde sprong: de volgende grab van die toets (Indy, Mute, Japan ...)
+  if (aan && !toets[naam] && GRAB_FAMILIE[naam] && staat === 'spel' && !R.grond && !R.rail) P.fam[naam] = (P.fam[naam] + 1) % GRAB_FAMILIE[naam].length;
+  toets[naam] = aan;
+}
 let vingers = {}, veeg = {}, laadVinger = null;
 function losAlles() {
   vingers = {}; veeg = {}; laadVinger = null;
@@ -2127,10 +2811,12 @@ Object.keys(KNOPPEN).forEach((id) => {
   el.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); druk(naam, true); } });
   el.addEventListener('keyup', (e) => { if (e.key === 'Enter') { e.preventDefault(); druk(naam, false); } });
 });
+// de parachute (extra uit de winkel)
+$('kPara').addEventListener('click', () => { if (!paraOpen()) $('spel').focus(); });
 // de knoppen bij een vraag van de lawine
 $('kGoed').addEventListener('click', () => lawineKies(true));
 $('kFout').addEventListener('click', () => lawineKies(false));
-const KAART = { ArrowLeft: 'l', a: 'l', A: 'l', ArrowRight: 'r', d: 'r', D: 'r', ' ': 'spring', ArrowUp: 'spring', w: 'spring', W: 'spring', f: 'flip', F: 'flip', ArrowDown: 'flip', z: 'indy', Z: 'indy', x: 'method', X: 'method', Shift: 'boost', b: 'boost', B: 'boost' };
+const KAART = { ArrowLeft: 'l', a: 'l', A: 'l', ArrowRight: 'r', d: 'r', D: 'r', ' ': 'spring', ArrowUp: 'spring', w: 'spring', W: 'spring', f: 'flip', F: 'flip', ArrowDown: 'flip', z: 'indy', Z: 'indy', x: 'method', X: 'method', c: 'nose', C: 'nose', Shift: 'boost', b: 'boost', B: 'boost' };
 window.addEventListener('keydown', (e) => {
   const ae = document.activeElement;
   const bezig = ae && (/^(BUTTON|A|SELECT|TEXTAREA)$/.test(ae.tagName) || (ae.tagName === 'INPUT' && !/^(radio|checkbox)$/.test(ae.type)));
@@ -2145,6 +2831,7 @@ window.addEventListener('keydown', (e) => {
   if (staat === 'winkel' && e.key === 'Escape') { e.preventDefault(); winkelDicht(); return; }
   if (staat === 'pauze' && (e.key === 'p' || e.key === 'P' || e.key === 'Escape')) { e.preventDefault(); $('bDoor').click(); return; }
   if (staat === 'spel' && (e.key === 'p' || e.key === 'P' || e.key === 'Escape')) { pauze(); return; }
+  if (staat === 'spel' && (e.key === 'e' || e.key === 'E')) { e.preventDefault(); if (!e.repeat) paraOpen(); return; }
   if (staat !== 'spel' || !KAART[e.key] || e.repeat) { if (staat === 'spel' && KAART[e.key]) e.preventDefault(); return; }
   e.preventDefault(); druk(KAART[e.key], true);
 });
@@ -2181,6 +2868,7 @@ function veegTrick(r, id) {
     else springBuffer = 0.14;
     return;
   }
+  if (R.para && r !== 'neer' && r !== 'links' && r !== 'rechts') { tip('paraFlip', 'Met je parachute open kun je geen flip doen. Draaien en grabs kan wel!'); return; }
   // alleen een trick erbij als die nog voor de landing af kan: zo land je altijd recht
   const tijd = tijdTotLanden() - 0.1;
   if (r === 'op') { if (((R.autoPitch || 0) + TAU) / tijd > 17) return veegTeLaat(); R.autoPitch = (R.autoPitch || 0) + TAU; }
@@ -2192,7 +2880,7 @@ function veegTrick(r, id) {
     const ny = (R.autoYaw || 0) + (r === 'corkR' ? TAU : -TAU), np = (R.autoPitch || 0) + TAU;
     if (Math.abs(ny) / tijd > 23 || np / tijd > 17) return veegTeLaat();
     R.autoYaw = ny; R.autoPitch = np;
-  } else if (r === 'neer') { R.autoGrabSoort = R.autoGrab > 0 ? (R.autoGrabSoort === 'indy' ? 'method' : 'raket') : 'indy'; R.autoGrab = 0.85; }
+  } else if (r === 'neer') { spel.veegGrab = ((spel.veegGrab ?? -1) + 1) % GRAB_VEEG.length; R.autoGrabSoort = GRAB_VEEG[spel.veegGrab]; R.autoGrab = 0.85; }
   R.tLand = tijdTotLanden();
   piep(r === 'neer' ? 520 : 610, 0.05, 'sine', 0.035, r === 'neer' ? 420 : 820);
   tip('veeg2', 'Veeg vaker voor een dubbele trick!');
@@ -2271,6 +2959,7 @@ function spelStap(dt) {
   if (staat === 'spel' && !LAW.aan && LAW.uitloop > 0) lawineUitloop(dt);
   if (staat === 'spel' && !vast && LAW.kijk <= 0) poortStap(dt);
   if (staat === 'spel' && !vast) { bogenStap(); bogenPlan(dt); superGStap(dt); }
+  if (staat === 'spel') krStap(dt);
 }
 function lus(nu) {
   const t = nu / 1000;
@@ -2296,13 +2985,23 @@ function geenWebGL() {
 function metVragen() { return klas.bezig() || !vragenUitAdres; }
 const klas = new KlasRit({
   $, sets: () => window.SNOW_SETS || [],
-  toon: (id) => { if (id === 'schermKlas') { if (staat === 'spel' || staat === 'vraag' || staat === 'pauze') return; if (staat === 'winkel') { rijder.zetKleuren(W.uitrusting(winkel.aan)); om.camera.clearViewOffset(); } staat = 'klas'; losAlles(); } toon(id); },
+  toon: (id) => {
+    if (id === 'schermKlas') {
+      if (staat === 'spel' || staat === 'vraag' || staat === 'pauze') return;
+      if (staat === 'winkel') winkelWeg();
+      staat = 'klas'; losAlles(); $('kMunten').textContent = winkel.munten;
+    }
+    toon(id);
+  },
+  toonEind: () => { if (staat === 'winkel') winkelWeg(); staat = 'eind'; toon('schermEind'); },
   laadSet: (id, klaar) => laadSet(id, false, klaar),
   start: () => { if (!SET) return; HOOFDSTUK = ''; start(); },
   stop: (reden) => { if (staat === 'spel' || staat === 'vraag' || staat === 'pauze') einde(reden); },
   staat: () => staat,
   ritStand: () => ({ punten: Math.round(spel.score || 0), goed: rij ? rij.goed : 0, gesteld: rij ? rij.gesteld : 0 }),
   naarStof: () => { if (SET) startScherm(); else stofScherm(); },
+  uiterlijk: uiterlijkNu, gepest, pestOk, pestNiet,
+  winkel: () => winkelOpen(),
 });
 
 async function begin() {
@@ -2345,5 +3044,8 @@ window.__poederrit = {
   },
   cam: () => { camKlaar = false; camH = R.h; },
   tijdTotLanden, midden, grond, zetRijniveau, RN: () => RN, rijNiveau: () => rijNiveau, poortHulp, kaartToon, landen,
+  effecten: () => effecten, pm, dieren: () => dieren, KR, krStart, krAf, krUit, kerstman: () => kerstman, hekStap,
+  vraagNu: () => SET.vragen[VRG.lijst[VRG.i]],
+  extra: () => extra, paraOpen, luchtSprong, parachute: () => parachute, pestMunten: () => pestMunten, pestMuntZet, gepest, pestOk, uiterlijkNu,
 };
 begin();

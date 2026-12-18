@@ -6,10 +6,11 @@
 import {
   BufferGeometry, BufferAttribute, Mesh, Group, InstancedMesh, MeshStandardMaterial,
   CylinderGeometry, BoxGeometry, IcosahedronGeometry, ConeGeometry, TubeGeometry, CatmullRomCurve3, TorusGeometry,
-  Vector3, Matrix4, Quaternion, Color, DynamicDrawUsage, mergeGeometries
-} from './motor.js?v=20261218a';
-import { hoogte, midden, breedte, extraHoogte, zaadRng, plateauInfo, SNEEUW_TEGEL } from './wereld.js?v=20261218a';
-import { maakBoog, boogMaat, terugveer } from './bogen.js?v=20261218a';
+  Vector3, Matrix4, Quaternion, Color, DynamicDrawUsage, mergeGeometries, CanvasTexture, SRGBColorSpace
+} from './motor.js?v=20261218d';
+import { hoogte, midden, breedte, extraHoogte, zaadRng, plateauInfo, SNEEUW_TEGEL } from './wereld.js?v=20261218d';
+import { maakBoog, boogMaat, terugveer } from './bogen.js?v=20261218d';
+import { maakBaan, baanHoogte, baanBeeld, baanMaat, baanMidden, BAAN } from './kerst.js?v=20261218d';
 
 export const SEG = 100;                 // meters per vakje (om dingen snel terug te vinden)
 export const BOOG_UIT = 22;             // zo ver van het midden van de piste staat een boog (Super G rechts, Lawine links)
@@ -45,6 +46,73 @@ function bultHoogte(b, x, z) {
   if (q >= 1) return 0;
   const t = 1 - q;
   return b.A * t * t;
+}
+
+// De halfpipe (Joost, 18 dec). Een rechte goot in de richting van de piste: een vlakke bodem (2B breed), twee wanden
+// die een kwart cirkel zijn (straal R, bovenaan recht omhoog), een richel (D) en een helling naar buiten (S).
+// Aan het begin en het eind groeien de wanden (fade): zo rijd je er vanzelf in en weer uit.
+// u = meters langs de pipe vanaf het begin, w = meters opzij vanaf het midden (+ = rechts).
+export function pipeStraal(f, u) {
+  if (u <= 0 || u >= f.L) return 0;
+  return f.R * glad(Math.min(u, f.L - u) / f.fade);
+}
+function pipeHoogte(f, x, z) {
+  const dx = x - f.x, dz = z - f.z;
+  const u = dx * f.ax + dz * f.az;
+  if (u <= 0 || u >= f.L) return 0;
+  const aw = Math.abs(dx * f.bx + dz * f.bz);
+  if (aw <= f.B || aw >= f.half) return 0;
+  const Rf = f.R * glad(Math.min(u, f.L - u) / f.fade);
+  if (Rf <= 0.001) return 0;
+  const a = aw - f.B;
+  if (a <= Rf) return Rf - Math.sqrt(Math.max(0, Rf * Rf - a * a));
+  const b = a - Rf;
+  if (b <= f.D) return Rf;
+  const t = (b - f.D) / (f.S * Rf / f.R + 0.001);
+  return t >= 1 ? 0 : Rf * (1 - glad(t));
+}
+
+// Een bord met tekst (de halfpipe, de pinguïns): een plank op een paal. regels: [{ t, px, kleur }].
+const BORD_MAT = new Map();
+export function maakBord(breed, hoog, achtergrond, rand, regels, teken) {
+  const sleutel = achtergrond + rand + JSON.stringify(regels) + (teken ? 't' : '');
+  let mats = BORD_MAT.get(sleutel);
+  if (!mats) { mats = bordMaterialen(breed, hoog, achtergrond, rand, regels, teken); BORD_MAT.set(sleutel, mats); }
+  const { hout, voor, sneeuwMat } = mats;
+  const grp = new Group();
+  const plank = new Mesh(new BoxGeometry(breed, hoog, 0.08), [hout, hout, hout, hout, voor, hout]);
+  plank.position.y = 1.6 + hoog / 2; plank.castShadow = true;
+  grp.add(plank);
+  for (const k of [-1, 1]) {
+    const paal = new Mesh(new CylinderGeometry(0.07, 0.08, 1.7 + hoog, 6), hout);
+    paal.position.set(k * breed * 0.36, (1.7 + hoog) / 2 - 0.05, -0.07); paal.castShadow = true;
+    grp.add(paal);
+  }
+  // een randje sneeuw op de plank
+  const sneeuw = new Mesh(new BoxGeometry(breed * 1.02, 0.09, 0.2), sneeuwMat);
+  sneeuw.position.y = 1.6 + hoog + 0.04;
+  grp.add(sneeuw);
+  return grp;
+}
+function bordMaterialen(breed, hoog, achtergrond, rand, regels, teken) {
+  const c = document.createElement('canvas');
+  c.width = 512; c.height = Math.round(512 * hoog / breed);
+  const g = c.getContext('2d');
+  g.fillStyle = rand; g.fillRect(0, 0, c.width, c.height);
+  g.fillStyle = achtergrond; g.fillRect(14, 14, c.width - 28, c.height - 28);
+  if (teken) teken(g, c.width, c.height);
+  g.textAlign = 'center'; g.textBaseline = 'middle';
+  for (const r of regels) {
+    g.font = '800 ' + r.px + 'px Inter, "Helvetica Neue", Arial, sans-serif';
+    g.fillStyle = r.kleur; g.fillText(r.t, r.x ?? c.width / 2, r.y * c.height, c.width - 50);
+  }
+  const tex = new CanvasTexture(c);
+  tex.colorSpace = SRGBColorSpace; tex.anisotropy = 4;
+  return {
+    hout: new MeshStandardMaterial({ color: 0x6b4a2f, roughness: 0.85 }),
+    voor: new MeshStandardMaterial({ map: tex, roughness: 0.6 }),
+    sneeuwMat: new MeshStandardMaterial({ color: 0xf4f8fb, roughness: 0.9 }),
+  };
 }
 
 // Een lapje sneeuw over de grond heen: punt = o + a*u + b*w. Randen zakken net onder de sneeuw.
@@ -299,6 +367,8 @@ export class Dingen {
     this.hutten = [];
     this.liften = [];
     this.bogen = [];                       // bogen van de minigames: { soort, x, z, fx, fz, rx, rz, half, s }
+    this.pipes = [];                       // halfpipes (zie pipeHoogte)
+    this.banen = [];                       // banen van de race tegen de Kerstman (zie kerst.js)
     this.munten = new Map();               // vak -> [munt]
     this._p = {}; this._d = {};
 
@@ -383,7 +453,8 @@ export class Dingen {
       if (!lijst) continue;
       for (let k = 0; k < lijst.length; k++) {
         const f = lijst[k];
-        h += f.soort === 'schans' ? schansHoogte(f, x, z) : bultHoogte(f, x, z);
+        h += f.soort === 'schans' ? schansHoogte(f, x, z) : f.soort === 'pipe' ? pipeHoogte(f, x, z)
+          : f.soort === 'baan' ? (-z >= f.s && -z < f.sEind ? baanHoogte(f.f, x, z) : 0) : bultHoogte(f, x, z);
       }
     }
     return h;
@@ -428,12 +499,14 @@ export class Dingen {
     this.paalS = 0;
     this.klokS = 230;
     this.huisjeKant = this.rnd() < 0.5 ? -1 : 1;
+    this.pipeS = -300;                     // de eerste halfpipe na ongeveer 450 meter
+    this.baanS = -500 + this.rnd() * 400;  // de eerste Kerstman-baan na ongeveer 1000 tot 1400 meter
     this.eerste = true;
   }
 
   wisAlles() {
     for (const it of this.items) { this.scene.remove(it.obj); it.obj.traverse?.((o) => { if (o.geometry && o.geometry !== this.stoel && o.geometry !== this.mast) o.geometry.dispose(); }); }
-    this.items = []; this.rails = []; this.rotsen = []; this.hutten = []; this.liften = []; this.bogen = [];
+    this.items = []; this.rails = []; this.rotsen = []; this.hutten = []; this.liften = []; this.bogen = []; this.pipes = []; this.banen = [];
     this.vormen.clear();
     for (const lijst of this.munten.values()) for (const m of lijst) this.muntWeg(m);
     this.munten.clear();
@@ -547,6 +620,117 @@ export class Dingen {
     this.scene.add(mesh);
     this.items.push({ obj: mesh, sEind: s + R + 10 });
     return b;
+  }
+
+  // ---------------- de halfpipe: zie pipeHoogte. s = begin, off = opzij van het midden van de piste.
+  pipe(s, off) {
+    const L = 96, B = 4, R = 5.5, D = 2.5, S = 6, fade = 14;
+    const hoek = Math.atan((midden(s + L) - midden(s)) / L);
+    const ax = Math.sin(hoek), az = -Math.cos(hoek), bx = Math.cos(hoek), bz = Math.sin(hoek);
+    const x = midden(s) + off, z = -s;
+    const f = { soort: 'pipe', x, z, ax, az, bx, bz, hoek, L, B, R, D, S, fade, half: B + R + D + S, s, sEind: s + L * Math.cos(hoek) };
+    this.voegVorm(f, s);
+    this.pipes.push(f);
+    for (let u = -14; u <= L + 14; u += 7) this.vrij(x + ax * u, z + az * u, f.half + 8);
+    // de sneeuw: vlak bij de rand veel punten, want daar gaat de wand recht omhoog
+    const us = [];
+    for (let u = 0; u <= L + 0.01; u += 2) us.push(u);
+    const kant = [B - 0.6, B];
+    for (let i = 1; i <= 12; i++) kant.push(B + R * Math.sin((i / 12) * Math.PI / 2));
+    kant.push(B + R + 0.25, B + R + D * 0.5, B + R + D);
+    for (let i = 1; i <= 4; i++) kant.push(B + R + D + S * (i / 4));
+    kant.push(B + R + D + S + 0.3);
+    const ws = [...kant.map((w) => -w).reverse(), 0, ...kant];
+    const { g, y0 } = lapje(x, z, ax, az, bx, bz, us, ws, (px, pz) => pipeHoogte(f, px, pz));
+    const grp = new Group();
+    const mesh = new Mesh(g, this.matSchans);
+    mesh.castShadow = true; mesh.receiveShadow = true;
+    grp.add(mesh);
+    // een gekleurde rand bovenop elke wand (zo zie je waar de wand ophoudt)
+    for (const k of [-1, 1]) {
+      const pts = [];
+      for (let u = fade * 0.4; u <= L - fade * 0.4 + 0.01; u += 4) {
+        const Rf = pipeStraal(f, u), w = k * (B + Rf);
+        const px = x + ax * u + bx * w, pz = z + az * u + bz * w;
+        pts.push(new Vector3(px - x, hoogte(px, pz) + Rf + 0.05 - y0, pz - z));
+      }
+      grp.add(new Mesh(new TubeGeometry(new CatmullRomCurve3(pts), pts.length * 3, 0.08, 6, false), this.matLijn));
+    }
+    grp.position.set(x, y0, z);
+    this.scene.add(grp);
+    this.items.push({ obj: grp, sEind: f.sEind + 15 });
+    // een bord bij de ingang
+    const bord = maakBord(3.0, 1.3, '#1f5f4e', '#ffffff', [
+      { t: 'HALFPIPE', px: 116, kleur: '#ffffff', y: 0.42 },
+      { t: 'Stuur links en rechts', px: 44, kleur: '#ffd166', y: 0.78 },
+    ]);
+    const bu = -8, bw = f.half + 2.5, bxp = x + ax * bu + bx * bw, bzp = z + az * bu + bz * bw;
+    bord.position.set(bxp, hoogte(bxp, bzp) - 0.1, bzp);
+    bord.rotation.y = -hoek - 0.35;
+    this.scene.add(bord);
+    this.items.push({ obj: bord, sEind: s + 10 });
+    // munten hoog boven de rand: die pak je als je hoog uit de pipe vliegt
+    for (let i = 0; i < 4; i++) {
+      const u = 26 + i * 15, k = i % 2 ? -1 : 1, Rf = pipeStraal(f, u), w = k * (B + Rf - 0.9);
+      const px = x + ax * u + bx * w, pz = z + az * u + bz * w;
+      this.munt(px, hoogte(px, pz) + Rf + 2.3, pz);
+    }
+    return f;
+  }
+
+  // ---------------- de race tegen de Kerstman: een afgezette baan (zie kerst.js). s = de start.
+  kerstBaan(s) {
+    const f = maakBaan(s, this.rnd), L = f.L;
+    // de vorm in stukken van SEG meter, zodat extra() hem snel vindt
+    for (let a = 0; a < L; a += SEG) this.voegVorm({ soort: 'baan', f, s: s + a, sEind: s + Math.min(L, a + SEG) + (a + SEG >= L ? 3 : 0) }, s + a);
+    this.banen.push(f);
+    for (let u = -12; u <= L + 12; u += 6) { const uu = Math.max(0, Math.min(L, u)); this.vrij(f.xc[uu], -(s + u), f.half + BAAN.rand + 5); }
+    const grp = baanBeeld(f, this.matSchans, this.matKleur);
+    this.scene.add(grp);
+    this.items.push({ obj: grp, sEind: s + L + 25 });
+    // de rode startboog (rijd erdoor: de race begint) en de finish
+    const b = this.boog('kerst', s + 1.5, f.xc[2], f.hk[2], false);
+    b.baan = f; f.boog = b;
+    this.boog('finish', s + L - 5, f.xc[L - 5], f.hk[L - 5], false);
+    // munten boven de landing van elke schans
+    for (const k of f.schansen) {
+      for (let i = 0; i < 3; i++) {
+        const u = Math.min(L - 1, k.u + k.Lr + k.top + 1 + i * 3), x = f.xc[u], z = -(s + u);
+        this.munt(x, hoogte(x, z) + baanHoogte(f, x, z) + 2.6 - i * 0.5, z);
+      }
+    }
+    return f;
+  }
+
+  // Ben je op of vlak bij een Kerstman-baan? Dan die baan; uit krijgt u, wn (opzij), a, xc, c en hk (zie baanMaat).
+  baanBij(x, z, uit) {
+    for (const f of this.banen) if (baanMaat(f, x, z, uit) && uit.a < f.half + BAAN.rand + 4) return f;
+    return null;
+  }
+  // Staat er een Kerstman-baan op afstand s, binnen marge meter van x? (om andere dingen er niet op te zetten)
+  baanDichtbij(s, x, marge) {
+    for (const f of this.banen) if (s > f.s - 40 && s < f.sEind + 30 && Math.abs(x - baanMidden(f, s)) < f.half + BAAN.rand + marge) return f;
+    return null;
+  }
+
+  // Ben je in een halfpipe (tussen de wanden)? Dan die pipe; uit krijgt u, w en de straal van de wand hier.
+  // nu = de pipe waar je al in rijdt: dan tel je de rand zelf nog mee.
+  pipeBij(x, z, uit, nu) {
+    for (const f of this.pipes) {
+      const dx = x - f.x, dz = z - f.z;
+      const u = dx * f.ax + dz * f.az;
+      if (u <= 0.5 || u >= f.L - 0.5) continue;
+      const w = dx * f.bx + dz * f.bz, Rf = pipeStraal(f, u);
+      if (Math.abs(w) > f.B + Rf + (f === nu ? 0.03 : -0.05)) continue;
+      uit.u = u; uit.w = w; uit.Rf = Rf;
+      return f;
+    }
+    return null;
+  }
+  pipeMaat(f, x, z, uit) {
+    const dx = x - f.x, dz = z - f.z;
+    uit.u = dx * f.ax + dz * f.az; uit.w = dx * f.bx + dz * f.bz; uit.Rf = pipeStraal(f, uit.u);
+    return uit;
   }
 
   // rechte rail of box: start bij (s, x), loopt bergaf
@@ -925,6 +1109,20 @@ export class Dingen {
         }
         this.liftS = s - 600;
       }
+      // de race tegen de Kerstman: een afgezette baan op de hoofdlijn, ongeveer elke 1800 meter (zie kerst.js)
+      if (s > 900 && s - this.baanS > 1500 && !this.vrijVanDrop(s - 10, s + BAAN.L + 40, m, 45) && rnd() < 0.6) {
+        this.kerstBaan(s + 12);
+        this.baanS = s;
+        this.sGen = s + 12 + BAAN.L + 45;
+        continue;
+      }
+      // de halfpipe: ongeveer elke 800 meter, midden op de piste (de eerste na ongeveer 450 meter)
+      if (s > 430 && s - this.pipeS > 750 && !this.vrijVanDrop(s - 10, s + 115, m, 30) && rnd() < 0.5) {
+        this.pipe(s + 8, (rnd() - 0.5) * 8);
+        this.pipeS = s;
+        this.sGen = s + 8 + 96 + 36;
+        continue;
+      }
       const k = rnd();
       const off = (rnd() - 0.5) * 34;
       let x = m + off;
@@ -1112,6 +1310,8 @@ export class Dingen {
     this.hutten = this.hutten.filter((o) => o.s > sAchter - 20);
     this.liften = this.liften.filter((l) => l.sB > sAchter - 30);
     this.bogen = this.bogen.filter((b) => b.s > sAchter - 20);
+    this.pipes = this.pipes.filter((f) => f.sEind > sAchter - 10);
+    this.banen = this.banen.filter((f) => f.sEind > sAchter - 40);
     const p = this.palen.length;
     this.palen = this.palen.filter((o) => o.s > sAchter);
     if (p !== this.palen.length) this.zetPalen();

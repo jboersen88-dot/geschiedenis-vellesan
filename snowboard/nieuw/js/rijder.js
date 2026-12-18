@@ -5,7 +5,7 @@
 import {
   Group, Mesh, CapsuleGeometry, SphereGeometry, BoxGeometry, CylinderGeometry, ExtrudeGeometry, Shape,
   MeshStandardMaterial, MeshPhysicalMaterial, CanvasTexture, SRGBColorSpace, Vector3, Quaternion, Color, MathUtils
-} from './motor.js?v=20261218a';
+} from './motor.js?v=20261218d';
 
 export const STANDAARD_UITRUSTING = {
   jas: '#ff6f61', jasAccent: '#ffd166', broek: '#24324a', helm: '#f4f6fb', helmMotief: '', bril: 'oranje', handschoen: '#1d2433',
@@ -150,6 +150,23 @@ function ik(begin, eind, l1, l2, buig, uit) {
   return uit;
 }
 
+// Waar de handen het board vastpakken bij elke grab: [voorste hand, achterste hand] (null = die hand blijft vrij).
+// Indy: achterste hand aan de tenen. Mute: voorste hand aan de tenen. Japan: Mute, maar het board ver naar achteren.
+// Method: voorste hand aan de hielen. Melon: voorste hand aan de hielen, tussen je voeten. Stalefish: achterste hand aan de hielen.
+// Nose grab, Tail grab, Crail (achterste hand naar de neus). Raket: beide handen, neus en tail.
+const GRAB_HAND = {
+  indy: [null, [0.15, 0.06, 0.05]],
+  mute: [[0.15, 0.06, -0.07], null],
+  japan: [[0.17, 0.14, 0.1], null],
+  method: [[-0.15, 0.06, -0.05], null],
+  melon: [[-0.15, 0.06, 0.03], null],
+  stalefish: [null, [-0.15, 0.06, 0.12]],
+  nose: [[0, 0.06, -0.66], null],
+  tail: [null, [0, 0.06, 0.66]],
+  crail: [null, [0.1, 0.06, -0.48]],
+  raket: [[0.05, 0.06, -0.62], [0.05, 0.06, 0.62]],
+};
+
 export class Rijder {
   constructor(uitrusting = STANDAARD_UITRUSTING) {
     this.groep = new Group();          // volgt de grond en de richting
@@ -274,7 +291,10 @@ export class Rijder {
     const t = this.tmp;
     const hurk = MathUtils.clamp(h.hurk, 0, 1);
     // heuphoogte en -positie: zakken bij hurken, naar de binnenkant van de bocht leunen
-    const heupY = 0.96 - hurk * 0.36;
+    // bij een grab trek je je knieën op en buig je naar je board (tenen-kant voorover, hielen-kant iets minder)
+    const tuck = MathUtils.clamp(h.grab, 0, 1);
+    const hielGrab = h.grabSoort === 'method' || h.grabSoort === 'melon' || h.grabSoort === 'stalefish';
+    const heupY = 0.96 - hurk * 0.36 - tuck * 0.24;
     const heupX = -0.04 + hurk * 0.06 + h.leun * 0.12;
     const heupZ = Math.sin(h.draai) * 0.05;
     t.heup.set(heupX, heupY, heupZ);
@@ -294,7 +314,7 @@ export class Rijder {
 
     // romp: iets voorover, draait met de schouders mee, leunt mee in de bocht
     this.romp.position.copy(t.heup); this.romp.position.y += 0.06;
-    const voorover = 0.18 + hurk * 0.45 + h.lucht * 0.1;
+    const voorover = 0.18 + hurk * 0.45 + h.lucht * 0.1 + tuck * (hielGrab ? 0.12 : 0.42);
     this.romp.rotation.set(0, 0, 0);
     this.romp.rotation.order = 'YXZ';
     this.romp.rotation.y = h.draai * 0.8 + 0.25;
@@ -319,11 +339,9 @@ export class Rijder {
       if (h.grab > 0.01) {
         let doel = null;
         const _g = this.tmp.grab || (this.tmp.grab = new Vector3());
-        if (h.grabSoort === 'indy' && i === 1) doel = _g.set(0.15, 0.06, 0.05);
-        if (h.grabSoort === 'method' && i === 0) doel = _g.set(-0.15, 0.06, -0.05);
-        if (h.grabSoort === 'raket') doel = _g.set(0.05, 0.06, i === 0 ? -0.62 : 0.62);
-        if (h.grabSoort === 'tail' && i === 1) doel = _g.set(0, 0.06, 0.66);
-        if (h.grabSoort === 'nose' && i === 0) doel = _g.set(0, 0.06, -0.66);
+        // +x is de kant van je tenen, −x je hielen, −z de neus. i = 0 de voorste hand, i = 1 de achterste.
+        const G = GRAB_HAND[h.grabSoort];
+        if (G && G[i]) doel = _g.set(G[i][0], G[i][1], G[i][2]);
         if (doel) t.hand.lerp(doel, MathUtils.clamp(h.grab, 0, 1));
       }
       t.buig.set(-0.4, -1, kant * 0.6);
