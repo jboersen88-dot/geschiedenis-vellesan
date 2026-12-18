@@ -505,7 +505,7 @@ var STANDAARD = {
   spaarrentePerPotje: 0.02, geluidStandaardAan: false,
   startSnelheidFactor: 1, extraLeestijd: false, poortTijdPerNiveau: { 1: 5, 2: 4.5, 3: 4 }, dwingSturen: false,
   muntenVerspreid: false, benzinevaatjes: false, benzinePerVaatje: 6, zebrapaden: false, benzineKostBijVoetganger: 10,
-  rekenOnderdeel: '', rekenAandeel: 0, doelTankstops: 0
+  rekenOnderdeel: '', rekenAandeel: 0, doelTankstops: 0, schansen: true
 };
 var INST = Object.assign({}, STANDAARD,
   (typeof SPEL_INSTELLINGEN === 'object' && SPEL_INSTELLINGEN) ? SPEL_INSTELLINGEN : {});
@@ -770,6 +770,8 @@ var GELUID = {
   start: function () { toon(523, 0.1, 'triangle', 0.12); toon(659, 0.1, 'triangle', 0.12, 0.1); toon(784, 0.22, 'triangle', 0.12, 0.2); },
   tank: function () { toon(880, 0.12, 'sine', 0.1); toon(1175, 0.25, 'sine', 0.1, 0.12); },
   schild: function () { toon(500, 0.15, 'sine', 0.12, 0, 1000); toon(1000, 0.2, 'triangle', 0.1, 0.15); },
+  sprong: function () { toon(320, 0.28, 'sawtooth', 0.06, 0, 980); toon(640, 0.22, 'triangle', 0.08, 0.06, 1400); },
+  landing: function () { toon(130, 0.2, 'square', 0.1, 0, 60); toon(990, 0.12, 'triangle', 0.08, 0.1); },
   feest: function () { [523, 659, 784, 1047].forEach(function (f, i) { toon(f, 0.18, 'triangle', 0.12, i * 0.11); }); }
 };
 
@@ -1103,7 +1105,22 @@ function tekenTankstation(c, x, y, s) {
   c.strokeStyle = '#fff'; c.lineWidth = s * 0.06; c.beginPath(); c.moveTo(s * 0.1, -s * 0.15); c.lineTo(s * 0.24, -s * 0.05); c.lineTo(s * 0.24, s * 0.2); c.stroke();
   c.restore();
 }
+function tekenSchans(c, x, y) {
+  var b = weg.baan, w = b * 0.78, h = b * 0.62;
+  if (y < -h * 2 || y > H + h) return;
+  c.save(); c.translate(x, y);
+  c.fillStyle = '#2C3E66'; rr(c, -w / 2 - 3, -h - 3, w + 6, h + 6, 7); c.fill();
+  c.fillStyle = '#FFD23F'; rr(c, -w / 2, -h, w, h, 6); c.fill();
+  c.fillStyle = INKT;
+  for (var i = 0; i < 3; i++) {
+    var yy = -h * 0.18 - i * h * 0.29;
+    c.beginPath(); c.moveTo(-w * 0.32, yy); c.lineTo(0, yy - h * 0.17); c.lineTo(w * 0.32, yy); c.lineTo(w * 0.32, yy + h * 0.08);
+    c.lineTo(0, yy - h * 0.09); c.lineTo(-w * 0.32, yy + h * 0.08); c.closePath(); c.fill();
+  }
+  c.restore();
+}
 function tekenVoorbeeld(cv, autoIdx, lakIdx) {
+  if (is3D() && r3.voorbeeld(cv, autoIdx, lakIdx)) return;
   var dpr = Math.min(window.devicePixelRatio || 1, 2.5), w = cv.clientWidth || +cv.getAttribute('width'), h = cv.clientHeight || +cv.getAttribute('height');
   cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
   var c = cv.getContext('2d'); c.setTransform(dpr, 0, 0, dpr, 0, 0); c.clearRect(0, 0, w, h);
@@ -1147,7 +1164,51 @@ var menuAfstand = 0, klok = 0;
 
 function laneX(i) { return weg.x + weg.baan * (i + 0.5); }
 function schermY(d) { return spelerY - (d - (spel ? spel.afgelegd : menuAfstand)) * weg.baan; }
-function zichtVooruit() { return (spelerY + 60) / weg.baan; }
+function zichtVooruit() { return is3D() ? r3.zicht : (spelerY + 60) / weg.baan; }
+
+/* ---------- 3D-beeld (racer3d/, besluit 11) ----------
+   Het 3D-beeld tekent alleen; dit spel blijft rekenen, vragen en bewaren. Kan het apparaat geen 3D, of kiest de
+   leerling '3D uit' op het startscherm, dan blijft het gewone beeld. Keuze in localStorage onder een eigen sleutel. */
+var BEELD_SLEUTEL = 'edu-racer-beeld-v1';
+var beeldKeuze = (function () {
+  var m = /[?&]beeld=(3d|2d)/i.exec(location.search);
+  if (m) return m[1].toLowerCase();
+  try { var b = localStorage.getItem(BEELD_SLEUTEL); if (b === '2d' || b === '3d') return b; } catch (e) {}
+  return '3d';
+})();
+var r3 = null, r3Wacht = 0, r3Klaar = false, aftelTijd = 0;
+function is3D() { return !!(r3 && r3.actief); }
+function fx(naam, info) { if (r3 && r3.actief) r3.fx(naam, info); }
+var KERN = {
+  get spel() { return spel; }, get staat() { return staat; }, get mg() { return mg; }, get stop() { return stop; },
+  get profiel() { return profiel; }, get klok() { return klok; }, get menuAfstand() { return menuAfstand; },
+  get gepauzeerd() { return gepauzeerd; }, get decor() { return decor; }, get aftelTijd() { return aftelTijd; },
+  get W() { return W; }, get H() { return H; }, get weg() { return weg; }, get INST() { return INST; },
+  get AUTOS() { return AUTOS; }, get LAKKEN() { return LAKKEN; }, get POORT_KLEUREN() { return POORT_KLEUREN; },
+  app: app, canvas: canvas, TEST: TEST,
+  terugNaar2D: function (reden) { app.classList.remove('drie-d'); if (reden) console.warn('EduRacer: ' + reden + ', terug naar het gewone beeld'); }
+};
+function probeer3D(dt) {
+  if (r3 || r3Klaar || beeldKeuze !== '3d' || staat !== 'menu') return;
+  var R = window.Racer3D;
+  if (!R) { r3Wacht += dt; if (r3Wacht > 20) r3Klaar = true; return; }
+  r3Klaar = true;
+  if (!R.kan()) return;
+  r3 = R.start(KERN);
+  if (!r3) return;
+  app.classList.add('drie-d'); ctx.clearRect(0, 0, W, H);
+  if ($('#s-start').classList.contains('aan')) toonStart();
+  else if ($('#s-kies').classList.contains('aan')) toonKies();
+}
+function kan3D() { return !!window.WebGL2RenderingContext && !(r3Klaar && !r3); }
+function wisselBeeld() {
+  beeldKeuze = beeldKeuze === '3d' ? '2d' : '3d';
+  try { localStorage.setItem(BEELD_SLEUTEL, beeldKeuze); } catch (e) {}
+  if (beeldKeuze === '2d') { if (r3) r3.pauzeer(); app.classList.remove('drie-d'); }
+  else if (r3) { r3.hervat(); app.classList.add('drie-d'); ctx.clearRect(0, 0, W, H); }
+  else { r3Klaar = false; r3Wacht = 0; }
+  toonStart();
+}
 
 function schaal() {
   W = app.clientWidth; H = app.clientHeight;
@@ -1229,14 +1290,16 @@ function nieuwSpel() {
     factor: 1, baan: midden, x: laneX(midden), anim: null, veilig: midden, volgendeRij: 0, obstakels: [], munten: [],
     vaatjes: [], zebras: [], stof: [], rijNr: 0, geblokt: [], laatsteMuntBaan: -1, volgendVaatje: 0, volgendeZebra: 0,
     schild: !!profiel.startSchild, reeks: 0, onkwetsbaar: 0, schud: 0, bordGetoond: false, tankDecor: null,
-    nieuwRecord: false, eindReden: '', doelGehaald: false
+    nieuwRecord: false, eindReden: '', doelGehaald: false, schansen: [], sprong: null, hoogte: 0, volgendeSchans: 0
   };
   profiel.startSchild = false; bewaar();
   sessie = { teller: 0, reken: 0, terug: [], fout: [], foutIds: {} };
   decor = []; volgendDecor = 0; vulDecor(0);
-  spel.volgendeRij = zichtVooruit() + 1.5;
+  spel.volgendeRij = is3D() ? r3.startAfstand : zichtVooruit() + 1.5;
   spel.volgendVaatje = spel.volgendeRij + 12;
   spel.volgendeZebra = spel.volgendeRij + BASIS_SNELHEID * INST.startSnelheidFactor * 9;
+  spel.volgendeSchans = spel.volgendeRij + 14;
+  fx('nieuw');
 }
 function snelheid() {
   if (mg && mg.type === 'poorten') return mg.snelheid || 1.4;
@@ -1299,6 +1362,7 @@ function spawnRij() {
   }
   hussel(vrij).forEach(function (b) { if (gekozen.length < aantal && gekozen.indexOf(b) < 0) gekozen.push(b); });
   gekozen.forEach(function (b) { spel.geblokt[b] = spel.rijNr; maakObstakel(d, b); });
+  if (INST.schansen && d >= spel.volgendeSchans && spel.rijNr > 3) maakSchans(d, gekozen);
   var afstand = willekeurig(3.4, 5.6) * (0.85 + 0.2 * spel.factor);
   var muntBaan = -1;
   if (Math.random() < (INST.muntenVerspreid ? 0.75 : 0.6)) {
@@ -1325,6 +1389,42 @@ function spawnRij() {
   }
   spel.volgendeRij = d + afstand;
 }
+/* Een schans vlak voor een obstakel: rij erover en je springt over het obstakel heen, langs drie munten in de lucht.
+   De sprong is een boog over SPRONG_LENGTE rijstroken; zo lang je hoog genoeg bent, bots je nergens tegen. */
+var SPRONG_LENGTE = 4.4, SPRONG_HOOGTE = 0.95;
+function sprongHoogte(p) { return p <= 0 || p >= 1 ? 0 : SPRONG_HOOGTE * 4 * p * (1 - p); }
+function maakSchans(d, gekozen) {
+  var ds = d - 2.6, opties = [];
+  if (spel.zebras.some(function (z) { return Math.abs(z.d - ds) < 7; })) return;
+  gekozen.forEach(function (b) {
+    if (!spel.obstakels.some(function (o) { return o.baan === b && o.d > ds - 4.2 && o.d < ds + 0.5; })) opties.push(b);
+  });
+  if (!opties.length) return;
+  var b = kies(opties);
+  spel.schansen.push({ d: ds, baan: b, gebruikt: false });
+  [0.3, 0.5, 0.7].forEach(function (p) { spel.munten.push({ d: ds + p * SPRONG_LENGTE, baan: b, h: sprongHoogte(p) }); });
+  spel.volgendeSchans = d + BASIS_SNELHEID * INST.startSnelheidFactor * spel.factor * willekeurig(7, 11);
+}
+function updateSprong() {
+  if (spel.sprong) {
+    var p = (spel.afgelegd - spel.sprong.start) / SPRONG_LENGTE;
+    spel.hoogte = sprongHoogte(p);
+    if (p >= 1) {
+      spel.sprong = null; spel.hoogte = 0; spel.punten += 25;
+      GELUID.landing(); fx('landing');
+      zweefOp('+25', spel.x, spelerY - autoH * 0.7, '#FFD23F');
+    }
+    return;
+  }
+  if (staat !== 'race') return;
+  spel.schansen.forEach(function (s) {
+    if (s.gebruikt || spel.sprong) return;
+    if (spel.afgelegd < s.d || spel.afgelegd > s.d + 0.7) return;
+    if (Math.abs(laneX(s.baan) - spel.x) > weg.baan * 0.5) return;
+    s.gebruikt = true; spel.sprong = { start: s.d };
+    GELUID.sprong(); fx('sprong', { d: s.d, baan: s.baan });
+  });
+}
 function maat(o) {
   if (o.soort === 'pion') return { w: weg.baan * 0.55, h: weg.baan * (o.twee ? 1.05 : 0.5) };
   return { w: autoW, h: autoH * (o.model === 'busje' ? 1.05 : o.model === 'compact' ? 0.88 : 1) };
@@ -1344,6 +1444,7 @@ function updateRace(dt) {
   }
   if (spel.onkwetsbaar > 0) spel.onkwetsbaar -= dt;
   if (spel.schud > 0) spel.schud -= dt;
+  updateSprong();
   vulDecor(spel.afgelegd);
   // overstekende mensen lopen zodra het zebrapad in beeld is
   spel.zebras.forEach(function (z) {
@@ -1383,11 +1484,12 @@ function updateRace(dt) {
   spel.munten = spel.munten.filter(function (m) { return m.d > weg2 && !m.gepakt; });
   spel.vaatjes = spel.vaatjes.filter(function (m) { return m.d > weg2 && !m.gepakt; });
   spel.zebras = spel.zebras.filter(function (z) { return z.d > weg2; });
+  spel.schansen = spel.schansen.filter(function (s) { return s.d > weg2; });
   updateHud();
 }
 function raak(tekst) {
   if (spel.schild) {
-    spel.schild = false; melding('Je schild vangt de botsing op!'); GELUID.schild();
+    spel.schild = false; melding('Je schild vangt de botsing op!'); GELUID.schild(); fx('schildWeg');
   } else {
     spel.benzine = Math.max(0, spel.benzine - (tekst ? INST.benzineKostBijVoetganger : INST.benzineKostBijBotsing));
     melding(tekst || ('Botsing! −' + INST.benzineKostBijBotsing + '% benzine')); GELUID.botsing();
@@ -1395,12 +1497,14 @@ function raak(tekst) {
   spel.onkwetsbaar = 1.5; spel.schud = 0.45;
 }
 function botsingen() {
+  if (spel.hoogte > 0.3) return;
   spel.obstakels.forEach(function (o) {
     if (o.geraakt) return;
     var m = maat(o), oy = schermY(o.d);
     if (Math.abs(oy - spelerY) > (m.h + autoH) / 2 * 0.82) return;
     if (Math.abs(laneX(o.baan) - spel.x) > (m.w + autoW) / 2 * 0.78) return;
     o.geraakt = true; o.wegR = spel.x < laneX(o.baan) ? 1 : -1;
+    fx('botsing', { d: o.d, baan: o.baan, soort: o.soort });
     if (spel.onkwetsbaar > 0) return;
     raak();
   });
@@ -1411,6 +1515,7 @@ function botsingen() {
       if (Math.abs(my - spelerY) > autoH * 0.5 + weg.baan * 0.16) return;
       if (Math.abs(mx - spel.x) > autoW * 0.5 + weg.baan * 0.13) return;
       m.geraakt = true;
+      fx('mens', { d: z.d - m.dy, x: m.x });
       if (spel.onkwetsbaar > 0) return;
       raak('Pas op voor overstekers! −' + INST.benzineKostBijVoetganger + '% benzine');
     });
@@ -1421,14 +1526,18 @@ function munten() {
     if (m.gepakt) return;
     if (Math.abs(schermY(m.d) - spelerY) > autoH * 0.55) return;
     if (Math.abs(laneX(m.baan) - spel.x) > weg.baan * 0.55) return;
+    if (Math.abs((m.h || 0) - (spel.hoogte || 0)) > 0.45) return;
     m.gepakt = true; spel.punten += 10; geefEuro(1); GELUID.munt();
+    fx('munt', { d: m.d, baan: m.baan, h: m.h || 0 });
   });
   spel.vaatjes.forEach(function (m) {
     if (m.gepakt) return;
     if (Math.abs(schermY(m.d) - spelerY) > autoH * 0.55) return;
     if (Math.abs(laneX(m.baan) - spel.x) > weg.baan * 0.55) return;
+    if (spel.hoogte > 0.45) return;
     m.gepakt = true;
     spel.benzine = Math.min(tankGrootte(), spel.benzine + INST.benzinePerVaatje);
+    fx('vaatje', { d: m.d, baan: m.baan });
     zweefOp('+' + INST.benzinePerVaatje + '% benzine', laneX(m.baan), spelerY - autoH * 0.7, '#7CFFB2');
     GELUID.tank();
   });
@@ -1445,9 +1554,10 @@ function tekenRace() {
   tekenWeg(afstand);
   if (spel) {
     spel.zebras.forEach(function (z) { tekenZebra(c, schermY(z.d)); });
+    spel.schansen.forEach(function (s) { tekenSchans(c, laneX(s.baan), schermY(s.d)); });
     spel.munten.forEach(function (m) {
       var y = schermY(m.d); if (y < -40 || y > H + 40 || m.gepakt) return;
-      tekenMunt(c, laneX(m.baan), y, weg.baan * 0.2, klok + m.d);
+      tekenMunt(c, laneX(m.baan), y, weg.baan * 0.2 * (1 + (m.h || 0) * 0.45), klok + m.d);
     });
     spel.vaatjes.forEach(function (m) {
       var y = schermY(m.d); if (y < -60 || y > H + 60 || m.gepakt) return;
@@ -1499,7 +1609,13 @@ function tekenRace() {
       c.fillStyle = '#FF8A3D'; c.beginPath(); c.moveTo(px - autoW * 0.08, py + autoH * 0.5); c.lineTo(px + autoW * 0.08, py + autoH * 0.5); c.lineTo(px, py + autoH * (0.5 + 0.18 * vl)); c.fill();
       c.fillStyle = '#FFD23F'; c.beginPath(); c.moveTo(px - autoW * 0.04, py + autoH * 0.5); c.lineTo(px + autoW * 0.04, py + autoH * 0.5); c.lineTo(px, py + autoH * (0.5 + 0.1 * vl)); c.fill();
     }
+    var sh = spel ? spel.hoogte || 0 : 0;
+    if (sh > 0) {
+      c.fillStyle = 'rgba(0,0,0,.22)'; c.beginPath(); c.ellipse(px + sh * 14, py + sh * 18, autoW * 0.55, autoH * 0.5, 0, 0, Math.PI * 2); c.fill();
+      c.save(); c.translate(px, py); c.scale(1 + sh * 0.4, 1 + sh * 0.4); c.translate(-px, -py);
+    }
     tekenAuto(c, model, lak, px, py, autoW, autoH);
+    if (sh > 0) c.restore();
     if (model === 'taxi') {
       var tg = c.createRadialGradient(px, py, 0, px, py, autoW * 0.6);
       tg.addColorStop(0, 'rgba(255,230,120,' + (0.45 + 0.2 * Math.sin(klok * 4)) + ')'); tg.addColorStop(1, 'rgba(255,230,120,0)');
@@ -1567,6 +1683,7 @@ function zweef(tekst, bij, kleur) {
 }
 
 function zweefOp(tekst, x, y, kleur) {
+  if (is3D()) { var p = r3.spelerScherm(); x = p.x; y = p.y; }
   var el = document.createElement('div'); el.className = 'zweef'; el.textContent = tekst;
   el.style.left = x + 'px'; el.style.top = y + 'px'; if (kleur) el.style.color = kleur;
   app.appendChild(el); setTimeout(function () { el.remove(); }, 1100);
@@ -1704,6 +1821,7 @@ function lijf() { return $('.mg-lijf', mgEl); }
 function startTankstop() {
   staat = 'minigame'; spel.stopNr++;
   spel.obstakels = []; spel.munten = []; spel.vaatjes = []; spel.zebras = []; spel.bordGetoond = false; zetBord('');
+  spel.schansen = []; spel.sprong = null; spel.hoogte = 0;
   hud.tank.classList.remove('laag');
   var type = ROTATIE[(spel.stopNr - 1) % ROTATIE.length];
   stop = { type: type, nr: spel.stopNr, goed: 0, gedaan: 0, huidig: 0, euro: 0 };
@@ -1751,17 +1869,17 @@ function antwoord(item, goed, o) {
   if (goed) {
     stop.goed++; spel.punten += o.punten; geefEuro(3);
     spel.benzine = Math.min(tankGrootte(), spel.benzine + INST.benzinePerGoedAntwoord);
-    zweef('+' + o.punten, o.bij); GELUID.goed();
+    zweef('+' + o.punten, o.bij); GELUID.goed(); fx('goed');
     spel.reeks++;
     if (spel.reeks >= 5) {
       spel.reeks = 0;
-      if (!spel.schild) { spel.schild = true; melding('5 op rij! Je krijgt een schild', 2.4); GELUID.schild(); }
+      if (!spel.schild) { spel.schild = true; melding('5 op rij! Je krijgt een schild', 2.4); GELUID.schild(); fx('schild'); }
       else melding('5 op rij! Super!', 1.8);
     }
     updateKop(); updateHud();
     wacht(o.wachtGoed != null ? o.wachtGoed : 0.9, o.verder);
   } else {
-    spel.reeks = 0; GELUID.fout();
+    spel.reeks = 0; GELUID.fout(); fx('fout');
     updateKop(); updateHud();
     toonUitleg(o.kop || 'Helaas!', o.goedTekst, item.uitleg, o.verder);
   }
@@ -1816,7 +1934,9 @@ function hervatRace() {
   spel.rijTijd = 0;
   spel.factor = Math.min(INST.maxSnelheidFactor, 1 + INST.snelheidsStijgingPerTankstop * spel.stopNr);
   spel.obstakels = []; spel.munten = []; spel.vaatjes = []; spel.zebras = [];
-  spel.volgendeRij = spel.afgelegd + zichtVooruit() + 1;
+  spel.schansen = []; spel.sprong = null; spel.hoogte = 0;
+  spel.volgendeRij = spel.afgelegd + (is3D() ? r3.startAfstand : zichtVooruit() + 1);
+  spel.volgendeSchans = Math.max(spel.volgendeSchans, spel.volgendeRij + 10);
   spel.volgendVaatje = Math.max(spel.volgendVaatje, spel.volgendeRij + 6);
   spel.volgendeZebra = Math.max(spel.volgendeZebra, spel.volgendeRij + 8);
   staat = 'race';
@@ -1962,8 +2082,14 @@ function poorten(items) {
     var topY = Math.max(vR.bottom - aR.top + weg.baan * 0.75, H * 0.25);
     var tijd = +INST.poortTijdPerNiveau[v.niveau] || 5;
     var afstand = Math.max(1, (spelerY - topY) / weg.baan);
+    if (is3D()) afstand = Math.max(afstand, r3.poortAfstand);
     mg.snelheid = afstand / tijd;
     mg.rij = { d: spel.afgelegd + afstand, banen: banen, v: v, klaar: false, uitslag: null };
+    if (is3D()) {
+      var kn = 0, opt = '';
+      banen.forEach(function (t) { if (t != null) opt += '<span style="background:' + POORT_KLEUREN[kn++ % POORT_KLEUREN.length] + '">' + esc(t) + '</span>'; });
+      vraagEl.innerHTML = '<div>' + esc(vraagEl.textContent) + '</div><div class="poort-opties">' + opt + '</div>';
+    }
   }
   mg.update = function () {
     var r = mg.rij;
@@ -2106,6 +2232,7 @@ function toonStart() {
     '<canvas class="voorbeeld verberg-laag" id="start-auto" width="90" height="110" style="width:90px;height:110px"></canvas>' +
     '<button class="knop groot" id="b-start">Start</button>' +
     '<div class="rij midden"><button class="knop turq" id="b-garage" style="flex:1">Garage</button>' +
+    (kan3D() ? '<button class="knop wit" id="b-beeld" style="padding-left:14px;padding-right:14px">' + (beeldKeuze === '3d' ? '3D aan' : '3D uit') + '</button>' : '') +
     '<button class="knop wit vierkant geluid-knop" id="b-geluid" aria-label="Geluid aan of uit"></button></div>' +
     '<div class="statrij"><div class="stat"><small>Record</small><b>' + getal(profiel.record) + '</b></div>' +
     '<div class="stat"><small>Contant</small><b>' + euro(profiel.contant) + '</b></div>' +
@@ -2123,6 +2250,7 @@ function toonStart() {
   $('#b-start').addEventListener('click', function () { zorgAudio(); startSpel(); });
   $('#b-garage').addEventListener('click', function () { toonGarage('start'); });
   $('#b-geluid').addEventListener('click', wisselGeluid);
+  if ($('#b-beeld')) $('#b-beeld').addEventListener('click', function () { GELUID.tik(); wisselBeeld(); });
   $('#b-code').addEventListener('click', toonCodeInvoer);
 }
 
@@ -2173,6 +2301,7 @@ function tekenShowroom() {
   var cv = $('#show-cv'); if (!cv) { showroom = null; return; }
   var k = garageKeuze || { soort: 'auto', i: profiel.auto };
   var autoIdx = k.soort === 'auto' ? k.i : profiel.auto, lakIdx = k.soort === 'lak' ? k.i : profiel.lak;
+  if (is3D() && r3.showroom(cv, autoIdx, lakIdx, klok)) return;
   var dpr = Math.min(window.devicePixelRatio || 1, 2.5), w = 170, h = 230;
   if (cv.width !== Math.round(w * dpr)) { cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr); }
   var c = cv.getContext('2d'); c.setTransform(dpr, 0, 0, dpr, 0, 0); c.clearRect(0, 0, w, h);
@@ -2313,7 +2442,7 @@ function toonCodeInvoer() {
 /* ---------- spel starten en stoppen ---------- */
 function startSpel() {
   timers = []; confetti = [];
-  nieuwSpel(); laatsteHud = '';
+  nieuwSpel(); laatsteHud = ''; aftelTijd = 0;
   verbergSchermen(); $('#hud').classList.add('aan'); zetGeluidKnop(); updateHud();
   mgEl.className = ''; mgEl.innerHTML = '';
   if (spel.schild) melding('Je start met een schild!', 2);
@@ -2331,7 +2460,7 @@ function startSpel() {
 
 var eindData = null;
 function gameOver() {
-  staat = 'gameover'; zetBord(''); hud.tank.classList.remove('laag');
+  staat = 'gameover'; zetBord(''); spel.sprong = null; spel.hoogte = 0; hud.tank.classList.remove('laag');
   spel.eindReden = 'leeg';
   var oud = profiel.spaar, nieuw = rond2(oud * (1 + INST.spaarrentePerPotje));
   profiel.renteVorige = rond2(nieuw - oud); profiel.spaar = nieuw;
@@ -2443,8 +2572,9 @@ var vorige = performance.now();
 function lus(nu) {
   var dt = (nu - vorige) / 1000; vorige = nu;
   if (dt > 0.05) dt = 0.05; if (dt < 0) dt = 0;
+  probeer3D(dt);
   stapLogica(dt);
-  tekenRace();
+  if (is3D()) r3.teken(dt); else tekenRace();
   tekenConfetti();
   if (showroom && $('#s-garage').classList.contains('aan')) tekenShowroom();
   requestAnimationFrame(lus);
@@ -2452,6 +2582,7 @@ function lus(nu) {
 function stapLogica(dt) {
   if (!gepauzeerd) {
     klok += dt;
+    if (staat === 'aftellen') aftelTijd += dt;
     verwerkTimers(dt);
     if (spel && (staat === 'race' || staat === 'aftellen' || staat === 'minigame' || staat === 'resultaat' || staat === 'gameover')) {
       if (staat === 'race' || (staat === 'minigame' && mg && mg.type === 'poorten')) updateRace(dt);
@@ -2482,11 +2613,14 @@ if (TEST) {
     geld: function (x) { profiel.contant = x; bewaar(); },
     opslagUit: function () { opslagWerkt = false; },
     kiesVragen: kiesVragen, kiesKaartjes: kiesKaartjes, registreer: registreer, isReken: isReken,
-    tik: function (sec) { for (var i = 0; i < Math.round(sec * 60); i++) stapLogica(1 / 60); tekenRace(); tekenConfetti(); return staat; }
+    tik: function (sec) { for (var i = 0; i < Math.round(sec * 60); i++) stapLogica(1 / 60); if (!is3D()) tekenRace(); tekenConfetti(); return staat; },
+    get r3() { return r3; }, get beeld() { return beeldKeuze; }, kern: KERN,
+    schans: function () { if (spel) { spel.schansen.push({ d: spel.afgelegd + 3, baan: spel.baan, gebruikt: false }); } }
   };
 }
 })();
 </script>
 <script src="../terug.js" data-terug-in="#s-start,#s-kies" data-terug-href="index.html"></script>
+<script type="module" src="../racer3d/racer3d.js?v=20261218a"></script>
 </body>
 </html>
