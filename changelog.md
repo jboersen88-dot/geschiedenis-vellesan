@@ -1,3 +1,9 @@
+## 2026-12-18 · EduRacer 3D: achterlichten, koplampen en kenteken weer zichtbaar
+
+- **Wat**: de lampen, bumpers en het kenteken zaten bij de gewone auto's net binnen de romp, omdat de afronding van de romp 7 centimeter buiten de vorm uitsteekt. Daardoor zag je 's nachts geen rode achterlichten en in de garage geen koplampen. Ze staan nu net buiten de romp (`racer3d/autos.js`).
+- **Versies**: de modules van `racer3d/` en de module-regel in `racer.html` en `economie/racer/sjabloon.html` naar `?v=20261218b`, de racers opnieuw gebouwd. `motor.js` is niet veranderd en houdt `?v=20261218a`, zodat de iPads dat grote bestand niet opnieuw hoeven te laden.
+- **Getest** (Chromium met Playwright): in het nachtgebied van achteren (rode achterlichten en kenteken bij je eigen auto en de auto's op de weg), de garage met alle auto's (koplampen en bumpers zichtbaar), knipperlichten en botsingen. vragencheck, linkcheck, a11ycheck en axecheck op 0. **Niet getest**: op een echte iPad.
+
 ## 2026-12-18 · axecheck wacht tot animaties klaar zijn
 
 - **Wat**: na het samenvoegen van ronde 1 van Poederrit 3D gaf de axe-controle op `main` één fout op `geschiedenis.html` (820 px, licht): contrast 4,31 bij "Open boekje 2". Dat was geen echte fout: de kaarten komen binnen met een fade (`.rv`, tot 0,7 seconde plus vertraging) en axe mat de kleur halverwege. Eindkleur `#b44147` op crème haalt wel 4,5 : 1.

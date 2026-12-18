@@ -3,8 +3,8 @@
 // Alles volgt de toestand van de motor (racer.html). Afstanden in de motor zijn in rijstroken.
 
 import * as T from './motor.js?v=20261218a';
-import { BAAN, LENGTE, buigPunt, doek, vlekTextuur } from './wereld.js?v=20261218a';
-import { maakAuto } from './autos.js?v=20261218a';
+import { BAAN, LENGTE, buigPunt, doek, vlekTextuur } from './wereld.js?v=20261218b';
+import { maakAuto } from './autos.js?v=20261218b';
 
 const rnd = (a, b) => a + Math.random() * (b - a);
 const BP = { x: 0, y: 0, hoek: 0 };
