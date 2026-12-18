@@ -4,22 +4,23 @@
 // die blijft bestaan als terugval. Opslag op het apparaat gebruikt dezelfde sleutel, dus records
 // en opdrachten lopen gewoon door.
 
-import { Vector3, Quaternion, MathUtils, PerspectiveCamera } from './motor.js?v=20261218b';
-import { Omgeving, kiesNiveau, bewaarNiveau, NIVEAUS } from './omgeving.js?v=20261218b';
-import { Terrein, VerTerrein, maakSneeuwMateriaal, laadTexturen, grond, helling, midden } from './wereld.js?v=20261218b';
-import { Bos } from './bos.js?v=20261218b';
-import { Rijder } from './rijder.js?v=20261218b';
-import { Spoor, Poeder } from './sneeuw.js?v=20261218b';
-import { Dingen, valHoek, railPunt, railDichtst, BOOG_UIT } from './dingen.js?v=20261218b';
-import { Geluid } from './geluid.js?v=20261218b';
-import { Poorten, BOOG_AF, POORT_BREED, MIDDEN_VRIJ } from './poorten.js?v=20261218b';
-import { Vragenrij } from './vragenrij.js?v=20261218b';
-import { telOp, maakCode } from './code.js?v=20261218b';
-import { Lawine } from './lawine.js?v=20261218b';
-import { KlasRit } from './klasrit.js?v=20261218b';
-import { Effecten } from './effecten.js?v=20261218b';
-import { Dieren } from './dieren.js?v=20261218b';
-import * as W from './winkel.js?v=20261218b';
+import { Vector3, Quaternion, MathUtils, PerspectiveCamera } from './motor.js?v=20261218c';
+import { Omgeving, kiesNiveau, bewaarNiveau, NIVEAUS } from './omgeving.js?v=20261218c';
+import { Terrein, VerTerrein, maakSneeuwMateriaal, laadTexturen, grond, helling, midden, hoogte } from './wereld.js?v=20261218c';
+import { Bos } from './bos.js?v=20261218c';
+import { Rijder } from './rijder.js?v=20261218c';
+import { Spoor, Poeder } from './sneeuw.js?v=20261218c';
+import { Dingen, valHoek, railPunt, railDichtst, BOOG_UIT } from './dingen.js?v=20261218c';
+import { Geluid } from './geluid.js?v=20261218c';
+import { Poorten, BOOG_AF, POORT_BREED, MIDDEN_VRIJ } from './poorten.js?v=20261218c';
+import { Vragenrij } from './vragenrij.js?v=20261218c';
+import { telOp, maakCode } from './code.js?v=20261218c';
+import { Lawine } from './lawine.js?v=20261218c';
+import { KlasRit } from './klasrit.js?v=20261218c';
+import { Effecten } from './effecten.js?v=20261218c';
+import { Dieren } from './dieren.js?v=20261218c';
+import { Kerstman, baanMaat, overLip, lipSprong } from './kerst.js?v=20261218c';
+import * as W from './winkel.js?v=20261218c';
 
 const $ = (id) => document.getElementById(id);
 const klem = (v, a, b) => (v < a ? a : v > b ? b : v);
@@ -78,6 +79,13 @@ const INST = {
   yetiHoud: 0.6,            // zo lang houdt hij je boven zijn kop (seconden)
   rendierPunten: 1500,      // over een rendier gesprongen
   ananasPunten: 5000,       // het ananashuisje gevonden
+  // de race tegen de Kerstman (Joost, 18 dec): eerst vragen, elk goed antwoord is voorsprong, dan racen op een afgezette baan
+  kerstVragen: 3,
+  kerstVoorsprong: 1.5,     // seconden voorsprong per goed antwoord
+  kerstPunten: 20000,       // de Kerstman verslagen
+  kerstPuntenMee: 5000,     // wel gefinisht, maar hij was eerst
+  kerstTijd: 10,            // seconden rijtijd erbij als je wint
+  kerstV: 1.05,             // zo hard rijdt de Kerstman: keer jouw snelheid op die helling (zonder voorsprong verlies je net)
   // de bogen van de minigames: om en om SUPER G (rechts) en LAWINE (links), een stuk voor je op de piste
   boogEerste: 8,            // seconden rijden tot de eerste boog
   boogElke: 20,             // seconden vrij rijden na een boog (of na de minigame) tot de volgende
@@ -136,6 +144,8 @@ function zetRijniveau(n) {
   document.querySelectorAll('.rij-uitleg').forEach((p) => { p.textContent = RN.uitleg; });
 }
 const fmt = (n) => Math.round(n).toLocaleString('nl-NL');
+const fmt1 = (n) => (Math.round(n * 10) / 10).toLocaleString('nl-NL');
+const secTekst = (n) => { const t = fmt1(n); return t + (t === '1' ? ' seconde' : ' seconden'); };
 
 // ---------------------------------------------------------------- opslag (alleen op dit apparaat)
 const SLEUTEL = 'gv-snowboard-v1';                 // dezelfde als de eerste Poederrit
@@ -209,6 +219,7 @@ const OPDRACHTEN = [
   { id: 'grabs3', n: 9, t: 'Doe 3 verschillende grabs in één sprong', ok: (s) => s.grabsSprong >= 3 },
   { id: 'pipe2', n: 9, t: 'Vlieg 2 meter boven de halfpipe uit', ok: (s) => s.pipeHoog >= 2 },
   { id: 'ananas', n: 9, t: 'Vind het ananashuisje', ok: (s) => s.ananas >= 1 },
+  { id: 'kerst', n: 9, t: 'Versla de Kerstman', ok: (s) => s.kerst >= 1 },
 ];
 const NIVEAU_MAX = 9;
 function niveauNu() { for (let n = 1; n <= NIVEAU_MAX; n++) { if (OPDRACHTEN.some((o) => o.n === n && !data.opdr[o.id])) return n; } return NIVEAU_MAX; }
@@ -222,7 +233,7 @@ geluid.muziekAan = data.muziek;
 const piep = (f, d, s, v, f2) => geluid.piep(f, d, s, v, f2);
 
 // ---------------------------------------------------------------- de wereld
-let om, terrein, ver, bos, rijder, spoor, poeder, dingen, poorten, effecten, dieren, lawine = null;
+let om, terrein, ver, bos, rijder, spoor, poeder, dingen, poorten, effecten, dieren, kerstman, lawine = null;
 const focus = new Vector3();
 
 async function bouwWereld(voortgang) {
@@ -245,6 +256,7 @@ async function bouwWereld(voortgang) {
   poorten = new Poorten(om.scene, om.renderer);
   effecten = new Effecten(om.scene, minderBeweging || niveau.naam === 'laag');
   dieren = new Dieren(om.scene, dingen, grond, niveau);
+  kerstman = new Kerstman(om.scene, grond);
 
   ritNieuw();
   focus.set(R.x, R.y, R.z);
@@ -298,10 +310,11 @@ function ritNieuw() {
     laadBlok: false, grondTijd: 1,               // eerst loslaten na een landing; hoe lang je al op de sneeuw staat
     pipe: null, pipeLucht: null, pQ: 0, pU: 0, pVs: 0, landVy: 0, pipeLosU: 0,   // in de halfpipe: plek en vaart dwars, vaart langs
     grijp: null,                                 // de yeti houdt je vast: { y, t }
+    baanKant: 0, hekKlok: 0,                     // de Kerstman-baan: binnen (1) of buiten (-1) het hek
   };
   ST = { spin: 0, munten: 0, goed: 0, grab: 0, flip: 0, combo: 1, rail: 0, rots: 0, flipGrab: false, raket: 0, sprong: 0, reeks: 0, meter: 0,
     boardslide: 0, switchLand: 0, butter: 0, cork: 0, railHoog: 0, press: 0, lift: 0, geheim: 0, klokken: 0, superG: 0, ontsnapt: 0, kabel: 0,
-    grabsSprong: 0, pipeHoog: 0, pinguin: 0, yeti: 0, rendier: 0, ananas: 0 };
+    grabsSprong: 0, pipeHoog: 0, pinguin: 0, yeti: 0, rendier: 0, ananas: 0, kerst: 0, kerstRit: 0 };
   spel = { boost: 100, score: 0, combo: 1, comboKlok: 0, trucs: [], klok: INST.startTijd, tik: 0, extraBoost: 0, tips: {}, tijd: 0, nieuwKlaar: [], etappe: 1 };
   rij = SET ? new Vragenrij(SET, HOOFDSTUK, setData(SET.id)) : null;
   vrNieuw();
@@ -314,7 +327,7 @@ function ritNieuw() {
     dingen.nieuw(zaad); dingen.genereer(s0 + 700);
     if (dieren) { dieren.nieuw(zaad); dieren.genereer(s0 + 600); }
   }
-  superGUit();
+  superGUit(); krUit(); tipLater = null;
   if (spoor) spoor.wis();
   if (poeder) poeder.leeg();
   if (poorten) poorten.wisAlles();
@@ -687,13 +700,19 @@ function stap(dt, eersteStap) {
     const nx = R.x + sh * R.v * dt, nz = R.z - ch * R.v * dt;
     const g1 = grond(nx, nz);
     const yb = R.y + (R.vyG - FYS.gPlak * dt) * dt;
+    const lip = dingen.banen.length ? baanLip(R.z, nx, nz) : null;   // de lip van een schans op de Kerstman-baan
     R.x = nx; R.z = nz;
-    if (g1 < yb - FYS.los) {
+    if (g1 < yb - FYS.los || lip) {
       // van een schans of bult af: was je aan het opladen, dan zet je meteen af met wat je hebt
-      R.y = yb; P.wasSwitch = R.switch;
+      R.y = Math.max(yb, g1); P.wasSwitch = R.switch;
       const pop = R.laad >= 0 ? sprongKracht() : 0;
       if (pop) { R.zweef = toets.spring; geluid.sprong(); }
-      opstijgen(R.vyG - FYS.gPlak * dt + pop * 0.7);
+      if (lip) {
+        // de schansen van de Kerstman-baan: je landt altijd op de landing (met een opgeladen sprong vlieg je verder)
+        const x0 = R.x, z0 = R.z, sh2 = Math.sin(R.h), ch2 = Math.cos(R.h);
+        const ls = lipSprong(lip, R.v, R.y, (D) => grond(x0 + sh2 * D, z0 - ch2 * D));
+        opstijgen(0); R.vy = ls.vy + pop * 0.7 * SPRONG;
+      } else opstijgen(R.vyG - FYS.gPlak * dt + pop * 0.7);
     } else {
       R.vyG = klem((g1 - R.y) / dt, -40, 14);
       R.y = g1;
@@ -837,6 +856,8 @@ function stap(dt, eersteStap) {
     if (R.y < o.y + o.r * 0.95 && !R.rail) { if (R.veilig <= 0 && R.val <= 0) vallen('Rots geraakt!'); }
     else if (!R.grond && !R.rail && !o.klaar) { o.klaar = true; P.rots++; }
   }
+  if (R.hekKlok > 0) R.hekKlok -= dt;
+  hekStap();
   // bomen: stam raken is vallen, door een kruin springen kost tijd
   if (R.val <= 0 && R.veilig <= 0 && !R.rail) {
     bos.dichtbij(R.x, R.z, 7, bomenBij);
@@ -864,7 +885,7 @@ function stap(dt, eersteStap) {
     }
     if (!o.geheim && !o.klaar && -R.z > o.s) {
       o.klaar = true;
-      if (!metVragen() && !LAW.aan && !SG.aan) { tijdErbij(INST.tijdHutZonderVragen); toonTrick('Berghut', '+' + INST.tijdHutZonderVragen + ' seconden'); }
+      if (!metVragen() && !LAW.aan && !SG.aan && !KR.aan) { tijdErbij(INST.tijdHutZonderVragen); toonTrick('Berghut', '+' + INST.tijdHutZonderVragen + ' seconden'); }
     }
     if (d < o.r && R.y - o.y < 4.5 && R.val <= 0 && R.veilig <= 0) vallen(o.ananas ? 'Tegen het ananashuisje!' : 'Tegen de hut!');
   }
@@ -880,14 +901,17 @@ function stap(dt, eersteStap) {
   }
   // boost (na een goed antwoord even vanzelf)
   if (spel.extraBoost > 0) spel.extraBoost -= dt;
-  R.boostAan = ((toets.boost && spel.boost > 0) || spel.extraBoost > 0) && R.val <= 0 && !R.rail;
+  // in de race tegen de Kerstman geen boost: daar tellen alleen je vragen (voorsprong) en je techniek
+  const krRace = KR.aan && KR.fase === 'race';
+  if (krRace && toets.boost) tip('krBoost', 'Geen boost in de race tegen de Kerstman. Stuur strak en land goed!');
+  R.boostAan = ((toets.boost && spel.boost > 0) || spel.extraBoost > 0) && R.val <= 0 && !R.rail && !krRace;
   if (R.boostAan && spel.extraBoost <= 0) spel.boost = Math.max(0, spel.boost - INST.boostVerbruik * dt);
   else if (!R.boostAan) spel.boost = Math.min(100, spel.boost + INST.boostLaden * dt);
   // de tijd loopt (niet bij de lawine: daar loopt de lawine)
   ST.meter = Math.max(ST.meter, -R.z);
   geluid.mz.intens = klem((R.v - 12) / 16, 0, 1);
   // (stilstaan om een vraag te lezen kost geen tijd)
-  if (!LAW.aan && !R.stop) {
+  if (!LAW.aan && !R.stop && !(KR.aan && KR.fase === 'race')) {
     spel.klok -= dt;
     if (spel.klok < 5.5 && spel.klok > 0 && Math.ceil(spel.klok) !== spel.tik) { spel.tik = Math.ceil(spel.klok); piep(880, 0.05, 'square', 0.03); }
     if (spel.klok <= 0 && ((R.grond && R.val <= 0) || spel.klok < -3)) { spel.klok = 0; einde('De tijd is op'); return; }
@@ -1223,6 +1247,7 @@ function verlaagNiveau() {
 let hudOud = {};
 function zet(id, waarde) { if (hudOud[id] !== waarde) { hudOud[id] = waarde; $(id).textContent = waarde; } }
 function hud() {
+  if (tipLater && staat === 'spel' && $('poortKaart').hidden) { const [k, t] = tipLater; tipLater = null; tip(k, t); }
   zet('hScore', fmt(spel.score)); zet('hMunt', String(ST.munten)); zet('hAfstand', String(Math.round(Math.max(0, -R.z - 10))));
   zet('hSnel', String(Math.round(R.v * 3.6 / 5) * 5));
   if (hudOud.law !== LAW.aan) { hudOud.law = LAW.aan; $('hTijdDoos').hidden = LAW.aan; $('hLawineDoos').hidden = !LAW.aan; }
@@ -1239,6 +1264,15 @@ function hud() {
     zet('hTijd', Math.floor(sec / 60) + ':' + ('0' + sec % 60).slice(-2));
     const laag = spel.klok < 15;
     if (hudOud.laag !== laag) { hudOud.laag = laag; $('hTijdDoos').classList.toggle('laag', laag); }
+  }
+  // de race tegen de Kerstman: hoe ver hij voor of achter je is (de rijtijd staat dan stil)
+  const kr = KR.aan && KR.fase === 'race';
+  if (hudOud.kr !== kr) { hudOud.kr = kr; $('hKerstDoos').hidden = !kr; $('hTijdDoos').hidden = kr || LAW.aan; $('hud').classList.toggle('met-kerst', kr); }
+  if (kr) {
+    const d = Math.round(KR.ru - kerstman.u), wacht = kerstman.wacht > 0;
+    zet('hKerst', wacht ? 'start over ' + Math.ceil(kerstman.wacht) + ' s' : d >= 0 ? d + ' m achter je' : -d + ' m voor je');
+    const voor = wacht || d >= 0;
+    if (hudOud.krv !== voor) { hudOud.krv = voor; $('hKerstDoos').classList.toggle('achter', !voor); }
   }
   // de Super G: welke vraag van hoeveel
   if (hudOud.sg !== SG.aan) { hudOud.sg = SG.aan; $('hReeksDoos').hidden = !SG.aan; $('hud').classList.toggle('met-reeks', SG.aan); }
@@ -1258,7 +1292,7 @@ function hud() {
     if (lk >= 0) { $('springBalk').style.transform = 'scaleX(' + (lk / 20) + ')'; $('laadMeter').classList.toggle('vol', lk >= 20); }
   }
 }
-let trickKlok = 0, tipKlok = 0;
+let trickKlok = 0, tipKlok = 0, tipLater = null;
 function toonTrick(naam, onder, fout) {
   const el = $('trick'); el.textContent = naam;
   if (onder) { const sm = document.createElement('small'); sm.textContent = onder; el.appendChild(sm); }
@@ -1280,7 +1314,11 @@ function comboEffect(nTricks, wiebel) {
   if (c >= 3) tip('combo3', 'Combo ×' + c + '! Blijf tricks doen voor je combo weg is.');
 }
 function tip(sleutel, tekst) {
-  if (sleutel) { if (spel.tips[sleutel]) return; spel.tips[sleutel] = 1; }
+  if (sleutel) {
+    if (spel.tips[sleutel]) return;
+    if (!$('poortKaart').hidden) { tipLater = [sleutel, tekst]; return; }   // er staat al een kaart in beeld: deze tip komt straks
+    spel.tips[sleutel] = 1;
+  }
   const el = $('tip'); el.textContent = tekst; el.classList.add('zie');
   clearTimeout(tipKlok); tipKlok = setTimeout(() => el.classList.remove('zie'), 3200);
 }
@@ -1353,6 +1391,7 @@ function kaartUitslag(soort, kop, hint) {
 function kaartBericht(kop, tekst, soort) {
   const k = $('poortKaart');
   clearTimeout(berichtKlok);
+  clearTimeout(tipKlok); $('tip').classList.remove('zie');      // één ding tegelijk: de kaart gaat voor
   k.className = 'poort-kaart bericht' + (soort ? ' ' + soort : '');
   $('pkKop').textContent = kop; $('pkVraag').textContent = tekst; $('pkVraag').hidden = false;
   k.hidden = false; void k.offsetWidth; k.classList.add('zie');
@@ -1393,6 +1432,7 @@ function poortVrij(x, z) {
   for (const o of dingen.rotsen) if (Math.hypot(o.x - x, o.z - z) < 22) return false;
   for (const o of dingen.hutten) if (Math.hypot(o.x - x, o.z - z) < 28) return false;
   if (dingen.boogBij(x, z, 38)) return false;
+  if (dingen.baanDichtbij(s, x, 16)) return false;
   for (const p of poorten.lijst) if (Math.hypot(p.x - x, p.z - z) < 34) return false;
   return true;
 }
@@ -1412,6 +1452,7 @@ function zoekPoort(x, z, h, D) {
 function magStoppen() {
   if (!R.grond || R.rail || R.val > 0 || R.butter > 0 || R.v > 45 || R.pipe) return false;
   if (dingen.schansOnder(R.x, R.z) || Math.abs(dingen.extra(R.x, R.z)) > 0.05) return false;
+  if (dingen.baanBij(R.x, R.z, bm2)) return false;
   return Math.abs(R.x - midden(-R.z)) < PISTE;
 }
 // Is het stuk tot de plek waar je stilstaat vrij van bomen, rotsen en hutten?
@@ -1494,7 +1535,7 @@ function poortStap(dt) {
       return;
     }
     // vrij rijden: na elke minuut de vragenronde (zodra je weer met je board op de sneeuw staat)
-    if (!metVragen()) return;
+    if (!metVragen() || KR.aan) return;
     VR.ronde -= dt;
     if (VR.ronde <= 0 && R.grond && !R.rail && R.val <= 0) rondeStart();
   } else if (VR.fase === 'stop') {
@@ -1618,7 +1659,7 @@ const BP = { klok: 0, soort: '' };
 // Staat er nog een boog voor je (binnen m meter) waar je niet langs bent?
 function boogVoor(m) { const s = -R.z; return dingen.bogen.some((b) => !b.klaar && b.soort !== 'finish' && b.s > s - 5 && b.s < s + m); }
 function bogenPlan(dt) {
-  if (SG.aan || LAW.aan || LAW.uitloop > 0 || VR.fase !== 'rust' || R.val > 0) return;
+  if (SG.aan || LAW.aan || KR.aan || LAW.uitloop > 0 || VR.fase !== 'rust' || R.val > 0) return;
   if (boogVoor(INST.boogVoor + 200)) return;
   BP.klok -= dt;
   if (BP.klok > 0) return;
@@ -1654,6 +1695,7 @@ function boogVrij(x, z) {
   for (const o of dingen.rotsen) if (Math.hypot(o.x - x, o.z - z) < 20) return false;
   for (const o of dingen.hutten) if (Math.hypot(o.x - x, o.z - z) < 28) return false;
   if (dingen.boogBij(x, z, 90)) return false;
+  if (dingen.baanDichtbij(s, x, 22)) return false;
   for (const p of poorten.lijst) if (Math.hypot(p.x - x, p.z - z) < 30) return false;
   return true;
 }
@@ -1675,14 +1717,16 @@ function bogenStap() {
   }
 }
 function boogMeld(b) {
-  if (SG.aan || LAW.aan) return;
+  if (SG.aan || LAW.aan || KR.aan) return;
   const sl = 'boog-' + b.soort, eerst = !spel.tips[sl];
   spel.tips[sl] = 1;
-  if (b.soort === 'superg') tip('', eerst ? 'Rechts staat de Super G. Rijd door de blauwe boog: ' + INST.superGVragen + ' vragen, dan de finish.' : 'Super G! Rechts, door de blauwe boog.');
+  if (b.soort === 'kerst') tip('', eerst ? 'Race tegen de Kerstman! Rijd door de rode boog: ' + INST.kerstVragen + ' vragen, dan racen.' : 'Kerstman-race! Door de rode boog.');
+  else if (b.soort === 'superg') tip('', eerst ? 'Rechts staat de Super G. Rijd door de blauwe boog: ' + INST.superGVragen + ' vragen, dan de finish.' : 'Super G! Rechts, door de blauwe boog.');
   else tip('', eerst ? 'Links staat de lawine. Rijd door de oranje boog en ontsnap ' + INST.lawineDuur + ' seconden!' : 'Lawine! Links, door de oranje boog.');
 }
 function boogDoor(b) {
-  if (SG.aan || LAW.aan) return;
+  if (b.soort === 'kerst') { krStart(b.baan); return; }
+  if (SG.aan || LAW.aan || KR.aan) return;
   if (b.soort === 'superg') {
     if (!metVragen() || !rij) { tip('sgVragen', 'De Super G gaat met vragen. Deze keer zijn de vragen uit.'); return; }
     superGStart();
@@ -1941,17 +1985,139 @@ function lawineCamera(cam) {
   _t.copy(camKijk).lerp(_kk, w);
   cam.lookAt(_t);
 }
+// ---------------------------------------------------------------- de race tegen de Kerstman (rode boog, afgezette baan)
+// Rijd door de rode boog: eerst vragen (elk goed antwoord = voorsprong), dan staat de Kerstman naast je en race je naar
+// de finish. De hekken houden je op de baan (hekStap). Tijdens de race staat je rijtijd stil en komt er geen vragenronde.
+const KR = { aan: false, fase: '', baan: null, voorsprong: 0, t: 0, kerstT: 0, ru: 0, hek: 0, na: 0 };
+const bm = {}, bm2 = {}, bmL = {};
+// Rij je nu (van z0 naar x1, z1) over de lip van een schans op de Kerstman-baan? Dan kom je altijd los.
+function baanLip(z0, x1, z1) {
+  const f = dingen.baanBij(x1, z1, bmL);
+  return f && bmL.a < f.half + 0.3 ? overLip(f, -z0 - f.s, bmL.u) : null;
+}
+function krStart(f) {
+  if (!f || !kerstman) return;
+  if (SG.aan || LAW.aan || LAW.uitloop > 0 || KR.aan || VR.fase !== 'rust') { tip('', 'De Kerstman wacht wel. Maak eerst af waar je mee bezig bent.'); return; }
+  KR.aan = true; KR.fase = 'vragen'; KR.baan = f; KR.voorsprong = 0; KR.t = 0; KR.kerstT = 0; KR.hek = 0; KR.na = 0;
+  ST.kerstRit++;
+  if (metVragen() && rij) rondeStart('kerst');
+  else krAf();
+}
+// Na de vragen: de Kerstman staat naast je en wacht je voorsprong af. Dan gaat hij.
+function krAf() {
+  const f = KR.baan;
+  if (!f || !baanMaat(f, R.x, R.z, bm)) { krUit(); return; }
+  // hij staat 8 meter voor je, opzij: je rijdt langs hem heen. Die 8 meter wacht hij er extra voor.
+  const w = klem(bm.wn + (bm.wn > 0 ? -2.6 : 2.6), -f.half + 0.8, f.half - 0.8), voor = 8;
+  kerstman.start(f, Math.min(f.L - 20, bm.u + voor), w, KR.voorsprong + 0.5 + voor / Math.max(10, R.v));
+  KR.fase = 'race'; KR.t = 0; KR.ru = bm.u;
+  toonTrick('Race tegen de Kerstman!', KR.voorsprong > 0 ? secTekst(KR.voorsprong) + ' voorsprong' : 'Ho ho ho! Wie is er eerst beneden?');
+  piep(392, 0.12, 'sine', 0.06, 392); piep(523, 0.18, 'sine', 0.06, 659);
+  hudOud = {};
+}
+// Hoe hard de Kerstman gaat: zo hard als jij op dit stuk van de helling kunt (rijniveau en steilte tellen mee),
+// keer INST.kerstV. Ligt hij ver voor, dan gaat hij iets zachter (dan blijft het spannend). Ligt hij achter,
+// dan gaat hij niet harder: je voorsprong van de vragen blijft van jou.
+function krSnelheid() {
+  const f = KR.baan, u = klem(kerstman.u, 3, f.L - 3);
+  const i0 = Math.floor(u - 3), i1 = Math.floor(u + 3);
+  const xa = f.xc[i0], za = -(f.s + i0), xb = f.xc[i1], zb = -(f.s + i1);
+  const daal = (hoogte(xa, za) - hoogte(xb, zb)) / Math.hypot(xb - xa, zb - za);
+  // net als bij jou: de topsnelheid plus wat de helling je extra duwt (zie stap(): duw + hellingKracht tegen de rem van 1,5)
+  const vm = (FYS.vBasis + FYS.vExtra * klem((f.s + u) / 4000, 0, 1) + klem((daal - 0.3) * 12, -4, 6)) * RN.v;
+  const v = (vm + Math.max(0, FYS.duw + FYS.hellingKracht * klem(daal, -0.6, 0.9)) / 1.5) * INST.kerstV;
+  return v * (1 - klem((kerstman.u - KR.ru) / 3000, 0, 0.05));
+}
+function krStap(dt) {
+  if (!kerstman) return;
+  if (!KR.aan) {
+    // na de race rijdt de Kerstman nog even door, dan is hij weg
+    if (KR.na > 0) { KR.na -= dt; kerstman.stap(dt, 14); if (KR.na <= 0 || kerstman.klaar) kerstman.weg(); }
+    return;
+  }
+  if (KR.fase !== 'race') return;
+  const f = KR.baan;
+  KR.t += dt;
+  KR.ru = baanMaat(f, R.x, R.z, bm) ? bm.u : -R.z - f.s;
+  const wachtte = kerstman.wacht > 0;
+  kerstman.stap(dt, krSnelheid());
+  if (wachtte && kerstman.wacht <= 0) { piep(1568, 0.07, 'sine', 0.05, 1568); piep(2093, 0.12, 'sine', 0.05, 1760); }   // daar gaat hij
+  if (!KR.kerstT && kerstman.u >= f.L - 5) { KR.kerstT = KR.t; geluid.trick(1); }
+  if (KR.ru >= f.L - 5) krKlaar(!KR.kerstT);
+  else if (KR.ru < -40 || KR.t > 150) krKlaar(false, true);
+}
+function krKlaar(gewonnen, weg) {
+  const f = KR.baan;
+  if (weg) kaartBericht('Race gestopt', 'Je bent van de baan.', 'fout');
+  else if (gewonnen) {
+    const sec = Math.max(0.1, (f.L - 5 - kerstman.u) / Math.max(6, kerstman.v || krSnelheid()));
+    spel.score += INST.kerstPunten; ST.kerst++;
+    tijdErbij(INST.kerstTijd);
+    kaartBericht('Je was eerder dan de Kerstman!', 'Jij was ' + secTekst(sec) + ' eerder. +' + fmt(INST.kerstPunten) + ' punten en +' + INST.kerstTijd + ' seconden.', 'goed');
+    toonTrick('Gewonnen van de Kerstman!', '+' + fmt(INST.kerstPunten));
+    piep(659, 0.14, 'sine', 0.07, 659); piep(784, 0.16, 'sine', 0.06, 988); piep(1047, 0.35, 'sine', 0.06, 1319);
+    poorten.confetti(R.x, R.y + 2.2, R.z, R.h, R.v, minderBeweging ? 40 : 160);
+  } else {
+    const sec = Math.max(0.1, KR.t - KR.kerstT);
+    spel.score += INST.kerstPuntenMee;
+    kaartBericht('De Kerstman was eerst', 'Hij was ' + secTekst(sec) + ' eerder. Meer vragen goed is meer voorsprong. +' + fmt(INST.kerstPuntenMee) + ' punten.');
+    toonTrick('Finish!', '+' + fmt(INST.kerstPuntenMee));
+  }
+  KR.aan = false; KR.fase = ''; KR.na = 5;
+  VR.ronde = Math.max(VR.ronde, 15);              // de vragenronde niet meteen erachteraan
+  hudOud = {};
+  controleerOpdrachten();
+}
+function krUit() { KR.aan = false; KR.fase = ''; KR.baan = null; KR.voorsprong = 0; KR.t = 0; KR.kerstT = 0; KR.na = 0; if (kerstman) kerstman.weg(); }
+
+// De hekken van de Kerstman-baan: je rijdt er niet doorheen. Alleen bij de start en de finish is de baan open.
+function hekStap() {
+  const f = dingen.baanBij(R.x, R.z, bm2);
+  if (!f) { R.baanKant = 0; return; }
+  const binnen = bm2.a <= f.half - 0.2, buiten = bm2.a >= f.half + 0.9;
+  if (bm2.u < 3 || bm2.u > f.L - 3 || R.rail || R.grijp) { R.baanKant = binnen ? 1 : buiten ? -1 : R.baanKant; return; }
+  const k = Math.sign(bm2.wn) || 1;
+  if (R.baanKant === 1 && !binnen) {
+    // tegen het hek: terug op de baan, langs het hek, met wat minder vaart
+    R.x = bm2.xc + k * (f.half - 0.25) / bm2.c;
+    const doelH = bm2.hk - k * 0.12, schuin = Math.abs(hoekVerschil(R.h, doelH));
+    R.hoek = klem(hoekVerschil(doelH, R.ref), -RN.maxHoek, RN.maxHoek); R.hoekV = 0; R.h = R.ref + R.hoek;
+    R.v *= 1 - klem(schuin * 0.6, 0.04, 0.25);
+    if (R.hekKlok <= 0) {
+      R.hekKlok = 0.6; schud = Math.max(schud, 0.12); KR.hek++;
+      piep(150, 0.12, 'triangle', 0.05, 110);
+      tip('hek', 'Au, het hek! Stuur op tijd. In de bocht gaat de buitenkant omhoog: daar kun je tegenaan leunen.');
+    }
+  } else if (R.baanKant === -1 && !buiten) {
+    R.x = bm2.xc + k * (f.half + 0.95) / bm2.c;
+    R.v *= 0.92;
+  } else R.baanKant = binnen ? 1 : buiten ? -1 : R.baanKant;
+}
+
 function glad(a, b, x) { const t = klem((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); }
 
-// ---------------------------------------------------------------- de achteruitkijkspiegel (alleen bij de lawine)
-// Een klein beeld bovenin: de camera staat voor je en kijkt terug. Zo zie je de lawine aankomen.
+// ---------------------------------------------------------------- de achteruitkijkspiegel (lawine en Kerstman-race)
+// Een klein beeld bovenin: de camera staat voor je en kijkt terug. Zo zie je de lawine aankomen,
+// of de Kerstman die achter je zit (alleen als hij dichtbij is).
 const ACES = 4;                       // ACESFilmicToneMapping in Three.js: dezelfde kleuren als het grote beeld
-let spiegelCam = null, spiegelRect = null, spiegelOud = false;
+let spiegelCam = null, spiegelRect = null, spiegelOud = '';
 const _sp = new Vector3(), _sk = new Vector3();
-function spiegelAan() { return staat === 'spel' && LAW.aan && LAW.intro <= 0 && LAW.gepakt <= 0 && !LAW.vraag && LAW.w < 0.05 && !!lawine; }
+function spiegelSoort() {
+  if (staat !== 'spel') return '';
+  if (LAW.aan && LAW.intro <= 0 && LAW.gepakt <= 0 && !LAW.vraag && LAW.w < 0.05 && lawine) return 'lawine';
+  if (KR.aan && KR.fase === 'race' && kerstman && kerstman.f && kerstman.wacht <= 0) {
+    const d = KR.ru - kerstman.u;
+    if (d > 4 && d < 70) return 'kerst';
+  }
+  return '';
+}
 function spiegelTeken() {
-  const aan = spiegelAan();
-  if (aan !== spiegelOud) { spiegelOud = aan; $('spiegel').hidden = !aan; $('hud').classList.toggle('met-spiegel', aan); spiegelRect = null; }
+  const soort = spiegelSoort(), aan = !!soort;
+  if (soort !== spiegelOud) {
+    if (!!spiegelOud !== aan) { $('spiegel').hidden = !aan; $('hud').classList.toggle('met-spiegel', aan); spiegelRect = null; }
+    spiegelOud = soort;
+    if (aan) { zet('spiegelNaam', soort === 'kerst' ? 'Kerstman' : 'Lawine'); $('hSpiegel').hidden = soort === 'kerst'; }
+  }
   if (!aan) return;
   const el = $('spiegelBeeld');
   if (!spiegelRect) { const r = el.getBoundingClientRect(); spiegelRect = { x: r.left, y: r.top, w: r.width, h: r.height }; }
@@ -1959,15 +2125,24 @@ function spiegelTeken() {
   if (r.w < 20 || r.h < 20) return;
   if (!spiegelCam) spiegelCam = new PerspectiveCamera(46, 2, 0.5, 9000);
   const cam = spiegelCam, sh = Math.sin(R.h), ch = Math.cos(R.h);
-  _sp.set(R.x + sh * 8, 0, R.z - ch * 8);
-  _sp.y = Math.max(R.y + 3.4, grond(_sp.x, _sp.z) + 1.5);
-  const zw = -(lawine.voorkant(R.x) - 4);
-  _sk.set(R.x, R.y + 1, R.z).multiplyScalar(0.55).addScaledVector(_t.set(R.x, grond(R.x, zw) + 13, zw), 0.45);
+  const fov = soort === 'kerst' ? 34 : 46;
+  if (cam.fov !== fov) { cam.fov = fov; cam.updateProjectionMatrix(); }
+  if (soort === 'kerst') {
+    // een echte spiegel: vanaf je helm naar achteren, recht op de Kerstman (jezelf zie je niet)
+    _sp.set(R.x + sh * 0.6, R.y + 2.3, R.z - ch * 0.6);
+    _sk.set(kerstman.x, kerstman.y + 1.0, kerstman.z);
+  } else {
+    // bij de lawine staat de camera voor je: dan zie je jezelf en de wolk achter je
+    _sp.set(R.x + sh * 8, 0, R.z - ch * 8);
+    _sp.y = Math.max(R.y + 3.4, grond(_sp.x, _sp.z) + 1.5);
+    const zw = -(lawine.voorkant(R.x) - 4);
+    _sk.set(R.x, R.y + 1, R.z).multiplyScalar(0.55).addScaledVector(_t.set(R.x, grond(R.x, zw) + 13, zw), 0.45);
+  }
   cam.position.copy(_sp); cam.lookAt(_sk);
   if (Math.abs(cam.aspect - r.w / r.h) > 0.01) { cam.aspect = r.w / r.h; cam.updateProjectionMatrix(); }
   cam.updateMatrixWorld();
   const ren = om.renderer, H = innerHeight;
-  lawine.bijwerken(cam);
+  if (soort === 'lawine') lawine.bijwerken(cam);
   const tm = ren.toneMapping, au = ren.shadowMap.autoUpdate;
   ren.toneMapping = ACES; ren.shadowMap.autoUpdate = false;
   ren.setScissorTest(true);
@@ -1977,7 +2152,7 @@ function spiegelTeken() {
   ren.render(om.scene, cam);
   ren.setScissorTest(false); ren.setViewport(0, 0, innerWidth, H);
   ren.toneMapping = tm; ren.shadowMap.autoUpdate = au;
-  zet('hSpiegel', Math.max(0, Math.round(LAW.afstand)) + ' m');
+  if (soort === 'lawine') zet('hSpiegel', Math.max(0, Math.round(LAW.afstand)) + ' m');
 }
 addEventListener('resize', () => { spiegelRect = null; });
 
@@ -2125,22 +2300,24 @@ function cameraWinkel(dt) {
 // ---------------------------------------------------------------- de vragenronde: na elke minuut rijden 5 vragen op een rij
 // Het spel staat even stil. Kies het goede antwoord. Elk goed antwoord geeft tijd erbij: hoe meer goed, hoe langer je rijdt.
 // Daarna rijd je meteen verder. (Goed of fout met poorten zit alleen in de Super G.)
-const VRG = { lijst: [], i: 0, goed: 0 };
+const VRG = { lijst: [], i: 0, goed: 0, soort: 'ronde' };
 function schud4(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); const t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
 function kiesVragen(n) {
   const uit = [];
   for (let i = 0; i < n; i++) { const idx = rij.kies(); rij.gehad[idx] = 1; uit.push(idx); }
   return uit;
 }
-function rondeStart() {
+// soort 'ronde' = de vragenronde na elke minuut; 'kerst' = de vragen voor de race tegen de Kerstman (goed = voorsprong)
+function rondeStart(soort = 'ronde') {
   staat = 'vraag'; losAlles(); geluid.muziekDemp(); geluid.ritZet(0, 0, false, false, 0);
   clearTimeout(tipKlok); $('tip').classList.remove('zie');      // geen tip boven de vraag
-  VRG.lijst = kiesVragen(INST.rondeVragen); VRG.i = 0; VRG.goed = 0;
+  VRG.soort = soort;
+  VRG.lijst = kiesVragen(soort === 'kerst' ? INST.kerstVragen : INST.rondeVragen); VRG.i = 0; VRG.goed = 0;
   piep(440, 0.25, 'sine', 0.06, 660); toon('schermVraag'); vraagToon();
 }
 function vraagToon() {
   const idx = VRG.lijst[VRG.i], v = SET.vragen[idx];
-  $('vKop').textContent = 'Vragenronde · vraag ' + (VRG.i + 1) + ' van ' + VRG.lijst.length;
+  $('vKop').textContent = (VRG.soort === 'kerst' ? 'Race tegen de Kerstman' : 'Vragenronde') + ' · vraag ' + (VRG.i + 1) + ' van ' + VRG.lijst.length;
   $('vVraag').textContent = v.vraag; $('vNa').hidden = true; $('vRonde').hidden = true;
   const doos = $('vOpties'); doos.textContent = '';
   schud4([v.goed].concat(v.fout)).forEach((tekst) => {
@@ -2159,7 +2336,11 @@ function antwoord(knop, goed, v, idx) {
   if (goed) {
     ST.goed++; ST.reeks = Math.max(ST.reeks, rij.reeks); const pt = goedPunten(); VRG.goed++;
     tijdErbij(INST.tijdPerGoed);
-    o.textContent = 'Goed! +' + fmt(pt) + ' punten en +' + INST.tijdPerGoed + ' seconden' + (rij.reeks >= 2 ? ' · ' + rij.reeks + ' op rij' : ''); o.className = 'oordeel goed'; $('vUitleg').textContent = '';
+    if (VRG.soort === 'kerst') {
+      KR.voorsprong += INST.kerstVoorsprong;
+      o.textContent = 'Goed! +' + fmt(pt) + ' punten, +' + INST.tijdPerGoed + ' seconden en ' + secTekst(INST.kerstVoorsprong) + ' voorsprong';
+    } else o.textContent = 'Goed! +' + fmt(pt) + ' punten en +' + INST.tijdPerGoed + ' seconden' + (rij.reeks >= 2 ? ' · ' + rij.reeks + ' op rij' : '');
+    o.className = 'oordeel goed'; $('vUitleg').textContent = '';
     piep(660, 0.15, 'sine', 0.07, 990);
   } else {
     knop.classList.add('fout');
@@ -2167,7 +2348,10 @@ function antwoord(knop, goed, v, idx) {
     piep(200, 0.25, 'triangle', 0.07, 140);
   }
   const isLaatste = VRG.i + 1 >= VRG.lijst.length;
-  if (isLaatste) {
+  if (isLaatste && VRG.soort === 'kerst') {
+    $('vRonde').textContent = VRG.goed + ' van de ' + VRG.lijst.length + ' goed: ' + (KR.voorsprong > 0 ? secTekst(KR.voorsprong) + ' voorsprong op de Kerstman.' : 'geen voorsprong. Rij snel!');
+    $('vRonde').hidden = false;
+  } else if (isLaatste) {
     // de hele ronde: hoeveel goed en hoeveel tijd erbij
     const alles = VRG.goed === VRG.lijst.length;
     if (alles) spel.score += INST.rondePuntenAlles;
@@ -2175,13 +2359,14 @@ function antwoord(knop, goed, v, idx) {
     $('vRonde').hidden = false;
   }
   bewaar(); hud();
-  $('bVerder').textContent = isLaatste ? 'Verder snowboarden' : 'Volgende vraag';
+  $('bVerder').textContent = isLaatste ? (VRG.soort === 'kerst' ? 'Start de race' : 'Verder snowboarden') : 'Volgende vraag';
   $('vNa').hidden = false; $('bVerder').focus();
 }
 $('bVerder').addEventListener('click', () => {
   VRG.i++;
   if (VRG.i < VRG.lijst.length) { vraagToon(); return; }
   staat = 'spel'; R.veilig = 1.2; laatste = 0; toon(''); $('spel').focus(); geluid.muziekOpen();
+  if (VRG.soort === 'kerst') { krAf(); return; }
   VR.ronde = INST.rondeElke; hudOud = {};
   controleerOpdrachten();
 });
@@ -2231,7 +2416,7 @@ function start() {
 }
 function einde(reden) {
   staat = 'eind'; losAlles(); geluid.muziekStop(); geluid.ritStop();
-  lawineUit(); poortAf(); superGUit();
+  lawineUit(); poortAf(); superGUit(); krUit(); tipLater = null;
   R.dwars = 0;
   const sd = setData(SET.id), score = Math.round(spel.score), record = score > sd.best && score > 0;
   sd.ritten++; if (record) sd.best = score; bewaar();
@@ -2296,7 +2481,7 @@ function zetAdres(id) {
 function laadSet(id, adresZetten, klaar) {
   if (!/^[a-z0-9]+$/.test(id)) { if (klaar) klaar(false); else stofScherm(); return; }
   if (klaar && SET && SET.id === id) { HOOFDSTUK = ''; klaar(true); return; }
-  const s = document.createElement('script'); s.src = '../vragen/' + id + '.js?v=20261218b';
+  const s = document.createElement('script'); s.src = '../vragen/' + id + '.js?v=20261218c';
   s.onload = () => {
     if (!window.SNOW_SET || window.SNOW_SET.id !== id || !window.SNOW_SET.vragen.length) { s.onerror(); return; }
     SET = window.SNOW_SET; HOOFDSTUK = '';
@@ -2523,6 +2708,7 @@ function spelStap(dt) {
   if (staat === 'spel' && !LAW.aan && LAW.uitloop > 0) lawineUitloop(dt);
   if (staat === 'spel' && !vast && LAW.kijk <= 0) poortStap(dt);
   if (staat === 'spel' && !vast) { bogenStap(); bogenPlan(dt); superGStap(dt); }
+  if (staat === 'spel') krStap(dt);
 }
 function lus(nu) {
   const t = nu / 1000;
@@ -2597,6 +2783,7 @@ window.__poederrit = {
   },
   cam: () => { camKlaar = false; camH = R.h; },
   tijdTotLanden, midden, grond, zetRijniveau, RN: () => RN, rijNiveau: () => rijNiveau, poortHulp, kaartToon, landen,
-  effecten: () => effecten, pm, dieren: () => dieren,
+  effecten: () => effecten, pm, dieren: () => dieren, KR, krStart, krAf, krUit, kerstman: () => kerstman, hekStap,
+  vraagNu: () => SET.vragen[VRG.lijst[VRG.i]],
 };
 begin();

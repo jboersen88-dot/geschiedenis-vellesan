@@ -1,3 +1,22 @@
+## 2026-12-18 · Poederrit 3D na de les, ronde 3: race tegen de Kerstman
+
+Ronde 3 van 4 na de feedback van de docent en de leerlingen ("racen tegen de kerstman ... extra mini-level naast de lawine ... jumps en ... scherpe bochten ... op techniek"). Een boardercross tegen de Kerstman, code in `js/kerst.js`.
+
+- **De baan**: ongeveer elke 1,5 tot 2 kilometer ligt op de hoofdlijn een afgezette baan van 560 meter: rood-witte hekken, twee versierde kerstbomen bij de start, zes scherpe kombochten met een hoge buitenkant, rollers en 4 schansen. Begin: een rode boog "KERSTMAN-RACE · 3 VRAGEN · DAN RACEN". Einde: de finishboog. Andere dingen (bomen, poorten, bogen, dieren) komen er niet op.
+- **Vragen geven voorsprong**: rijd je door de boog, dan staat het spel stil voor 3 meerkeuzevragen ("Race tegen de Kerstman · vraag 1 van 3"). Elk goed antwoord: de gewone punten en +10 s, plus 1,5 seconde voorsprong. Daarna staat de Kerstman 8 meter voor je naast de baan en wacht hij je voorsprong af ("start over 3 s" bovenin).
+- **De Kerstman**: een eigen snowboarder (rood pak, muts met pompon, witte baard, gouden board). Hij rijdt zo hard als jij op dat stuk van de helling kunt (rijniveau en steilte tellen mee), keer `INST.kerstV` (1,05). Ligt hij ver voor, dan gaat hij iets zachter; ligt jij voor, dan gaat hij niet harder: je voorsprong van de vragen blijft van jou. Op de schansen doet hij een grab, op een lange sprong een 360.
+- **Balans** (een bot die foutloos rijdt, op Rustig, Normaal en Snel, steeds op dezelfde baan): 0 goed: de Kerstman wint met 0,2 tot 1 seconde. 1 goed: jij wint met 0,4 tot 1,3 seconde. 2 goed: jij wint met 1,8 tot 2,9 seconden. Wie een hek raakt of valt, heeft dus 2 of 3 goede antwoorden nodig.
+- **Geen boost in de race**: alleen je vragen en je techniek tellen. Druk je toch op Boost, dan zegt een tip dat.
+- **Schansen**: bij de lip kom je altijd los en je landt op de lange landing (20 tot 22 meter), op elk rijniveau en hoe de helling daar ook loopt (`lipSprong`). Ongeveer 0,9 seconde in de lucht: tijd voor een grab. Met een opgeladen sprong vlieg je verder, op eigen risico.
+- **Hekken**: je rijdt er niet doorheen. Raak je ze, dan word je teruggezet in de baan en verlies je wat vaart ("Au, het hek!"). Alleen bij de start en de finish is de baan open.
+- **In beeld**: bovenin een rode balk met een muts: "start over 3 s", "23 m achter je" of "15 m voor je" (de rijtijd staat stil tijdens de race). Zit de Kerstman 4 tot 70 meter achter je, dan zie je hem in de achteruitkijkspiegel (net als de lawine). Op een smalle telefoon staat alleen de muts met de afstand en zijn de munten even weg, zodat niets over elkaar valt.
+- **Uitslag**: gewonnen: +20.000 punten, +10 seconden en confetti. Verloren: +5.000 en "Meer vragen goed is meer voorsprong." Nieuwe opdracht in niveau 9: "Versla de Kerstman" (29 opdrachten).
+- **Klein**: een tip wacht nu tot de kaart bovenin weg is (op de telefoon vielen ze over elkaar). De bonus van de berghut (alleen zonder vragen) telt niet tijdens de race.
+- **Versies**: alle bestanden in `snowboard/nieuw/` naar `?v=20261218c`.
+- **Getest** (Chromium met Playwright en swiftshader): de baan (hoogtes, kombochten, hekken), alle 4 schansen op 3 niveaus (12 van 12 geland op de landing), races met 0, 1,5 en 3 seconden voorsprong op 3 niveaus, de vragen met 2 van 3 goed (3 seconden voorsprong klopt), de start, de spiegel en de uitslag. Beelden van de boog, de start, een kombocht, een schans met de Kerstman ernaast, de spiegel en de finish. axe op de vragen, de race en de uitslag op 375, 820 (donker) en 1280 px: 0 fouten. Klassenrit opnieuw van begin tot eind tegen de lokale Worker. vragencheck, linkcheck, a11ycheck en axecheck op 0.
+- **Niet getest**: op een echte iPad (vooral sturen met tikken door de kombochten) en met een echte klas.
+- **Docent controleren**: of de Kerstman niet te snel is voor leerlingen die weinig gamen (Rustig); of 1,5 seconde per goed antwoord goed voelt.
+
 ## 2026-12-18 · EduRacer 3D: achterlichten, koplampen en kenteken weer zichtbaar
 
 - **Wat**: de lampen, bumpers en het kenteken zaten bij de gewone auto's net binnen de romp, omdat de afronding van de romp 7 centimeter buiten de vorm uitsteekt. Daardoor zag je 's nachts geen rode achterlichten en in de garage geen koplampen. Ze staan nu net buiten de romp (`racer3d/autos.js`).

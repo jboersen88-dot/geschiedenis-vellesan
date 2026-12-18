@@ -7,9 +7,10 @@ import {
   BufferGeometry, BufferAttribute, Mesh, Group, InstancedMesh, MeshStandardMaterial,
   CylinderGeometry, BoxGeometry, IcosahedronGeometry, ConeGeometry, TubeGeometry, CatmullRomCurve3, TorusGeometry,
   Vector3, Matrix4, Quaternion, Color, DynamicDrawUsage, mergeGeometries, CanvasTexture, SRGBColorSpace
-} from './motor.js?v=20261218b';
-import { hoogte, midden, breedte, extraHoogte, zaadRng, plateauInfo, SNEEUW_TEGEL } from './wereld.js?v=20261218b';
-import { maakBoog, boogMaat, terugveer } from './bogen.js?v=20261218b';
+} from './motor.js?v=20261218c';
+import { hoogte, midden, breedte, extraHoogte, zaadRng, plateauInfo, SNEEUW_TEGEL } from './wereld.js?v=20261218c';
+import { maakBoog, boogMaat, terugveer } from './bogen.js?v=20261218c';
+import { maakBaan, baanHoogte, baanBeeld, baanMaat, baanMidden, BAAN } from './kerst.js?v=20261218c';
 
 export const SEG = 100;                 // meters per vakje (om dingen snel terug te vinden)
 export const BOOG_UIT = 22;             // zo ver van het midden van de piste staat een boog (Super G rechts, Lawine links)
@@ -367,6 +368,7 @@ export class Dingen {
     this.liften = [];
     this.bogen = [];                       // bogen van de minigames: { soort, x, z, fx, fz, rx, rz, half, s }
     this.pipes = [];                       // halfpipes (zie pipeHoogte)
+    this.banen = [];                       // banen van de race tegen de Kerstman (zie kerst.js)
     this.munten = new Map();               // vak -> [munt]
     this._p = {}; this._d = {};
 
@@ -451,7 +453,8 @@ export class Dingen {
       if (!lijst) continue;
       for (let k = 0; k < lijst.length; k++) {
         const f = lijst[k];
-        h += f.soort === 'schans' ? schansHoogte(f, x, z) : f.soort === 'pipe' ? pipeHoogte(f, x, z) : bultHoogte(f, x, z);
+        h += f.soort === 'schans' ? schansHoogte(f, x, z) : f.soort === 'pipe' ? pipeHoogte(f, x, z)
+          : f.soort === 'baan' ? (-z >= f.s && -z < f.sEind ? baanHoogte(f.f, x, z) : 0) : bultHoogte(f, x, z);
       }
     }
     return h;
@@ -497,12 +500,13 @@ export class Dingen {
     this.klokS = 230;
     this.huisjeKant = this.rnd() < 0.5 ? -1 : 1;
     this.pipeS = -300;                     // de eerste halfpipe na ongeveer 450 meter
+    this.baanS = -500 + this.rnd() * 400;  // de eerste Kerstman-baan na ongeveer 1000 tot 1400 meter
     this.eerste = true;
   }
 
   wisAlles() {
     for (const it of this.items) { this.scene.remove(it.obj); it.obj.traverse?.((o) => { if (o.geometry && o.geometry !== this.stoel && o.geometry !== this.mast) o.geometry.dispose(); }); }
-    this.items = []; this.rails = []; this.rotsen = []; this.hutten = []; this.liften = []; this.bogen = []; this.pipes = [];
+    this.items = []; this.rails = []; this.rotsen = []; this.hutten = []; this.liften = []; this.bogen = []; this.pipes = []; this.banen = [];
     this.vormen.clear();
     for (const lijst of this.munten.values()) for (const m of lijst) this.muntWeg(m);
     this.munten.clear();
@@ -672,6 +676,41 @@ export class Dingen {
       this.munt(px, hoogte(px, pz) + Rf + 2.3, pz);
     }
     return f;
+  }
+
+  // ---------------- de race tegen de Kerstman: een afgezette baan (zie kerst.js). s = de start.
+  kerstBaan(s) {
+    const f = maakBaan(s, this.rnd), L = f.L;
+    // de vorm in stukken van SEG meter, zodat extra() hem snel vindt
+    for (let a = 0; a < L; a += SEG) this.voegVorm({ soort: 'baan', f, s: s + a, sEind: s + Math.min(L, a + SEG) + (a + SEG >= L ? 3 : 0) }, s + a);
+    this.banen.push(f);
+    for (let u = -12; u <= L + 12; u += 6) { const uu = Math.max(0, Math.min(L, u)); this.vrij(f.xc[uu], -(s + u), f.half + BAAN.rand + 5); }
+    const grp = baanBeeld(f, this.matSchans, this.matKleur);
+    this.scene.add(grp);
+    this.items.push({ obj: grp, sEind: s + L + 25 });
+    // de rode startboog (rijd erdoor: de race begint) en de finish
+    const b = this.boog('kerst', s + 1.5, f.xc[2], f.hk[2], false);
+    b.baan = f; f.boog = b;
+    this.boog('finish', s + L - 5, f.xc[L - 5], f.hk[L - 5], false);
+    // munten boven de landing van elke schans
+    for (const k of f.schansen) {
+      for (let i = 0; i < 3; i++) {
+        const u = Math.min(L - 1, k.u + k.Lr + k.top + 1 + i * 3), x = f.xc[u], z = -(s + u);
+        this.munt(x, hoogte(x, z) + baanHoogte(f, x, z) + 2.6 - i * 0.5, z);
+      }
+    }
+    return f;
+  }
+
+  // Ben je op of vlak bij een Kerstman-baan? Dan die baan; uit krijgt u, wn (opzij), a, xc, c en hk (zie baanMaat).
+  baanBij(x, z, uit) {
+    for (const f of this.banen) if (baanMaat(f, x, z, uit) && uit.a < f.half + BAAN.rand + 4) return f;
+    return null;
+  }
+  // Staat er een Kerstman-baan op afstand s, binnen marge meter van x? (om andere dingen er niet op te zetten)
+  baanDichtbij(s, x, marge) {
+    for (const f of this.banen) if (s > f.s - 40 && s < f.sEind + 30 && Math.abs(x - baanMidden(f, s)) < f.half + BAAN.rand + marge) return f;
+    return null;
   }
 
   // Ben je in een halfpipe (tussen de wanden)? Dan die pipe; uit krijgt u, w en de straal van de wand hier.
@@ -1070,6 +1109,13 @@ export class Dingen {
         }
         this.liftS = s - 600;
       }
+      // de race tegen de Kerstman: een afgezette baan op de hoofdlijn, ongeveer elke 1800 meter (zie kerst.js)
+      if (s > 900 && s - this.baanS > 1500 && !this.vrijVanDrop(s - 10, s + BAAN.L + 40, m, 45) && rnd() < 0.6) {
+        this.kerstBaan(s + 12);
+        this.baanS = s;
+        this.sGen = s + 12 + BAAN.L + 45;
+        continue;
+      }
       // de halfpipe: ongeveer elke 800 meter, midden op de piste (de eerste na ongeveer 450 meter)
       if (s > 430 && s - this.pipeS > 750 && !this.vrijVanDrop(s - 10, s + 115, m, 30) && rnd() < 0.5) {
         this.pipe(s + 8, (rnd() - 0.5) * 8);
@@ -1265,6 +1311,7 @@ export class Dingen {
     this.liften = this.liften.filter((l) => l.sB > sAchter - 30);
     this.bogen = this.bogen.filter((b) => b.s > sAchter - 20);
     this.pipes = this.pipes.filter((f) => f.sEind > sAchter - 10);
+    this.banen = this.banen.filter((f) => f.sEind > sAchter - 40);
     const p = this.palen.length;
     this.palen = this.palen.filter((o) => o.s > sAchter);
     if (p !== this.palen.length) this.zetPalen();

@@ -4,8 +4,8 @@
 import {
   createNoise2D, BufferGeometry, BufferAttribute, Mesh, MeshStandardMaterial, MeshLambertMaterial,
   Vector2, Vector3, Color, TextureLoader, RepeatWrapping, SRGBColorSpace, LinearMipmapLinearFilter
-} from './motor.js?v=20261218b';
-import { ZON } from './omgeving.js?v=20261218b';
+} from './motor.js?v=20261218c';
+import { ZON } from './omgeving.js?v=20261218c';
 
 // ---------- toeval dat elke keer hetzelfde is ----------
 export function zaadRng(a) {

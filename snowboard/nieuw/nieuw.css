@@ -145,6 +145,14 @@ h1[tabindex="-1"]:focus,h2[tabindex="-1"]:focus{outline:none}
 .lawine-waas{position:absolute;inset:0;pointer-events:none;opacity:0;background:radial-gradient(ellipse 75% 70% at 50% 55%,rgba(255,255,255,0) 35%,rgba(240,246,255,.55) 72%,rgba(248,251,255,.96) 100%);transition:opacity .25s linear}
 @media (prefers-reduced-motion:reduce){.lawine-hud.gevaar{animation:none}.lawine-hud .lw-balk i{transition:none}}
 @media (max-width:420px){.lawine-hud{gap:6px}.lawine-hud .lw-balk{display:none}}
+
+/* ---------------------------------------------------------------- de race tegen de Kerstman: hoe ver hij achter (of voor) je is */
+.kerst-hud{background:rgba(150,18,38,.72)}
+.kerst-hud .tijd-icoon{color:#ffd6dc}
+.kerst-hud.achter{background:rgba(30,32,38,.72)}
+.kr-afstand{font-weight:800;font-size:17px;font-variant-numeric:tabular-nums;white-space:nowrap}
+/* smalle telefoon: alleen de muts en de afstand, het woord Kerstman alleen voor de schermlezer */
+@media (max-width:420px){.kerst-hud{padding:6px 11px 6px 8px;gap:4px}.kerst-hud .rk-naam{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}.kr-afstand{font-size:14px}#hud.met-kerst .hud-munt{display:none}}
 .lawine-waas.vol{background:#f3f7fd;transition:none}
 /* een vraag bij de lawine: alles staat stil, tik Goed (links) of Fout (rechts) */
 .keuze-knoppen{position:absolute;left:0;right:0;bottom:calc(max(18px,env(safe-area-inset-bottom)) + 6px);display:flex;justify-content:space-between;gap:16px;padding:0 max(16px,env(safe-area-inset-left)) 0 max(16px,env(safe-area-inset-right));pointer-events:none}

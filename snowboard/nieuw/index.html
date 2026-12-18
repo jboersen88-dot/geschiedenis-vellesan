@@ -11,8 +11,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <noscript><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"></noscript>
 <link rel="stylesheet" href="../spel.css?v=20261215a">
-<link rel="stylesheet" href="nieuw.css?v=20261218b">
-<link rel="modulepreload" href="js/motor.js?v=20261218b">
+<link rel="stylesheet" href="nieuw.css?v=20261218c">
+<link rel="modulepreload" href="js/motor.js?v=20261218c">
 </head>
 <body>
 
@@ -51,6 +51,10 @@
       <svg class="tijd-icoon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 21.5V3" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/><path d="M6 3.6h11.2l-2.6 3.9 2.6 3.9H6" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round"/></svg>
       <span class="rk-naam">Super G</span><span class="vh">, vraag</span><span id="hReeksN" class="rk-n">1</span><span class="rk-van" aria-hidden="true">/</span><span class="vh">van</span><span id="hReeksT" class="rk-van">5</span>
     </div>
+    <div class="tijd kerst-hud" id="hKerstDoos" hidden>
+      <svg class="tijd-icoon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4.5 16.2C5.2 10.4 8.6 6 13.6 5.4c2.7-.3 4.6.9 5.4 2.6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M13.4 9.3c-2.4.5-4 3.3-4.3 6.9" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><rect x="3" y="16" width="15.5" height="4.4" rx="2.2" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="19.6" cy="9.6" r="2.1" fill="currentColor"/></svg>
+      <span class="rk-naam">Kerstman</span><span class="vh">:</span><span id="hKerst" class="kr-afstand">start</span>
+    </div>
     <span id="hTijdPlus" class="tijd-plus" aria-hidden="true"></span>
   </div>
   <div class="hud-rechts">
@@ -76,7 +80,7 @@
   <!-- de achteruitkijkspiegel: zo zie je de lawine aankomen -->
   <div id="spiegel" class="spiegel" aria-hidden="true" hidden>
     <div id="spiegelBeeld" class="spiegel-beeld"></div>
-    <span class="spiegel-label">Lawine <b id="hSpiegel">0 m</b></span>
+    <span class="spiegel-label"><span id="spiegelNaam">Lawine</span> <b id="hSpiegel">0 m</b></span>
   </div>
   <div id="comboFlits" class="combo-flits" aria-hidden="true"></div>
   <div id="trick" aria-hidden="true"></div>
@@ -215,6 +219,7 @@
         <li><b>Pinguïns</b>: zie je het bord? Daar zitten boze pinguïns. Ze vallen je aan. Spring over ze heen of rijd eromheen.</li>
         <li><b>Yeti</b>: een groot wit monster in het bos. Hij pakt je en gooit je de lucht in. Doe dan snel een trick.</li>
         <li><b>Zoeken</b>: spring over de rendieren en zoek het ananashuisje. Dat geeft extra punten.</li>
+        <li><b>Kerstman</b>: rijd door de rode boog. Eerst <span data-inst="kerstVragen">3</span> vragen: elk goed antwoord is voorsprong. Dan race je tegen de Kerstman over een baan met scherpe bochten en schansen. Ben jij eerst bij de finish?</li>
       </ul>
     </div>
     <div id="pTricks" role="tabpanel" aria-labelledby="tabTricks" hidden>
@@ -361,8 +366,8 @@
 </main>
 
 <noscript><p style="padding:24px;font-family:sans-serif">Dit spel heeft JavaScript nodig.</p></noscript>
-<script src="../vragen/sets.js?v=20261218b"></script>
-<script type="module" src="js/spel.js?v=20261218b"></script>
+<script src="../vragen/sets.js?v=20261218c"></script>
+<script type="module" src="js/spel.js?v=20261218c"></script>
 <script nomodule>document.getElementById('laden').querySelector('h2').textContent='Deze versie werkt niet in deze browser';document.getElementById('oudLink').hidden=false;</script>
 <script src="../../terug.js"></script>
 </body>

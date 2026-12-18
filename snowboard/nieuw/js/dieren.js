@@ -9,9 +9,9 @@
 import {
   Group, Mesh, MeshStandardMaterial, SphereGeometry, ConeGeometry, CylinderGeometry, BoxGeometry, IcosahedronGeometry,
   TorusGeometry, BufferAttribute, Color, Matrix4, Quaternion, Euler, Vector3, CanvasTexture, SRGBColorSpace, mergeGeometries
-} from './motor.js?v=20261218b';
-import { hoogte, midden, breedte, zaadRng } from './wereld.js?v=20261218b';
-import { maakBord, valHoek } from './dingen.js?v=20261218b';
+} from './motor.js?v=20261218c';
+import { hoogte, midden, breedte, zaadRng } from './wereld.js?v=20261218c';
+import { maakBord, valHoek } from './dingen.js?v=20261218c';
 
 const klem = (v, a, b) => (v < a ? a : v > b ? b : v);
 
@@ -238,6 +238,7 @@ export class Dieren {
     const d = this.dingen;
     if (d.vrijVanDrop(s - 30, s + 30, x, 20)) return false;
     for (const f of d.pipes) { if (s > f.s - 40 && s < f.sEind + 30 && Math.abs(x - (f.x + f.ax * (s - f.s))) < f.half + r) return false; }
+    if (d.baanDichtbij(s, x, r + 4)) return false;                        // niet op de baan van de Kerstman
     for (let a = -10; a <= 10; a += 5) for (let b = -r; b <= r; b += r / 2) if (Math.abs(d.extra(x + b, -(s + a))) > 0.05) return false;
     for (const rl of d.rails) { if (s > rl.s - 25 && s < rl.sEind + 25 && Math.abs(x - (rl.x ?? x)) < 30) return false; }
     return true;

@@ -6,8 +6,8 @@ import {
   Group, Mesh, MeshStandardMaterial, TubeGeometry, CatmullRomCurve3, Vector3, BoxGeometry,
   CylinderGeometry, CanvasTexture, SRGBColorSpace, BufferAttribute, InstancedMesh, DynamicDrawUsage,
   Matrix4, Quaternion, Color
-} from './motor.js?v=20261218b';
-import { grond } from './wereld.js?v=20261218b';
+} from './motor.js?v=20261218c';
+import { grond } from './wereld.js?v=20261218c';
 
 const B = 7.6;            // breedte van één boog, gemeten tussen het hart van de buizen
 const H = 5.8;            // hoogte tot het hart van de bovenste buis
