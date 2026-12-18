@@ -1,3 +1,9 @@
+## 2026-12-18 · axecheck wacht tot animaties klaar zijn
+
+- **Wat**: na het samenvoegen van ronde 1 van Poederrit 3D gaf de axe-controle op `main` één fout op `geschiedenis.html` (820 px, licht): contrast 4,31 bij "Open boekje 2". Dat was geen echte fout: de kaarten komen binnen met een fade (`.rv`, tot 0,7 seconde plus vertraging) en axe mat de kleur halverwege. Eindkleur `#b44147` op crème haalt wel 4,5 : 1.
+- **Hoe**: `tools/axecheck.js` wacht nu na het laden tot alle eenmalige animaties klaar zijn (hooguit 4 seconden) en meet dan pas.
+- **Getest**: `node tools/axecheck.js` lokaal op 0.
+
 ## 2026-12-18 · Poederrit 3D na de les, ronde 2: meer tricks en meer op de berg
 
 Ronde 2 van 4 na de feedback van de docent en de leerlingen (ronde 1 staat hieronder).

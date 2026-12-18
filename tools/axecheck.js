@@ -80,6 +80,12 @@ function server() {
         pg.on("pageerror", (e) => js.push(e.message));
         await pg.goto(basis + p, { waitUntil: "load", timeout: 30000 }).catch((e) => js.push("laden: " + e.message.split("\n")[0]));
         await pg.waitForTimeout(600);
+        // Wacht tot de binnenkomst-animaties klaar zijn (bijvoorbeeld .rv op geschiedenis.html). Anders meet axe
+        // een kleur halverwege een fade en geeft hij soms een vals contrast-alarm op een trage GitHub-runner.
+        await pg.evaluate(() => Promise.race([
+          Promise.all(document.getAnimations().filter((a) => { const t = a.effect && a.effect.getTiming(); return t && t.iterations !== Infinity; }).map((a) => a.finished.catch(() => 0))),
+          new Promise((klaar) => setTimeout(klaar, 4000)),
+        ])).catch(() => 0);
         await pg.addScriptTag({ content: axe });
         const res = await pg.evaluate(async ([uit, regels]) => {
           const r = await window.axe.run({ exclude: uit.map((s) => [s]) }, { runOnly: regels });
