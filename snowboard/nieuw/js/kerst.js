@@ -9,9 +9,9 @@ import {
   BufferGeometry, BufferAttribute, Mesh, Group, InstancedMesh, MeshStandardMaterial, CylinderGeometry, ConeGeometry,
   SphereGeometry, TorusGeometry, BoxGeometry, CanvasTexture, SRGBColorSpace, DoubleSide, Matrix4, Quaternion, Vector3,
   Color, mergeGeometries, RepeatWrapping
-} from './motor.js?v=20261218c';
-import { hoogte, midden, SNEEUW_TEGEL } from './wereld.js?v=20261218c';
-import { Rijder } from './rijder.js?v=20261218c';
+} from './motor.js?v=20261218d';
+import { hoogte, midden, SNEEUW_TEGEL } from './wereld.js?v=20261218d';
+import { Rijder } from './rijder.js?v=20261218d';
 
 const glad = (t) => (t <= 0 ? 0 : t >= 1 ? 1 : t * t * (3 - 2 * t));
 const klem = (v, a, b) => (v < a ? a : v > b ? b : v);

@@ -5,7 +5,13 @@
 // hun stand (punten en goede antwoorden); het bord krijgt de live ranglijst.
 //
 // Wat hier staat: alleen de bijnaam, punten, aantal (goede) antwoorden en ritten, in de kamer zelf.
+// Plus de kleuren van je snowboarder (voor het poppetje op het bord) en wie wie pest tijdens de rit.
 // Na 4 uur wordt de kamer helemaal gewist. Geen echte namen, klassen of leerlingnummers.
+//
+// Pesten (Joost, 18 dec 2026): een pestmunt verdien je in het spel met goede antwoorden. Pak je hem,
+// dan pest je wie in de stand direct boven je staat: een sneeuwbal in beeld, zware benen (lager springen)
+// of 10.000 punten eraf. Sta je zelf eerste, dan krijg je een schild: de volgende pesterij ketst af.
+// De docent kan pesten uitzetten.
 //
 // Adressen:
 //   POST /kamer            nieuwe kamer, antwoord { code, sleutel } (de sleutel is alleen voor het bord)
@@ -20,6 +26,10 @@ const TEKENS = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';   // geen I, O, 0 en 1: die l
 const BEWAAR_MS = 4 * 3600 * 1000;
 const MAX_SPELERS = 45;
 const AFTEL_MS = 6000;                                 // tijd tussen "Start" op het bord en het begin van de rit
+const PEST_SOORTEN = ['sneeuwbal', 'benen', 'punten'];
+const PEST_PUNTEN = 10000;                             // zoveel punten eraf (een goed antwoord is 25.000)
+const PEST_PAUZE_MS = 3000;                            // hooguit één pesterij per 3 seconden per speler
+const KLEUR = /^#[0-9a-fA-F]{6}$/;
 
 const willekeurig = (n, tekens = TEKENS) => {
   const b = crypto.getRandomValues(new Uint8Array(n));
@@ -48,6 +58,15 @@ function schoon(naam) {
   if (SCHELD_LANG.some((w) => vast.includes(w)) || woorden.some((w) => SCHELD_KORT.includes(w))) return 'Speler';
   return n;
 }
+
+// De kleuren van je snowboarder: alleen vijf kleurcodes, verder niets.
+function uiterlijkSchoon(u) {
+  if (!u || typeof u !== 'object') return null;
+  const uit = {};
+  for (const k of ['jas', 'accent', 'helm', 'bril', 'board']) if (typeof u[k] === 'string' && KLEUR.test(u[k])) uit[k] = u[k].toLowerCase();
+  return Object.keys(uit).length ? uit : null;
+}
+const netto = (s) => Math.max(0, s.punten - (s.straf || 0));
 
 // ---------------------------------------------------------------- de Worker
 export default {
@@ -101,7 +120,7 @@ export class Klas extends DurableObject {
     if (this.k && Date.now() - this.k.gemaakt < BEWAAR_MS) return null;      // code is nog in gebruik
     this.k = {
       code, sleutel: willekeurig(24, 'abcdefghijkmnpqrstuvwxyz23456789'), gemaakt: Date.now(),
-      status: 'wacht', set: 'g1', rit: 'vrij', duur: 300, start: 0, eind: 0, ronde: 0, spelers: {}, weg: [],
+      status: 'wacht', set: 'g1', rit: 'vrij', duur: 300, start: 0, eind: 0, ronde: 0, spelers: {}, weg: [], pesten: true,
     };
     await this.ctx.storage.put('k', this.k);
     await this.ctx.storage.setAlarm(this.k.gemaakt + BEWAAR_MS);
@@ -154,8 +173,10 @@ export class Klas extends DurableObject {
         let s = k.spelers[id];
         if (!s) {
           if (Object.keys(k.spelers).length >= MAX_SPELERS) { this.sluit(ws, 'vol'); return; }
-          s = k.spelers[id] = { naam: this.uniek(schoon(b.naam), id), punten: 0, goed: 0, gesteld: 0, ritten: 0, ronde: k.ronde, online: true };
+          s = k.spelers[id] = { naam: this.uniek(schoon(b.naam), id), punten: 0, goed: 0, gesteld: 0, ritten: 0, ronde: k.ronde, online: true, straf: 0, schild: false };
         }
+        const u = uiterlijkSchoon(b.uiterlijk);
+        if (u) s.uiterlijk = u;
         // dezelfde speler op een tweede scherm: het oude scherm stopt
         for (const ander of this.ctx.getWebSockets()) {
           if (ander === ws) continue;
@@ -179,13 +200,14 @@ export class Klas extends DurableObject {
         if (b.rit === 'vrij' || b.rit === 'lawine') k.rit = b.rit;
         const duur = Math.round(Number(b.duur));
         if (duur >= 60 && duur <= 1200) k.duur = duur;
+        if (typeof b.pesten === 'boolean') k.pesten = b.pesten;
         await this.bewaar(true);
         this.stuurIedereen({ t: 'kamer', ...this.kamer() });
       } else if (b.t === 'start' && k.status !== 'loopt') {
         const nu = Date.now();
         k.status = 'loopt'; k.ronde++;
         k.start = nu + AFTEL_MS; k.eind = k.start + k.duur * 1000;
-        for (const id in k.spelers) Object.assign(k.spelers[id], { punten: 0, goed: 0, gesteld: 0, ritten: 0, ronde: k.ronde });
+        for (const id in k.spelers) Object.assign(k.spelers[id], { punten: 0, goed: 0, gesteld: 0, ritten: 0, ronde: k.ronde, straf: 0, schild: false });
         this.plekOud.clear();
         await this.bewaar(true);
         await this.ctx.storage.setAlarm(k.eind + 400);
@@ -195,7 +217,7 @@ export class Klas extends DurableObject {
         await this.klaar();
       } else if (b.t === 'opnieuw' && k.status !== 'loopt') {
         k.status = 'wacht'; k.start = 0; k.eind = 0;
-        for (const id in k.spelers) Object.assign(k.spelers[id], { punten: 0, goed: 0, gesteld: 0, ritten: 0 });
+        for (const id in k.spelers) Object.assign(k.spelers[id], { punten: 0, goed: 0, gesteld: 0, ritten: 0, straf: 0, schild: false });
         await this.bewaar(true);
         this.stuurIedereen({ t: 'kamer', ...this.kamer() });
         this.stuurLijst(true);
@@ -228,6 +250,47 @@ export class Klas extends DurableObject {
       s.online = true;
       await this.bewaar(false);
       this.stuurLijst(false);
+      return;
+    }
+
+    // andere kleuren gekozen in de winkel
+    if (wie.rol === 'speler' && b.t === 'uiterlijk') {
+      const s = k.spelers[wie.id], u = uiterlijkSchoon(b.uiterlijk);
+      if (!s || !u) return;
+      s.uiterlijk = u;
+      await this.bewaar(false);
+      this.stuurLijst(false);
+      return;
+    }
+
+    // een pestmunt gepakt: pest wie (online) direct boven je staat, of krijg een schild als je eerste staat
+    if (wie.rol === 'speler' && b.t === 'pest') {
+      const s = k.spelers[wie.id], nu = Date.now();
+      if (!s || k.status !== 'loopt' || nu < k.start || nu > k.eind) return;
+      if (k.pesten === false) { this.stuur(ws, { t: 'pestNiet', reden: 'uit' }); return; }
+      if (nu - (s.pestOp || 0) < PEST_PAUZE_MS) { this.stuur(ws, { t: 'pestNiet', reden: 'snel' }); return; }
+      s.pestOp = nu;
+      const lijst = this.gesorteerd(), i = lijst.findIndex((x) => x.id === wie.id);
+      let doel = null;
+      for (let j = i - 1; j >= 0; j--) if (lijst[j].s.online) { doel = lijst[j]; break; }
+      if (!doel) {
+        s.schild = true;
+        this.stuur(ws, { t: 'pestOk', soort: 'schild' });
+        this.stuurBord({ t: 'pest', van: s.naam, soort: 'schild', nu });
+      } else if (doel.s.schild) {
+        doel.s.schild = false;
+        this.stuur(ws, { t: 'pestOk', naar: doel.s.naam, soort: 'geblokt' });
+        this.stuurSpeler(doel.id, { t: 'gepest', door: s.naam, soort: 'geblokt' });
+        this.stuurBord({ t: 'pest', van: s.naam, naar: doel.s.naam, soort: 'geblokt', nu });
+      } else {
+        const soort = PEST_SOORTEN[crypto.getRandomValues(new Uint8Array(1))[0] % PEST_SOORTEN.length];
+        if (soort === 'punten') doel.s.straf = (doel.s.straf || 0) + PEST_PUNTEN;
+        this.stuur(ws, { t: 'pestOk', naar: doel.s.naam, soort });
+        this.stuurSpeler(doel.id, { t: 'gepest', door: s.naam, soort, punten: soort === 'punten' ? PEST_PUNTEN : 0 });
+        this.stuurBord({ t: 'pest', van: s.naam, naar: doel.s.naam, soort, nu });
+      }
+      await this.bewaar(false);
+      this.stuurLijst(true);
     }
   }
 
@@ -267,9 +330,15 @@ export class Klas extends DurableObject {
   // ---- hulpjes
   kamer() {
     const k = this.k;
-    return { code: k.code, status: k.status, set: k.set, rit: k.rit, duur: k.duur, start: k.start, eind: k.eind, ronde: k.ronde, aantal: Object.keys(k.spelers).length, nu: Date.now() };
+    return { code: k.code, status: k.status, set: k.set, rit: k.rit, duur: k.duur, start: k.start, eind: k.eind, ronde: k.ronde, aantal: Object.keys(k.spelers).length, pesten: k.pesten !== false, nu: Date.now() };
   }
-  standVan(s) { return { punten: s.punten, goed: s.goed, gesteld: s.gesteld, ritten: s.ritten, ronde: s.ronde }; }
+  standVan(s) { return { punten: s.punten, goed: s.goed, gesteld: s.gesteld, ritten: s.ritten, ronde: s.ronde, straf: s.straf || 0, schild: !!s.schild }; }
+  // de stand van hoog naar laag (punten min wat er door pesten af ging), zoals op het bord
+  gesorteerd() {
+    const lijst = Object.entries(this.k.spelers).map(([id, s]) => ({ id, s, p: netto(s) }));
+    lijst.sort((a, b) => b.p - a.p || b.s.goed - a.s.goed || a.s.naam.localeCompare(b.s.naam));
+    return lijst;
+  }
   uniek(naam, id) {
     const bezet = new Set(Object.entries(this.k.spelers).filter(([i]) => i !== id).map(([, s]) => s.naam.toLowerCase()));
     if (naam === 'Speler' || bezet.has(naam.toLowerCase())) {
@@ -288,6 +357,14 @@ export class Klas extends DurableObject {
     try { ws.send(JSON.stringify({ t: 'fout', reden })); } catch (e) { /* */ }
     try { ws.close(4000, reden); } catch (e) { /* */ }
   }
+  stuurBord(b) {
+    const s = JSON.stringify(b);
+    for (const ws of this.ctx.getWebSockets()) { if ((ws.deserializeAttachment() || {}).rol === 'bord') try { ws.send(s); } catch (e) { /* */ } }
+  }
+  stuurSpeler(id, b) {
+    const s = JSON.stringify(b);
+    for (const ws of this.ctx.getWebSockets()) { const a = ws.deserializeAttachment() || {}; if (a.rol === 'speler' && a.id === id) try { ws.send(s); } catch (e) { /* */ } }
+  }
   stuurIedereen(b) {
     const s = JSON.stringify(b);
     for (const ws of this.ctx.getWebSockets()) { if ((ws.deserializeAttachment() || {}).rol) try { ws.send(s); } catch (e) { /* */ } }
@@ -302,8 +379,7 @@ export class Klas extends DurableObject {
     if (this.lijstKlok) { clearTimeout(this.lijstKlok); this.lijstKlok = null; }
     this.lijstOud = nu;
     if (!this.k) return;
-    const lijst = Object.entries(this.k.spelers).map(([id, s]) => ({ id, naam: s.naam, punten: s.punten, goed: s.goed, gesteld: s.gesteld, ritten: s.ritten, online: s.online }));
-    lijst.sort((a, b) => b.punten - a.punten || b.goed - a.goed || a.naam.localeCompare(b.naam));
+    const lijst = this.gesorteerd().map(({ id, s, p }) => ({ id, naam: s.naam, punten: p, goed: s.goed, gesteld: s.gesteld, ritten: s.ritten, online: s.online, u: s.uiterlijk || null, schild: !!s.schild }));
     const bordBericht = JSON.stringify({ t: 'lijst', spelers: lijst, status: this.k.status, nu });
     const plek = new Map(lijst.map((s, i) => [s.id, i + 1]));
     for (const ws of this.ctx.getWebSockets()) {

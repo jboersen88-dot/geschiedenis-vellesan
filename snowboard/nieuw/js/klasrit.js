@@ -1,8 +1,9 @@
 // Poederrit · meedoen aan een klassenrit (de kant van de leerling).
 // De docent start de klassenrit op het bord. Iedereen rijdt tegelijk met dezelfde vragen.
 // Is je rit voorbij terwijl de klassenrit nog loopt, dan start na een paar tellen vanzelf een nieuwe rit.
-// Je punten en goede antwoorden van alle ritten tellen samen. Alleen je bijnaam en die getallen gaan naar de server.
-import { Verbinding, kamerInfo, codeSchoon, CODE_TEKENS, REDENEN, tijdTekst } from './klas.js?v=20261218c';
+// Je punten en goede antwoorden van alle ritten tellen samen. Alleen je bijnaam en die getallen gaan naar de server,
+// plus de kleuren van je snowboarder (voor je poppetje op het bord) en een pestmunt als je die pakt.
+import { Verbinding, kamerInfo, codeSchoon, CODE_TEKENS, REDENEN, tijdTekst } from './klas.js?v=20261218d';
 
 const SESSIE = 'gv-poederrit2-klas-v1';          // sessionStorage: { code, id, naam }
 const TUSSEN_MS = 5000;                          // pauze tussen twee ritten
@@ -16,12 +17,14 @@ function nieuwId() {
 }
 
 export class KlasRit {
-  // spel: { $, toon, laadSet(id, klaar), start(), stop(reden), staat(), ritStand(), naarStof(), sets }
+  // spel: { $, toon, laadSet(id, klaar), start(), stop(reden), staat(), ritStand(), naarStof(), sets,
+  //         uiterlijk(), gepest(b), pestOk(b), pestNiet(b), winkel() }
   constructor(spel) {
     this.s = spel;
     this.v = null; this.kamer = null; this.ik = null; this.plek = null;
     this.fase = 'uit';                           // uit, form, wacht, aftel, rijden, tussen, klaar
     this.totaal = { punten: 0, goed: 0, gesteld: 0, ritten: 0, ronde: -1 };
+    this.straf = 0; this.schild = false; this.pestKlok = 0;   // punten eraf door pesten, schild tegen pesten
     this.setId = ''; this.setLaden = false; this.standOud = 0; this.tussenTot = 0;
     const $ = spel.$;
     $('bKlas').addEventListener('click', () => this.open(''));
@@ -35,6 +38,7 @@ export class KlasRit {
     $('bKlasNu').addEventListener('click', () => { if (this.fase === 'tussen') this.tussenTot = 0; });
     $('bKlasWacht').addEventListener('click', () => this.toonWacht());
     $('bKlasUit2').addEventListener('click', () => this.verlaat());
+    $('bKlasWinkel').addEventListener('click', () => this.s.winkel());
     setInterval(() => this.tik(), 250);
   }
 
@@ -91,7 +95,7 @@ export class KlasRit {
 
   verbind() {
     if (this.v) this.v.sluit();
-    this.v = new Verbinding(this.ik.code, { t: 'speler', id: this.ik.id, naam: this.ik.naam }, {
+    this.v = new Verbinding(this.ik.code, { t: 'speler', id: this.ik.id, naam: this.ik.naam, uiterlijk: this.s.uiterlijk() }, {
       status: (s) => {
         const st = this.s.$('kWachtStatus');
         if (s === 'weg' && this.fase === 'wacht') st.textContent = 'Verbinding kwijt. Opnieuw verbinden…';
@@ -114,7 +118,7 @@ export class KlasRit {
 
   verlaat() {
     if (this.v) this.v.sluit();
-    this.v = null; this.fase = 'uit'; this.kamer = null;
+    this.v = null; this.fase = 'uit'; this.kamer = null; this.straf = 0; this.schild = false; clearTimeout(this.pestKlok);
     try { sessionStorage.removeItem(SESSIE); } catch (e) { /* */ }
     this.s.$('hKlas').hidden = true; this.s.$('klasAftel').hidden = true;
     this.s.naarStof();
@@ -129,6 +133,15 @@ export class KlasRit {
     this.s.toon('schermKlas');
     this.wachtTekst();
     $('kKop').focus();
+  }
+  // terug uit de winkel: je nieuwe kleuren naar het bord, en terug naar waar je was
+  naWinkel() {
+    this.uiterlijkNieuw();
+    if (this.fase === 'tussen') { this.s.toonEind(); return; }     // de volgende rit begint zo: daar staat de teller
+    const f = this.fase;
+    this.toonWacht();
+    if (f === 'aftel') this.fase = 'aftel';                          // de docent heeft al op Start gedrukt
+    this.s.$('bKlasWinkel').focus();
   }
   wachtTekst() {
     const $ = this.s.$, k = this.kamer || {};
@@ -153,24 +166,49 @@ export class KlasRit {
       // pagina herladen tijdens een klassenrit: de server weet je stand nog
       if (b.stand && b.status === 'loopt' && b.stand.ronde === b.ronde && this.totaal.ronde !== b.ronde) {
         this.totaal = { punten: b.stand.punten, goed: b.stand.goed, gesteld: b.stand.gesteld, ritten: b.stand.ritten, ronde: b.ronde };
+        this.straf = b.stand.straf || 0; this.schild = !!b.stand.schild;
       }
       this.kamerNieuw(b);
     } else if (b.t === 'kamer') this.kamerNieuw(b);
     else if (b.t === 'plek') { this.plek = { plek: b.plek, van: b.van }; this.hud(); }
+    else if (b.t === 'gepest') {
+      if (b.soort === 'punten') this.straf += Math.max(0, Math.round(Number(b.punten) || 0));
+      if (b.soort === 'geblokt') this.schild = false;
+      this.s.gepest(b);
+    } else if (b.t === 'pestOk') {
+      if (b.soort === 'schild') this.schild = true;
+      this.s.pestOk(b);
+    } else if (b.t === 'pestNiet') {
+      // te snel na je vorige pestmunt: hij gaat vanzelf een paar tellen later
+      if (b.reden === 'snel') { clearTimeout(this.pestKlok); this.pestKlok = setTimeout(() => this.pest(), 3200); }
+      else this.s.pestNiet(b);
+    }
+  }
+
+  // ---------------------------------------------------------------- pesten en je poppetje
+  magPesten() { return this.fase === 'rijden' && !!this.kamer && this.kamer.pesten !== false && !!this.v; }
+  pest() { if (this.magPesten()) { this.v.stuur({ t: 'pest' }); return true; } return false; }
+  // andere kleuren gekozen in de winkel: het bord laat ze meteen zien
+  uiterlijkNieuw() {
+    if (!this.v) return;
+    const u = this.s.uiterlijk();
+    this.v.eerste.uiterlijk = u;
+    this.v.stuur({ t: 'uiterlijk', uiterlijk: u });
   }
 
   kamerNieuw(b) {
     const oud = this.kamer || {};
-    this.kamer = { code: b.code, status: b.status, set: b.set, rit: b.rit, duur: b.duur, start: b.start, eind: b.eind, ronde: b.ronde, aantal: b.aantal };
+    this.kamer = { code: b.code, status: b.status, set: b.set, rit: b.rit, duur: b.duur, start: b.start, eind: b.eind, ronde: b.ronde, aantal: b.aantal, pesten: b.pesten !== false };
     if (this.kamer.set !== this.setId) this.laadSet(this.kamer.set);
     if (b.status === 'loopt') {
-      if (this.totaal.ronde !== b.ronde) { this.totaal = { punten: 0, goed: 0, gesteld: 0, ritten: 0, ronde: b.ronde }; this.plek = null; }
+      if (this.totaal.ronde !== b.ronde) { this.totaal = { punten: 0, goed: 0, gesteld: 0, ritten: 0, ronde: b.ronde }; this.plek = null; this.straf = 0; this.schild = false; }
       if (this.fase === 'wacht' || this.fase === 'klaar') this.fase = 'aftel';
     } else if (b.status === 'klaar') {
       if (this.fase === 'rijden') this.raceKlaar();
       else if (this.fase === 'aftel' || this.fase === 'tussen') { this.fase = 'klaar'; this.s.$('klasAftel').hidden = true; this.eindBlok(); }
       else if (this.fase === 'wacht') this.wachtTekst();
     } else if (b.status === 'wacht') {
+      if (oud.status !== 'wacht') { this.straf = 0; this.schild = false; }
       if (oud.status !== 'wacht' && (this.fase === 'klaar' || this.fase === 'aftel' || this.fase === 'tussen')) {
         if (this.s.staat() === 'eind' || this.fase === 'aftel' || this.fase === 'tussen') this.toonWacht();
         else this.fase = 'wacht';
@@ -267,15 +305,16 @@ export class KlasRit {
     blok.hidden = false;
     $('bOpnieuw').hidden = true; $('bNaarStart').hidden = true; $('bCode').hidden = lopend;
     $('bKlasNu').hidden = !lopend; $('bKlasWacht').hidden = lopend; $('bKlasUit2').hidden = lopend;
-    const t = this.totaal;
+    const t = this.totaal, pt = Math.max(0, t.punten - this.straf).toLocaleString('nl-NL');
+    const gepest = this.straf > 0 ? ' (' + this.straf.toLocaleString('nl-NL') + ' eraf door pesten)' : '';
     if (lopend) {
       $('eKlasKop').textContent = 'Klassenrit';
       $('eKlasTekst').textContent = this.plekTekst() + ' · nog ' + tijdTekst(this.kamer.eind - this.nu());
-      $('eKlasTotaal').textContent = 'Samen: ' + t.punten.toLocaleString('nl-NL') + ' punten · ' + t.goed + ' vragen goed';
+      $('eKlasTotaal').textContent = 'Samen: ' + pt + ' punten' + gepest + ' · ' + t.goed + ' vragen goed';
     } else {
       $('eKlasKop').textContent = 'Uitslag van de klassenrit';
       $('eKlasTekst').textContent = this.plek ? 'Je werd ' + this.plek.plek + 'e van ' + this.plek.van + '.' : 'Goed gereden!';
-      $('eKlasTotaal').textContent = t.punten.toLocaleString('nl-NL') + ' punten · ' + t.goed + ' van de ' + t.gesteld + ' vragen goed · ' + t.ritten + (t.ritten === 1 ? ' rit' : ' ritten');
+      $('eKlasTotaal').textContent = pt + ' punten' + gepest + ' · ' + t.goed + ' van de ' + t.gesteld + ' vragen goed · ' + t.ritten + (t.ritten === 1 ? ' rit' : ' ritten');
       $('eKlasVolgende').textContent = '';
     }
   }

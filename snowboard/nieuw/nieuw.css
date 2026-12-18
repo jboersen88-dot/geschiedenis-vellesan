@@ -253,6 +253,9 @@ h1[tabindex="-1"]:focus,h2[tabindex="-1"]:focus{outline:none}
 .winkel-tabs button[aria-selected=true]{background:var(--vlak);color:var(--tekst);box-shadow:0 1px 4px rgba(23,51,44,.12)}
 .winkel-lijst{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 @media (max-width:380px){.winkel-lijst{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.winkel-lijst.vier{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (min-width:600px){.winkel-lijst.vier{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (min-width:900px) and (min-aspect-ratio:1/1){.winkel-lijst.vier{grid-template-columns:repeat(2,minmax(0,1fr))}}   /* winkel rechts: smal paneel */
 .spul{position:relative;display:flex;flex-direction:column;align-items:center;gap:5px;min-height:112px;padding:12px 6px 10px;border:1.5px solid var(--lijn);border-radius:16px;background:transparent;text-align:center;transition:border-color .15s ease,background-color .15s ease}
 .spul:hover{border-color:var(--teal)}
 .spul[aria-pressed=true]{border-color:var(--groen);background:rgba(31,95,78,.07);box-shadow:inset 0 0 0 1.5px var(--groen)}
@@ -334,3 +337,52 @@ h1[tabindex="-1"]:focus,h2[tabindex="-1"]:focus{outline:none}
 .combo-flits.zie{animation:comboFlits .7s ease-out}
 @keyframes comboFlits{0%{opacity:0}20%{opacity:1}100%{opacity:0}}
 @media (prefers-reduced-motion:reduce){.hud-combo.pof,.combo-flits.zie{animation:none}}
+/* Ronde 4 (18 dec): extra's uit de winkel (parachute, springveren, luchtsprongen) en pesten in de klassenrit */
+.winkel-tabs{grid-template-columns:repeat(5,minmax(0,1fr))}
+@media (max-width:400px){.winkel-tabs button{font-size:13px}}
+.staal.extra-icoon{border-radius:14px;background-color:rgba(47,143,134,.1);background-repeat:no-repeat;background-position:center;background-size:34px 34px;box-shadow:none}
+.staal.extra-icoon.para{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M3.5 14.5C4.8 8 9.8 4 16 4s11.2 4 12.5 10.5c-2-1.6-4.2-1.6-6.2 0-2-1.6-4.3-1.6-6.3 0-2-1.6-4.3-1.6-6.3 0-2-1.6-4.2-1.6-6.2 0z' fill='%23ff6f61'/%3E%3Cpath d='M10 13.2c.6-4 2.8-7.4 6-9.2 3.2 1.8 5.4 5.2 6 9.2' fill='none' stroke='%23fff4e6' stroke-width='2'/%3E%3Cpath d='M4 15l10 10.5M28 15 18 25.5M16 15v10' fill='none' stroke='%235a6f68' stroke-width='1.5'/%3E%3Ccircle cx='16' cy='27' r='2.6' fill='%231f5f4e'/%3E%3C/svg%3E")}
+.staal.extra-icoon.veren{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M8 27h16M9 23l14-3M9 18.5l14-3M9 14l14-3M9 9.5l14-3M8 5h16' fill='none' stroke='%232f8f86' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E")}
+.staal.extra-icoon.lucht{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='m8 17 8-8 8 8M8 26l8-8 8 8' fill='none' stroke='%237b4fd6' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M11 6.5h10' stroke='%23ff8d90' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E")}
+@media (prefers-color-scheme:dark){.staal.extra-icoon{background-color:rgba(127,216,190,.1)}}
+.klas-wacht .winkel-knop{margin-top:16px}
+/* HUD: wat je aan hebt (springveren), wat je dwarszit (zware benen) en je schild */
+.hud-status{display:flex;flex-direction:column;align-items:flex-start;gap:6px;margin-top:6px}
+.hud-status:empty{display:none}
+.hs{display:inline-flex;align-items:center;gap:6px;padding:5px 11px 5px 9px;border-radius:99px;font-weight:800;font-size:13.5px;color:#fff;background:rgba(14,36,32,.55);backdrop-filter:blur(10px) saturate(1.3);-webkit-backdrop-filter:blur(10px) saturate(1.3)}
+.hs svg{flex:none}
+.hs.veren svg{color:#7fd8be}
+.hs.zwaar{background:rgba(92,44,170,.86)}
+.hs.zwaar b{font-variant-numeric:tabular-nums;min-width:1.2em}
+.hs.schild{background:rgba(31,111,104,.9)}
+/* de parachuteknop: alleen als je er een hebt; licht op als je hem kunt openen (in de lucht) */
+.knop.para{grid-area:e;position:relative;flex-direction:row;gap:8px;height:52px;padding:0 14px 0 10px;border-radius:16px;font-size:15px;pointer-events:auto;opacity:.72;transition:opacity .15s ease,transform .08s ease,background-color .12s ease}
+.knop.para.klaar{opacity:1;background:#ff6f61;color:#2b0d0b;border-color:rgba(255,255,255,.55)}
+.knop.para svg{flex:none}
+.extra-tel{display:inline-grid;place-items:center;min-width:22px;height:22px;padding:0 6px;border-radius:99px;background:#fff;color:#17332c;font-size:13px;font-weight:800;font-variant-numeric:tabular-nums}
+.knop.spring{position:relative}
+.knop.spring .extra-tel{position:absolute;top:-8px;right:-6px;background:#7b4fd6;color:#fff;box-shadow:0 2px 8px rgba(40,20,80,.35)}
+#hud.met-para .knoppen.rechts{grid-template-areas:"e e e" "a b c" "f s s"}
+@media (pointer:coarse){#hud.met-para .knoppen.rechts{grid-template-areas:"e" "h" "s"}.knop.para{justify-self:end;height:56px}.knop.para kbd{display:none}}
+@media (hover:hover) and (pointer:fine){.knop.para kbd{margin-left:2px}}
+/* een sneeuwbal van wie boven je staat: sneeuw voor je ogen, die langzaam wegsmelt */
+.sneeuwbal{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .9s ease}
+.sneeuwbal.zie{opacity:1;transition:opacity .06s ease}
+.sneeuwbal i{position:absolute;border-radius:50%;background:radial-gradient(circle at 40% 35%,#fff 0 46%,#f1f6fb 62%,rgba(214,228,242,.92) 78%,rgba(214,228,242,0) 100%)}
+.sneeuwbal i:nth-child(1){left:22%;top:20%;width:46vmin;height:44vmin}
+.sneeuwbal i:nth-child(2){left:44%;top:34%;width:30vmin;height:28vmin}
+.sneeuwbal i:nth-child(3){left:14%;top:48%;width:24vmin;height:22vmin}
+.sneeuwbal i:nth-child(4){left:56%;top:16%;width:16vmin;height:15vmin}
+.sneeuwbal i:nth-child(5){left:36%;top:60%;width:14vmin;height:13vmin}
+#hud.met-vraag .sneeuwbal,#hud.met-keuze .sneeuwbal{opacity:0}   /* een vraag blijft altijd leesbaar */
+@media (prefers-reduced-motion:no-preference){.sneeuwbal.zie i{animation:sneeuwPlof .28s cubic-bezier(.2,.9,.3,1.25) both}.sneeuwbal.zie i:nth-child(n+3){animation-delay:.05s}}
+@keyframes sneeuwPlof{from{transform:scale(.5)}to{transform:none}}
+/* pestmeldingen: paars voor pesten, teal voor je schild */
+.pest-melding{position:absolute;left:50%;top:calc(env(safe-area-inset-top,0px) + 64px);max-width:min(88vw,460px);margin:0;padding:10px 16px;border-radius:14px;transform:translate(-50%,-6px);opacity:0;
+  background:rgba(92,44,170,.94);color:#fff;font-weight:800;font-size:16px;line-height:1.35;text-align:center;box-shadow:0 8px 26px rgba(40,20,80,.3);transition:opacity .25s ease,transform .25s ease}
+.pest-melding.zie{opacity:1;transform:translate(-50%,0)}
+.pest-melding.schild{background:rgba(31,111,104,.95)}
+#hud.met-pest #tip{opacity:0}
+#hud.met-spiegel .pest-melding{top:calc(env(safe-area-inset-top,0px) + 56px + clamp(150px,30vw,250px) * 9 / 16 + 30px)}
+@media (max-width:420px){.pest-melding{font-size:15px;top:calc(env(safe-area-inset-top,0px) + 58px)}.hs{font-size:12.5px;padding:4px 9px 4px 7px}}
+@media (prefers-reduced-motion:reduce){.pest-melding{transition:opacity .2s ease;transform:translate(-50%,0)}}

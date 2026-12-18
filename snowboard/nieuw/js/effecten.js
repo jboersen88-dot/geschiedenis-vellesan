@@ -5,8 +5,8 @@
 import {
   InstancedMesh, IcosahedronGeometry, MeshBasicMaterial, Mesh, TorusGeometry, Color, Matrix4, Quaternion, Vector3,
   DynamicDrawUsage, AdditiveBlending
-} from './motor.js?v=20261218c';
-import { grond } from './wereld.js?v=20261218c';
+} from './motor.js?v=20261218d';
+import { grond } from './wereld.js?v=20261218d';
 
 // kleuren per combo: ×2 mint, ×3 goud, ×4 koraal met regenboog
 export const COMBO_KLEUR = {

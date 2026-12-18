@@ -7,10 +7,10 @@ import {
   BufferGeometry, BufferAttribute, Mesh, Group, InstancedMesh, MeshStandardMaterial,
   CylinderGeometry, BoxGeometry, IcosahedronGeometry, ConeGeometry, TubeGeometry, CatmullRomCurve3, TorusGeometry,
   Vector3, Matrix4, Quaternion, Color, DynamicDrawUsage, mergeGeometries, CanvasTexture, SRGBColorSpace
-} from './motor.js?v=20261218c';
-import { hoogte, midden, breedte, extraHoogte, zaadRng, plateauInfo, SNEEUW_TEGEL } from './wereld.js?v=20261218c';
-import { maakBoog, boogMaat, terugveer } from './bogen.js?v=20261218c';
-import { maakBaan, baanHoogte, baanBeeld, baanMaat, baanMidden, BAAN } from './kerst.js?v=20261218c';
+} from './motor.js?v=20261218d';
+import { hoogte, midden, breedte, extraHoogte, zaadRng, plateauInfo, SNEEUW_TEGEL } from './wereld.js?v=20261218d';
+import { maakBoog, boogMaat, terugveer } from './bogen.js?v=20261218d';
+import { maakBaan, baanHoogte, baanBeeld, baanMaat, baanMidden, BAAN } from './kerst.js?v=20261218d';
 
 export const SEG = 100;                 // meters per vakje (om dingen snel terug te vinden)
 export const BOOG_UIT = 22;             // zo ver van het midden van de piste staat een boog (Super G rechts, Lawine links)

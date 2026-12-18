@@ -4,23 +4,24 @@
 // die blijft bestaan als terugval. Opslag op het apparaat gebruikt dezelfde sleutel, dus records
 // en opdrachten lopen gewoon door.
 
-import { Vector3, Quaternion, MathUtils, PerspectiveCamera } from './motor.js?v=20261218c';
-import { Omgeving, kiesNiveau, bewaarNiveau, NIVEAUS } from './omgeving.js?v=20261218c';
-import { Terrein, VerTerrein, maakSneeuwMateriaal, laadTexturen, grond, helling, midden, hoogte } from './wereld.js?v=20261218c';
-import { Bos } from './bos.js?v=20261218c';
-import { Rijder } from './rijder.js?v=20261218c';
-import { Spoor, Poeder } from './sneeuw.js?v=20261218c';
-import { Dingen, valHoek, railPunt, railDichtst, BOOG_UIT } from './dingen.js?v=20261218c';
-import { Geluid } from './geluid.js?v=20261218c';
-import { Poorten, BOOG_AF, POORT_BREED, MIDDEN_VRIJ } from './poorten.js?v=20261218c';
-import { Vragenrij } from './vragenrij.js?v=20261218c';
-import { telOp, maakCode } from './code.js?v=20261218c';
-import { Lawine } from './lawine.js?v=20261218c';
-import { KlasRit } from './klasrit.js?v=20261218c';
-import { Effecten } from './effecten.js?v=20261218c';
-import { Dieren } from './dieren.js?v=20261218c';
-import { Kerstman, baanMaat, overLip, lipSprong } from './kerst.js?v=20261218c';
-import * as W from './winkel.js?v=20261218c';
+import { Vector3, Quaternion, MathUtils, PerspectiveCamera } from './motor.js?v=20261218d';
+import { Omgeving, kiesNiveau, bewaarNiveau, NIVEAUS } from './omgeving.js?v=20261218d';
+import { Terrein, VerTerrein, maakSneeuwMateriaal, laadTexturen, grond, helling, midden, hoogte } from './wereld.js?v=20261218d';
+import { Bos } from './bos.js?v=20261218d';
+import { Rijder } from './rijder.js?v=20261218d';
+import { Spoor, Poeder } from './sneeuw.js?v=20261218d';
+import { Dingen, valHoek, railPunt, railDichtst, BOOG_UIT } from './dingen.js?v=20261218d';
+import { Geluid } from './geluid.js?v=20261218d';
+import { Poorten, BOOG_AF, POORT_BREED, MIDDEN_VRIJ } from './poorten.js?v=20261218d';
+import { Vragenrij } from './vragenrij.js?v=20261218d';
+import { telOp, maakCode } from './code.js?v=20261218d';
+import { Lawine } from './lawine.js?v=20261218d';
+import { KlasRit } from './klasrit.js?v=20261218d';
+import { Effecten } from './effecten.js?v=20261218d';
+import { Dieren } from './dieren.js?v=20261218d';
+import { Kerstman, baanMaat, overLip, lipSprong } from './kerst.js?v=20261218d';
+import * as W from './winkel.js?v=20261218d';
+import * as X from './extra.js?v=20261218d';
 
 const $ = (id) => document.getElementById(id);
 const klem = (v, a, b) => (v < a ? a : v > b ? b : v);
@@ -86,6 +87,18 @@ const INST = {
   kerstPuntenMee: 5000,     // wel gefinisht, maar hij was eerst
   kerstTijd: 10,            // seconden rijtijd erbij als je wint
   kerstV: 1.05,             // zo hard rijdt de Kerstman: keer jouw snelheid op die helling (zonder voorsprong verlies je net)
+  // extra's uit de winkel (Joost, 18 dec): parachute, springveren en luchtsprongen (extra.js)
+  paraVal: 2.6,             // met de parachute open zak je hooguit zo snel naar de sneeuw onder je (m/s)
+  paraRem: 0.12,            // en verlies je zoveel van je vaart per seconde
+  paraMinV: 9,              // maar niet onder deze vaart (m/s)
+  verenSprong: 1.12,        // springveren: zoveel harder omhoog (ongeveer 25% hoger)
+  luchtSprong: 7.5,         // een luchtsprong: zo hard omhoog (m/s)
+  // pesten in de klassenrit (Joost, 18 dec: "iemand te kunnen pesten. Dus saboteren"). De Worker kiest wie en wat.
+  pestGoed: 3,              // zoveel goed in een vragenronde: een pestmunt op de piste (alles goed: twee)
+  pestAf: 70,               // zo ver voor je ligt de pestmunt (meter); de tweede nog eens zo ver
+  zwaarDuur: 12,            // zware benen: zo lang (seconden)
+  zwaarSprong: 0.75,        // zware benen: zoveel minder hard omhoog (ongeveer half zo hoog)
+  sneeuwbalDuur: 3.2,       // een sneeuwbal: zo lang sneeuw voor je ogen (seconden)
   // de bogen van de minigames: om en om SUPER G (rechts) en LAWINE (links), een stuk voor je op de piste
   boogEerste: 8,            // seconden rijden tot de eerste boog
   boogElke: 20,             // seconden vrij rijden na een boog (of na de minigame) tot de volgende
@@ -186,6 +199,8 @@ try {
 const DIRECT = adres.get('modus') === 'lawine' ? 'lawine' : adres.get('modus') === 'slalom' ? 'superg' : '';
 // De winkel: munten, gekochte spullen, wat je draagt en welke hoofdstukken je beheerst (winkel.js, eigen sleutel).
 const winkel = W.laad();
+// Extra's uit de winkel: parachutes, springveren en luchtsprongen (extra.js, eigen sleutel).
+const extra = X.laadExtra();
 function bewaar2() { try { localStorage.setItem(SLEUTEL2, JSON.stringify(data2)); } catch (e) { /* */ } }
 
 // ---------------------------------------------------------------- opdrachten (zelfde als de eerste Poederrit)
@@ -233,7 +248,7 @@ geluid.muziekAan = data.muziek;
 const piep = (f, d, s, v, f2) => geluid.piep(f, d, s, v, f2);
 
 // ---------------------------------------------------------------- de wereld
-let om, terrein, ver, bos, rijder, spoor, poeder, dingen, poorten, effecten, dieren, kerstman, lawine = null;
+let om, terrein, ver, bos, rijder, spoor, poeder, dingen, poorten, effecten, dieren, kerstman, parachute, pestMunten, lawine = null;
 const focus = new Vector3();
 
 async function bouwWereld(voortgang) {
@@ -257,6 +272,8 @@ async function bouwWereld(voortgang) {
   effecten = new Effecten(om.scene, minderBeweging || niveau.naam === 'laag');
   dieren = new Dieren(om.scene, dingen, grond, niveau);
   kerstman = new Kerstman(om.scene, grond);
+  parachute = new X.Parachute(om.scene);
+  pestMunten = new X.PestMunten(om.scene);
 
   ritNieuw();
   focus.set(R.x, R.y, R.z);
@@ -311,6 +328,7 @@ function ritNieuw() {
     pipe: null, pipeLucht: null, pQ: 0, pU: 0, pVs: 0, landVy: 0, pipeLosU: 0,   // in de halfpipe: plek en vaart dwars, vaart langs
     grijp: null,                                 // de yeti houdt je vast: { y, t }
     baanKant: 0, hekKlok: 0,                     // de Kerstman-baan: binnen (1) of buiten (-1) het hek
+    para: 0, luchtGehad: false, veren: false, zwaar: 0,   // extra's: parachute open (seconden), luchtsprong gedaan, springveren; zware benen (seconden)
   };
   ST = { spin: 0, munten: 0, goed: 0, grab: 0, flip: 0, combo: 1, rail: 0, rots: 0, flipGrab: false, raket: 0, sprong: 0, reeks: 0, meter: 0,
     boardslide: 0, switchLand: 0, butter: 0, cork: 0, railHoog: 0, press: 0, lift: 0, geheim: 0, klokken: 0, superG: 0, ontsnapt: 0, kabel: 0,
@@ -328,6 +346,9 @@ function ritNieuw() {
     if (dieren) { dieren.nieuw(zaad); dieren.genereer(s0 + 600); }
   }
   superGUit(); krUit(); tipLater = null;
+  if (parachute) parachute.weg();
+  if (pestMunten) pestMunten.wis();
+  pestUit();
   if (spoor) spoor.wis();
   if (poeder) poeder.leeg();
   if (poorten) poorten.wisAlles();
@@ -375,6 +396,7 @@ function stuif(n, kracht, kant, achter, groot = 0.75, leef = 0.95) {
 
 function vallen(tekst) {
   if (R.val > 0) return;
+  paraDicht();
   R.val = 1.15; R.veilig = 2.4; R.v = Math.max(6, R.v * 0.45); R.rail = null; R.hoekV = 0; R.butter = 0; R.pipe = null; R.pipeLucht = null;
   if (!R.grond) { R.grond = true; R.y = grond(R.x, R.z); R.vy = 0; R.vyG = 0; }
   tijdErbij(-INST.tijdBijVal); spel.combo = 1; spel.comboKlok = 0;
@@ -401,10 +423,12 @@ function sprongKracht() {
   R.laad = -1;
   return INST.ollie + (FYS.spring + 1 - INST.ollie) * Math.sqrt(k);
 }
-function opstijgen(vy) {
+// eigen = je springt zelf (niet uit de halfpipe of door de yeti): dan tellen springveren en zware benen mee
+function opstijgen(vy, eigen = true) {
   R.laad = -1;
   R.autoYaw = 0; R.autoPitch = 0; R.autoGrab = 0; R.grond = false; R.rail = null; R.railStijl = '';
-  R.vy = vy > 0 ? vy * SPRONG : vy; R.yawV = 0; R.pitchV = 0; R.butter = 0; P.hoogste = R.y;
+  const f = eigen && vy > 0 ? (R.veren ? INST.verenSprong : 1) * (R.zwaar > 0 ? INST.zwaarSprong : 1) : 1;
+  R.vy = vy > 0 ? vy * SPRONG * f : vy; R.yawV = 0; R.pitchV = 0; R.butter = 0; P.hoogste = R.y; R.luchtGehad = false;
   spoor.breek();
 }
 
@@ -530,8 +554,10 @@ function landen(impact) {
 function tijdTotLanden() {
   let x = R.x, y = R.y, z = R.z, vy = R.vy, t = 0;
   const vx = Math.sin(R.h) * R.v, vz = -Math.cos(R.h) * R.v, d = 0.03;
-  while (t < 5) {
-    vy -= FYS.gLucht * (R.zweef && toets.spring && vy > 0 ? 0.6 : 1) * d;
+  const max = R.para ? 9 : 5;
+  while (t < max) {
+    if (R.para) { vy -= FYS.gLucht * (vy > 0 ? 1.5 : 0.8) * d; vy = Math.max(vy, paraDoel(x, z, vx, vz)); }
+    else vy -= FYS.gLucht * (R.zweef && toets.spring && vy > 0 ? 0.6 : 1) * d;
     y += vy * d; x += vx * d; z += vz * d; t += d;
     if (y <= grond(x, z)) return t;
   }
@@ -553,6 +579,7 @@ function grind(r, d, y, stuur) {
   const lift = r.soort === 'lift';
   const pf = Math.abs(R.pitch - Math.round(R.pitch / TAU) * TAU);
   if (pf > 1.05 && !lift && !R.autoPitch) return false;
+  paraDicht();
   R.autoYaw = 0; R.autoPitch = 0; P.pitch = Math.round(P.pitch / TAU) * TAU; R.pitch = Math.round(R.pitch / TAU) * TAU;
   const ym = ((R.yaw % Math.PI) + Math.PI) % Math.PI, dwars = Math.abs(ym - Math.PI / 2) < 0.7;
   if (Math.round(R.yaw / Math.PI) % 2 && !dwars) R.switch = !R.switch;
@@ -570,6 +597,8 @@ function grind(r, d, y, stuur) {
 
 function stap(dt, eersteStap) {
   spel.tijd += dt;
+  if (R.zwaar > 0) R.zwaar -= dt;
+  if (sneeuwT > 0) { sneeuwT -= dt; if (sneeuwT <= 0) $('sneeuwbal').classList.remove('zie'); }
   if (springBuffer > 0) springBuffer -= dt;
   if (R.veilig > 0) R.veilig -= dt;
   if (R.takKlok > 0) R.takKlok -= dt;
@@ -741,7 +770,14 @@ function stap(dt, eersteStap) {
     P.lucht += dt;
     const yVoor = R.y;
     if (R.zweef && !toets.spring) R.zweef = false;
-    R.vy -= FYS.gLucht * (R.zweef && R.vy > 0 ? 0.6 : 1) * dt;
+    if (R.para) {
+      // de parachute: je zakt langzaam naar de sneeuw onder je (ook boven een steile helling) en verliest wat vaart
+      R.para += dt;
+      R.vy -= FYS.gLucht * (R.vy > 0 ? 1.5 : 0.8) * dt;
+      const doel = paraDoel(R.x, R.z, Math.sin(R.h) * R.v, -Math.cos(R.h) * R.v);
+      if (R.vy < doel) R.vy += (doel - R.vy) * Math.min(1, dt * 30);
+      if (R.v > INST.paraMinV) R.v = Math.max(INST.paraMinV, R.v - R.v * INST.paraRem * dt);
+    } else R.vy -= FYS.gLucht * (R.zweef && R.vy > 0 ? 0.6 : 1) * dt;
     R.y += R.vy * dt;
     if (R.y > P.hoogste) P.hoogste = R.y;
     // een kabelsprong of een hup op de liftkabel: je blijft in de richting van de kabel, sturen draait je niet weg
@@ -756,17 +792,18 @@ function stap(dt, eersteStap) {
     // veeg-tricks draaien vanzelf af, net op tijd voor de landing
     if (eersteStap) R.tLand = tijdTotLanden();
     const tLand = R.tLand;
-    const corkNu = (toets.flip || R.autoPitch) && (draaiK !== 0 || R.autoYaw);
+    const flipNu = toets.flip && !R.para;            // met de parachute open: geen flips (wel draaien en grabs)
+    const corkNu = (flipNu || R.autoPitch) && (draaiK !== 0 || R.autoYaw);
     if (R.autoYaw) { const ry = Math.min(24, Math.max(10.5, Math.abs(R.autoYaw) / Math.max(0.15, tLand - 0.08))), dyA = Math.sign(R.autoYaw) * Math.min(Math.abs(R.autoYaw), ry * dt); R.yaw += dyA; P.yaw += dyA; R.autoYaw -= dyA; if (Math.abs(R.autoYaw) < 1e-4) R.autoYaw = 0; R.yawV = 0; }
     else R.yawV += (draaiK * 10.5 - R.yawV) * Math.min(1, dt * 12);
     if (R.autoPitch) { const rpch = Math.min(22, Math.max(8.6, R.autoPitch / Math.max(0.15, tLand - 0.08))), dpA = Math.min(R.autoPitch, rpch * dt); R.pitch += dpA; P.pitch += dpA; R.autoPitch -= dpA; if (R.autoPitch < 1e-4) R.autoPitch = 0; R.pitchV = 0; }
-    else R.pitchV += ((toets.flip ? (corkNu ? 5.25 : 8.6) : 0) - R.pitchV) * Math.min(1, dt * 12);
+    else R.pitchV += ((flipNu ? (corkNu ? 5.25 : 8.6) : 0) - R.pitchV) * Math.min(1, dt * 12);
     if (corkNu) P.cork += dt;
     R.yaw += R.yawV * dt; P.yaw += R.yawV * dt; R.pitch += R.pitchV * dt; P.pitch += R.pitchV * dt;
     tLandMin(dt);
     if (R.autoGrab > 0) R.autoGrab -= dt;
     if (!draaiK && !R.autoYaw) { const dy = Math.round(R.yaw / Math.PI) * Math.PI - R.yaw; R.yaw += klem(dy, -5 * dt, 5 * dt); P.yaw += klem(dy, -5 * dt, 5 * dt); }
-    if (!toets.flip && !R.autoPitch) { const dp = Math.round(R.pitch / TAU) * TAU - R.pitch; if (Math.abs(dp) < 1.3) { R.pitch += klem(dp, -5 * dt, 5 * dt); P.pitch += klem(dp, -5 * dt, 5 * dt); } }
+    if (!flipNu && !R.autoPitch) { const dp = Math.round(R.pitch / TAU) * TAU - R.pitch; if (Math.abs(dp) < 1.3 || R.para) { R.pitch += klem(dp, -5 * dt, 5 * dt); P.pitch += klem(dp, -5 * dt, 5 * dt); } }
     R.grabNu = '';
     if (P.lucht > 0.1) {
       // welke grab: Z en X samen is de Raket; een veeg omlaag; anders de grab van de toets die je vasthoudt
@@ -820,7 +857,8 @@ function stap(dt, eersteStap) {
       if (R.y <= g) {
         helling(R.x, R.z, grad);
         const daal = -(grad.x * Math.sin(R.h) - grad.y * Math.cos(R.h));
-        const impact = Math.max(0, -(R.vy + daal * R.v));
+        let impact = Math.max(0, -(R.vy + daal * R.v));
+        if (R.para) { paraLand(); impact = Math.min(impact, 3); }   // met de parachute land je altijd goed
         R.y = g; R.landVy = R.vy;           // in de halfpipe rijd je met deze vaart de wand weer af
         landen(impact);
         R.vyG = -daal * R.v;          // meteen de helling volgen, anders stuiter je
@@ -848,6 +886,8 @@ function stap(dt, eersteStap) {
     if (LAW.aan) tip('klokL', 'Een klokje: de lawine valt ' + INST.lawineTerugKlok + ' meter terug!');
     else tip('klok', 'Een klokje: ' + INST.tijdPerKlok + ' seconden extra!');
   }
+  // de pestmunt (klassenrit): pak hem en je pest wie net boven je staat
+  if (pestMunten.lijst.length && pestMunten.pak(R.x, R.y + 0.9, R.z, 2.7)) pestPak();
   // rotsen
   for (const o of dingen.rotsen) {
     if (Math.abs(o.z - R.z) > o.r + 2) continue;
@@ -1003,7 +1043,7 @@ function pipeLos(f, kant) {
   R.pipeLosU = Math.abs(R.pU);
   R.pipe = null; R.pipeLucht = f; P.wasSwitch = R.switch;
   R.v = Math.hypot(R.pVs, lat); R.ref = f.hoek; R.h = f.hoek + Math.atan2(lat, R.pVs); R.hoek = R.h - R.ref; R.hoekV = 0;
-  opstijgen(vy / SPRONG);
+  opstijgen(vy / SPRONG, false);
   P.pipe = kant; P.pipeLip = R.y;
   stuif(12, 2.4, 0, 0, 0.6, 0.9); geluid.sprong();
   tip('pipeLucht', aanraak ? 'Hoog! Veeg nu voor een trick.' : 'Hoog! Doe nu een trick.');
@@ -1025,6 +1065,7 @@ function dierGebeurd(e) {
     piep(110, 0.45, 'sawtooth', 0.06, 70);
   } else if (e.soort === 'yeti-pak') {
     R.grijp = { y: e.y, t: INST.yetiHoud };
+    paraDicht();
     R.rail = null; R.pipe = null; R.pipeLucht = null; R.butter = 0; R.laad = -1; R.autoYaw = 0; R.autoPitch = 0; R.autoGrab = 0;
     R.yaw = 0; R.pitch = 0; sprongLeeg();
     toonTrick('De yeti pakt je!', '', true);
@@ -1040,7 +1081,7 @@ function yetiGooi() {
   const h = valHoek(R.x, R.z);
   R.ref = h; R.h = h; R.hoek = 0; R.hoekV = 0; R.v = Math.max(R.v, 20);
   P.wasSwitch = R.switch;
-  opstijgen(INST.yetiGooi / SPRONG);
+  opstijgen(INST.yetiGooi / SPRONG, false);
   ST.yeti++; spel.score += INST.yetiPunten;
   toonTrick('De yeti gooit je de lucht in!', '+' + fmt(INST.yetiPunten) + ' · doe snel een trick');
   stuif(18, 3, 0, 0, 0.7, 1); geluid.sprong();
@@ -1093,6 +1134,7 @@ function rijderBeeld(dt) {
   if (R.grabNu) h.grabSoort = R.grabNu;
   h.grab = grabNu;
   if (R.val > 0) { h.hurk = 0.8; h.armen = 1; }
+  if (R.para) { h.armen = 1.9; h.hurk = Math.max(h.hurk, 0.35); }      // aan de lijnen van je parachute
   rijder.pose(dt);
 }
 
@@ -1180,6 +1222,7 @@ function sneeuwBeeld(dt) {
 
 function beeld(dt) {
   rijderBeeld(dt);
+  parachute.stap(dt, R.x, R.y, R.z, R.h, minderBeweging);
   if (staat === 'winkel') cameraWinkel(dt);
   else if (staat === 'spel' || staat === 'vraag' || staat === 'pauze') cameraSpel(staat === 'spel' ? dt : 0);
   else cameraMenu(dt);
@@ -1207,6 +1250,7 @@ function wereldBij(dt) {
     const ev = dieren.bijwerken(dt, R, staat === 'spel' && !SG.aan && !R.stop && !LAW.vraag && !R.grijp, minderBeweging);
     if (staat === 'spel') for (const e of ev) dierGebeurd(e);
     dingen.bijwerken(dt, om.camera.position.x, om.camera.position.z);
+    pestMunten.stap(dt, -R.z, minderBeweging);
     poeder.stap(dt);
     poorten.bijwerken(dt, minderBeweging);
   }
@@ -1284,6 +1328,21 @@ function hud() {
     hudOud.c = spel.combo; el.hidden = spel.combo < 2; $('hComboN').textContent = spel.combo; el.dataset.n = spel.combo;
     if (omhoog && !minderBeweging) { el.classList.remove('pof'); void el.offsetWidth; el.classList.add('pof'); }
   }
+  // extra's uit de winkel en pesten in de klassenrit
+  const pz = extra.para > 0 || R.para > 0;
+  if (hudOud.pz !== pz) { hudOud.pz = pz; $('kPara').hidden = !pz; $('hud').classList.toggle('met-para', pz); }
+  if (pz) {
+    zet('hParaN', String(extra.para));
+    const kan = !R.para && extra.para > 0 && paraKan();
+    if (hudOud.pk !== kan) { hudOud.pk = kan; $('kPara').classList.toggle('klaar', kan); $('kPara').setAttribute('aria-label', 'Parachute openen, E. Je hebt er ' + extra.para + '.'); }
+  }
+  if (hudOud.ln !== extra.lucht) { hudOud.ln = extra.lucht; $('hLuchtN').hidden = !extra.lucht; $('hLuchtN').textContent = extra.lucht ? '+' + extra.lucht : ''; }
+  if (hudOud.ve !== R.veren) { hudOud.ve = R.veren; $('hVeren').hidden = !R.veren; }
+  const zw = R.zwaar > 0 ? Math.ceil(R.zwaar) : 0;
+  if (hudOud.zw !== zw) { hudOud.zw = zw; $('hZwaar').hidden = !zw; if (zw) $('hZwaarT').textContent = zw; }
+  const sc = klas.bezig() && klas.schild;
+  if (hudOud.sc !== sc) { hudOud.sc = sc; $('hSchild').hidden = !sc; }
+  if (spel.sneeuwLater && staat === 'spel') { spel.sneeuwLater = false; sneeuwbal(); }
   // de laadmeter: zichtbaar zolang je Spring vasthoudt op de sneeuw
   const lk = R.grond && R.laad > 0.06 ? Math.round(klem(R.laad / INST.laadMax, 0, 1) * 20) : -1;
   if (hudOud.lk !== lk) {
@@ -2156,25 +2215,163 @@ function spiegelTeken() {
 }
 addEventListener('resize', () => { spiegelRect = null; });
 
+// ---------------------------------------------------------------- extra's uit de winkel (extra.js)
+// Parachute: open hem in de lucht (knop of E). Je zakt langzaam, draaien en grabs kan, en je landt altijd goed.
+function paraKan() { return staat === 'spel' && !R.grond && !R.rail && !R.grijp && !R.pipeLucht && !(KR.aan && KR.fase === 'race') && R.val <= 0 && !R.stop && P.lucht > 0.12 && R.y - grond(R.x, R.z) > 1.2; }
+// Hoe snel je met de parachute hooguit zakt: de helling onder je (een kwart seconde vooruit) plus paraVal.
+// Zo kom je op een steile berg ook neer, en hang je toch lang in de lucht.
+function paraDoel(x, z, vx, vz) {
+  const g0 = grond(x, z), g1 = grond(x + vx * 0.25, z + vz * 0.25);
+  return Math.min(0, (g1 - g0) / 0.25) - INST.paraVal;
+}
+function paraOpen() {
+  if (R.para || !extra.para) return false;
+  if (!paraKan()) {
+    if (staat === 'spel' && KR.aan && KR.fase === 'race') tip('paraKerst', 'In de race tegen de Kerstman blijft je parachute dicht.');
+    else if (staat === 'spel' && (R.grond || R.rail)) tip('paraGrond', 'Open je parachute in de lucht: spring eerst.');
+    return false;
+  }
+  extra.para--; X.bewaarExtra(extra);
+  R.para = 0.001; R.zweef = false; R.autoPitch = 0;
+  parachute.open();
+  geluid.wakker(); piep(300, 0.28, 'triangle', 0.05, 900); piep(900, 0.18, 'sine', 0.03, 600);
+  toonTrick('Parachute!', extra.para ? 'nog ' + X.aantalTekst('para', extra.para) : 'je laatste');
+  tip('paraOpen', 'Je zweeft! Draai en grab zoveel je wilt. Je landt altijd goed.');
+  R.tLand = tijdTotLanden();
+  hud();
+  return true;
+}
+function paraDicht() { if (R.para) { R.para = 0; if (parachute) parachute.dicht(); } }
+// landen met de parachute: hij zet je recht neer, een draai of flip die bijna af was, maak je af
+function paraLand() {
+  const y0 = Math.round(R.yaw / Math.PI) * Math.PI, p0 = Math.round(R.pitch / TAU) * TAU;
+  P.yaw += y0 - R.yaw; P.pitch += p0 - R.pitch; R.yaw = y0; R.pitch = p0; R.autoYaw = 0; R.autoPitch = 0;
+  paraDicht();
+}
+// Luchtsprong: in de lucht nog een keer Spring. Niet vlak voor de landing: dan is Spring gewoon je volgende sprong.
+function luchtSprong() {
+  if (staat !== 'spel' || !extra.lucht || R.grond || R.rail || R.grijp || R.val > 0 || R.stop || R.luchtGehad || R.pipeLucht) return false;
+  if (KR.aan && KR.fase === 'race') return false;           // de race tegen de Kerstman gaat op techniek
+  if (P.lucht < 0.12 || R.tLand < 0.35) return false;
+  extra.lucht--; X.bewaarExtra(extra);
+  R.luchtGehad = true; R.zweef = false;
+  const f = (R.veren ? INST.verenSprong : 1) * (R.zwaar > 0 ? INST.zwaarSprong : 1);
+  R.vy = Math.max(R.vy, 0) * 0.3 + INST.luchtSprong * SPRONG * f;
+  poeder.stuif(minderBeweging ? 6 : 18, R.x, R.y, R.z, 0, 0.6, 0, 2.4, 0.55, 0.75);
+  geluid.sprong();
+  toonTrick('Luchtsprong!', extra.lucht ? 'nog ' + X.aantalTekst('lucht', extra.lucht) : 'je laatste');
+  R.tLand = tijdTotLanden();
+  return true;
+}
+
+// ---------------------------------------------------------------- pesten in de klassenrit (klasrit.js; de Worker kiest wie en wat)
+// 3 of meer goed in een vragenronde: een paarse pestmunt op de piste (alles goed: twee). Pak je hem, dan pest je
+// wie in de stand net boven je staat: een sneeuwbal in beeld, zware benen (lager springen) of 10.000 punten eraf.
+// Sta je eerste, dan krijg je een schild: de volgende pesterij ketst af.
+const PEST_NAAM = { sneeuwbal: 'een sneeuwbal', benen: 'zware benen', punten: '10.000 punten eraf' };
+let pestKlok = 0, sneeuwT = 0;
+function pestMuntZet(goed, van) {
+  if (!klas.magPesten() || goed < INST.pestGoed) return;
+  const n = goed >= van ? 2 : 1, s0 = -R.z, kant = klem(R.x - midden(s0), -PISTE + 6, PISTE - 6);
+  for (let i = 1; i <= n; i++) {
+    const s = s0 + INST.pestAf * i, z = -s;
+    let x = midden(s) + kant;
+    // niet in een boom of tegen een rots
+    for (let p = 1; p <= 6; p++) {
+      bos.dichtbij(x, z, 3.2, bomenBij);
+      const rots = dingen.rotsen.some((o) => Math.hypot(o.x - x, o.z - z) < o.r + 3);
+      if (!bomenBij.length && !rots) break;
+      x += (p % 2 ? 1 : -1) * 4.5 * p;
+    }
+    bos.ruimRond(x, z, 3);
+    pestMunten.zet(x, grond(x, z), z, s);
+  }
+  const eerste = klas.plek && klas.plek.plek === 1;
+  tip(eerste ? 'pestmunt1' : 'pestmunt', n > 1 ? 'Twee pestmunten op de piste! ' + (eerste ? 'Je staat eerste: pak er een voor een schild.' : 'Pak ze en pest wie net boven je staat.')
+    : eerste ? 'Een pestmunt op de piste! Je staat eerste: pak hem voor een schild.' : 'Een pestmunt op de piste! Pak hem en pest wie net boven je staat.');
+}
+function pestPak() {
+  geluid.wakker(); piep(392, 0.12, 'square', 0.04, 784); piep(784, 0.2, 'sine', 0.05, 1175);
+  if (effecten) effecten.vonken(R.x, R.y, R.z, 26, 4, 1.1);
+  const eerste = klas.plek && klas.plek.plek === 1;
+  toonTrick('Pestmunt!', eerste ? 'je krijgt een schild' : 'je pest wie net boven je staat');
+  if (!klas.pest()) pestMeld('Pesten kan nu niet.', '');
+}
+function pestMeld(tekst, soort) {
+  const el = $('pestMelding');
+  el.textContent = tekst; el.className = 'pest-melding zie' + (soort ? ' ' + soort : '');
+  $('hud').classList.add('met-pest');
+  clearTimeout(pestKlok); pestKlok = setTimeout(() => { el.classList.remove('zie'); $('hud').classList.remove('met-pest'); }, 3800);
+}
+function sneeuwbal() {
+  const el = $('sneeuwbal');
+  el.classList.remove('zie'); void el.offsetWidth; el.classList.add('zie');
+  piep(150, 0.2, 'triangle', 0.08, 70);
+  sneeuwT = INST.sneeuwbalDuur;            // telt af in speltijd (spelStap)
+}
+function pestUit() {
+  clearTimeout(pestKlok); sneeuwT = 0;
+  const m = $('pestMelding'); if (m) m.className = 'pest-melding';
+  const s = $('sneeuwbal'); if (s) s.classList.remove('zie');
+  $('hud').classList.remove('met-pest');
+  if (spel) spel.sneeuwLater = false;
+}
+function gepest(b) {
+  const door = String(b.door || 'Iemand'), rijdt = staat === 'spel' || staat === 'vraag' || staat === 'pauze';
+  if (b.soort === 'geblokt') { pestMeld('Je schild houdt ' + door + ' tegen!', 'schild'); piep(880, 0.12, 'sine', 0.05, 1320); hud(); return; }
+  if (b.soort === 'sneeuwbal') {
+    if (staat === 'spel') sneeuwbal(); else if (rijdt) spel.sneeuwLater = true;     // tijdens een vraag: straks
+    pestMeld(door + ' gooit een sneeuwbal naar je!', 'pest');
+  } else if (b.soort === 'benen') {
+    if (rijdt) R.zwaar = INST.zwaarDuur;
+    pestMeld(door + ' geeft je zware benen: ' + INST.zwaarDuur + ' seconden lager springen.', 'pest');
+  } else if (b.soort === 'punten') pestMeld(door + ' pakt ' + fmt(b.punten || 10000) + ' punten van je af!', 'pest');
+  else return;
+  piep(240, 0.16, 'sawtooth', 0.04, 160);
+}
+function pestOk(b) {
+  const naar = String(b.naar || '');
+  if (b.soort === 'schild') pestMeld('Je staat eerste. Je krijgt een schild: de volgende pesterij ketst af.', 'schild');
+  else if (b.soort === 'geblokt') pestMeld(naar + ' had een schild. Jammer!', 'pest');
+  else pestMeld('Je pest ' + naar + ': ' + (PEST_NAAM[b.soort] || 'gepest') + '!', 'pest');
+  hud();
+}
+function pestNiet(b) { if (b.reden === 'uit') pestMeld('Pesten staat uit in deze klassenrit.', ''); }
+// de kleuren van je snowboarder voor je poppetje op het bord van de klassenrit
+function uiterlijkNu() {
+  const it = (k) => W.spul(winkel.aan[k]) || {};
+  const jas = it('jas'), helm = it('helm'), bril = it('bril'), board = it('board');
+  return { jas: jas.u && jas.u.jas, accent: jas.u && jas.u.jasAccent, helm: helm.u && helm.u.helm, bril: bril.staal && bril.staal[0], board: board.staal && board.staal[0] };
+}
+
 // ---------------------------------------------------------------- de winkel (winkel.js)
 // Je ziet je snowboarder naast of boven de winkel. Tik op iets: hij draagt het meteen (voorbeeld).
 // Kopen of aanzetten met de knop eronder. Wat je niet koopt, gaat weer uit als je de winkel verlaat.
-const WK = { soort: 'jas', keuze: '', voorbeeld: null, hoek: 0, hoofd: 0 };
+const WK = { soort: 'jas', keuze: '', voorbeeld: null, hoek: 0, hoofd: 0, extra: 'para1', para: 0, terug: 'start' };
+const extraParaNu = () => WK.soort === 'extra' && (X.extraSpul(WK.extra) || {}).soort === 'para';
 function winkelOpen() {
   if (!SET || !rijder) return;
+  WK.terug = klas.bezig() ? 'klas' : 'start';
   staat = 'winkel'; losAlles();
   // vanaf het eindscherm: terug naar de top, zodat hij rechtop op de piste staat en niet in een boom ligt
   if (Math.abs(R.z + 10) > 1 || R.val > 0) ritNieuw();
   if (W.werkKennisBij(winkel, SET, setData(SET.id)).length) W.bewaar(winkel);
-  WK.voorbeeld = { ...winkel.aan }; WK.keuze = winkel.aan[WK.soort]; WK.hoek = 0; WK.hoofd = WK.soort === 'helm' || WK.soort === 'bril' ? 1 : 0;
+  WK.voorbeeld = { ...winkel.aan }; WK.keuze = WK.soort === 'extra' ? WK.extra : winkel.aan[WK.soort]; WK.hoek = 0; WK.hoofd = WK.soort === 'helm' || WK.soort === 'bril' ? 1 : 0;
+  parachute.toonWinkel(extraParaNu()); WK.para = extraParaNu() ? 1 : 0;
   winkelTeken();
   toon('schermWinkel'); $('wKop').focus();
 }
 function winkelDicht() {
-  rijder.zetKleuren(W.uitrusting(winkel.aan));
-  if (om) om.camera.clearViewOffset();
+  winkelWeg();
+  if (WK.terug === 'klas' && klas.bezig()) { klas.naWinkel(); return; }
   startScherm();
   $('bWinkel').focus();
+}
+// de winkel opruimen: je eigen spullen weer aan, de camera weer gewoon, de parachute weg
+function winkelWeg() {
+  rijder.zetKleuren(W.uitrusting(winkel.aan));
+  if (om) om.camera.clearViewOffset();
+  if (parachute) parachute.toonWinkel(false);
 }
 function staalStijl(el, s) {
   el.className = 'staal ' + s.soort + (s.u.helmMotief === 'vlam' ? ' vlam' : '') + (s.u.board === 'goud' ? ' goud' : '') + (s.u.bril === 'regenboog' ? ' regenboog' : '');
@@ -2188,7 +2385,9 @@ function winkelTeken() {
     if (aan) $('wLijst').setAttribute('aria-labelledby', t.id);
   });
   const lijst = $('wLijst'); lijst.textContent = '';
-  W.SPULLEN.filter((s) => s.soort === WK.soort).forEach((s) => {
+  lijst.classList.toggle('vier', WK.soort === 'extra');      // de 4 extra's: 4 naast elkaar, of 2 bij 2
+  if (WK.soort === 'extra') extraTeken(lijst);
+  else W.SPULLEN.filter((s) => s.soort === WK.soort).forEach((s) => {
     const b = document.createElement('button');
     b.type = 'button'; b.className = 'spul'; b.dataset.id = s.id;
     const heeft = winkel.gekocht.indexOf(s.id) >= 0, op = !heeft && !W.vrij(winkel, s);
@@ -2222,7 +2421,24 @@ function winkelTeken() {
   const nb = W.aantalBeheerst(winkel);
   $('wBeheerst').textContent = nb ? 'Je beheerst nu ' + nb + (nb === 1 ? ' hoofdstuk' : ' hoofdstukken') + ' (alle vakken samen).' : '';
 }
+// de extra's: een eigen rondje met een plaatje, de prijs en hoeveel je er al hebt
+function extraTeken(lijst) {
+  X.EXTRA.forEach((e) => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'spul extra'; b.dataset.id = e.id;
+    b.setAttribute('aria-pressed', e.id === WK.extra ? 'true' : 'false');
+    const ic = document.createElement('span'); ic.className = 'staal extra-icoon ' + e.soort; ic.setAttribute('aria-hidden', 'true');
+    const n = document.createElement('b'); n.textContent = e.naam;
+    const p = document.createElement('span'); p.className = 'spul-prijs';
+    const m = document.createElement('span'); m.className = 'munt-icoon'; m.setAttribute('aria-hidden', 'true');
+    p.appendChild(m); p.appendChild(document.createTextNode(e.prijs + ' munten'));
+    b.appendChild(ic); b.appendChild(n); b.appendChild(p);
+    b.addEventListener('click', () => { WK.extra = e.id; WK.keuze = e.id; parachute.toonWinkel(extraParaNu()); winkelTeken(); });
+    lijst.appendChild(b);
+  });
+}
 function winkelActie() {
+  if (WK.soort === 'extra') { extraActie(); return; }
   const s = W.spul(WK.keuze), knop = $('wActie'), tekst = $('wKeuze');
   if (!s) { knop.hidden = true; tekst.textContent = ''; return; }
   knop.hidden = false; knop.disabled = false;
@@ -2239,7 +2455,25 @@ function winkelActie() {
   } else if (winkel.munten >= s.prijs) { tekst.textContent = s.naam + ' kost ' + s.prijs + ' munten.'; knop.textContent = 'Koop voor ' + s.prijs + ' munten'; }
   else { tekst.textContent = s.naam + ' kost ' + s.prijs + ' munten. Je hebt er nog ' + (s.prijs - winkel.munten) + ' nodig.'; knop.textContent = 'Te weinig munten'; knop.disabled = true; }
 }
+function extraActie() {
+  const e = X.extraSpul(WK.extra), knop = $('wActie'), tekst = $('wKeuze');
+  if (!e) { knop.hidden = true; tekst.textContent = ''; return; }
+  knop.hidden = false; knop.disabled = false;
+  const heb = extra[e.soort];
+  tekst.textContent = e.naam + ': ' + e.uitleg + (heb ? ' Je hebt nu ' + X.aantalTekst(e.soort, heb) + '.' : '');
+  if (winkel.munten >= e.prijs) knop.textContent = 'Koop voor ' + e.prijs + ' munten';
+  else { knop.textContent = 'Te weinig munten'; knop.disabled = true; tekst.textContent += ' Je hebt er nog ' + (e.prijs - winkel.munten) + ' nodig.'; }
+}
 $('wActie').addEventListener('click', () => {
+  if (WK.soort === 'extra') {
+    const e = X.extraSpul(WK.extra); if (!e || winkel.munten < e.prijs) return;
+    winkel.munten -= e.prijs; W.bewaar(winkel);
+    X.koopExtra(extra, e); X.bewaarExtra(extra);
+    geluid.wakker(); piep(660, 0.1, 'sine', 0.06, 990); piep(990, 0.16, 'sine', 0.05, 1320);
+    winkelTeken();
+    $('wKeuze').textContent = 'Gekocht: ' + e.naam + '. Je hebt nu ' + X.aantalTekst(e.soort, extra[e.soort]) + '.';
+    return;
+  }
   const s = W.spul(WK.keuze); if (!s) return;
   const heeft = winkel.gekocht.indexOf(s.id) >= 0;
   if (!heeft) {
@@ -2258,7 +2492,7 @@ $('bWinkel').addEventListener('click', () => { geluid.wakker(); winkelOpen(); })
 $('bNaarWinkel').addEventListener('click', winkelOpen);
 $('bWinkelTerug').addEventListener('click', winkelDicht);
 document.querySelectorAll('.winkel-tabs [role="tab"]').forEach((t, i, alle) => {
-  t.addEventListener('click', () => { WK.soort = t.dataset.soort; WK.keuze = WK.voorbeeld[WK.soort]; winkelTeken(); });
+  t.addEventListener('click', () => { WK.soort = t.dataset.soort; WK.keuze = WK.soort === 'extra' ? WK.extra : WK.voorbeeld[WK.soort]; parachute.toonWinkel(extraParaNu()); winkelTeken(); });
   t.addEventListener('keydown', (e) => {
     if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
     e.preventDefault();
@@ -2280,13 +2514,17 @@ function cameraWinkel(dt) {
   const doel = WK.soort === 'helm' || WK.soort === 'bril' ? 1 : 0;
   WK.hoofd = minderBeweging ? doel : WK.hoofd + (doel - WK.hoofd) * Math.min(1, dt * 4);
   const f = WK.hoofd;
+  // de parachute (bij de extra's): hij hangt boven je snowboarder, dus dan moet er meer in beeld
+  const pDoel = parachute.winkel ? 1 : 0;
+  WK.para = minderBeweging ? pDoel : WK.para + (pDoel - WK.para) * Math.min(1, dt * 4);
+  const q = WK.para;
   // wat er in beeld moet: de hele snowboarder (2 m hoog, 1,7 m breed met board) of hoofd en bovenlijf (1 m)
-  const k = Math.min(vh * 0.78 / (2 - f), vw * 0.9 / (1.7 - f * 0.6));
-  const fov = 42, r = MathUtils.clamp(H / (2 * k * Math.tan(MathUtils.degToRad(fov / 2))), 1.1, 12);
+  const k = Math.min(vh * 0.78 / (2 - f + q * 3.4), vw * 0.9 / (1.7 - f * 0.6 + q * 3.4));
+  const fov = 42, r = MathUtils.clamp(H / (2 * k * Math.tan(MathUtils.degToRad(fov / 2))), 1.1, 12 + q * 14);
   if (!minderBeweging) WK.hoek += dt * 0.35;
   const a = 0.15 + f * 0.85 + (0.55 - f * 0.25) * Math.sin(WK.hoek);   // 0 = van opzij (borst), pi/2 = recht van voren
   rijder.groep.updateMatrixWorld();
-  _wk.set(0, 0.92, 0); rijder.groep.localToWorld(_wk);
+  _wk.set(0, 0.92 + q * 1.8, 0); rijder.groep.localToWorld(_wk);
   if (f > 0.001) { rijder.hoofd.getWorldPosition(_wh); _wk.lerp(_wh, f * 0.85); }
   _wp.set(Math.cos(a) * r, 0.1 * r, -Math.sin(a) * r).applyQuaternion(rijder.groep.quaternion).add(_wk);
   _wp.y = Math.max(_wp.y, grond(_wp.x, _wp.z) + 0.6);
@@ -2368,6 +2606,7 @@ $('bVerder').addEventListener('click', () => {
   staat = 'spel'; R.veilig = 1.2; laatste = 0; toon(''); $('spel').focus(); geluid.muziekOpen();
   if (VRG.soort === 'kerst') { krAf(); return; }
   VR.ronde = INST.rondeElke; hudOud = {};
+  pestMuntZet(VRG.goed, VRG.lijst.length);
   controleerOpdrachten();
 });
 
@@ -2404,8 +2643,14 @@ function startScherm() {
 }
 function start() {
   if (!SET) return;
+  if (staat === 'winkel') winkelWeg();      // de klassenrit begint terwijl je in de winkel staat
   geluid.wakker(); geluid.muziekStart(); geluid.ritStart();
   ritNieuw(); staat = 'spel'; hudOud = {}; laatste = 0; toon('');
+  // springveren uit de winkel: deze rit spring je hoger
+  if (extra.veren > 0) {
+    extra.veren--; X.bewaarExtra(extra); R.veren = true;
+    toonTrick('Springveren aan!', 'deze rit spring je hoger' + (extra.veren ? ' · nog ' + X.aantalTekst('veren', extra.veren) : ''));
+  }
   // een oude link met ?modus=lawine of ?modus=slalom: meteen die minigame (niet in de klassenrit)
   const direct = klas.bezig() ? '' : DIRECT;
   if (direct === 'lawine') lawineStart();
@@ -2417,6 +2662,7 @@ function start() {
 function einde(reden) {
   staat = 'eind'; losAlles(); geluid.muziekStop(); geluid.ritStop();
   lawineUit(); poortAf(); superGUit(); krUit(); tipLater = null;
+  paraDicht(); parachute.weg(); pestMunten.wis(); pestUit();
   R.dwars = 0;
   const sd = setData(SET.id), score = Math.round(spel.score), record = score > sd.best && score > 0;
   sd.ritten++; if (record) sd.best = score; bewaar();
@@ -2481,7 +2727,7 @@ function zetAdres(id) {
 function laadSet(id, adresZetten, klaar) {
   if (!/^[a-z0-9]+$/.test(id)) { if (klaar) klaar(false); else stofScherm(); return; }
   if (klaar && SET && SET.id === id) { HOOFDSTUK = ''; klaar(true); return; }
-  const s = document.createElement('script'); s.src = '../vragen/' + id + '.js?v=20261218c';
+  const s = document.createElement('script'); s.src = '../vragen/' + id + '.js?v=20261218d';
   s.onload = () => {
     if (!window.SNOW_SET || window.SNOW_SET.id !== id || !window.SNOW_SET.vragen.length) { s.onerror(); return; }
     SET = window.SNOW_SET; HOOFDSTUK = '';
@@ -2543,7 +2789,7 @@ document.addEventListener('visibilitychange', () => { if (document.hidden) { pau
 // ---------------------------------------------------------------- besturing
 const KNOPPEN = { kBoost: 'boost', kLinks: 'l', kRechts: 'r', kSpring: 'spring', kFlip: 'flip', kIndy: 'indy', kMethod: 'method', kNose: 'nose' };
 function druk(naam, aan) {
-  if (aan && naam === 'spring' && !toets.spring) springBuffer = 0.14;
+  if (aan && naam === 'spring' && !toets.spring && !luchtSprong()) springBuffer = 0.14;
   // een grabtoets nog eens indrukken in dezelfde sprong: de volgende grab van die toets (Indy, Mute, Japan ...)
   if (aan && !toets[naam] && GRAB_FAMILIE[naam] && staat === 'spel' && !R.grond && !R.rail) P.fam[naam] = (P.fam[naam] + 1) % GRAB_FAMILIE[naam].length;
   toets[naam] = aan;
@@ -2564,6 +2810,8 @@ Object.keys(KNOPPEN).forEach((id) => {
   el.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); druk(naam, true); } });
   el.addEventListener('keyup', (e) => { if (e.key === 'Enter') { e.preventDefault(); druk(naam, false); } });
 });
+// de parachute (extra uit de winkel)
+$('kPara').addEventListener('click', () => { if (!paraOpen()) $('spel').focus(); });
 // de knoppen bij een vraag van de lawine
 $('kGoed').addEventListener('click', () => lawineKies(true));
 $('kFout').addEventListener('click', () => lawineKies(false));
@@ -2582,6 +2830,7 @@ window.addEventListener('keydown', (e) => {
   if (staat === 'winkel' && e.key === 'Escape') { e.preventDefault(); winkelDicht(); return; }
   if (staat === 'pauze' && (e.key === 'p' || e.key === 'P' || e.key === 'Escape')) { e.preventDefault(); $('bDoor').click(); return; }
   if (staat === 'spel' && (e.key === 'p' || e.key === 'P' || e.key === 'Escape')) { pauze(); return; }
+  if (staat === 'spel' && (e.key === 'e' || e.key === 'E')) { e.preventDefault(); if (!e.repeat) paraOpen(); return; }
   if (staat !== 'spel' || !KAART[e.key] || e.repeat) { if (staat === 'spel' && KAART[e.key]) e.preventDefault(); return; }
   e.preventDefault(); druk(KAART[e.key], true);
 });
@@ -2618,6 +2867,7 @@ function veegTrick(r, id) {
     else springBuffer = 0.14;
     return;
   }
+  if (R.para && r !== 'neer' && r !== 'links' && r !== 'rechts') { tip('paraFlip', 'Met je parachute open kun je geen flip doen. Draaien en grabs kan wel!'); return; }
   // alleen een trick erbij als die nog voor de landing af kan: zo land je altijd recht
   const tijd = tijdTotLanden() - 0.1;
   if (r === 'op') { if (((R.autoPitch || 0) + TAU) / tijd > 17) return veegTeLaat(); R.autoPitch = (R.autoPitch || 0) + TAU; }
@@ -2734,13 +2984,23 @@ function geenWebGL() {
 function metVragen() { return klas.bezig() || !vragenUitAdres; }
 const klas = new KlasRit({
   $, sets: () => window.SNOW_SETS || [],
-  toon: (id) => { if (id === 'schermKlas') { if (staat === 'spel' || staat === 'vraag' || staat === 'pauze') return; if (staat === 'winkel') { rijder.zetKleuren(W.uitrusting(winkel.aan)); om.camera.clearViewOffset(); } staat = 'klas'; losAlles(); } toon(id); },
+  toon: (id) => {
+    if (id === 'schermKlas') {
+      if (staat === 'spel' || staat === 'vraag' || staat === 'pauze') return;
+      if (staat === 'winkel') winkelWeg();
+      staat = 'klas'; losAlles(); $('kMunten').textContent = winkel.munten;
+    }
+    toon(id);
+  },
+  toonEind: () => { if (staat === 'winkel') winkelWeg(); staat = 'eind'; toon('schermEind'); },
   laadSet: (id, klaar) => laadSet(id, false, klaar),
   start: () => { if (!SET) return; HOOFDSTUK = ''; start(); },
   stop: (reden) => { if (staat === 'spel' || staat === 'vraag' || staat === 'pauze') einde(reden); },
   staat: () => staat,
   ritStand: () => ({ punten: Math.round(spel.score || 0), goed: rij ? rij.goed : 0, gesteld: rij ? rij.gesteld : 0 }),
   naarStof: () => { if (SET) startScherm(); else stofScherm(); },
+  uiterlijk: uiterlijkNu, gepest, pestOk, pestNiet,
+  winkel: () => winkelOpen(),
 });
 
 async function begin() {
@@ -2785,5 +3045,6 @@ window.__poederrit = {
   tijdTotLanden, midden, grond, zetRijniveau, RN: () => RN, rijNiveau: () => rijNiveau, poortHulp, kaartToon, landen,
   effecten: () => effecten, pm, dieren: () => dieren, KR, krStart, krAf, krUit, kerstman: () => kerstman, hekStap,
   vraagNu: () => SET.vragen[VRG.lijst[VRG.i]],
+  extra: () => extra, paraOpen, luchtSprong, parachute: () => parachute, pestMunten: () => pestMunten, pestMuntZet, gepest, pestOk, uiterlijkNu,
 };
 begin();
