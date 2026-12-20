@@ -9,11 +9,11 @@
 import * as T from './motor.js?v=20261218a';
 import { EffectComposer, RenderPass, EffectPass, BloomEffect, VignetteEffect, ToneMappingEffect, ToneMappingMode,
   SMAAEffect, SMAAPreset, HueSaturationEffect, BrightnessContrastEffect, N8AOPostPass, easing, createNoise2D } from './motor.js?v=20261218a';
-import { BAAN, LENGTE, BUIG, buigPunt, Wereld, vlekTextuur, doek } from './wereld.js?v=20261218b';
-import { maakAuto, gooiAutoWeg, Studio } from './autos.js?v=20261218b';
-import { Dingen } from './dingen.js?v=20261218b';
-import { Fx } from './fx.js?v=20261218b';
-import { Tekst } from './tekst.js?v=20261218b';
+import { BAAN, LENGTE, BUIG, buigPunt, Wereld, vlekTextuur, doek } from './wereld.js?v=20261220a';
+import { maakAuto, gooiAutoWeg, Studio } from './autos.js?v=20261220a';
+import { Dingen } from './dingen.js?v=20261220a';
+import { Fx } from './fx.js?v=20261220a';
+import { Tekst } from './tekst.js?v=20261220a';
 
 const SLEUTEL = 'edu-racer-kwaliteit-v1';
 const NIVEAUS = {

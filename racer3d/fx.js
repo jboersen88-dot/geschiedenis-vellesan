@@ -4,7 +4,7 @@
 
 import * as T from './motor.js?v=20261218a';
 import { Q, CANNON } from './motor.js?v=20261218a';
-import { LENGTE, buigPunt, doek } from './wereld.js?v=20261218b';
+import { LENGTE, buigPunt, doek } from './wereld.js?v=20261220a';
 
 const rnd = (a, b) => a + Math.random() * (b - a);
 const BP = { x: 0, y: 0, hoek: 0 };

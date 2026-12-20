@@ -3,8 +3,10 @@
 // Alles volgt de toestand van de motor (racer.html). Afstanden in de motor zijn in rijstroken.
 
 import * as T from './motor.js?v=20261218a';
-import { BAAN, LENGTE, buigPunt, doek, vlekTextuur } from './wereld.js?v=20261218b';
-import { maakAuto } from './autos.js?v=20261218b';
+import { BAAN, LENGTE, buigPunt, doek, vlekTextuur } from './wereld.js?v=20261220a';
+import { maakAuto } from './autos.js?v=20261220a';
+
+const klemN = (x) => Math.max(0, Math.min(1, x || 0));
 
 const rnd = (a, b) => a + Math.random() * (b - a);
 const BP = { x: 0, y: 0, hoek: 0 };
@@ -53,7 +55,10 @@ export class Dingen {
 
   maakMaterialen() {
     const pionTex = doek(64, 128, (g, w, h) => { g.fillStyle = '#ff6a1a'; g.fillRect(0, 0, w, h); g.fillStyle = '#f7f7f2'; g.fillRect(0, h * 0.3, w, h * 0.16); g.fillRect(0, h * 0.58, w, h * 0.12); });
-    this.mPion = new T.MeshStandardMaterial({ map: pionTex, roughness: 0.55 });
+    // 's nachts gloeien de reflecterende banden en een beetje oranje (in het donker zie je de pion anders niet)
+    const pionGloed = doek(64, 128, (g, w, h) => { g.fillStyle = '#5a2200'; g.fillRect(0, 0, w, h); g.fillStyle = '#ffffff'; g.fillRect(0, h * 0.3, w, h * 0.16); g.fillRect(0, h * 0.58, w, h * 0.12); });
+    this.mPion = new T.MeshStandardMaterial({ map: pionTex, roughness: 0.55, emissive: 0xffffff, emissiveMap: pionGloed, emissiveIntensity: 0 });
+    this.mPionLamp = new T.MeshStandardMaterial({ color: 0xffb020, emissive: 0xffa21a, emissiveIntensity: 0, roughness: 0.4 });
     this.mZwart = new T.MeshStandardMaterial({ color: 0x24262b, roughness: 0.7 });
     this.mWit = new T.MeshStandardMaterial({ color: 0xf4f1ea, roughness: 0.6 });
     const vaatTex = doek(256, 128, (g, w, h) => {
@@ -83,8 +88,8 @@ export class Dingen {
       .concat([this.pionnen, this.vaatjes, this.mensen, this.zebras, this.schansen, this.poortRijen]);
     const nieuw = [];
     for (const p of pools) if (!p.vrij.length && !p.bij.size) { const v = p.maak(); p.vrij.push(v); nieuw.push(v); }
-    for (const v of nieuw) { v.groep.visible = true; v.groep.position.set(0, -60, 60); }
-    const klaar = () => { for (const v of nieuw) if (!this.inGebruik(v)) v.groep.visible = false; };
+    for (const v of nieuw) { v.groep.visible = true; v.groep.position.set(0, -60, 60); if (v.lampen) v.lampen.forEach((l) => { l.visible = true; }); }
+    const klaar = () => { for (const v of nieuw) { if (v.lampen) v.lampen.forEach((l) => { l.visible = false; }); if (!this.inGebruik(v)) v.groep.visible = false; } };
     // met KHR_parallel_shader_compile kan het op de achtergrond; anders in één keer, nu we nog in het menu zijn
     try {
       if (renderer.extensions.has('KHR_parallel_shader_compile')) renderer.compileAsync(this.scene, camera).then(klaar, klaar);
@@ -112,15 +117,16 @@ export class Dingen {
     return this.autos[model];
   }
   maakPion() {
-    const g = new T.Group(), kegels = [];
+    const g = new T.Group(), kegels = [], lampen = [];
     for (let i = 0; i < 2; i++) {
       const k = new T.Group();
       const c = new T.Mesh(new T.ConeGeometry(0.32, 0.95, 14, 1, true), this.mPion); c.position.y = 0.52; k.add(c);
       const v = new T.Mesh(new T.BoxGeometry(0.72, 0.07, 0.72), this.mZwart); v.position.y = 0.035; k.add(v);
+      const l = new T.Mesh(new T.SphereGeometry(0.085, 10, 8), this.mPionLamp); l.position.y = 1.03; l.visible = false; k.add(l); lampen.push(l);
       g.add(k); kegels.push(k);
     }
     this.scene.add(g);
-    return { groep: g, kegels, fysica: null };
+    return { groep: g, kegels, lampen, fysica: null };
   }
   maakVaatje() {
     const g = new T.Group();
@@ -246,6 +252,11 @@ export class Dingen {
     // auto's en pionnen
     for (const m in this.autos) this.autos[m].begin();
     this.pionnen.begin();
+    // pionnen in het donker: banden gloeien, knipperlampje erop
+    const pionNacht = klemN(nacht);
+    this.mPion.emissiveIntensity = pionNacht * 1.1;
+    this.mPionLamp.emissiveIntensity = pionNacht * (Math.sin(tijd * 6) > -0.2 ? 3.2 : 0.5);
+    const lampAan = pionNacht > 0.3;
     if (spel) for (const o of spel.obstakels) {
       const z = zOp(o.d); if (z < -230 || z > 40) continue;
       if (o.soort === 'auto') {
@@ -259,6 +270,7 @@ export class Dingen {
         const v = this.pionnen.pak(o);
         if (v.nieuw) { v.fysica = null; v.kegels[1].visible = !!o.twee; v.kegels.forEach((kg) => { kg.position.set(0, 0, 0); kg.rotation.set(0, 0, 0); }); }
         if (o.twee) { v.kegels[0].position.set(-0.42, 0, -0.85); v.kegels[1].position.set(0.42, 0, 0.85); } else v.kegels[0].position.set(0, 0, 0);
+        if (v.lampen[0].visible !== lampAan) { v.lampen[0].visible = lampAan; v.lampen[1].visible = lampAan; }
         if (o.geraakt && !v.fysica) v.fysica = this.fx.duw(v.groep, { soort: 'pion', richting: o.wegR || 1, d: o.d, x: this.laneX(o.baan), kegels: v.kegels });
         if (!v.fysica) plaats(v.groep, this.laneX(o.baan), 0, z);
       }
