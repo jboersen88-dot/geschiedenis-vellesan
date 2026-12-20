@@ -100,8 +100,9 @@ export const ZONES = [
   { id: 'kust', naam: 'De kust', top: '#2b3f90', horizon: '#ffa070', onder: '#e9b48d', zon: [0.18, 0.1, -1.0], zonKleur: '#ffb57c', zonSterkte: 2.3,
     zonSchijf: 0.03, hemiLucht: '#ffd0ae', hemiGrond: '#6e5c68', hemiSterkte: 0.82, nevel: '#f3ab82', nevelNa: 60, nevelVer: 195, grond: '#e3cb92',
     nacht: 0, band: 'duinen', bloei: 0.75 },
-  { id: 'nacht', naam: 'De stad bij nacht', top: '#060a22', horizon: '#2e2a63', onder: '#15142b', zon: [-0.35, 0.55, -0.75], zonKleur: '#a9bcff', zonSterkte: 0.55,
-    zonSchijf: 0.012, hemiLucht: '#3d4f96', hemiGrond: '#17172a', hemiSterkte: 0.5, nevel: '#1d1e42', nevelNa: 45, nevelVer: 175, grond: '#26392b',
+  // nacht, maar niet te donker: maanlicht en lucht iets lichter, nevel verder weg, zodat je pionnen en auto's goed ziet
+  { id: 'nacht', naam: 'De stad bij nacht', top: '#0b1236', horizon: '#3d3a80', onder: '#1f1e3c', zon: [-0.35, 0.55, -0.75], zonKleur: '#b9c8ff', zonSterkte: 1.0,
+    zonSchijf: 0.012, hemiLucht: '#5a6cc0', hemiGrond: '#2a2b48', hemiSterkte: 0.95, nevel: '#2a2c5e', nevelNa: 60, nevelVer: 195, grond: '#2f4a36',
     nacht: 1, band: 'skyline', bloei: 1.0 }
 ];
 

@@ -2,7 +2,7 @@
 // Een auto staat met de wielen op y = 0, de neus wijst naar -z (vooruit).
 
 import * as T from './motor.js?v=20261218a';
-import { doek, schaduwTextuur, vlekTextuur } from './wereld.js?v=20261218b';
+import { doek, schaduwTextuur, vlekTextuur } from './wereld.js?v=20261220a';
 
 // ---------------------------------------------------------------------------------------------
 // Maten per model. L lengte, B breedte, r wielstraal, wx afstand van de wielen tot het midden,

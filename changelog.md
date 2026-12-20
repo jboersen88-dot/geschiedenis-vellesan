@@ -1,3 +1,15 @@
+## 2026-12-20 · EduRacer 3D: de nacht minder donker, pionnen goed zichtbaar
+
+De docent: het level "in het donker, iets minder donker, want de pionnen zijn echt moeilijk zichtbaar". Dat is het vijfde gebied, De stad bij nacht (na 4 tankstops).
+
+- **Lichter**: maanlicht en hemellicht sterker (`zonSterkte` 0,55 → 1,0, `hemiSterkte` 0,5 → 0,95), lucht, nevel en gras iets lichter, nevel begint verder weg (45 → 60 m, eind 175 → 195 m). Het blijft nacht: sterren, verlichte ramen, lantaarns en koplampen.
+- **Pionnen**: 's nachts gloeien de witte reflecterende banden (en een beetje het oranje), met bloei eromheen. Bovenop staat een oranje knipperlampje (alleen in het donker). Overdag ziet een pion er hetzelfde uit als eerst.
+- Het lampje wordt in het menu meteen klaargezet (opwarmen), zodat het spel niet hapert bij de eerste pion in de nacht.
+- **Versies**: de modules in `racer3d/` onderling en de module in alle racers naar `?v=20261220a` (`motor.js` blijft `?v=20261218a`). Ingebouwde racers opnieuw gebouwd (boekje-2, economie j3h3, j4h5, j4h6, ingebed in j2h1 en j2h2).
+- **Getest** (Chromium met Playwright en swiftshader, racer.html op 820 px): nacht met pionnen dichtbij voor en na, geen fouten in de console. Voor: pionnen zwarte vlekken. Na: oranje met gloeiende banden en lampje.
+- **Niet getest**: op een echte iPad.
+- **Docent controleren**: of de nacht nu licht genoeg is, en of het knipperlampje niet te druk is.
+
 ## 2026-12-18 · Poederrit 3D na de les, ronde 4: winkel-extra's, poppetjes op het bord en pesten
 
 Ronde 4 van 4 na de feedback van de docent en de leerlingen ("een parachute ... die je eenmalig kan inzetten of ... 3 keer", "skins ... poppetje", munten "om hoger te kunnen springen. Of meer te kunnen springen", "iemand ... pesten. Dus saboteren").
