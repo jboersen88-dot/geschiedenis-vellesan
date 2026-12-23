@@ -1,3 +1,14 @@
+## 2026-12-23 · Missie Vellesan: kleuren strak in de lokalen
+
+De docent: de kleuren van HV en mavo promotie moeten precies in de vakjes zitten, "MP" moet "MAVO" zijn, en dans en de sportklas horen ook op de kaart.
+
+- De vloer van B08 tot B11, B26 en B27 is op het beeld nagemeten. De kleur vult nu precies de vloer, zonder witte rand. Het woord ligt recht in het lokaal mee.
+- "MAVO" in plaats van "MP", met het lokaalnummer eronder.
+- Nieuw op de kaart en in de legenda: Dansklas (aula) en Sportklas (hal 1).
+- **Keuze**: de docent zei "bij onderdeeltje 2" voor de sportklas. Dat is gelezen als bolletje 2 op de kaart, dus hal 1.
+- **Getest** (Chromium): de kaart op 375, 820 en 1280 px, begane grond en 1e etage. **Niet getest**: een echte iPad of telefoon.
+- **Docent controleren**: klopt hal 1 voor de sportklas?
+
 ## 2026-12-23 · Missie Vellesan: dansspel, 3D-achtervolging, camera-zaklamp en uitlegfilmpjes
 
 De docent speelde alle spellen en gaf per spel aan wat beter kon.

@@ -53,7 +53,7 @@ Een filmpje toevoegen bij een stop zonder film: zet `media/<id>.mp4` (staand, 48
 - `ondertitels: [[seconde, tekst], ...]`: ondertitels bij een film met de stem van de docent.
 - `na: "s16"`: in de route komt deze stop na `s16`, ook al staat hij achteraan in de lijst. Zo blijven oude links met een nummer kloppen.
 - Bij `lab`: `recept` (stoffen in de goede volgorde) en `kaarten: [[zin, afzender, klopt]]`. De kaarten hangen in het echt bij het lab: `qr/lab.pdf`, gemaakt met `tools/maak-labkaarten.js`.
-- Bij een etage: `zones: [{ naam, kort, kleur, vlakken: [[x, y, ...]] }]`: lokalen met een eigen kleur. De hoekpunten zijn beeldpunten van `img/plan-N.webp` (1400 x 682). De legenda onder de kaart komt vanzelf.
+- Bij een etage: `zones: [{ naam, kort, kleur, onder, zak, vlakken: [[x, y, ...]] }]`: lokalen met een eigen kleur. De hoekpunten zijn beeldpunten van `img/plan-N.webp` (1400 x 682) en volgen precies de vloer. De eerste twee punten zijn de bovenrand, het laatste punt hoort bij de linkerrand: zo ligt het woord `kort` recht op de vloer. `onder` (mag weg): een klein regeltje per vlak. `zak` (mag weg): het woord lager zetten, onder het bolletje. De legenda onder de kaart komt vanzelf.
 
 ## De zaak van de schoolbel
 

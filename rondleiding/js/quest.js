@@ -545,24 +545,42 @@
     onLeave(function () { naGame = null; });
   }
 
-  /* gekleurde lokalen op de plattegrond: etages[].zones = [{ naam, kort, kleur, vlakken: [[x,y,...] in beeldpunten van "plan" (1400x682)] }] */
+  /* gekleurde lokalen op de plattegrond: etages[].zones = [{ naam, kort, kleur, onder, zak, vlakken: [[x,y,...] in beeldpunten van "plan" (1400x682)] }] */
   function zoneSvg(e, plat) {
     var NS = "http://www.w3.org/2000/svg", svg = document.createElementNS(NS, "svg");
     svg.setAttribute("viewBox", plat ? "0 0 100 100" : "0 0 1400 682"); svg.setAttribute("preserveAspectRatio", "none"); svg.setAttribute("class", "m3-zones"); svg.setAttribute("aria-hidden", "true");
     var t = e.p3, det = t[0] * t[4] - t[1] * t[3];
     (e.zones || []).forEach(function (z) {
-      z.vlakken.forEach(function (v) {
-        var p = [], mx = 0, my = 0;
+      z.vlakken.forEach(function (v, vi) {
+        var p = [];
         for (var i = 0; i < v.length; i += 2) {
-          var X = v[i], Y = v[i + 1]; mx += X; my += Y;
+          var X = v[i], Y = v[i + 1];
           if (plat) { var a = X / 14 - t[2], b = Y / 6.82 - t[5]; X = (t[4] * a - t[1] * b) / det; Y = (t[0] * b - t[3] * a) / det; }
           p.push(X.toFixed(1) + "," + Y.toFixed(1));
         }
-        var g = document.createElementNS(NS, "polygon"); g.setAttribute("points", p.join(" ")); g.setAttribute("fill", z.kleur); if (plat) g.setAttribute("style", "stroke-width:.4"); svg.appendChild(g);
-        if (!plat) { var tx = document.createElementNS(NS, "text"); tx.setAttribute("x", mx / v.length * 2); tx.setAttribute("y", my / v.length * 2 + 12); tx.textContent = z.kort; svg.appendChild(tx); }
+        var g = document.createElementNS(NS, "polygon"); g.setAttribute("points", p.join(" ")); g.setAttribute("fill", z.kleur); svg.appendChild(g);
+        if (!plat) svg.appendChild(zoneTekst(NS, z.kort, (z.onder || [])[vi], v, z.zak || 0));
       });
     });
     return svg;
+  }
+  /* het woord ligt plat op de vloer: het volgt de bovenrand en de linkerrand van het lokaal */
+  function zoneTekst(NS, kort, onder, v, zak) {
+    var n = v.length, opp = 0, mx = 0, my = 0;
+    for (var i = 0; i < n; i += 2) {
+      var x1 = v[i], y1 = v[i + 1], x2 = v[(i + 2) % n], y2 = v[(i + 3) % n], k = x1 * y2 - x2 * y1;
+      opp += k; mx += (x1 + x2) * k; my += (y1 + y2) * k;
+    }
+    mx /= 3 * opp; my /= 3 * opp;
+    var bx = v[2] - v[0], by = v[3] - v[1], bl = Math.hypot(bx, by), lx = v[n - 2] - v[0], ly = v[n - 1] - v[1], ll = Math.hypot(lx, ly);
+    mx += lx / ll * zak; my += ly / ll * zak;
+    var g = document.createElementNS(NS, "g");
+    g.setAttribute("transform", "matrix(" + [bx / bl, by / bl, lx / ll, ly / ll, mx, my].map(function (c) { return c.toFixed(4); }).join(" ") + ")");
+    var maat = Math.min(44, bl * 0.8 / (kort.length * 0.7));
+    function regel(tekst, y, m) { var tx = document.createElementNS(NS, "text"); tx.setAttribute("y", y.toFixed(1)); tx.setAttribute("style", "font-size:" + m.toFixed(1) + "px"); tx.textContent = tekst; g.appendChild(tx); }
+    regel(kort, onder ? maat * 0.2 : maat * 0.36, maat);
+    if (onder) regel(onder, maat * 0.2 + 25, 20);
+    return g;
   }
   function zoneLegenda(naar) {
     var leg = el("div", { class: "zone-leg", role: "group", "aria-label": "Kleuren op de kaart" });

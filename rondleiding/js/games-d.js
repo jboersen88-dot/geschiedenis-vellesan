@@ -208,7 +208,7 @@
     [baan2, doos, knoppen, msg, start].forEach(function (n) { host.appendChild(n); });
     /* het mooie beeld komt uit de EduRacer. Lukt laden of 3D niet, dan blijft de tekening in 2D gewoon werken. */
     var drie = null, mz = null, vorig = 0;
-    import("./race3d.js?v=20261223b").then(function (m) { if (uit) return; drie = m.maakRace(cv, api.dier, kort); doos.appendChild(drie.cv); }).catch(function () { drie = null; });
+    import("./race3d.js?v=20261223c").then(function (m) { if (uit) return; drie = m.maakRace(cv, api.dier, kort); doos.appendChild(drie.cv); }).catch(function () { drie = null; });
     function beeld(dt) {
       if (drie) { var ok = false; try { ok = drie.teken({ weg: weg, snel: snel, mx: mx, dx: dx, ver: ver(), afst: afst, turbo: turbo, klap: klap, dingen: dingen, loopt: loopt && !uit, klaar: uit, echt: vorig }, dt); } catch (e) { console.warn(e); } if (ok) return; drie.weg(); drie = null; }
       teken();
