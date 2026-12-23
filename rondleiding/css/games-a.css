@@ -184,3 +184,47 @@
 .lab-wrap .lab-ing{min-height:44px;padding:6px 12px}
 .lab-wrap [hidden]{display:none}
 .is-mis .lab-flask{animation:ga-wob .5s 2}
+
+/* ---------- het speelveld vult het scherm ---------- */
+.game>.g-piano:not(.met-uitleg),.game>.g-schuif:not(.met-uitleg),.game>.g-skelet:not(.met-uitleg),.game>.g-lab:not(.met-uitleg),.game>.g-teken:not(.met-uitleg){display:flex;flex-direction:column}
+.g-piano>.ga-wrap,.g-schuif>.ga-wrap,.g-skelet>.ga-wrap,.g-lab>.ga-wrap,.g-teken>.ga-wrap{flex:1 1 auto;min-height:0;color:var(--ink)}
+.g-piano .ga-msg,.g-schuif .ga-msg,.g-skelet .ga-msg,.g-lab .ga-msg,.g-teken .ga-msg{color:var(--ink)}
+/* piano: hoge toetsen, op een telefoon 48 px breed */
+.g-piano .piano-body{flex:1 1 0;min-height:200px;max-height:460px;display:flex;flex-direction:column}
+.g-piano .piano-keys{flex:1 1 0;min-height:120px}
+.g-piano .piano-key,.g-piano .is-concert .piano-key{height:auto}
+.g-piano .piano-lane{flex:1.4 1 0;min-height:110px;height:auto}
+.piano-key.is-mis .piano-glow{opacity:1;background:linear-gradient(#ff9aa5,#fb7185)}
+@media (max-width:420px){ .g-piano .piano-body{padding:10px 2px 8px;border-radius:16px} .g-piano .piano-keys{gap:1px;padding:6px 1px 5px} .g-piano .piano-lane{margin:0 1px} }
+/* schuif: het bord wordt zo groot als past */
+.g-schuif .schuif-tafel{flex:1 1 0;min-height:250px;container-type:size;align-items:center}
+@supports (width:1cqw){ .g-schuif .schuif-board{flex:none;width:min(calc(100cqw - 12px - clamp(82px,24cqw,130px)),calc(100cqh*.5621),460px)} .g-schuif .schuif-zij{flex:0 0 clamp(82px,24cqw,130px);align-self:flex-start} }
+.g-schuif .schuif-nr{will-change:transform}
+/* skelet: het lichaam links, de botten ernaast */
+.g-skelet .skelet-stage{flex:1 1 0;min-height:300px;flex-wrap:nowrap;align-items:center;gap:10px;container-type:size}
+.g-skelet .skelet-fig{width:min(50%,230px,calc(44vh*.5882));padding:8px}
+@supports (width:1cqw){ .g-skelet .skelet-fig{width:min(50cqw,calc(100cqh*.5882),360px)} }
+.skelet-zone-raak{fill:transparent;stroke:none}
+@media (max-width:480px){ .g-skelet .skelet-lbl{font-size:14px} .g-skelet .skelet-piece{min-width:60px;padding:6px 4px} .g-skelet .skelet-tray{gap:6px} }
+.g-skelet .skelet-tray{flex:1 1 0;gap:8px;align-content:center}
+.skelet-piece svg{width:calc(var(--w)*.56px);height:calc(var(--h)*.56px)}
+.g-skelet .skelet-piece{min-width:64px;min-height:64px;padding:6px 8px}
+.skelet-zone.is-over .skelet-zone-box{fill:rgba(243,146,0,.4);stroke:#fff;stroke-width:3}
+.is-solved .skelet-fig svg{animation:ga-dans .5s ease-in-out 3;transform-origin:50% 100%}
+@keyframes ga-dans{25%{transform:rotate(-4deg)}75%{transform:rotate(4deg)}}
+@media (min-width:700px){ .skelet-piece svg{width:calc(var(--w)*.9px);height:calc(var(--h)*.9px)} .g-skelet .skelet-stage{gap:24px} .skelet-lbl{font-size:18px} }
+/* lab: de kolf krimpt mee, de knoppen blijven groot */
+.g-lab .lab-wrap{padding-top:0;gap:8px}
+.lab-doos{flex:1 1 0;min-height:96px;width:100%;display:grid;place-items:center;container-type:size}
+@supports (width:1cqw){ .lab-doos .lab-flask{width:min(60cqw,calc(100cqh*.7634),300px)} }
+.g-lab .lab-ing{min-height:48px;padding:6px 12px}
+.g-lab .lab-ings{gap:8px}
+.lab-rij li{width:48px;height:48px}
+.lab-rij li.goed{border-color:var(--good)}.lab-rij li.mis{border-color:var(--bad);opacity:.7}
+.g-lab .g-row{margin:0}
+/* teken: het vel vult het scherm */
+.g-teken .ga-wrap{gap:10px}
+.g-teken .teken-frame{flex:1 1 0;min-height:180px}
+.g-teken .teken-canvas{width:100%;height:100%}
+.g-teken .g-row{margin:0}
+@media (max-width:420px){ .teken-tools{gap:6px;padding:6px} }

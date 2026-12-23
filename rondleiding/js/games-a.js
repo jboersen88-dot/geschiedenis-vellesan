@@ -42,7 +42,7 @@
       return b;
     });
     var board = cfg.build(btns, wrap);
-    var seq = [], round = 0, pos = 0, mode = "idle", mistakes = 0, roundMistakes = 0, finished = false;
+    var seq = [], round = 0, pos = 0, mode = "idle", mistakes = 0, roundMistakes = 0, finished = false, punten = 0;
 
     wrap.appendChild(dots);
     wrap.appendChild(board);
@@ -110,13 +110,14 @@
             return;
           }
           msg.textContent = round === cfg.lengths.length - 1 ? "Goed zo! De laatste is het lastigst." : "Goed zo! De volgende is iets langer.";
+          var p = Math.max(10, 50 - roundMistakes * 10); punten += p; api.plus(dots, "+" + p); api.plof(dotEls[round - 1]);
           T.set(function () { api.sfx("good"); }, 250);
           T.set(startRound, 1400);
         } else showHint();
       } else {
         mistakes++; roundMistakes++;
         setMode("wait");
-        api.sfx("bad");
+        api.sfx("bad"); btns[i].classList.add("is-mis"); T.set(function () { btns[i].classList.remove("is-mis"); }, 500);
         wrap.classList.add("is-wrong");
         T.set(function () { wrap.classList.remove("is-wrong"); }, 500);
         msg.textContent = "Oeps, dat was niet goed. Luister nog een keer.";
@@ -129,7 +130,7 @@
       T.set(function () { api.sfx("good"); }, 250);
       stopFinale = cfg.finale({
         wrap: wrap, board: board, btns: btns, msg: msg, T: T, light: light,
-        klaar: function (extra) { mistakes += extra; finaleDot.className = "ga-dot is-ster is-done"; win(); }
+        klaar: function (extra, bonus) { mistakes += extra; punten += bonus || 0; finaleDot.className = "ga-dot is-ster is-done"; win(); }
       });
     }
     function win() {
@@ -137,7 +138,8 @@
       finished = true; setMode("done");
       msg.textContent = cfg.slot || "Gelukt! Wat een goed geheugen!";
       api.sfx("win"); api.burst(board);
-      T.set(function () { api.done(starsFor(mistakes, cfg.finale ? 2 : 0, cfg.finale ? 6 : 2)); }, 500);
+      if (!cfg.finale) punten += Math.max(10, 50 - roundMistakes * 10);
+      T.set(function () { api.done(starsFor(mistakes, cfg.finale ? 2 : 0, cfg.finale ? 6 : 2), { score: punten }); }, 500);
     }
     again.addEventListener("click", function () { if (mode === "input") { T.clear(); playSeq(); } });
     T.set(startRound, 400);
@@ -150,7 +152,7 @@
   var VADER_JACOB = [[0, 0], [1, 1], [2, 2], [0, 3], [0, 4], [1, 5], [2, 6], [0, 7], [2, 8], [3, 9], [4, 10], [2, 12], [3, 13], [4, 14]]; // [toets, tel]
   function concert(api, f) {
     var lane = api.el("div", { "class": "piano-lane", "aria-hidden": "true" });
-    var btns = f.btns, raf = 0, poging = 0, stil = api.reduced, noten = [], klaar = false, t0 = 0, tel = 0, pos = 0;
+    var btns = f.btns, raf = 0, poging = 0, stil = api.reduced, noten = [], klaar = false, t0 = 0, tel = 0, pos = 0, rij = 0;
     var start = api.el("button", { type: "button", "class": "btn piano-start", text: "Start het concert" });
     f.board.insertBefore(lane, f.board.querySelector(".piano-keys"));
     f.board.classList.add("is-concert");
@@ -162,7 +164,7 @@
     btns.forEach(function (b, i) { b.addEventListener("click", function () { tik(i); }); });
     function hint() { btns.forEach(function (b, i) { b.classList.toggle("is-hint", stil && !klaar && pos < VADER_JACOB.length && VADER_JACOB[pos][0] === i); }); }
     function begin() {
-      poging++; klaar = false; pos = 0; lane.textContent = "";
+      poging++; klaar = false; pos = 0; rij = 0; lane.textContent = "";
       if (stil) { hint(); return; }
       tel = poging > 1 ? 780 : 620; // tweede keer rustiger
       noten = VADER_JACOB.map(function (n) {
@@ -179,7 +181,7 @@
       var t = nu - t0, h = lane.clientHeight - 18, over = 0;
       noten.forEach(function (n) {
         if (n.s) return;
-        if (t > n.t + 330) { n.s = -1; n.e.classList.add("is-mis"); return; }
+        if (t > n.t + 330) { n.s = -1; rij = 0; n.e.classList.add("is-mis"); return; }
         over++;
         n.e.style.transform = "translate(-50%,-50%) translateY(" + (h * (1 - (n.t - t) / 2000)).toFixed(1) + "px)";
       });
@@ -190,17 +192,18 @@
       f.light(i, 240);
       api.sfx("note:" + [0, 2, 4, 5, 7, 9, 11][i]);
       if (stil) {
-        if (VADER_JACOB[pos][0] === i) { pos++; hint(); if (pos >= VADER_JACOB.length) { klaar = true; f.T.set(function () { f.klaar(0); }, 500); } }
+        if (VADER_JACOB[pos][0] === i) { pos++; hint(); if (pos >= VADER_JACOB.length) { klaar = true; f.T.set(function () { f.klaar(0, VADER_JACOB.length * 10); }, 500); } }
         return;
       }
       var t = performance.now() - t0, beste = null;
       noten.forEach(function (n) { if (!n.s && n.k === i && Math.abs(n.t - t) < 330 && (!beste || n.t < beste.t)) beste = n; });
-      if (beste) { beste.s = 1; beste.e.classList.add("is-raak"); }
+      if (beste) { beste.s = 1; rij++; beste.e.classList.add("is-raak"); if (rij >= 3) api.plus(btns[i], rij + " op rij!", "reeks"); }
+      else rij = 0;
     }
     function einde() {
       var raak = noten.filter(function (n) { return n.s === 1; }).length;
       klaar = true;
-      if (raak >= 8 || poging > 2) { f.klaar(Math.min(4, Math.floor((noten.length - raak) / 2))); return; }
+      if (raak >= 8 || poging > 2) { f.klaar(Math.min(4, Math.floor((noten.length - raak) / 2)), raak * 10); return; }
       f.msg.textContent = "Je had " + raak + " van de " + noten.length + " noten. Probeer het nog eens, nu iets langzamer.";
       start.textContent = "Nog een keer"; rij.hidden = false; start.focus();
     }
@@ -337,25 +340,28 @@
         })();
       }
       function zet(slot) {
-        move(slot); paint();
+        var tt = grid[slot]; move(slot); paint();
         moves++; counter.textContent = "Zetten: " + moves;
-        api.sfx("tap");
+        if (tt === gapSlot0(tt)) { api.sfx("note:" + (4 + goedN() % 8)); api.plof(tiles[tt].firstChild); } else api.sfx("tap");   // een stukje valt op zijn plek
         if (moves >= 40) solveBtn.hidden = false;
         if (isSolved()) finish(hulp > 5 || moves > 80 ? (hulp > 12 ? 1 : 2) : 3);
+        else if (bezig) msg.textContent = goedN() + " van de " + LAST + " stukjes liggen goed.";
       }
+      function gapSlot0(tt) { return grid.indexOf(tt); }
+      function goedN() { return grid.filter(function (x, i) { return x === i && x !== LAST; }).length; }
       function tap(tt) {
         if (!bezig || tt === LAST) return;
         var slot = grid.indexOf(tt);
-        if (neighbours(slot).indexOf(gapSlot) < 0) { api.sfx("tick"); return; }
+        if (neighbours(slot).indexOf(gapSlot) < 0) { api.sfx("tick"); api.schud(tiles[tt].firstChild, 3); msg.textContent = "Dat stukje zit vast. Kies er een naast het lege vak."; return; }
         zet(slot);
       }
-      function finish(stars) {
+      function finish(stars, opgelost) {
         bezig = false; solveBtn.hidden = true; helpBtn.hidden = true;
         wrap.classList.add("is-solved");
         msg.textContent = "Gelukt! De foto klopt weer.";
         tiles[LAST].classList.remove("is-gap");
         api.sfx("win"); api.burst(board);
-        T.set(function () { api.done(stars); }, 500);
+        T.set(function () { api.done(stars, { score: opgelost ? 10 : Math.max(10, 300 - moves * 2 - hulp * 15) }); }, 900);
       }
       startBtn.addEventListener("click", schud);
       helpBtn.addEventListener("click", function () {
@@ -370,7 +376,7 @@
         tiles.forEach(function (el, i) { el.style.transitionDelay = api.reduced ? "0s" : (i * 0.05) + "s"; });
         for (var i = 0; i <= LAST; i++) grid[i] = i;
         gapSlot = LAST; paint();
-        T.set(function () { finish(1); }, api.reduced ? 50 : 900);
+        T.set(function () { finish(1, true); }, api.reduced ? 50 : 900);
       });
 
       wrap.appendChild(api.el("div", { "class": "schuif-tafel" }, board,
@@ -534,6 +540,7 @@
         var b = SK[k].box, pad = 2;
         zoneHtml += '<g class="skelet-zone" data-k="' + k + '" role="button" tabindex="0" aria-label="Lege plek voor ' + SK[k].naam.toLowerCase() + '">' +
           '<rect class="skelet-zone-box" x="' + (b[0] - pad) + '" y="' + (b[1] - pad) + '" width="' + (b[2] + pad * 2) + '" height="' + (b[3] + pad * 2) + '" rx="12"/>' +
+          (SK[k].kind === "arm" ? '<rect class="skelet-zone-raak" x="' + (k === "armL" ? 0 : b[0] - pad) + '" y="' + (b[1] - pad) + '" width="' + (b[2] + pad + 14) + '" height="' + (b[3] + pad * 2) + '"/>' : "") +
           '<g class="skelet-zone-art"></g></g>';
       });
       svgWrap.innerHTML = '<svg viewBox="0 0 200 340" aria-hidden="false" role="img" aria-label="Omtrek van een skelet met lege plekken">' +
@@ -546,13 +553,14 @@
       var pieces = api.shuffle(order).map(function (k) {
         var d = SK[k], b = d.box, pad = 6;
         var p = api.el("div", { "class": "skelet-piece", role: "button", tabindex: "0", "aria-pressed": "false", "aria-label": d.naam }) ;
-        p.innerHTML = '<svg viewBox="' + (b[0] - pad) + ' ' + (b[1] - pad) + ' ' + (b[2] + pad * 2) + ' ' + (b[3] + pad * 2) + '" width="' + Math.round((b[2] + pad * 2) * 0.62) + '" height="' + Math.round((b[3] + pad * 2) * 0.62) + '" aria-hidden="true">' + d.art + '</svg>' +
+        p.innerHTML = '<svg viewBox="' + (b[0] - pad) + ' ' + (b[1] - pad) + ' ' + (b[2] + pad * 2) + ' ' + (b[3] + pad * 2) + '" style="--w:' + (b[2] + pad * 2) + ';--h:' + (b[3] + pad * 2) + '" aria-hidden="true">' + d.art + '</svg>' +
           '<span class="skelet-lbl">' + d.naam + '</span>';
         p._k = k; p._placed = false;
         tray.appendChild(p);
         return p;
       });
-      var selected = null, mistakes = 0, placedN = 0, finished = false, drag = null;
+      var selected = null, mistakes = 0, placedN = 0, finished = false, drag = null, R = api.reeks(), punten = 0, boven = null;
+      function wijs(k) { if (k === boven) return; if (boven) zones[boven].el.classList.remove("is-over"); boven = k; if (k) zones[k].el.classList.add("is-over"); }
 
       function select(p) {
         if (selected) { selected.classList.remove("is-sel"); selected.setAttribute("aria-pressed", "false"); }
@@ -579,13 +587,13 @@
           T.set(function () { p.style.display = "none"; }, 300);
           if (selected === p) selected = null;
           showHint(null);
-          api.sfx("good");
+          var rk = R.goed(), pt = 50 + Math.min(rk - 1, 5) * 10; punten += pt; api.plus(z.el, (rk >= 3 ? rk + " op rij! " : "") + "+" + pt, rk >= 3 ? "reeks" : ""); api.plof(svgWrap);
           msg.textContent = placedN + " van de " + order.length + " botten staan goed.";
           if (placedN === order.length) win();
           return true;
         }
         mistakes++;
-        api.sfx("bad");
+        R.fout(); punten = Math.max(0, punten - 10);
         z.el.classList.add("is-wrong");
         T.set(function () { z.el.classList.remove("is-wrong"); }, 500);
         msg.textContent = "Dat bot hoort ergens anders.";
@@ -597,7 +605,7 @@
         wrap.classList.add("is-solved");
         msg.textContent = "Gelukt! Het skelet is weer heel.";
         api.sfx("win"); api.burst(svgWrap);
-        T.set(function () { api.done(mistakes <= 1 ? 3 : mistakes <= 4 ? 2 : 1); }, 500);
+        T.set(function () { api.done(mistakes <= 1 ? 3 : mistakes <= 4 ? 2 : 1, { score: punten }); }, 1100);
       }
       function zoneAt(x, y) {
         var best = null, bd = 1e9;
@@ -623,14 +631,14 @@
           if (!drag || drag.p !== p || e.pointerId !== drag.id) return;
           var dx = e.clientX - drag.x0, dy = e.clientY - drag.y0;
           if (!drag.moved && Math.hypot(dx, dy) > 8) { drag.moved = true; p.classList.add("is-drag"); showHint(p); }
-          if (drag.moved) p.style.transform = "translate(" + dx + "px," + dy + "px) scale(1.12)";
+          if (drag.moved) { p.style.transform = "translate(" + dx + "px," + dy + "px) scale(1.12)"; wijs(zoneAt(e.clientX, e.clientY)); }
         });
         function end(e, cancel) {
           if (!drag || drag.p !== p || e.pointerId !== drag.id) return;
           var d = drag; drag = null;
           try { p.releasePointerCapture(e.pointerId); } catch (x) {}
-          p.classList.remove("is-drag");
-          if (!d.moved) { if (!cancel) select(selected === p ? null : p); return; }
+          p.classList.remove("is-drag"); wijs(null);
+          if (!d.moved) { if (!cancel) { api.sfx("tap"); select(selected === p ? null : p); } return; }
           var zk = cancel ? null : zoneAt(e.clientX, e.clientY);
           if (zk && attempt(p, zk)) { p.style.transform = ""; return; }
           p.classList.add("is-back"); p.style.transform = "";
@@ -722,7 +730,8 @@
       function mislukt(goed) {
         phase = "mis"; pogingen++; shakeBtn.disabled = true; wrap.classList.add("is-mis");
         mixRect.setAttribute("fill", "#6b7a3a"); mixRect.style.opacity = "0.95";
-        api.sfx("bad");
+        api.sfx("bad"); api.schud(rij, 6);
+        vakjes.forEach(function (v, k) { v.classList.add(added[k].id === RECEPT[k] ? "goed" : "mis"); });
         msg.textContent = "Pfff... een vieze prut! " + (goed === 0 ? "Geen enkele stof staat" : goed === 1 ? "1 stof staat" : goed + " stoffen staan") + " op de goede plek. Welke kaart klopte niet?";
         T.set(function () { leegKolf(); if (pogingen >= 2) tip.hidden = false; }, api.reduced ? 4500 : 3600);
       }
@@ -740,7 +749,7 @@
         if (phase !== "add" || b.disabled) return;
         b.disabled = true; b.classList.add("is-used");
         if (!motionAsked) { motionAsked = true; stopMotion = api.motion(function (d) { if (d && d.shake) shake(8); }); }
-        api.sfx("pop");
+        api.sfx("note:" + level * 2);   // elke stof klinkt een stapje hoger: het wordt spannend
         // druppel
         var drop = api.el("span", { "class": "lab-drop" });
         drop.style.background = g.col;
@@ -756,7 +765,7 @@
         layer.style.transform = "translateY(" + from + "px)"; layer.style.opacity = "0";
         liquid.appendChild(layer);
         T.set(function () { layer.style.transform = "translateY(" + to + "px)"; layer.style.opacity = "0.92"; }, api.reduced ? 0 : 450);
-        vakjes[level].textContent = g.ico; vakjes[level].className = "vol"; vakjes[level].setAttribute("aria-label", g.naam);
+        vakjes[level].textContent = g.ico; vakjes[level].className = "vol"; vakjes[level].setAttribute("aria-label", g.naam); api.plof(vakjes[level]);
         level++; added.push(g); leeg.disabled = false;
         msg.textContent = g.naam + " zit in de kolf!";
         if (added.length === RECEPT.length) {
@@ -805,7 +814,7 @@
         meter.setAttribute("aria-valuenow", String(Math.round(fizz)));
         flask.classList.remove("is-wobble"); void flask.offsetWidth; flask.classList.add("is-wobble");
         bubble(); bubble();
-        api.sfx("pop");
+        api.sfx(fizz >= 100 ? "pop" : "note:" + Math.min(11, Math.floor(fizz / 9)));   // hoe voller de meter, hoe hoger
         if (fizz < 100) return;
         var goed = added.filter(function (g, k) { return g.id === RECEPT[k]; }).length;
         if (goed === RECEPT.length) win(); else mislukt(goed);
@@ -818,7 +827,7 @@
         msg.textContent = "BOEM! Alles in de goede volgorde. Wat een grote bruisbal!";
         shakeBtn.disabled = true;
         api.sfx("fizz"); api.burst(flask);
-        T.set(function () { api.burst(flask); api.done(pogingen === 0 ? 3 : pogingen < 3 && !tips ? 2 : 1); }, 700);
+        T.set(function () { api.burst(flask); api.done(pogingen === 0 ? 3 : pogingen < 3 && !tips ? 2 : 1, { score: Math.max(20, 300 - pogingen * 60 - tips * 30) }); }, 900);
       }
       shakeBtn.addEventListener("click", function () { shake(4.5); });
 
@@ -826,7 +835,7 @@
       for (var f = 0; f < 6; f++) { var fe = api.el("span", { "class": "lab-foam-b" }); fe.style.setProperty("--i", String(f)); foam.appendChild(fe); }
       flask.appendChild(foam);
 
-      wrap.appendChild(flask); wrap.appendChild(rij); wrap.appendChild(ingRow); wrap.appendChild(meterBox); wrap.appendChild(msg); wrap.appendChild(knoppen);
+      wrap.appendChild(api.el("div", { "class": "lab-doos" }, flask)); wrap.appendChild(rij); wrap.appendChild(ingRow); wrap.appendChild(meterBox); wrap.appendChild(msg); wrap.appendChild(knoppen);
       host.appendChild(wrap);
       return function () { T.kill(); if (typeof stopMotion === "function") try { stopMotion(); } catch (e) {} };
     }
@@ -849,15 +858,15 @@
       var swatches = COLORS.map(function (c) {
         var b = api.el("button", { type: "button", "class": "teken-sw", "aria-label": c[1], "aria-pressed": "false" });
         b.style.setProperty("--c", c[0]);
-        b.addEventListener("click", function () { color = c[0]; erase = false; sync(); api.sfx("tap"); });
+        b.addEventListener("click", function () { color = c[0]; erase = false; sync(); api.sfx("tap"); api.plof(b); });
         b._c = c[0]; toolbar.appendChild(b); return b;
       });
       var sSmall = api.el("button", { type: "button", "class": "teken-size", "aria-label": "Dun penseel", "aria-pressed": "true" }, api.el("span", { "class": "teken-dot s" }));
       var sBig = api.el("button", { type: "button", "class": "teken-size", "aria-label": "Dik penseel", "aria-pressed": "false" }, api.el("span", { "class": "teken-dot b" }));
       var eraser = api.el("button", { type: "button", "class": "teken-size teken-eraser", "aria-label": "Gum", "aria-pressed": "false", text: "🧽" });
-      sSmall.addEventListener("click", function () { size = 5; erase = false; sync(); });
-      sBig.addEventListener("click", function () { size = 16; erase = false; sync(); });
-      eraser.addEventListener("click", function () { erase = !erase; sync(); });
+      sSmall.addEventListener("click", function () { size = 5; erase = false; sync(); api.sfx("tap"); });
+      sBig.addEventListener("click", function () { size = 16; erase = false; sync(); api.sfx("tap"); });
+      eraser.addEventListener("click", function () { erase = !erase; sync(); api.sfx("tap"); });
       toolbar.appendChild(sSmall); toolbar.appendChild(sBig); toolbar.appendChild(eraser);
       function sync() {
         swatches.forEach(function (b) { var on = !erase && b._c === color; b.classList.toggle("is-on", on); b.setAttribute("aria-pressed", on ? "true" : "false"); });
@@ -896,12 +905,11 @@
         strokes.forEach(drawStroke);
       }
       function resize() {
-        var w = frame.clientWidth;
-        if (!w || (w === cssW)) return;
+        var w = frame.clientWidth, h = frame.clientHeight;   // het vel vult de ruimte die er is
+        if (!w || !h || (w === cssW && h === cssH)) return;
         dpr = Math.min(window.devicePixelRatio || 1, 3);
-        cssW = w; cssH = Math.round(w * 0.78);
+        cssW = w; cssH = h;
         canvas.width = Math.round(cssW * dpr); canvas.height = Math.round(cssH * dpr);
-        canvas.style.height = cssH + "px";
         redraw();
       }
       function pt(e) { var r = canvas.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; }
@@ -930,7 +938,7 @@
       });
       function up(e) {
         if (!cur || e.pointerId !== cur.id) return;
-        if (!cur.erase) { drawn++; if (drawn >= 3 && !finished) { okBtn.disabled = false; msg.textContent = "Mooi bezig! Tik op Klaar als je klaar bent."; } }
+        if (!cur.erase) { drawn++; if (drawn === 3 && !finished) { okBtn.disabled = false; api.plof(okBtn); api.sfx("pop"); msg.textContent = "Mooi bezig! Tik op Klaar als je klaar bent."; } else if (drawn < 3) msg.textContent = "Ga door! Teken nog " + (3 - drawn) + (3 - drawn === 1 ? " lijn." : " lijnen."); }
         redraw();
         cur = null;
       }

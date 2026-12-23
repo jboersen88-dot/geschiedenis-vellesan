@@ -96,8 +96,11 @@ export function maakRace(cv2, dier, rustig) {
     cam.position.set(x * 0.62 + (Math.random() - 0.5) * sch + (rust ? 2.6 : 0), 4.3 + (Math.random() - 0.5) * sch - (rust ? 1.4 : 0), 9.4 - (rust ? 1.2 : 0)); buigPunt(-24, B); cam.lookAt(x * 0.5 + B.x * 0.7, 1.3, -14); if (!rustig) cam.rotateZ(klem(-vx * 0.004, -0.05, 0.05));
     bloei.intensity = 0.45 + wereld.palet.bloei * 0.5; scene.environmentIntensity = 0.95 - nacht * 0.55;
     comp.render(dt);
-    /* te traag? Eerst minder scherp, dan terug naar 2D */
-    if (s.loopt && dt > 0) { n++; som += s.echt; if (n >= 45) { const g = som / n; n = 0; som = 0; if (g > 0.034 && pr > 0.7) { pr = Math.max(0.7, pr * 0.75); W = 0; } else if (g > 0.07 && ++traagst > 1) return false; } }
+    /* te traag? Eerst minder scherp (bij heel traag meteen het minst scherp). Is het dan nog onder de 15 beelden per seconde, of twee rondes onder de 20, dan terug naar 2D.
+       Een losse hapering telt niet mee: elke meting is hooguit een kwart seconde en twee trage rondes moeten op elkaar volgen. */
+    if (s.loopt && dt > 0) { n++; som += Math.min(s.echt, 0.25); if (n >= 30) { const g = som / n; n = 0; som = 0;
+      if (g > 0.034 && pr > 0.7) { pr = g > 0.06 ? 0.7 : Math.max(0.7, pr * 0.75); W = 0; traagst = 0; }
+      else if (g > 0.065 || (g > 0.05 && ++traagst > 1)) return false; else if (g <= 0.05) traagst = 0; } }
     return true;
   }
   return { cv, teken, weg() { BUIG.uBuig.value.x = 0; try { comp.dispose(); pmrem.dispose(); if (rt) rt.dispose(); r.dispose(); r.forceContextLoss(); } catch (e) { /* al weg */ } cv.remove(); } };

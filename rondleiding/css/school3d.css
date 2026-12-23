@@ -1,1 +1,30 @@
 /* De bel boven de school: opening en slot in 3D */
+/* De laag van de twee 3D-films (js/school3d.js). Alleen opacity en transform bewegen. */
+.s3d{position:fixed;inset:0;z-index:400;overflow:hidden;background:#050a1c;color:#fff;opacity:1;transition:opacity .55s ease;
+  -webkit-user-select:none;user-select:none;touch-action:none;-webkit-tap-highlight-color:transparent;contain:layout paint}
+.s3d.s3d-in{position:absolute;z-index:5}
+.s3d.s3d-weg{opacity:0}
+.s3d.s3d-uit{pointer-events:none}
+.s3d-cv{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity .7s ease}
+.s3d-aan .s3d-cv{opacity:1}
+/* donkere rand en een donkere voet, zodat de witte tekst altijd leesbaar is */
+.s3d-rand{position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(to top,rgba(3,6,20,.86) 0,rgba(3,6,20,.5) 16%,rgba(3,6,20,0) 38%),radial-gradient(120% 90% at 50% 45%,rgba(3,6,20,0) 55%,rgba(3,6,20,.5) 100%)}
+.s3d-tekst{position:absolute;left:0;right:0;bottom:max(8.5%,calc(env(safe-area-inset-bottom) + 34px));margin:0;padding:0 22px;text-align:center;
+  font-family:var(--f-head,"Fraunces",Georgia,"Times New Roman",serif);font-weight:800;font-size:clamp(1.75rem,7.4vw,3.5rem);line-height:1.12;letter-spacing:-.01em;
+  text-wrap:balance;text-shadow:0 2px 0 rgba(0,0,0,.4),0 6px 26px rgba(0,0,0,.75);opacity:0;transform:translateY(16px);
+  transition:opacity .3s ease,transform .3s ease}
+.s3d-tekst.in{opacity:1;transform:none;transition:opacity .45s ease,transform .6s cubic-bezier(.2,.8,.2,1)}
+.s3d-tekst.stil{transition:none}
+.s3d-skip{position:absolute;top:max(14px,env(safe-area-inset-top));right:max(14px,env(safe-area-inset-right));display:inline-flex;align-items:center;gap:6px;
+  min-height:48px;min-width:48px;padding:0 14px 0 18px;border-radius:999px;border:1.5px solid rgba(255,255,255,.42);background:rgba(8,14,36,.72);color:#fff;cursor:pointer;
+  font-family:var(--f-body,"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif);font-weight:700;font-size:1rem;line-height:1;
+  transition:transform .15s ease,opacity .15s ease}
+.s3d-skip:active{transform:scale(.96)}
+.s3d-skip:focus-visible{outline:3px solid #ffd23f;outline-offset:3px}
+@media (hover:hover){.s3d-skip:hover{background:rgba(22,34,72,.9)}}
+/* zolang het beeld laadt: een zacht kloppend lichtje */
+.s3d-wacht{position:absolute;left:50%;top:44%;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;background:#ffc35a;opacity:.2;animation:s3d-klop 1.1s ease-in-out infinite alternate}
+.s3d-aan .s3d-wacht{display:none}
+@keyframes s3d-klop{from{opacity:.15;transform:scale(.8)}to{opacity:.8;transform:scale(1.25)}}
+@media (prefers-reduced-motion:reduce){.s3d,.s3d-cv,.s3d-tekst,.s3d-skip{transition:none}.s3d-wacht{animation:none}}

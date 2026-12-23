@@ -50,7 +50,7 @@
     render: function (host, o, api) {
       setup(host, api, "scherm");
       var T = tracker(), E = api.el;
-      var rs = o.rondes || [], n = -1, strafpunten = 0, klok = 0, bezig = false;
+      var rs = o.rondes || [], n = -1, strafpunten = 0, klok = 0, bezig = false, R = api.reeks(), punten = 0, over = 1, tik = 9;
       var list = E("div", { class: "scherm-list", role: "table", "aria-label": "Roosterscherm" });
       var screen = E("div", { class: "scherm-tv" },
         E("div", { class: "scherm-head" }, E("div", { class: "scherm-title" }, E("span", { class: "scherm-dot" }), E("span", { text: "Rooster van vandaag" }))), list);
@@ -72,7 +72,7 @@
             E("span", { class: "scherm-st", role: "cell", text: x[3] })));
         });
       }
-      function stop() { if (klok) { clearInterval(klok); klok = 0; } }
+      function stop() { if (klok) { clearInterval(klok); klok = 0; } balk.classList.remove("is-krap"); }
       /* het dier rent naar een deur; daarna pas klopt of klopt het niet */
       function ren(b, klaar) {
         if (!b) { loper.style.transform = "translateX(" + grid.clientWidth / 2 + "px)"; return; }
@@ -81,11 +81,12 @@
         T.timeout(klaar, api.reduced ? 0 : 480);
       }
       function start(SEC) {
-        var tot = Date.now() + SEC * 1000;
+        var tot = Date.now() + SEC * 1000; tik = 9;
         klok = setInterval(function () {
-          var over = Math.max(0, (tot - Date.now()) / 1000 / SEC);
+          over = Math.max(0, (tot - Date.now()) / 1000 / SEC);
           vul.style.transform = "scaleX(" + over + ")";
-          if (!over) { stop(); strafpunten++; api.sfx("bad"); say(msg, "De bel is gegaan! Zoek rustig verder.", "bad"); }
+          var sec = Math.ceil(over * SEC); if (sec <= 5 && sec < tik) { tik = sec; balk.classList.add("is-krap"); if (sec) api.sfx("tick"); }   // de laatste seconden tikken
+          if (!over) { stop(); strafpunten++; api.sfx("bad"); api.schud(balk, 6); say(msg, "De bel is gegaan! Zoek rustig verder.", "bad"); }
         }, api.reduced ? 1000 : 100);
       }
       function ronde(focus) {
@@ -95,7 +96,7 @@
         grid.className = r.rijen ? "scherm-gang" : "scherm-opts";
         if (r.rijen) rijen(r.rijen);
         q.textContent = r.v; tip.textContent = r.tip || ""; say(msg, ""); verder.textContent = ""; grid.textContent = "";
-        vul.style.transform = "scaleX(1)";
+        vul.style.transform = "scaleX(1)"; over = r.rijen ? 1 : 0; loper.classList.remove("is-binnen");
         api.shuffle(r.opties.map(function (t, i) { return i; })).forEach(function (k) {
           var b = E("button", { type: "button", class: r.rijen ? "scherm-deur" : "btn ghost scherm-opt" }, E("span", { text: r.opties[k] }));
           b.onclick = function () {
@@ -106,15 +107,17 @@
           function kies() {
             if (k !== r.goed) {
               strafpunten++; b.disabled = true; b.classList.add("is-wrong");
-              api.sfx("bad"); shake(b, api, T); say(msg, r.fout || "Nee. Kijk nog eens goed.", "bad"); return;
+              R.fout(); shake(b, api, T); say(msg, r.fout || "Nee. Kijk nog eens goed.", "bad"); return;
             }
             bezig = false; stop();
-            b.classList.add("is-right"); api.sfx("good"); api.burst(b); say(msg, r.uitleg, "good");
+            var p = 50 + Math.round(over * 50); punten += p;
+            var rk = R.goed(); b.classList.add("is-right"); api.plus(b, (rk >= 3 ? rk + " op rij! " : "") + "+" + p, rk >= 3 ? "reeks" : ""); api.burst(b); say(msg, r.uitleg, "good");
+            if (r.rijen) { loper.classList.add("is-binnen"); T.timeout(function () { loper.hidden = true; }, api.reduced ? 0 : 420); }   // het dier loopt het lokaal in
             Array.prototype.forEach.call(grid.children, function (x) { x.disabled = true; });
             if (n < rs.length - 1) {
               var nb = E("button", { type: "button", class: "btn glow", text: "Volgende", onclick: function () { n++; ronde(true); } });
               verder.appendChild(nb); nb.focus();
-            } else T.timeout(function () { api.done(Math.max(1, 3 - strafpunten)); }, 900);
+            } else T.timeout(function () { api.done(Math.max(1, 3 - strafpunten), { score: Math.max(0, punten - strafpunten * 20) }); }, 900);
           }
           grid.appendChild(b);
         });
@@ -125,7 +128,7 @@
       if (rs.length) {
         rijen(rs[0].rijen || []); balk.hidden = loper.hidden = true;
         q.textContent = o.start || "Klaar?";
-        verder.appendChild(E("button", { type: "button", class: "btn glow big", text: "Start", onclick: function () { n = 0; ronde(true); } }));
+        verder.appendChild(E("button", { type: "button", class: "btn glow big", text: "Start", onclick: function (e) { e.currentTarget.remove(); api.aftel(function () { n = 0; ronde(true); }, screen); } }));
       }
       return function () { stop(); T.clear(); };
     }
@@ -371,34 +374,21 @@
       host.appendChild(bar); host.appendChild(timebar); host.appendChild(arena); host.appendChild(msg);
       var sun = E("div", { class: "vang-sun", "aria-hidden": "true" }); arena.insertBefore(sun, overlay);
 
+      var R = api.reeks(), traag = 0, tik = 9;
       function showStart(text, btnText) {
         overlay.textContent = "";
-        overlay.classList.remove("is-count");
         overlay.appendChild(E("div", { class: "vang-big", text: text }));
-        var b = E("button", { type: "button", class: "btn vang-start", text: btnText });
-        b.onclick = countdown;
+        var b = E("button", { type: "button", class: "btn big glow vang-start", text: btnText });
+        b.onclick = function () { overlay.style.display = "none"; api.aftel(begin, arena); };
         overlay.appendChild(b);
         overlay.style.display = "";
-      }
-      function countdown() {
-        overlay.textContent = "";
-        overlay.classList.add("is-count");
-        var n = 3;
-        function step() {
-          overlay.textContent = "";
-          overlay.appendChild(E("div", { class: "vang-count", text: n > 0 ? String(n) : "Go!" }));
-          api.sfx(n > 0 ? "tick" : "whoosh");
-          if (n === 0) { T.timeout(begin, 450); return; }
-          n--; T.timeout(step, 800);
-        }
-        step();
       }
       function clearLeaves() { leaves.forEach(function (l) { if (l.el.parentNode) l.el.parentNode.removeChild(l.el); }); leaves = []; }
       function begin() {
         clearLeaves();
-        overlay.style.display = "none";
         score = 0; scoreEl.textContent = "0"; running = true; startedOnce = true;
         last = 0; nextSpawn = 0; endAt = 0;
+        say(msg, "Tik op de blaadjes. Niet ernaast!");
         raf = requestAnimationFrame(loop);
       }
       function place(l) {
@@ -406,32 +396,38 @@
       }
       function spawn(now, W, H) {
         if (leaves.length >= 12) return;
-        var size = 60;
+        var size = 64;
         var gold = Math.random() < 0.12;
         var inner = E("span", { class: "vang-leaf-in", text: gold ? "🍁" : LEAF[Math.floor(Math.random() * LEAF.length)] });
         var el = E("button", { type: "button", class: "vang-leaf" + (gold ? " is-gold" : ""), "aria-label": gold ? "Gouden blad, 3 punten" : "Blaadje" }, inner);
         var l = { el: el, in_: inner, x: Math.random() * (W - size), y: reduced ? Math.random() * (H - size) : -size, r: Math.random() * 360,
-          vy: 120 + Math.random() * 110, vr: (Math.random() - 0.5) * 120, born: now, caught: false, sw: Math.random() * 6, amp: 10 + Math.random() * 20 };
+          vy: (120 + Math.random() * 110) * Math.max(1, H / 340), vr: (Math.random() - 0.5) * 120, born: now, caught: false, sw: Math.random() * 6, amp: 10 + Math.random() * 20 };
         l.x0 = l.x;
         el.addEventListener("pointerdown", function (e) {
-          e.preventDefault();
+          e.preventDefault(); e.stopPropagation();
           if (l.caught || !running) return;
-          var pts = gold ? 3 : 1;
-          l.caught = true; score += pts; scoreEl.textContent = String(score);
-          api.sfx(gold ? "coin" : "pop");
-          var pop = E("span", { class: "vang-pop" + (gold ? " is-gold" : ""), "aria-hidden": "true", text: "+" + pts });
-          pop.style.transform = "translate3d(" + (l.x + 18).toFixed(0) + "px," + l.y.toFixed(0) + "px,0)";
-          arena.appendChild(pop); T.timeout(function () { if (pop.parentNode) pop.parentNode.removeChild(pop); }, 700);
+          var n = R.goed(), pts = (gold ? 3 : 1) + (n >= 5 ? 1 : 0);   // vanaf 5 op rij telt elk blad 1 extra
+          l.caught = true; score += pts; scoreEl.textContent = String(score); api.plof(scoreEl);
+          api.plus(el, (n >= 5 && n % 5 === 0 ? n + " op rij! " : "") + "+" + pts, gold || n >= 5 ? "reeks" : "");
+          if (gold && !reduced) { traag = 0.18; api.burst(el, 10); }   // goud: de tijd staat heel even stil
           el.classList.add("is-caught");
           var i = leaves.indexOf(l); if (i >= 0) leaves.splice(i, 1);
           T.timeout(function () { if (el.parentNode) el.parentNode.removeChild(el); }, 320);
         });
         place(l); arena.appendChild(el); leaves.push(l);
       }
+      /* naast een blad tikken breekt je reeks */
+      T.listen(arena, "pointerdown", function (e) {
+        if (!running) return;
+        R.fout(); var r = arena.getBoundingClientRect(), mis = E("span", { class: "vang-mis", "aria-hidden": "true" });
+        mis.style.left = (e.clientX - r.left) + "px"; mis.style.top = (e.clientY - r.top) + "px"; arena.appendChild(mis);
+        T.timeout(function () { mis.remove(); }, 400);
+      });
       function loop(ts) {
         if (!running) return;
-        if (!last) { last = ts; endAt = ts + DUUR; nextSpawn = ts; }
-        var dt = Math.min(0.05, (ts - last) / 1000); last = ts;
+        if (!last) { last = ts; endAt = ts + DUUR; nextSpawn = ts; tik = 9; }
+        var echt = Math.min(0.05, (ts - last) / 1000), dt = echt; last = ts;
+        if (traag > 0) { traag -= echt; dt *= 0.25; }
         var W = arena.clientWidth, H = arena.clientHeight;
         if (ts >= nextSpawn) { spawn(ts, W, H); nextSpawn = ts + (reduced ? 650 : 380 + Math.random() * 380); }
         for (var i = leaves.length - 1; i >= 0; i--) {
@@ -441,32 +437,26 @@
             continue;
           }
           l.y += l.vy * dt; l.r += l.vr * dt;
-          l.x = Math.max(0, Math.min(W - 60, l.x0 + Math.sin(ts / 600 + l.sw) * l.amp));
+          l.x = Math.max(0, Math.min(W - 64, l.x0 + Math.sin(ts / 600 + l.sw) * l.amp));
           if (l.y > H) { l.el.parentNode && l.el.parentNode.removeChild(l.el); leaves.splice(i, 1); continue; }
           place(l);
         }
-        var left = Math.max(0, endAt - ts);
-        timeEl.textContent = String(Math.ceil(left / 1000));
+        var left = Math.max(0, endAt - ts), sec = Math.ceil(left / 1000);
+        timeEl.textContent = String(sec);
+        if (sec <= 5 && sec < tik) { tik = sec; host.classList.add("is-krap"); if (sec) { api.sfx("tick"); api.plof(timeEl); } }
         fillEl.style.transform = "scaleX(" + (left / DUUR).toFixed(3) + ")";
         if (left <= 0) { finish(); return; }
         raf = requestAnimationFrame(loop);
       }
       function finish() {
         running = false; cancelAnimationFrame(raf);
-        clearLeaves();
-        timeEl.textContent = "0"; fillEl.style.transform = "scaleX(0)";
+        leaves.forEach(function (l) { l.el.classList.add("is-weg"); }); T.timeout(clearLeaves, 400);
+        timeEl.textContent = "0"; fillEl.style.transform = "scaleX(0)"; host.classList.remove("is-krap");
         var stars = score >= 18 ? 3 : score >= 9 ? 2 : 1;
-        api.sfx(stars > 1 ? "win" : "good");
-        overlay.textContent = ""; overlay.classList.remove("is-count");
-        overlay.appendChild(E("div", { class: "vang-big", text: score + " punten!" }));
-        overlay.appendChild(E("div", { class: "vang-stars", "aria-hidden": "true", text: "★★★".slice(0, stars) + "☆☆☆".slice(0, 3 - stars) }));
-        var b = E("button", { type: "button", class: "btn ghost vang-start", text: "Nog een keer" });
-        b.onclick = countdown; overlay.appendChild(b);
-        overlay.style.display = "";
-        say(msg, stars === 3 ? "Wat een vangst!" : stars === 2 ? "Mooi gedaan!" : "Probeer het nog eens voor meer sterren.", "good");
-        if (!doneCalled) { doneCalled = true; T.timeout(function () { api.done(stars); }, 900); }
+        say(msg, "Tijd! " + score + " punten" + (R.best >= 5 ? ", " + R.best + " op rij." : "."), "good");
+        if (!doneCalled) { doneCalled = true; T.timeout(function () { api.done(stars, { score: score }); }, 700); }
       }
-      showStart("Vang de blaadjes! Een gouden blad is 3 punten.", "Start");
+      showStart("Tik de blaadjes weg voor ze vallen.", "Start");
       return function () { running = false; cancelAnimationFrame(raf); T.clear(); };
     }
   });
@@ -486,7 +476,8 @@
         { r: 5, c: 4, lang: 16, delen: ["L", "Z", "V"], sec: 120 }
       ];
       var NAAM = { L: ["💡", "lampje", "Het lampje brandt"], Z: ["🔔", "bel", "De bel gaat"], V: ["🌀", "ventilator", "De ventilator draait"] };
-      var lv = 0, hulp = 0, leeg = 0, P = null, vol = 0, max = 0, klaar = false, weg = false, klok = 0, wacht = 0;
+      var lv = 0, hulp = 0, leeg = 0, P = null, vol = 0, max = 0, klaar = false, weg = false, klok = 0, wacht = 0, punten = 0, lang = 0, piep = 0, later = [];
+      function straks(f, ms) { later.push(setTimeout(function () { if (!weg) f(); }, ms)); }
 
       /* een gesloten rondje: begin met 4 vakjes en duw steeds een stukje naar buiten */
       function maakRing(R, C, lang) {
@@ -547,7 +538,7 @@
       var hint = E("button", { type: "button", class: "btn ghost", onclick: help }, "Help mij");
       var titel = E("strong", { "aria-live": "polite" });
       kop.appendChild(titel); kop.appendChild(batt);
-      [kop, lijst, bord, msg, E("div", { class: "g-row center" }, hint)].forEach(function (n) { host.appendChild(n); });
+      [kop, lijst, E("div", { class: "st-doos" }, bord), msg, E("div", { class: "g-row center" }, hint)].forEach(function (n) { host.appendChild(n); });
 
       function teken(k) {
         var x = P.cel[k], rc = k.split(","), d = x.soort === "S" ? "M50 0V100" : "M50 0V34Q50 50 66 50H100";
@@ -568,7 +559,8 @@
         titel.textContent = "Level " + (lv + 1) + " van " + LEVELS.length;
         lijst.textContent = ""; P.chips = {};
         L.delen.forEach(function (d) { lijst.appendChild(P.chips[d] = E("span", { class: "st-chip" }, NAAM[d][0] + " " + NAAM[d][1])); });
-        bord.textContent = ""; bord.className = "stroom-grid st-r" + L.r; bord.style.gridTemplateColumns = "repeat(" + L.c + ",1fr)";
+        bord.textContent = ""; bord.className = "stroom-grid st-r" + L.r; bord.style.gridTemplateColumns = "repeat(" + L.c + ",1fr)"; bord.style.setProperty("--v", L.c / L.r);
+        void bord.offsetWidth; bord.classList.add("st-nieuw"); lang = 0;
         for (var r = 0; r < L.r; r++) for (var c = 0; c < L.c; c++) bord.appendChild(teken(r + "," + c));
         hint.disabled = false; kijk(); toonBatt();
         msg.textContent = lv === 0 ? "Tik op een draad om hem te draaien. Begin bij de batterij." : "De stroom moet door alle apparaten en terug naar de batterij.";
@@ -576,16 +568,19 @@
       function kijk() {
         var b = poorten(P.cel[P.batt]), een = volg(b[0]), twee = volg(b[1]), aan = een.pad.concat(twee.pad);
         Object.keys(P.cel).forEach(function (k) { P.cel[k].n.classList.toggle("is-on", k === P.batt || aan.indexOf(k) >= 0); });
+        P.groei = aan.length > lang; lang = aan.length;
         if (!een.rond) return false;
         var mist = P.L.delen.filter(function (d) { return !een.pad.some(function (k) { return P.cel[k].deel === d; }); });
-        if (mist.length) { msg.textContent = "Het rondje is dicht, maar de " + NAAM[mist[0]][1] + " doet niet mee."; msg.textContent = msg.textContent.replace("de lampje", "het lampje"); api.sfx("bad"); return false; }
+        if (mist.length) { msg.textContent = "Het rondje is dicht, maar de " + NAAM[mist[0]][1] + " doet niet mee."; msg.textContent = msg.textContent.replace("de lampje", "het lampje"); api.sfx("bad"); api.schud(bord, 5); return false; }
         return true;
       }
       function draai(k) {
         if (klaar) return;
         var x = P.cel[k]; x.rot = (x.rot + 1) % (x.soort === "S" ? 2 : 4); x.hoek += 90; zet(x); x.n.classList.remove("is-tip");
-        msg.textContent = ""; api.sfx("tick");
-        if (kijk()) gelukt();
+        msg.textContent = "";
+        var dicht = kijk(); api.sfx(P.groei ? "note:" + Math.min(11, lang) : "tick");   // de stroom komt verder: het klinkt hoger
+        if (P.groei) api.plof(x.n);
+        if (dicht) gelukt();
       }
       function help() {
         if (klaar) return;
@@ -606,7 +601,8 @@
       }
       function gelukt() {
         klaar = true; hint.disabled = true; bord.classList.add("is-closed");
-        P.L.delen.forEach(function (d) { P.chips[d].classList.add("aan"); });
+        var p = 100 + Math.round(100 * Math.max(0, vol / max)); punten += p; api.plus(batt, "+" + p);
+        P.L.delen.forEach(function (d, i) { var c = P.chips[d]; straks(function () { c.classList.add("aan"); api.plof(c); api.sfx("note:" + [4, 7, 12][i]); }, 350 + i * 260); });   // de apparaten gaan een voor een aan
         msg.textContent = NAAM[P.L.delen[lv]][2] + "! De stroomkring is dicht.";
         api.sfx("unlock"); api.burst(bord, 30);
         lv++;
@@ -614,22 +610,23 @@
           if (weg) return;
           if (lv < LEVELS.length) return start();
           clearInterval(klok); titel.textContent = "Alles werkt!";
-          api.done(hulp + leeg * 2 === 0 ? 3 : hulp + leeg * 2 <= 4 ? 2 : 1);
+          api.done(hulp + leeg * 2 === 0 ? 3 : hulp + leeg * 2 <= 4 ? 2 : 1, { score: Math.max(0, punten - hulp * 20) });
         }, 1900);
       }
       function toonBatt() {
         var d = Math.max(0, vol / max); batt.firstChild.style.transform = "scaleX(" + d + ")";
+        if (d < 0.25 && d > 0 && !klaar && ++piep % 4 === 0) api.sfx("tick");   // bijna leeg: elke seconde een tik
         batt.classList.toggle("is-laag", d < 0.25); batt.setAttribute("aria-label", "Batterij " + Math.round(d * 100) + " procent");
       }
       klok = setInterval(function () {
         if (klaar || !P || document.hidden) return;
         vol -= 0.25; toonBatt();
         if (vol > 0) return;
-        klaar = true; leeg++; hint.disabled = true; api.sfx("bad"); msg.textContent = "De batterij is leeg. Je krijgt een nieuwe, met meer tijd.";
+        klaar = true; leeg++; hint.disabled = true; api.sfx("bad"); api.schud(batt, 6); msg.textContent = "De batterij is leeg. Je krijgt een nieuwe, met meer tijd.";
         wacht = setTimeout(function () { start(true); }, 2200);
       }, 250);
       start();
-      return function () { weg = true; clearInterval(klok); clearTimeout(wacht); };
+      return function () { weg = true; clearInterval(klok); clearTimeout(wacht); later.forEach(clearTimeout); };
     }
   });
 
@@ -853,14 +850,20 @@
       setup(host, api, "woord");
       var T = tracker(), E = api.el, finished = false;
       var words = (o.woorden && o.woorden.length ? o.woorden : ["SCHOOL"]).map(function (w) { return String(w).toUpperCase(); });
-      var wi = 0, hints = 0, busy = false;
+      var wi = 0, hints = 0, busy = false, R = api.reeks(), punten = 0, nieuw = -1, missers = 0;
+      /* een letter vliegt van de ene plek naar de andere */
+      function vlieg(el, van) {
+        if (api.reduced || !el || !van || !el.animate) return; var naar = el.getBoundingClientRect();
+        el.animate([{ transform: "translate(" + (van.left + van.width / 2 - naar.left - naar.width / 2) + "px," + (van.top + van.height / 2 - naar.top - naar.height / 2) + "px) scale(1.1)" }, { transform: "none" }], { duration: 220, easing: "cubic-bezier(.2,.9,.3,1.2)" });
+      }
       var wrap = E("div", { class: "woord-wrap" });
       var dots = E("div", { class: "woord-dots", "aria-hidden": "true" });
       var slotsEl = E("div", { class: "woord-slots", "aria-label": "Jouw woord" });
       var tilesEl = E("div", { class: "woord-tiles", "aria-label": "Letters" });
       var hintBtn = E("button", { type: "button", class: "btn ghost woord-hint", text: "💡 Hint (kost een ster)" });
       var msg = msgEl(api);
-      host.appendChild(dots); host.appendChild(slotsEl); host.appendChild(tilesEl); host.appendChild(hintBtn); host.appendChild(msg);
+      var teller = E("p", { class: "woord-teller" }, "Woord ", E("b", { text: "1" }), " van " + words.length);
+      host.appendChild(dots); host.appendChild(teller); host.appendChild(slotsEl); host.appendChild(tilesEl); host.appendChild(msg); host.appendChild(hintBtn);
       var word, slots, tiles, locked;
 
       function scramble(w) {
@@ -878,38 +881,42 @@
         tiles = letters.map(function (l, i) { return { id: i, l: l, used: false }; });
         slots = word.split("").map(function () { return null; });
         locked = word.split("").map(function () { return false; });
-        slotsEl.className = "woord-slots"; void slotsEl.offsetWidth;
-        drawDots(); draw();
+        slotsEl.className = "woord-slots"; void slotsEl.offsetWidth; missers = 0;
+        teller.querySelector("b").textContent = String(wi + 1); slotsEl.style.setProperty("--n", word.length);
+        drawDots(); draw(); slotsEl.classList.add("is-nieuw"); tilesEl.classList.add("is-nieuw");
+        T.timeout(function () { slotsEl.classList.remove("is-nieuw"); tilesEl.classList.remove("is-nieuw"); }, 600);
       }
       function draw() {
         slotsEl.textContent = ""; tilesEl.textContent = "";
         slots.forEach(function (tid, i) {
           var t = tid === null ? null : tiles[tid];
-          var b = E("button", { type: "button", class: "woord-slot" + (t ? " is-filled" : "") + (locked[i] ? " is-locked" : ""), "aria-label": t ? "Letter " + t.l + " terugzetten" : "Lege plek " + (i + 1) });
+          var b = E("button", { type: "button", class: "woord-slot" + (t ? " is-filled" : "") + (locked[i] ? " is-locked" : "") + (i === nieuw ? " is-nieuw" : ""), "aria-label": t ? "Letter " + t.l + " terugzetten" : "Lege plek " + (i + 1) });
           if (t) b.appendChild(E("span", { text: t.l }));
           b.style.setProperty("--i", i);
-          b.onclick = function () { if (busy || finished || !t || locked[i]) return; slots[i] = null; t.used = false; api.sfx("pop"); draw(); };
+          b.onclick = function () { if (busy || finished || !t || locked[i]) return; slots[i] = null; t.used = false; api.sfx("pop"); nieuw = -1; draw(); };
           slotsEl.appendChild(b);
         });
         tiles.forEach(function (t) {
           var b = E("button", { type: "button", class: "woord-tile" + (t.used ? " is-used" : ""), text: t.l, "aria-label": "Letter " + t.l });
-          b.disabled = t.used;
-          b.onclick = function () { put(t); };
+          b.disabled = t.used; b.style.setProperty("--i", t.id);
+          b.onclick = function () { put(t, b); };
           tilesEl.appendChild(b);
         });
       }
-      function put(t) {
+      function put(t, knop) {
         if (busy || finished || t.used) return;
         var i = slots.indexOf(null); if (i < 0) return;
-        slots[i] = t.id; t.used = true; api.sfx("tap");
-        draw(); check();
+        var van = knop && knop.getBoundingClientRect();
+        slots[i] = t.id; t.used = true; api.sfx("note:" + Math.min(11, i * 2));   // elke letter klinkt een stapje hoger
+        nieuw = i; draw(); nieuw = -1; vlieg(slotsEl.children[i], van); check();
       }
       function check() {
         if (slots.indexOf(null) >= 0) return;
         var s = slots.map(function (id) { return tiles[id].l; }).join("");
         busy = true;
         if (s === word) {
-          api.sfx("good"); slotsEl.classList.add("is-flip");
+var p = Math.max(10, word.length * 10 - missers * 5); punten += p;
+          var rk = R.goed(); api.plus(slotsEl, (rk >= 3 ? rk + " op rij! " : "") + "+" + p, rk >= 3 ? "reeks" : ""); slotsEl.classList.add("is-flip");
           slotsEl.classList.add("is-right");
           say(msg, "Goed! " + word.charAt(0) + word.slice(1).toLowerCase(), "good");
           T.timeout(function () {
@@ -917,12 +924,13 @@
             if (wi >= words.length) {
               finished = true; api.sfx("win"); api.burst(slotsEl);
               dots.textContent = ""; drawDots();
-              T.timeout(function () { api.done(Math.max(1, 3 - hints)); }, 500);
+              T.timeout(function () { api.done(Math.max(1, 3 - hints), { score: Math.max(0, punten - hints * 15) }); }, 500);
             } else { say(msg, ""); load(); }
           }, api.reduced ? 700 : 1000);
         } else {
-          api.sfx("bad"); shake(slotsEl, api, T);
-          say(msg, "Nog niet goed. Probeer opnieuw.", "bad");
+          missers++; R.fout(); shake(slotsEl, api, T);
+          var goedN = slots.filter(function (id, i) { return tiles[id].l === word[i]; }).length;
+          say(msg, "Nog niet goed. " + (goedN === 1 ? "1 letter staat" : goedN + " letters staan") + " al op de goede plek.", "bad");
           T.timeout(function () {
             slots.forEach(function (id, i) { if (!locked[i]) { tiles[id].used = false; slots[i] = null; } });
             busy = false; draw();

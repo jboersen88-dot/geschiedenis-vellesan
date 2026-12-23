@@ -144,14 +144,14 @@
     passer: "<path d='M31 14L14 54' stroke='#64748b' stroke-width='6' stroke-linecap='round'/><path d='M14 54l-2 6' stroke='#111827' stroke-width='3' stroke-linecap='round'/><path d='M33 14l14 34' stroke='#64748b' stroke-width='6' stroke-linecap='round'/><path d='M46 42l7 17' stroke='#f39200' stroke-width='6'/><path d='M53 58l1.5 4' stroke='#111827' stroke-width='3'/><circle cx='32' cy='13' r='7' fill='#1f2937'/><path d='M32 6V2' stroke='#1f2937' stroke-width='5' stroke-linecap='round'/>"
   };
   Quest.game("tas", { titel: "Pak je tas!", icoon: "🎒", render: function (host, o, api) {
-    var el = api.el, dagen = o.dagen, dag = -1, stapel = [], nu = null, van = null, bezig = false, uit = false, goed = 0, totaal = 0, reeks = 0, wacht = 0, raf = 0, t0 = 0, MAX = (o.seconden || 6) * 1000;
+    var el = api.el, dagen = o.dagen, dag = -1, stapel = [], nu = null, van = null, bezig = false, uit = false, goed = 0, totaal = 0, punten = 0, R = api.reeks(), wacht = 0, raf = 0, t0 = 0, MAX = (o.seconden || 6) * 1000;
     var rooster = el("p", { class: "ts-rooster", "aria-live": "polite", text: "Kijk naar het rooster. Veeg naar rechts wat mee moet. Veeg de rest naar links." });
     var balk = el("div", { class: "gc-timer", "aria-hidden": "true" }, el("i"));
     var kaart = el("div", { class: "ts-kaart" }), tas = el("div", { class: "ts-tas", "aria-hidden": "true", text: "🎒" });
     var veld = el("div", { class: "ts-veld", tabindex: "-1" }, tas, kaart);
     var links = el("button", { type: "button", class: "btn ghost", onclick: function () { kies(false); } }, "← Thuis laten"), rechts = el("button", { type: "button", class: "btn", onclick: function () { kies(true); } }, "In de tas →");
     var knoppen = el("div", { class: "gc-row ts-knoppen" }, links, rechts), msg = el("p", { class: "g-msg", "aria-live": "polite" });
-    var start = el("button", { type: "button", class: "btn big glow", onclick: function () { start.remove(); knoppen.classList.add("aan"); veld.focus({ preventScroll: true }); nieuweDag(); } }, "Start!");
+    var start = el("button", { type: "button", class: "btn big glow", onclick: function () { start.remove(); kaart.textContent = ""; api.aftel(function () { if (uit) return; knoppen.classList.add("aan"); veld.focus({ preventScroll: true }); nieuweDag(); }, veld); } }, "Start!");
     [rooster, balk, veld, knoppen, msg, start].forEach(function (n) { host.appendChild(n); });
     kaart.appendChild(el("span", { class: "ts-ic", "aria-hidden": "true", text: "👆" }));
     function nieuweDag() {
@@ -171,20 +171,21 @@
     }
     function tijd(t) {
       if (uit || bezig) return; if (!t0) t0 = t; var p = klem((t - t0) / (MAX - dag * 900), 0, 1);
-      balk.firstChild.style.transform = "scaleX(" + (1 - p) + ")"; if (p >= 1) return kies(null); raf = requestAnimationFrame(tijd);
+      balk.firstChild.style.transform = "scaleX(" + (1 - p) + ")"; balk.classList.toggle("krap", p > 0.7); if (p >= 1) return kies(null); raf = requestAnimationFrame(tijd);
     }
     function kies(mee) {
       if (!nu || bezig || uit) return; bezig = true; cancelAnimationFrame(raf);
       var ok = mee === nu[1], kant = mee == null ? 0 : mee ? 1 : -1;
-      if (ok) { goed++; reeks++; api.sfx(mee ? "coin" : "good"); } else { reeks = 0; api.sfx("bad"); }
+      var n = 0, p = 0;
+      if (ok) { goed++; n = R.goed(); p = 10 + Math.min(n - 1, 4) * 2; punten += p; api.plus(mee ? tas : links, (n >= 3 ? n + " op rij! " : "") + "+" + p, n >= 3 ? "reeks" : ""); } else R.fout(kant ? null : kaart);
       kaart.classList.add(ok ? "goed" : "fout"); if (kant) kaart.style.transform = mee ? "translate(38%,60%) scale(.15) rotate(30deg)" : "translate(-130%,10%) rotate(-30deg)";
       if (mee && !api.reduced) { tas.classList.remove("hap"); void tas.offsetWidth; tas.classList.add("hap"); }
-      msg.textContent = ok ? (reeks >= 3 ? "🔥 " + reeks + " op een rij!" : "Goed!") : (mee == null ? "Te laat! " : "") + nu[0][1] + (nu[1] ? " moest mee." : " blijft thuis.");
+      balk.classList.remove("krap"); msg.textContent = ok ? (mee ? "Goed, die gaat mee!" : "Goed, die blijft thuis!") : (mee == null ? "Te laat! " : "") + nu[0][1] + (nu[1] ? " moest mee." : " blijft thuis.");
       wacht = setTimeout(volgende, ok ? 420 : 1300);
     }
     function einde() {
       uit = true; nu = null; knoppen.classList.remove("aan"); links.disabled = rechts.disabled = true; kaart.className = "ts-kaart in"; kaart.style.transform = ""; kaart.textContent = "";
-      kaart.appendChild(el("strong", { text: goed + " van " + totaal + " goed" })); var p = goed / totaal; msg.textContent = "Je tas is klaar voor de week."; api.done(p >= 0.85 ? 3 : p >= 0.6 ? 2 : 1);
+      kaart.appendChild(el("strong", { text: goed + " van " + totaal + " goed" })); var p = goed / totaal; msg.textContent = "Je tas is klaar voor de week."; api.burst(tas, 24); api.done(p >= 0.85 ? 3 : p >= 0.6 ? 2 : 1, { score: punten });
     }
     kaart.addEventListener("pointerdown", function (e) { if (!nu || bezig || uit) return; van = e.clientX; kaart.classList.add("sleep"); try { kaart.setPointerCapture(e.pointerId); } catch (x) {} });
     kaart.addEventListener("pointermove", function (e) { if (van != null) { var dx = e.clientX - van; kaart.style.transform = "translate(" + dx + "px,0) rotate(" + dx / 14 + "deg)"; } });
@@ -202,13 +203,14 @@
     var pMij = el("i", { class: "rc-mij", text: api.dier }), baan2 = el("div", { class: "rc-stand", "aria-hidden": "true" }, pMij, el("i", { class: "rc-dief", text: "🔔" }));
     var msg = el("p", { class: "g-msg", "aria-live": "polite", text: "Ontwijk alles op de weg. Pak de bliksems voor turbo!" });
     var links = el("button", { type: "button", class: "btn ghost", "aria-label": "Naar links", onclick: function () { stuur(-1); } }, "◀"), rechts = el("button", { type: "button", class: "btn ghost", "aria-label": "Naar rechts", onclick: function () { stuur(1); } }, "▶");
-    var start = el("button", { type: "button", class: "btn big glow", onclick: function () { start.remove(); knoppen.hidden = false; loopt = true; api.sfx("whoosh"); if (window.Muziek) mz = Muziek(api, "jacht", Muziek.tellen(200, 138, 152), function () { return turbo > 0 ? 1 : 0.6; }); cv.focus({ preventScroll: true }); } }, "Erachteraan!");
+    var start = el("button", { type: "button", class: "btn big glow", onclick: function () { start.remove(); knoppen.hidden = false; cv.focus({ preventScroll: true });
+      api.aftel(function () { if (uit) return; loopt = true; api.sfx("whoosh"); if (window.Muziek) mz = Muziek(api, "jacht", Muziek.tellen(200, 138, 152), function () { return turbo > 0 ? 1 : 0.6; }); }, doos); } }, "Erachteraan!");
     var knoppen = el("div", { class: "gc-row" }, links, rechts); knoppen.hidden = true;
     var doos = el("div", { class: "rc-doos" }, cv);
     [baan2, doos, knoppen, msg, start].forEach(function (n) { host.appendChild(n); });
     /* het mooie beeld komt uit de EduRacer. Lukt laden of 3D niet, dan blijft de tekening in 2D gewoon werken. */
     var drie = null, mz = null, vorig = 0;
-    import("./race3d.js?v=20261223d").then(function (m) { if (uit) return; drie = m.maakRace(cv, api.dier, kort); doos.appendChild(drie.cv); }).catch(function () { drie = null; });
+    import("./race3d.js?v=20261223e").then(function (m) { if (uit) return; drie = m.maakRace(cv, api.dier, kort); doos.appendChild(drie.cv); }).catch(function () { drie = null; });
     function beeld(dt) {
       if (drie) { var ok = false; try { ok = drie.teken({ weg: weg, snel: snel, mx: mx, dx: dx, ver: ver(), afst: afst, turbo: turbo, klap: klap, dingen: dingen, loopt: loopt && !uit, klaar: uit, echt: vorig }, dt); } catch (e) { console.warn(e); } if (ok) return; drie.weg(); drie = null; }
       teken();
@@ -274,9 +276,9 @@
       }
       dingen.forEach(function (d) { var oud = d.z; d.z -= snel * VAART * dt; d.v = Math.max(0, d.v - 60 * dt);
         if (!d.weg && oud > 1.6 && d.z <= 3.2 && Math.abs(d.b - mx) < 0.55) { d.weg = true;
-          if (d.t === "⚡") { turbo = 1.7; api.sfx("coin"); spetter("#ffe14f"); msg.textContent = "Turbo!"; }
+          if (d.t === "⚡") { turbo = 1.7; api.sfx("coin"); spetter("#ffe14f"); msg.textContent = "Turbo!"; api.plus(pMij, "Turbo!", "reeks"); }
           else if (turbo > 0) { api.sfx("pop"); spetter("#fff"); msg.textContent = "Je knalt er dwars doorheen!"; }
-          else { klap = 0.9; botsingen++; api.sfx("bad"); spetter("#ff8d90"); msg.textContent = "Au! Pas op voor zijn rommel."; } } });
+          else { klap = 0.9; botsingen++; api.sfx("bad"); api.schud(doos, 9); spetter("#ff8d90"); msg.textContent = "Au! Pas op voor zijn rommel."; } } });
       dingen = dingen.filter(function (d) { return !d.weg && d.z > -1; });
       vonk = vonk.filter(function (v) { v.x += v.vx * dt; v.y += v.vy * dt; v.vy += 700 * dt; v.l -= dt * 1.6; return v.l > 0; });
       pMij.style.transform = "translateX(" + (1 - afst / START) * (baan2.clientWidth - 64) + "px)";
@@ -284,7 +286,7 @@
     }
     function einde() {
       if (uit) return; uit = true; knoppen.remove(); spetter("#ffe14f"); if (mz) mz.stop(); if (drie) na(performance.now()); else teken(); api.sfx("unlock"); api.burst(cv, 50);
-      msg.textContent = tijd > 80 ? "Zijn tank is leeg. Je hebt de dief!" : "Hebbes! Je hebt de dief in " + Math.round(tijd) + " seconden."; api.done(botsingen <= 2 ? 3 : botsingen <= 6 ? 2 : 1);
+      msg.textContent = tijd > 80 ? "Zijn tank is leeg. Je hebt de dief!" : "Hebbes! Je hebt de dief in " + Math.round(tijd) + " seconden."; api.done(botsingen <= 2 ? 3 : botsingen <= 6 ? 2 : 1, { score: Math.max(10, Math.round((90 - tijd) * 10) - botsingen * 15) });
     }
     /* nog even uitrijden als hij gepakt is */
     function na(t0) { var v0 = t0; (function f(t) { if (!drie || t - t0 > 2500) return; var d = Math.min(0.05, Math.max(0, (t - v0) / 1000)); v0 = t; snel *= 1 - d; weg += snel * VAART * d; beeld(d); raf = requestAnimationFrame(f); })(t0); }
@@ -304,8 +306,9 @@
     var msg = el("p", { class: "g-msg", "aria-live": "polite", text: "Ontwijk tassen en bakken. Een schoen geeft vaart." });
     var links = el("button", { type: "button", class: "btn ghost", "aria-label": "Naar links", onclick: function () { stuur(-1); } }, "◀"), rechts = el("button", { type: "button", class: "btn ghost", "aria-label": "Naar rechts", onclick: function () { stuur(1); } }, "▶");
     var knoppen = el("div", { class: "gc-row" }, links, rechts); knoppen.hidden = true;
-    var start = el("button", { type: "button", class: "btn big glow", onclick: function () { start.remove(); knoppen.hidden = false; loopt = true; toonLes(); api.sfx("unlock"); cv.focus({ preventScroll: true }); } }, "Rennen!");
-    [les, cv, knoppen, msg, start].forEach(function (n) { host.appendChild(n); });
+    var start = el("button", { type: "button", class: "btn big glow", onclick: function () { start.remove(); knoppen.hidden = false; toonLes(); cv.focus({ preventScroll: true }); api.aftel(function () { if (uit) return; loopt = true; api.sfx("whoosh"); }, cv.parentNode); } }, "Rennen!");
+    [les, el("div", { class: "gg-doos" }, cv), knoppen, msg, start].forEach(function (n) { host.appendChild(n); });
+    var R = api.reeks(), traag = 0, flits = 0, flitsKl = "", punten = 0;
     var W = 0, H = 0, n = 0, weg = 0, tijd = 0, snel = 13, mijn = 1, mx = 1, klap = 0, turbo = 0, fout = 0, bots = 0, dingen = [], poort = null, wacht = 1.6, werp = 0.6, loopt = false, uit = false, raf = 0, tv = 0, telt = 0, stapjes = 0;
     var ROMMEL = ["🎒", "🗑️", "🧹", "📚"], BL = 15;
     function maat() { var d = Math.min(2, window.devicePixelRatio || 1); W = cv.clientWidth; H = cv.clientHeight; cv.width = W * d; cv.height = H * d; x.setTransform(d, 0, 0, d, 0, 0); }
@@ -343,7 +346,8 @@
             var m = bx(p, b), br = p.h * 0.58, y = p.v - hg * 0.78, ho = hg * 0.2; x.globalAlpha = d.z < 4 ? klem(d.z / 4, 0.15, 1) : 1;
             x.fillStyle = ["#2563eb", "#7c3aed", "#0f766e"][b]; x.fillRect(m - br / 2, y, br * 0.05, p.v - y); x.fillRect(m + br * 0.45, y, br * 0.05, p.v - y);
             x.beginPath(); if (x.roundRect) x.roundRect(m - br / 2, y, br, ho, br * 0.06); else x.rect(m - br / 2, y, br, ho); x.fill();
-            x.fillStyle = "#fff"; x.font = "800 " + ho * 0.72 + "px Inter, sans-serif"; x.textAlign = "center"; x.textBaseline = "middle"; x.fillText(t, m, y + ho * 0.54); x.globalAlpha = 1;
+            var lt = Math.min(ho * 0.72, br * 0.9 / (0.68 * Math.max(3, t.length)));   // de tekst past altijd op het bord
+            if (lt >= 7) { x.fillStyle = "#fff"; x.font = "800 " + lt + "px Inter, sans-serif"; x.textAlign = "center"; x.textBaseline = "middle"; x.fillText(t, m, y + ho * 0.54); } x.globalAlpha = 1;
           }); return;
         }
         var g = p.h * 0.36, m2 = bx(p, d.b); x.fillStyle = d.goed ? "rgba(255,225,80,.6)" : "rgba(0,0,0,.25)"; x.beginPath(); x.ellipse(m2, p.v, g * 0.6, g * 0.16, 0, 0, 7); x.fill();
@@ -352,24 +356,32 @@
       var me = P(1.2), hop = loopt && !kort ? Math.abs(Math.sin(stapjes)) * H * 0.035 : 0, mm = bx(me, mx), gr = Math.min(W * 0.2, H * 0.24);
       x.fillStyle = "rgba(0,0,0,.3)"; x.beginPath(); x.ellipse(mm, me.v - H * 0.02, gr * 0.42, gr * 0.1, 0, 0, 7); x.fill();
       x.save(); x.translate(mm, me.v - H * 0.02 - hop); x.rotate((mijn - mx) * 0.25 + (kort ? 0 : Math.sin(stapjes) * 0.07) + (klap > 0 ? Math.sin(tijd * 30) * 0.2 : 0)); x.font = gr + "px serif"; x.textAlign = "center"; x.textBaseline = "bottom"; x.fillStyle = "#000"; x.fillText(api.dier, 0, 0); x.restore();
+      if (flits > 0) { x.globalAlpha = Math.min(1, flits) * 0.3; x.fillStyle = flitsKl; x.fillRect(0, 0, W, H); x.globalAlpha = 1; }
       if (turbo > 0) { x.strokeStyle = "rgba(255,255,255,.8)"; x.lineWidth = 3; for (i = 0; i < 6; i++) { var sy = me.v - gr * (0.2 + i * 0.13); x.beginPath(); x.moveTo(mm + (i % 2 ? 1 : -1) * gr * 0.6, sy); x.lineTo(mm + (i % 2 ? 1 : -1) * gr * (0.9 + (i * 7 % 5) / 10), sy + gr * 0.1); x.stroke(); } }
     }
     function maakPoort() { var goed = lessen[n][1], rest = api.shuffle(lokalen.filter(function (l) { return l !== goed; })).slice(0, 2); poort = { z: 62, poort: api.shuffle([goed].concat(rest)) }; dingen = dingen.filter(function (d) { return d.z < 50; }); }
     function stap(dt) {
+      flits = Math.max(0, flits - dt * 3); if (traag > 0) { traag -= dt; dt *= 0.3; }   // door de goede poort: heel even langzaam
       tijd += dt; klap = Math.max(0, klap - dt); turbo = Math.max(0, turbo - dt);
       snel += ((klap > 0 ? 5 : (turbo > 0 ? 20 : 13 + n * 1.3)) - snel) * Math.min(1, dt * 4); var d0 = snel * dt; weg += d0; stapjes += d0 * 0.75; mx += (mijn - mx) * Math.min(1, dt * 12);
       if (!poort) { wacht -= dt; if (wacht < 0) maakPoort(); }
       werp -= dt; if (werp < 0 && (!poort || poort.z < 26)) { werp = 0.95; telt++; var b = Math.floor(Math.random() * 3); dingen.push(telt % 5 === 0 ? { z: 62, b: b, t: "👟", goed: true } : { z: 62, b: b, t: ROMMEL[telt % 4] }); }
       dingen.forEach(function (d) { var oud = d.z; d.z -= d0; if (d.weg || oud < 1 || d.z > 2.4 || Math.abs(d.b - mx) > 0.55) return; d.weg = true;
-        if (d.goed) { turbo = 1.5; api.sfx("coin"); msg.textContent = "Snelle schoenen!"; } else { klap = 0.7; bots++; api.sfx("bad"); msg.textContent = "Oeps, gestruikeld!"; } });
+        if (d.goed) { turbo = 1.5; api.sfx("coin"); msg.textContent = "Snelle schoenen!"; flits = 0.6; flitsKl = "#ffe14f"; } else { klap = 0.7; bots++; api.sfx("bad"); msg.textContent = "Oeps, gestruikeld!"; if (!kort) { api.schud(cv, 7); flits = 1; flitsKl = "#fb7185"; } } });
       dingen = dingen.filter(function (d) { return !d.weg && d.z > -1; });
       if (poort) { poort.z -= d0; if (poort.z < 1.6) {
         var kies = poort.poort[Math.round(mx)]; poort = null; wacht = 1.6;
-        if (kies === lessen[n][1]) { api.sfx("good"); api.burst(les, 16); msg.textContent = "Op tijd bij " + lessen[n][0].toLowerCase() + "!"; n++; if (n >= lessen.length) return einde(); toonLes(); }
-        else { fout++; api.sfx("bad"); klap = 0.5; msg.textContent = kies + " is het verkeerde lokaal. Je moet naar " + lessen[n][1] + "."; if (fout > 7) return einde(); }
+        if (kies === lessen[n][1]) { var rk = R.goed(); punten += 100; api.plus(les, (rk >= 3 ? rk + " op rij! " : "") + "+100", rk >= 3 ? "reeks" : ""); api.plof(les); api.burst(les, 16); if (!kort) { traag = 0.22; flits = 0.8; flitsKl = "#34d399"; } msg.textContent = "Op tijd bij " + lessen[n][0].toLowerCase() + "!"; n++; if (n >= lessen.length) return einde(); toonLes(); }
+        else { fout++; R.fout(kort ? null : cv); klap = 0.5; flits = 1; flitsKl = "#fb7185"; msg.textContent = kies + " is het verkeerde lokaal. Je moet naar " + lessen[n][1] + "."; if (fout > 7) return einde(); }
       } }
     }
-    function einde() { uit = true; knoppen.remove(); les.textContent = "Alle lessen gehaald!"; teken(); api.sfx("unlock"); api.burst(cv, 40); var p = fout * 2 + bots; api.done(p <= 2 ? 3 : p <= 7 ? 2 : 1); }
+    function einde() {
+      uit = true; knoppen.remove(); flits = 0; teken(); var alles = n >= lessen.length, p = fout * 2 + bots;
+      les.textContent = alles ? "Alle lessen gehaald!" : "De bel is gegaan. Je haalde " + n + " van de " + lessen.length + " lessen.";
+      msg.textContent = alles ? "Je was overal op tijd." : "Kijk goed naar het bord boven de poort.";
+      if (alles) { api.sfx("unlock"); api.burst(cv, 40); }
+      api.done(!alles ? 1 : p <= 2 ? 3 : p <= 7 ? 2 : 1, { score: Math.max(0, punten - fout * 25 - bots * 10 + (alles ? Math.max(0, Math.round(80 - tijd)) : 0)) });
+    }
     function lus(t) { if (uit) return; var dt = tv ? Math.min(0.05, (t - tv) / 1000) : 0; tv = t; if (cv.clientWidth !== W || cv.clientHeight !== H) maat(); if (loopt) stap(dt); if (!uit) { teken(); raf = requestAnimationFrame(lus); } }
     vegen(cv, stuur);
     host.addEventListener("keydown", function (e) { if (e.key === "ArrowLeft") { e.preventDefault(); stuur(-1); } if (e.key === "ArrowRight") { e.preventDefault(); stuur(1); } });
@@ -393,14 +405,15 @@
       var terug = el("button", { type: "button", class: "btn ghost small", onclick: function () { if (reed && Date.now() - reed > 15000) stop(n); else weg(); } }, "← Stoppen");
       var vs = []; for (var i = 0; i < DOEL; i++) vs.push(el("i", { text: "V" }));
       var stand = el("div", { class: "sn-vs", role: "img", "aria-label": "0 van " + DOEL + " V's gepakt" }, vs);
-      laag = el("div", { class: "sn-laag" }, el("div", { class: "sn-kop" }, terug, stand), f); (host.closest(".modal") || document.body).appendChild(laag);
+      var laad = el("div", { class: "sn-laad", role: "status" }, el("b", { "aria-hidden": "true", text: "🏂" }), el("strong", { text: "De piste wordt klaargemaakt..." }), el("span", { text: "Rijd zo door de oranje V's." }), el("i", { "aria-hidden": "true" }));
+      laag = el("div", { class: "sn-laag" }, el("div", { class: "sn-kop" }, terug, stand), el("div", { class: "sn-vak" }, f, laad)); (host.closest(".modal") || document.body).appendChild(laag);
       /* het spel staat op dezelfde site, dus we mogen meekijken: zelf starten, de klok korter zetten en stoppen als alle V's gepakt zijn */
       klok = setInterval(function () {
         var w, g; try { w = f.contentWindow; g = w && w.__poederrit; } catch (e) { return stop(null); }
         try {
           if (!g || !w.__klaar) { if (Date.now() - t0 > 40000 || (w && w.document && w.document.getElementById("oudLink") && !w.document.getElementById("oudLink").hidden)) stop(null); return; }
           var s = g.staat();
-          if (!reed) { if (s === "start") { g.start(); g.spel().klok = SECS; reed = Date.now(); f.focus(); } return; }
+          if (!reed) { if (s === "start") { g.start(); g.spel().klok = SECS; reed = Date.now(); f.focus(); laad.classList.add("weg"); setTimeout(function () { laad.remove(); }, 450); } return; }
           n = g.letters().pak; vs.forEach(function (v, k) { v.classList.toggle("aan", k < n); }); stand.setAttribute("aria-label", n + " van " + DOEL + " V's gepakt");
           if (n >= DOEL) { if (!vol) { vol = Date.now(); api.sfx("unlock"); } else if (Date.now() - vol > 1100) stop(n); return; }
           if (s === "spel") { if (Date.now() - reed > (SECS + 40) * 1000) stop(n); }

@@ -130,7 +130,7 @@
 .vang-score { color: var(--gb-acc2); }
 .vang-timebar { height: 8px; border-radius: 99px; background: rgba(255,255,255,.12); overflow: hidden; margin-bottom: 10px; }
 .vang-timefill { height: 100%; background: linear-gradient(90deg, var(--gb-acc), var(--gb-acc2)); transform-origin: 0 50%; }
-.vang-arena { position: relative; height: 340px; border-radius: var(--gb-r); overflow: hidden; touch-action: none; user-select: none; -webkit-user-select: none; background: linear-gradient(180deg, #123227 0%, #0c1f20 55%, #0a1520 100%); border: 1px solid var(--gb-line); }
+.vang-arena { position: relative; flex: 1 1 0; min-height: 240px; max-height: 620px; border-radius: var(--gb-r); overflow: hidden; touch-action: none; user-select: none; -webkit-user-select: none; background: linear-gradient(180deg, #123227 0%, #0c1f20 55%, #0a1520 100%); border: 1px solid var(--gb-line); }
 .vang-sun { position: absolute; top: -40px; right: -30px; width: 160px; height: 160px; border-radius: 50%; background: radial-gradient(circle, rgba(255,210,120,.4), transparent 70%); pointer-events: none; }
 .vang-leaf { position: absolute; left: 0; top: 0; width: 60px; height: 60px; padding: 0; border: 0; background: transparent; cursor: pointer; will-change: transform; touch-action: none; }
 .vang-leaf-in { display: block; font-size: 40px; line-height: 60px; text-align: center; transition: transform .3s, opacity .3s; filter: drop-shadow(0 4px 6px rgba(0,0,0,.4)); }
@@ -215,19 +215,19 @@ button.stroom-cell:active { background: #26325a; }
 .woord-dots { display: flex; justify-content: center; gap: 8px; margin-bottom: 14px; }
 .woord-dot { width: 12px; height: 12px; border-radius: 50%; background: rgba(255,255,255,.2); }
 .woord-dot.is-cur { background: var(--gb-acc); transform: scale(1.25); } .woord-dot.is-done { background: var(--gb-good); }
-.woord-slots { display: flex; justify-content: center; flex-wrap: wrap; gap: 6px; margin-bottom: 20px; perspective: 600px; }
-.woord-slot { width: 46px; height: 58px; border-radius: 12px; border: 2px dashed rgba(255,255,255,.35); background: rgba(255,255,255,.05); font-size: 28px; font-weight: 900; cursor: pointer; display: grid; place-items: center; padding: 0; }
+.woord-slots { display: flex; justify-content: center; gap: 5px; margin-bottom: 20px; perspective: 600px; }
+.woord-slot { flex: 0 1 56px; min-width: 0; height: 60px; border-radius: 12px; border: 2px dashed rgba(255,255,255,.35); background: rgba(255,255,255,.05); font-size: 28px; font-weight: 900; cursor: pointer; display: grid; place-items: center; padding: 0; }
 .woord-slot.is-filled { border-style: solid; border-color: var(--gb-acc); background: rgba(243,146,0,.18); animation: gbPop .2s ease; }
 .woord-slot.is-locked { border-color: var(--gb-acc2); background: rgba(255,179,71,.28); cursor: default; }
 .woord-slots.is-right .woord-slot { border-color: var(--gb-good); background: rgba(62,207,142,.25); }
 .woord-slots.is-flip .woord-slot { animation: woordFlip .7s ease both; animation-delay: calc(var(--i) * 70ms); }
 @keyframes woordFlip { 0% { transform: rotateX(0); } 50% { transform: rotateX(90deg); } 100% { transform: rotateX(0); } }
 .woord-tiles { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
-.woord-tile { width: 54px; height: 62px; border-radius: 14px; border: 1px solid rgba(255,255,255,.3); background: linear-gradient(160deg, #46528a, #2b3560); font-size: 28px; font-weight: 900; cursor: pointer; box-shadow: 0 6px 0 #171d3a; transition: transform .1s, opacity .2s; padding: 0; }
+.woord-tile { width: 54px; height: 60px; border-radius: 14px; border: 1px solid rgba(255,255,255,.3); background: linear-gradient(160deg, #46528a, #2b3560); font-size: 28px; font-weight: 900; cursor: pointer; box-shadow: 0 6px 0 #171d3a; transition: transform .1s, opacity .2s; padding: 0; }
 .woord-tile:active { transform: translate3d(0,4px,0); }
 .woord-tile.is-used, .woord-tile:disabled { opacity: .2; box-shadow: none; cursor: default; }
 .woord-hint { display: block; margin: 0 auto; }
-@media (max-width: 380px) { .woord-slot { width: 38px; height: 50px; font-size: 24px; } .woord-tile { width: 46px; height: 56px; } }
+
 
 
 .vang-leaf.is-gold .vang-leaf-in{filter:drop-shadow(0 0 10px #fde047) drop-shadow(0 0 4px #f39200) saturate(1.4)}
@@ -235,3 +235,67 @@ button.stroom-cell:active { background: #26325a; }
 .vang-pop.is-gold{color:#fde047;font-size:1.7rem}
 @keyframes vangPop{from{opacity:1}to{opacity:0;translate:0 -46px}}
 @media (prefers-reduced-motion:reduce){ .vang-pop{animation:none;opacity:0} }
+
+/* ---------- het speelveld vult het scherm ---------- */
+.game>.g-scherm:not(.met-uitleg), .game>.g-vang:not(.met-uitleg), .game>.g-stroom:not(.met-uitleg), .game>.g-woord:not(.met-uitleg) { display: flex; flex-direction: column; }
+/* scherm */
+.scherm-loper span { transition: transform .4s ease-in, opacity .4s; }
+.scherm-loper.is-binnen span { transform: translateY(-46px) scale(.45); opacity: 0; }
+.scherm-tijd.is-krap i { background: var(--bad); }
+.scherm-gang { margin-top: auto; }
+.scherm .gb-msg { margin-top: 6px; }
+.scherm .g-row { margin: 8px 0 0; }
+@media (max-height: 860px) {
+  .scherm-stap { margin-bottom: 4px; font-size: 14px; }
+  .scherm-tv { padding: 6px 10px 0; border-width: 4px; }
+  .scherm-head { padding-bottom: 4px; }
+  .scherm-row { padding: 4px 6px; font-size: 15px; }
+  .scherm-stand { display: none; }
+  .scherm-q { margin: 6px 0; font-size: 18px; }
+  .scherm-tip { margin-bottom: 6px; font-size: 15px; }
+  .scherm-deur { height: 78px; }
+  .scherm-loper { height: 44px; } .scherm-loper span { font-size: 32px; line-height: 42px; }
+  .scherm .btn.big { min-height: 52px; }
+}
+/* vang */
+.vang-leaf { width: 64px; height: 64px; }
+.vang-leaf-in { line-height: 64px; font-size: 42px; }
+.vang-leaf.is-gold .vang-leaf-in { filter: drop-shadow(0 0 10px #ffd54d) drop-shadow(0 4px 6px rgba(0,0,0,.4)); }
+.vang-leaf.is-weg .vang-leaf-in { opacity: 0; transform: scale(.6); }
+.vang-mis { position: absolute; width: 44px; height: 44px; margin: -22px 0 0 -22px; border-radius: 50%; border: 3px solid var(--gb-bad); pointer-events: none; animation: vangMis .4s ease-out forwards; }
+@keyframes vangMis { from { transform: scale(.4); opacity: 1; } to { transform: scale(1.3); opacity: 0; } }
+.vang.is-krap .vang-time { color: var(--gb-bad); } .vang.is-krap .vang-timefill { background: var(--gb-bad); }
+.vang-score, .vang-time { display: inline-block; }
+.vang .gb-msg { margin: 6px 0; }
+/* stroom */
+.st-doos { flex: 1 1 0; min-height: 210px; display: grid; place-items: center; container-type: size; }
+@supports (width: 1cqw) { .st-doos .stroom-grid, .st-doos .stroom-grid.st-r5 { width: min(100cqw, calc(100cqh * var(--v, 1)), 540px); } }
+.stroom-grid.st-nieuw { animation: stNieuw .4s cubic-bezier(.2,.8,.2,1); }
+@keyframes stNieuw { from { opacity: 0; transform: scale(.94); } }
+.stroom .g-msg { text-align: center; margin: 6px 0; }
+.stroom .g-row { margin: 0; }
+/* woord */
+.woord-dots { margin-bottom: 6px; }
+.woord-teller { margin: 0 0 auto; text-align: center; font-size: 16px; font-weight: 700; color: var(--gb-muted); }
+.woord-slots { margin-top: 18px; }
+.woord .gb-msg { margin: 0 0 auto; padding-bottom: 12px; }
+.woord-slot.is-nieuw { animation: none; }
+.woord-slots.is-nieuw .woord-slot { animation: gbPop .3s ease backwards; animation-delay: calc(var(--i) * 40ms); }
+.woord-tiles.is-nieuw .woord-tile { animation: gbPop .3s ease backwards; animation-delay: calc(var(--i) * 40ms + 150ms); }
+.woord-tile:active { transform: translate3d(0,4px,0); box-shadow: 0 2px 0 #171d3a; }
+@media (min-width: 700px) { .woord-slot { flex-basis: 70px; height: 78px; font-size: 36px; } .woord-tile { width: 70px; height: 76px; font-size: 34px; } .woord-slots { gap: 8px; margin-bottom: 30px; } .woord-tiles { gap: 12px; margin-bottom: 26px; } }
+@media (prefers-reduced-motion: reduce) { .scherm-loper span { transition: none; } }
+/* kluisjacht (spel in quest.js): op een kleine telefoon past alles zonder scrollen */
+@media (max-height: 860px) {
+  .g-kluisjacht .kj-top { gap: 16px; margin-bottom: 6px; }
+  .g-kluisjacht .kj-top .kj-kluis { width: 70px; height: 84px; }
+  .g-kluisjacht .kj-kluis .kl-num { font-size: .8rem; margin-bottom: 8px; padding: 1px 6px; }
+  .g-kluisjacht .kj-klok { font-size: 2.3rem; }
+  .g-kluisjacht .kj-lijst { gap: 5px; }
+  .g-kluisjacht .kj-vak { padding: 4px 8px; gap: 8px; }
+  .g-kluisjacht .kj-vak img { width: 44px; height: 44px; }
+  .g-kluisjacht .kj-vak strong { font-size: .92rem; line-height: 1.2; }
+  .g-kluisjacht .g-msg { margin: 4px 0; min-height: 0; }
+  .g-kluisjacht .g-row { margin: 6px 0 0; }
+  .g-kluisjacht .kj-ai { margin: 2px 0 0; font-size: .75rem; }
+}

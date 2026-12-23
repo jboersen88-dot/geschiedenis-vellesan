@@ -2,7 +2,6 @@
 .dm-veld{display:block;width:100%;height:min(56vh,520px);border-radius:20px;margin-bottom:12px;touch-action:none;user-select:none;-webkit-user-select:none}
 .dm-veld:focus{outline:none}
 .gc-row.dm-pijlen[hidden]{display:none}.gc-row.dm-pijlen:not([hidden]){display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.dm-pijlen .btn{min-width:0;padding:0;font-size:1.35rem}
-@media (max-height:740px) and (max-width:600px){.dm-veld{height:47vh}}
 
 .uf{display:grid;gap:12px}
 .uf-streep{display:flex;gap:6px}.uf-streep i{flex:1;height:5px;border-radius:5px;background:var(--line);overflow:hidden}.uf-streep b{display:block;height:100%;border-radius:5px;background:var(--accent);transform:scaleX(0);transform-origin:0 50%}
@@ -19,4 +18,11 @@
 
 /* de achtervolging in 3D ligt over de 2D-tekening, die de aanrakingen blijft opvangen */
 .rc-doos{position:relative;margin-bottom:12px}.rc-doos .rc-veld{margin:0}.rc-3d{position:absolute;left:0;top:0;width:100%!important;height:100%!important;border-radius:20px;pointer-events:none}
-.g-race .rc-veld{height:min(52vh,480px)}@media (max-height:740px) and (max-width:600px){.g-race .rc-veld{height:43vh}}
+/* het speelveld vult het scherm */
+.game>.g-race:not(.met-uitleg),.game>.g-dansmee:not(.met-uitleg),.game>.g-dans:not(.met-uitleg){display:flex;flex-direction:column}
+.g-race .rc-doos{flex:1 1 0;min-height:200px;max-height:640px}
+.g-race .rc-veld{position:absolute;inset:0;height:100%}
+.g-race .g-msg,.g-dansmee .g-msg,.g-dans .g-msg{text-align:center;margin:6px 0 8px}
+.g-dansmee .dm-veld{flex:1 1 0;min-height:220px;height:auto;max-height:660px;margin-bottom:10px}
+.dv-doos{flex:1 1 0;min-height:240px;display:grid;place-items:center;container-type:size;margin-bottom:6px}
+@supports (width:1cqw){ .dv-doos .dv-vloer{width:min(100cqw,100cqh,560px);margin:0} }

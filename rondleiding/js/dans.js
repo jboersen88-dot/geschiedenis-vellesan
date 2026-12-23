@@ -75,7 +75,7 @@
       start.remove(); msg.textContent = "Luister naar de beat..."; tegels[4].focus({ preventScroll: true });
       mz = Muziek(api, "vloer", T, function () { return reeks >= 5 ? 1 : reeks >= 1 || i < 3 ? 0.6 : 0.3; }); plan(volgende, T[2]); klop(0);
     } }, "Start de muziek!");
-    [count, vloer, msg, start].forEach(function (n) { host.appendChild(n); });
+    [count, el("div", { class: "dv-doos" }, vloer), msg, start].forEach(function (n) { host.appendChild(n); });
     zet(4);
     function plan(f, t) { clearTimeout(wacht); wacht = setTimeout(f, Math.max(0, (t - mz.nu()) * 1000)); }
     function klop(k) { if (ended || api.reduced || k > N * 2 + 4) return; pols = setTimeout(function () { if (dier.animate) dier.animate([{ transform: "scale(1.14)" }, { transform: "none" }], { duration: 260, easing: "ease-out" }); klop(k + 1); }, Math.max(0, (T[k] - mz.nu()) * 1000)); }
@@ -85,16 +85,17 @@
       if (i >= N) return finish();
       var k; do { k = Math.floor(Math.random() * 9); } while (k === waar);
       licht0 = mz.nu(); dicht = T[4 + i * 2]; aan = k; i++;
-      count.textContent = "Pas " + i + " van " + N + (reeks >= 5 ? " · 🔥 " + reeks + " op een rij" : "");
+      count.textContent = "Pas " + i + " van " + N + " · " + punten + " punten";
       tegels[k].style.setProperty("--duur", Math.max(200, (dicht - licht0) * 1000) + "ms"); tegels[k].classList.add("aan");
-      plan(function () { af(k, "mis"); reeks = 0; msg.textContent = "Te laat!"; volgende(); }, dicht + 0.25);
+      plan(function () { af(k, "mis"); reeks = 0; msg.textContent = "Te laat!"; api.plus(tegels[k], "Te laat", "fout"); volgende(); }, dicht + 0.25);
     }
     function af(k, hoe) { aan = -1; tegels[k].classList.remove("aan"); tegels[k].classList.add(hoe); setTimeout(function () { tegels[k].classList.remove(hoe); }, 220); }
     function stap(k) {
       if (ended || aan < 0) return;
-      if (k !== aan) { reeks = 0; api.sfx("bad"); msg.textContent = "Niet die! Kijk waar het licht is."; return; }
+      if (k !== aan) { reeks = 0; api.sfx("bad"); api.schud(tegels[k], 5); msg.textContent = "Niet die! Kijk waar het licht is."; return; }
       var top = Math.abs(mz.nu() - dicht) < 0.17;
       punten += top ? 2 : 1; raak++; reeks++; zet(k); af(k, top ? "top" : "goed"); if (top) api.burst(tegels[k], 8);
+      api.plus(tegels[k], reeks >= 5 && reeks % 5 === 0 ? reeks + " op rij!" : top ? "+2" : "+1", top || reeks % 5 === 0 ? "reeks" : ""); api.plof(dier);
       msg.textContent = top ? "Precies op de maat!" : "Goed! Wacht tot de ring dicht is.";
       plan(volgende, dicht + 0.26);
     }
@@ -108,7 +109,7 @@
       if (ended) return; ended = true; clearTimeout(pols);
       count.textContent = raak + " van " + N + " passen goed"; msg.textContent = "Applaus! Je hebt " + punten + " punten.";
       danser.classList.add("buig"); api.burst(vloer, 40);
-      wacht = setTimeout(function () { mz.stop(); api.done(punten >= N * 1.4 ? 3 : raak >= N / 2 ? 2 : 1); }, 1900);
+      wacht = setTimeout(function () { mz.stop(); api.done(punten >= N * 1.4 ? 3 : raak >= N / 2 ? 2 : 1, { score: punten }); }, 1900);
     }
     return function () { ended = true; clearTimeout(wacht); clearTimeout(pols); if (mz) mz.stop(); };
   } });
@@ -194,7 +195,7 @@
     }
     function einde() {
       if (klaar) return; klaar = true; knoppen.hidden = true; if (stopSensor) stopSensor(); var deel = punten / (N * 3); api.burst(cv, 40);
-      msg.textContent = "Wat een show! " + punten + " van " + N * 3 + " punten."; setTimeout(function () { if (uit) return; mz.stop(); api.done(deel >= 0.75 ? 3 : deel >= 0.4 ? 2 : 1); }, 1600);
+      msg.textContent = "Wat een show! " + punten + " van " + N * 3 + " punten."; setTimeout(function () { if (uit) return; mz.stop(); api.done(deel >= 0.75 ? 3 : deel >= 0.4 ? 2 : 1, { score: punten }); }, 1600);
     }
     function lus(ts) {
       if (uit) return; raf = requestAnimationFrame(lus); if (kort && ts - laatste < 60) return; laatste = ts;
