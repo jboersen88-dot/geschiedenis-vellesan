@@ -1781,6 +1781,7 @@ function bogenStap() {
   }
 }
 function boogMeld(b) {
+  if (LET.n) return;
   if (SG.aan || LAW.aan || KR.aan) return;
   const sl = 'boog-' + b.soort, eerst = !spel.tips[sl];
   spel.tips[sl] = 1;
