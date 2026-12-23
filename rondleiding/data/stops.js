@@ -25,9 +25,12 @@ window.RONDLEIDING = {
   prijs: { aantal: 8, tekst: "Laat je pas zien aan iemand van de school. Dan krijg je je prijs!" },
   // "plan" = de etage recht van boven (voor de 3D-kaart), "p3" zet x/y van een stop om naar die kaart, "muur" = buitenmuur in procenten.
   etages: [
-    { naam: "Begane grond", kort: "BG", kaart: "img/vloer-0.webp", w: 1100, h: 700, plan: "img/plan-0.webp", p3: [0.8379, -0.2696, 23.471, 0.6764, 1.156, -35.221],
+    // "zones" = lokalen met een eigen kleur (hoekpunten x,y in beeldpunten van "plan", 1400 x 682). Volgens de docent, 23 dec 2026.
+    { naam: "Begane grond", kort: "BG", zones: [{ naam: "Nieuwe HV-leerlijn (B08 tot B11)", kort: "HV", kleur: "#ff4fa0", vlakken: [[903, 478, 1003, 462, 1040, 555, 912, 582], [1018, 465, 1115, 448, 1150, 538, 1042, 558], [1130, 448, 1225, 435, 1262, 520, 1153, 540], [1240, 440, 1333, 430, 1362, 508, 1265, 522]] }],
+       kaart: "img/vloer-0.webp", w: 1100, h: 700, plan: "img/plan-0.webp", p3: [0.8379, -0.2696, 23.471, 0.6764, 1.156, -35.221],
       muur: [[[1.79,69.79],[2.07,75.22],[9.29,74.49],[9.07,80.94],[42.21,76.83],[43.0,95.45],[56.57,92.38],[58.57,88.27],[96.21,79.18],[97.21,74.78],[96.79,69.06],[95.36,63.2],[93.43,62.9],[94.36,59.09],[93.43,57.92],[92.86,53.37],[91.36,54.69],[91.64,59.24],[64.43,62.9],[62.5,64.22],[60.64,47.21],[51.0,47.65],[50.64,43.26],[53.21,43.11],[54.14,39.15],[80.43,37.83],[81.71,44.13],[80.64,48.97],[82.21,47.07],[83.5,54.11],[92.07,52.79],[92.29,49.12],[89.57,36.95],[90.36,32.7],[89.57,31.67],[87.07,19.35],[85.57,18.91],[84.21,13.64],[75.36,6.6],[74.86,8.06],[76.43,17.45],[75.43,18.33],[71.64,17.3],[70.64,19.5],[60.43,19.35],[59.79,17.01],[55.79,16.86],[55.21,19.21],[52.71,19.21],[51.86,18.18],[50.93,6.6],[47.14,7.18],[45.79,6.01],[42.86,6.01],[41.07,12.61],[40.07,13.2],[40.0,11.0],[39.36,10.85],[38.43,13.49],[37.21,13.78],[36.5,17.74],[38.5,20.53],[38.64,22.14],[36.21,22.29],[36.29,19.35],[35.57,19.35],[35.14,23.46],[32.64,23.46],[32.71,19.35],[32.0,19.5],[31.79,22.29],[29.29,22.29],[29.14,15.1],[14.79,14.66],[14.43,19.06],[12.86,19.5],[12.36,23.46],[12.36,32.99],[10.64,53.81],[3.36,55.43]]] },
-    { naam: "1e etage", kort: "1", kaart: "img/vloer-1.webp", w: 1233, h: 800, plan: "img/plan-1.webp", p3: [0.9016, -0.2958, 27.823, 0.7278, 1.2683, -46.638],
+    { naam: "1e etage", kort: "1", zones: [{ naam: "Mavo promotie (B26 en B27)", kort: "MP", kleur: "#ffd23f", vlakken: [[598, 300, 708, 300, 722, 428, 602, 432], [606, 478, 738, 464, 748, 585, 620, 602]] }],
+       kaart: "img/vloer-1.webp", w: 1233, h: 800, plan: "img/plan-1.webp", p3: [0.9016, -0.2958, 27.823, 0.7278, 1.2683, -46.638],
       muur: [[[98.07,75.66],[94.57,60.85],[93.07,60.7],[93.64,57.04],[89.79,56.16],[89.21,57.48],[86.93,57.33],[87.0,55.87],[88.36,55.57],[91.57,48.53],[88.79,35.78],[89.36,31.96],[88.43,29.03],[88.43,25.95],[86.07,18.48],[84.5,17.89],[81.36,4.25],[75.0,3.67],[72.93,11.14],[73.5,16.28],[71.21,16.42],[70.43,18.48],[59.71,18.04],[59.36,15.98],[55.64,15.84],[55.14,17.89],[51.93,17.74],[50.57,8.5],[47.64,6.16],[42.93,6.01],[41.93,12.46],[40.0,12.46],[38.43,15.98],[37.0,15.84],[36.0,21.85],[30.71,21.7],[30.57,16.72],[27.79,13.49],[15.43,13.93],[15.14,15.69],[13.64,16.13],[11.0,54.84],[4.07,56.3],[2.5,70.53],[3.07,76.69],[7.57,76.25],[7.5,73.02],[9.0,72.73],[9.21,75.66],[10.07,76.1],[9.79,82.11],[41.64,78.15],[42.29,96.04],[55.0,93.26],[56.86,89.3],[88.43,82.11],[88.14,79.62],[90.93,81.38],[96.93,79.18],[96.93,76.25]]] },
     { naam: "Zolder", kort: "2", kaart: "img/vloer-2.webp", w: 1210, h: 760, plan: "img/plan-2.webp", p3: [0.7926, -0.2517, 30.913, 0.6399, 1.0794, -39.407],
       muur: [[[95.14,75.37],[90.93,57.04],[86.21,56.74],[86.57,54.55],[87.57,54.11],[87.57,52.49],[90.21,47.51],[87.29,36.07],[87.93,33.28],[84.5,20.09],[83.21,19.79],[80.21,7.62],[78.5,6.6],[73.93,6.6],[70.93,19.94],[69.71,20.09],[69.57,21.7],[63.21,21.55],[60.07,20.53],[59.79,19.35],[56.86,19.21],[53.79,20.97],[52.29,8.06],[44.21,7.33],[44.14,11.73],[42.36,11.73],[41.29,13.2],[41.0,20.09],[38.86,22.58],[37.86,28.15],[33.21,28.15],[33.07,23.46],[32.0,23.31],[31.86,21.7],[25.79,13.34],[20.29,21.11],[19.43,21.11],[19.14,22.73],[17.93,22.87],[15.43,58.06],[9.29,59.09],[8.29,70.38],[21.5,81.09],[27.14,80.06],[29.57,81.09],[42.93,78.74],[43.57,94.72],[55.29,92.08],[56.64,88.71],[89.36,81.23],[92.36,79.77]]] }
@@ -152,9 +155,7 @@ window.RONDLEIDING = {
       uitleg: "In deze gang krijg je economie, wiskunde, biologie, natuurkunde en scheikunde. Anders dan op de basisschool loop je elke les naar een ander lokaal.",
       loop: "Loop vanuit Hal 2 de gang in. Je ziet lokalen met een B en een nummer.",
       opdrachten: [
-        { type: "koppel", vraag: "Rooster-puzzel: welk vak hoort bij welk lokaal?",
-          links: ["B01", "B03", "B05", "B06"],
-          rechts: ["Economie", "Wiskunde", "Biologie", "Scheikunde"] }
+        { type: "licht", vraag: "Het licht is uit in de gang! Zoek met je zaklamp de code van de deur.", beeld: "media/s08.jpg" }
       ]
     },
     {
@@ -192,7 +193,7 @@ window.RONDLEIDING = {
     {
       id: "s17", kort: "Wiskunde, B08 en B09", item: ["📐", "Geodriehoek"], code: "WOLK", naam: "Nieuwbouw beneden", sub: "B08 tot B11", etage: 0, x: 78, y: 46,
       clip: "media/s17.mp4", poster: "media/s17.jpg",
-      uitleg: "Dit is de begane grond van het nieuwe gebouw. In B08 en B09 krijg je wiskunde. Door de grote ramen kijk je op de binnentuin.",
+      uitleg: "Dit is de begane grond van het nieuwe gebouw. In B08 en B09 krijg je wiskunde. De vier lokalen B08 tot B11 zijn voor de nieuwe HV-leerlijn. Door de grote ramen kijk je op de binnentuin.",
       loop: "Loop naar het nieuwe gebouw aan de andere kant van de binnentuin.",
       opdrachten: [
         { type: "getal", vraag: "Wiskunde-uitdaging: raad het getal tussen 1 en 50. Je krijgt hints!" }
@@ -243,15 +244,17 @@ window.RONDLEIDING = {
       uitleg: "Dit is het nieuwe deel van de school, met gele deuren en grote ramen. Hier krijg je onder andere Nederlands, Engels en wiskunde.",
       loop: "Loop van het oude gebouw naar de nieuwbouw. De vloer wordt glad en grijs.",
       opdrachten: [
-        { type: "sorteer", vraag: "Wat neem je mee? Sleep elk ding naar de goede les.",
-          bakken: ["Wiskunde", "Talen"],
-          items: [ ["Geodriehoek", 0], ["Rekenmachine", 0], ["Passer", 0], ["Woordenboek", 1], ["Leesboek", 1], ["Koptelefoon voor luisteren", 1] ] }
+        { type: "tas", vraag: "Elke dag andere lessen. Wat gaat er mee in je tas?", seconden: 6,
+          dagen: [{ naam: "Maandag", vakken: ["Wiskunde", "Gym"] }, { naam: "Dinsdag", vakken: ["Talen", "Aardrijkskunde"] }, { naam: "Woensdag", vakken: ["Gym", "Talen"] }],
+          altijd: [["🥪", "Broodtrommel"], ["✏️", "Etui"], ["💧", "Waterfles"]],
+          nooit: [["🎮", "Spelcomputer"], ["🧸", "Knuffelbeer"], ["🐹", "Hamster"], ["🛋️", "Bank"]],
+          vakken: { "Wiskunde": [["📐", "Geodriehoek"], ["🧮", "Rekenmachine"]], "Gym": [["👟", "Gymschoenen"], ["👕", "Schoolshirt"]], "Talen": [["📖", "Woordenboek"], ["🎧", "Koptelefoon"]], "Aardrijkskunde": [["🗺️", "Atlas"]] } }
       ]
     },
     {
       id: "s15", kort: "Geschiedenis en aardrijkskunde", item: ["🌍", "Wereldbol"], code: "UIL", naam: "De lift, B26 en B27", sub: "Geschiedenis en aardrijkskunde", etage: 1, x: 49, y: 60,
       clip: "media/s15.mp4", poster: "media/s15.jpg",
-      uitleg: "Aan het eind van de gang is de lift, voor leerlingen die niet goed kunnen traplopen. In B26 krijg je geschiedenis. In B27 krijg je aardrijkskunde.",
+      uitleg: "Aan het eind van de gang is de lift, voor leerlingen die niet goed kunnen traplopen. In B26 krijg je geschiedenis. In B27 krijg je aardrijkskunde. Hier komt ook de mavo promotie.",
       loop: "Loop de gang van de nieuwbouw helemaal uit. Aan het eind zie je de liftdeur.",
       opdrachten: [
         { type: "lift", vraag: "Lift-geheugen! Onthoud de knoppen die oplichten en druk ze in dezelfde volgorde." }
@@ -343,7 +346,10 @@ window.RONDLEIDING = {
       ["Wie alt bist du?", 1, "Hoe oud ben je?"],
       ["¿Cuántos años tienes?", 2, "Hoe oud ben je?"]
     ] },
-    { type: "dans", vraag: "Onze school heeft een dansklas. Dans jij ook op de maat?", stappen: 24 }
+    { type: "dans", vraag: "Onze school heeft een dansklas. Dans jij ook op de maat?", stappen: 24 },
+    // de echte Poederrit (snowboard/nieuw), zonder vragen
+    { type: "sneeuw", vraag: "Gym (LO), maar dan in de sneeuw! Rij, spring en doe tricks.", seconden: 45 },
+    { type: "race", vraag: "De dief van de schoolbel vlucht! Rij erachteraan en pak hem." }
   ],
   bonus: [
     { id: "b1", uit: true, code: "RAKET", naam: "De grote trap", clip: "media/b1.mp4", poster: "media/b1.jpg", uitleg: "De monumentale trap uit 1926. Let op de koperen leuning en de zwarte stenen treden." },

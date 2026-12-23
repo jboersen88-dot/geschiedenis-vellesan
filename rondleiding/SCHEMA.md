@@ -12,7 +12,9 @@ Digitale rondleiding voor de open dag (groep 7 en 8). Gezinnen gebruiken vooral 
 | `js/games-a.js` | Mini-games `piano`, `lift`, `schuif`, `tegels`, `skelet`, `lab`, `teken`. |
 | `js/games-b.js` | Mini-games `scherm`, `automaat`, `getal`, `vang`, `stroom`, `typen`, `sorteer`, `woord`. |
 | `js/map3d.js`, `css/map3d.css` | De 3D-plattegrond: etages als platen met glazen buitenmuren; draaien, kantelen, schuiven en zoomen met vingers of muis. Gebruikt per etage `plan`, `p3` en `muur` uit `data/stops.js`; maken met `tools/maak-3d-kaart.py`. Zonder dit bestand valt de kaart terug op de oude gestapelde plaatjes. |
-| `js/games-c.js` | Speelhal-games `goedfout`, `memory`, `etage` (ook gebruikt voor "Welk vak?") en `winkel` (Het winkeltje: kies een prijs; velden `seconden`, `waar: [emoji, woord]`). |
+| `js/games-c.js` | Speelhal-games `goedfout`, `memory`, `etage` (met `etages`, of per plek eigen antwoorden: `{ v, beeld, alt, opties }`, `opties[0]` is goed), `talenrace` (`zinnen: [zin, taal 0-2, betekenis]`), `basket` (`seconden`, `doel`) en `dans` (`stappen`). |
+| `js/games-d.js`, `css/games-d.css` | `licht` (zaklamp; `beeld`), `tas` (vegen; `dagen`, `altijd`, `nooit`, `vakken`, `seconden`), `race` (kleine EduRacer) en `sneeuw` (opent `snowboard/nieuw/` in een kort ritje zonder vragen; `seconden`, `zilver`, `goud` = punten voor 2 en 3 sterren). |
+| `js/zaak.js` | De zaak van de schoolbel: 12 verzonnen verdachten en aanwijzingen, voor elke speler anders. Scherm `#/dossier` staat in `quest.js`. |
 | `GAMES.md` | Het contract voor een nieuwe mini-game. |
 | `img/vloer-N.webp` | Plattegrond per etage met doorzichtige achtergrond (uit `img/kaart-N.jpg`). |
 | `media/<id>.mp4/.jpg` | Filmpje en stilstaand beeld per stop. `media/intro.mp4` is de montage op het startscherm. |
@@ -44,6 +46,16 @@ Optionele velden:
 - `vandaag: "..."`: één zin over wat er op de open dag in dit lokaal te doen is. Staat er iets, dan komt er een kaartje "Vandaag hier" boven de uitleg. Leeg of weg: niets te zien.
 
 Een filmpje toevoegen bij een stop zonder film: zet `media/<id>.mp4` (staand, 480 x 854) en `media/<id>.jpg` neer en vul `clip` en `poster` in.
+
+- `ondertitels: [[seconde, tekst], ...]`: ondertitels bij een film met de stem van de docent.
+- `na: "s16"`: in de route komt deze stop na `s16`, ook al staat hij achteraan in de lijst. Zo blijven oude links met een nummer kloppen.
+- Bij `lab`: `recept` (stoffen in de goede volgorde) en `kaarten: [[zin, afzender, klopt]]`. De kaarten hangen in het echt bij het lab: `qr/lab.pdf`, gemaakt met `tools/maak-labkaarten.js`.
+- Bij een etage: `zones: [{ naam, kort, kleur, vlakken: [[x, y, ...]] }]`: lokalen met een eigen kleur. De hoekpunten zijn beeldpunten van `img/plan-N.webp` (1400 x 682). De legenda onder de kaart komt vanzelf.
+
+## De zaak van de schoolbel
+
+- Verhaal: iemand heeft de schoolbel in de grote kluis gestopt. Elk nieuw spelletje geeft een aanwijzing. Na de laatste aanwijzing past er nog precies één verdachte.
+- Dader aangewezen: dan volgt de achtervolging (`race` uit de speelhal, mag je overslaan). Daarna de kluis. De zaak houdt niemand tegen: de kluis gaat open na `prijs.aantal` spelletjes, ook zonder dader.
 
 ## Volgorde en adressen
 

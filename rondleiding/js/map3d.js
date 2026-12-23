@@ -25,6 +25,7 @@
       var f = E("div", { class: "m3-floor", "data-fi": fi });
       f.appendChild(E("div", { class: "m3-slab", "aria-hidden": "true" }));
       f.appendChild(E("img", { class: "m3-tex", src: e.plan, alt: "", draggable: "false" }));
+      if (e.zones && opts.zone) f.appendChild(opts.zone(e));
       (e.muur || []).forEach(function (poly) {
         for (var k = 0; k < poly.length; k++) {
           var a = poly[k], b = poly[(k + 1) % poly.length];
@@ -59,8 +60,21 @@
       return b;
     }
 
+    /* het dier van de speler: loopt van de vorige plek naar de volgende (opts.loper = { dier, van, naar: { fi, x, y } }) */
+    var lp = opts.loper, lpEl = null;
+    if (lp && lp.naar) { lpEl = E("div", { class: "m3-loper", "aria-hidden": "true" }, E("b", { text: lp.dier })); floors[lp.naar.fi].appendChild(lpEl); }
+    function zetLoper(loop) {
+      if (!lpEl) return;
+      var B = lp.naar, A = lp.van && lp.van.fi === B.fi ? lp.van : B;
+      function t(p, h) { return "translate3d(" + p.x / 100 * W + "px," + p.y / 100 * H + "px," + (h || 0) + "px)"; }
+      lpEl.style.transform = t(B, 0);
+      if (!loop || reduced || A === B || !lpEl.animate) return;
+      var fr = [], n = 12; for (var i = 0; i <= n; i++) fr.push({ transform: t({ x: A.x + (B.x - A.x) * i / n, y: A.y + (B.y - A.y) * i / n }, i % 2 ? 14 : 0) });
+      lpEl.animate(fr, { duration: 2200, delay: 500, fill: "backwards" });
+    }
+
     /* maten: de wereld is zo breed als het beeld, de etages liggen op afstand gap */
-    var W = 0, H = 0, gap = 0;
+    var W = 0, H = 0, gap = 0, eerste = true;
     function layout() {
       var vw = view.clientWidth || 360;
       W = vw * (vw < 520 ? 1.12 : 0.92); H = W * PH / PW; gap = W * gapF;
@@ -76,7 +90,7 @@
           w.style.transform = "translate3d(" + x1 + "px," + y1 + "px,0) rotateZ(" + ang + "deg) rotateX(90deg)";
         });
       });
-      place();
+      place(); zetLoper(eerste); eerste = false;
     }
 
     function floorZ(fi) {

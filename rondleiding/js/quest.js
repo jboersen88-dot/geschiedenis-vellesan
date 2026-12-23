@@ -22,7 +22,7 @@
   var BASETITLE = document.title;
 
   /* ================= opslag ================= */
-  function fresh() { return { agent: null, briefed: false, found: {}, secrets: {}, opd: {}, sterren: {}, done: {}, ans: {}, kluis: false, geluid: true, laatst: null }; }
+  function fresh() { return { agent: null, briefed: false, found: {}, secrets: {}, opd: {}, sterren: {}, done: {}, ans: {}, kluis: false, geluid: true, laatst: null, zaak: null, loper: null }; }
   var state = fresh();
   try {
     var raw = localStorage.getItem(KEY);
@@ -135,6 +135,8 @@
     var now = Date.now();
     if ((name === "zoomin" || name === "zoomout") && now - lastSfx < 250) return;
     lastSfx = now;
+    var tr = { good: 18, bad: [40, 40, 40], coin: 14, unlock: [20, 40, 60], boom: 200, bel: [80, 60, 80] }[name];
+    if (tr && navigator.vibrate && !reduced && (!navigator.userActivation || navigator.userActivation.hasBeenActive)) { try { navigator.vibrate(tr); } catch (e) {} }
     var m = /^note:(\d+)$/.exec(name || "");
     if (m) { var f = 523.25 * Math.pow(2, +m[1] / 12); tone(f, 0, 0.5, "triangle", 0.5); tone(f * 2, 0, 0.25, "sine", 0.12); return; }
     switch (name) {
@@ -150,6 +152,7 @@
       case "win": [523, 659, 784, 1047].forEach(function (f, i) { tone(f, i * 0.11, 0.4, "triangle", 0.35); }); tone(1568, 0.45, 0.6, "sine", 0.2); break;
       case "zoomin": sweep(0, 0.38, 0.16, 400, 2600); break;
       case "zoomout": sweep(0, 0.38, 0.14, 2200, 350); break;
+      case "bel": [0, 0.5, 1].forEach(function (t) { [1318, 1661, 2637].forEach(function (f, i) { tone(f, t, 0.9, "sine", 0.3 / (i + 1)); }); }); break;
       case "boom": tone(110, 0, 0.6, "sine", 0.6, 40); noise(0, 0.5, 0.25, 200); break;
     }
   }
@@ -351,6 +354,7 @@
       if (h === "kaart") return renderMap();
       if (h === "kluisje") return renderLocker();
       if (h === "finale") return renderFinale();
+      if (h === "dossier") return renderDossier();
       if (h === "bonus") { if (!bonus.length) { toast(UIT_MSG); return go("#/kaart"); } return renderBonus(); }
       if (h === "speelhal") return renderHall();
       if (h === "briefing") return renderBriefing();
@@ -454,23 +458,116 @@
   }
   function renderBriefing() {
     var steps = [
+      { em: "🔔", t: "De schoolbel is weg!", p: "Iemand heeft de bel gepakt en in de grote kluis gestopt. Zonder bel is er geen pauze! Jij gaat de dader zoeken." },
       { ic: "film", t: "Kijk en loop", p: "Bij elke plek zie je een filmpje. Zo weet je waar je heen moet." },
       { ic: "scan", t: "Scan de poster", p: "Op elke plek hangt een poster met een QR-code. Scan hem. Dan gaat het spelletje open." },
-      { ic: "locker", t: "Speel en verzamel", p: "Bij elke plek speel je een kort spelletje. Je wint iets voor je kluisje." },
-      { ic: "lock", t: "Win de prijs", p: "Je hoeft niet alles te doen. Speel " + prizeGoal() + " spelletjes, waar je maar wilt. Dan mag je de grote kluis kraken en win je een prijs!" }
+      { ic: "locker", t: "Speel en verzamel", p: "Bij elke plek speel je een kort spelletje. Je wint iets voor je kluisje én een aanwijzing over de dader." },
+      { ic: "lock", t: "Red de bel", p: "Je hoeft niet alles te doen. Speel " + prizeGoal() + " spelletjes, waar je maar wilt. Pak de dader, kraak de kluis en win een prijs!" }
     ];
     var i = 0, box = el("div", { class: "brief-card", "aria-live": "polite" }), dots = el("div", { class: "dots", "aria-hidden": "true" });
     steps.forEach(function () { dots.appendChild(el("i")); });
     var nextB = btn("Volgende", "big glow block", function () { if (i === 0) stem("welkom"); if (i < steps.length - 1) { i++; sfx("whoosh"); paint(); } else { state.briefed = true; save(); sfx("unlock"); afterSetup(); } });
     function paint() {
       var s = steps[i]; box.textContent = "";
-      box.appendChild(el("div", { class: "brief-in" }, el("div", { class: "brief-ic" }, icon(s.ic)), el("p", { class: "eyebrow", text: "Zo werkt het " + (i + 1) + "/" + steps.length }), el("h2", { text: s.t }), el("p", { class: "lead", text: s.p })));
+      box.appendChild(el("div", { class: "brief-in" }, el("div", { class: "brief-ic" }, s.em ? el("span", { "aria-hidden": "true", text: s.em }) : icon(s.ic)), el("p", { class: "eyebrow", text: i ? "Zo werkt het " + i + "/" + (steps.length - 1) : "Alarm!" }), el("h2", { text: s.t }), el("p", { class: "lead", text: s.p })));
       Array.prototype.forEach.call(dots.children, function (d, k) { d.className = k === i ? "on" : ""; });
       nextB.textContent = i < steps.length - 1 ? "Volgende" : (pendingScan ? "Naar de plek!" : "Naar de kaart!");
     }
     show(el("div", { class: "brief panel glass" }, aiBeeld("briefing", "brief-art"), box, dots, nextB), "setup");
     onLeave(stemStop);
     paint();
+  }
+
+  /* ================= de zaak van de schoolbel (js/zaak.js) ================= */
+  var Zaak = window.Zaak, naGame = null;
+  function aanwijzingen() {
+    if (!Zaak) return [];
+    if (!state.zaak || !state.zaak.f) { state.zaak = Zaak.maak(prizeGoal()); save(); }
+    return state.zaak ? state.zaak.f.slice(0, playedCount()) : [];
+  }
+  function zaakKaart() {
+    var a = aanwijzingen(), z = state.zaak; if (!z) return null;
+    var vol = a.length >= z.f.length;
+    return el("button", { type: "button", class: "zk-kaart glass" + (z.los ? "" : " geheim"), onclick: function () { sfx("tap"); go("#/dossier"); } },
+      el("i", { "aria-hidden": "true", html: Zaak.fig(z.los ? z.wie[z.d] : { k: 0, h: 2 }) }),
+      el("span", null, el("strong", { text: z.los ? "Dader gepakt: " + z.wie[z.d].n : vol ? "Je weet genoeg. Wijs de dader aan!" : "Wie pakte de schoolbel?" }),
+        el("small", { class: "muted", text: z.los ? "De bel ligt nog in de grote kluis." : a.length + " van " + z.f.length + " aanwijzingen. Elk spelletje geeft er een." })), icon("next"));
+  }
+  function renderDossier() {
+    ambient();
+    var a = aanwijzingen(), z = state.zaak; if (!z) return go("#/kaart");
+    var vol = a.length >= z.f.length, wijs = false, bord = el("div", { class: "zk-bord", role: "group", "aria-label": "De verdachten" });
+    var msg = el("p", { class: "g-msg center", "aria-live": "polite", text: a.length ? "Tik op wie het niet kan zijn. Die klapt om." : "Speel een spelletje voor je eerste aanwijzing." });
+    if (z.los) {
+      show([hud(), el("div", { class: "locker-head center" }, el("p", { class: "eyebrow", text: "Zaak opgelost" }), el("h1", { class: "h-display", text: z.wie[z.d].n + " heeft het gedaan!" }),
+        el("p", { class: "lead", text: "Nu nog de bel. Die ligt in de grote kluis." })), el("div", { class: "zk-pak", html: Zaak.fig(z.wie[z.d]) }),
+        el("div", { class: "g-row center" }, btn([icon("lock"), "Naar de grote kluis"], "glow", function () { go("#/finale"); }), btn([icon("map"), "Naar de kaart"], "ghost", function () { go("#/kaart"); }))], "locker");
+      return;
+    }
+    var over = function () { return 12 - z.weg.length; };
+    var tel = el("p", { class: "lead center", text: "" });
+    var kaarten = z.wie.map(function (v, i) {
+      var b = el("button", { type: "button", class: "zk-v", style: { "--d": i * 0.04 + "s" }, "aria-label": Zaak.beschrijf(v), onclick: function () { tik(i); } }, el("i", { html: Zaak.fig(v) }), v.n);
+      bord.appendChild(b); return b;
+    });
+    function paint() { kaarten.forEach(function (b, i) { var w = z.weg.indexOf(i) >= 0; b.classList.toggle("weg", w); b.setAttribute("aria-pressed", w ? "true" : "false"); }); tel.textContent = "Nog " + over() + (over() === 1 ? " verdachte" : " verdachten"); }
+    function tik(i) {
+      if (wijs) return beschuldig(i);
+      var k = z.weg.indexOf(i); if (k >= 0) z.weg.splice(k, 1); else z.weg.push(i);
+      save(); sfx(k >= 0 ? "pop" : "whoosh"); paint();
+    }
+    function beschuldig(i) {
+      if (i !== z.d) { sfx("bad"); msg.textContent = z.wie[i].n + " was het niet. Lees de aanwijzingen nog eens."; if (z.weg.indexOf(i) < 0) z.weg.push(i); save(); paint(); return; }
+      wijs = false; kaarten[i].classList.add("kies"); sfx("boom"); burst(kaarten[i], 40); msg.textContent = "Ja! " + z.wie[i].n + " springt in een auto en rijdt weg!";
+      var ri = hal.findIndex(function (o) { return o.type === "race"; });
+      function los() { naGame = null; z.los = true; save(); sfx("unlock"); renderDossier(); confetti(2500); }
+      acties.textContent = "";
+      if (ri < 0) { setTimeout(los, 900); return; }
+      add(acties, [btn("Erachteraan!", "big glow", function () { naGame = los; openGame(HAL, -1, ri); }), btn("Niet racen", "ghost", los)]);
+      acties.firstChild.focus();
+    }
+    var acties = el("div", { class: "g-row center" });
+    if (a.length) acties.appendChild(btn("Help mij", "ghost", function () { z.weg = []; z.wie.forEach(function (v, i) { if (!Zaak.past(v, a)) z.weg.push(i); }); save(); sfx("whoosh"); paint(); msg.textContent = "Deze verdachten passen bij al jouw aanwijzingen."; }));
+    if (vol) acties.appendChild(btn("Wijs de dader aan", "glow", function (e) { wijs = !wijs; e.currentTarget.textContent = wijs ? "Toch niet" : "Wijs de dader aan"; msg.textContent = wijs ? "Tik nu op de dader." : "Tik op wie het niet kan zijn. Die klapt om."; }));
+    paint();
+    var lijst = el("ul", { class: "zk-lijst" }, z.f.map(function (f, i) { return el("li", { class: i < a.length ? "" : "dicht", text: i < a.length ? Zaak.zin(f) : "Nog een spelletje spelen" }); }).slice(0, a.length + 1));
+    show([hud(), el("div", { class: "locker-head" }, el("p", { class: "eyebrow", text: "Zaakdossier" }), el("h1", { class: "h-display", text: "Wie pakte de schoolbel?" })),
+      el("section", { class: "panel glass" }, el("h2", { text: "Aanwijzingen" }), lijst), tel, bord, msg, acties,
+      el("div", { class: "g-row center" }, btn([icon("map"), "Naar de kaart"], vol ? "ghost" : "", function () { go("#/kaart"); }))], "locker");
+    onLeave(function () { naGame = null; });
+  }
+
+  /* gekleurde lokalen op de plattegrond: etages[].zones = [{ naam, kort, kleur, vlakken: [[x,y,...] in beeldpunten van "plan" (1400x682)] }] */
+  function zoneSvg(e, plat) {
+    var NS = "http://www.w3.org/2000/svg", svg = document.createElementNS(NS, "svg");
+    svg.setAttribute("viewBox", plat ? "0 0 100 100" : "0 0 1400 682"); svg.setAttribute("preserveAspectRatio", "none"); svg.setAttribute("class", "m3-zones"); svg.setAttribute("aria-hidden", "true");
+    var t = e.p3, det = t[0] * t[4] - t[1] * t[3];
+    (e.zones || []).forEach(function (z) {
+      z.vlakken.forEach(function (v) {
+        var p = [], mx = 0, my = 0;
+        for (var i = 0; i < v.length; i += 2) {
+          var X = v[i], Y = v[i + 1]; mx += X; my += Y;
+          if (plat) { var a = X / 14 - t[2], b = Y / 6.82 - t[5]; X = (t[4] * a - t[1] * b) / det; Y = (t[0] * b - t[3] * a) / det; }
+          p.push(X.toFixed(1) + "," + Y.toFixed(1));
+        }
+        var g = document.createElementNS(NS, "polygon"); g.setAttribute("points", p.join(" ")); g.setAttribute("fill", z.kleur); if (plat) g.setAttribute("style", "stroke-width:.4"); svg.appendChild(g);
+        if (!plat) { var tx = document.createElementNS(NS, "text"); tx.setAttribute("x", mx / v.length * 2); tx.setAttribute("y", my / v.length * 2 + 12); tx.textContent = z.kort; svg.appendChild(tx); }
+      });
+    });
+    return svg;
+  }
+  function zoneLegenda(naar) {
+    var leg = el("div", { class: "zone-leg", role: "group", "aria-label": "Kleuren op de kaart" });
+    etages.forEach(function (e, fi) { (e.zones || []).forEach(function (z) { leg.appendChild(el("button", { type: "button", onclick: function () { sfx("whoosh"); naar(fi); } }, el("i", { "aria-hidden": "true", style: { background: z.kleur } }), z.naam)); }); });
+    return leg.firstChild ? leg : null;
+  }
+  /* je eigen dier loopt op de kaart van de vorige plek naar de volgende */
+  function loper(ni) {
+    if (!state.agent || ni < 0) return null;
+    function punt(s) { var t = etages[s.etage].p3; return t && { fi: s.etage, x: t[0] * s.x + t[1] * s.y + t[2], y: t[3] * s.x + t[4] * s.y + t[5] }; }
+    var oud = stops.filter(function (s) { return s.id === state.loper; })[0], naar = stops[ni];
+    state.loper = naar.id; save();
+    return { dier: state.agent.icoon, van: oud ? punt(oud) : null, naar: punt(naar) };
   }
 
   /* ================= kaart (3D) ================= */
@@ -486,7 +583,7 @@
       return { cls: st, dot: isDone(s) ? "✓" : String(si + 1), label: s.naam, aria: "Stop " + (si + 1) + ": " + s.naam + (isDone(s) ? ", klaar" : "") };
     }
     if (window.Map3D && etages.every(function (e) { return e.plan && e.p3; })) {
-      m3 = window.Map3D({ el: el, etages: etages, reduced: reduced, sfx: sfx,
+      m3 = window.Map3D({ el: el, etages: etages, reduced: reduced, sfx: sfx, zone: zoneSvg, loper: loper(ni),
         onFocus: function (fi) { cur = fi; paintTabs(); },
         pins: stops.map(function (s, si) {
           var t = etages[s.etage].p3, inf = pinInfo(s, si);
@@ -502,6 +599,7 @@
       etages.forEach(function (e, fi) {
         var f = el("div", { class: "floor", style: { "--i": fi, "--ar": (e.h / e.w) } });
         f.appendChild(el("img", { src: e.kaart, alt: "", draggable: "false" }));
+        if (e.zones) f.appendChild(zoneSvg(e, true));
         f.appendChild(el("span", { class: "floor-tag", text: e.naam }));
         stops.forEach(function (s, si) {
           if (s.etage !== fi) return;
@@ -544,9 +642,9 @@
       el("div", { class: "map-head" },
         el("div", null, el("p", { class: "eyebrow", text: "Plattegrond" }), el("h1", { class: "h-display", text: "Vellesan, Briniostraat" })),
         el("div", { class: "ring", style: { "--p": prog }, role: "img", "aria-label": nDone + " van " + stops.length + " plekken gedaan" }, el("span", null, el("b", { text: nDone + "/" + stops.length }), el("small", { text: "plekken" })))),
-      tabs, stage,
+      tabs, stage, zoneLegenda(function (fi) { cur = fi; lastFloor = fi; if (m3) { m3.focus(fi); paintTabs(); } else setFloor(fi); }),
       el("p", { class: "fine center", text: m3 ? "Draai de school met je vinger. Tik op een bolletje voor de plek." : "Tik op een etage om in te zoomen. Tik op een bolletje voor de plek." }),
-      next, prizeBar(),
+      next, zaakKaart(), prizeBar(),
       el("div", { class: "map-actions" },
         btn([icon("locker"), "Mijn kluisje"], "ghost", function () { go("#/kluisje"); }),
         bonus.length ? btn([icon("star"), "Geheime filmpjes"], "ghost", function () { go("#/bonus"); }) : null),
@@ -880,7 +978,7 @@
         el: el, shuffle: shuffle, sfx: sfx, burst: burst, reduced: reduced, speak: speak, motion: motion,
         done: function (n) {
           if (finished) return; finished = true; if (skip) skip.remove();
-          var wasWon = prizeWon();
+          var wasWon = prizeWon(), aanw = aanwijzingen().length;
           n = Math.max(1, Math.min(3, Math.round(n || 1)));
           state.opd[key] = true; state.sterren[key] = Math.max(state.sterren[key] || 0, n);
           var allOps = (s.opdrachten || []).every(function (oo, k) { return state.opd[s.id + ":" + k]; });
@@ -890,12 +988,14 @@
           sfx("win"); confetti(1800);
           if (!wasWon && prizeWon()) setTimeout(function () { sfx("unlock"); toast("🏆 <strong>Prijs vrijgespeeld!</strong> Je mag nu de grote kluis kraken."); stem("prijs"); }, reduced ? 0 : 900);
           reward.textContent = "";
+          var na = aanwijzingen(), nieuw = na.length > aanw && !state.zaak.los ? el("div", { class: "zk-aanw" }, el("small", { text: "Aanwijzing " + na.length + " van " + state.zaak.f.length }), el("strong", { text: Zaak.zin(na[na.length - 1]) })) : null;
+          if (nieuw) setTimeout(function () { sfx("whoosh"); }, reduced ? 0 : 500);
           var starsEl = el("div", { class: "rw-stars" }, [0, 1, 2].map(function (k) { return el("i", { class: k < n ? "on" : "", style: { "--d": (0.15 + k * 0.18) + "s" }, html: SVG.star }); }));
           reward.appendChild(el("div", { class: "rw glass" }, starsEl,
             el("strong", { text: n === 3 ? "Perfect, onderzoeker!" : n === 2 ? "Goed gedaan!" : "Gelukt!" }),
-            el("p", { class: "rw-prize" + (prizeWon() ? " won" : "") }, el("span", { "aria-hidden": "true", text: prizeWon() ? "🏆 " : "🎁 " }),
+            nieuw, el("p", { class: "rw-prize" + (prizeWon() ? " won" : "") }, el("span", { "aria-hidden": "true", text: prizeWon() ? "🏆 " : "🎁 " }),
               prizeWon() ? (wasWon ? "Je prijs heb je al. Spelen mag altijd!" : "Prijs vrijgespeeld! De grote kluis mag open.") : Math.min(playedCount(), prizeGoal()) + " van " + prizeGoal() + " spelletjes. Nog " + prizeLeft() + " tot je prijs!"),
-            el("div", { class: "g-row center" }, btn(stopNew ? "Bekijk je beloning" : "Verder", "glow", function () { close(); var h0 = document.querySelector(".view .hud"); if (h0) h0.replaceWith(hud()); if (s.arcade) { if (renderHall.repaint) renderHall.repaint(); } else if (renderStop.repaint) renderStop.repaint(); if (stopNew) setTimeout(function () { stopReward(s, idx); }, reduced ? 0 : 280); }))));
+            el("div", { class: "g-row center" }, btn(stopNew ? "Bekijk je beloning" : "Verder", "glow", function () { close(); var h0 = document.querySelector(".view .hud"); if (h0) h0.replaceWith(hud()); if (s.arcade) { if (renderHall.repaint) renderHall.repaint(); } else if (renderStop.repaint) renderStop.repaint(); if (naGame) { var f = naGame; naGame = null; f(); } else if (stopNew) setTimeout(function () { stopReward(s, idx); }, reduced ? 0 : 280); }))));
           reward.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "nearest" });
           var b = reward.querySelector("button"); if (b) b.focus();
         }
@@ -963,7 +1063,7 @@
         el("div", { class: "center finale-head" }, el("p", { class: "eyebrow", text: "De laatste missie" }), el("h1", { class: "h-display", text: "De grote kluis zit nog op slot" }),
           el("p", { class: "lead", text: "Speel nog " + left + (left === 1 ? " spelletje" : " spelletjes") + ". Dan mag je de kluis kraken en win je een prijs." })),
         aiBeeld("kluis", "vault-art") || el("div", { class: "vault locked-vault", "aria-hidden": "true" }, el("div", { class: "vault-door" }, vaultHandle(), el("div", { class: "vault-bolts" }))),
-        prizeBar(true),
+        prizeBar(true), zaakKaart(),
         el("div", { class: "g-row center" }, btn([el("span", { "aria-hidden": "true", text: "🕹️" }), "Naar de speelhal"], "glow", function () { go("#/speelhal"); }), btn([icon("map"), "Naar de kaart"], "ghost", function () { go("#/kaart"); }))
       ], "finale");
       return;
@@ -981,18 +1081,18 @@
       wheels.appendChild(w);
     });
     var known = digits().map(function (s) { return isDone(s) ? String(s.cijfer) : "?"; }).join(" ");
-    var door = el("div", { class: "vault" }, el("div", { class: "vault-door" }, vaultHandle(), el("div", { class: "vault-bolts", "aria-hidden": "true" })), el("div", { class: "vault-inside", "aria-hidden": "true" }, el("span", { text: "🏆" })));
+    var door = el("div", { class: "vault" }, el("div", { class: "vault-door" }, vaultHandle(), el("div", { class: "vault-bolts", "aria-hidden": "true" })), el("div", { class: "vault-inside", "aria-hidden": "true" }, el("span", { text: "🔔" })));
     show([hud(),
       el("div", { class: "center finale-head" }, el("p", { class: "eyebrow", text: "De laatste missie" }), el("h1", { class: "h-display", text: "Kraak de grote kluis" }),
-        el("p", { class: "lead", text: "Zet de vier cijfers in de goede volgorde." })),
-      door,
+        el("p", { class: "lead", text: "De schoolbel zit erin! Zet de vier cijfers in de goede volgorde." })),
+      state.zaak && !state.zaak.los && aanwijzingen().length ? zaakKaart() : null, door,
       el("div", { class: "panel glass vault-panel" },
         el("p", { class: "muted center", text: "Jouw cijfers: " + known }),
         known.indexOf("?") >= 0 && D.kluis && D.kluis.hint ? el("p", { class: "center fine", text: "Mis je cijfers? Geeft niet. Tip: " + D.kluis.hint }) : null,
         wheels, msg,
         el("div", { class: "g-row center" }, btn("Open de kluis", "big glow", function (e) {
           if (vals.join("") === target) {
-            state.kluis = true; save(); sfx("boom"); setTimeout(function () { sfx("win"); }, 300);
+            state.kluis = true; save(); sfx("boom"); setTimeout(function () { sfx("bel"); }, 500);
             door.classList.add("open"); burst(door, 60); confetti(4000); setTimeout(function () { stem("kluis"); }, reduced ? 0 : 1200);
             setTimeout(function () { renderPass(); }, reduced ? 200 : 1900);
           } else {
@@ -1020,7 +1120,7 @@
         prizeWon() ? el("div", { class: "pass-stamp", role: "img", "aria-label": "Prijs gewonnen" }, el("span", { text: "Prijs" }), el("strong", { text: "gewonnen" })) : null));
     show([
       el("div", { class: "center finale-head" }, el("p", { class: "eyebrow", text: "Missie geslaagd" }), el("h1", { class: "h-display", text: "Welkom op het Vellesan!" }),
-        el("p", { class: "lead", text: "Je hebt de kluis gekraakt. Dit is jouw leerlingenpas." }),
+        el("p", { class: "lead", text: "De schoolbel is terug. Dit is jouw leerlingenpas." }),
         prizeWon() ? el("p", { class: "prize-claim", text: "🏆 " + ((D.prijs && D.prijs.tekst) || "Laat je pas zien aan iemand van de school!") }) : null),
       card, D.itemBeelden ? el("p", { class: "ai-note", text: "Plaatjes van de spullen: AI-illustraties." }) : null,
       el("div", { class: "g-row center" }, btn([icon("map"), "Kaart"], "ghost", function () { go("#/kaart"); }), bonus.length ? btn([icon("star"), "Geheime filmpjes"], "ghost", function () { go("#/bonus"); }) : null)

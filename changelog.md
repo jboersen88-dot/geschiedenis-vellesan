@@ -1,3 +1,16 @@
+## 2026-12-23 · Missie Vellesan: verhaal, nieuwe spellen en gekleurde lokalen
+
+De docent: "echte gamification", "echt animaties", "escape room ideeën", "het moet vet zijn". Ideeën uit onderzoek naar museumgames en digitale escaperooms: aanwijzingen verzamelen, een schat zoeken en één groot slot aan het eind.
+
+- **Verhaal door de hele tour**: de schoolbel is weg. Elk spelletje geeft een aanwijzing. In het zaakdossier (`#/dossier`) klap je verdachten om. Daarna wijs je de dader aan, volgt een achtervolging en kraak je de kluis. Elke speler krijgt een andere zaak.
+- **Nieuwe spellen**: zaklamp in de donkere gang (stop B01 tot B07, was koppelen), tas pakken door te vegen (de nieuwbouw, was slepen), achtervolging met de auto en een kort ritje Poederrit bij LO (speelhal).
+- **Eerder vandaag in dezelfde ronde**: lab als escaperoom met kaarten in het echt (`qr/lab.pdf`), nieuwe stop natuurkunde B07 (code LAMP), stroomgame met drie levels, talenrace, basketbal en dans (het winkeltje is weg), "Zolder" in plaats van "2e etage", piano met concert, schuifpuzzel met 12 stukjes.
+- **Plattegrond**: B08 tot B11 roze (nieuwe HV-leerlijn), B26 en B27 geel (mavo promotie), met legenda. Je eigen dier loopt van plek naar plek.
+- **Kleiner**: telefoons met een trilmotor trillen mee (Android). Een schoolbel klinkt als de kluis opengaat.
+- **Getest** (Chromium; 375, 820 en 1280 px en met minder beweging): kaart, dossier en kluis op alle vier; zaklamp op 375 helemaal gespeeld; tas en achtervolging tot het eind op 375 (achtervolging ook op 820). 1000 zaken gemaakt: steeds precies één dader. Axe op de nieuwe spelvensters: geen fouten.
+- **Niet getest**: echte iPhone, Android of iPad. Het snowboarden liep in de test traag (geen videokaart): starten, stoppen en punten werken, de snelheid en de grenzen voor de sterren zijn een schatting.
+- **Docent controleren**: HV-leerlijn in B08 tot B11 en mavo promotie in B26 en B27 komen van de docent en staan nog in geen document. Doet de dansklas mee op de open dag? Hang de kaarten van `qr/lab.pdf` en `qr/kluisjes.pdf` op, en de nieuwe posters (codes van oude posters blijven werken).
+
 ## 2026-12-23 · Missie Vellesan: stap 1, 2 en 3 nagelopen met de docent
 
 De docent liep de rondleiding zelf na en gaf per stap feedback.

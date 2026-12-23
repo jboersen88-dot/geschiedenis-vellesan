@@ -1,0 +1,80 @@
+/* Missie Vellesan: stijl voor zaklamp, tas, achtervolging, snowboarden en het zaakdossier */
+/* zaklamp */
+.zl-kamer{position:relative;overflow:hidden;width:min(100%,38vh);max-width:460px;aspect-ratio:1;margin:0 auto 12px;border-radius:20px;background:#04060d;touch-action:none;cursor:crosshair;user-select:none;-webkit-user-select:none}
+.zl-kamer img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 42%;pointer-events:none}
+.zl-donker{position:absolute;inset:-100%;pointer-events:none;background:radial-gradient(circle closest-side,rgba(255,236,170,.1) 0,rgba(4,6,13,.25) 9%,rgba(4,6,13,.988) 14.5%,rgba(4,6,13,.988) 100%);transition:opacity .7s;will-change:transform}
+.zl-kamer.licht .zl-donker{opacity:0}
+.zl-kamer:not(.aan) .zl-donker{background:rgba(4,6,13,.93)}
+.zl-start{position:absolute;inset:0;display:grid;place-items:center}
+.zl-teken{position:absolute;width:54px;margin:-27px 0 0 -27px;height:54px;display:grid;place-items:center;transform:rotate(var(--r));color:#5cffd6}
+.zl-teken svg{position:absolute;inset:0;fill:rgba(6,20,30,.72);stroke:currentColor;stroke-width:1.6}
+.zl-teken b{position:relative;text-shadow:0 0 3px #04121c,0 0 3px #04121c,0 0 5px #04121c,0 0 5px #04121c;font-size:1.35rem;line-height:1}
+.zl-teken.zien{z-index:2;animation:zlZien .5s var(--ease)}
+@keyframes zlZien{40%{transform:rotate(var(--r)) scale(1.5)}}
+.zl-slot{display:flex;justify-content:center;gap:8px}
+.zl-vak{display:grid;justify-items:center;gap:4px;width:58px;padding:8px 0;border-radius:14px;border:2px solid var(--line);background:var(--panel2)}
+.zl-vak i{width:24px;height:24px}.zl-vak svg{display:block;fill:none;stroke:#5cffd6;stroke-width:2}
+.zl-vak b{height:1.3em;line-height:1.3;font-size:1.3rem;font-variant-numeric:tabular-nums}
+.zl-slot.open .zl-vak{border-color:var(--good)}
+.zl-slot.mis{animation:dSchud .4s}
+.zl-toetsen{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;max-width:460px;margin:0 auto}
+.zl-toetsen .btn{padding:0;min-height:48px}
+@media (max-height:700px){ .zl-kamer{margin-bottom:8px} .zl-vak{display:flex;justify-content:center;align-items:center;padding:6px 0} .zl-toetsen{gap:6px} .g-licht .g-msg{margin:6px 0} }
+@keyframes dSchud{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+/* tas */
+.ts-rooster{margin:0 0 10px;padding:12px;border-radius:14px;background:var(--panel2);text-align:center;font-size:1.05rem}
+.ts-rooster.nieuw{animation:tsRooster .5s var(--ease)}
+@keyframes tsRooster{from{opacity:0;transform:translateY(-16px)}}
+.ts-veld{position:relative;height:min(250px,34vh);overflow:hidden;border-radius:20px;background:linear-gradient(90deg,rgba(125,211,252,.16),transparent 35% 65%,rgba(243,146,0,.22))}
+.ts-tas{position:absolute;right:4%;bottom:-4px;font-size:78px;line-height:1.1}
+.ts-tas.hap{animation:tsHap .35s ease-out .12s}
+@keyframes tsHap{40%{transform:scale(1.25,.85)}70%{transform:scale(.92,1.12)}}
+.ts-kaart{position:absolute;left:50%;top:50%;width:min(190px,54%);height:min(180px,28vh);margin:calc(min(180px,28vh)/-2) 0 0 calc(min(190px,54%)/-2);display:grid;place-content:center;justify-items:center;gap:6px;padding:10px;border-radius:22px;background:#fffaf0;color:#141a2b;text-align:center;box-shadow:0 18px 40px -16px rgba(0,0,0,.7);touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab;transition:transform .36s var(--ease),opacity .36s}
+.ts-kaart.sleep{transition:none}.ts-kaart.in{animation:tsIn .28s var(--ease)}
+@keyframes tsIn{from{opacity:0;transform:scale(.7) translateY(20px)}}
+.ts-kaart.goed{opacity:0}.ts-kaart.fout{box-shadow:0 0 0 5px var(--bad)}
+.ts-ic{font-size:60px;line-height:1.1}
+.ts-knoppen{margin-top:12px;visibility:hidden}.ts-knoppen.aan{visibility:visible}
+/* achtervolging */
+.rc-veld{display:block;width:100%;height:min(45vh,440px);border-radius:20px;margin-bottom:12px;touch-action:none;cursor:pointer}
+.rc-stand{position:relative;height:36px;margin-bottom:8px;border-radius:99px;background:linear-gradient(90deg,var(--panel2),rgba(243,146,0,.4))}
+.rc-stand i{position:absolute;top:4px;font-style:normal;font-size:22px;line-height:28px}.rc-mij{left:6px}.rc-dief{right:6px}
+/* snowboarden */
+.sn-beeld{position:relative;height:min(200px,28vh);overflow:hidden;border-radius:20px;background:linear-gradient(#1d63b8,#a9dcff 62%,#fff 62.5%);text-align:center;margin-bottom:12px}
+.sn-beeld span{font-size:min(130px,20vh);line-height:1.15}.sn-beeld b{position:absolute;left:0;top:44%;font-size:60px;animation:snRit 3.4s ease-in-out infinite}
+@keyframes snRit{from{transform:translate(-80px,-30px) rotate(12deg)}50%{transform:translate(150px,20px) rotate(-8deg)}to{transform:translate(min(100vw,700px),60px) rotate(14deg)}}
+.sn-laag{position:fixed;inset:0;z-index:5;display:flex;flex-direction:column;background:#0b1a33}
+.sn-kop{display:flex;align-items:center;gap:12px;padding:calc(6px + env(safe-area-inset-top)) 10px 6px;color:#fff}.sn-kop .btn{min-height:44px;color:#fff}
+.sn-frame{flex:1;width:100%;border:0}
+/* zaakdossier */
+.zk-kaart{display:flex;align-items:center;gap:14px;width:100%;max-width:820px;margin:0 auto 14px;padding:12px 14px;color:inherit;text-align:left;cursor:pointer;border-color:rgba(229,0,99,.6)}
+.zk-kaart i svg{width:58px;height:58px;flex:none;border-radius:14px;background:#0a1022}.zk-kaart.geheim i svg *{fill:#5d6a8c;stroke:none}
+.zk-kaart span{flex:1;min-width:0}.zk-kaart strong,.zk-kaart small{display:block}
+.zk-bord{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;perspective:900px;margin:14px 0}
+@media (min-width:700px){ .zk-bord{grid-template-columns:repeat(6,minmax(0,1fr))} }
+.zk-v{position:relative;padding:6px 4px 4px;border-radius:16px;border:2px solid var(--line);background:#dfe6f5;color:#141a2b;font:inherit;font-weight:800;font-size:.95rem;cursor:pointer;transform-origin:50% 100%;transition:transform .45s var(--ease),opacity .45s;animation:zkOp .5s var(--ease) backwards;animation-delay:var(--d)}
+@keyframes zkOp{from{opacity:0;transform:rotateX(-80deg)}}
+.zk-v svg{display:block;width:100%;height:auto}
+.zk-v.weg{transform:rotateX(58deg) scale(.94);opacity:.45}
+.zk-v.weg{color:#000}
+.zk-v.kies{border-color:#e50063;box-shadow:0 0 0 4px #e50063}
+.zk-lijst{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+.zk-lijst li{display:flex;gap:10px;align-items:center;padding:10px 14px;border-radius:12px;background:var(--panel2);font-weight:700}
+.zk-lijst li::before{content:"🔎"}.zk-lijst li.dicht{color:var(--muted);font-weight:600}.zk-lijst li.dicht::before{content:"🔒"}
+.zk-aanw{position:relative;margin:12px auto 4px;max-width:380px;padding:14px 16px;border-radius:14px;background:#fff6dc;color:#241a05;box-shadow:0 14px 30px -14px #000;animation:zkBriefje .7s var(--ease) .5s backwards}
+.zk-aanw small{display:block;color:#7a4b00;font-weight:800}.zk-aanw strong{font-size:1.15rem}
+@keyframes zkBriefje{from{opacity:0;transform:rotateY(100deg) rotate(-8deg) scale(.7)}60%{transform:rotateY(-14deg) rotate(2deg) scale(1.05)}}
+.zk-pak{position:relative;width:min(240px,60vw);margin:10px auto;border-radius:24px;overflow:hidden;background:#dfe6f5;animation:zkPak .7s var(--ease)}
+.zk-pak::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 30px,#1b2440 30px 38px);animation:zkTralie .5s var(--ease) .7s backwards}
+@keyframes zkPak{from{transform:scale(1.8) rotate(8deg);opacity:0}}@keyframes zkTralie{from{transform:translateY(-100%)}}
+/* kleuren op de plattegrond */
+.m3-zones{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.m3-floor .m3-zones{transform:translateZ(1.5px)}
+.m3-zones polygon{stroke:#fff;stroke-width:3;fill-opacity:.72}
+.m3-zones text{fill:#0b1022;font:800 34px var(--f-body);text-anchor:middle}
+.zone-leg{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:0 0 12px}
+.zone-leg button{display:flex;align-items:center;gap:10px;min-height:48px;padding:8px 14px;border-radius:14px;border:1px solid var(--line);background:var(--panel2);color:var(--ink);font:inherit;font-size:.98rem;font-weight:700;text-align:left;cursor:pointer}
+.zone-leg i{flex:none;width:22px;height:22px;border-radius:6px;border:2px solid #fff}
+.m3-loper{position:absolute;left:0;top:0;pointer-events:none;transform-style:preserve-3d}
+.m3-loper b{display:block;font-size:30px;line-height:1;transform-origin:50% 100%;transform:translate(-130%,-100%) translateZ(2px) rotateZ(var(--yaw,0deg)) rotateX(var(--tilt,0deg))}
+@media (prefers-reduced-motion:reduce){ .zl-teken.zien,.zl-slot.mis,.ts-rooster.nieuw,.ts-tas.hap,.ts-kaart.in,.sn-beeld b,.zk-v,.zk-aanw,.zk-pak,.zk-pak::after{animation:none} .sn-beeld b{left:44%} .ts-kaart,.zk-v,.zl-donker{transition:none} }
