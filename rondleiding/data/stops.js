@@ -145,7 +145,7 @@ window.RONDLEIDING = {
         { tekst: "Docentenkamer", punten: [[16.7, 0.74, 0.22], [17, 0.74, 0.22], [18.5, 0.72, 0.27], [20.7, 0.72, 0.27]] }
       ],
       opdrachten: [
-        { type: "koppel", vraag: "Wie helpt je? Koppel elk probleem aan de goede persoon.",
+        { type: "koppel", vraag: "Wie helpt je? Veeg elk kaartje naar de goede deur.",
           links: ["Je wilt hulp bij je huiswerk", "Je hebt ruzie in de klas", "Je mentor en jij komen er samen niet uit", "Wie is de baas van de school?"],
           rechts: ["Huiswerkklas", "Mentor", "Leerjaarcoördinator", "Rector"] },
         { type: "licht", titel: "De donkere docentenkamer", vraag: "De docentenkamer zit op slot en het licht is uit! Zoek met je zaklamp de code.", beeld: "img/quiz/docentenkamer.jpg",
@@ -199,7 +199,7 @@ window.RONDLEIDING = {
       uitleg: "Dit is de begane grond van het nieuwe gebouw. In B08 en B09 krijg je wiskunde. De vier lokalen B08 tot B11 zijn voor de nieuwe HV-leerlijn. Door de grote ramen kijk je op de binnentuin.",
       loop: "Loop naar het nieuwe gebouw aan de andere kant van de binnentuin.",
       opdrachten: [
-        { type: "getal", vraag: "Wiskunde-uitdaging: raad het getal tussen 1 en 50. Je krijgt hints!" }
+        { type: "getal", vraag: "Trek de bal naar achteren en laat los. Bij een som raak je de uitkomst." }
       ]
     },
     {
@@ -217,7 +217,7 @@ window.RONDLEIDING = {
       uitleg: "Op de eerste etage krijg je talen, zoals Engels, Frans en Duits. Ook geschiedenis heeft hier lokalen. Je jas hangt aan de kapstok in de gang, niet in het lokaal.",
       loop: "Ga de trap op naar de eerste etage. Volg de gang met de oranje deuren.",
       opdrachten: [
-        { type: "koppel", spreek: true, vraag: "Zeg hallo in vier talen! Tik op een woord om het te horen en koppel het aan de taal.",
+        { type: "koppel", spreek: true, vraag: "Zeg hallo in vier talen! Veeg elk woord naar de goede taal.",
           links: ["Hello", "Bonjour", "Guten Tag", "Hallo"],
           rechts: ["Engels", "Frans", "Duits", "Nederlands"],
           talen: ["en-GB", "fr-FR", "de-DE", "nl-NL"] }
@@ -238,7 +238,7 @@ window.RONDLEIDING = {
       uitleg: "Hier staan rijen computers met blauwe schotten ertussen. Je gebruikt ze voor lessen en voor toetsen op de computer. Hier krijg je ook informatiekunde.",
       loop: "Blijf op de eerste etage en loop naar het computerlokaal.",
       opdrachten: [
-        { type: "typen", vraag: "Typ-race! Typ de woorden zo snel als je kunt.", woorden: ["school", "kluisje", "aula", "rooster", "pauze", "mentor", "lokaal", "huiswerk"] }
+        { type: "typen", vraag: "De woorden vallen! Tik de letters in de goede volgorde.", woorden: ["school", "kluisje", "aula", "rooster", "pauze", "mentor", "lokaal", "huiswerk"] }
       ]
     },
     {
@@ -260,7 +260,7 @@ window.RONDLEIDING = {
       uitleg: "Aan het eind van de gang is de lift, voor leerlingen die niet goed kunnen traplopen. In B26 krijg je geschiedenis. In B27 krijg je aardrijkskunde. Hier komt ook de mavo promotie.",
       loop: "Loop de gang van de nieuwbouw helemaal uit. Aan het eind zie je de liftdeur.",
       opdrachten: [
-        { type: "lift", vraag: "Lift-geheugen! Onthoud de knoppen die oplichten en druk ze in dezelfde volgorde." }
+        { type: "lift", vraag: "Houd de knop vast om te rijden. Stop gelijk met de vloer." }
       ]
     },
     {
@@ -350,7 +350,7 @@ window.RONDLEIDING = {
       ["¿Cuántos años tienes?", 2, "Hoe oud ben je?"]
     ] },
     { type: "dans", vraag: "Onze school heeft een dansklas. Dans jij ook op de maat?", stappen: 24 },
-    // de echte Poederrit (snowboard/nieuw), zonder vragen
+    // Vellesan Freeride (snowboard/nieuw), zonder vragen
     { type: "sneeuw", vraag: "Gym (LO), maar dan in de sneeuw! Pak 5 V's van het Vellesan voor de tijd om is.", seconden: 60, doel: 5 },
     { type: "race", vraag: "De dief van de schoolbel vlucht! Rij erachteraan en pak hem." },
     // de moves nadoen, met de telefoon in je hand (of vegen en pijltjes)

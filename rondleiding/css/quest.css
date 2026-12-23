@@ -348,16 +348,6 @@ body.on-map .view,body.on-hall .view,body.on-bonus .view{padding-bottom:120px}
 .mc-opt.good .mc-l{background:var(--good);color:#06281c}
 .mc-opt.bad{background:rgba(251,113,133,.12);border-color:var(--bad);opacity:.6}
 .mc-opt:disabled{cursor:default}
-.bq-n{margin:0;font-size:.9rem;font-weight:600;color:var(--muted)}
-.bq-v{margin:2px 0 14px;font-size:1.25rem;outline:none}
-.bq-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.bq-foto{display:block;padding:0;border:4px solid transparent;border-radius:18px;background:var(--panel);overflow:hidden;cursor:pointer;opacity:0;animation:fadeup .4s var(--d) var(--ease) forwards}
-.bq-foto img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:13px}
-.bq-foto:active{transform:scale(.98)}
-.bq-foto.good{border-color:var(--good)}
-.bq-foto.bad{border-color:var(--bad)}
-.bq-foto.bad img{opacity:.4}
-.bq-foto:disabled{cursor:default}
 .zoek{display:flex;flex-direction:column;align-items:center;gap:18px;padding:10px 0}
 .radar{position:relative;width:150px;height:150px;border-radius:50%;background:radial-gradient(circle,rgba(243,146,0,.25),transparent 70%);border:1px solid var(--line)}
 .radar i{position:absolute;inset:0;border-radius:50%;border:2px solid var(--accent);opacity:0;animation:ping 2.4s ease-out infinite}
@@ -373,12 +363,6 @@ body.on-map .view,body.on-hall .view,body.on-bonus .view{padding-bottom:120px}
 .foto-prev.flash{animation:flash .6s}
 @keyframes flash{from{filter:brightness(3)}}
 .kp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
-.kp-item{overflow-wrap:break-word} .kp-item.r{hyphens:auto;-webkit-hyphens:auto}
-.kp-col{display:grid;gap:10px;grid-auto-rows:1fr}
-.kp-item{min-height:56px;padding:8px 10px;border-radius:14px;border:1px solid var(--line);background:var(--panel);font-weight:700;cursor:pointer;transition:transform .15s,background .2s,border-color .2s}
-.kp-item.sel{border-color:var(--accent);background:rgba(243,146,0,.2);transform:scale(1.03)}
-.kp-item.done{--h:140;background:hsla(var(--h),70%,50%,.22);border-color:hsla(var(--h),70%,60%,.8);cursor:default}
-.kp-item.r{background:var(--panel2)}
 .kl{display:grid;gap:18px;align-items:center}
 @media (min-width:560px){ .kl{grid-template-columns:170px 1fr} }
 .kl-locker{position:relative;width:150px;height:220px;margin:0 auto;perspective:700px}
@@ -634,3 +618,25 @@ body.on-setup .agent,body.on-setup .brief{box-shadow:0 30px 80px -30px rgba(0,0,
 body.on-setup .view{width:100%;display:flex;justify-content:center}
 @media (min-width:700px){ .agent-grid button{font-size:2.1rem} .agent,.brief{max-width:620px;padding:34px 34px} .brief-art{max-width:300px} }
 @media (prefers-reduced-motion:reduce){ .setup-bg{animation:none} }
+
+/* ---------- kluisslot, bel luiden, stempel en pas ---------- */
+.wheel.raak .wheel-n{color:#8ff0c0;box-shadow:inset 0 0 0 3px #3ecf8e}
+.bel-plek{position:relative;display:grid;place-items:center;height:min(46vh,380px);margin:4px 0 10px}
+.bel{width:min(230px,58vw);padding:0;border:0;background:none;cursor:pointer;transform-origin:50% 11%;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.bel svg{display:block;width:100%;height:auto;filter:drop-shadow(0 18px 30px rgba(0,0,0,.45))}
+.bel:focus-visible{outline:3px solid var(--accent2);outline-offset:10px;border-radius:24px}
+.bel-klepel{transform-origin:100px 60px}
+.bel-ringen{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none}
+.bel-ringen i{grid-area:1/1;width:240px;height:240px;border-radius:50%;border:4px solid #ffd75e;opacity:0}
+.bel-tel{display:flex;justify-content:center;gap:12px;margin-bottom:14px}
+.bel-tel i{width:18px;height:18px;border-radius:50%;border:2px solid var(--accent2);transition:transform .3s var(--ease)}
+.bel-tel i.on{background:var(--accent2);transform:scale(1.25)}
+.stempel{position:fixed;inset:0;z-index:120;display:grid;place-items:center;pointer-events:none}
+.stempel>div{min-width:230px;max-width:84vw;padding:18px 26px 14px;text-align:center;border:6px solid #ffb347;border-radius:20px;outline:2px solid #ffb347;outline-offset:-14px;background:#0d1a35;color:#ffb347;transform:rotate(-9deg);box-shadow:0 24px 60px rgba(0,0,0,.6)}
+.stempel small,.stempel span{display:block;font-weight:800;font-size:1rem}
+.stempel strong{display:block;font-family:var(--f-head);font-size:2.3rem;line-height:1.15;overflow-wrap:anywhere}
+.pass-dader{flex:none;width:76px;text-align:center;font-weight:700}
+.pass-dader i{display:block;width:64px;height:64px;margin:0 auto 2px;border-radius:14px;overflow:hidden;background:#fffaf0}
+.pass-dader i svg{width:100%;height:100%}
+.pass-dader small{display:block;font-size:.78rem;line-height:1.15}
+.btn.round.small{min-width:48px;min-height:48px}

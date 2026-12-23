@@ -73,14 +73,14 @@ Houd leren en oefenen gescheiden. Geen lesstof in de oefenomgeving, geen oefenin
 
 - Nooit een API-sleutel, lesstof of leerlinggegevens in de repo.
 - Nooit een naam, klas of leerlingnummer naar de AI.
-- Voortgang alleen op het apparaat (localStorage), plus een voortgangscode die de leerling zelf inlevert. Enige uitzondering: de klassenrit van Poederrit 3D (besluit 10): tijdens de les een bijnaam en de stand naar de Worker `poederrit-klas`, na 4 uur gewist.
+- Voortgang alleen op het apparaat (localStorage), plus een voortgangscode die de leerling zelf inlevert. Enige uitzondering: de klassenrit van Vellesan Freeride 3D (besluit 10): tijdens de les een bijnaam en de stand naar de Worker `poederrit-klas`, na 4 uur gewist.
 - AI: Claude Haiku 5.5 via de Cloudflare Worker (`nakijker.js`, `ai.js`). De Worker staat buiten deze repo.
 - De Worker van de klassenrit staat wél in deze repo (`snowboard/klas-server/`). Cloudflare zet hem vanzelf online bij elke merge naar `main` die die map verandert: test hem eerst lokaal met `npx wrangler dev`.
 - Alles werkt door als de Worker of Google Drive niet bereikbaar is: zelf nakijken, vragenbank, een duidelijke melding.
 
 ## Techniek
 
-- Gewone HTML, CSS en JavaScript. Geen framework, geen build-stap voor de site, geen externe bibliotheken. Uitzonderingen: Poederrit 3D in `snowboard/nieuw/` (Three.js, besluit 9 in `docs/besluiten.md`) en het 3D-beeld van de EduRacer in `racer3d/` (besluit 11).
+- Gewone HTML, CSS en JavaScript. Geen framework, geen build-stap voor de site, geen externe bibliotheken. Uitzonderingen: Vellesan Freeride 3D in `snowboard/nieuw/` (Three.js, besluit 9 in `docs/besluiten.md`) en het 3D-beeld van de EduRacer in `racer3d/` (besluit 11).
 - Inhoud staat in databestanden, pagina's komen uit bouwscripts. Pas nooit een gebouwd bestand met de hand aan:
   - `boekje-2/app.html`: `python3 -I boekje-2/bouw.py` (ook na elke wijziging aan `app.html`)
   - `economie/<map>/oefen.html`, `route.json`, `toets.html`: `bouw-oefen.py`, `bouw-route.py`, `bouw-toets.py`

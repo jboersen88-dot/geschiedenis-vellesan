@@ -11,7 +11,7 @@ import {
   TorusGeometry, BufferAttribute, Color, Matrix4, Quaternion, Euler, Vector3, CanvasTexture, SRGBColorSpace, mergeGeometries
 } from './motor.js?v=20261218d';
 import { hoogte, midden, breedte, zaadRng } from './wereld.js?v=20261218d';
-import { maakBord, valHoek } from './dingen.js?v=20261218d';
+import { maakBord, valHoek } from './dingen.js?v=20261223b';
 
 const klem = (v, a, b) => (v < a ? a : v > b ? b : v);
 

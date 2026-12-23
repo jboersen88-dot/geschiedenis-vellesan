@@ -50,7 +50,7 @@ Besluit van de docent (Joost, 15 december 2026): bij alles wat voor de website g
 | Tekst voor leerlingen | `design-skills:ux-writing` (en de schrijfregels in `CLAUDE.md`) |
 | PowerPoint voor de les | `anthropic-skills:prezi-zoom-les`, daarna klikstappen met `tools/dias/stappen.py` |
 | Afbeeldingen | Gemini (Nano Banana) in Joosts stijl, zie `docs/beelden-gemini.md` |
-| Poederrit 3D (`snowboard/nieuw/`) | de `parallax-threejs`-skills (Three.js mag hier, besluit 9) |
+| Vellesan Freeride 3D (`snowboard/nieuw/`) | de `parallax-threejs`-skills (Three.js mag hier, besluit 9) |
 | EduRacer 3D (`racer3d/`, het 3D-beeld van alle racers) | de `parallax-threejs`-skills (Three.js en vijf andere bibliotheken mogen hier, besluit 11); de motor van de racer blijft gewone JavaScript |
 
 De taste-skills van de docent staan sinds 15 december ook in deze map (`design-taste-frontend`, `redesign-existing-projects`, `high-end-visual-design`, `minimalist-ui`), zodat elke sessie ze heeft. Twee skills van Emil Kowalski staan alleen op de Mac in `/Users/BON/.agents/skills/` (`emil-design-eng`, `animate`; geen bekende licentie, dus niet in deze openbare repo). Is de Mac gekoppeld, lees ze dan daar (de map is goedgekeurd, alleen lezen). Anders: `audit-suite:emil-design-engineering` en `audit-suite:web-animation-design` volgen dezelfde leer.

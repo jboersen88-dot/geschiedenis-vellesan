@@ -389,7 +389,7 @@
     return function () { uit = true; cancelAnimationFrame(raf); };
   } });
 
-  /* ================= LO: de echte Poederrit (snowboard/nieuw), in een kort ritje zonder vragen ================= */
+  /* ================= LO: de echte Vellesan Freeride (snowboard/nieuw), in een kort ritje zonder vragen ================= */
   Quest.game("sneeuw", { titel: "Snowboarden", icoon: "🏂", render: function (host, o, api) {
     var el = api.el, SECS = o.seconden || 60, DOEL = o.doel || 5, laag = null, klok = 0, klaar = false;
     var msg = el("p", { class: "g-msg", "aria-live": "polite", text: "Rijd door de oranje V's. Pak er " + DOEL + " in " + SECS + " seconden!" });
@@ -401,7 +401,7 @@
       klaar = true; start.remove(); msg.textContent = n >= DOEL ? "Alle " + DOEL + " V's gepakt!" : "De tijd is om. Je hebt " + n + " van de " + DOEL + " V's."; api.done(n >= DOEL ? 3 : n >= DOEL / 2 ? 2 : 1);
     }
     function open() {
-      var f = el("iframe", { class: "sn-frame", title: "Poederrit: snowboarden", src: "../snowboard/nieuw/index.html?set=g1&vragen=0&kwaliteit=laag&letters=" + DOEL }), t0 = Date.now(), reed = 0, n = 0, vol = 0;
+      var f = el("iframe", { class: "sn-frame", title: "Vellesan Freeride: snowboarden", src: "../snowboard/nieuw/index.html?set=g1&vragen=0&kwaliteit=laag&letters=" + DOEL }), t0 = Date.now(), reed = 0, n = 0, vol = 0;
       var terug = el("button", { type: "button", class: "btn ghost small", onclick: function () { if (reed && Date.now() - reed > 15000) stop(n); else weg(); } }, "← Stoppen");
       var vs = []; for (var i = 0; i < DOEL; i++) vs.push(el("i", { text: "V" }));
       var stand = el("div", { class: "sn-vs", role: "img", "aria-label": "0 van " + DOEL + " V's gepakt" }, vs);

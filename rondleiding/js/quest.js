@@ -135,7 +135,7 @@
     var now = Date.now();
     if ((name === "zoomin" || name === "zoomout") && now - lastSfx < 250) return;
     lastSfx = now; wissel = 0.95 + Math.random() * 0.1;
-    var tr = { good: 18, bad: [40, 40, 40], coin: 14, unlock: [20, 40, 60], boom: 200, bel: [80, 60, 80] }[name];
+    var tr = { good: 18, bad: [40, 40, 40], coin: 14, unlock: [20, 40, 60], boom: 200, klok: 60, stempel: 40, bel: [80, 60, 80] }[name];
     if (tr && navigator.vibrate && !reduced && (!navigator.userActivation || navigator.userActivation.hasBeenActive)) { try { navigator.vibrate(tr); } catch (e) {} }
     var m = /^note:(\d+)$/.exec(name || "");
     if (m) { var f = 523.25 * Math.pow(2, +m[1] / 12); tone(f, 0, 0.5, "triangle", 0.5); tone(f * 2, 0, 0.25, "sine", 0.12); return; }
@@ -153,6 +153,8 @@
       case "zoomin": sweep(0, 0.38, 0.16, 400, 2600); break;
       case "zoomout": sweep(0, 0.38, 0.14, 2200, 350); break;
       case "bel": [0, 0.5, 1].forEach(function (t) { [1318, 1661, 2637].forEach(function (f, i) { tone(f, t, 0.9, "sine", 0.3 / (i + 1)); }); }); break;
+      case "klok": [[1, 0.42, 2.6], [2, 0.3, 2.1], [2.41, 0.2, 1.5], [3, 0.16, 1.2], [4.52, 0.1, 0.8], [6.3, 0.05, 0.4]].forEach(function (d) { tone(523 * d[0], 0, d[2], "sine", d[1]); }); noise(0, 0.05, 0.25, 2500); break;   // één slag op de schoolbel
+      case "stempel": tone(150, 0, 0.16, "sine", 0.7, 60); noise(0, 0.09, 0.4, 500); break;
       case "boom": tone(110, 0, 0.6, "sine", 0.6, 40); noise(0, 0.5, 0.25, 200); break;
     }
   }
@@ -467,10 +469,8 @@
   function renderBriefing() {
     var steps = [
       { em: "🔔", t: "De schoolbel is weg!", p: "Iemand heeft de bel gepakt en in de grote kluis gestopt. Zonder bel is er geen pauze! Jij gaat de dader zoeken." },
-      { ic: "film", t: "Kijk en loop", p: "Bij elke plek zie je een filmpje. Zo weet je waar je heen moet." },
-      { ic: "scan", t: "Scan de poster", p: "Op elke plek hangt een poster met een QR-code. Scan hem. Dan gaat het spelletje open." },
-      { ic: "locker", t: "Speel en verzamel", p: "Bij elke plek speel je een kort spelletje. Je wint iets voor je kluisje én een aanwijzing over de dader." },
-      { ic: "lock", t: "Red de bel", p: "Je hoeft niet alles te doen. Speel " + prizeGoal() + " spelletjes, waar je maar wilt. Pak de dader, kraak de kluis en win een prijs!" }
+      { ic: "scan", t: "Loop en scan", p: "Het filmpje wijst je de weg. Hangt er een poster met een QR-code? Scan hem. Dan gaat het spelletje open." },
+      { ic: "lock", t: "Pak de dader", p: "Elk spelletje geeft een aanwijzing. Na " + prizeGoal() + " spelletjes weet je wie het was. Kraak de kluis en win een prijs!" }
     ];
     var i = 0, box = el("div", { class: "brief-card", "aria-live": "polite" }), dots = el("div", { class: "dots", "aria-hidden": "true" });
     steps.forEach(function () { dots.appendChild(el("i")); });
@@ -484,6 +484,14 @@
     show(el("div", { class: "brief panel glass" }, aiBeeld("briefing", "brief-art"), box, dots, nextB), "setup");
     onLeave(stemStop);
     paint();
+    film3d("opening", function () { if (nextB.isConnected) try { nextB.focus({ preventScroll: true }); } catch (e) {} });
+  }
+  /* de korte films in 3D (js/school3d.js). Lukt het niet, dan gaat de app meteen door */
+  function film3d(welke, klaar) {
+    var F = window.School3d;
+    if (!F || !F.kan()) { klaar(); return; }
+    onLeave(F.speel(welke, { dier: (state.agent && state.agent.icoon) || "🦊", kleur: (state.agent && state.agent.kleur) || "#f39200", klaar: klaar,
+      geluid: function () { var a = audio(); return a && state.geluid ? { ctx: a, uit: master } : null; } }));
   }
 
   /* ================= de zaak van de schoolbel (js/zaak.js) ================= */
@@ -535,7 +543,15 @@
       acties.firstChild.focus();
     }
     var acties = el("div", { class: "g-row center" });
-    if (a.length) acties.appendChild(btn("Help mij", "ghost", function () { z.weg = []; z.wie.forEach(function (v, i) { if (!Zaak.past(v, a)) z.weg.push(i); }); save(); sfx("whoosh"); paint(); msg.textContent = "Deze verdachten passen bij al jouw aanwijzingen."; }));
+    /* hulp is een duwtje: er klapt steeds één verdachte om die niet kan, en je ziet waarom */
+    if (a.length) acties.appendChild(btn("Help mij", "ghost", function () {
+      var fout = z.weg.filter(function (i) { return Zaak.past(z.wie[i], a); })[0];
+      if (fout != null) { z.weg.splice(z.weg.indexOf(fout), 1); save(); sfx("pop"); paint(); msg.textContent = z.wie[fout].n + " kan het nog wel zijn. Kijk nog eens."; return; }
+      var weg = z.wie.map(function (v, i) { return i; }).filter(function (i) { return z.weg.indexOf(i) < 0 && !Zaak.past(z.wie[i], a); })[0];
+      if (weg == null) { sfx("tick"); msg.textContent = "Je hebt alles goed. " + (vol ? "Wijs de dader aan!" : "Speel verder voor de volgende aanwijzing."); return; }
+      var zin = Zaak.zin(a.filter(function (f) { return !Zaak.past(z.wie[weg], [f]); })[0]);
+      z.weg.push(weg); save(); sfx("whoosh"); paint(); msg.textContent = z.wie[weg].n + " kan het niet zijn. " + zin;
+    }));
     if (vol) acties.appendChild(btn("Wijs de dader aan", "glow", function (e) { wijs = !wijs; e.currentTarget.textContent = wijs ? "Toch niet" : "Wijs de dader aan"; msg.textContent = wijs ? "Tik nu op de dader." : "Tik op wie het niet kan zijn. Die klapt om."; }));
     paint();
     var lijst = el("ul", { class: "zk-lijst" }, z.f.map(function (f, i) { return el("li", { class: i < a.length ? "" : "dicht", text: i < a.length ? Zaak.zin(f) : "Nog een spelletje spelen" }); }).slice(0, a.length + 1));
@@ -668,9 +684,9 @@
       el("div", { class: "map-head" },
         el("div", null, el("p", { class: "eyebrow", text: "Plattegrond" }), el("h1", { class: "h-display", text: "Vellesan, Briniostraat" })),
         el("div", { class: "ring", style: { "--p": prog }, role: "img", "aria-label": nDone + " van " + stops.length + " plekken gedaan" }, el("span", null, el("b", { text: nDone + "/" + stops.length }), el("small", { text: "plekken" })))),
-      tabs, stage, zoneLegenda(function (fi) { cur = fi; lastFloor = fi; if (m3) { m3.focus(fi); paintTabs(); } else setFloor(fi); }),
+      tabs, stage, next, zoneLegenda(function (fi) { cur = fi; lastFloor = fi; if (m3) { m3.focus(fi); paintTabs(); } else setFloor(fi); }),
       el("p", { class: "fine center", text: m3 ? "Draai de school met je vinger. Tik op een bolletje voor de plek." : "Tik op een etage om in te zoomen. Tik op een bolletje voor de plek." }),
-      next, zaakKaart(), prizeBar(),
+      zaakKaart(), prizeBar(),
       el("div", { class: "map-actions" },
         btn([icon("locker"), "Mijn kluisje"], "ghost", function () { go("#/kluisje"); }),
         bonus.length ? btn([icon("star"), "Geheime filmpjes"], "ghost", function () { go("#/bonus"); }) : null),
@@ -693,6 +709,15 @@
   }
 
   /* ================= stop ================= */
+  /* na het scannen: een stempel die op het scherm ploft */
+  function stempel(s) {
+    var k = el("div", { class: "stempel", "aria-hidden": "true" }, el("div", null, el("small", { text: "Gevonden" }), el("strong", { text: s.kort || s.naam }), el("span", { text: "★ ★ ★" })));
+    document.body.appendChild(k);
+    var b = k.firstChild, klap = reduced ? 0 : 260;
+    if (!reduced && b.animate) b.animate([{ transform: "rotate(-22deg) scale(3.2)", opacity: 0 }, { transform: "rotate(-9deg) scale(.94)", opacity: 1, offset: 0.22 }, { transform: "rotate(-9deg) scale(1)", opacity: 1, offset: 0.3 }, { transform: "rotate(-9deg) scale(1)", opacity: 1, offset: 0.82 }, { transform: "rotate(-9deg) scale(1.04)", opacity: 0 }], { duration: 1500, easing: "cubic-bezier(.4,0,.6,1)", fill: "forwards" });
+    setTimeout(function () { sfx("stempel"); burst(b, 24); }, klap);
+    setTimeout(function () { k.remove(); }, 1500);
+  }
   function renderStop(idx) {
     ambient();
     var s = stops[idx], open = isOpen(s);
@@ -704,6 +729,7 @@
     var vid = null, vo = null, playing = false;
     var voEnded = true, vidEnded = false, ctaDone = false, left = false;
     onLeave(function () { left = true; });
+    if (scanned) stempel(s);
     var ctaBox = el("div", { class: "cine-next", "aria-live": "polite" });
     var frame = el("div", { class: "cine-frame" });
     media.appendChild(frame);
@@ -1021,7 +1047,7 @@
           for (var st = 0; st < n; st++) setTimeout(sfx, reduced ? 0 : 330 + st * 320, "note:" + [0, 4, 7][st]);
           if (n === 3) setTimeout(sfx, reduced ? 0 : 1250, "win");
           var sc = extra && extra.score != null ? gevoel.record(extra.score) : null;
-          var scEl = sc ? el("p", { class: "rw-score" }, el("b", { text: String(extra.score) }), " punten", el("small", { class: sc.nieuw ? "nieuw" : "", text: sc.nieuw ? "Nieuw record!" : "Jouw record: " + sc.best })) : null;
+          var scEl = sc ? el("p", { class: "rw-score" }, el("b", { text: String(extra.score) }), " punten", el("small", { class: sc.nieuw ? "nieuw" : "", text: sc.nieuw ? "Nieuw record!" : sc.eerste ? "" : "Jouw record: " + sc.best })) : null;
           reward.appendChild(el("div", { class: "rw glass" }, starsEl,
             el("strong", { text: n === 3 ? "Perfect, onderzoeker!" : n === 2 ? "Goed gedaan!" : "Gelukt!" }),
             scEl, nieuw, el("p", { class: "rw-prize" + (prizeWon() ? " won" : "") }, el("span", { "aria-hidden": "true", text: prizeWon() ? "🏆 " : "🎁 " }),
@@ -1100,8 +1126,10 @@
 
   /* ================= finale ================= */
   function renderFinale() {
+    if (state.kluis) return renderPass();        // de kluis is al open: meteen naar je pas
     ambient();
-    if (!prizeWon() && !state.kluis) {
+    if (prizeWon() && window.School3d) School3d.laad();
+    if (!prizeWon()) {
       var left = prizeLeft();
       show([hud(),
         el("div", { class: "center finale-head" }, el("p", { class: "eyebrow", text: "De laatste missie" }), el("h1", { class: "h-display", text: "De grote kluis zit nog op slot" }),
@@ -1114,14 +1142,14 @@
     }
     var target = String((D.kluis && D.kluis.code) || "1926");
     var vals = target.split("").map(function () { return 0; });
-    var wheels = el("div", { class: "vault-wheels" }), tries = 0;
+    var wheels = el("div", { class: "vault-wheels" });
     var msg = el("p", { class: "g-msg", "aria-live": "polite" });
     vals.forEach(function (v, k) {
       var num = el("span", { class: "wheel-n", text: "0" });
       var w = el("div", { class: "wheel" },
-        btn("▲", "ghost round small", function () { vals[k] = (vals[k] + 1) % 10; num.textContent = vals[k]; sfx("tick"); }, "Cijfer " + (k + 1) + " omhoog"),
+        btn("▲", "ghost round small", function () { w.classList.remove("raak"); vals[k] = (vals[k] + 1) % 10; num.textContent = vals[k]; sfx("tick"); }, "Cijfer " + (k + 1) + " omhoog"),
         num,
-        btn("▼", "ghost round small", function () { vals[k] = (vals[k] + 9) % 10; num.textContent = vals[k]; sfx("tick"); }, "Cijfer " + (k + 1) + " omlaag"));
+        btn("▼", "ghost round small", function () { w.classList.remove("raak"); vals[k] = (vals[k] + 9) % 10; num.textContent = vals[k]; sfx("tick"); }, "Cijfer " + (k + 1) + " omlaag"));
       wheels.appendChild(w);
     });
     var known = digits().map(function (s) { return isDone(s) ? String(s.cijfer) : "?"; }).join(" ");
@@ -1136,16 +1164,79 @@
         wheels, msg,
         el("div", { class: "g-row center" }, btn("Open de kluis", "big glow", function (e) {
           if (vals.join("") === target) {
-            state.kluis = true; save(); sfx("boom"); setTimeout(function () { sfx("bel"); }, 500);
-            door.classList.add("open"); burst(door, 60); confetti(4000); setTimeout(function () { stem("kluis"); }, reduced ? 0 : 1200);
-            setTimeout(function () { renderPass(); }, reduced ? 200 : 1900);
+            state.kluis = true; save(); sfx("boom"); e.currentTarget.disabled = true;
+            door.classList.add("open"); burst(door, 60);
+            setTimeout(function () { if (!door.isConnected) return; film3d("finale", renderBel); }, reduced ? 200 : 1500);
           } else {
-            tries++; sfx("bad"); wheels.classList.remove("shake"); void wheels.offsetWidth; wheels.classList.add("shake");
-            msg.textContent = tries >= 2 && D.kluis && D.kluis.hint ? "Nog niet. Tip: " + D.kluis.hint : "Nog niet goed. Probeer een andere volgorde.";
+            /* zoals bij een echt kluisslot: wat al goed staat, licht groen op. Zo kom je er altijd */
+            var goed = 0; vals.forEach(function (v, k) { var ok = String(v) === target[k]; if (ok) goed++; wheels.children[k].classList.toggle("raak", ok); });
+            sfx("bad"); wheels.classList.remove("shake"); void wheels.offsetWidth; wheels.classList.add("shake");
+            msg.textContent = goed ? (goed === 1 ? "Eén cijfer staat al goed. Dat is groen." : goed + " cijfers staan al goed. Die zijn groen.") : D.kluis && D.kluis.hint ? "Nog niet. Tip: " + D.kluis.hint : "Nog niet goed. Probeer een andere volgorde.";
           }
         }))),
       el("div", { class: "g-row center" }, btn([icon("map"), "Terug naar de kaart"], "ghost", function () { go("#/kaart"); }))
     ], "finale");
+  }
+  /* ================= de bel luiden: schud je telefoon of tik ================= */
+  var BELSVG = "<svg viewBox='0 0 200 220' aria-hidden='true'><defs><linearGradient id='belg' x1='0' x2='1'><stop offset='0' stop-color='#a8640a'/><stop offset='.3' stop-color='#ffd75e'/><stop offset='.46' stop-color='#fff3bf'/><stop offset='.62' stop-color='#f0a81e'/><stop offset='1' stop-color='#8a4d06'/></linearGradient></defs>" +
+    "<g class='bel-klepel'><path d='M100 60V176' stroke='#6b3a05' stroke-width='7'/><circle cx='100' cy='186' r='15' fill='#7d4406'/></g>" +
+    "<circle cx='100' cy='24' r='14' fill='none' stroke='url(#belg)' stroke-width='9'/><path d='M100 36c36 0 48 26 50 62 2 34 8 52 32 70v10H18v-10c24-18 30-36 32-70 2-36 14-62 50-62z' fill='url(#belg)'/><path d='M46 128c30 9 78 9 108 0M30 160c42 11 98 11 140 0' fill='none' stroke='#8a4d06' stroke-opacity='.55' stroke-width='4'/></svg>";
+  function renderBel() {
+    ambient();
+    var n = 0, stopM = null, laatst = 0;
+    var bel = el("button", { type: "button", class: "bel", "aria-label": "Luid de schoolbel", html: BELSVG, onclick: luid });
+    var ringen = el("div", { class: "bel-ringen", "aria-hidden": "true" });
+    var tel = el("div", { class: "bel-tel", "aria-hidden": "true" }, el("i"), el("i"), el("i"));
+    var uitleg = el("p", { class: "lead", "aria-live": "polite", text: "Tik drie keer op de bel. Dan is het pauze!" });
+    function zwaai() {
+      if (reduced || !bel.animate) return;
+      bel.animate([0, 24, -20, 13, -8, 4, 0].map(function (g) { return { transform: "rotate(" + g + "deg)" }; }), { duration: 1100, easing: "ease-out" });
+      var k = bel.querySelector(".bel-klepel"); if (k && k.animate) k.animate([0, -15, 17, -10, 6, -3, 0].map(function (g) { return { transform: "rotate(" + g + "deg)" }; }), { duration: 1100, easing: "ease-out" });
+      var g = el("i"); ringen.appendChild(g);
+      g.animate([{ transform: "scale(.4)", opacity: 0.8 }, { transform: "scale(2.2)", opacity: 0 }], { duration: 1000, easing: "ease-out" }).onfinish = function () { g.remove(); };
+    }
+    function luid() {
+      var nu = Date.now(); if (n >= 3 || nu - laatst < 450) return; laatst = nu;
+      sfx("klok"); zwaai(); tel.children[n].className = "on"; n++;
+      if (n < 3) { uitleg.textContent = n === 1 ? "Nog twee keer!" : "Nog één keer!"; return; }
+      uitleg.textContent = "Pauze! De hele school hoort het."; confetti(3500); stem("kluis");
+      if (stopM) { stopM(); stopM = null; }
+      setTimeout(function () { if (bel.isConnected) renderPass(); }, reduced ? 900 : 1900);
+    }
+    var telefoon = window.DeviceMotionEvent && window.matchMedia && matchMedia("(pointer: coarse)").matches;
+    var schudBtn = telefoon ? btn("Of schud je telefoon", "ghost", function () {
+      schudBtn.remove(); uitleg.textContent = "Schud je telefoon als een bel!";
+      stopM = motion(function (m) { if (m.shake) luid(); });
+    }) : null;
+    onLeave(function () { if (stopM) stopM(); });
+    show([hud(), el("div", { class: "center finale-head" }, el("p", { class: "eyebrow", text: "De bel hangt weer" }), el("h1", { class: "h-display", text: "Luid de schoolbel!" }), uitleg),
+      el("div", { class: "bel-plek" }, ringen, bel), tel, schudBtn ? el("div", { class: "g-row center" }, schudBtn) : null], "finale");
+    try { bel.focus({ preventScroll: true }); } catch (e) {}
+  }
+
+  /* ================= de pas als plaatje: bewaren of delen. Alles gebeurt op het apparaat zelf ================= */
+  function laadBeeld(src) { return new Promise(function (ok) { var i = new Image(); i.onload = function () { ok(i); }; i.onerror = function () { ok(null); }; i.src = src; }); }
+  function pasBeeld(date) {
+    var a = state.agent || {}, z = state.zaak && state.zaak.los ? state.zaak : null, W = 1080, H = 1350;
+    var c = document.createElement("canvas"), x = c.getContext("2d"); c.width = W; c.height = H;
+    var dader = z ? laadBeeld("data:image/svg+xml;charset=utf-8," + encodeURIComponent(Zaak.fig(z.wie[z.d]).replace("<svg ", "<svg xmlns='http://www.w3.org/2000/svg' width='400' height='400' "))) : Promise.resolve(null);
+    return Promise.all([dader, document.fonts ? document.fonts.ready : null]).then(function (uit) {
+      function t(s, px, py, f, k, al, mw) { x.font = f; x.fillStyle = k; x.textAlign = al || "left"; x.fillText(s, px, py, mw || W); }
+      function vak(px, py, w, h, r, k) { x.beginPath(); x.moveTo(px + r, py); x.arcTo(px + w, py, px + w, py + h, r); x.arcTo(px + w, py + h, px, py + h, r); x.arcTo(px, py + h, px, py, r); x.arcTo(px, py, px + w, py, r); x.closePath(); x.fillStyle = k; x.fill(); }
+      var K = "800 {}px Fraunces, Georgia, serif", I = "700 {}px Inter, Arial, sans-serif", f = function (b, n) { return b.replace("{}", n); };
+      var g = x.createLinearGradient(0, 0, W, H); g.addColorStop(0, "#0b1730"); g.addColorStop(1, "#1d3a6b"); x.fillStyle = g; x.fillRect(0, 0, W, H);
+      var o = x.createLinearGradient(60, 60, W - 60, H - 60); o.addColorStop(0, "#b4560a"); o.addColorStop(1, "#8f1d4c"); vak(60, 60, W - 120, H - 120, 60, o);
+      x.save(); x.globalAlpha = 0.1; x.strokeStyle = "#fff"; x.lineWidth = 26; [220, 360, 500].forEach(function (r) { x.beginPath(); x.arc(W - 90, 130, r, 0, 7); x.stroke(); }); x.restore();
+      t("Vellesan College", 120, 170, f(K, 58), "#fff"); t("Leerlingenpas · Open dag " + date, 120, 222, f(I, 32), "#fff");
+      vak(120, 280, 250, 250, 60, a.kleur || "#f39200"); t(a.icoon || "🦊", 245, 460, "170px sans-serif", "#fff", "center");
+      t("Onderzoeker", 410, 380, f(I, 34), "#fff"); t(a.naam || "", 410, 465, f(K, 84), "#fff", "left", 540);
+      var st = [[playedCount(), "spelletjes"], [totalStars(), "sterren"]]; st.forEach(function (s, i) { vak(120 + i * 430, 580, 410, 150, 34, "rgba(0,0,0,.24)"); t(String(s[0]), 325 + i * 430, 655, f(K, 66), "#fff", "center"); t(s[1], 325 + i * 430, 704, f(I, 30), "#fff", "center"); });
+      vak(120, 770, 840, 400, 44, "#fffaf0");
+      if (uit[0]) { x.drawImage(uit[0], 150, 800, 340, 340); t("Dader gepakt!", 520, 910, f(I, 38), "#8f1d4c"); t(z.wie[z.d].n, 520, 1010, f(K, 100), "#10162a", "left", 400); t("stal de schoolbel", 520, 1070, f(I, 34), "#10162a"); }
+      else { t("🔔", 540, 990, "190px sans-serif", "#000", "center"); t("De schoolbel is terug!", 540, 1100, f(K, 56), "#10162a", "center"); }
+      x.save(); x.translate(850, 1165); x.rotate(-0.18); x.strokeStyle = "#fde047"; x.lineWidth = 8; vak(-165, -50, 330, 100, 20, "#8f1d4c"); x.stroke(); t("MISSIE GESLAAGD", 0, 13, f(I, 32), "#fde047", "center"); x.restore();
+      return new Promise(function (ok, nee) { c.toBlob(function (b) { b ? ok(b) : nee(); }, "image/png"); });
+    });
   }
   function renderPass() {
     var a = state.agent || {};
@@ -1161,13 +1252,22 @@
         bonus.length ? el("div", null, el("strong", { text: bonus.filter(function (b) { return state.secrets[b.id]; }).length + "/" + bonus.length }), el("span", { text: "geheimen" })) : null),
       el("div", { class: "pass-foot" },
         el("div", { class: "pass-items", "aria-label": "Verzamelde spullen" }, stops.filter(isDone).map(function (s) { return itemArt(s, "pi"); })),
+        state.zaak && state.zaak.los ? el("div", { class: "pass-dader" }, el("i", { html: Zaak.fig(state.zaak.wie[state.zaak.d]) }), el("small", { text: "Gepakt: " + state.zaak.wie[state.zaak.d].n })) : null,
         prizeWon() ? el("div", { class: "pass-stamp", role: "img", "aria-label": "Prijs gewonnen" }, el("span", { text: "Prijs" }), el("strong", { text: "gewonnen" })) : null));
+    var blob = null; pasBeeld(date).then(function (b) { blob = b; }).catch(function () {});     // alvast klaarzetten: delen mag op een iPhone alleen meteen na een tik
+    var bewaar = btn("Bewaar je pas", "glow", function () {
+      if (!blob) { toast("Even wachten, je pas wordt gemaakt."); return; }
+      var naam = "mijn-vellesan-pas.png", bestand = null; try { bestand = new File([blob], naam, { type: "image/png" }); } catch (e) {}
+      if (bestand && navigator.canShare && navigator.canShare({ files: [bestand] }) && matchMedia("(pointer: coarse)").matches) { navigator.share({ files: [bestand] }).catch(function () {}); return; }
+      var u = URL.createObjectURL(blob), l = el("a", { href: u, download: naam }); document.body.appendChild(l); l.click(); l.remove(); setTimeout(function () { URL.revokeObjectURL(u); }, 5000);
+    });
     show([
       el("div", { class: "center finale-head" }, el("p", { class: "eyebrow", text: "Missie geslaagd" }), el("h1", { class: "h-display", text: "Welkom op het Vellesan!" }),
         el("p", { class: "lead", text: "De schoolbel is terug. Dit is jouw leerlingenpas." }),
         prizeWon() ? el("p", { class: "prize-claim", text: "🏆 " + ((D.prijs && D.prijs.tekst) || "Laat je pas zien aan iemand van de school!") }) : null),
       card, D.itemBeelden ? el("p", { class: "ai-note", text: "Plaatjes van de spullen: AI-illustraties." }) : null,
-      el("div", { class: "g-row center" }, btn([icon("map"), "Kaart"], "ghost", function () { go("#/kaart"); }), bonus.length ? btn([icon("star"), "Geheime filmpjes"], "ghost", function () { go("#/bonus"); }) : null)
+      el("div", { class: "g-row center" }, bewaar),
+      el("div", { class: "g-row center" }, btn([icon("map"), "Kaart"], "ghost", function () { go("#/kaart"); }), btn("Nog eens luiden", "ghost", renderBel), bonus.length ? btn([icon("star"), "Geheime filmpjes"], "ghost", function () { go("#/bonus"); }) : null)
     ], "pass-view");
     confetti(5000);
     if (!reduced) {
@@ -1394,7 +1494,7 @@
     document.addEventListener("keydown", onKey);
     document.body.appendChild(ov); fitBottom();
     ov.querySelector(".scan-top button").focus();
-    sfx("whoosh");
+    sfx("whoosh"); onLeave(stop);                // ook dicht als je met de terugknop weggaat
     var md = navigator.mediaDevices;
     if (!md || !md.getUserMedia) { msg.textContent = "De camera werkt hier niet. Scan de poster met de camera-app van je telefoon, of typ de code."; return; }
     var canvas = document.createElement("canvas"), ctx = canvas.getContext("2d", { willReadFrequently: true });
@@ -1473,31 +1573,6 @@
   } });
   /* beeldquiz: een paar vragen na elkaar, met foto's of tekst als antwoord.
      o.rondes: [{ v, beelden: [[src, alt], ...] of opties: [...], goed, uitleg }] */
-  Quest.game("beeldquiz", { titel: "Fotoquiz", icoon: "🖼️", render: function (host, o, api) {
-    var rs = o.rondes || [], n = 0, wrong = 0, wait = 0;
-    var head = el("div", { class: "bq-head" }), box = el("div"), msg = el("p", { class: "g-msg", "aria-live": "polite" }), next = el("div", { class: "g-row center" });
-    [head, box, msg, next].forEach(function (x) { host.appendChild(x); });
-    function paint(focus) {
-      var r = rs[n], foto = !!r.beelden;
-      head.textContent = ""; box.textContent = ""; msg.textContent = ""; next.textContent = "";
-      var h = el("h3", { class: "bq-v", tabindex: "-1", text: r.v });
-      head.appendChild(el("p", { class: "bq-n", text: "Vraag " + (n + 1) + " van " + rs.length })); head.appendChild(h);
-      box.className = foto ? "bq-grid" : "mc-opts";
-      shuffle((r.beelden || r.opties).map(function (x, i) { return i; })).forEach(function (k, m) {
-        box.appendChild(el("button", { type: "button", class: foto ? "bq-foto" : "mc-opt", style: { "--d": m * 0.06 + "s" }, onclick: function (e) {
-          var b = e.currentTarget; if (b.disabled) return;
-          if (k !== r.goed) { wrong++; b.classList.add("bad"); b.disabled = true; api.sfx("bad"); msg.textContent = "Nog niet goed. Probeer het nog eens!"; return; }
-          b.classList.add("good"); api.sfx("good"); api.burst(b, 20); msg.textContent = r.uitleg || "Goed!";
-          Array.prototype.forEach.call(box.children, function (c) { c.disabled = true; });
-          if (n < rs.length - 1) { var nb = btn(["Volgende vraag", icon("next")], "glow", function () { n++; paint(true); }); next.appendChild(nb); nb.focus(); }
-          else wait = setTimeout(function () { api.done(3 - Math.min(2, wrong)); }, 900);
-        } }, foto ? el("img", { src: r.beelden[k][0], alt: r.beelden[k][1], width: "560", height: "420" }) : [el("span", { class: "mc-l", "aria-hidden": "true", text: "ABCD"[m] }), el("span", { text: r.opties[k] })]));
-      });
-      if (focus) h.focus();
-    }
-    if (rs.length) paint(false);
-    return function () { clearTimeout(wait); };
-  } });
   Quest.game("zoek", { titel: "Zoekopdracht", icoon: "🔍", render: function (host, o, api) {
     var b = btn("Gevonden!", "big glow", function () { b.disabled = true; api.sfx("good"); api.burst(b); api.done(3); });
     host.appendChild(el("div", { class: "zoek" }, el("div", { class: "radar", "aria-hidden": "true" }, el("i"), el("i"), el("i")), b));
@@ -1529,33 +1604,6 @@
     host.appendChild(el("div", { class: "foto" }, prev, el("label", { for: inp.id, class: "btn big glow" }, "📷 Maak een foto"), inp,
       el("p", { class: "fine", text: "De foto blijft alleen op dit apparaat." }),
       btn("Lukt niet? Sla over", "ghost small", function () { api.done(1); })));
-  } });
-  Quest.game("koppel", { titel: "Koppel ze", icoon: "🔗", render: function (host, o, api) {
-    var L = o.links, R = o.rechts, sel = null, matched = 0, wrong = 0;
-    var msg = el("p", { class: "g-msg", "aria-live": "polite", text: "Tik links, dan rechts." });
-    var colL = el("div", { class: "kp-col" }), colR = el("div", { class: "kp-col" });
-    shuffle(L.map(function (t, i) { return i; })).forEach(function (i) {
-      var b = el("button", { type: "button", class: "kp-item", onclick: function () {
-        if (b.classList.contains("done")) return;
-        Array.prototype.forEach.call(colL.children, function (c) { c.classList.remove("sel"); });
-        b.classList.add("sel"); sel = { i: i, b: b }; api.sfx("tap");
-        if (o.spreek) api.speak(L[i], o.talen && o.talen[i]);
-      } }, o.spreek ? el("span", { class: "kp-spk", "aria-hidden": "true", text: "🔊 " }) : null, L[i]);
-      colL.appendChild(b);
-    });
-    shuffle(R.map(function (t, i) { return i; })).forEach(function (i) {
-      var b = el("button", { type: "button", class: "kp-item r", onclick: function () {
-        if (b.classList.contains("done")) return;
-        if (!sel) { msg.textContent = "Kies eerst iets aan de linkerkant."; return; }
-        if (sel.i === i) {
-          b.classList.add("done"); sel.b.classList.add("done"); sel.b.classList.remove("sel"); b.style.setProperty("--h", (matched * 70 + 20) % 360); sel.b.style.setProperty("--h", (matched * 70 + 20) % 360);
-          matched++; api.sfx("good"); api.burst(b, 14); sel = null; msg.textContent = matched < L.length ? "Goed zo!" : "Alles gekoppeld!";
-          if (matched === L.length) api.done(3 - Math.min(2, wrong));
-        } else { wrong++; api.sfx("bad"); b.classList.remove("shake"); void b.offsetWidth; b.classList.add("shake"); msg.textContent = "Die past niet. Probeer een andere."; }
-      } }, R[i]);
-      colR.appendChild(b);
-    });
-    host.appendChild(el("div", { class: "kp" }, colL, colR)); host.appendChild(msg);
   } });
   Quest.game("kluis", { titel: "Kraak het kluisje", icoon: "🔐", render: function (host, o, api) {
     var rs = o.raadsels || [], vals = rs.map(function () { return 0; }), wrong = 0;

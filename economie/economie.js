@@ -171,7 +171,7 @@ var SE={"jaar-4/se-h1-h2-h8":{nr:1,noem:"H1 en H2",nrKort:"H1-2",naam:"Hoofdstuk
   intro:"Alles voor het schoolexamen van januari: hoofdstuk 5 over de overheid, hoofdstuk 6 over belasting en hoofdstuk 7 uit het boek van jaar 3. Leer eerst de stof. Kies daarna zelf hoe je oefent: per hoofdstuk of allebei samen.",
   delen:["jaar-4/hoofdstuk-5-kan-de-overheid-dat-regelen","jaar-4/hoofdstuk-6-de-overheid-en-ons-inkomen","jaar-3/mavo/hoofdstuk-7-de-overheid-voor-ons-allemaal"],
   toets:["se56/toets.html?van=se","Oefen-SE","Oefen-SE's en starttoetsen over hoofdstuk 5 en 6, met klok. De site kijkt meteen na en laat zien wat je nog moet oefenen."],
-  extra:[["../snowboard/nieuw/index.html?set=e4se2","Poederrit 3D","Snowboarden met vragen over hoofdstuk 5, 6 en 7. Kies op het startscherm één hoofdstuk of alles.","3D-game"]],
+  extra:[["../snowboard/nieuw/index.html?set=e4se2","Vellesan Freeride 3D","Snowboarden met vragen over hoofdstuk 5, 6 en 7. Kies op het startscherm één hoofdstuk of alles.","3D-game"]],
   /* kies: de keuze in het Oefenlab (seKies): één hoofdstuk of allebei samen. sleutel = de opslag op het apparaat.
      Toetsen: <map>/toets.html per hoofdstuk en bank voor allebei samen; ?van=se zet daar de terugknop naar deze pagina; #maat&... zet de toets op maat klaar; een starttoets is een toets op maat met alle onderwerpen van één soort, 1 vraag per onderwerp (1 ster).
      start = de starttoetsen bij "allebei samen" (rekenen of theorie). h = per hoofdstuk van delen: soort (klein op de knop), tx (één zin boven het paneel),
@@ -269,13 +269,13 @@ var LAB=[["begrippen","Flashcards","Begrippen","Ken je de woorden? Draai de kaar
 function labTegels(d,zonderToets,c){d.route=!!ROUTE[d.c.map];c=c||{};var weg=c.weg||{},tx=c.labTx||{};return seTeg(d.c.map+'/oefen.html',(d.route?'Mijn route':'Oefenomgeving')+' hoofdstuk '+d.nr,'Begin hier',d.route?'Mijn route':'Jouw volgende stap',d.route?'Weet je niet waar je moet beginnen? Mijn route zegt wat je nu moet doen.':'Weet je niet waar je moet beginnen? De oefenomgeving zegt wat je volgende stap is.','start')
   +LAB.filter(function(g){return !weg[g[0]];}).map(function(g){return seTeg(d.c.map+'/oefen.html#lab/'+g[0],g[2]+' hoofdstuk '+d.nr,g[1],g[2],tx[g[0]]||g[3]);}).join("")
   +(RACER[d.c.map]?seTeg(d.c.map+'/oefen.html#lab/racer','Edu-Racer hoofdstuk '+d.nr,'Game','Edu-Racer','Race over de baan en stuur door de poort met het goede antwoord. Vragen over heel dit hoofdstuk.'):'')
-  +(POEDERRIT[d.c.map]?seTeg('../snowboard/nieuw/index.html?set='+POEDERRIT[d.c.map],'Poederrit 3D hoofdstuk '+d.nr,'3D-game','Poederrit 3D','Snowboard over de berg. Na elke minuut 5 vragen over dit hoofdstuk, en onderweg de Super G en de lawine.'):'')
+  +(POEDERRIT[d.c.map]?seTeg('../snowboard/nieuw/index.html?set='+POEDERRIT[d.c.map],'Vellesan Freeride 3D hoofdstuk '+d.nr,'3D-game','Vellesan Freeride 3D','Snowboard over de berg. Na elke minuut 5 vragen over dit hoofdstuk, en onderweg de Super G en de lawine.'):'')
   +(zonderToets?'':seTeg(d.c.map+'/toets.html'+(c.toets?'?van=se':''),'Oefentoets hoofdstuk '+d.nr,'Test jezelf','Oefentoets H'+d.nr,c.toets||'Klaar met oefenen? Maak de oefentoets van dit hoofdstuk.'));}
 /* hoofdstukken met Mijn route (route in data.json) */
 var ROUTE={j2h1:1,j2h2:1,j3vh2:1};
 /* hoofdstukken met de Edu-Racer (<map>/racer.html, gebouwd door bouw-racer.py) */
 var RACER={j3h3:1,j4h5:1,j4h6:1};
-/* hoofdstukken met een eigen vragenset in Poederrit 3D (snowboard/nieuw/, sets gebouwd door snowboard/bouw.py) */
+/* hoofdstukken met een eigen vragenset in Vellesan Freeride 3D (snowboard/nieuw/, sets gebouwd door snowboard/bouw.py) */
 var POEDERRIT={j2h3:"e2h3",j3h3:"e3h3",j4h5:"e4se2&h=H5",j4h6:"e4se2&h=H6",j3h7:"e4se2&h=H7",j3vh2:"e3vh2"};
 /* wat het PTA over een toets zegt, als korte feiten */
 function ptaFeiten(t){return [t.vorm].concat(t.weging?["Telt "+t.weging+" mee"]:[],[t.periode],t.duur?[t.duur]:[],t.herkans===undefined?[]:[t.herkans?"Herkansbaar":"Niet herkansbaar"]);}
@@ -636,7 +636,7 @@ function hoofdpagina(p,j,n,c,D){
   var nk=Object.keys(S.known||{}).length,nw=Object.keys(S.qwrong||{}).length,nc=Object.keys(S.check||{}).length;
   var RS=null;try{RS=JSON.parse(localStorage.getItem("eco-route-"+c.map+"-v1"));}catch(e){}
   var r3=RS&&RS.lvl?Object.keys(RS.lvl).filter(function(k){return RS.lvl[k]===3;}).length:0;
-  var tegels=[D.route?["#route","Mijn route","Vragen op jouw niveau: elk leerdoel van één naar drie sterren.",RS&&RS.tot?(r3?r3+" leerdoel"+(r3>1?"en":"")+" op drie sterren":RS.tot+" vragen gemaakt"):""]:["#lab/reken","Rekenen",c.reken,""],["#lab/begrippen","Begrippen","Flash cards en Leg uit: oefen alle "+D.cards.length+" begrippen van dit hoofdstuk.",nk?nk+" van "+D.cards.length+" gekend":""],["#lab/"+(nw?"quiz":"games"),"Quiz en games",c.games+(POEDERRIT[c.map]?" Nieuw: Poederrit 3D, snowboarden met vragen.":""),nw?nw+" fout"+(nw>1?"en":"")+" om te oefenen":""],["#toets","Oefentoetsen","Met klok en nakijkblad, of als Word-bestand voor je iPad.",nc?nc+" onderdelen afgevinkt":""]];
+  var tegels=[D.route?["#route","Mijn route","Vragen op jouw niveau: elk leerdoel van één naar drie sterren.",RS&&RS.tot?(r3?r3+" leerdoel"+(r3>1?"en":"")+" op drie sterren":RS.tot+" vragen gemaakt"):""]:["#lab/reken","Rekenen",c.reken,""],["#lab/begrippen","Begrippen","Flash cards en Leg uit: oefen alle "+D.cards.length+" begrippen van dit hoofdstuk.",nk?nk+" van "+D.cards.length+" gekend":""],["#lab/"+(nw?"quiz":"games"),"Quiz en games",c.games+(POEDERRIT[c.map]?" Nieuw: Vellesan Freeride 3D, snowboarden met vragen.":""),nw?nw+" fout"+(nw>1?"en":"")+" om te oefenen":""],["#toets","Oefentoetsen","Met klok en nakijkblad, of als Word-bestand voor je iPad.",nc?nc+" onderdelen afgevinkt":""]];
   var nq=D.pars.reduce(function(a,y){return a+y.q.length;},0),tot=D.pars.reduce(function(a,y){return a+rTel(D,y);},0);
   /* leerdoelen van het hele hoofdstuk, per paragraaf uitklapbaar */
   var doelen=D.pars.some(function(y){return y.g&&y.g.length;})?'<div class="rdoelen io"><div class="rdoelen-k"><div class="eyebrow">Leerdoelen</div><h3>Dit kun je na '+esc(t.toLowerCase())+'.</h3><p>Klap een paragraaf open en kijk wat je moet kunnen. Dezelfde leerdoelen staan bovenaan elke paragraaf.</p></div><div class="rdoelen-l">'

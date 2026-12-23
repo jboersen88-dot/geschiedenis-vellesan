@@ -79,9 +79,9 @@ function boardTextuur(stijl) {
   }
   g.globalAlpha = 1;
   g.fillStyle = kleuren[3];
-  g.font = 'bold 40px Inter, Arial, sans-serif';
+  g.font = 'bold 36px Inter, Arial, sans-serif';
   g.textAlign = 'center'; g.textBaseline = 'middle';
-  g.fillText('POEDERRIT', 256, 50);
+  g.fillText('VELLESAN FREERIDE', 256, 50);
   const t = new CanvasTexture(c);
   t.colorSpace = SRGBColorSpace;
   t.anisotropy = 4;

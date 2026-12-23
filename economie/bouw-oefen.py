@@ -474,11 +474,11 @@ if os.path.exists(os.path.join(OUT, "racer.html")) and 'data-game="racer"' not i
     # donkere tekst op de lichte tegel (wit op geel/koraal is slecht leesbaar)
     s = rep(s, "</style>", ".gtile[data-game=racer]{color:#3a1412}.gtile em+em{margin-top:0}\n</style>")
 
-# Poederrit 3D (snowboardgame, snowboard/nieuw/): een tegel bij de games van de hoofdstukken met een eigen vragenset
+# Vellesan Freeride 3D (snowboardgame, snowboard/nieuw/): een tegel bij de games van de hoofdstukken met een eigen vragenset
 # (gebouwd door snowboard/bouw.py uit de vragenbank). Een link: het spel opent op een eigen pagina, met de vragen van dit hoofdstuk.
 POEDERRIT = {"j2h3": "e2h3", "j3h3": "e3h3", "j4h5": "e4se2&h=H5", "j4h6": "e4se2&h=H6", "j3h7": "e4se2&h=H7", "j3vh2": "e3vh2"}
 if name in POEDERRIT and 'class="gtile gsneeuw"' not in s:
-    tegel = ("'<a class=\"gtile gsneeuw\" href=\"../../snowboard/nieuw/index.html?set=%s\"><span class=\"gico\" aria-hidden=\"true\">🏂</span><b>Poederrit 3D</b>"
+    tegel = ("'<a class=\"gtile gsneeuw\" href=\"../../snowboard/nieuw/index.html?set=%s\"><span class=\"gico\" aria-hidden=\"true\">🏂</span><b>Vellesan Freeride 3D</b>"
              "<span>Snowboard over de berg. Na elke minuut 5 vragen over dit hoofdstuk, en onderweg de Super G en de lawine.</span><em>3D-game</em></a>'+\n" % POEDERRIT[name])
     m = re.search(r"\n'<button class=\"gtile\" data-game=\"memory\">[^\n]*\n", s)
     assert m, "memory-tegel niet gevonden"

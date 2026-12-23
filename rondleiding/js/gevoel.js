@@ -47,7 +47,7 @@
       plof: function (n) { speel(n, [{ transform: "scale(1)" }, { transform: "scale(1.14,.9)" }, { transform: "scale(.95,1.07)" }, { transform: "scale(1)" }], { duration: 300, easing: "ease-out" }); },
       /* true als dit een nieuw record is; de eerste keer telt niet als record */
       record: function (score) {
-        var r = lees(), oud = r[c.naam], uit = { best: Math.max(score, oud || 0), nieuw: oud != null && score > oud };
+        var r = lees(), oud = r[c.naam], uit = { best: Math.max(score, oud || 0), nieuw: oud != null && score > oud, eerste: oud == null };
         if (oud == null || score > oud) { r[c.naam] = score; try { localStorage.setItem(KEY, JSON.stringify(r)); } catch (e) {} }
         return uit;
       },

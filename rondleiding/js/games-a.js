@@ -1,4 +1,4 @@
-/* Mini-games A: piano, lift, schuif, tegels, skelet, lab, teken */
+/* Mini-games A: piano, schuif, tegels, skelet, lab, teken */
 (function () {
   "use strict";
 
@@ -26,7 +26,7 @@
   function rnd(n) { return Math.floor(Math.random() * n); }
   function starsFor(mistakes, a, b) { return mistakes <= a ? 3 : mistakes <= b ? 2 : 1; }
 
-  /* ---------- Simon-geheugen (piano en lift) ---------- */
+  /* ---------- Simon-geheugen (piano) ---------- */
   function memory(host, api, cfg) {
     var T = timers();
     var wrap = wrapEl(api, cfg.cls + "-wrap");
@@ -232,33 +232,6 @@
     }
   });
 
-  /* ---------- lift ---------- */
-  Quest.game("lift", {
-    titel: "Lift-geheugen",
-    icoon: "🛗",
-    render: function (host, o, api) {
-      var defs = [
-        { t: "0", n: 0 }, { t: "1", n: 2 }, { t: "2", n: 4 }, { t: "▲", n: 7 }, { t: "▼", n: 9 }
-      ];
-      var names = ["verdieping 0", "verdieping 1", "verdieping 2", "omhoog", "omlaag"];
-      var led;
-      return memory(host, api, {
-        cls: "lift", keys: defs, notes: defs.map(function (d) { return d.n; }), lengths: [3, 4],
-        make: function (k, i) {
-          var b = api.el("button", { type: "button", "class": "lift-btn" + (i > 2 ? " is-arrow" : ""), "aria-label": "Knop " + names[i] },
-            api.el("span", { "class": "lift-ring" }), api.el("span", { "class": "lift-lbl", text: k.t }));
-          b.addEventListener("click", function () { if (led) led.textContent = k.t; });
-          return b;
-        },
-        build: function (btns) {
-          led = api.el("div", { "class": "lift-led", "aria-hidden": "true", text: "-" });
-          var nums = api.el("div", { "class": "lift-row" }, btns[2], btns[1], btns[0]);
-          var arrows = api.el("div", { "class": "lift-row" }, btns[3], btns[4]);
-          return api.el("div", { "class": "lift-panel" }, led, nums, arrows);
-        }
-      });
-    }
-  });
 
   /* ---------- schuifpuzzel ----------
      Eerst de hele foto, dan pas door elkaar. Het schudden gebeurt met gewone zetten,

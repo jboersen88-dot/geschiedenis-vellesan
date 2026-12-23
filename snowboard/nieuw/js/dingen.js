@@ -10,7 +10,7 @@ import {
 } from './motor.js?v=20261218d';
 import { hoogte, midden, breedte, extraHoogte, zaadRng, plateauInfo, SNEEUW_TEGEL } from './wereld.js?v=20261218d';
 import { maakBoog, boogMaat, terugveer } from './bogen.js?v=20261218d';
-import { maakBaan, baanHoogte, baanBeeld, baanMaat, baanMidden, BAAN } from './kerst.js?v=20261218d';
+import { maakBaan, baanHoogte, baanBeeld, baanMaat, baanMidden, BAAN } from './kerst.js?v=20261223b';
 
 export const SEG = 100;                 // meters per vakje (om dingen snel terug te vinden)
 export const BOOG_UIT = 22;             // zo ver van het midden van de piste staat een boog (Super G rechts, Lawine links)
