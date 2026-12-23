@@ -2,12 +2,20 @@
 (function () {
   "use strict";
   if (!window.Quest) return;
+  /* vegen of tikken op de linker- of rechterhelft: stuur(-1) of stuur(1) */
+  function vegen(cv, stuur) {
+    var van = null;
+    cv.addEventListener("pointerdown", function (e) { van = [e.clientX, false]; try { cv.setPointerCapture(e.pointerId); } catch (x) {} });
+    cv.addEventListener("pointermove", function (e) { if (van && Math.abs(e.clientX - van[0]) > 32) { stuur(e.clientX > van[0] ? 1 : -1); van = [e.clientX, true]; } });
+    cv.addEventListener("pointerup", function (e) { if (van && !van[1]) { var r = cv.getBoundingClientRect(); stuur(e.clientX > r.left + r.width / 2 ? 1 : -1); } van = null; });
+    cv.addEventListener("pointercancel", function () { van = null; });
+  }
   function klem(v, a, b) { return Math.max(a, Math.min(b, v)); }
 
   /* ================= Zaklamp: het licht is uit =================
      Schijn over de foto en zoek 4 lichtgevende cijfers. Elk cijfer heeft een vorm. Op het slot staan de vormen in de goede volgorde.
      Er hangen ook nepcijfers: met een vorm die niet op het slot staat. */
-  var VORMEN = { rondje: "<circle cx='12' cy='12' r='8'/>", vierkant: "<rect x='4' y='4' width='16' height='16'/>", driehoek: "<path d='M12 3l10 18H2z'/>", ster: "<path d='M12 2l3 7 7 .6-5.4 4.7 1.7 7.200L12 17.6 5.7 21.500l1.7-7.200L2 9.6 9 9z'/>", hart: "<path d='M12 21C4 15 2 11 2 8a5 5 0 0 1 10-2 5 5 0 0 1 10 2c0 3-2 7-10 13z'/>", maan: "<path d='M16 3a9 9 0 1 0 5 13A8 8 0 0 1 16 3z'/>" };
+  var VORMEN = { rondje: "<circle cx='12' cy='12' r='8'/>", vierkant: "<rect x='4' y='4' width='16' height='16'/>", driehoek: "<path d='M12 3l10 18H2z'/>", ster: "<path d='M12 2l3 7 7 .6-5.4 4.7 1.7 7.2L12 17.6 5.7 21.5l1.7-7.2L2 9.6 9 9z'/>", hart: "<path d='M12 21C4 15 2 11 2 8a5 5 0 0 1 10-2 5 5 0 0 1 10 2c0 3-2 7-10 13z'/>", maan: "<path d='M16 3a9 9 0 1 0 5 13A8 8 0 0 1 16 3z'/>" };
   function vorm(n) { return "<svg viewBox='0 0 24 24' aria-hidden='true'>" + VORMEN[n] + "</svg>"; }
   Quest.game("licht", { titel: "Het licht is uit!", icoon: "🔦", render: function (host, o, api) {
     var el = api.el, namen = api.shuffle(Object.keys(VORMEN)), slot = namen.slice(0, 4), nep = namen.slice(4);
@@ -15,17 +23,76 @@
     var cijfers = api.shuffle([1, 2, 3, 4, 5, 6, 7, 8, 9]), code = cijfers.slice(0, 4);
     var tekens = slot.concat(nep).map(function (v, i) { return { v: v, c: cijfers[i], x: plekken[i][0], y: plekken[i][1], echt: i < 4, tijd: 0 }; });
     var pos = [50, 50], gevonden = 0, invoer = [], fouten = 0, klaar = false, raf = 0, t0 = 0, aan = false;
-    var kamer = el("div", { class: "zl-kamer", tabindex: "0", role: "application", "aria-label": "Donkere gang. Beweeg de zaklamp met je vinger of met de pijltjestoetsen." });
+    var kamer = el("div", { class: "zl-kamer" + (o.deur ? " met-deur" : ""), tabindex: "0", role: "application", "aria-label": "Donkere school. Beweeg de zaklamp met je vinger of met de pijltjestoetsen." });
     kamer.appendChild(el("img", { src: o.beeld, alt: "", draggable: "false" }));
+    /* deur: { vlak: [x, y, ...] in procenten, scharnier: x } = deze deur zwaait open als de code klopt */
+    if (o.deur) {
+      var pol = "polygon(" + o.deur.vlak.map(function (v, i) { return v + "%" + (i % 2 && i < 7 ? "," : ""); }).join(" ") + ")", knip = { "clip-path": pol, "-webkit-clip-path": pol };
+      kamer.appendChild(el("div", { class: "zl-achter", style: knip }));
+      kamer.appendChild(el("div", { class: "zl-blad", style: { "transform-origin": o.deur.scharnier + "% 50%" } }, el("img", { src: o.beeld, alt: "", draggable: "false", style: knip })));
+    }
     tekens.forEach(function (t) { t.el = el("div", { class: "zl-teken", style: { left: t.x + "%", top: t.y + "%", "--r": (Math.random() * 40 - 20) + "deg" }, html: vorm(t.v) + "<b>" + t.c + "</b>" }); kamer.appendChild(t.el); });
     var donker = el("div", { class: "zl-donker", "aria-hidden": "true" }); kamer.appendChild(donker);
-    var uitleg = el("div", { class: "zl-start" }, el("button", { type: "button", class: "btn big glow", onclick: begin }, "Zaklamp aan")); kamer.appendChild(uitleg);
-    var rij = el("div", { class: "zl-slot", role: "group", "aria-label": "Het slot" }), vakken = slot.map(function (v) { var b = el("b", { text: "" }); rij.appendChild(el("span", { class: "zl-vak" }, el("span", { class: "sr", text: v }), el("i", { html: vorm(v) }), b)); return b; });
+    /* met camera: de cijfers hangen om je heen. Alleen op een apparaat met een draaisensor en een aanraakscherm. Het beeld blijft op het apparaat. */
+    var metCam = !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia && window.DeviceOrientationEvent && api.kijk && matchMedia("(pointer: coarse)").matches);
+    var uitleg = el("div", { class: "zl-start" }, metCam ? el("button", { type: "button", class: "btn big glow", onclick: beginCam }, "📷 Zoek met je camera") : null,
+      el("button", { type: "button", class: metCam ? "btn ghost" : "btn big glow", onclick: begin }, metCam ? "Zonder camera" : "Zaklamp aan")); kamer.appendChild(uitleg);
+    var rij = el("div", { class: "zl-slot", role: "group", "aria-label": "Het slot" }), vakken = slot.map(function (v) { var b = el("b", { text: "" }); rij.appendChild(el("button", { type: "button", class: "zl-vak", "aria-label": v, onclick: function () { wisVanaf(slot.indexOf(v)); } }, el("i", { html: vorm(v) }), b)); return b; });
     var msg = el("p", { class: "g-msg", "aria-live": "polite", text: "Op de deur zit een slot met 4 vormen. Zoek bij elke vorm het cijfer." });
     var toetsen = el("div", { class: "zl-toetsen" });
     [1, 2, 3, 4, 5, 6, 7, 8, 9].forEach(function (n) { toetsen.appendChild(el("button", { type: "button", class: "btn ghost", onclick: function () { tik(n); } }, String(n))); });
-    toetsen.appendChild(el("button", { type: "button", class: "btn ghost", "aria-label": "Laatste cijfer weg", onclick: function () { if (klaar) return; invoer.pop(); toon(); api.sfx("tick"); } }, "⌫"));
+    toetsen.appendChild(el("button", { type: "button", class: "btn", "aria-label": "Wis het laatste cijfer", onclick: function () { wisVanaf(invoer.length - 1); } }, "Wis"));
     [kamer, rij, msg, toetsen].forEach(function (n) { host.appendChild(n); });
+    function wisVanaf(i) { if (klaar || bezig || i < 0 || i >= invoer.length) return; invoer = invoer.slice(0, i); toon(); api.sfx("pop"); msg.textContent = "Gewist. Tik het goede cijfer."; }
+
+    /* ---- zoeken met de camera ---- */
+    var cam = null, bezig = false;
+    function beginCam() {
+      var video = el("video", { playsinline: true, muted: true, autoplay: true, "aria-hidden": "true" }); video.muted = true; video.setAttribute("webkit-playsinline", "");
+      var bak = el("div", { class: "zl-bak", "aria-label": "Gevonden cijfers" }), wijs = el("p", { class: "zl-wijs", "aria-hidden": "true" });
+      var c = cam = { h: null, p: 0, sh: null, sp: 0, nul: 0, basis: Math.random() * 60, sensor: false, uit: false, stream: null, stopKijk: null, bak: bak, wijs: wijs };
+      var terug = el("button", { type: "button", class: "btn ghost small", onclick: function () { stopCam(); aan = false; cancelAnimationFrame(raf); kamer.classList.remove("aan"); kamer.appendChild(uitleg); msg.textContent = "Kies hoe je wilt zoeken."; } }, "← Terug");
+      c.laag = el("div", { class: "zl-cam" }, el("div", { class: "zl-camkop" }, terug, bak), kamer, el("div", { class: "zl-paneel" }, rij, msg, toetsen));
+      uitleg.remove(); kamer.classList.add("cam", "aan"); kamer.insertBefore(video, kamer.firstChild); kamer.appendChild(wijs); (host.closest(".modal") || document.body).appendChild(c.laag);
+      c.video = video; aan = true; t0 = 0;
+      tekens.forEach(function (t, i) { t.h = c.basis + i * 60 + Math.random() * 20 - 10; t.p = Math.random() * 26 - 12; t.tijd = 0; });
+      msg.textContent = "Blijf op je plek staan. Draai langzaam rond met je camera."; api.sfx("tick");
+      /* iOS vraagt om toestemming: allebei meteen vanuit de tik */
+      c.stopKijk = api.kijk(function (h, p) { if (c.h == null || !c.sensor) c.nul = h; c.sensor = true; c.h = ((h - c.nul) % 360 + 360) % 360; c.p = p; });
+      navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: "environment" } }, audio: false }).then(function (st) {
+        if (c.uit) { st.getTracks().forEach(function (t) { t.stop(); }); return; }
+        c.stream = st; video.srcObject = st; var q = video.play(); if (q && q.catch) q.catch(function () {});
+      }).catch(function () { if (c.uit) return; stopCam(); msg.textContent = "De camera mag niet aan. Zoek op de foto."; begin(); msg.textContent = "De camera mag niet aan. Schijn met je vinger over de foto."; });
+      setTimeout(function () { if (!c.uit && !c.sensor) { if (c.h == null) c.h = 0; msg.textContent = "Dit apparaat voelt het draaien niet. Veeg met je vinger om rond te kijken."; } }, 2500);
+      cancelAnimationFrame(raf); raf = requestAnimationFrame(kijkCam);
+    }
+    function stopCam() {
+      var c = cam; if (!c) return; cam = null; c.uit = true; if (c.stopKijk) c.stopKijk();
+      if (c.stream) c.stream.getTracks().forEach(function (t) { try { t.stop(); } catch (e) {} });
+      c.video.remove(); c.wijs.remove(); kamer.classList.remove("cam");
+      tekens.forEach(function (t) { t.el.style.transform = ""; t.el.style.visibility = ""; });
+      [kamer, rij, msg, toetsen].forEach(function (n) { host.appendChild(n); }); c.laag.remove();
+    }
+    function verschil(a, b) { return ((a - b) % 360 + 540) % 360 - 180; }
+    function kijkCam(t) {
+      var c = cam; if (!c || klaar) return; raf = requestAnimationFrame(kijkCam);
+      var dt = t0 ? Math.min(250, t - t0) : 0; t0 = t; if (c.h == null) return;
+      c.sh = c.sh == null ? c.h : c.sh + verschil(c.h, c.sh) * Math.min(1, dt / 70); c.sp += (c.p - c.sp) * Math.min(1, dt / 70);
+      var w = kamer.clientWidth, h = kamer.clientHeight, pg = Math.max(w, h) / 62, dicht = null;
+      tekens.forEach(function (k) {
+        var dh = verschil(k.h, c.sh), dp = k.p - klem(c.sp, -45, 45), x = dh * pg, y = -dp * pg, zicht = Math.abs(x) < w && Math.abs(y) < h;
+        k.el.style.visibility = zicht ? "visible" : "hidden"; if (zicht) k.el.style.transform = "translate(" + (w / 2 + x).toFixed(1) + "px," + (h / 2 + y).toFixed(1) + "px) scale(1.5)";
+        if (k.zien) return; if (!dicht || Math.abs(dh) < Math.abs(dicht)) dicht = dh;
+        k.tijd = Math.hypot(x, y) < Math.min(w, h) * 0.24 ? k.tijd + dt : 0; if (k.tijd > 200) vind(k);
+      });
+      c.wijs.textContent = gevonden === 4 || dicht == null || Math.abs(dicht) < 14 ? "" : dicht < 0 ? "◀" : "▶"; c.wijs.className = "zl-wijs " + (dicht < 0 ? "l" : "r");
+    }
+    function vind(k) {
+      k.zien = true; k.el.classList.add("zien"); api.sfx("pop"); if (k.echt) gevonden++; if (!cam) api.burst(k.el, 10);
+      if (cam) cam.bak.appendChild(el("span", { class: k.echt ? "" : "nep", "aria-label": k.v + " " + k.c, html: vorm(k.v) + "<b>" + k.c + "</b>" }));
+      msg.textContent = k.echt ? "Gevonden: " + k.v + " " + k.c + ". Nog " + (4 - gevonden) + "." : "Een " + k.v + "? Die staat niet op het slot. Nep!";
+      if (gevonden === 4) msg.textContent = "Je hebt ze alle vier! Tik de code in.";
+    }
     function zet() { donker.style.transform = "translate(" + (pos[0] - 50) / 3 + "%," + (pos[1] - 50) / 3 + "%)"; }
     function begin() { uitleg.remove(); aan = true; kamer.classList.add("aan"); api.sfx("tick"); msg.textContent = "Schijn rustig rond. Pas op: er hangen ook nepcijfers!"; kamer.focus({ preventScroll: true }); raf = requestAnimationFrame(kijk); }
     function kijk(t) {
@@ -34,14 +101,17 @@
         if (k.zien) return;
         var d = Math.hypot((k.x - pos[0]) / 100 * w, (k.y - pos[1]) / 100 * h);
         k.tijd = d < w * 0.13 ? k.tijd + dt : 0;
-        if (k.tijd > 350) { k.zien = true; k.el.classList.add("zien"); api.sfx("pop"); api.burst(k.el, 10); if (k.echt) gevonden++;
-          msg.textContent = k.echt ? "Gevonden: " + k.v + " " + k.c + ". Nog " + (4 - gevonden) + "." : "Een " + k.v + "? Die staat niet op het slot. Nep!";
-          if (gevonden === 4) msg.textContent = "Je hebt ze alle vier! Tik de code in."; }
+        if (k.tijd > 350) vind(k);
       });
       if (!klaar) raf = requestAnimationFrame(kijk);
     }
-    function richt(e) { if (!aan) return; var r = kamer.getBoundingClientRect(); pos = [klem((e.clientX - r.left) / r.width * 100, 0, 100), klem((e.clientY - r.top) / r.height * 100, 0, 100)]; zet(); }
-    kamer.addEventListener("pointerdown", function (e) { if (!aan) return; try { kamer.setPointerCapture(e.pointerId); } catch (x) {} richt(e); });
+    var sleep = null;
+    function richt(e) {
+      if (!aan) return;
+      if (cam) { if (sleep && !cam.sensor && cam.h != null) { cam.h -= (e.clientX - sleep[0]) / 6; cam.p = klem(cam.p + (e.clientY - sleep[1]) / 6, -45, 45); sleep = [e.clientX, e.clientY]; } return; }
+      var r = kamer.getBoundingClientRect(); pos = [klem((e.clientX - r.left) / r.width * 100, 0, 100), klem((e.clientY - r.top) / r.height * 100, 0, 100)]; zet(); }
+    kamer.addEventListener("pointerdown", function (e) { if (!aan) return; try { kamer.setPointerCapture(e.pointerId); } catch (x) {} sleep = [e.clientX, e.clientY]; richt(e); });
+    kamer.addEventListener("pointerup", function () { sleep = null; });
     kamer.addEventListener("pointermove", richt);
     kamer.addEventListener("keydown", function (e) {
       var s = { ArrowLeft: [-6, 0], ArrowRight: [6, 0], ArrowUp: [0, -6], ArrowDown: [0, 6] }[e.key]; if (!s || !aan) return;
@@ -49,38 +119,46 @@
     });
     function toon() { vakken.forEach(function (b, i) { b.textContent = invoer[i] == null ? "" : invoer[i]; }); }
     function tik(n) {
-      if (klaar || invoer.length > 3) return; invoer.push(n); toon(); api.sfx("tick"); if (invoer.length < 4) return;
+      if (klaar || bezig || invoer.length > 3) return; invoer.push(n); toon(); api.sfx("tick"); if (invoer.length < 4) return;
       if (invoer.join("") === code.join("")) {
-        klaar = true; cancelAnimationFrame(raf); kamer.classList.add("licht"); rij.classList.add("open"); api.sfx("unlock"); api.burst(rij, 30);
+        klaar = true; cancelAnimationFrame(raf); stopCam(); void kamer.offsetWidth; kamer.classList.add("licht"); rij.classList.add("open"); api.sfx("unlock"); api.burst(rij, 30);
         msg.textContent = "Klik! Het licht gaat aan en de deur is open."; toetsen.remove(); api.done(fouten ? (fouten > 2 ? 1 : 2) : 3);
       } else {
-        fouten++; api.sfx("bad"); rij.classList.remove("mis"); void rij.offsetWidth; rij.classList.add("mis");
+        fouten++; bezig = true; api.sfx("bad"); rij.classList.remove("mis"); void rij.offsetWidth; rij.classList.add("mis");
         var goed = invoer.filter(function (c, i) { return c === code[i]; }).length;
         msg.textContent = goed + " van de 4 klopt. Kijk goed welke vorm bij welk cijfer hoort.";
-        if (fouten >= 3) { tekens.forEach(function (k) { if (k.echt) k.el.classList.add("zien"); }); msg.textContent += " Tip: de goede cijfers lichten nu op."; }
-        setTimeout(function () { if (!klaar) { invoer = []; toon(); } }, 700);
+        if (fouten >= 3) { tekens.forEach(function (k) { if (k.echt && !k.zien) vind(k); }); msg.textContent = "Tip: alle goede cijfers lichten nu op."; }
+        setTimeout(function () { bezig = false; if (!klaar) { invoer = []; toon(); } }, 700);
       }
     }
-    return function () { klaar = true; cancelAnimationFrame(raf); };
+    return function () { klaar = true; cancelAnimationFrame(raf); stopCam(); };
   } });
 
   /* ================= Tas pakken: veeg naar rechts (in de tas) of naar links (thuis) ================= */
+  /* eigen tekeningen, want de emoji lijken er niet op (het telraam is geen rekenmachine) */
+  var TEKENING = {
+    ipad: "<rect x='14' y='6' width='36' height='52' rx='5' fill='#1f2937'/><rect x='18' y='11' width='28' height='40' rx='2' fill='#7dd3fc'/><path d='M18 40l9-10 8 8 5-5 6 6v10a2 2 0 0 1-2 2H20a2 2 0 0 1-2-2z' fill='#2f8f86'/><circle cx='39' cy='20' r='4' fill='#ffe14f'/><circle cx='32' cy='54.5' r='1.8' fill='#9ca3af'/>",
+    oplader: "<path d='M32 34c0 16-18 6-18 18v6' fill='none' stroke='#9ca3af' stroke-width='4' stroke-linecap='round'/><rect x='18' y='14' width='28' height='22' rx='6' fill='#f8fafc' stroke='#374151' stroke-width='3'/><path d='M26 14V5M38 14V5' stroke='#374151' stroke-width='5' stroke-linecap='round'/><path d='M34 18l-7 8h5l-2 7 7-9h-5z' fill='#f39200'/>",
+    reken: "<rect x='13' y='4' width='38' height='56' rx='6' fill='#1f2937'/><rect x='18' y='9' width='28' height='13' rx='2' fill='#c7e8c9'/><path d='M36 12h6v7h-6zM39 12v7' fill='none' stroke='#1f2937' stroke-width='1.6'/><g fill='#f8fafc'><rect x='18' y='27' width='7' height='6' rx='1.5'/><rect x='28.5' y='27' width='7' height='6' rx='1.5'/><rect x='18' y='37' width='7' height='6' rx='1.5'/><rect x='28.5' y='37' width='7' height='6' rx='1.5'/><rect x='18' y='47' width='7' height='6' rx='1.5'/><rect x='28.5' y='47' width='7' height='6' rx='1.5'/></g><g fill='#f39200'><rect x='39' y='27' width='7' height='6' rx='1.5'/><rect x='39' y='37' width='7' height='16' rx='1.5'/></g>",
+    geo: "<path d='M3 46L32 14l29 32z' fill='#bfe6ff' stroke='#1d4ed8' stroke-width='3' stroke-linejoin='round'/><path d='M19 46a13 13 0 0 1 26 0' fill='none' stroke='#1d4ed8' stroke-width='2'/><path d='M32 46V20M10 46v-4M16 46v-4M22 46v-4M27 46v-4M37 46v-4M42 46v-4M48 46v-4M54 46v-4' stroke='#1d4ed8' stroke-width='1.6'/>",
+    passer: "<path d='M31 14L14 54' stroke='#64748b' stroke-width='6' stroke-linecap='round'/><path d='M14 54l-2 6' stroke='#111827' stroke-width='3' stroke-linecap='round'/><path d='M33 14l14 34' stroke='#64748b' stroke-width='6' stroke-linecap='round'/><path d='M46 42l7 17' stroke='#f39200' stroke-width='6'/><path d='M53 58l1.5 4' stroke='#111827' stroke-width='3'/><circle cx='32' cy='13' r='7' fill='#1f2937'/><path d='M32 6V2' stroke='#1f2937' stroke-width='5' stroke-linecap='round'/>"
+  };
   Quest.game("tas", { titel: "Pak je tas!", icoon: "🎒", render: function (host, o, api) {
     var el = api.el, dagen = o.dagen, dag = -1, stapel = [], nu = null, van = null, bezig = false, uit = false, goed = 0, totaal = 0, reeks = 0, wacht = 0, raf = 0, t0 = 0, MAX = (o.seconden || 6) * 1000;
     var rooster = el("p", { class: "ts-rooster", "aria-live": "polite", text: "Kijk naar het rooster. Veeg naar rechts wat mee moet. Veeg de rest naar links." });
     var balk = el("div", { class: "gc-timer", "aria-hidden": "true" }, el("i"));
     var kaart = el("div", { class: "ts-kaart" }), tas = el("div", { class: "ts-tas", "aria-hidden": "true", text: "🎒" });
-    var veld = el("div", { class: "ts-veld" }, tas, kaart);
+    var veld = el("div", { class: "ts-veld", tabindex: "-1" }, tas, kaart);
     var links = el("button", { type: "button", class: "btn ghost", onclick: function () { kies(false); } }, "← Thuis laten"), rechts = el("button", { type: "button", class: "btn", onclick: function () { kies(true); } }, "In de tas →");
     var knoppen = el("div", { class: "gc-row ts-knoppen" }, links, rechts), msg = el("p", { class: "g-msg", "aria-live": "polite" });
-    var start = el("button", { type: "button", class: "btn big glow", onclick: function () { start.remove(); knoppen.classList.add("aan"); nieuweDag(); } }, "Start!");
+    var start = el("button", { type: "button", class: "btn big glow", onclick: function () { start.remove(); knoppen.classList.add("aan"); veld.focus({ preventScroll: true }); nieuweDag(); } }, "Start!");
     [rooster, balk, veld, knoppen, msg, start].forEach(function (n) { host.appendChild(n); });
     kaart.appendChild(el("span", { class: "ts-ic", "aria-hidden": "true", text: "👆" }));
     function nieuweDag() {
       dag++; if (dag >= dagen.length) return einde();
-      var d = dagen[dag], mee = o.altijd.slice(), niet = o.nooit.slice();
+      var d = dagen[dag], mee = [], niet = o.nooit.slice();
       Object.keys(o.vakken).forEach(function (v) { if (d.vakken.indexOf(v) >= 0) mee = mee.concat(o.vakken[v]); else niet = niet.concat(o.vakken[v]); });
-      stapel = api.shuffle(api.shuffle(mee).slice(0, 4).map(function (x) { return [x, true]; }).concat(api.shuffle(niet).slice(0, 3).map(function (x) { return [x, false]; })));
+      stapel = api.shuffle(api.shuffle(mee).slice(0, 4).concat([0, 1].map(function (i) { return o.altijd[(dag * 2 + i) % o.altijd.length]; })).map(function (x) { return [x, true]; }).concat(api.shuffle(niet).slice(0, 3).map(function (x) { return [x, false]; })));
       rooster.textContent = ""; rooster.appendChild(el("strong", { text: d.naam + ": " })); rooster.appendChild(document.createTextNode(d.vakken.join(" en ")));
       rooster.classList.remove("nieuw"); void rooster.offsetWidth; rooster.classList.add("nieuw"); api.sfx("whoosh");
       volgende();
@@ -88,7 +166,7 @@
     function volgende() {
       if (uit) return; if (!stapel.length) return nieuweDag();
       nu = stapel.pop(); bezig = false; totaal++; kaart.className = "ts-kaart"; kaart.style.transform = ""; kaart.textContent = "";
-      kaart.appendChild(el("span", { class: "ts-ic", "aria-hidden": "true", text: nu[0][0] })); kaart.appendChild(el("strong", { "aria-live": "polite", text: nu[0][1] }));
+      var tk = TEKENING[nu[0][0].slice(1)]; kaart.appendChild(el("span", { class: "ts-ic", "aria-hidden": "true", html: tk ? "<svg viewBox='0 0 64 64'>" + tk + "</svg>" : nu[0][0] })); kaart.appendChild(el("strong", { "aria-live": "polite", text: nu[0][1] }));
       void kaart.offsetWidth; kaart.classList.add("in"); t0 = 0; cancelAnimationFrame(raf); raf = requestAnimationFrame(tijd);
     }
     function tijd(t) {
@@ -120,13 +198,21 @@
      Drie banen. De dief rijdt voorop met de schoolbel en gooit spullen op de weg. Bliksems geven turbo. */
   Quest.game("race", { titel: "De achtervolging", icoon: "🏎️", render: function (host, o, api) {
     var el = api.el, kort = !!api.reduced;
-    var cv = el("canvas", { class: "rc-veld", role: "img", "aria-label": "Een weg met drie banen. Jij rijdt achter de dief aan." }), x = cv.getContext("2d");
+    var cv = el("canvas", { tabindex: "-1", class: "rc-veld", role: "img", "aria-label": "Een weg met drie banen. Jij rijdt achter de dief aan." }), x = cv.getContext("2d");
     var pMij = el("i", { class: "rc-mij", text: api.dier }), baan2 = el("div", { class: "rc-stand", "aria-hidden": "true" }, pMij, el("i", { class: "rc-dief", text: "🔔" }));
     var msg = el("p", { class: "g-msg", "aria-live": "polite", text: "Ontwijk alles op de weg. Pak de bliksems voor turbo!" });
     var links = el("button", { type: "button", class: "btn ghost", "aria-label": "Naar links", onclick: function () { stuur(-1); } }, "◀"), rechts = el("button", { type: "button", class: "btn ghost", "aria-label": "Naar rechts", onclick: function () { stuur(1); } }, "▶");
-    var start = el("button", { type: "button", class: "btn big glow", onclick: function () { start.remove(); knoppen.hidden = false; loopt = true; api.sfx("whoosh"); links.focus({ preventScroll: true }); } }, "Erachteraan!");
+    var start = el("button", { type: "button", class: "btn big glow", onclick: function () { start.remove(); knoppen.hidden = false; loopt = true; api.sfx("whoosh"); if (window.Muziek) mz = Muziek(api, "jacht", Muziek.tellen(200, 138, 152), function () { return turbo > 0 ? 1 : 0.6; }); cv.focus({ preventScroll: true }); } }, "Erachteraan!");
     var knoppen = el("div", { class: "gc-row" }, links, rechts); knoppen.hidden = true;
-    [baan2, cv, knoppen, msg, start].forEach(function (n) { host.appendChild(n); });
+    var doos = el("div", { class: "rc-doos" }, cv);
+    [baan2, doos, knoppen, msg, start].forEach(function (n) { host.appendChild(n); });
+    /* het mooie beeld komt uit de EduRacer. Lukt laden of 3D niet, dan blijft de tekening in 2D gewoon werken. */
+    var drie = null, mz = null, vorig = 0;
+    import("./race3d.js?v=20261223b").then(function (m) { if (uit) return; drie = m.maakRace(cv, api.dier, kort); doos.appendChild(drie.cv); }).catch(function () { drie = null; });
+    function beeld(dt) {
+      if (drie) { var ok = false; try { ok = drie.teken({ weg: weg, snel: snel, mx: mx, dx: dx, ver: ver(), afst: afst, turbo: turbo, klap: klap, dingen: dingen, loopt: loopt && !uit, klaar: uit, echt: vorig }, dt); } catch (e) { console.warn(e); } if (ok) return; drie.weg(); drie = null; }
+      teken();
+    }
     var W = 0, H = 0, START = 110, afst = START, snel = 30, weg = 0, tijd = 0, mijn = 1, mx = 1, dief = 1, dx = 1, dWacht = 1, werp = 1.2, turbo = 0, klap = 0, botsingen = 0, dingen = [], vonk = [], loopt = false, uit = false, raf = 0, tv = 0, telt = 0;
     var VAART = 0.62; function ver() { return 4 + afst * 0.22; }   // de dief lijkt dichterbij dan hij is, zo zie je hem steeds
     var SOORT = ["🍌", "🚧", "🎒", "🧹"];
@@ -197,15 +283,95 @@
       if (afst < 7 || tijd > 80) einde();
     }
     function einde() {
-      if (uit) return; uit = true; knoppen.remove(); spetter("#ffe14f"); teken(); api.sfx("unlock"); api.burst(cv, 50);
+      if (uit) return; uit = true; knoppen.remove(); spetter("#ffe14f"); if (mz) mz.stop(); if (drie) na(performance.now()); else teken(); api.sfx("unlock"); api.burst(cv, 50);
       msg.textContent = tijd > 80 ? "Zijn tank is leeg. Je hebt de dief!" : "Hebbes! Je hebt de dief in " + Math.round(tijd) + " seconden."; api.done(botsingen <= 2 ? 3 : botsingen <= 6 ? 2 : 1);
     }
+    /* nog even uitrijden als hij gepakt is */
+    function na(t0) { var v0 = t0; (function f(t) { if (!drie || t - t0 > 2500) return; var d = Math.min(0.05, Math.max(0, (t - v0) / 1000)); v0 = t; snel *= 1 - d; weg += snel * VAART * d; beeld(d); raf = requestAnimationFrame(f); })(t0); }
+    function lus(t) { if (uit) return; vorig = tv ? (t - tv) / 1000 : 0; var dt = Math.min(0.05, vorig); tv = t; if (cv.clientWidth !== W || cv.clientHeight !== H) maat(); if (loopt) stap(dt); if (!uit) { beeld(dt); raf = requestAnimationFrame(lus); } }
+    vegen(cv, stuur);
+    host.addEventListener("keydown", function (e) { if (e.key === "ArrowLeft") { e.preventDefault(); stuur(-1); } if (e.key === "ArrowRight") { e.preventDefault(); stuur(1); } });
+    raf = requestAnimationFrame(lus);
+    return function () { uit = true; cancelAnimationFrame(raf); if (mz) mz.stop(); if (drie) { drie.weg(); drie = null; } };
+  } });
+
+  /* ================= Ren door de gang: naar het goede lokaal voor de bel =================
+     Een gang in perspectief, zoals de echte: oranje deuren rechts, zuilen links. o.lessen = [[vak, lokaal], ...] */
+  Quest.game("gang", { titel: "Ren naar je les!", icoon: "🏃", render: function (host, o, api) {
+    var el = api.el, lessen = o.lessen, kort = !!api.reduced, lokalen = o.lokalen || lessen.map(function (l) { return l[1]; });
+    var les = el("p", { class: "gg-les", "aria-live": "polite", text: "Vier lessen, vier lokalen. Kijk naar het bord en ren door de goede poort." });
+    var cv = el("canvas", { tabindex: "-1", class: "rc-veld", role: "img", "aria-label": "Een gang met drie banen. Je rent en ontwijkt spullen." }), x = cv.getContext("2d");
+    var msg = el("p", { class: "g-msg", "aria-live": "polite", text: "Ontwijk tassen en bakken. Een schoen geeft vaart." });
+    var links = el("button", { type: "button", class: "btn ghost", "aria-label": "Naar links", onclick: function () { stuur(-1); } }, "◀"), rechts = el("button", { type: "button", class: "btn ghost", "aria-label": "Naar rechts", onclick: function () { stuur(1); } }, "▶");
+    var knoppen = el("div", { class: "gc-row" }, links, rechts); knoppen.hidden = true;
+    var start = el("button", { type: "button", class: "btn big glow", onclick: function () { start.remove(); knoppen.hidden = false; loopt = true; toonLes(); api.sfx("unlock"); cv.focus({ preventScroll: true }); } }, "Rennen!");
+    [les, cv, knoppen, msg, start].forEach(function (n) { host.appendChild(n); });
+    var W = 0, H = 0, n = 0, weg = 0, tijd = 0, snel = 13, mijn = 1, mx = 1, klap = 0, turbo = 0, fout = 0, bots = 0, dingen = [], poort = null, wacht = 1.6, werp = 0.6, loopt = false, uit = false, raf = 0, tv = 0, telt = 0, stapjes = 0;
+    var ROMMEL = ["🎒", "🗑️", "🧹", "📚"], BL = 15;
+    function maat() { var d = Math.min(2, window.devicePixelRatio || 1); W = cv.clientWidth; H = cv.clientHeight; cv.width = W * d; cv.height = H * d; x.setTransform(d, 0, 0, d, 0, 0); }
+    function stuur(r) { if (!loopt || uit) return; var b = klem(mijn + r, 0, 2); if (b !== mijn) { mijn = b; api.sfx("tick"); } }
+    function toonLes() { les.textContent = ""; les.appendChild(document.createTextNode("Les " + (n + 1) + ": " + lessen[n][0] + " in ")); les.appendChild(el("strong", { text: lessen[n][1] })); les.classList.remove("nieuw"); void les.offsetWidth; les.classList.add("nieuw"); }
+    function P(z) { var s = 1 / (1 + Math.max(-0.6, z) / 9), hor = H * 0.4; return { s: s, v: hor + H * 0.64 * s, p: hor - H * 0.62 * s, h: W * 0.52 * s }; }
+    function bx(q, b) { return W / 2 + (b - 1) * q.h * 0.62; }
+    /* vlak op een muur: van z1 tot z2, van hoogte a tot b (0 = vloer, 1 = plafond) */
+    function muur(kant, z1, z2, a, b, kleur) {
+      if (z2 < -4.5) return; var p = P(Math.max(z1, -4.5)), q = P(z2); x.fillStyle = kleur; x.beginPath();
+      x.moveTo(W / 2 + kant * p.h * 1.12, p.v - a * (p.v - p.p)); x.lineTo(W / 2 + kant * q.h * 1.12, q.v - a * (q.v - q.p)); x.lineTo(W / 2 + kant * q.h * 1.12, q.v - b * (q.v - q.p)); x.lineTo(W / 2 + kant * p.h * 1.12, p.v - b * (p.v - p.p)); x.fill();
+    }
+    function vloer(z1, z2, a, b, kleur, boven) {
+      if (z2 < -4.5) return; var p = P(Math.max(z1, -4.5)), q = P(z2), k = boven ? "p" : "v"; x.fillStyle = kleur; x.beginPath();
+      x.moveTo(W / 2 + a * p.h, p[k]); x.lineTo(W / 2 + a * q.h, q[k]); x.lineTo(W / 2 + b * q.h, q[k]); x.lineTo(W / 2 + b * p.h, p[k]); x.fill();
+    }
+    function teken() {
+      var VER = 95, q = P(VER), i, z; x.fillStyle = "#e9e7e0"; x.fillRect(0, 0, W, H);
+      vloer(-4.5, VER, -1.12, 1.12, "#c9b48c"); vloer(-4.5, VER, -1.12, -0.98, "#e9dfc4"); vloer(-4.5, VER, 0.98, 1.12, "#e9dfc4"); vloer(-4.5, VER, -1.12, 1.12, "#f4f3ee", true);
+      [-1, 1].forEach(function (k) { muur(k, -4.5, VER, 0.4, 1, k < 0 ? "#dcd9cf" : "#efede6"); muur(k, -4.5, VER, 0, 0.4, k < 0 ? "#8d8672" : "#a59d86"); muur(k, -4.5, VER, 0.36, 0.42, "#20242e"); muur(k, -4.5, VER, 0, 0.05, "#20242e"); });
+      x.fillStyle = "#b8b3a5"; x.fillRect(W / 2 - q.h * 1.12, q.p, q.h * 2.24, q.v - q.p); x.fillStyle = "#c23a16"; x.fillRect(W / 2 - q.h * 0.5, q.v - (q.v - q.p) * 0.7, q.h, (q.v - q.p) * 0.7);
+      var o0 = weg % BL;
+      for (i = Math.floor(VER / BL); i >= -1; i--) {
+        z = i * BL - o0;
+        vloer(z + 4, z + 8, -0.16, 0.16, "#ffffff", true); vloer(z, z + 0.35, -0.98, 0.98, "rgba(90,70,30,.25)"); vloer(z + BL / 2, z + BL / 2 + 0.35, -0.98, 0.98, "rgba(90,70,30,.25)");
+        muur(1, z + 1, z + 5, 0, 0.74, "#20242e"); muur(1, z + 1.35, z + 4.65, 0, 0.7, "#d9531e"); muur(1, z + 3.9, z + 4.25, 0.2, 0.62, "#20242e");
+        muur(1, z + 6.3, z + 13.4, 0.47, 0.72, "#c79a34"); muur(1, z + 6.6, z + 13.1, 0.49, 0.7, "#6b2f22"); muur(1, z + 7.2, z + 9, 0.52, 0.67, "#7dd3fc"); muur(1, z + 9.8, z + 12.4, 0.52, 0.67, "#ffd98a");
+        muur(-1, z + 9, z + 11, 0, 1, "#f6f4ee"); muur(-1, z + 9, z + 11, 0, 0.42, "#5d5847"); muur(-1, z + 1, z + 7, 0.1, 0.2, "#c79a5b");
+      }
+      var D = dingen.slice(); if (poort) D.push(poort); D.sort(function (a, b) { return b.z - a.z; });
+      D.forEach(function (d) {
+        if (d.z < -0.5) return; var p = P(d.z);
+        if (d.poort) {
+          var hg = (p.v - p.p); d.poort.forEach(function (t, b) {
+            var m = bx(p, b), br = p.h * 0.58, y = p.v - hg * 0.78, ho = hg * 0.2; x.globalAlpha = d.z < 4 ? klem(d.z / 4, 0.15, 1) : 1;
+            x.fillStyle = ["#2563eb", "#7c3aed", "#0f766e"][b]; x.fillRect(m - br / 2, y, br * 0.05, p.v - y); x.fillRect(m + br * 0.45, y, br * 0.05, p.v - y);
+            x.beginPath(); if (x.roundRect) x.roundRect(m - br / 2, y, br, ho, br * 0.06); else x.rect(m - br / 2, y, br, ho); x.fill();
+            x.fillStyle = "#fff"; x.font = "800 " + ho * 0.72 + "px Inter, sans-serif"; x.textAlign = "center"; x.textBaseline = "middle"; x.fillText(t, m, y + ho * 0.54); x.globalAlpha = 1;
+          }); return;
+        }
+        var g = p.h * 0.36, m2 = bx(p, d.b); x.fillStyle = d.goed ? "rgba(255,225,80,.6)" : "rgba(0,0,0,.25)"; x.beginPath(); x.ellipse(m2, p.v, g * 0.6, g * 0.16, 0, 0, 7); x.fill();
+        x.font = Math.max(6, g) + "px serif"; x.textAlign = "center"; x.textBaseline = "bottom"; x.fillStyle = "#000"; x.fillText(d.t, m2, p.v + g * 0.05);
+      });
+      var me = P(1.2), hop = loopt && !kort ? Math.abs(Math.sin(stapjes)) * H * 0.035 : 0, mm = bx(me, mx), gr = Math.min(W * 0.2, H * 0.24);
+      x.fillStyle = "rgba(0,0,0,.3)"; x.beginPath(); x.ellipse(mm, me.v - H * 0.02, gr * 0.42, gr * 0.1, 0, 0, 7); x.fill();
+      x.save(); x.translate(mm, me.v - H * 0.02 - hop); x.rotate((mijn - mx) * 0.25 + (kort ? 0 : Math.sin(stapjes) * 0.07) + (klap > 0 ? Math.sin(tijd * 30) * 0.2 : 0)); x.font = gr + "px serif"; x.textAlign = "center"; x.textBaseline = "bottom"; x.fillStyle = "#000"; x.fillText(api.dier, 0, 0); x.restore();
+      if (turbo > 0) { x.strokeStyle = "rgba(255,255,255,.8)"; x.lineWidth = 3; for (i = 0; i < 6; i++) { var sy = me.v - gr * (0.2 + i * 0.13); x.beginPath(); x.moveTo(mm + (i % 2 ? 1 : -1) * gr * 0.6, sy); x.lineTo(mm + (i % 2 ? 1 : -1) * gr * (0.9 + (i * 7 % 5) / 10), sy + gr * 0.1); x.stroke(); } }
+    }
+    function maakPoort() { var goed = lessen[n][1], rest = api.shuffle(lokalen.filter(function (l) { return l !== goed; })).slice(0, 2); poort = { z: 62, poort: api.shuffle([goed].concat(rest)) }; dingen = dingen.filter(function (d) { return d.z < 50; }); }
+    function stap(dt) {
+      tijd += dt; klap = Math.max(0, klap - dt); turbo = Math.max(0, turbo - dt);
+      snel += ((klap > 0 ? 5 : (turbo > 0 ? 20 : 13 + n * 1.3)) - snel) * Math.min(1, dt * 4); var d0 = snel * dt; weg += d0; stapjes += d0 * 0.75; mx += (mijn - mx) * Math.min(1, dt * 12);
+      if (!poort) { wacht -= dt; if (wacht < 0) maakPoort(); }
+      werp -= dt; if (werp < 0 && (!poort || poort.z < 26)) { werp = 0.95; telt++; var b = Math.floor(Math.random() * 3); dingen.push(telt % 5 === 0 ? { z: 62, b: b, t: "👟", goed: true } : { z: 62, b: b, t: ROMMEL[telt % 4] }); }
+      dingen.forEach(function (d) { var oud = d.z; d.z -= d0; if (d.weg || oud < 1 || d.z > 2.4 || Math.abs(d.b - mx) > 0.55) return; d.weg = true;
+        if (d.goed) { turbo = 1.5; api.sfx("coin"); msg.textContent = "Snelle schoenen!"; } else { klap = 0.7; bots++; api.sfx("bad"); msg.textContent = "Oeps, gestruikeld!"; } });
+      dingen = dingen.filter(function (d) { return !d.weg && d.z > -1; });
+      if (poort) { poort.z -= d0; if (poort.z < 1.6) {
+        var kies = poort.poort[Math.round(mx)]; poort = null; wacht = 1.6;
+        if (kies === lessen[n][1]) { api.sfx("good"); api.burst(les, 16); msg.textContent = "Op tijd bij " + lessen[n][0].toLowerCase() + "!"; n++; if (n >= lessen.length) return einde(); toonLes(); }
+        else { fout++; api.sfx("bad"); klap = 0.5; msg.textContent = kies + " is het verkeerde lokaal. Je moet naar " + lessen[n][1] + "."; if (fout > 7) return einde(); }
+      } }
+    }
+    function einde() { uit = true; knoppen.remove(); les.textContent = "Alle lessen gehaald!"; teken(); api.sfx("unlock"); api.burst(cv, 40); var p = fout * 2 + bots; api.done(p <= 2 ? 3 : p <= 7 ? 2 : 1); }
     function lus(t) { if (uit) return; var dt = tv ? Math.min(0.05, (t - tv) / 1000) : 0; tv = t; if (cv.clientWidth !== W || cv.clientHeight !== H) maat(); if (loopt) stap(dt); if (!uit) { teken(); raf = requestAnimationFrame(lus); } }
-    var van = null;
-    cv.addEventListener("pointerdown", function (e) { van = [e.clientX, false]; try { cv.setPointerCapture(e.pointerId); } catch (x2) {} });
-    cv.addEventListener("pointermove", function (e) { if (van && Math.abs(e.clientX - van[0]) > 32) { stuur(e.clientX > van[0] ? 1 : -1); van = [e.clientX, true]; } });
-    cv.addEventListener("pointerup", function (e) { if (van && !van[1]) { var r = cv.getBoundingClientRect(); stuur(e.clientX > r.left + r.width / 2 ? 1 : -1); } van = null; });
-    cv.addEventListener("pointercancel", function () { van = null; });
+    vegen(cv, stuur);
     host.addEventListener("keydown", function (e) { if (e.key === "ArrowLeft") { e.preventDefault(); stuur(-1); } if (e.key === "ArrowRight") { e.preventDefault(); stuur(1); } });
     raf = requestAnimationFrame(lus);
     return function () { uit = true; cancelAnimationFrame(raf); };
@@ -213,30 +379,34 @@
 
   /* ================= LO: de echte Poederrit (snowboard/nieuw), in een kort ritje zonder vragen ================= */
   Quest.game("sneeuw", { titel: "Snowboarden", icoon: "🏂", render: function (host, o, api) {
-    var el = api.el, SECS = o.seconden || 45, laag = null, klok = 0, klaar = false;
-    var msg = el("p", { class: "g-msg", "aria-live": "polite", text: "Stuur met de pijlen. Spring over de schansen en doe tricks." });
+    var el = api.el, SECS = o.seconden || 60, DOEL = o.doel || 5, laag = null, klok = 0, klaar = false;
+    var msg = el("p", { class: "g-msg", "aria-live": "polite", text: "Rijd door de oranje V's. Pak er " + DOEL + " in " + SECS + " seconden!" });
     var start = el("button", { type: "button", class: "btn big glow", onclick: open }, "Naar de piste!");
     host.appendChild(el("div", { class: "sn-beeld", "aria-hidden": "true" }, el("span", { text: "🏔️" }), el("b", { text: "🏂" }))); host.appendChild(msg); host.appendChild(start);
     function weg() { clearInterval(klok); if (laag) { laag.remove(); laag = null; } }
-    function stop(punten) {
-      weg(); if (klaar) return; if (punten == null) { msg.textContent = "Het snowboarden doet het niet op dit apparaat. Kies een ander spelletje."; start.disabled = true; return; }
-      klaar = true; start.remove(); msg.textContent = "Mooie rit! " + punten.toLocaleString("nl-NL") + " punten."; api.done(punten >= (o.goud || 3000) ? 3 : punten >= (o.zilver || 800) ? 2 : 1);
+    function stop(n) {
+      weg(); if (klaar) return; if (n == null) { msg.textContent = "Het snowboarden doet het niet op dit apparaat. Kies een ander spelletje."; start.disabled = true; return; }
+      klaar = true; start.remove(); msg.textContent = n >= DOEL ? "Alle " + DOEL + " V's gepakt!" : "De tijd is om. Je hebt " + n + " van de " + DOEL + " V's."; api.done(n >= DOEL ? 3 : n >= DOEL / 2 ? 2 : 1);
     }
     function open() {
-      var f = el("iframe", { class: "sn-frame", title: "Poederrit: snowboarden", src: "../snowboard/nieuw/index.html?set=g1&vragen=0&kwaliteit=laag" }), t0 = Date.now(), reed = 0, punten = 0;
-      var terug = el("button", { type: "button", class: "btn ghost small", onclick: function () { if (reed && Date.now() - reed > 15000) stop(punten); else weg(); } }, "← Stoppen");
-      laag = el("div", { class: "sn-laag" }, el("div", { class: "sn-kop" }, terug, el("strong", { text: "Een rit van " + SECS + " seconden" })), f); (host.closest(".modal") || document.body).appendChild(laag);
-      /* het spel staat op dezelfde site, dus we mogen meekijken: zelf starten, de klok korter zetten en stoppen als de rit klaar is */
+      var f = el("iframe", { class: "sn-frame", title: "Poederrit: snowboarden", src: "../snowboard/nieuw/index.html?set=g1&vragen=0&kwaliteit=laag&letters=" + DOEL }), t0 = Date.now(), reed = 0, n = 0, vol = 0;
+      var terug = el("button", { type: "button", class: "btn ghost small", onclick: function () { if (reed && Date.now() - reed > 15000) stop(n); else weg(); } }, "← Stoppen");
+      var vs = []; for (var i = 0; i < DOEL; i++) vs.push(el("i", { text: "V" }));
+      var stand = el("div", { class: "sn-vs", role: "img", "aria-label": "0 van " + DOEL + " V's gepakt" }, vs);
+      laag = el("div", { class: "sn-laag" }, el("div", { class: "sn-kop" }, terug, stand), f); (host.closest(".modal") || document.body).appendChild(laag);
+      /* het spel staat op dezelfde site, dus we mogen meekijken: zelf starten, de klok korter zetten en stoppen als alle V's gepakt zijn */
       klok = setInterval(function () {
         var w, g; try { w = f.contentWindow; g = w && w.__poederrit; } catch (e) { return stop(null); }
         try {
           if (!g || !w.__klaar) { if (Date.now() - t0 > 40000 || (w && w.document && w.document.getElementById("oudLink") && !w.document.getElementById("oudLink").hidden)) stop(null); return; }
           var s = g.staat();
           if (!reed) { if (s === "start") { g.start(); g.spel().klok = SECS; reed = Date.now(); f.focus(); } return; }
-          if (s === "spel") { punten = Math.round(g.spel().score || 0); if (Date.now() - reed > (SECS + 25) * 1000) stop(punten); }
-          else if (s === "eind") stop(punten);
-        } catch (e) { stop(reed ? punten : null); }
-      }, 250);
+          n = g.letters().pak; vs.forEach(function (v, k) { v.classList.toggle("aan", k < n); }); stand.setAttribute("aria-label", n + " van " + DOEL + " V's gepakt");
+          if (n >= DOEL) { if (!vol) { vol = Date.now(); api.sfx("unlock"); } else if (Date.now() - vol > 1100) stop(n); return; }
+          if (s === "spel") { if (Date.now() - reed > (SECS + 40) * 1000) stop(n); }
+          else if (s === "eind") stop(n);
+        } catch (e) { stop(reed ? n : null); }
+      }, 200);
     }
     return function () { klaar = true; weg(); };
   } });

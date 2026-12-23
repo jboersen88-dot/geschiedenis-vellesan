@@ -21,7 +21,7 @@ import { Effecten } from './effecten.js?v=20261218d';
 import { Dieren } from './dieren.js?v=20261218d';
 import { Kerstman, baanMaat, overLip, lipSprong } from './kerst.js?v=20261218d';
 import * as W from './winkel.js?v=20261218d';
-import * as X from './extra.js?v=20261218d';
+import * as X from './extra.js?v=20261223a';
 
 const $ = (id) => document.getElementById(id);
 const klem = (v, a, b) => (v < a ? a : v > b ? b : v);
@@ -274,6 +274,7 @@ async function bouwWereld(voortgang) {
   kerstman = new Kerstman(om.scene, grond);
   parachute = new X.Parachute(om.scene);
   pestMunten = new X.PestMunten(om.scene);
+  if (LET.n) LET.munten = X.maakLetters(om.scene);
 
   ritNieuw();
   focus.set(R.x, R.y, R.z);
@@ -348,6 +349,7 @@ function ritNieuw() {
   superGUit(); krUit(); tipLater = null;
   if (parachute) parachute.weg();
   if (pestMunten) pestMunten.wis();
+  if (LET.munten) { LET.munten.wis(); LET.pak = 0; LET.s = 0; LET.kant = Math.random() < 0.5 ? 1 : -1; }
   pestUit();
   if (spoor) spoor.wis();
   if (poeder) poeder.leeg();
@@ -889,6 +891,7 @@ function stap(dt, eersteStap) {
   }
   // de pestmunt (klassenrit): pak hem en je pest wie net boven je staat
   if (pestMunten.lijst.length && pestMunten.pak(R.x, R.y + 0.9, R.z, 2.7)) pestPak();
+  if (LET.munten) letterStap();
   // rotsen
   for (const o of dingen.rotsen) {
     if (Math.abs(o.z - R.z) > o.r + 2) continue;
@@ -1252,6 +1255,7 @@ function wereldBij(dt) {
     if (staat === 'spel') for (const e of ev) dierGebeurd(e);
     dingen.bijwerken(dt, om.camera.position.x, om.camera.position.z);
     pestMunten.stap(dt, -R.z, minderBeweging);
+    if (LET.munten) LET.munten.stap(dt, -R.z, minderBeweging);
     poeder.stap(dt);
     poorten.bijwerken(dt, minderBeweging);
   }
@@ -1785,6 +1789,7 @@ function boogMeld(b) {
   else tip('', eerst ? 'Links staat de lawine. Rijd door de oranje boog en ontsnap ' + INST.lawineDuur + ' seconden!' : 'Lawine! Links, door de oranje boog.');
 }
 function boogDoor(b) {
+  if (LET.n) return;                        // Missie Vellesan: alleen de V's, geen minigames
   if (b.soort === 'kerst') { krStart(b.baan); return; }
   if (SG.aan || LAW.aan || KR.aan) return;
   if (b.soort === 'superg') {
@@ -2265,6 +2270,26 @@ function luchtSprong() {
   return true;
 }
 
+// ---------------------------------------------------------------- Missie Vellesan: pak de V's (?letters=5)
+// Er staan steeds twee V's voor je, om en om iets links en rechts van je lijn. Mis je er een, dan komt er een nieuwe.
+const LET = { n: Math.max(0, Math.min(20, +adres.get('letters') || 0)), pak: 0, s: 0, kant: 1, munten: null };
+const LET_AF = 58, LET_OPZIJ = 7;
+function letterStap() {
+  const sNu = -R.z;
+  if (LET.pak < LET.n && LET.munten.pak(R.x, R.y + 0.9, R.z, 3)) {
+    LET.pak++; geluid.wakker(); piep(784, 0.1, 'square', 0.04, 1175); piep(1175, 0.22, 'sine', 0.06, 1568);
+    if (effecten) effecten.vonken(R.x, R.y, R.z, 26, 4, 1.1);
+    toonTrick('V gepakt!', LET.pak + ' van ' + LET.n);
+  }
+  while (LET.pak < LET.n && LET.s < sNu + LET_AF * 1.6) {
+    const s = LET.s = Math.max(LET.s, sNu) + LET_AF, z = -s, x0 = midden(s) + klem(R.x - midden(sNu) + LET.kant * LET_OPZIJ, -PISTE + 6, PISTE - 6);
+    let x = x0; LET.kant = -LET.kant;
+    for (let p = 1; p <= 6 && dingen.rotsen.some((o) => Math.hypot(o.x - x, o.z - z) < o.r + 3); p++) x = x0 + (p % 2 ? 1 : -1) * 2.5 * p;
+    bos.ruimRond(x, z, 4);
+    LET.munten.zet(x, grond(x, z), z, s);
+  }
+}
+
 // ---------------------------------------------------------------- pesten in de klassenrit (klasrit.js; de Worker kiest wie en wat)
 // 3 of meer goed in een vragenronde: een paarse pestmunt op de piste (alles goed: twee). Pak je hem, dan pest je
 // wie in de stand net boven je staat: een sneeuwbal in beeld, zware benen (lager springen) of 10.000 punten eraf.
@@ -2656,6 +2681,7 @@ function start() {
   const direct = klas.bezig() ? '' : DIRECT;
   if (direct === 'lawine') lawineStart();
   else if (direct === 'superg' && metVragen()) superGStart();
+  else if (LET.n) tip('begin', 'Rijd door de oranje V\'s! ' + (aanraak ? 'Houd links of rechts vast om te sturen.' : 'Stuur met de pijltjes.'));
   else tip('begin', aanraak ? 'Houd links of rechts van je snowboarder vast om te sturen. Veeg omhoog om te springen!' : 'Stuur met Links en Rechts. Pak de munten!');
   hud();
   $('spel').focus();
@@ -2663,7 +2689,7 @@ function start() {
 function einde(reden) {
   staat = 'eind'; losAlles(); geluid.muziekStop(); geluid.ritStop();
   lawineUit(); poortAf(); superGUit(); krUit(); tipLater = null;
-  paraDicht(); parachute.weg(); pestMunten.wis(); pestUit();
+  paraDicht(); parachute.weg(); pestMunten.wis(); if (LET.munten) LET.munten.wis(); pestUit();
   R.dwars = 0;
   const sd = setData(SET.id), score = Math.round(spel.score), record = score > sd.best && score > 0;
   sd.ritten++; if (record) sd.best = score; bewaar();
@@ -3031,6 +3057,7 @@ async function begin() {
 
 // voor het testen
 window.__poederrit = {
+  letters: () => LET,
   R: () => R, P: () => P, spel: () => spel, ST: () => ST, staat: () => staat, toets, druk, veegTrick, start, einde,
   frame: (dt = 1 / 60, n = 1) => { for (let i = 0; i < n; i++) frame(dt); },
   stap: (dt = 1 / 60, n = 1) => { for (let i = 0; i < n; i++) { if (staat !== 'spel') break; spelStap(dt); wereldBij(dt); } },

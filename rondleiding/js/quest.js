@@ -22,7 +22,7 @@
   var BASETITLE = document.title;
 
   /* ================= opslag ================= */
-  function fresh() { return { agent: null, briefed: false, found: {}, secrets: {}, opd: {}, sterren: {}, done: {}, ans: {}, kluis: false, geluid: true, laatst: null, zaak: null, loper: null }; }
+  function fresh() { return { agent: null, briefed: false, found: {}, secrets: {}, opd: {}, sterren: {}, done: {}, ans: {}, kluis: false, geluid: true, laatst: null, zaak: null, loper: null, uitleg: {} }; }
   var state = fresh();
   try {
     var raw = localStorage.getItem(KEY);
@@ -229,6 +229,14 @@
     }
     askMotion().then(function (ok) { if (ok && !stopped) window.addEventListener("devicemotion", onM); });
     return function () { stopped = true; window.removeEventListener("devicemotion", onM); };
+  }
+
+  /* waar kijkt de camera heen? cb(richting 0-360, hoogte -90 tot 90). Geeft een stop-functie terug. */
+  function kijk(cb) {
+    var stopped = false;
+    function onO(e) { if (e.alpha == null || e.beta == null) return; var r = Math.PI / 180; cb(camHeading(e.alpha, e.beta, e.gamma || 0), Math.asin(-Math.cos(e.beta * r) * Math.cos((e.gamma || 0) * r)) / r); }
+    askMotion().then(function (ok) { if (ok && !stopped) window.addEventListener("deviceorientation", onO); });
+    return function () { stopped = true; window.removeEventListener("deviceorientation", onO); };
   }
 
   /* ================= berekeningen ================= */
@@ -966,7 +974,7 @@
     onLeave(close);
     return close;
   }
-  function openGame(s, idx, i) {
+  function openGame(s, idx, i, weerUitleg) {
     var o = s.opdrachten[i], g = Quest.games[o.type];
     var key = s.id + ":" + i;
     modal(function (close, box) {
@@ -975,14 +983,15 @@
       var reward = el("div", { class: "g-reward", "aria-live": "polite" });
       var api = {
         dier: (state.agent && state.agent.icoon) || "🦊",
-        el: el, shuffle: shuffle, sfx: sfx, burst: burst, reduced: reduced, speak: speak, motion: motion,
+        el: el, shuffle: shuffle, sfx: sfx, burst: burst, reduced: reduced, speak: speak, motion: motion, kijk: kijk,
+        geluid: function () { var a = audio(); return a ? { ctx: a, uit: master } : null; },
         done: function (n) {
           if (finished) return; finished = true; if (skip) skip.remove();
           var wasWon = prizeWon(), aanw = aanwijzingen().length;
           n = Math.max(1, Math.min(3, Math.round(n || 1)));
           state.opd[key] = true; state.sterren[key] = Math.max(state.sterren[key] || 0, n);
           var allOps = (s.opdrachten || []).every(function (oo, k) { return state.opd[s.id + ":" + k]; });
-          var stopNew = allOps && !state.done[s.id] && !s.arcade;
+          var stopNew = allOps && (!state.done[s.id] || s._beloning) && !s.arcade;
           if (allOps) state.done[s.id] = true;
           save();
           sfx("win"); confetti(1800);
@@ -995,20 +1004,32 @@
             el("strong", { text: n === 3 ? "Perfect, onderzoeker!" : n === 2 ? "Goed gedaan!" : "Gelukt!" }),
             nieuw, el("p", { class: "rw-prize" + (prizeWon() ? " won" : "") }, el("span", { "aria-hidden": "true", text: prizeWon() ? "🏆 " : "🎁 " }),
               prizeWon() ? (wasWon ? "Je prijs heb je al. Spelen mag altijd!" : "Prijs vrijgespeeld! De grote kluis mag open.") : Math.min(playedCount(), prizeGoal()) + " van " + prizeGoal() + " spelletjes. Nog " + prizeLeft() + " tot je prijs!"),
-            el("div", { class: "g-row center" }, btn(stopNew ? "Bekijk je beloning" : "Verder", "glow", function () { close(); var h0 = document.querySelector(".view .hud"); if (h0) h0.replaceWith(hud()); if (s.arcade) { if (renderHall.repaint) renderHall.repaint(); } else if (renderStop.repaint) renderStop.repaint(); if (naGame) { var f = naGame; naGame = null; f(); } else if (stopNew) setTimeout(function () { stopReward(s, idx); }, reduced ? 0 : 280); }))));
+            el("div", { class: "g-row center" }, btn("Nog een keer", "ghost", function () { s._beloning = stopNew; close(); setTimeout(function () { openGame(s, idx, i); }, reduced ? 0 : 280); }), btn(stopNew ? "Bekijk je beloning" : "Verder", "glow verder", function () { s._beloning = false; close(); var h0 = document.querySelector(".view .hud"); if (h0) h0.replaceWith(hud()); if (s.arcade) { if (renderHall.repaint) renderHall.repaint(); } else if (renderStop.repaint) renderStop.repaint(); if (naGame) { var f = naGame; naGame = null; f(); } else if (stopNew) setTimeout(function () { stopReward(s, idx); }, reduced ? 0 : 280); }))));
           reward.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "nearest" });
-          var b = reward.querySelector("button"); if (b) b.focus();
+          var b = reward.querySelector(".verder"); if (b) b.focus();
         }
       };
+      var film = window.Uitleg && Uitleg.heeft(o), eerst = film && (weerUitleg || !state.uitleg[o.type]);
       var head = el("div", { class: "g-head" },
         el("span", { class: "g-ic", "aria-hidden": "true", text: o.icoon || (g && g.icoon) || "★" }),
         el("div", null, el("p", { class: "eyebrow", text: s.naam }), el("h2", { text: o.titel || (g && g.titel) || "Opdracht" })),
+        film ? btn("?", "ghost round", function () { close(); setTimeout(function () { openGame(s, idx, i, true); }, reduced ? 0 : 280); }, "Bekijk de uitleg") : null,
         btn(icon("close"), "ghost round", close, "Sluiten"));
       var q = el("p", { class: "g-q", text: o.vraag });
       if (alreadyDone) q.appendChild(el("span", { class: "g-again", text: " Je hebt deze al gedaan. Nog een keer mag!" }));
+      function begin() {
       if (!g) host.appendChild(el("p", { text: "Deze opdracht kan nu niet worden geladen." }));
       else try { box._cleanup = g.render(host, o, api); } catch (e) { console.error(e); host.appendChild(el("p", { text: "Oeps, deze opdracht doet het even niet." })); host.appendChild(btn("Sla over", "", function () { api.done(1); })); }
+      }
       var skip = el("div", { class: "g-skip" }, el("button", { type: "button", class: "linkbtn", onclick: close }, "Overslaan, ik ga verder"));
+      /* eerst het uitlegfilmpje, dan pas het spel (het spel start zijn klok zelf) */
+      if (eerst) {
+        var stopFilm = Uitleg.speel(host, o, { el: el, sfx: sfx, reduced: reduced, dier: api.dier, klaar: function () {
+          state.uitleg[o.type] = true; save(); host.textContent = ""; q.hidden = false; host.classList.remove("met-uitleg"); begin();
+          var f = host.querySelector("button, input, [tabindex]"); if (f) f.focus({ preventScroll: true }); box.scrollTop = 0;
+        } });
+        box._cleanup = stopFilm; q.hidden = true; host.classList.add("met-uitleg");
+      } else begin();
       return [head, q, host, reward, skip];
     }, "game");
   }

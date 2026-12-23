@@ -1,3 +1,21 @@
+## 2026-12-23 · Missie Vellesan: dansspel, 3D-achtervolging, camera-zaklamp en uitlegfilmpjes
+
+De docent speelde alle spellen en gaf per spel aan wat beter kon.
+
+- **Uitlegfilmpje vóór elk spel** (`js/uitleg.js`): 2 of 3 korte scènes met bewegend beeld, daarna de knop "Spelen!". Alleen de eerste keer vanzelf, daarna via de knop "?". Het zijn getekende animaties, geen videobestanden.
+- **Zaklamp**: nu bij de glazen deuren van de docentenkamer (stop Hal 2), de deur gaat open als de code klopt. Knop "Wis", en tikken op een vakje wist vanaf daar. Op een telefoon kan het met de camera: draai rond en zoek de cijfers om je heen. Het camerabeeld blijft op het apparaat en wordt niet bewaard.
+- **Nieuw: Ren naar je les** (stop B01 tot B07, in plaats van de zaklamp).
+- **Nieuw: Doe de danser na** (speelhal). Met de telefoon in je hand meet het spel of je op en neer beweegt, opzij of juist stilstaat. Het meet niet je precieze pose. Op iPad en laptop: vegen of pijltjes.
+- **Dansvloer**: echte muziek, zelf gemaakt met WebAudio. De ring is altijd dicht op de tel. Dans je goed, dan wordt de muziek voller.
+- **Achtervolging in 3D** met de straat en auto's van de EduRacer, muziek, zonsondergang en nacht. 2D blijft als reserve.
+- **Snowboarden**: pak 5 V's van het Vellesan in 60 seconden (`snowboard/nieuw/?letters=5`; zonder die toevoeging is Poederrit niet veranderd). Bij 5 V's ben je meteen klaar.
+- **Tas pakken**: iPad en oplader moeten mee, koptelefoon niet, sportkleding in plaats van schoolshirt. Eigen tekeningen voor rekenmachine, geodriehoek, passer, iPad en oplader.
+- **Labkaarten** (`qr/lab.pdf`) met een plaatje van de stof en de afzender. Zelfde teksten en volgorde.
+- **Bij elk spel** staat na afloop "Nog een keer".
+- **Getest** (Chromium): tas, gang, dansvloer, danser na, achtervolging en snowboarden tot het eind op 375 px; danser na ook op 820 px. Camera en bewegingssensor met een nagebootste camera en sensor. Axe op de nieuwe vensters: 0 fouten.
+- **Niet getest**: een echte iPhone, Android of iPad. De grenzen voor hoe hard je moet bewegen bij het dansen zijn een schatting. De muziek is gemaakt en loopt, maar is niet door een mens beluisterd.
+- **Docent controleren**: probeer het dansen en de camera op je eigen telefoon. Klinkt de muziek goed?
+
 ## 2026-12-23 · Missie Vellesan: verhaal, nieuwe spellen en gekleurde lokalen
 
 De docent: "echte gamification", "echt animaties", "escape room ideeën", "het moet vet zijn". Ideeën uit onderzoek naar museumgames en digitale escaperooms: aanwijzingen verzamelen, een schat zoeken en één groot slot aan het eind.

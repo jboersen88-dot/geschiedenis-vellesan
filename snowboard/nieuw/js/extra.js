@@ -122,6 +122,18 @@ export class Parachute {
 
 // ---------------------------------------------------------------- de pestmunt (klassenrit)
 // Paars, groter dan een gewone munt, met een lichtzuil erboven: zo zie je hem van ver aankomen.
+// ---------------------------------------------------------------- de V's van het Vellesan (Missie Vellesan, ?letters=5)
+// Zelfde opzet als de pestmunt, met een grote oranje V: zo zie je hem van ver aankomen.
+export function maakLetters(scene) {
+  const m = new PestMunten(scene), delen = [-1, 1].map((k) => {
+    const c = new CylinderGeometry(0.3, 0.3, 2.5, 4, 1); c.rotateY(Math.PI / 4); c.rotateZ(-k * 0.42); c.translate(k * 0.52, 0, 0); return c;
+  });
+  const vorm = mergeGeometries(delen), mat = new MeshStandardMaterial({ color: 0xff8c00, emissive: 0xc25a00, emissiveIntensity: 0.9, roughness: 0.35 });
+  m.matZuil.color.set(0xffb347); m.matZuil.opacity = 0.34;
+  m.beeld = () => { const g = new Group(); g.add(new Mesh(vorm, mat)); g.scale.setScalar(1.7); return g; };
+  return m;
+}
+
 export class PestMunten {
   constructor(scene) {
     this.scene = scene;
@@ -140,14 +152,16 @@ export class PestMunten {
   // een pestmunt op (x, y, z); s = afstand op de berg (om hem op te ruimen als je er voorbij bent)
   zet(x, y, z, s) {
     const g = new Group();
-    const munt = new Group();
+    const munt = this.beeld ? this.beeld() : new Group();
+    if (!this.beeld) {
     munt.add(new Mesh(this.geoMunt, this.matMunt));
     munt.add(new Mesh(this.geoRand, this.matRand));
     // een sneeuwbal aan beide kanten: daar gooi je mee
     const k1 = new Mesh(this.geoKern, this.matKern); k1.position.z = 0.12; k1.scale.z = 0.35;
     const k2 = k1.clone(); k2.position.z = -0.12;
     munt.add(k1, k2);
-    munt.position.y = 1.2;
+    }
+    munt.position.y = this.beeld ? 2.5 : 1.2;
     g.add(munt);
     const zuil = new Mesh(this.geoZuil, this.matZuil);
     zuil.position.y = 0.2;
@@ -173,7 +187,7 @@ export class PestMunten {
       const m = this.lijst[i];
       if (sNu > m.s + 25) { this.weg(i); continue; }
       m.t += dt;
-      if (!rustig) { m.munt.rotation.y = m.t * 2.6; m.munt.position.y = 1.2 + Math.sin(m.t * 2.2) * 0.18; }
+      if (!rustig) { m.munt.rotation.y = m.t * 2.6; m.munt.position.y = (this.beeld ? 2.5 : 1.2) + Math.sin(m.t * 2.2) * 0.18; }
     }
   }
 }

@@ -27,6 +27,8 @@ Quest.game("piano", {
 | `api.reduced` | `true` als de gebruiker minder beweging wil. Geen bewegende animaties dan. |
 | `api.speak(tekst, lang)` | Spreekt tekst uit (speechSynthesis), stil als dat niet kan. |
 | `api.motion(cb)` | Vraagt (op tik) toegang tot beweging op iOS en roept `cb({x,y,z, shake})` aan bij beweging; geeft een stop-functie terug. Werkt niet op desktop: zorg altijd voor een knop als alternatief. |
+| `api.kijk(cb)` | Waar de camera heen wijst: `cb(richting 0-360, hoogte -90 tot 90)`. Geeft een stop-functie terug. |
+| `api.geluid()` | `{ctx, uit}` van WebAudio, of `null` als het geluid uit staat. Voor muziek, zie `js/dans.js`. |
 | `api.done` geeft niets terug. | |
 
 ## Regels

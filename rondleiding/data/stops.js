@@ -146,7 +146,9 @@ window.RONDLEIDING = {
       opdrachten: [
         { type: "koppel", vraag: "Wie helpt je? Koppel elk probleem aan de goede persoon.",
           links: ["Je wilt hulp bij je huiswerk", "Je hebt ruzie in de klas", "Je mentor en jij komen er samen niet uit", "Wie is de baas van de school?"],
-          rechts: ["Huiswerkklas", "Mentor", "Leerjaarcoördinator", "Rector"] }
+          rechts: ["Huiswerkklas", "Mentor", "Leerjaarcoördinator", "Rector"] },
+        { type: "licht", titel: "De donkere docentenkamer", vraag: "De docentenkamer zit op slot en het licht is uit! Zoek met je zaklamp de code.", beeld: "img/quiz/docentenkamer.jpg",
+          plekken: [[41, 40], [42, 68], [68, 39], [67, 70], [90, 38], [87, 73], [14, 66], [15, 20]], deur: { vlak: [49, 21.4, 79.4, 18.7, 75.4, 91.4, 48, 86.4], scharnier: 77 } }
       ]
     },
     {
@@ -155,7 +157,7 @@ window.RONDLEIDING = {
       uitleg: "In deze gang krijg je economie, wiskunde, biologie, natuurkunde en scheikunde. Anders dan op de basisschool loop je elke les naar een ander lokaal.",
       loop: "Loop vanuit Hal 2 de gang in. Je ziet lokalen met een B en een nummer.",
       opdrachten: [
-        { type: "licht", vraag: "Het licht is uit in de gang! Zoek met je zaklamp de code van de deur.", beeld: "media/s08.jpg" }
+        { type: "gang", vraag: "Elke les een ander lokaal! Ren door de gang naar het goede lokaal.", lessen: [["Economie", "B01"], ["Wiskunde", "B03"], ["Biologie", "B05"], ["Scheikunde", "B06"]], lokalen: ["B01", "B02", "B03", "B04", "B05", "B06", "B07"] }
       ]
     },
     {
@@ -246,9 +248,9 @@ window.RONDLEIDING = {
       opdrachten: [
         { type: "tas", vraag: "Elke dag andere lessen. Wat gaat er mee in je tas?", seconden: 6,
           dagen: [{ naam: "Maandag", vakken: ["Wiskunde", "Gym"] }, { naam: "Dinsdag", vakken: ["Talen", "Aardrijkskunde"] }, { naam: "Woensdag", vakken: ["Gym", "Talen"] }],
-          altijd: [["🥪", "Broodtrommel"], ["✏️", "Etui"], ["💧", "Waterfles"]],
-          nooit: [["🎮", "Spelcomputer"], ["🧸", "Knuffelbeer"], ["🐹", "Hamster"], ["🛋️", "Bank"]],
-          vakken: { "Wiskunde": [["📐", "Geodriehoek"], ["🧮", "Rekenmachine"]], "Gym": [["👟", "Gymschoenen"], ["👕", "Schoolshirt"]], "Talen": [["📖", "Woordenboek"], ["🎧", "Koptelefoon"]], "Aardrijkskunde": [["🗺️", "Atlas"]] } }
+          altijd: [["@ipad", "iPad"], ["@oplader", "Oplader van je iPad"], ["🥪", "Broodtrommel"], ["✏️", "Etui"], ["💧", "Waterfles"]],
+          nooit: [["🎮", "Spelcomputer"], ["🧸", "Knuffelbeer"], ["🐹", "Hamster"], ["🎧", "Koptelefoon"]],
+          vakken: { "Wiskunde": [["@geo", "Geodriehoek"], ["@passer", "Passer"], ["@reken", "Rekenmachine"]], "Gym": [["👟", "Gymschoenen"], ["👕", "Sportkleding"]], "Talen": [["📖", "Woordenboek"], ["📕", "Leesboek"]], "Aardrijkskunde": [["🗺️", "Atlas"]] } }
       ]
     },
     {
@@ -306,7 +308,7 @@ window.RONDLEIDING = {
       ["Op het scherm in de hal zie je of een les uitvalt.", true]
     ] },
     { type: "memory", vraag: "Zoek de paren: een vak en het ding dat erbij hoort.", paren: [
-      ["Wiskunde", "📐"], ["Biologie", "🦴"], ["Scheikunde", "🧪"], ["Tekenen", "🎨"], ["Talen", "💬"], ["Aardrijkskunde", "🌍"]
+      ["Wiskunde", "➗"], ["Biologie", "🦴"], ["Scheikunde", "🧪"], ["Tekenen", "🎨"], ["Talen", "💬"], ["Aardrijkskunde", "🌍"]
     ] },
     { type: "etage", vraag: "Op welke etage ligt deze plek?", etages: ["Begane grond", "1e etage", "Zolder"], plekken: [
       ["De aula", 0], ["Tekenen en CKV", 2], ["De bibliotheek", 2], ["Biologie", 0], ["Engels, Frans en Duits", 1], ["Het computerlokaal", 1]
@@ -348,8 +350,10 @@ window.RONDLEIDING = {
     ] },
     { type: "dans", vraag: "Onze school heeft een dansklas. Dans jij ook op de maat?", stappen: 24 },
     // de echte Poederrit (snowboard/nieuw), zonder vragen
-    { type: "sneeuw", vraag: "Gym (LO), maar dan in de sneeuw! Rij, spring en doe tricks.", seconden: 45 },
-    { type: "race", vraag: "De dief van de schoolbel vlucht! Rij erachteraan en pak hem." }
+    { type: "sneeuw", vraag: "Gym (LO), maar dan in de sneeuw! Pak 5 V's van het Vellesan voor de tijd om is.", seconden: 60, doel: 5 },
+    { type: "race", vraag: "De dief van de schoolbel vlucht! Rij erachteraan en pak hem." },
+    // de moves nadoen, met de telefoon in je hand (of vegen en pijltjes)
+    { type: "dansmee", vraag: "Doe de danser na! Maak elke move precies op de maat." }
   ],
   bonus: [
     { id: "b1", uit: true, code: "RAKET", naam: "De grote trap", clip: "media/b1.mp4", poster: "media/b1.jpg", uitleg: "De monumentale trap uit 1926. Let op de koperen leuning en de zwarte stenen treden." },

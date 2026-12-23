@@ -11,17 +11,22 @@ const NAAM = { soda: "soda", zuur: "citroenzuur", kleur: "kleurstof", geur: "geu
 const goed = lab.kaarten.filter(k => k[2]), nep = lab.kaarten.filter(k => !k[2]);
 const kaarten = goed.flatMap((k, i) => [nep[i], k]).filter(Boolean);   // om en om
 const vellen = []; for (let i = 0; i < kaarten.length; i += 4) vellen.push(kaarten.slice(i, i + 4));
-const kaart = ([zin, van]) => `<section><p>Missie Vellesan · Het lab</p><h2>${zin}</h2><div>Geschreven door: <b>${van}</b></div></section>`;
+// plaatje bij de eerste stof uit de zin (dezelfde als in de app) en bij de afzender
+const STOF = [[/water/i, "💧"], [/zout/i, "🧂"], [/citroenzuur/i, "🍋"], [/kleurstof/i, "🎨"], [/geurtje/i, "🌸"], [/olie/i, "🫒"], [/soda/i, "🥄"]];
+const WIE = { "Professor Bruis": "👩‍🔬", "Professor Bluf": "🤥", "Een onbekende": "🕵️", "Dat zei iemand op de gang": "🗣️", "Gezien op internet": "📱" };
+const beeld = zin => STOF.map(([re, i]) => [zin.search(re), i]).filter(x => x[0] >= 0).sort((a, b) => a[0] - b[0]).slice(0, 1).map(x => x[1]).join("");
+const kaart = ([zin, van]) => `<section><i>${beeld(zin)}</i><p>Missie Vellesan · Het lab</p><h2>${zin}</h2><div><span>${WIE[van] || "✉️"}</span> Geschreven door: <b>${van}</b></div></section>`;
 const html = `<!DOCTYPE html>
 <html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Kaarten voor het lab</title>
 <style>
 @page{size:A4 portrait;margin:0}
 *{box-sizing:border-box}body{margin:0;font-family:Inter,Helvetica,Arial,sans-serif;color:#0b1230}
-.vel,.uitleg{width:210mm;height:296mm;page-break-after:always}
-section{height:74mm;padding:9mm 16mm;border-bottom:.3mm dashed #999;display:flex;flex-direction:column;justify-content:space-between}
+.vel,.uitleg{width:210mm;height:292mm;page-break-after:always}
+section{height:73mm;overflow:hidden;padding:9mm 16mm;border-bottom:.3mm dashed #999;display:flex;flex-direction:column;justify-content:space-between}
 section p{margin:0;font-size:5mm;font-weight:700;color:#a34a00}
-section h2{margin:0;font-size:12mm;line-height:1.15}
-section div{font-size:6mm}
+section h2{margin:0;font-size:10.5mm;line-height:1.15}
+.vel,section{break-inside:avoid}section{display:grid;grid-template-columns:1fr 50mm;grid-template-rows:auto 1fr auto;column-gap:8mm;align-items:center}section p,section h2,section div{grid-column:1}section i{grid-column:2;grid-row:1/4;font:normal 38mm/1.1 "Noto Color Emoji",sans-serif;text-align:center}
+section div{font-size:6mm}section span{font:normal 10mm/1 "Noto Color Emoji",sans-serif;vertical-align:middle;margin-right:2mm}
 .uitleg{padding:14mm 18mm;font-size:4.4mm;line-height:1.5;page-break-after:auto}.uitleg h1{font-size:10mm;margin:0 0 6mm}
 td,th{padding:1.2mm 6mm 2mm 0;text-align:left;border-bottom:.3mm solid #ccc}
 </style></head><body>

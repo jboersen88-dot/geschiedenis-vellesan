@@ -5,6 +5,27 @@
 .zl-donker{position:absolute;inset:-100%;pointer-events:none;background:radial-gradient(circle closest-side,rgba(255,236,170,.1) 0,rgba(4,6,13,.25) 9%,rgba(4,6,13,.988) 14.5%,rgba(4,6,13,.988) 100%);transition:opacity .7s;will-change:transform}
 .zl-kamer.licht .zl-donker{opacity:0}
 .zl-kamer:not(.aan) .zl-donker{background:rgba(4,6,13,.93)}
+.zl-kamer.met-deur{width:min(100%,46vh)}
+.zl-start{align-content:center;gap:12px}
+.zl-cam{position:fixed;inset:0;z-index:5;display:flex;flex-direction:column;background:#04060d;color:#fff}
+.zl-camkop{display:flex;align-items:center;gap:8px;min-height:60px;padding:calc(6px + env(safe-area-inset-top)) 10px 6px}.zl-camkop .btn{min-height:44px;padding:8px 12px;color:#fff;flex:none}
+.zl-bak{display:flex;flex-wrap:wrap;gap:4px;justify-content:flex-end;flex:1}
+.zl-bak span{display:flex;align-items:center;gap:3px;padding:3px 7px;border-radius:9px;background:#0d3a35;color:#fff}.zl-bak .nep{background:#3a1520;opacity:.75;text-decoration:line-through}
+.zl-bak svg{width:18px;height:18px;fill:none;stroke:#5cffd6;stroke-width:2.4}
+.zl-kamer.cam{flex:1;width:100%;max-width:none;min-height:0;aspect-ratio:auto;margin:0;border-radius:0}
+.cam video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.cam img,.cam .zl-blad,.cam .zl-achter{display:none}
+.cam .zl-donker{inset:0;transform:none!important;background:radial-gradient(circle at 50% 50%,rgba(255,236,170,.12) 0,rgba(4,6,13,.1) 20vmin,rgba(4,6,13,.9) 33vmin)}
+.cam .zl-teken{left:0!important;top:0!important;animation:none}
+.cam .zl-teken:not(.zien){z-index:0}
+.zl-wijs{position:absolute;top:50%;margin:-28px 0 0;z-index:3;font-size:42px;line-height:56px;color:#5cffd6;animation:zlWijs .9s ease-in-out infinite alternate}.zl-wijs.l{left:12px}.zl-wijs.r{right:12px}
+@keyframes zlWijs{from{opacity:.35}to{opacity:1}}
+.zl-paneel{padding:8px 14px calc(10px + env(safe-area-inset-bottom));background:#0b1022}.zl-paneel .g-msg{margin:6px 0;text-align:center}
+.zl-paneel .zl-vak{display:flex;align-items:center;justify-content:center;padding:6px 0;width:68px}
+.zl-achter{position:absolute;inset:0;background:linear-gradient(100deg,#fff6d8,#ffd98a 60%,#f39200);opacity:0}
+.zl-blad{position:absolute;inset:0;opacity:0;transition:transform 1.3s cubic-bezier(.4,0,.2,1) .5s;transform:perspective(900px)}
+.zl-kamer.licht .zl-achter,.zl-kamer.licht .zl-blad{opacity:1}
+.zl-kamer.licht .zl-blad{transform:perspective(900px) rotateY(72deg)}
+.zl-kamer.met-deur.licht .zl-teken{opacity:0;transition:opacity .4s}
 .zl-start{position:absolute;inset:0;display:grid;place-items:center}
 .zl-teken{position:absolute;width:54px;margin:-27px 0 0 -27px;height:54px;display:grid;place-items:center;transform:rotate(var(--r));color:#5cffd6}
 .zl-teken svg{position:absolute;inset:0;fill:rgba(6,20,30,.72);stroke:currentColor;stroke-width:1.6}
@@ -12,7 +33,7 @@
 .zl-teken.zien{z-index:2;animation:zlZien .5s var(--ease)}
 @keyframes zlZien{40%{transform:rotate(var(--r)) scale(1.5)}}
 .zl-slot{display:flex;justify-content:center;gap:8px}
-.zl-vak{display:grid;justify-items:center;gap:4px;width:58px;padding:8px 0;border-radius:14px;border:2px solid var(--line);background:var(--panel2)}
+.zl-vak{color:var(--ink);font:inherit;font-weight:800;cursor:pointer;min-height:48px;display:grid;justify-items:center;gap:4px;width:58px;padding:8px 0;border-radius:14px;border:2px solid var(--line);background:var(--panel2)}
 .zl-vak i{width:24px;height:24px}.zl-vak svg{display:block;fill:none;stroke:#5cffd6;stroke-width:2}
 .zl-vak b{height:1.3em;line-height:1.3;font-size:1.3rem;font-variant-numeric:tabular-nums}
 .zl-slot.open .zl-vak{border-color:var(--good)}
@@ -33,12 +54,14 @@
 .ts-kaart.sleep{transition:none}.ts-kaart.in{animation:tsIn .28s var(--ease)}
 @keyframes tsIn{from{opacity:0;transform:scale(.7) translateY(20px)}}
 .ts-kaart.goed{opacity:0}.ts-kaart.fout{box-shadow:0 0 0 5px var(--bad)}
-.ts-ic{font-size:60px;line-height:1.1}
+.ts-ic{font-size:60px;line-height:1.1}.ts-ic svg{display:block;width:74px;height:74px}
 .ts-knoppen{margin-top:12px;visibility:hidden}.ts-knoppen.aan{visibility:visible}
 /* achtervolging */
 .rc-veld{display:block;width:100%;height:min(45vh,440px);border-radius:20px;margin-bottom:12px;touch-action:none;cursor:pointer}
 .rc-stand{position:relative;height:36px;margin-bottom:8px;border-radius:99px;background:linear-gradient(90deg,var(--panel2),rgba(243,146,0,.4))}
 .rc-stand i{position:absolute;top:4px;font-style:normal;font-size:22px;line-height:28px}.rc-mij{left:6px}.rc-dief{right:6px}
+.gg-les{margin:0 0 8px;padding:10px;border-radius:14px;background:var(--panel2);text-align:center;font-size:1.1rem}.gg-les strong{font-size:1.35rem;color:var(--accent2)}
+.gg-les.nieuw{animation:tsRooster .5s var(--ease)}
 /* snowboarden */
 .sn-beeld{position:relative;height:min(200px,28vh);overflow:hidden;border-radius:20px;background:linear-gradient(#1d63b8,#a9dcff 62%,#fff 62.5%);text-align:center;margin-bottom:12px}
 .sn-beeld span{font-size:min(130px,20vh);line-height:1.15}.sn-beeld b{position:absolute;left:0;top:44%;font-size:60px;animation:snRit 3.4s ease-in-out infinite}
@@ -77,4 +100,10 @@
 .zone-leg i{flex:none;width:22px;height:22px;border-radius:6px;border:2px solid #fff}
 .m3-loper{position:absolute;left:0;top:0;pointer-events:none;transform-style:preserve-3d}
 .m3-loper b{display:block;font-size:30px;line-height:1;transform-origin:50% 100%;transform:translate(-130%,-100%) translateZ(2px) rotateZ(var(--yaw,0deg)) rotateX(var(--tilt,0deg))}
-@media (prefers-reduced-motion:reduce){ .zl-teken.zien,.zl-slot.mis,.ts-rooster.nieuw,.ts-tas.hap,.ts-kaart.in,.sn-beeld b,.zk-v,.zk-aanw,.zk-pak,.zk-pak::after{animation:none} .sn-beeld b{left:44%} .ts-kaart,.zk-v,.zl-donker{transition:none} }
+@media (prefers-reduced-motion:reduce){ .zl-wijs,.zl-teken.zien,.zl-slot.mis,.ts-rooster.nieuw,.gg-les.nieuw,.ts-tas.hap,.ts-kaart.in,.sn-beeld b,.zk-v,.zk-aanw,.zk-pak,.zk-pak::after{animation:none} .sn-beeld b{left:44%} .ts-kaart,.zk-v,.zl-donker,.zl-blad{transition:none} }
+
+.rc-veld:focus,.ts-veld:focus{outline:none}
+@media (max-height:740px) and (max-width:600px){.rc-veld{height:38vh}}
+.sn-vs{flex:1;display:flex;gap:6px;justify-content:center}.sn-vs i{width:30px;height:34px;display:grid;place-items:center;border-radius:9px;font:900 1.2rem/1 var(--f-body);color:rgba(255,255,255,.45);border:2px dashed rgba(255,255,255,.35)}
+.sn-vs .aan{background:#f39200;color:#141a2b;border:2px solid #ffe14f;animation:snV .45s var(--ease)}@keyframes snV{0%{transform:scale(1.8)}}
+@media (prefers-reduced-motion:reduce){.sn-vs .aan{animation:none}}
