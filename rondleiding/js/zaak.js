@@ -17,7 +17,7 @@
   });
   ["De dader draagt een pet.", "De dader draagt een muts.", "De dader heeft niets op het hoofd."].forEach(function (z, i) { FEITEN.push([z, function (v) { return v.h === i; }]); });
   ["De dader draagt geen pet.", "De dader draagt geen muts.", "De dader heeft iets op het hoofd."].forEach(function (z, i) { FEITEN.push([z, function (v) { return v.h !== i; }]); });
-  [["b", "De dader draagt een bril.", "De dader draagt geen bril."], ["s", "De dader draagt een sjaal.", "De dader draagt geen sjaal."], ["t", "De dader heeft een grote tand.", "De dader heeft geen grote tand."]].forEach(function (f) {
+  [["b", "De dader draagt een bril.", "De dader draagt geen bril."], ["s", "De dader draagt een sjaal.", "De dader draagt geen sjaal."], ["t", "De dader heeft een grote tand.", "De dader heeft geen grote tand."], ["o", "De dader heeft grote oren.", "De dader heeft geen grote oren."]].forEach(function (f) {
     FEITEN.push([f[1], function (v) { return !!v[f[0]]; }]);
     FEITEN.push([f[2], function (v) { return !v[f[0]]; }]);
   });
@@ -38,13 +38,13 @@
     return over.length === 1 && over[0] === dader ? uit : null;
   }
   function maak(stappen) {
-    for (var poging = 0; poging < 400; poging++) {
+    for (var poging = 0; poging < 900; poging++) {
       var alle = [];
-      for (var i = 0; i < 72; i++) alle.push({ k: i % 3, h: Math.floor(i / 3) % 3, b: Math.floor(i / 9) % 2, s: Math.floor(i / 18) % 2, t: Math.floor(i / 36) % 2 });
+      for (var i = 0; i < 144; i++) alle.push({ k: i % 3, h: Math.floor(i / 3) % 3, b: Math.floor(i / 9) % 2, s: Math.floor(i / 18) % 2, t: Math.floor(i / 36) % 2, o: Math.floor(i / 72) % 2 });
       var wie = schud(alle).slice(0, 12), d = kies(12), namen = schud(NAMEN);
       wie.forEach(function (v, n) { v.n = namen[n]; });
       var feiten = rij(wie, wie[d], stappen);
-      if (feiten && feiten.length >= Math.min(stappen, 4) && (feiten.length === stappen || poging > 250)) return { wie: wie, d: d, f: feiten, weg: [], los: false };
+      if (feiten && feiten.length >= Math.min(stappen, 4) && (feiten.length === stappen || poging > 800)) return { wie: wie, d: d, f: feiten, weg: [], los: false };
     }
     return null;
   }
@@ -54,6 +54,7 @@
   function fig(v) {
     var c = KLEUR[v.k][1];
     return "<svg viewBox='0 0 120 120' aria-hidden='true'>" +
+      (v.o ? "<g fill='" + c + "'><circle cx='17' cy='60' r='15'/><circle cx='103' cy='60' r='15'/></g><g fill='#10162a' opacity='.28'><circle cx='15' cy='60' r='7.5'/><circle cx='105' cy='60' r='7.5'/></g>" : "") +
       "<path d='M18 120C18 96 38 88 60 88s42 8 42 32z' fill='" + c + "'/>" +
       "<path d='M26 56C26 32 40 20 60 20s34 12 34 36v14c0 18-15 28-34 28S26 88 26 70z' fill='" + c + "'/>" +
       "<path d='M26 62c0 22 14 36 34 36 8 0 15-2 20-5-34 0-46-16-46-49-5 4-8 10-8 18z' fill='#000' opacity='.14'/>" +
@@ -67,7 +68,7 @@
       "</svg>";
   }
   function beschrijf(v) {
-    return v.n + ": " + KLEUR[v.k][0] + ", " + ["met pet", "met muts", "niets op het hoofd"][v.h] + (v.b ? ", bril" : "") + (v.s ? ", sjaal" : "") + (v.t ? ", grote tand" : "");
+    return v.n + ": " + KLEUR[v.k][0] + ", " + ["met pet", "met muts", "niets op het hoofd"][v.h] + (v.b ? ", bril" : "") + (v.s ? ", sjaal" : "") + (v.t ? ", grote tand" : "") + (v.o ? ", grote oren" : "");
   }
   window.Zaak = { maak: maak, fig: fig, past: past, zin: function (i) { return FEITEN[i][0]; }, beschrijf: beschrijf };
 })();

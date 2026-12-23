@@ -283,6 +283,20 @@ body.on-map .view,body.on-hall .view,body.on-bonus .view{padding-bottom:120px}
 .modal-box{width:100%;max-width:680px;max-height:94vh;max-height:94dvh;overflow:auto;-webkit-overflow-scrolling:touch;padding:18px 18px calc(22px + env(safe-area-inset-bottom));border-radius:28px 28px 0 0;background:var(--bg2);background:color-mix(in srgb,var(--bg2) 88%,transparent);transform:translateY(40px);transition:transform .35s var(--ease)}
 .modal.in .modal-box{transform:none}
 @media (min-width:700px){ .modal{align-items:center} .modal-box{border-radius:28px;max-height:90vh} }
+/* een spel krijgt het hele scherm op een telefoon, en bijna het hele scherm op een iPad */
+.modal-box.game{position:relative;display:flex;flex-direction:column;background:var(--bg2)}
+.modal-box.game>.g{flex:1 0 auto;display:flow-root}
+.modal-box.klaar{overflow:hidden}
+@media (max-width:699px){
+  .modal-box.game{height:100vh;height:100dvh;max-height:none;border-radius:0;border:0;padding:calc(8px + env(safe-area-inset-top)) 12px calc(10px + env(safe-area-inset-bottom))}
+  .game .g-head{gap:10px;margin-bottom:2px}
+  .game .g-head .eyebrow{display:none}
+  .game .g-head h2{font-size:1.15rem}
+  .game .g-ic{width:40px;height:40px;border-radius:12px;font-size:21px}
+  .game .g-q{font-size:1rem;margin:6px 0 8px}
+  .game .g-again{display:none}
+}
+@media (min-width:700px){ .modal-box.game{max-width:760px;min-height:min(820px,88vh);max-height:94vh} }
 .g-head{display:flex;align-items:center;gap:12px;margin-bottom:6px}
 .g-head h2{margin:0;font-size:1.3rem}
 .g-head .eyebrow{margin:0}
@@ -292,10 +306,22 @@ body.on-map .view,body.on-hall .view,body.on-bonus .view{padding-bottom:120px}
 .g-again{display:block;font-size:.88rem;font-weight:600;color:var(--muted)}
 .g{width:100%;max-width:640px;margin:0 auto}
 .g-reward:empty{display:none}
-.rw{margin-top:16px;padding:20px;text-align:center;animation:fadeup .5s var(--ease)}
+.g-reward{position:absolute;inset:0;z-index:20;display:grid;place-items:center;overflow:auto;padding:16px;background:rgba(6,10,22,.72);animation:gvIn .3s ease-out}
+@keyframes gvIn{from{opacity:0}}
+.rw{width:100%;max-width:440px;padding:22px 20px;background:var(--bg2);text-align:center;animation:fadeup .5s var(--ease)}
 .rw strong{display:block;font-family:var(--f-head);font-size:1.6rem;margin:6px 0}
 .rw-stars{display:flex;justify-content:center;gap:8px}
 .rw-stars i{width:52px;height:52px;opacity:0;transform:scale(.3) rotate(-40deg);animation:starIn .55s var(--d) var(--ease) forwards}
+.rw-score{margin:2px 0 8px;font-weight:700}
+.rw-score b{font-family:var(--f-head);font-size:1.5rem;font-variant-numeric:tabular-nums}
+.rw-score small{display:block;font-weight:600;color:var(--muted)}
+.rw-score small.nieuw{color:var(--accent2);font-weight:800}
+.gv-aftel{position:absolute;inset:0;z-index:9;display:grid;place-items:center;border-radius:18px;background:rgba(6,10,22,.45);color:#fff;pointer-events:none}
+.gv-aftel strong{font-family:var(--f-head);font-size:clamp(64px,22vw,120px);line-height:1;text-shadow:0 6px 30px rgba(0,0,0,.6)}
+.gv-plus{position:fixed;z-index:95;transform:translate(-50%,-30px);pointer-events:none;white-space:nowrap;font-family:var(--f-head);font-weight:800;font-size:1.5rem;color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.35),0 4px 16px rgba(0,0,0,.6)}
+.gv-plus.reeks{color:#fde047}
+.gv-plus.fout{color:#ff9b9d}
+.game button:not(:disabled):active{transform:scale(.96)}
 .rw-stars i.on{color:#fde047;filter:drop-shadow(0 0 12px rgba(253,224,71,.7))}
 @keyframes starIn{to{opacity:1;transform:none}}
 .shake{animation:shake .45s}
@@ -522,7 +548,6 @@ body.on-map main,body.on-bonus main{padding-bottom:calc(130px + env(safe-area-in
 .hall-stars i svg{width:100%;height:100%}
 .hall-stars i.on{color:#fde047}
 @keyframes rise{to{opacity:1;transform:none}}
-.g-skip{text-align:center;margin-top:12px}
 .linkbtn{background:none;border:0;color:var(--muted);font:inherit;font-weight:600;text-decoration:underline;text-underline-offset:3px;padding:10px 12px;min-height:44px;cursor:pointer}
 .linkbtn:hover{color:var(--ink)}
 .locked-vault{width:min(180px,50vw)}

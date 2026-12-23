@@ -129,23 +129,23 @@
     s.buffer = b; g.gain.value = vol || 0.3; s.connect(f); f.connect(g); g.connect(master);
     s.start(a.currentTime + (t0 || 0));
   }
-  var lastSfx = 0;
+  var lastSfx = 0, wissel = 1;               // wissel: elk geluid net iets anders, dan gaat het niet vervelen
   function sfx(name) {
     if (!state.geluid) return;
     var now = Date.now();
     if ((name === "zoomin" || name === "zoomout") && now - lastSfx < 250) return;
-    lastSfx = now;
+    lastSfx = now; wissel = 0.95 + Math.random() * 0.1;
     var tr = { good: 18, bad: [40, 40, 40], coin: 14, unlock: [20, 40, 60], boom: 200, bel: [80, 60, 80] }[name];
     if (tr && navigator.vibrate && !reduced && (!navigator.userActivation || navigator.userActivation.hasBeenActive)) { try { navigator.vibrate(tr); } catch (e) {} }
     var m = /^note:(\d+)$/.exec(name || "");
     if (m) { var f = 523.25 * Math.pow(2, +m[1] / 12); tone(f, 0, 0.5, "triangle", 0.5); tone(f * 2, 0, 0.25, "sine", 0.12); return; }
     switch (name) {
-      case "tap": tone(880, 0, 0.06, "sine", 0.25); break;
-      case "pop": tone(500, 0, 0.12, "sine", 0.4, 1100); break;
+      case "tap": tone(880 * wissel, 0, 0.06, "sine", 0.25); break;
+      case "pop": tone(500 * wissel, 0, 0.12, "sine", 0.4, 1100 * wissel); break;
       case "tick": tone(1500, 0, 0.03, "square", 0.08); break;
-      case "good": tone(660, 0, 0.12, "triangle", 0.4); tone(990, 0.09, 0.22, "triangle", 0.4); break;
+      case "good": tone(660 * wissel, 0, 0.12, "triangle", 0.4); tone(990 * wissel, 0.09, 0.22, "triangle", 0.4); break;
       case "bad": tone(220, 0, 0.22, "sawtooth", 0.18, 160); break;
-      case "coin": tone(988, 0, 0.08, "square", 0.15); tone(1319, 0.08, 0.3, "square", 0.15); break;
+      case "coin": tone(988 * wissel, 0, 0.08, "square", 0.15); tone(1319 * wissel, 0.08, 0.3, "square", 0.15); break;
       case "whoosh": noise(0, 0.45, 0.25, 600); break;
       case "fizz": noise(0, 1.4, 0.35, 2500); break;
       case "unlock": tone(392, 0, 0.1, "square", 0.15); tone(523, 0.08, 0.1, "square", 0.15); tone(784, 0.16, 0.35, "triangle", 0.4); noise(0, 0.08, 0.3, 3000); break;
@@ -1003,8 +1003,8 @@
         dier: (state.agent && state.agent.icoon) || "🦊",
         el: el, shuffle: shuffle, sfx: sfx, burst: burst, reduced: reduced, speak: speak, motion: motion, kijk: kijk,
         geluid: function () { var a = audio(); return a ? { ctx: a, uit: master } : null; },
-        done: function (n) {
-          if (finished) return; finished = true; if (skip) skip.remove();
+        done: function (n, extra) {
+          if (finished) return; finished = true;
           var wasWon = prizeWon(), aanw = aanwijzingen().length;
           n = Math.max(1, Math.min(3, Math.round(n || 1)));
           state.opd[key] = true; state.sterren[key] = Math.max(state.sterren[key] || 0, n);
@@ -1012,34 +1012,39 @@
           var stopNew = allOps && (!state.done[s.id] || s._beloning) && !s.arcade;
           if (allOps) state.done[s.id] = true;
           save();
-          sfx("win"); confetti(1800);
+          if (n === 3) confetti(1800);
           if (!wasWon && prizeWon()) setTimeout(function () { sfx("unlock"); toast("🏆 <strong>Prijs vrijgespeeld!</strong> Je mag nu de grote kluis kraken."); stem("prijs"); }, reduced ? 0 : 900);
           reward.textContent = "";
           var na = aanwijzingen(), nieuw = na.length > aanw && !state.zaak.los ? el("div", { class: "zk-aanw" }, el("small", { text: "Aanwijzing " + na.length + " van " + state.zaak.f.length }), el("strong", { text: Zaak.zin(na[na.length - 1]) })) : null;
           if (nieuw) setTimeout(function () { sfx("whoosh"); }, reduced ? 0 : 500);
-          var starsEl = el("div", { class: "rw-stars" }, [0, 1, 2].map(function (k) { return el("i", { class: k < n ? "on" : "", style: { "--d": (0.15 + k * 0.18) + "s" }, html: SVG.star }); }));
+          var starsEl = el("div", { class: "rw-stars" }, [0, 1, 2].map(function (k) { return el("i", { class: k < n ? "on" : "", style: { "--d": (0.2 + k * 0.32) + "s" }, html: SVG.star }); }));
+          for (var st = 0; st < n; st++) setTimeout(sfx, reduced ? 0 : 330 + st * 320, "note:" + [0, 4, 7][st]);
+          if (n === 3) setTimeout(sfx, reduced ? 0 : 1250, "win");
+          var sc = extra && extra.score != null ? gevoel.record(extra.score) : null;
+          var scEl = sc ? el("p", { class: "rw-score" }, el("b", { text: String(extra.score) }), " punten", el("small", { class: sc.nieuw ? "nieuw" : "", text: sc.nieuw ? "Nieuw record!" : "Jouw record: " + sc.best })) : null;
           reward.appendChild(el("div", { class: "rw glass" }, starsEl,
             el("strong", { text: n === 3 ? "Perfect, onderzoeker!" : n === 2 ? "Goed gedaan!" : "Gelukt!" }),
-            nieuw, el("p", { class: "rw-prize" + (prizeWon() ? " won" : "") }, el("span", { "aria-hidden": "true", text: prizeWon() ? "🏆 " : "🎁 " }),
+            scEl, nieuw, el("p", { class: "rw-prize" + (prizeWon() ? " won" : "") }, el("span", { "aria-hidden": "true", text: prizeWon() ? "🏆 " : "🎁 " }),
               prizeWon() ? (wasWon ? "Je prijs heb je al. Spelen mag altijd!" : "Prijs vrijgespeeld! De grote kluis mag open.") : Math.min(playedCount(), prizeGoal()) + " van " + prizeGoal() + " spelletjes. Nog " + prizeLeft() + " tot je prijs!"),
             el("div", { class: "g-row center" }, btn("Nog een keer", "ghost", function () { s._beloning = stopNew; close(); setTimeout(function () { openGame(s, idx, i); }, reduced ? 0 : 280); }), btn(stopNew ? "Bekijk je beloning" : "Verder", "glow verder", function () { s._beloning = false; close(); var h0 = document.querySelector(".view .hud"); if (h0) h0.replaceWith(hud()); if (s.arcade) { if (renderHall.repaint) renderHall.repaint(); } else if (renderStop.repaint) renderStop.repaint(); if (naGame) { var f = naGame; naGame = null; f(); } else if (stopNew) setTimeout(function () { stopReward(s, idx); }, reduced ? 0 : 280); }))));
-          reward.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "nearest" });
+          box.scrollTop = 0; box.classList.add("klaar");
           var b = reward.querySelector(".verder"); if (b) b.focus();
         }
       };
+      var gevoel = Gevoel.maak({ el: el, sfx: sfx, reduced: reduced, host: host, naam: o.type });
+      ["aftel", "reeks", "plus", "schud", "plof"].forEach(function (k) { api[k] = gevoel[k]; });
       var film = window.Uitleg && Uitleg.heeft(o), eerst = film && (weerUitleg || !state.uitleg[o.type]);
       var head = el("div", { class: "g-head" },
         el("span", { class: "g-ic", "aria-hidden": "true", text: o.icoon || (g && g.icoon) || "★" }),
         el("div", null, el("p", { class: "eyebrow", text: s.naam }), el("h2", { text: o.titel || (g && g.titel) || "Opdracht" })),
         film ? btn("?", "ghost round", function () { close(); setTimeout(function () { openGame(s, idx, i, true); }, reduced ? 0 : 280); }, "Bekijk de uitleg") : null,
-        btn(icon("close"), "ghost round", close, "Sluiten"));
+        btn(icon("close"), "ghost round", close, "Sluiten en overslaan"));
       var q = el("p", { class: "g-q", text: o.vraag });
       if (alreadyDone) q.appendChild(el("span", { class: "g-again", text: " Je hebt deze al gedaan. Nog een keer mag!" }));
       function begin() {
       if (!g) host.appendChild(el("p", { text: "Deze opdracht kan nu niet worden geladen." }));
-      else try { box._cleanup = g.render(host, o, api); } catch (e) { console.error(e); host.appendChild(el("p", { text: "Oeps, deze opdracht doet het even niet." })); host.appendChild(btn("Sla over", "", function () { api.done(1); })); }
+      else try { var ruim = g.render(host, o, api); box._cleanup = function () { gevoel.stopAlles(); if (ruim) ruim(); }; } catch (e) { console.error(e); host.appendChild(el("p", { text: "Oeps, deze opdracht doet het even niet." })); host.appendChild(btn("Sla over", "", function () { api.done(1); })); }
       }
-      var skip = el("div", { class: "g-skip" }, el("button", { type: "button", class: "linkbtn", onclick: close }, "Overslaan, ik ga verder"));
       /* eerst het uitlegfilmpje, dan pas het spel (het spel start zijn klok zelf) */
       if (eerst) {
         var stopFilm = Uitleg.speel(host, o, { el: el, sfx: sfx, reduced: reduced, dier: api.dier, klaar: function () {
@@ -1048,7 +1053,7 @@
         } });
         box._cleanup = stopFilm; q.hidden = true; host.classList.add("met-uitleg");
       } else begin();
-      return [head, q, host, reward, skip];
+      return [head, q, host, reward];
     }, "game");
   }
   function stopReward(s, idx) {

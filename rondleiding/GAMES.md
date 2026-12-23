@@ -19,7 +19,11 @@ Quest.game("piano", {
 
 | | |
 |---|---|
-| `api.done(sterren)` | Roep precies één keer aan als de opdracht af is. `sterren` 1, 2 of 3 (prestatie). De app toont dan zelf de beloning. Daarna mag de game blijven staan. |
+| `api.done(sterren, extra)` | Roep precies één keer aan als de opdracht af is. `sterren` 1, 2 of 3 (prestatie). `extra` mag `{ score: 120 }` zijn: dan toont de app de punten en het eigen record (hoger is beter). De beloning schuift over het spel heen. |
+| `api.aftel(klaar, veld)` | Telt 3, 2, 1, Start! over het veld heen en roept dan `klaar()` aan. Voor spellen met een klok. |
+| `api.reeks()` | Geeft `{ goed(bij), fout(bij), nu, best }`. Elke goede op rij klinkt hoger; vanaf 3 staat er "3 op rij!". Speelt zelf het geluid, dus geen eigen `sfx("good")` erbij. |
+| `api.plus(bij, tekst, soort)` | Laat een tekstje zoals "+10" bij een element omhoog zweven. `soort`: `reeks` (geel) of `fout` (roze). |
+| `api.schud(el, kracht)` / `api.plof(el)` | Kort schudden bij fout, kort indeuken bij raak. |
 | `api.sfx(naam)` | Geluid: `"tap"`, `"good"`, `"bad"`, `"pop"`, `"coin"`, `"tick"`, `"whoosh"`, `"unlock"`, `"win"`, `"note:N"` (N = 0..11 halve tonen boven C5), `"fizz"`. |
 | `api.burst(element)` | Deeltjes-explosie vanaf het midden van een element. |
 | `api.el(tag, attrs, ...kinderen)` | DOM-helper. attrs: `class`, `text`, `onclick`, en elke andere attribute. |
@@ -44,3 +48,8 @@ Quest.game("piano", {
   `--bg` (bijna zwart blauw), `--panel` (glas, rgba), `--line`, `--ink` (wit), `--muted`, `--accent` (oranje #f39200), `--accent2` (#ffb347), `--good` (groen), `--bad` (rood), `--radius`.
   Algemene classes die al bestaan: `.btn` (oranje knop), `.btn.ghost` (doorzichtig), `.g-msg` (statusregel), `.g-row` (flex rij met gap).
 - Mislukken mag, maar laat een kind nooit vastlopen: na een paar pogingen altijd een manier om af te ronden (met 1 ster).
+
+
+## Het scherm van een spel
+
+Op een telefoon krijgt een spel het hele scherm, op een iPad bijna het hele scherm. `host` rekt mee tot onderaan. Een spel moet zonder scrollen passen op 375 × 667 en op 820 × 1180. Meet het met de scrollhoogte van `.modal-box`.
