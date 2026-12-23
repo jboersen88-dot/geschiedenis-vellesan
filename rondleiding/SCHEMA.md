@@ -8,7 +8,7 @@ Digitale rondleiding voor de open dag (groep 7 en 8). Gezinnen gebruiken vooral 
 |---|---|
 | `index.html` | Laadt alles. Standaard donker thema (`data-theme="dark"`). |
 | `data/stops.js` | Alle inhoud: stops, opdrachten, bonusfilmpjes, kluiscode. |
-| `js/quest.js` | Kern: router, opslag, intro, onderzoeker kiezen, 3D-kaart, stopscherm, kijk-rond, scanner, kluisje, finale, leerlingenpas, geluid en effecten. Ook de opdrachten `mc`, `zoek`, `tel`, `open`, `foto`, `koppel`, `kluis`. |
+| `js/quest.js` | Kern: router, opslag, intro, onderzoeker kiezen, 3D-kaart, stopscherm, kijk-rond, scanner, kluisje, finale, leerlingenpas, geluid en effecten. Ook de opdrachten `mc`, `zoek`, `tel`, `open`, `foto`, `koppel`, `kluis`, `beeldquiz` (vragen met foto's), `kluisjacht` (antwoorden hangen op de echte kluisjes). |
 | `js/games-a.js` | Mini-games `piano`, `lift`, `schuif`, `tegels`, `skelet`, `lab`, `teken`. |
 | `js/games-b.js` | Mini-games `scherm`, `automaat`, `getal`, `vang`, `stroom`, `typen`, `sorteer`, `woord`. |
 | `js/map3d.js`, `css/map3d.css` | De 3D-plattegrond: etages als platen met glazen buitenmuren; draaien, kantelen, schuiven en zoomen met vingers of muis. Gebruikt per etage `plan`, `p3` en `muur` uit `data/stops.js`; maken met `tools/maak-3d-kaart.py`. Zonder dit bestand valt de kaart terug op de oude gestapelde plaatjes. |
@@ -17,6 +17,7 @@ Digitale rondleiding voor de open dag (groep 7 en 8). Gezinnen gebruiken vooral 
 | `img/vloer-N.webp` | Plattegrond per etage met doorzichtige achtergrond (uit `img/kaart-N.jpg`). |
 | `media/<id>.mp4/.jpg` | Filmpje en stilstaand beeld per stop. `media/intro.mp4` is de montage op het startscherm. |
 | `voiceover/<id>.mp3` | Vertelstem per stop (optioneel). Bestaat het bestand, dan speelt de film zonder geluid met deze stem erover. |
+| `qr/kluisjes.pdf` | Kaarten voor op de kluisjes (stop 3), met uitleg voor de docent. Opnieuw maken: `node tools/maak-stickers.js`. |
 | `qr/posters.pdf` | Posters om te printen. Opnieuw maken: `node tools/maak-qr.js` (met `qrcode` en `playwright` op `NODE_PATH`). |
 
 ## Een stop in `data/stops.js`
@@ -39,6 +40,7 @@ Digitale rondleiding voor de open dag (groep 7 en 8). Gezinnen gebruiken vooral 
 Optionele velden:
 
 - `uit: true`: de stop (of bonus-stop) doet niet mee. Hij staat niet op de kaart of 3D-kaart, telt niet mee in "plekken" en "spelletjes", heeft geen poster en geen nummer; de nummering van de rest loopt vanzelf door. De app filtert zulke stops bij het laden weg (`quest.js`), `tools/maak-qr.js` slaat ze over. Het id blijft bestaan, want de opslag gaat per id. Scant iemand toch de oude poster, dan staat er: "Deze plek doet dit jaar niet mee. Ga verder met je missie." Staan alle bonus-stops uit, dan verdwijnt alles van de geheime filmpjes uit de app (knoppen, pas, teller) en geeft `#/bonus` dezelfde melding. Weer aanzetten: haal `uit: true` weg en maak de posters opnieuw.
+- `bordjes: [{ tekst, punten: [[seconde, x, y], ...] }]`: naambordjes die in de film meebewegen (x en y van 0 tot 1).
 - `vandaag: "..."`: één zin over wat er op de open dag in dit lokaal te doen is. Staat er iets, dan komt er een kaartje "Vandaag hier" boven de uitleg. Leeg of weg: niets te zien.
 
 Een filmpje toevoegen bij een stop zonder film: zet `media/<id>.mp4` (staand, 480 x 854) en `media/<id>.jpg` neer en vul `clip` en `poster` in.

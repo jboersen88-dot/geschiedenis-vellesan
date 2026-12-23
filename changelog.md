@@ -1,3 +1,16 @@
+## 2026-12-23 · Missie Vellesan: stap 1, 2 en 3 nagelopen met de docent
+
+De docent liep de rondleiding zelf na en gaf per stap feedback.
+
+- **Kijk rond** (alle plekken): "helemaal ingezoomd, lelijke pixels". De film werd 1,7 keer vergroot en op een laptop nog meer. Nu staat de hele film scherp in beeld, met slepen (of pijltjes) om terug en vooruit te kijken. Het kantelen van het apparaat en het label LIVE zijn weg.
+- **Stop 1, Ingang** (heette "Ingang en receptie"): film stopt bij het hokje van de conciërge (was 18, nu 16 seconden). Naambordjes "Administratie" en "Conciërge" bewegen mee in de film (veld `bordjes`). Uitleg aangepast. Het spelletje is een fotoquiz met drie vragen (nieuw type `beeldquiz`, foto's uit de eigen films in `img/quiz/`).
+- **Stop 2, Hal 1**: zitplekken zijn oranje, niet geel. In de stem is het woord "gele" weggeknipt. Film stopt bij de vinger en het scherm (14,4 seconden). Het spelletje (`scherm`) is nu "Kom op tijd!": zoek klas 1B op het rooster en ren met je dier naar de goede deur voor de bel gaat. Laatste vraag: Magister, met de tip om het aan iemand te vragen.
+- **Stop 3, De kluisjes**: nieuw type `kluisjacht`. De antwoorden hangen op de echte kluisjes: 16 kaarten, waarvan 8 instinkers. Elk kind krijgt 4 van de 8 vragen en 3 minuten. De klok loopt door als het scherm dicht gaat. Kaarten: `qr/kluisjes.pdf`, gemaakt met `tools/maak-stickers.js`.
+- **Posters** opnieuw gemaakt (alleen de naam van stop 1 is anders, de codes niet). Spelvensters hebben nu een naam voor schermlezers.
+- **Getest** (Chromium, 375, 820 en 1280 px): de drie spelletjes helemaal gespeeld, tijd om, herladen, Kijk rond, axe op de spelvensters: geen fouten, geen horizontaal scrollen.
+- **Niet getest**: echte iPhone, Android of iPad. De geknipte stem is alleen in het geluidsbeeld bekeken, niet beluisterd.
+- **Docent controleren**: klopt het dat je bij de conciërge komt als je iets kwijt bent of de weg niet weet? Op het bordje achter het raam van de administratie staat "Receptie". Zijn 3 minuten genoeg? De lessen op het roosterscherm zijn verzonnen voorbeelden.
+
 ## 2026-12-20 · EduRacer 3D: de nacht minder donker, pionnen goed zichtbaar
 
 De docent: het level "in het donker, iets minder donker, want de pionnen zijn echt moeilijk zichtbaar". Dat is het vijfde gebied, De stad bij nacht (na 4 tankstops).

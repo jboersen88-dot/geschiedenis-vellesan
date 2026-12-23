@@ -34,21 +34,39 @@ window.RONDLEIDING = {
   ],
   stops: [
     {
-      id: "s01", kort: "Receptie", item: ["🪪", "Schoolpas"], code: "ZON", naam: "Ingang en receptie", sub: "Hier begint je missie", etage: 0, x: 35, y: 74,
+      id: "s01", kort: "Ingang", item: ["🪪", "Schoolpas"], code: "ZON", naam: "Ingang", sub: "Hier begint je missie", etage: 0, x: 35, y: 74,
       clip: "media/s01.mp4", poster: "media/s01.jpg",
-      uitleg: "Je komt binnen door de glazen schuifdeuren. Hier zit de administratie.",
-      loop: "Start bij de hoofdingang. Loop door de schuifdeuren naar de receptie.",
+      uitleg: "Je komt binnen door de glazen schuifdeuren. Links zit de administratie. In het ronde hokje in de hal zit de conciërge.",
+      loop: "Start bij de hoofdingang. Loop door de schuifdeuren naar binnen.",
+      // naambordjes in de film: punten = [seconde, x, y] (0 tot 1, midden van het bordje)
+      bordjes: [
+        { tekst: "Administratie", punten: [[5.2, 0.32, 0.23], [5.5, 0.36, 0.23], [6, 0.5, 0.21], [7, 0.56, 0.19], [8, 0.56, 0.19], [8.5, 0.4, 0.2], [8.8, 0.32, 0.2]] },
+        { tekst: "Conciërge", punten: [[12.9, 0.68, 0.51], [13.5, 0.66, 0.54], [14, 0.62, 0.57], [15, 0.55, 0.63], [16.2, 0.46, 0.69]] }
+      ],
       opdrachten: [
-        { type: "mc", vraag: "Wat zit er bij de ingang?", opties: ["De administratie", "De aula", "De tekenzolder", "De bibliotheek"], goed: 0, uitleg: "Klopt! Bij de ingang zit de administratie." }
+        { type: "beeldquiz", vraag: "Heb je goed gekeken? Drie korte vragen.", rondes: [
+          { v: "Welke foto is de administratie?", beelden: [["img/quiz/administratie.jpg", "Kantoor achter twee grote ramen"], ["img/quiz/concierge.jpg", "Rond hokje met een glazen wand"], ["img/quiz/aula.jpg", "Ruimte met lange tafels"], ["img/quiz/bibliotheek.jpg", "Balie onder houten balken"]], goed: 0, uitleg: "Klopt! De administratie zit links na de schuifdeuren." },
+          { v: "Waar zit de conciërge?", beelden: [["img/quiz/concierge.jpg", "Rond hokje met een glazen wand"], ["img/quiz/administratie.jpg", "Kantoor achter twee grote ramen"], ["img/quiz/bibliotheek.jpg", "Balie onder houten balken"], ["img/quiz/aula.jpg", "Ruimte met lange tafels"]], goed: 0, uitleg: "Klopt! De conciërge zit in het ronde hokje in de hal." },
+          { v: "Wanneer ga je naar de conciërge?", opties: ["Als je iets kwijt bent", "Als je een boek wilt lenen", "Als je muziek wilt maken", "Als je proefjes wilt doen"], goed: 0, uitleg: "Goed! Ben je iets kwijt of weet je de weg niet? De conciërge helpt je." }
+        ] }
       ]
     },
     {
       id: "s02", kort: "Hal 1", item: ["📅", "Rooster"], code: "BOOT", naam: "Hal 1", sub: "Het hart van de school", etage: 0, x: 46, y: 55,
       clip: "media/s02.mp4", poster: "media/s02.jpg",
-      uitleg: "In de pauze zit je hier op de gele zitplekken. Op het scherm aan de muur staat of een les uitvalt of verplaatst is.",
-      loop: "Loop vanaf de receptie de grote hal in.",
+      uitleg: "In de pauze zit je hier op de oranje zitplekken. Op het scherm aan de muur staat of een les uitvalt of verplaatst is.",
+      loop: "Loop langs het hokje van de conciërge de grote hal in.",
       opdrachten: [
-        { type: "scherm", vraag: "Lees het scherm. Welke les gaat vandaag niet door?" }
+        { type: "scherm", vraag: "Jij zit in klas 1B. Zoek je lokaal en ren erheen voor de bel gaat!", start: "Kijk op het scherm en tik op de goede deur.", rondes: [
+          { v: "Het 2e uur begint. Welke deur?", sec: 25, rijen: [["1e uur", "1B", "Engels", "B15"], ["2e uur", "1A", "Biologie", "B05"], ["2e uur", "1B", "Wiskunde", "B03 → B22"], ["2e uur", "1C", "Frans", "B16"], ["3e uur", "1B", "Geschiedenis", "B14"]],
+            opties: ["B22", "B03", "B05", "B16"], goed: 0, uitleg: "Goed gezien! Jouw les is verplaatst van B03 naar B22.", fout: "Dicht! Zoek klas 1B bij het 2e uur." },
+          { v: "Het 4e uur begint. Welke deur?", sec: 20, rijen: [["3e uur", "1B", "Biologie", "B05"], ["4e uur", "1A", "Engels", "B15"], ["4e uur", "1B", "Frans", "valt uit"], ["4e uur", "1C", "Wiskunde", "B03"], ["5e uur", "1B", "Wiskunde", "B22"]],
+            opties: ["Aula", "B15", "B03", "B22"], goed: 0, uitleg: "Ja! Frans valt uit. Je kunt even naar de aula.", fout: "Dicht! Zoek klas 1B bij het 4e uur." },
+          { v: "Het 5e uur begint. Welke deur?", sec: 15, rijen: [["4e uur", "1B", "Engels", "B15"], ["5e uur", "1C", "Biologie", "B05 → B04"], ["5e uur", "1D", "Tekenen", "valt uit"], ["5e uur", "1A", "Duits", "B18"], ["5e uur", "1B", "Biologie", "B04 → B05"], ["6e uur", "1B", "Frans", "B16"]],
+            opties: ["B05", "B04", "B18", "Aula"], goed: 0, uitleg: "Knap! Jouw les ging van B04 naar B05.", fout: "Dicht! Zoek klas 1B bij het 5e uur." },
+          { v: "In welke app zien leerlingen hun rooster en lesuitval?", tip: "Weet je het niet? Vraag het aan iemand van de school!",
+            opties: ["Magister", "Teams", "WhatsApp", "YouTube"], goed: 0, uitleg: "Klopt! In Magister zie je je rooster. Ook als een les uitvalt of verandert.", fout: "Nee. Vraag het aan iemand om je heen." }
+        ] }
       ]
     },
     {
@@ -57,12 +75,29 @@ window.RONDLEIDING = {
       uitleg: "Iedere leerling krijgt een eigen kluisje. Daar gaan je jas, je tas en je boeken in. Zo hoef je niet alles mee te sjouwen.",
       loop: "Loop vanuit de hal naar de oranje kluisjes.",
       opdrachten: [
-        { type: "kluis", vraag: "Kraak het kluisje! Los drie raadsels op. Elk antwoord is één cijfer.",
-          raadsels: [
-            { v: "Hoeveel etages heeft dit gebouw?", a: 3 },
-            { v: "Hoeveel cijfers zoek je voor de grote kluis?", a: 4 },
-            { v: "Het oude gebouw is van 1926. Wat is het laatste cijfer?", a: 6 }
-          ] }
+// De antwoorden hangen als kaart op de echte kluisjes: qr/kluisjes.pdf (maken met tools/maak-stickers.js).
+        // Elk gezin krijgt 4 van de 8 vragen, in een eigen volgorde. kaart = [plaatje, vraag, cijfer, zin op de kaart].
+        // instinkers = kaarten met hetzelfde plaatje, maar een zin die bij geen vraag hoort: [plaatje, cijfer, zin]. tijd = seconden.
+        // Iets veranderd aan kaarten of instinkers? Dan opnieuw printen.
+        { type: "kluisjacht", vraag: "Kraak het slot voor de tijd om is! De antwoorden hangen op de echte kluisjes. Pas op, er hangen ook instinkers.", aantal: 4, tijd: 180, kaarten: [
+          ["s14", "Hoeveel etages heeft dit gebouw?", 3, "Dit gebouw heeft 3 etages."],
+          ["s08", "Het oude gebouw is van 192…", 6, "Het oude gebouw is van 1926."],
+          ["s03", "Hoeveel cijfers heeft de grote kluis?", 4, "De grote kluis heeft 4 cijfers."],
+          ["s09", "Het skelet staat in lokaal B0…", 5, "Het skelet staat in lokaal B05."],
+          ["s12", "Tekenen krijg je in lokaal B2…", 9, "Tekenen krijg je in lokaal B29."],
+          ["s13", "De bibliotheek is lokaal B3…", 1, "De bibliotheek is lokaal B31."],
+          ["s06", "Handvaardigheid is lokaal B1…", 2, "Handvaardigheid is lokaal B12."],
+          ["s15", "Aardrijkskunde krijg je in lokaal B2…", 7, "Aardrijkskunde krijg je in lokaal B27."]
+        ], instinkers: [
+          ["s14", 2, "De nieuwbouw boven begint bij lokaal B22."],
+          ["s08", 1, "Economie krijg je in lokaal B01."],
+          ["s03", 1, "Elke leerling krijgt 1 eigen kluisje."],
+          ["s09", 6, "Scheikunde krijg je in lokaal B06."],
+          ["s12", 2, "De tekenzolder is op etage 2."],
+          ["s13", 2, "Boeken lenen doe je op etage 2."],
+          ["s06", 0, "De werkplaats is op etage 0, de begane grond."],
+          ["s15", 6, "Geschiedenis krijg je in lokaal B26."]
+        ] }
       ]
     },
     {

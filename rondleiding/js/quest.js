@@ -672,6 +672,7 @@
         else finish();
       });
       vid.addEventListener("timeupdate", function () { if (vid.duration && !vidEnded) bar.firstChild.style.transform = "scaleX(" + (vid.currentTime / vid.duration) + ")"; });
+      if (s.bordjes) filmBordjes(frame, vid, s.bordjes);
       onLeave(function () { try { vid.pause(); vid.removeAttribute("src"); vid.load(); } catch (e) {} if (vo) { vo.pause(); vo.src = ""; } });
     } else {
       frame.appendChild(el("img", { src: s.poster, alt: "", class: "cine-still" }));
@@ -739,42 +740,70 @@
   }
   function scanMini() { return btn([icon("scan"), "Scan"], "ghost small", function () { openScanner(); }, "Scan een QR-code"); }
 
-  /* Kijk rond: film schermvullend, beweegt mee als je het apparaat draait (of sleept). */
+  /* Naambordjes die in de film meebewegen (veld bordjes in stops.js). De tekst staat ook in de uitleg. */
+  function filmBordjes(frame, vid, lijst) {
+    var raf = 0, items = lijst.map(function (b) {
+      var n = el("div", { class: "cine-bord", "aria-hidden": "true" }, el("span", { text: b.tekst }));
+      frame.appendChild(n); return { n: n, p: b.punten };
+    });
+    function teken() {
+      var t = vid.currentTime;
+      items.forEach(function (it) {
+        var p = it.p, aan = t >= p[0][0] && t <= p[p.length - 1][0];
+        it.n.classList.toggle("aan", aan);
+        if (!aan) return;
+        for (var i = 0; i < p.length - 2 && t > p[i + 1][0]; i++);
+        var f = (t - p[i][0]) / (p[i + 1][0] - p[i][0]);
+        it.n.style.transform = "translate(" + (p[i][1] + (p[i + 1][1] - p[i][1]) * f) * frame.clientWidth + "px," + (p[i][2] + (p[i + 1][2] - p[i][2]) * f) * frame.clientHeight + "px)";
+      });
+      raf = vid.paused ? 0 : requestAnimationFrame(teken);
+    }
+    function start() { if (!raf) raf = requestAnimationFrame(teken); }
+    vid.addEventListener("play", start); vid.addEventListener("seeked", start);
+    onLeave(function () { cancelAnimationFrame(raf); });
+  }
+
+  /* Kijk rond: de hele film groot in beeld, niet ingezoomd. Slepen of de pijltjes spoelt de film,
+     zodat je zelf rondkijkt. Loslaten: de film loopt verder. */
   function lookAround(s, vid) {
-    var src = vid ? vid.currentSrc || s.clip : null;
-    var v = el("video", { src: src, muted: true, playsinline: true, loop: true, autoplay: true, class: "vr-media", "aria-hidden": "true" });
+    var v = el("video", { src: s.clip, poster: s.poster, playsinline: true, loop: true, class: "vr-media", "aria-hidden": "true" });
     v.muted = true; v.setAttribute("webkit-playsinline", "");
-    if (vid) { try { v.currentTime = vid.currentTime; } catch (e) {} vid.pause(); }
-    var layer = el("div", { class: "vr-layer" }, v);
-    var hint = el("p", { class: "vr-hint", text: "Draai je apparaat rustig om rond te kijken. Of sleep met je vinger." });
+    var from = vid ? vid.currentTime : 0;
+    if (vid) vid.pause();
+    if (from && vid && !vid.ended) v.addEventListener("loadedmetadata", function () { v.currentTime = from; }, { once: true });
+    var hint = el("p", { class: "vr-hint", text: "Sleep naar links of rechts om rond te kijken." });
     var ov = el("div", { class: "vr", role: "dialog", "aria-modal": "true", "aria-label": "Kijk rond: " + s.naam },
-      layer, el("div", { class: "vr-vignette", "aria-hidden": "true" }),
-      el("div", { class: "vr-hud" }, el("span", { class: "rec" }, el("i"), "LIVE · " + s.naam), btn(icon("close"), "ghost round", function () { close(); }, "Sluiten")),
+      el("div", { class: "vr-back", style: { "background-image": "url(" + s.poster + ")" }, "aria-hidden": "true" }), v,
+      el("div", { class: "vr-hud" }, el("span", { class: "rec" }, s.naam), btn(icon("close"), "ghost round", function () { close(); }, "Sluiten")),
       hint);
     document.body.appendChild(ov);
-    var p = v.play(); if (p && p.catch) p.catch(function () {});
-    var tx = 0, ty = 0, gx = 0, gy = 0, raf = 0, base = null;
-    function frameF() { tx += (gx - tx) * 0.12; ty += (gy - ty) * 0.12; layer.style.transform = "translate3d(" + (-tx * 22) + "%," + (-ty * 14) + "%,0) scale(1.7)"; raf = requestAnimationFrame(frameF); }
-    raf = requestAnimationFrame(frameF);
-    function ori(e) {
-      if (e.gamma == null) return;
-      if (!base) base = { a: e.alpha || 0, b: e.beta };
-      var da = ((e.alpha || 0) - base.a + 540) % 360 - 180;
-      gx = Math.max(-1, Math.min(1, -da / 35)); gy = Math.max(-1, Math.min(1, (e.beta - base.b) / 30));
+    function speel() { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+    speel();
+    var drag = null, doel = null;
+    function spoel(t) {                                      // één sprong tegelijk, anders hapert de iPad
+      if (!v.duration) return;
+      doel = Math.max(0, Math.min(v.duration - 0.05, t));
+      if (!v.seeking) { v.currentTime = doel; doel = null; }
     }
-    askMotion().then(function (ok) { if (ok) window.addEventListener("deviceorientation", ori); });
-    var drag = null;
-    ov.addEventListener("pointerdown", function (e) { if (e.target.closest("button")) return; drag = { x: e.clientX, y: e.clientY, gx: gx, gy: gy }; });
-    ov.addEventListener("pointermove", function (e) { if (!drag) return; gx = Math.max(-1, Math.min(1, drag.gx - (e.clientX - drag.x) / 250)); gy = Math.max(-1, Math.min(1, drag.gy - (e.clientY - drag.y) / 250)); });
-    window.addEventListener("pointerup", up);
-    function up() { drag = null; }
-    function key(e) { if (e.key === "Escape") close(); }
+    v.addEventListener("seeked", function () { if (doel != null) { var t = doel; doel = null; v.currentTime = t; } });
+    ov.addEventListener("pointerdown", function (e) { if (e.target.closest("button")) return; drag = { x: e.clientX, t: v.currentTime }; v.pause(); });
+    ov.addEventListener("pointermove", function (e) { if (drag) spoel(drag.t - (e.clientX - drag.x) / 60); });
+    window.addEventListener("pointerup", up); window.addEventListener("pointercancel", up);
+    function up() { if (drag) { drag = null; speel(); } }
+    function key(e) {
+      if (e.key === "Escape") close();
+      else if (e.key === "ArrowRight") spoel(v.currentTime + 1);
+      else if (e.key === "ArrowLeft") spoel(v.currentTime - 1);
+      else if (e.key === "Tab") { e.preventDefault(); ov.querySelector(".vr-hud button").focus(); }
+    }
     document.addEventListener("keydown", key);
-    setTimeout(function () { hint.classList.add("gone"); }, 4000);
+    var hintT = setTimeout(function () { hint.classList.add("gone"); }, 4000);
     sfx("whoosh");
+    var prevFocus = document.activeElement;
     function close() {
-      cancelAnimationFrame(raf); window.removeEventListener("deviceorientation", ori); window.removeEventListener("pointerup", up); document.removeEventListener("keydown", key);
+      clearTimeout(hintT); window.removeEventListener("pointerup", up); window.removeEventListener("pointercancel", up); document.removeEventListener("keydown", key);
       try { v.pause(); v.removeAttribute("src"); v.load(); } catch (e) {} ov.remove();
+      if (prevFocus && prevFocus.isConnected) prevFocus.focus();
     }
     onLeave(close);
     ov.querySelector(".vr-hud button").focus();
@@ -825,6 +854,7 @@
     function key(e) { if (e.key === "Escape") close(); }
     document.addEventListener("keydown", key);
     add(box, build(close, box));
+    var kop = box.querySelector("h1, h2"); if (kop) box.setAttribute("aria-label", kop.textContent);
     document.body.appendChild(ov);
     requestAnimationFrame(function () { ov.classList.add("in"); });
     var f = box.querySelector("button, input, [tabindex]"); if (f) f.focus();
@@ -839,6 +869,7 @@
       var finished = false, alreadyDone = !!state.opd[key];
       var reward = el("div", { class: "g-reward", "aria-live": "polite" });
       var api = {
+        dier: (state.agent && state.agent.icoon) || "🦊",
         el: el, shuffle: shuffle, sfx: sfx, burst: burst, reduced: reduced, speak: speak, motion: motion,
         done: function (n) {
           if (finished) return; finished = true; if (skip) skip.remove();
@@ -1289,6 +1320,33 @@
     });
     host.appendChild(box); host.appendChild(msg);
   } });
+  /* beeldquiz: een paar vragen na elkaar, met foto's of tekst als antwoord.
+     o.rondes: [{ v, beelden: [[src, alt], ...] of opties: [...], goed, uitleg }] */
+  Quest.game("beeldquiz", { titel: "Fotoquiz", icoon: "🖼️", render: function (host, o, api) {
+    var rs = o.rondes || [], n = 0, wrong = 0, wait = 0;
+    var head = el("div", { class: "bq-head" }), box = el("div"), msg = el("p", { class: "g-msg", "aria-live": "polite" }), next = el("div", { class: "g-row center" });
+    [head, box, msg, next].forEach(function (x) { host.appendChild(x); });
+    function paint(focus) {
+      var r = rs[n], foto = !!r.beelden;
+      head.textContent = ""; box.textContent = ""; msg.textContent = ""; next.textContent = "";
+      var h = el("h3", { class: "bq-v", tabindex: "-1", text: r.v });
+      head.appendChild(el("p", { class: "bq-n", text: "Vraag " + (n + 1) + " van " + rs.length })); head.appendChild(h);
+      box.className = foto ? "bq-grid" : "mc-opts";
+      shuffle((r.beelden || r.opties).map(function (x, i) { return i; })).forEach(function (k, m) {
+        box.appendChild(el("button", { type: "button", class: foto ? "bq-foto" : "mc-opt", style: { "--d": m * 0.06 + "s" }, onclick: function (e) {
+          var b = e.currentTarget; if (b.disabled) return;
+          if (k !== r.goed) { wrong++; b.classList.add("bad"); b.disabled = true; api.sfx("bad"); msg.textContent = "Nog niet goed. Probeer het nog eens!"; return; }
+          b.classList.add("good"); api.sfx("good"); api.burst(b, 20); msg.textContent = r.uitleg || "Goed!";
+          Array.prototype.forEach.call(box.children, function (c) { c.disabled = true; });
+          if (n < rs.length - 1) { var nb = btn(["Volgende vraag", icon("next")], "glow", function () { n++; paint(true); }); next.appendChild(nb); nb.focus(); }
+          else wait = setTimeout(function () { api.done(3 - Math.min(2, wrong)); }, 900);
+        } }, foto ? el("img", { src: r.beelden[k][0], alt: r.beelden[k][1], width: "560", height: "420" }) : [el("span", { class: "mc-l", "aria-hidden": "true", text: "ABCD"[m] }), el("span", { text: r.opties[k] })]));
+      });
+      if (focus) h.focus();
+    }
+    if (rs.length) paint(false);
+    return function () { clearTimeout(wait); };
+  } });
   Quest.game("zoek", { titel: "Zoekopdracht", icoon: "🔍", render: function (host, o, api) {
     var b = btn("Gevonden!", "big glow", function () { b.disabled = true; api.sfx("good"); api.burst(b); api.done(3); });
     host.appendChild(el("div", { class: "zoek" }, el("div", { class: "radar", "aria-hidden": "true" }, el("i"), el("i"), el("i")), b));
@@ -1371,6 +1429,60 @@
           if (wrong >= 4) { msg.textContent += " Tip: de code is " + rs.map(function (r) { return r.a; }).join("") + "."; }
         }
       }))));
+  } });
+  /* kluisjacht: de antwoorden hangen als kaart op de echte kluisjes. o.kaarten: [[item-id, vraag, cijfer, zin op de kaart]].
+     Elk kind krijgt een eigen rijtje. Rijtje en eindtijd blijven bewaard tot het slot open is, ook als het scherm dicht gaat. */
+  Quest.game("kluisjacht", { titel: "Kraak het kluisje", icoon: "🔐", render: function (host, o, api) {
+    var S = o.kaarten || [], key = "jacht:kluisjes", tkey = "jacht:eind", TIJD = o.tijd || 180, tik = 0, wrong = 0, open = false, rij = state.ans[key];
+    if (!Array.isArray(rij) || rij.length !== o.aantal || rij.some(function (i) { return !S[i]; })) {
+      rij = shuffle(S.map(function (x, i) { return i; })).slice(0, o.aantal); state.ans[key] = rij; save();
+    }
+    var vals = rij.map(function () { return 0; });
+    var slot = el("span", { class: "kl-num", text: vals.join(" ") });
+    var door = el("div", { class: "kl-locker kj-kluis", "aria-hidden": "true" }, el("div", { class: "kl-door" }, el("i", { class: "kl-vent" }), el("i", { class: "kl-vent" }), slot), el("div", { class: "kl-inside", text: "🔑" }));
+    var list = el("ol", { class: "kj-lijst" });
+    rij.forEach(function (i, k) {
+      var x = S[i], n = el("span", { class: "kl-n", "aria-live": "polite", text: "0" });
+      function draai(d) { if (open) return; vals[k] = (vals[k] + d + 10) % 10; n.textContent = vals[k]; slot.textContent = vals.join(" "); api.sfx("tick"); }
+      list.appendChild(el("li", { class: "kj-vak" },
+        el("img", { src: D.itemBeelden + x[0] + ".webp", alt: "", width: "256", height: "256" }), el("strong", { text: x[1] }),
+        el("div", { class: "kj-draai" }, btn("−", "ghost round small", function () { draai(-1); }, "Cijfer " + (k + 1) + " omlaag"), n,
+          btn("+", "ghost round small", function () { draai(1); }, "Cijfer " + (k + 1) + " omhoog"))));
+    });
+    var msg = el("p", { class: "g-msg", "aria-live": "polite" });
+    var klok = el("span", { class: "kj-klok", role: "timer", "aria-label": "Tijd over" });
+    var start = btn("Start de tijd", "big glow", function () { state.ans[tkey] = Date.now() + TIJD * 1000; save(); msg.textContent = ""; api.sfx("whoosh"); loop(); });
+    function mmss(t) { return Math.floor(t / 60) + ":" + ("0" + t % 60).slice(-2); }
+    function toon(bezig) { list.hidden = ai.hidden = knop.hidden = !bezig; start.hidden = bezig; }
+    function loop() {
+      clearInterval(tik); toon(true); stap(); tik = setInterval(stap, 250);
+      function stap() {
+        var t = Math.max(0, Math.ceil((state.ans[tkey] - Date.now()) / 1000));
+        if (klok.textContent !== mmss(t)) { klok.textContent = mmss(t); if (t && t <= 10) api.sfx("tick"); }
+        klok.classList.toggle("bijna", t <= 30);
+        if (!t) {
+          clearInterval(tik); wrong++; delete state.ans[tkey]; save(); api.sfx("bad"); toon(false);
+          start.textContent = "Nieuwe poging"; msg.textContent = "De tijd is om! Probeer het nog een keer. Je krijgt dezelfde vragen.";
+        }
+      }
+    }
+    var ai = el("p", { class: "fine kj-ai", text: "Plaatjes: AI-illustratie" });
+    var knop = btn("Open het kluisje", "big glow", function () {
+      if (open) return;
+      var good = rij.filter(function (i, k) { return vals[k] === S[i][2]; }).length;
+      if (good === rij.length) {
+        open = true; clearInterval(tik); delete state.ans[tkey]; knop.disabled = true; door.classList.add("open"); api.sfx("unlock"); api.burst(door, 40);
+        try { door.scrollIntoView({ block: "nearest" }); } catch (e) {}
+        msg.textContent = "Klik! Het kluisje is open. Er ligt een sleutel in."; delete state.ans[key]; save(); api.done(3 - Math.min(2, wrong)); return;
+      }
+      wrong++; api.sfx("bad"); door.classList.remove("shake"); void door.offsetWidth; door.classList.add("shake");
+      msg.textContent = good + " van de " + rij.length + " cijfers " + (good === 1 ? "klopt" : "kloppen") + ". Kijk nog eens op de kluisjes.";
+      if (wrong >= 4) msg.textContent = "Tip: de code is " + rij.map(function (i) { return S[i][2]; }).join(" ") + ".";
+    });
+    [el("div", { class: "kj-top" }, door, klok), list, ai, msg, el("div", { class: "g-row center" }, start, knop)].forEach(function (x) { host.appendChild(x); });
+    klok.textContent = mmss(TIJD);
+    if (state.ans[tkey]) loop(); else toon(false);
+    return function () { clearInterval(tik); };
   } });
 
   /* ================= start ================= */

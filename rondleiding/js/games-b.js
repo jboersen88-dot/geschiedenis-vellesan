@@ -42,81 +42,92 @@
   /* =========================================================
      1. SCHERM
      ========================================================= */
+  /* Je zit in klas 1B, zoekt je lokaal op het roosterscherm en rent met je dier naar de goede deur voor de bel gaat.
+     Rondes en de slotvraag staan in o.rondes (data/stops.js): { v, rijen: [[uur, klas, vak, lokaal]], opties, goed, uitleg, tip }.
+     Een ronde met rijen heeft deuren en een tijdbalk (sec): te laat kost een ster, meer niet. */
   Quest.game("scherm", {
-    titel: "Lees het scherm", icoon: "📺",
+    titel: "Kom op tijd!", icoon: "📺",
     render: function (host, o, api) {
       setup(host, api, "scherm");
-      var T = tracker(), E = api.el, mistakes = 0, finished = false;
-      var DAGEN = ["zondag", "maandag", "dinsdag", "woensdag", "donderdag", "vrijdag", "zaterdag"];
-      var rows = [
-        ["1e uur", "Nederlands 1A", "Gaat door", "ok"],
-        ["2e uur", "Geschiedenis 1C", "Gaat door", "ok"],
-        ["3e uur", "Engels 2B", "VERVALT", "bad"],
-        ["4e uur", "Wiskunde 1D", "Verplaatst naar B22", "move"],
-        ["Pauze", "Aula", "Aula open", "info"],
-        ["5e uur", "Biologie 2A", "Lokaal B05", "ok"]
-      ];
-      var clock = E("span", { class: "scherm-clock", text: "00:00:00" });
-      var now = new Date();
-      var head = E("div", { class: "scherm-head" },
-        E("div", { class: "scherm-title" }, E("span", { class: "scherm-dot" }), E("span", { text: "ROOSTERWIJZIGINGEN" })),
-        E("div", { class: "scherm-time" }, E("span", { class: "scherm-day", text: DAGEN[now.getDay()] }), clock));
-      var thead = E("div", { class: "scherm-row scherm-th", "aria-hidden": "true" },
-        E("span", { text: "Uur" }), E("span", { text: "Les" }), E("span", { text: "Status" }));
-      var list = E("div", { class: "scherm-list", role: "table", "aria-label": "Rooster van vandaag" });
-      var rowEls = rows.map(function (r) {
-        var d = E("div", { class: "scherm-row is-" + r[3], role: "row" },
-          E("span", { class: "scherm-uur", text: r[0] }),
-          E("span", { class: "scherm-les", text: r[1] }),
-          E("span", { class: "scherm-st", text: r[2] }));
-        list.appendChild(d);
-        return d;
-      });
-      var tickTxt = "Welkom op het Vellesan College  •  Pauze: aula open  •  Vergeet je kluissleutel niet  •  Fijne dag!  •  ";
-      var tick = E("div", { class: "scherm-ticker", "aria-hidden": "true" },
-        E("div", { class: "scherm-tickin" }, E("span", { text: tickTxt }), E("span", { text: tickTxt })));
-      var screen = E("div", { class: "scherm-tv" }, head, thead, list, tick, E("div", { class: "scherm-shine", "aria-hidden": "true" }));
+      var T = tracker(), E = api.el;
+      var rs = o.rondes || [], n = -1, strafpunten = 0, klok = 0, bezig = false;
+      var list = E("div", { class: "scherm-list", role: "table", "aria-label": "Roosterscherm" });
+      var screen = E("div", { class: "scherm-tv" },
+        E("div", { class: "scherm-head" }, E("div", { class: "scherm-title" }, E("span", { class: "scherm-dot" }), E("span", { text: "Rooster van vandaag" }))), list);
       var stand = E("div", { class: "scherm-stand", "aria-hidden": "true" });
-      var q = E("p", { class: "scherm-q", text: "Welke les gaat niet door?" });
-      var msg = msgEl(api);
-      var opts = api.shuffle(["Engels 2B", "Wiskunde 1D", "Nederlands 1A", "Biologie 2A"]);
-      var grid = E("div", { class: "scherm-opts" });
-      opts.forEach(function (t) {
-        var b = E("button", { type: "button", class: "btn ghost scherm-opt", text: t });
-        b.onclick = function () {
-          if (finished) return;
-          if (t === "Engels 2B") {
-            finished = true;
-            b.classList.add("is-right");
-            rowEls[2].classList.add("is-found");
-            api.sfx("good"); api.burst(b);
-            say(msg, "Goed gezien! Engels 2B vervalt.", "good");
-            Array.prototype.forEach.call(grid.children, function (x) { x.disabled = true; });
-            T.timeout(function () { api.done(Math.max(1, 3 - mistakes)); }, 700);
-          } else {
-            mistakes++;
-            b.disabled = true; b.classList.add("is-wrong");
-            api.sfx("bad"); shake(b, api, T); shake(screen, api, T);
-            say(msg, mistakes === 1 ? "Nee. Zoek het rode woord VERVALT op het scherm." : "Bijna! Kijk goed naar de rode regel.", "bad");
-            rowEls[2].classList.add("is-hint");
-          }
-        };
-        grid.appendChild(b);
-      });
-      host.appendChild(screen); host.appendChild(stand); host.appendChild(q); host.appendChild(grid); host.appendChild(msg);
+      var stap = E("p", { class: "scherm-stap" });
+      var q = E("p", { class: "scherm-q", tabindex: "-1" });
+      var vul = E("i"), balk = E("div", { class: "scherm-tijd", "aria-hidden": "true" }, vul);
+      var tip = E("p", { class: "scherm-tip" });
+      var loper = E("div", { class: "scherm-loper", "aria-hidden": "true" }, E("span", { text: api.dier || "🦊" }));
+      var grid = E("div", { class: "scherm-opts" }), msg = msgEl(api), verder = E("div", { class: "g-row center" });
+      [stap, screen, stand, balk, q, tip, grid, loper, msg, verder].forEach(function (x) { host.appendChild(x); });
 
-      function tickClock() {
-        var d = new Date();
-        clock.textContent = pad(d.getHours()) + ":" + pad(d.getMinutes()) + ":" + pad(d.getSeconds());
+      function rijen(r) {
+        list.textContent = "";
+        r.forEach(function (x) {
+          list.appendChild(E("div", { class: "scherm-row", role: "row" },
+            E("span", { class: "scherm-uur", role: "cell", text: x[0] }),
+            E("span", { class: "scherm-les", role: "cell" }, E("b", { text: x[1] }), " " + x[2]),
+            E("span", { class: "scherm-st", role: "cell", text: x[3] })));
+        });
       }
-      tickClock(); T.interval(tickClock, 1000);
-      var hot = 0;
-      function rotate() {
-        rowEls.forEach(function (r, i) { r.classList.toggle("is-hot", i === hot); });
-        hot = (hot + 1) % rowEls.length;
+      function stop() { if (klok) { clearInterval(klok); klok = 0; } }
+      /* het dier rent naar een deur; daarna pas klopt of klopt het niet */
+      function ren(b, klaar) {
+        if (!b) { loper.style.transform = "translateX(" + grid.clientWidth / 2 + "px)"; return; }
+        api.sfx("whoosh");
+        loper.style.transform = "translateX(" + (b.offsetLeft - grid.offsetLeft + b.offsetWidth / 2) + "px)";
+        T.timeout(klaar, api.reduced ? 0 : 480);
       }
-      rotate(); if (!api.reduced) T.interval(rotate, 1500);
-      return function () { T.clear(); };
+      function start(SEC) {
+        var tot = Date.now() + SEC * 1000;
+        klok = setInterval(function () {
+          var over = Math.max(0, (tot - Date.now()) / 1000 / SEC);
+          vul.style.transform = "scaleX(" + over + ")";
+          if (!over) { stop(); strafpunten++; api.sfx("bad"); say(msg, "De bel is gegaan! Zoek rustig verder.", "bad"); }
+        }, api.reduced ? 1000 : 100);
+      }
+      function ronde(focus) {
+        var r = rs[n]; bezig = true;
+        stap.textContent = "Vraag " + (n + 1) + " van " + rs.length;
+        screen.hidden = stand.hidden = balk.hidden = loper.hidden = !r.rijen;
+        grid.className = r.rijen ? "scherm-gang" : "scherm-opts";
+        if (r.rijen) rijen(r.rijen);
+        q.textContent = r.v; tip.textContent = r.tip || ""; say(msg, ""); verder.textContent = ""; grid.textContent = "";
+        vul.style.transform = "scaleX(1)";
+        api.shuffle(r.opties.map(function (t, i) { return i; })).forEach(function (k) {
+          var b = E("button", { type: "button", class: r.rijen ? "scherm-deur" : "btn ghost scherm-opt" }, E("span", { text: r.opties[k] }));
+          b.onclick = function () {
+            if (!bezig) return;
+            if (!r.rijen) { kies(); return; }
+            bezig = false; ren(b, function () { bezig = true; kies(); });
+          };
+          function kies() {
+            if (k !== r.goed) {
+              strafpunten++; b.disabled = true; b.classList.add("is-wrong");
+              api.sfx("bad"); shake(b, api, T); say(msg, r.fout || "Nee. Kijk nog eens goed.", "bad"); return;
+            }
+            bezig = false; stop();
+            b.classList.add("is-right"); api.sfx("good"); api.burst(b); say(msg, r.uitleg, "good");
+            Array.prototype.forEach.call(grid.children, function (x) { x.disabled = true; });
+            if (n < rs.length - 1) {
+              var nb = E("button", { type: "button", class: "btn glow", text: "Volgende", onclick: function () { n++; ronde(true); } });
+              verder.appendChild(nb); nb.focus();
+            } else T.timeout(function () { api.done(Math.max(1, 3 - strafpunten)); }, 900);
+          }
+          grid.appendChild(b);
+        });
+        if (r.rijen) { ren(null); start(r.sec || 20); }
+        if (focus) q.focus();
+      }
+      // eerst rustig lezen, dan pas de tijd
+      if (rs.length) {
+        rijen(rs[0].rijen || []); balk.hidden = loper.hidden = true;
+        q.textContent = o.start || "Klaar?";
+        verder.appendChild(E("button", { type: "button", class: "btn glow big", text: "Start", onclick: function () { n = 0; ronde(true); } }));
+      }
+      return function () { stop(); T.clear(); };
     }
   });
 

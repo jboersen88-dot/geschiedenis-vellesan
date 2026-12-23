@@ -21,25 +21,30 @@
 .scherm-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-bottom: 8px; border-bottom: 1px solid rgba(120,160,255,.25); }
 .scherm-title { display: flex; align-items: center; gap: 8px; font-weight: 800; letter-spacing: .08em; font-size: 14px; color: #8fb4ff; }
 .scherm-dot { width: 10px; height: 10px; border-radius: 50%; background: #3ecf8e; box-shadow: 0 0 8px #3ecf8e; }
-.scherm-time { display: flex; align-items: baseline; gap: 10px; font-family: ui-monospace, Menlo, monospace; }
-.scherm-day { font-size: 14px; color: #8fb4ff; text-transform: capitalize; }
-.scherm-clock { font-size: 22px; font-weight: 700; color: #ffd36b; text-shadow: 0 0 10px rgba(255,200,80,.5); }
 .scherm-row { display: grid; grid-template-columns: 62px 1fr auto; gap: 8px; align-items: center; padding: 9px 8px; font-family: ui-monospace, Menlo, monospace; font-size: 16px; border-bottom: 1px solid rgba(120,160,255,.12); transition: background .5s, opacity .5s; opacity: .72; }
-.scherm-th { font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: #6f86b8; opacity: 1; padding: 6px 8px; }
 .scherm-uur { color: #ffd36b; font-weight: 700; }
 .scherm-les { color: #e8eeff; }
 .scherm-st { font-size: 14px; font-weight: 700; padding: 3px 8px; border-radius: 6px; text-align: right; color: #7be0ab; }
-.scherm-row.is-hot { opacity: 1; background: rgba(80,130,255,.14); }
-.scherm-row.is-bad .scherm-st { color: #ff7b7b; background: rgba(255,80,80,.14); }
-.scherm-row.is-move .scherm-st { color: #ffd36b; background: rgba(255,200,80,.12); }
-.scherm-row.is-info .scherm-st { color: #8fb4ff; }
-.scherm-row.is-hint { background: rgba(255,80,80,.18); opacity: 1; }
-.scherm-row.is-found { background: rgba(62,207,142,.22); opacity: 1; }
-.scherm-ticker { overflow: hidden; margin: 8px -12px 0; padding: 8px 0; background: #11204a; border-top: 1px solid rgba(120,160,255,.3); font-size: 15px; white-space: nowrap; color: #cfe0ff; }
-.scherm-tickin { display: inline-block; white-space: nowrap; animation: schermTick 26s linear infinite; will-change: transform; }
-.scherm-tickin span { padding-right: 0; }
-@keyframes schermTick { from { transform: translate3d(0,0,0); } to { transform: translate3d(-50%,0,0); } }
-.scherm-shine { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(115deg, rgba(255,255,255,.07), transparent 35%); }
+.scherm-row b { color: #fff; }
+/* gang met oranje deuren, zoals in het oude gebouw */
+.scherm-gang { position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; padding: 12px 10px 0; border-radius: 14px 14px 0 0; background: linear-gradient(#efece4 0 62%, #5b5a63 62%); }
+.scherm-deur { position: relative; height: 112px; padding: 0; border: 4px solid #2b2b33; border-bottom: 0; border-radius: 4px 4px 0 0; background: #14110f; cursor: pointer; perspective: 420px; }
+.scherm-deur::before { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, #d4561a, #c04a12); transform-origin: 0 50%; transition: transform .35s ease-out; }
+.scherm-deur span { position: absolute; left: 4px; right: 4px; top: 10px; padding: 4px 0; border-radius: 4px; background: #fff; color: #14110f; font: 800 17px/1.2 Inter, system-ui, sans-serif; text-align: center; }
+.scherm-deur.is-right { background: #ffe9a8; }
+.scherm-deur.is-right::before { transform: rotateY(-72deg); }
+.scherm-deur.is-wrong { opacity: .45; }
+.scherm-deur:disabled { cursor: default; }
+.scherm-loper { height: 52px; border-radius: 0 0 14px 14px; background: none; position: relative; width: 0; transition: transform .45s cubic-bezier(.3,.1,.3,1); }
+.scherm-loper span { position: absolute; left: -22px; top: 2px; width: 44px; text-align: center; font-size: 38px; line-height: 48px; }
+.gb-red .scherm-loper, .gb-red .scherm-deur::before { transition: none; }
+.scherm-stap { margin: 0 0 8px; min-height: 1.4em; font-size: 15px; font-weight: 600; color: var(--muted); }
+.scherm-tijd { height: 8px; margin: 6px 0 0; border-radius: 8px; overflow: hidden; background: rgba(255,255,255,.16); }
+.scherm-tijd i { display: block; height: 100%; border-radius: 8px; background: var(--accent2); transform-origin: 0 50%; }
+.scherm-tip { margin: 0 0 12px; text-align: center; font-size: 17px; color: var(--muted); }
+.scherm-tip:empty { display: none; }
+.scherm-q { outline: none; }
+.scherm [hidden] { display: none; }
 .scherm-stand { width: 90px; height: 14px; margin: 0 auto 4px; background: linear-gradient(#232b44, #0d1220); border-radius: 0 0 14px 14px; }
 .scherm-q { text-align: center; font-weight: 800; font-size: 20px; margin: 10px 0; }
 .scherm-opts { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
@@ -219,7 +224,6 @@ button.stroom-cell:active { background: rgba(255,255,255,.12); }
 .woord-hint { display: block; margin: 0 auto; }
 @media (max-width: 380px) { .woord-slot { width: 38px; height: 50px; font-size: 24px; } .woord-tile { width: 46px; height: 56px; } }
 
-@media (max-width: 440px) { .scherm-day { display: none; } .scherm-title { font-size: 12px; letter-spacing: .04em; } .scherm-clock { font-size: 18px; } }
 
 .vang-leaf.is-gold .vang-leaf-in{filter:drop-shadow(0 0 10px #fde047) drop-shadow(0 0 4px #f39200) saturate(1.4)}
 .vang-pop{position:absolute;left:0;top:0;z-index:3;font-weight:800;font-size:1.3rem;color:#fff;pointer-events:none;text-shadow:0 2px 6px rgba(0,0,0,.5);animation:vangPop .7s var(--ease,ease-out) forwards}
