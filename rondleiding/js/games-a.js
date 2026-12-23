@@ -33,6 +33,8 @@
     var msg = msgEl(api, "");
     var dots = api.el("div", { "class": "ga-dots", "aria-hidden": "true" });
     var dotEls = cfg.lengths.map(function () { var d = api.el("span", { "class": "ga-dot" }); dots.appendChild(d); return d; });
+    var finaleDot = api.el("span", { "class": "ga-dot is-ster" }), stopFinale = null;
+    if (cfg.finale) dots.appendChild(finaleDot);
     var again = api.el("button", { type: "button", "class": "btn ghost ga-again", text: "Speel nog eens af" });
     var btns = cfg.keys.map(function (k, i) {
       var b = cfg.make(k, i);
@@ -75,9 +77,9 @@
       setMode("play"); clearHints(); pos = 0;
       msg.textContent = "Luister goed...";
       wrap.classList.add("is-listening");
-      var step = 640;
+      var step = (cfg.steps && cfg.steps[round]) || 640;
       seq.forEach(function (n, i) {
-        T.set(function () { light(n, 420); api.sfx("note:" + cfg.notes[n]); }, 700 + i * step);
+        T.set(function () { light(n, Math.min(420, step - 120)); api.sfx("note:" + cfg.notes[n]); }, 700 + i * step);
       });
       T.set(function () {
         wrap.classList.remove("is-listening");
@@ -103,8 +105,11 @@
           setMode("wait");
           round++;
           dotEls[round - 1].className = "ga-dot is-done";
-          if (round >= cfg.lengths.length) { win(); return; }
-          msg.textContent = "Goed zo! Nog eentje, iets langer.";
+          if (round >= cfg.lengths.length) {
+            if (cfg.finale) startFinale(); else win();
+            return;
+          }
+          msg.textContent = round === cfg.lengths.length - 1 ? "Goed zo! De laatste is het lastigst." : "Goed zo! De volgende is iets langer.";
           T.set(function () { api.sfx("good"); }, 250);
           T.set(startRound, 1400);
         } else showHint();
@@ -118,19 +123,89 @@
         T.set(playSeq, 1500);
       }
     }
+    function startFinale() {
+      finaleDot.className = "ga-dot is-ster is-now";
+      again.hidden = true;
+      T.set(function () { api.sfx("good"); }, 250);
+      stopFinale = cfg.finale({
+        wrap: wrap, board: board, btns: btns, msg: msg, T: T, light: light,
+        klaar: function (extra) { mistakes += extra; finaleDot.className = "ga-dot is-ster is-done"; win(); }
+      });
+    }
     function win() {
       if (finished) return;
       finished = true; setMode("done");
-      msg.textContent = "Gelukt! Wat een goed geheugen!";
+      msg.textContent = cfg.slot || "Gelukt! Wat een goed geheugen!";
       api.sfx("win"); api.burst(board);
-      T.set(function () { api.done(starsFor(mistakes, 0, 2)); }, 500);
+      T.set(function () { api.done(starsFor(mistakes, cfg.finale ? 2 : 0, cfg.finale ? 6 : 2)); }, 500);
     }
     again.addEventListener("click", function () { if (mode === "input") { T.clear(); playSeq(); } });
     T.set(startRound, 400);
-    return function () { T.kill(); };
+    return function () { T.kill(); if (stopFinale) stopFinale(); };
   }
 
-  /* ---------- piano ---------- */
+  /* ---------- piano ----------
+     Drie rondes naspelen (3, 4 en 5 tonen, steeds sneller) en dan het concert:
+     de noten van Vader Jacob vallen naar de toetsen, tik op het goede moment. */
+  var VADER_JACOB = [[0, 0], [1, 1], [2, 2], [0, 3], [0, 4], [1, 5], [2, 6], [0, 7], [2, 8], [3, 9], [4, 10], [2, 12], [3, 13], [4, 14]]; // [toets, tel]
+  function concert(api, f) {
+    var lane = api.el("div", { "class": "piano-lane", "aria-hidden": "true" });
+    var btns = f.btns, raf = 0, poging = 0, stil = api.reduced, noten = [], klaar = false, t0 = 0, tel = 0, pos = 0;
+    var start = api.el("button", { type: "button", "class": "btn piano-start", text: "Start het concert" });
+    f.board.insertBefore(lane, f.board.querySelector(".piano-keys"));
+    f.board.classList.add("is-concert");
+    var rij = api.el("div", { "class": "g-row ga-actions" }, start);
+    f.wrap.appendChild(rij);
+    f.msg.textContent = stil ? "Nu het concert: Vader Jacob. Tik steeds de toets met de stip."
+      : "Nu het concert: Vader Jacob! Tik een toets als de noot de streep raakt.";
+    start.addEventListener("click", function () { rij.hidden = true; begin(); });
+    btns.forEach(function (b, i) { b.addEventListener("click", function () { tik(i); }); });
+    function hint() { btns.forEach(function (b, i) { b.classList.toggle("is-hint", stil && !klaar && pos < VADER_JACOB.length && VADER_JACOB[pos][0] === i); }); }
+    function begin() {
+      poging++; klaar = false; pos = 0; lane.textContent = "";
+      if (stil) { hint(); return; }
+      tel = poging > 1 ? 780 : 620; // tweede keer rustiger
+      noten = VADER_JACOB.map(function (n) {
+        var e = api.el("span", { "class": "piano-noot", text: String(n[0] + 1) });
+        e.style.left = (n[0] + 0.5) * 100 / btns.length + "%";
+        lane.appendChild(e);
+        return { k: n[0], t: 2200 + n[1] * tel, e: e, s: 0 };
+      });
+      t0 = performance.now();
+      raf = requestAnimationFrame(loop);
+    }
+    function loop(nu) {
+      if (f.T.dead) return;
+      var t = nu - t0, h = lane.clientHeight - 18, over = 0;
+      noten.forEach(function (n) {
+        if (n.s) return;
+        if (t > n.t + 330) { n.s = -1; n.e.classList.add("is-mis"); return; }
+        over++;
+        n.e.style.transform = "translate(-50%,-50%) translateY(" + (h * (1 - (n.t - t) / 2000)).toFixed(1) + "px)";
+      });
+      if (over) raf = requestAnimationFrame(loop); else f.T.set(einde, 500);
+    }
+    function tik(i) {
+      if (klaar || !poging) return;
+      f.light(i, 240);
+      api.sfx("note:" + [0, 2, 4, 5, 7, 9, 11][i]);
+      if (stil) {
+        if (VADER_JACOB[pos][0] === i) { pos++; hint(); if (pos >= VADER_JACOB.length) { klaar = true; f.T.set(function () { f.klaar(0); }, 500); } }
+        return;
+      }
+      var t = performance.now() - t0, beste = null;
+      noten.forEach(function (n) { if (!n.s && n.k === i && Math.abs(n.t - t) < 330 && (!beste || n.t < beste.t)) beste = n; });
+      if (beste) { beste.s = 1; beste.e.classList.add("is-raak"); }
+    }
+    function einde() {
+      var raak = noten.filter(function (n) { return n.s === 1; }).length;
+      klaar = true;
+      if (raak >= 8 || poging > 2) { f.klaar(Math.min(4, Math.floor((noten.length - raak) / 2))); return; }
+      f.msg.textContent = "Je had " + raak + " van de " + noten.length + " noten. Probeer het nog eens, nu iets langzamer.";
+      start.textContent = "Nog een keer"; rij.hidden = false; start.focus();
+    }
+    return function () { cancelAnimationFrame(raf); };
+  }
   Quest.game("piano", {
     titel: "Speel de melodie",
     icoon: "🎹",
@@ -138,7 +213,8 @@
       var notes = [0, 2, 4, 5, 7, 9, 11];
       var keys = notes.map(function (n, i) { return { n: n, i: i }; });
       return memory(host, api, {
-        cls: "piano", keys: keys, notes: notes, lengths: [3, 4],
+        cls: "piano", keys: keys, notes: notes, lengths: [3, 4, 5], steps: [640, 560, 470],
+        finale: function (f) { return concert(api, f); }, slot: "Bravo! De hele aula klapt voor jou.",
         make: function (k, i) {
           return api.el("button", { type: "button", "class": "piano-key", "aria-label": "Toets " + (i + 1) },
             api.el("span", { "class": "piano-glow" }), api.el("span", { "class": "piano-nr", text: String(i + 1) }));
@@ -181,96 +257,125 @@
     }
   });
 
-  /* ---------- schuifpuzzel ---------- */
+  /* ---------- schuifpuzzel ----------
+     Eerst de hele foto, dan pas door elkaar. Het schudden gebeurt met gewone zetten,
+     dus de puzzel is altijd op te lossen. "pad" onthoudt de zetten terug naar de oplossing;
+     de knop Help doet daar steeds de volgende van. */
   Quest.game("schuif", {
     titel: "Schuifpuzzel",
     icoon: "🧩",
     render: function (host, o, api) {
-      var N = 3, T = timers();
-      var wrap = wrapEl(api, "schuif-wrap");
+      var N = o.kolommen || 3, R = o.rijen || 4, LAST = N * R - 1, T = timers(); // N breed, R hoog
+      var wrap = wrapEl(api, "schuif-wrap is-kijken");
       var board = api.el("div", { "class": "schuif-board", role: "group", "aria-label": "Schuifpuzzel" });
-      var msg = msgEl(api, "Tik op een stukje naast het lege vak.");
+      var msg = msgEl(api, "Kijk goed naar de foto. Straks maak je hem na.");
       var counter = api.el("div", { "class": "schuif-count", "aria-hidden": "true", text: "Zetten: 0" });
+      var startBtn = api.el("button", { type: "button", "class": "btn", text: "Schud!" });
+      var helpBtn = api.el("button", { type: "button", "class": "btn ghost", text: "Help", hidden: "hidden" });
       var solveBtn = api.el("button", { type: "button", "class": "btn ghost schuif-solve", text: "Los op", hidden: "hidden" });
-      var grid = [], tiles = [], gapSlot = N * N - 1, moves = 0, solved = false;
       var url = o.beeld ? "url(\"" + o.beeld + "\")" : "none";
+      var voorbeeld = api.el("div", { "class": "schuif-voorbeeld", hidden: "hidden" }, api.el("span", { text: "Voorbeeld" }),
+        api.el("img", { src: o.beeld || "", alt: "Voorbeeld van de hele foto" }));
+      var grid = [], tiles = [], pad = [], gapSlot = LAST, moves = 0, hulp = 0, bezig = false;
       board.style.backgroundImage = url;
+      for (var s = 0; s <= LAST; s++) grid.push(s);
 
-      for (var s = 0; s < N * N; s++) grid.push(s);
-      // oplosbare shuffle: willekeurige zetten vanaf opgelost
-      var prevSlot = -1;
-      for (var m = 0; m < (o.zetten || 16) || isSolved(); m++) {
-        var from = gapSlot;
-        var nb = neighbours(gapSlot).filter(function (x) { return x !== prevSlot; });
-        swapWithGap(nb[rnd(nb.length)]);
-        prevSlot = from;
-      }
       function neighbours(slot) {
         var r = Math.floor(slot / N), c = slot % N, out = [];
         if (r > 0) out.push(slot - N);
-        if (r < N - 1) out.push(slot + N);
+        if (r < R - 1) out.push(slot + N);
         if (c > 0) out.push(slot - 1);
         if (c < N - 1) out.push(slot + 1);
         return out;
       }
-      function swapWithGap(slot) {
-        grid[gapSlot] = grid[slot]; grid[slot] = N * N - 1;
-        gapSlot = slot;
-      }
-      function isSolved() { for (var i = 0; i < grid.length; i++) if (grid[i] !== i) return false; return true; }
+      function isSolved() { return grid.every(function (x, i) { return x === i; }); }
       function place(el, slot) {
         el.style.transform = "translate(" + (slot % N) * 100 + "%," + Math.floor(slot / N) * 100 + "%)";
       }
-      for (var t = 0; t < N * N; t++) {
-        var hr = Math.floor(t / N), hc = t % N;
-        var tile = api.el("button", { type: "button", "class": "schuif-tile" + (t === N * N - 1 ? " is-gap" : ""), "aria-label": "Puzzelstuk " + (t + 1) });
+      function paint() {
+        grid.forEach(function (tt, slot) {
+          place(tiles[tt], slot);
+          tiles[tt].classList.toggle("is-goed", tt === slot);
+          tiles[tt].setAttribute("aria-label", "Puzzelstuk " + (tt + 1) + (tt === slot ? ", ligt goed" : ""));
+        });
+      }
+      // schuif het stukje op dit vak naar het lege vak
+      function move(slot) {
+        var tt = grid[slot], van = gapSlot;
+        grid[gapSlot] = tt; grid[slot] = LAST; gapSlot = slot;
+        if (pad[pad.length - 1] === slot) pad.pop(); else pad.push(van);
+      }
+      for (var t = 0; t <= LAST; t++) {
+        var tile = api.el("button", { type: "button", "class": "schuif-tile" + (t === LAST ? " is-gap" : "") });
+        tile.style.width = 100 / N + "%"; tile.style.height = 100 / R + "%";
         tile.style.backgroundImage = url;
-        tile.style.backgroundPosition = (hc * 50) + "% " + (hr * 50) + "%";
+        tile.style.backgroundSize = N * 100 + "% " + R * 100 + "%";
+        tile.style.backgroundPosition = (t % N) * 100 / (N - 1) + "% " + Math.floor(t / N) * 100 / (R - 1) + "%";
         tile.appendChild(api.el("span", { "class": "schuif-nr", "aria-hidden": "true", text: String(t + 1) }));
         tiles.push(tile);
         board.appendChild(tile);
         (function (tt, el) { el.addEventListener("click", function () { tap(tt); }); })(t, tile);
       }
-      tiles[N * N - 1].setAttribute("tabindex", "-1");
-      tiles[N * N - 1].setAttribute("aria-hidden", "true");
-      grid.forEach(function (tt, slot) { place(tiles[tt], slot); });
+      tiles[LAST].setAttribute("tabindex", "-1");
+      tiles[LAST].setAttribute("aria-hidden", "true");
+      paint();
 
-      function tap(tt) {
-        if (solved || tt === N * N - 1) return;
-        var slot = grid.indexOf(tt);
-        if (neighbours(slot).indexOf(gapSlot) < 0) { api.sfx("tick"); return; }
-        var to = gapSlot;
-        swapWithGap(slot);
-        place(tiles[tt], to);
-        place(tiles[N * N - 1], gapSlot);
+      function schud() {
+        startBtn.hidden = true;
+        voorbeeld.hidden = false;
+        wrap.classList.remove("is-kijken");
+        msg.textContent = "Daar gaan ze...";
+        var n = o.zetten || 14, vorig = -1;
+        (function stap() {
+          var nb = neighbours(gapSlot).filter(function (x) { return x !== vorig; });
+          vorig = gapSlot;
+          move(nb[rnd(nb.length)]);
+          paint(); api.sfx("tick");
+          if (--n > 0 || isSolved()) { T.set(stap, api.reduced ? 0 : 130); return; }
+          bezig = true; helpBtn.hidden = false;
+          msg.textContent = "Tik op een stukje naast het lege vak.";
+        })();
+      }
+      function zet(slot) {
+        move(slot); paint();
         moves++; counter.textContent = "Zetten: " + moves;
         api.sfx("tap");
-        if (moves >= 60) solveBtn.hidden = false;
-        if (isSolved()) finish(moves <= 30 ? 3 : moves <= 60 ? 2 : 1);
+        if (moves >= 40) solveBtn.hidden = false;
+        if (isSolved()) finish(hulp > 5 || moves > 80 ? (hulp > 12 ? 1 : 2) : 3);
+      }
+      function tap(tt) {
+        if (!bezig || tt === LAST) return;
+        var slot = grid.indexOf(tt);
+        if (neighbours(slot).indexOf(gapSlot) < 0) { api.sfx("tick"); return; }
+        zet(slot);
       }
       function finish(stars) {
-        solved = true; solveBtn.hidden = true;
+        bezig = false; solveBtn.hidden = true; helpBtn.hidden = true;
         wrap.classList.add("is-solved");
         msg.textContent = "Gelukt! De foto klopt weer.";
-        tiles[N * N - 1].classList.remove("is-gap");
+        tiles[LAST].classList.remove("is-gap");
         api.sfx("win"); api.burst(board);
         T.set(function () { api.done(stars); }, 500);
       }
+      startBtn.addEventListener("click", schud);
+      helpBtn.addEventListener("click", function () {
+        if (!bezig || !pad.length) return;
+        hulp++;
+        msg.textContent = "Deze zet klopt. Ga zo door!";
+        zet(pad[pad.length - 1]);
+      });
       solveBtn.addEventListener("click", function () {
-        if (solved) return;
-        tiles.forEach(function (el, i) {
-          el.style.transitionDelay = api.reduced ? "0s" : (i * 0.05) + "s";
-          place(el, i);
-        });
-        for (var i = 0; i < grid.length; i++) grid[i] = i;
-        gapSlot = N * N - 1;
+        if (!bezig) return;
+        bezig = false;
+        tiles.forEach(function (el, i) { el.style.transitionDelay = api.reduced ? "0s" : (i * 0.05) + "s"; });
+        for (var i = 0; i <= LAST; i++) grid[i] = i;
+        gapSlot = LAST; paint();
         T.set(function () { finish(1); }, api.reduced ? 50 : 900);
       });
 
-      wrap.appendChild(counter);
-      wrap.appendChild(board);
+      wrap.appendChild(api.el("div", { "class": "schuif-tafel" }, board,
+        api.el("div", { "class": "schuif-zij" }, startBtn, counter, voorbeeld, helpBtn, solveBtn)));
       wrap.appendChild(msg);
-      wrap.appendChild(api.el("div", { "class": "g-row ga-actions" }, solveBtn));
       host.appendChild(wrap);
       return function () { T.kill(); };
     }
@@ -561,14 +666,18 @@
     render: function (host, o, api) {
       var T = timers(), ids = 0;
       var wrap = wrapEl(api, "lab-wrap");
-      var msg = msgEl(api, "Kies een stof en doe hem in de kolf.");
+      var msg = msgEl(api, "Zoek de kaarten bij het lab. Doe de stoffen in de goede volgorde in de kolf.");
       var ING = [
-        { id: "soda", naam: "Soda", ico: "🧂", col: "#dbe7ff", rgb: [219, 231, 255] },
+        { id: "soda", naam: "Soda", ico: "🥄", col: "#dbe7ff", rgb: [219, 231, 255] },
         { id: "zuur", naam: "Citroenzuur", ico: "🍋", col: "#ffe14d", rgb: [255, 225, 77] },
         { id: "kleur", naam: "Kleurstof", ico: "🎨", col: "#ff4fa3", rgb: [255, 79, 163] },
-        { id: "geur", naam: "Geurtje", ico: "🌸", col: "#8f6bff", rgb: [143, 107, 255] }
+        { id: "geur", naam: "Geurtje", ico: "🌸", col: "#8f6bff", rgb: [143, 107, 255] },
+        { id: "water", naam: "Water", ico: "💧", col: "#4fb8ff", rgb: [79, 184, 255] },
+        { id: "zout", naam: "Zout", ico: "🧂", col: "#f4f4f4", rgb: [244, 244, 244] },
+        { id: "olie", naam: "Olie", ico: "🫒", col: "#b9a11a", rgb: [185, 161, 26] }
       ];
-      var STEP = 46, BASE = 254;
+      var RECEPT = o.recept, pogingen = 0, tips = 0;
+      var STEP = 37, BASE = 254;
       var flask = api.el("div", { "class": "lab-flask" });
       flask.innerHTML = '<svg viewBox="0 0 200 262" aria-hidden="true" focusable="false">' +
         '<defs><clipPath id="labclip' + (++ids) + Math.floor(Math.random() * 1e6) + '"><path d="' + FLASK + '"/></clipPath>' +
@@ -592,7 +701,33 @@
       var ingRow = api.el("div", { "class": "lab-ings", role: "group", "aria-label": "Stoffen" });
       var added = [], phase = "add", level = 0, fizz = 0, stopMotion = null, motionAsked = false, finished = false, lastShake = 0, nBub = 0;
 
-      ING.forEach(function (g) {
+      var vakjes = RECEPT.map(function (r, k) { return api.el("li", { text: String(k + 1) }); });
+      var rij = api.el("ol", { "class": "lab-rij", "aria-label": "Jouw volgorde" }, vakjes);
+      var leeg = api.el("button", { type: "button", "class": "btn ghost", text: "Leeg de kolf", onclick: function () { leegKolf(); msg.textContent = "De kolf is leeg. Begin opnieuw."; } });
+      var tip = api.el("button", { type: "button", "class": "btn ghost", text: "Geef een tip", hidden: "hidden", onclick: function () {
+        var waar = (o.kaarten || []).filter(function (k) { return k[2]; });
+        msg.textContent = "Kaart van " + waar[tips % waar.length][1] + ": " + waar[tips % waar.length][0]; tips++;
+      } });
+      var knoppen = api.el("div", { "class": "g-row center" }, leeg, tip);
+      leeg.disabled = true;
+      function leegKolf() {
+        T.kill(); T = timers();
+        [].slice.call(liquid.querySelectorAll(".lab-layer,.lab-mix")).forEach(function (n) { n.parentNode.removeChild(n); });
+        added = []; level = 0; fizz = 0; phase = "add"; leeg.disabled = true;
+        vakjes.forEach(function (v, k) { v.textContent = String(k + 1); v.className = ""; });
+        [].forEach.call(ingRow.children, function (b) { b.disabled = false; b.classList.remove("is-used"); });
+        ingRow.classList.remove("is-done"); knoppen.hidden = false; meterBox.hidden = true; shakeBtn.disabled = false;
+        meterFill.style.transform = "scaleX(0)"; wrap.classList.remove("is-shaking", "is-mis");
+      }
+      function mislukt(goed) {
+        phase = "mis"; pogingen++; shakeBtn.disabled = true; wrap.classList.add("is-mis");
+        mixRect.setAttribute("fill", "#6b7a3a"); mixRect.style.opacity = "0.95";
+        api.sfx("bad");
+        msg.textContent = "Pfff... een vieze prut! " + (goed === 0 ? "Geen enkele stof staat" : goed === 1 ? "1 stof staat" : goed + " stoffen staan") + " op de goede plek. Welke kaart klopte niet?";
+        T.set(function () { leegKolf(); if (pogingen >= 2) tip.hidden = false; }, api.reduced ? 4500 : 3600);
+      }
+
+      api.shuffle(ING).forEach(function (g) {
         var b = api.el("button", { type: "button", "class": "lab-ing" },
           api.el("span", { "class": "lab-ing-dot", style: "background:" + g.col }),
           api.el("span", { "class": "lab-ing-ico", "aria-hidden": "true", text: g.ico }),
@@ -621,9 +756,11 @@
         layer.style.transform = "translateY(" + from + "px)"; layer.style.opacity = "0";
         liquid.appendChild(layer);
         T.set(function () { layer.style.transform = "translateY(" + to + "px)"; layer.style.opacity = "0.92"; }, api.reduced ? 0 : 450);
-        level++; added.push(g);
+        vakjes[level].textContent = g.ico; vakjes[level].className = "vol"; vakjes[level].setAttribute("aria-label", g.naam);
+        level++; added.push(g); leeg.disabled = false;
         msg.textContent = g.naam + " zit in de kolf!";
-        if (added.length === ING.length) {
+        if (added.length === RECEPT.length) {
+          phase = "wacht";
           T.set(function () { startShake(); }, 900);
         }
       }
@@ -636,7 +773,7 @@
         mixRect.style.transform = "translateY(" + (BASE - level * STEP) + "px)"; mixRect.style.opacity = "0";
         liquid.appendChild(mixRect);
         T.set(function () { mixRect.style.opacity = "0.75"; }, 30);
-        ingRow.classList.add("is-done");
+        ingRow.classList.add("is-done"); knoppen.hidden = true;
         meterBox.hidden = false;
         wrap.classList.add("is-shaking");
         msg.textContent = "Schud je apparaat! Of tik snel op de knop.";
@@ -669,17 +806,19 @@
         flask.classList.remove("is-wobble"); void flask.offsetWidth; flask.classList.add("is-wobble");
         bubble(); bubble();
         api.sfx("pop");
-        if (fizz >= 100) win();
+        if (fizz < 100) return;
+        var goed = added.filter(function (g, k) { return g.id === RECEPT[k]; }).length;
+        if (goed === RECEPT.length) win(); else mislukt(goed);
       }
       function win() {
         if (finished) return;
         finished = true; phase = "done";
         wrap.classList.add("is-fizz");
         for (var i = 0; i < 10; i++) T.set(bubble, i * 60);
-        msg.textContent = "BOEM! Wat een grote bruisbal!";
+        msg.textContent = "BOEM! Alles in de goede volgorde. Wat een grote bruisbal!";
         shakeBtn.disabled = true;
         api.sfx("fizz"); api.burst(flask);
-        T.set(function () { api.burst(flask); api.done(3); }, 700);
+        T.set(function () { api.burst(flask); api.done(pogingen === 0 ? 3 : pogingen < 3 && !tips ? 2 : 1); }, 700);
       }
       shakeBtn.addEventListener("click", function () { shake(4.5); });
 
@@ -687,7 +826,7 @@
       for (var f = 0; f < 6; f++) { var fe = api.el("span", { "class": "lab-foam-b" }); fe.style.setProperty("--i", String(f)); foam.appendChild(fe); }
       flask.appendChild(foam);
 
-      wrap.appendChild(flask); wrap.appendChild(ingRow); wrap.appendChild(meterBox); wrap.appendChild(msg);
+      wrap.appendChild(flask); wrap.appendChild(rij); wrap.appendChild(ingRow); wrap.appendChild(meterBox); wrap.appendChild(msg); wrap.appendChild(knoppen);
       host.appendChild(wrap);
       return function () { T.kill(); if (typeof stopMotion === "function") try { stopMotion(); } catch (e) {} };
     }

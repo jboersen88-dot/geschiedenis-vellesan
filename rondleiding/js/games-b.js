@@ -472,144 +472,164 @@
   });
 
   /* =========================================================
-     5. STROOM
+     5. STROOM: draai de draden tot de stroom door alle apparaten rondgaat.
+     Drie levels, elke keer een nieuwe puzzel. De batterij loopt leeg.
      ========================================================= */
   Quest.game("stroom", {
-    titel: "Maak de stroomkring", icoon: "💡",
+    titel: "Stroomkring", icoon: "💡",
     render: function (host, o, api) {
       setup(host, api, "stroom");
-      var T = tracker(), E = api.el, finished = false, moves = 0;
-      var DR = [-1, 0, 1, 0], DC = [0, 1, 0, -1];
-      // kinds: E elbow (N+E), S straight (N+S), B battery, L lamp, X leeg
-      var layout = [
-        ["E", "B", "E"],
-        ["S", "X", "S"],
-        ["E", "L", "E"]
+      var E = api.el, DR = [-1, 0, 1, 0], DC = [0, 1, 0, -1];
+      var LEVELS = [
+        { r: 3, c: 3, lang: 8, delen: ["L"], sec: 60 },
+        { r: 4, c: 4, lang: 12, delen: ["L", "Z"], sec: 90 },
+        { r: 5, c: 4, lang: 16, delen: ["L", "Z", "V"], sec: 120 }
       ];
-      var target = { "0,0": 1, "0,2": 2, "2,2": 3, "2,0": 0, "1,2": 0, "1,0": 0 };
-      var fixed = { "1,0": true };
-      var rot = {}, cells = {};
-      // startstanden
-      var startRot = { "0,0": 2, "0,2": 0, "2,2": 1, "2,0": 3, "1,2": 1 };
-      Object.keys(startRot).forEach(function (k) { rot[k] = startRot[k]; });
-      rot["1,0"] = 0;
-      // kleine variatie per keer
-      if (Math.random() < 0.5) { rot["0,0"] = 3; rot["2,0"] = 1; }
-      var minMoves = 0;
-      Object.keys(target).forEach(function (k) {
-        if (fixed[k]) return;
-        var n = layout[k[0]][k[2]] === "S" ? 2 : 4;
-        minMoves += (((target[k] - rot[k]) % n) + n) % n;
-      });
+      var NAAM = { L: ["💡", "lampje", "Het lampje brandt"], Z: ["🔔", "bel", "De bel gaat"], V: ["🌀", "ventilator", "De ventilator draait"] };
+      var lv = 0, hulp = 0, leeg = 0, P = null, vol = 0, max = 0, klaar = false, weg = false, klok = 0, wacht = 0;
 
-      function conn(r, c) {
-        var kind = layout[r][c], k = r + "," + c, a = rot[k] || 0;
-        if (kind === "E") return [a % 4, (a + 1) % 4];
-        if (kind === "S") return a % 2 === 0 ? [0, 2] : [1, 3];
-        if (kind === "B" || kind === "L") return [1, 3];
-        return [];
-      }
-      function trace(sr, sc, d, out) {
-        var r = sr, c = sc, steps = 0;
-        while (steps++ < 20) {
-          r += DR[d]; c += DC[d];
-          if (r < 0 || r > 2 || c < 0 || c > 2) return false;
-          var cn = conn(r, c), enter = (d + 2) % 4;
-          if (cn.indexOf(enter) < 0) return false;
-          out.push(r + "," + c + "|" + steps);
-          if (layout[r][c] === "L") return true;
-          d = cn[0] === enter ? cn[1] : cn[0];
-        }
-        return false;
-      }
-      function evaluate() {
-        var a = [], b = [];
-        var ok1 = trace(0, 1, 1, a), ok2 = trace(0, 1, 3, b);
-        return { ok: ok1 && ok2, powered: a.concat(b) };
-      }
-
-      var grid = E("div", { class: "stroom-grid", role: "group", "aria-label": "Schakelbord" });
-      var msg = msgEl(api);
-      var counter = E("div", { class: "stroom-count", text: "Draaien: 0" });
-      var W = "stroke-linecap='round' stroke-linejoin='round' fill='none'";
-      function wirePaths(kind) {
-        if (kind === "E") return "M50 0V38Q50 50 62 50H100";
-        if (kind === "S") return "M50 0V100";
-        if (kind === "B") return "M0 50H40M56 50H100";
-        if (kind === "L") return "M0 50H28M72 50H100";
-        return "";
-      }
-      function svgFor(kind, k) {
-        var p = wirePaths(kind), extra = "";
-        if (kind === "B") extra = "<path class='stroom-plate' d='M40 28V72' stroke-width='5'/><path class='stroom-plate' d='M56 38V62' stroke-width='9'/><text x='28' y='24' class='stroom-sym'>+</text><text x='62' y='24' class='stroom-sym'>-</text>";
-        if (kind === "L") extra = "<circle class='stroom-glass' cx='50' cy='50' r='22'/><path class='stroom-fil' d='M38 62L44 46L50 58L56 46L62 62' stroke-width='3'/><circle class='stroom-halo' cx='50' cy='50' r='34'/>";
-        return "<svg viewBox='0 0 100 100' aria-hidden='true' focusable='false'><g " + W + ">" +
-          "<path class='stroom-wire' d='" + p + "' stroke-width='10'/>" +
-          "<path class='stroom-core' d='" + p + "' stroke-width='4'/>" +
-          "<path class='stroom-glow' d='" + p + "' stroke-width='14'/>" + extra + "</g></svg>";
-      }
-      var order = [];
-      for (var r = 0; r < 3; r++) for (var c = 0; c < 3; c++) {
-        (function (r, c) {
-          var kind = layout[r][c], k = r + "," + c, node;
-          if (kind === "X") {
-            node = E("div", { class: "stroom-cell stroom-empty", "aria-hidden": "true" }, E("span", { text: "⚡" }));
-          } else {
-            var label = kind === "B" ? "Batterij" : kind === "L" ? "Lampje" : kind === "S" ? (fixed[k] ? "Draad" : "Schakelaar, tik om te draaien") : "Draadstuk, tik om te draaien";
-            node = E(kind === "B" || kind === "L" || fixed[k] ? "div" : "button", { class: "stroom-cell stroom-" + kind + (fixed[k] || kind === "B" || kind === "L" ? " is-fixed" : ""), "aria-label": label });
-            if (node.tagName === "BUTTON") node.type = "button";
-            node.innerHTML = svgFor(kind, k);
-            var svg = node.firstChild;
-            cells[k] = { node: node, svg: svg, kind: kind };
-            if (kind === "E" || kind === "S") {
-              var deg = (rot[k] || 0) * 90;
-              svg.style.transform = "rotate(" + deg + "deg)";
-              cells[k].deg = deg;
-              if (!fixed[k]) node.onclick = function () { turn(k); };
-            }
+      /* een gesloten rondje: begin met 4 vakjes en duw steeds een stukje naar buiten */
+      function maakRing(R, C, lang) {
+        for (var poging = 0; poging < 400; poging++) {
+          var r = Math.floor(Math.random() * (R - 1)), c = Math.floor(Math.random() * (C - 1));
+          var ring = [[r, c], [r, c + 1], [r + 1, c + 1], [r + 1, c]], stap = 0;
+          while (ring.length < lang && stap++ < 80) {
+            var k = Math.floor(Math.random() * ring.length), a = ring[k], b = ring[(k + 1) % ring.length];
+            var kant = Math.random() < 0.5 ? 1 : -1, dr = (b[1] - a[1]) * kant, dc = (b[0] - a[0]) * kant;
+            var a2 = [a[0] + dr, a[1] + dc], b2 = [b[0] + dr, b[1] + dc];
+            var vrij = [a2, b2].every(function (v) { return v[0] >= 0 && v[1] >= 0 && v[0] < R && v[1] < C && !ring.some(function (q) { return q[0] === v[0] && q[1] === v[1]; }); });
+            if (vrij) ring.splice(k + 1, 0, a2, b2);
           }
-          grid.appendChild(node);
-        })(r, c);
+          if (ring.length >= lang) return ring;
+        }
+        return null;
       }
-      var lampLabel = E("div", { class: "stroom-lamp-lbl", "aria-hidden": "true", text: "Draai de stukken. Maak een gesloten kring." });
-      host.appendChild(counter); host.appendChild(grid); host.appendChild(lampLabel); host.appendChild(msg);
-
-      function turn(k) {
-        if (finished) return;
-        var cell = cells[k];
-        rot[k] = (rot[k] + 1) % 4;
-        cell.deg += 90;
-        cell.svg.style.transform = "rotate(" + cell.deg + "deg)";
-        moves++; counter.textContent = "Draaien: " + moves;
-        api.sfx("tap");
-        update();
-      }
-      function update() {
-        var res = evaluate();
-        var map = {};
-        res.powered.forEach(function (s) { var p = s.split("|"); if (!map[p[0]] || map[p[0]] > +p[1]) map[p[0]] = +p[1]; });
-        Object.keys(cells).forEach(function (k) {
-          var cell = cells[k], on = !!map[k] && (res.ok || cell.kind !== "L");
-          if (cell.kind === "B") on = res.ok;
-          cell.node.classList.toggle("is-on", on);
-          cell.node.style.setProperty("--d", ((map[k] || 0) * 0.12) + "s");
-        });
-        cells["0,1"].node.classList.toggle("is-on", res.ok);
-        cells["2,1"].node.classList.toggle("is-lit", res.ok);
-        if (res.ok && !finished) {
-          finished = true;
-          host.classList.add("is-closed");
-          grid.classList.add("is-closed");
-          Object.keys(cells).forEach(function (k) { if (cells[k].node.tagName === "BUTTON") cells[k].node.disabled = true; });
-          api.sfx("unlock"); T.timeout(function () { api.sfx("win"); api.burst(cells["2,1"].node); }, 250);
-          say(msg, "Het lampje brandt! De kring is dicht.", "good");
-          var extra = moves - minMoves;
-          var stars = extra <= 3 ? 3 : extra <= 9 ? 2 : 1;
-          T.timeout(function () { api.done(stars); }, 1100);
+      function richting(a, b) { for (var d = 0; d < 4; d++) if (a[0] + DR[d] === b[0] && a[1] + DC[d] === b[1]) return d; }
+      function maak(L) {
+        for (;;) {
+          var ring = maakRing(L.r, L.c, L.lang), cel = {}, recht = [], n = ring.length;
+          ring.forEach(function (v, i) {
+            var p = richting(v, ring[(i + n - 1) % n]), q = richting(v, ring[(i + 1) % n]), s = (p + 2) % 4 === q;
+            var rot = s ? p % 2 : ((p + 1) % 4 === q ? p : q);
+            cel[v[0] + "," + v[1]] = { soort: s ? "S" : "E", goed: rot, ring: true };
+            if (s) recht.push(v[0] + "," + v[1]);
+          });
+          if (recht.length < L.delen.length + 1) continue;
+          recht = api.shuffle(recht);
+          cel[recht[0]].deel = "B"; cel[recht[0]].vast = true;
+          L.delen.forEach(function (d, i) { cel[recht[i + 1]].deel = d; });
+          for (var r = 0; r < L.r; r++) for (var c = 0; c < L.c; c++) if (!cel[r + "," + c]) cel[r + "," + c] = { soort: Math.random() < 0.6 ? "E" : "S", goed: 0 };
+          Object.keys(cel).forEach(function (k) {
+            var x = cel[k], m = x.soort === "S" ? 2 : 4;
+            x.rot = x.vast ? x.goed : x.ring ? (x.goed + 1 + Math.floor(Math.random() * (m - 1))) % m : Math.floor(Math.random() * m);
+          });
+          return { cel: cel, batt: recht[0], L: L };
         }
       }
-      update();
-      return function () { T.clear(); };
+      function poorten(x) { return x.soort === "S" ? [x.rot % 2, x.rot % 2 + 2] : [x.rot % 4, (x.rot + 1) % 4]; }
+      function volg(d) {
+        var p = P.batt.split(",").map(Number), pad = [];
+        for (;;) {
+          p = [p[0] + DR[d], p[1] + DC[d]];
+          var k = p.join(","), x = P.cel[k], in_ = (d + 2) % 4;
+          if (!x) return { pad: pad, rond: false };
+          var po = poorten(x);
+          if (po.indexOf(in_) < 0) return { pad: pad, rond: false };
+          if (k === P.batt) return { pad: pad, rond: true };
+          pad.push(k); d = po[0] === in_ ? po[1] : po[0];
+        }
+      }
+
+      var kop = E("div", { class: "st-kop" }), batt = E("div", { class: "st-batt", role: "img", "aria-label": "Batterij" }, E("i"));
+      var lijst = E("p", { class: "st-delen" });
+      var bord = E("div", { class: "stroom-grid", role: "group", "aria-label": "Bord met draden" });
+      var msg = E("p", { class: "g-msg", "aria-live": "polite" });
+      var hint = E("button", { type: "button", class: "btn ghost", onclick: help }, "Help mij");
+      var titel = E("strong", { "aria-live": "polite" });
+      kop.appendChild(titel); kop.appendChild(batt);
+      [kop, lijst, bord, msg, E("div", { class: "g-row center" }, hint)].forEach(function (n) { host.appendChild(n); });
+
+      function teken(k) {
+        var x = P.cel[k], rc = k.split(","), d = x.soort === "S" ? "M50 0V100" : "M50 0V34Q50 50 66 50H100";
+        var W = " fill='none' stroke-linecap='butt' ", svg = "<svg viewBox='0 0 100 100' aria-hidden='true'><path class='stroom-wire' stroke-width='16'" + W + "d='" + d + "'/><path class='stroom-core' stroke-width='6'" + W + "d='" + d + "'/><path class='st-flow' stroke-width='6'" + W + "d='" + d + "'/></svg>";
+        var naam = x.deel === "B" ? "Batterij, zit vast" : (x.deel ? "Draad met " + NAAM[x.deel][1] : x.soort === "S" ? "Rechte draad" : "Bocht") + ", rij " + (+rc[0] + 1) + ", kolom " + (+rc[1] + 1);
+        var n = E(x.vast ? "div" : "button", { class: "stroom-cell" + (x.vast ? " is-fixed" : ""), "aria-label": naam });
+        if (!x.vast) { n.type = "button"; n.addEventListener("click", function () { draai(k); }); } else n.setAttribute("role", "img");
+        n.innerHTML = svg;
+        if (x.deel) n.appendChild(E("span", { class: "st-deel st-" + x.deel, "aria-hidden": "true" }, x.deel === "B" ? E("b", { text: "+ −" }) : NAAM[x.deel][0]));
+        x.hoek = x.rot * 90; x.n = n; zet(x);
+        return n;
+      }
+      function zet(x) { x.n.firstChild.style.transform = "rotate(" + x.hoek + "deg)"; }
+      function start(langer) {
+        if (weg) return;
+        var L = LEVELS[lv]; P = maak(L); klaar = false;
+        max = vol = L.sec * (langer ? 1.5 : 1) * (api.reduced ? 1.5 : 1);
+        titel.textContent = "Level " + (lv + 1) + " van " + LEVELS.length;
+        lijst.textContent = ""; P.chips = {};
+        L.delen.forEach(function (d) { lijst.appendChild(P.chips[d] = E("span", { class: "st-chip" }, NAAM[d][0] + " " + NAAM[d][1])); });
+        bord.textContent = ""; bord.className = "stroom-grid st-r" + L.r; bord.style.gridTemplateColumns = "repeat(" + L.c + ",1fr)";
+        for (var r = 0; r < L.r; r++) for (var c = 0; c < L.c; c++) bord.appendChild(teken(r + "," + c));
+        hint.disabled = false; kijk(); toonBatt();
+        msg.textContent = lv === 0 ? "Tik op een draad om hem te draaien. Begin bij de batterij." : "De stroom moet door alle apparaten en terug naar de batterij.";
+      }
+      function kijk() {
+        var b = poorten(P.cel[P.batt]), een = volg(b[0]), twee = volg(b[1]), aan = een.pad.concat(twee.pad);
+        Object.keys(P.cel).forEach(function (k) { P.cel[k].n.classList.toggle("is-on", k === P.batt || aan.indexOf(k) >= 0); });
+        if (!een.rond) return false;
+        var mist = P.L.delen.filter(function (d) { return !een.pad.some(function (k) { return P.cel[k].deel === d; }); });
+        if (mist.length) { msg.textContent = "Het rondje is dicht, maar de " + NAAM[mist[0]][1] + " doet niet mee."; msg.textContent = msg.textContent.replace("de lampje", "het lampje"); api.sfx("bad"); return false; }
+        return true;
+      }
+      function draai(k) {
+        if (klaar) return;
+        var x = P.cel[k]; x.rot = (x.rot + 1) % (x.soort === "S" ? 2 : 4); x.hoek += 90; zet(x); x.n.classList.remove("is-tip");
+        msg.textContent = ""; api.sfx("tick");
+        if (kijk()) gelukt();
+      }
+      function help() {
+        if (klaar) return;
+        // eerst de draad die vanaf de batterij aan de beurt is
+        var b = poorten(P.cel[P.batt]), d = b[0], p = P.batt.split(",").map(Number), k;
+        do {
+          p = [p[0] + DR[d], p[1] + DC[d]]; k = p.join(",");
+          var x = P.cel[k], g = x.soort === "S" ? [x.goed % 2, x.goed % 2 + 2] : [x.goed, (x.goed + 1) % 4], in_ = (d + 2) % 4;
+          d = g[0] === in_ ? g[1] : g[0];
+          if (x.rot !== x.goed) {
+            hulp++; vol = Math.max(3, vol - 5); toonBatt();
+            var m = x.soort === "S" ? 2 : 4; x.hoek += 90 * ((x.goed - x.rot + m) % m); x.rot = x.goed; zet(x); x.n.classList.add("is-tip");
+            msg.textContent = "Deze draad ligt nu goed. Dat kost wat stroom."; api.sfx("pop");
+            if (kijk()) gelukt();
+            return;
+          }
+        } while (k !== P.batt);
+      }
+      function gelukt() {
+        klaar = true; hint.disabled = true; bord.classList.add("is-closed");
+        P.L.delen.forEach(function (d) { P.chips[d].classList.add("aan"); });
+        msg.textContent = NAAM[P.L.delen[lv]][2] + "! De stroomkring is dicht.";
+        api.sfx("unlock"); api.burst(bord, 30);
+        lv++;
+        wacht = setTimeout(function () {
+          if (weg) return;
+          if (lv < LEVELS.length) return start();
+          clearInterval(klok); titel.textContent = "Alles werkt!";
+          api.done(hulp + leeg * 2 === 0 ? 3 : hulp + leeg * 2 <= 4 ? 2 : 1);
+        }, 1900);
+      }
+      function toonBatt() {
+        var d = Math.max(0, vol / max); batt.firstChild.style.transform = "scaleX(" + d + ")";
+        batt.classList.toggle("is-laag", d < 0.25); batt.setAttribute("aria-label", "Batterij " + Math.round(d * 100) + " procent");
+      }
+      klok = setInterval(function () {
+        if (klaar || !P || document.hidden) return;
+        vol -= 0.25; toonBatt();
+        if (vol > 0) return;
+        klaar = true; leeg++; hint.disabled = true; api.sfx("bad"); msg.textContent = "De batterij is leeg. Je krijgt een nieuwe, met meer tijd.";
+        wacht = setTimeout(function () { start(true); }, 2200);
+      }, 250);
+      start();
+      return function () { weg = true; clearInterval(klok); clearTimeout(wacht); };
     }
   });
 

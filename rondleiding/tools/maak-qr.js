@@ -16,6 +16,8 @@ vm.runInNewContext(fs.readFileSync(path.join(root, "data", "stops.js"), "utf8"),
 const D = sandbox.window.RONDLEIDING;
 // stops en bonus-stops met uit: true doen niet mee: geen poster en geen nummer (zie SCHEMA.md)
 D.stops = (D.stops || []).filter(x => !x.uit);
+// "na": deze stop komt in de route na een andere stop (zelfde als in js/quest.js)
+D.stops.filter(x => x.na).forEach(x => { D.stops.splice(D.stops.indexOf(x), 1); D.stops.splice(D.stops.findIndex(y => y.id === x.na) + 1, 0, x); });
 D.bonus = (D.bonus || []).filter(x => !x.uit);
 let base = process.argv[2] || D.basisUrl;
 if (!base) { console.error("Geen basisUrl."); process.exit(1); }

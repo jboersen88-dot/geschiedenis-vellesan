@@ -6,7 +6,13 @@
   var D = window.RONDLEIDING || {};
   /* stops en bonus-stops met uit: true doen niet mee (zie SCHEMA.md). De id's blijven bestaan voor de opslag. */
   function aan(x) { return !(x && x.uit); }
-  var etages = D.etages || [], stops = (D.stops || []).filter(aan), bonus = (D.bonus || []).filter(aan);
+  /* stop met na: "s16" staat achteraan in de lijst (zo blijven #/stop/N-links kloppen), maar komt in de route na s16 */
+  function opRoute(lijst) {
+    var uit = lijst.filter(function (s) { return !s.na; });
+    lijst.forEach(function (s) { if (s.na) uit.splice(uit.map(function (x) { return x.id; }).indexOf(s.na) + 1, 0, s); });
+    return uit;
+  }
+  var etages = D.etages || [], stops = opRoute((D.stops || []).filter(aan)), bonus = (D.bonus || []).filter(aan);
   var uitCodes = {}, uitIds = {};
   (D.stops || []).concat(D.bonus || []).forEach(function (x) { if (x && x.uit) { uitIds[x.id] = true; if (x.code) uitCodes[String(x.code).toUpperCase()] = true; } });
   var UIT_MSG = "Deze plek doet dit jaar niet mee. Ga verder met je missie.";
@@ -603,9 +609,10 @@
         }).catch(function () {});
         vo.addEventListener("timeupdate", function () {
           if (vidEnded && vo.duration) bar.firstChild.style.transform = "scaleX(" + Math.min(1, vo.currentTime / vo.duration) + ")";   // na de film toont de balk de stem
-          if (!lines.length || !vo.duration) return;
+          if (!s.ondertitels && (!lines.length || !vo.duration)) return;
           var pos = vo.currentTime / vo.duration * total, acc = 0, cur = "";
-          for (var i = 0; i < lines.length; i++) { acc += lines[i].length + 8; if (pos <= acc) { cur = lines[i]; break; } }
+          if (s.ondertitels) s.ondertitels.forEach(function (z) { if (vo.currentTime >= z[0]) cur = z[1]; });
+          else for (var i = 0; i < lines.length; i++) { acc += lines[i].length + 8; if (pos <= acc) { cur = lines[i]; break; } }
           if (cap.textContent !== cur) { cap.textContent = ""; if (cur) cap.appendChild(el("span", { text: cur })); cap.classList.remove("in"); void cap.offsetWidth; if (cur) cap.classList.add("in"); }
         });
         vo.addEventListener("ended", function () { voEnded = true; cap.textContent = ""; if (vidEnded) finish(); });

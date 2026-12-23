@@ -31,6 +31,15 @@
 .piano-nr{position:absolute;left:0;right:0;bottom:10px;font-weight:700;font-size:18px;color:#8a7a52;text-align:center}
 .is-listening .piano-key{pointer-events:none}
 .is-wrong .piano-body,.is-wrong .lift-panel{animation:ga-shake .4s}
+.ga-dot.is-ster{border-radius:4px;transform:rotate(45deg)}
+.ga-dot.is-ster.is-now{transform:rotate(45deg) scale(1.25)}
+/* het concert: noten vallen naar de streep boven de toetsen */
+.piano-lane{position:relative;height:clamp(150px,26vh,240px);margin:0 6px;overflow:hidden;border-radius:12px 12px 0 0;border-bottom:4px solid var(--a);background:linear-gradient(#1b1208,#3a2412)}
+.piano-noot{position:absolute;top:0;width:34px;height:34px;border-radius:50%;background:var(--a2);color:#2b1a0d;font-weight:800;font-size:17px;line-height:34px;text-align:center;transform:translate(-50%,-60px)}
+.piano-noot.is-raak{background:var(--gd);opacity:0;scale:1.8;transition:opacity .3s,scale .3s}
+.piano-noot.is-mis{opacity:0;transition:opacity .2s}
+.is-concert .piano-key{height:110px}
+.ga-reduced .piano-lane{display:none}
 @keyframes ga-pulse{50%{transform:scale(1.6);opacity:.5}}
 @keyframes ga-shake{20%{transform:translateX(-8px)}40%{transform:translateX(8px)}60%{transform:translateX(-5px)}80%{transform:translateX(5px)}}
 
@@ -52,16 +61,26 @@
 .is-listening .lift-btn{pointer-events:none}
 
 /* ---- schuif ---- */
-.schuif-count{font-weight:700;font-size:18px;padding:6px 16px;border-radius:99px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18)}
-.schuif-board{position:relative;width:min(100%,320px,max(220px,calc(54vh*.5621)));border-radius:16px;overflow:hidden;background:#141a30;
+.schuif-count{font-weight:700;font-size:15px;text-align:center}
+.schuif-board{position:relative;width:min(420px,max(200px,calc((90vh - 270px)*.5621)));border-radius:16px;overflow:hidden;background:#141a30;
   border:1px solid rgba(255,255,255,.2);box-shadow:0 14px 30px rgba(0,0,0,.5)}
 .schuif-board::before{content:"";display:block;padding-top:177.92%}
-.schuif-tile{position:absolute;left:0;top:0;width:33.3333%;height:33.3333%;padding:0;border:0;cursor:pointer;background-size:300% 300%;background-color:#26304f;
+.schuif-tile{position:absolute;left:0;top:0;padding:0;border:0;cursor:pointer;background-color:#26304f;
   box-shadow:inset 0 0 0 2px rgba(0,0,0,.5),inset 0 0 0 3px rgba(255,255,255,.18);transition:transform .2s cubic-bezier(.3,.8,.3,1),opacity .5s;touch-action:manipulation;will-change:transform}
 .schuif-tile:active{filter:brightness(1.15)}
 .schuif-tile.is-gap{opacity:0;pointer-events:none}
 .schuif-nr{position:absolute;left:6px;top:4px;min-width:22px;height:22px;border-radius:11px;background:rgba(10,14,30,.7);color:#fff;font:700 13px/22px system-ui,sans-serif;text-align:center}
 .schuif-board{background-size:100% 100%}
+.schuif-tile.is-goed .schuif-nr{background:#1c7a43}
+.is-kijken .schuif-tile{box-shadow:none;cursor:default}
+.is-kijken .schuif-nr,.is-kijken .schuif-count{visibility:hidden}
+.is-kijken .schuif-tile.is-gap{opacity:1}
+.schuif-tafel{display:flex;justify-content:center;align-items:flex-start;gap:12px;width:100%}
+.schuif-tafel .schuif-board{flex:0 1 auto}
+.schuif-zij{flex:0 0 clamp(82px,24%,130px);display:flex;flex-direction:column;align-items:stretch;gap:12px}
+.schuif-zij .btn{padding-left:6px;padding-right:6px;min-width:0;width:100%}
+.schuif-voorbeeld{text-align:center;font-size:14px;font-weight:700;line-height:1.2}
+.schuif-voorbeeld img{display:block;width:100%;margin-top:6px;border-radius:10px;border:2px solid rgba(255,255,255,.5)}
 .is-solved .schuif-tile{box-shadow:none;opacity:0;transition:opacity .5s}
 .is-solved .schuif-nr{opacity:0;transition:opacity .4s}
 .is-solved .schuif-board{box-shadow:0 0 0 3px var(--gd),0 0 30px rgba(52,194,107,.55)}
@@ -155,3 +174,13 @@
   .tegels-board{padding:5px}
 }
 .lab-wrap{padding-top:34px}
+/* lab: jouw volgorde, en een mislukt brouwsel */
+.lab-rij{display:flex;gap:8px;justify-content:center;list-style:none;margin:0;padding:0}
+.lab-rij li{width:44px;height:44px;display:grid;place-items:center;border:2px dashed var(--line);border-radius:12px;font-weight:800;color:var(--muted);font-size:1.1rem}
+.lab-rij li.vol{border:2px solid var(--accent2);font-size:1.5rem;background:var(--panel2)}
+.lab-wrap{gap:10px;padding-top:12px}
+.lab-wrap .lab-flask{width:min(52%,170px,max(84px,calc((100vh - 560px)*.6)))}
+.lab-wrap .lab-shake{min-height:60px}
+.lab-wrap .lab-ing{min-height:44px;padding:6px 12px}
+.lab-wrap [hidden]{display:none}
+.is-mis .lab-flask{animation:ga-wob .5s 2}
