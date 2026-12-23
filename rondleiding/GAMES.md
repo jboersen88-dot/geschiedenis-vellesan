@@ -53,3 +53,5 @@ Quest.game("piano", {
 ## Het scherm van een spel
 
 Op een telefoon krijgt een spel het hele scherm, op een iPad bijna het hele scherm. `host` rekt mee tot onderaan. Een spel moet zonder scrollen passen op 375 × 667 en op 820 × 1180. Meet het met de scrollhoogte van `.modal-box`.
+
+Wil een spel de hele hoogte gebruiken, zet dan in je eigen CSS `.game>.g-<type>:not(.met-uitleg){display:flex;flex-direction:column}`.

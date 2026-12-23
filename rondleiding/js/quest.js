@@ -1251,7 +1251,7 @@
         el("div", null, el("strong", { text: String(totalStars()) }), el("span", { text: "sterren" })),
         bonus.length ? el("div", null, el("strong", { text: bonus.filter(function (b) { return state.secrets[b.id]; }).length + "/" + bonus.length }), el("span", { text: "geheimen" })) : null),
       el("div", { class: "pass-foot" },
-        el("div", { class: "pass-items", "aria-label": "Verzamelde spullen" }, stops.filter(isDone).map(function (s) { return itemArt(s, "pi"); })),
+        el("div", { class: "pass-items", role: "group", "aria-label": "Verzamelde spullen" }, stops.filter(isDone).map(function (s) { return itemArt(s, "pi"); })),
         state.zaak && state.zaak.los ? el("div", { class: "pass-dader" }, el("i", { html: Zaak.fig(state.zaak.wie[state.zaak.d]) }), el("small", { text: "Gepakt: " + state.zaak.wie[state.zaak.d].n })) : null,
         prizeWon() ? el("div", { class: "pass-stamp", role: "img", "aria-label": "Prijs gewonnen" }, el("span", { text: "Prijs" }), el("strong", { text: "gewonnen" })) : null));
     var blob = null; pasBeeld(date).then(function (b) { blob = b; }).catch(function () {});     // alvast klaarzetten: delen mag op een iPhone alleen meteen na een tik

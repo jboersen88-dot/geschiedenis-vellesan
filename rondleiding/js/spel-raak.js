@@ -484,7 +484,7 @@
     function nieuwWoord() {
       var tekst = lijst[volgende], nr = volgende++, w = { tekst: tekst, i: 0, f: 0, fout: 0, foutHier: 0, spans: [], x: 0 };
       w.duur = (6 + tekst.length * 1.25) * (1 - 0.22 * nr / Math.max(1, N - 1));
-      w.el = el("div", { class: "tp-woord", "aria-label": tekst }); tekst.split("").forEach(function (l) { var sp = el("span", { class: "tp-l", "aria-hidden": "true", text: l }); w.spans.push(sp); w.el.appendChild(sp); });
+      w.el = el("div", { class: "tp-woord", role: "img", "aria-label": tekst }); tekst.split("").forEach(function (l) { var sp = el("span", { class: "tp-l", "aria-hidden": "true", text: l }); w.spans.push(sp); w.el.appendChild(sp); });
       scherm.appendChild(w.el); var ruim = scherm.clientWidth - w.el.offsetWidth - 16; w.x = 8 + Math.max(0, ruim) * (0.5 + rnd(-0.4, 0.4)); vallend.push(w); zetPlek(w);
       if (!kort) try { w.el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 260 }); } catch (e) {}
     }

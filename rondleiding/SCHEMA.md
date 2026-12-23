@@ -9,8 +9,12 @@ Digitale rondleiding voor de open dag (groep 7 en 8). Gezinnen gebruiken vooral 
 | `index.html` | Laadt alles. Standaard donker thema (`data-theme="dark"`). |
 | `data/stops.js` | Alle inhoud: stops, opdrachten, bonusfilmpjes, kluiscode. |
 | `js/quest.js` | Kern: router, opslag, intro, onderzoeker kiezen, 3D-kaart, stopscherm, kijk-rond, scanner, kluisje, finale, leerlingenpas, geluid en effecten. Ook de opdrachten `mc`, `zoek`, `tel`, `open`, `foto`, `koppel`, `kluis`, `beeldquiz` (vragen met foto's), `kluisjacht` (antwoorden hangen op de echte kluisjes). |
-| `js/games-a.js` | Mini-games `piano`, `lift`, `schuif`, `tegels`, `skelet`, `lab`, `teken`. |
-| `js/games-b.js` | Mini-games `scherm`, `automaat`, `getal`, `vang`, `stroom`, `typen`, `sorteer`, `woord`. |
+| `js/games-a.js` | Mini-games `piano`, `schuif`, `tegels`, `skelet`, `lab`, `teken`. |
+| `js/games-b.js` | Mini-games `scherm`, `automaat`, `vang`, `stroom`, `sorteer`, `woord`. |
+| `js/spel-deuren.js` | Mini-games `beeldquiz` (Flits) en `koppel` (Stuur ze goed). |
+| `js/spel-raak.js` | Mini-games `getal` (Raak het doel), `lift` (Liftbaas) en `typen` (Vallende woorden). |
+| `js/gevoel.js` | Aftellen, reeksen, punten, schudden en het eigen record (eigen sleutel `vellesan-missie-records`). Zie GAMES.md. |
+| `js/school3d.js`, `js/school3d-scene.js` | De twee korte 3D-films: de bel verdwijnt (na het kiezen van een onderzoeker) en de bel is terug (na de kluis). Gebruikt `racer3d/motor.js`. Kan het apparaat het niet, dan gaat de app gewoon door. |
 | `js/map3d.js`, `css/map3d.css` | De 3D-plattegrond: etages als platen met glazen buitenmuren; draaien, kantelen, schuiven en zoomen met vingers of muis. Gebruikt per etage `plan`, `p3` en `muur` uit `data/stops.js`; maken met `tools/maak-3d-kaart.py`. Zonder dit bestand valt de kaart terug op de oude gestapelde plaatjes. |
 | `js/games-c.js` | Speelhal-games `goedfout`, `memory`, `etage` (met `etages`, of per plek eigen antwoorden: `{ v, beeld, alt, opties }`, `opties[0]` is goed), `talenrace` (`zinnen: [zin, taal 0-2, betekenis]`), `basket` (`seconden`, `doel`) en `dans` (`stappen`). |
 | `js/games-d.js`, `css/games-d.css` | `licht` (zaklamp; `beeld`, `plekken`, `deur` = `{vlak, scharnier}` voor een deur die opengaat; op een telefoon ook met de camera: de cijfers hangen om je heen), `tas` (vegen; `dagen`, `altijd`, `nooit`, `vakken`, `seconden`; een plaatje `@ipad`, `@oplader`, `@reken`, `@geo` of `@passer` is een eigen tekening), `race` (achtervolging), `gang` (ren naar het goede lokaal; `lessen` = `[[vak, lokaal]]`, `lokalen`) en `sneeuw` (opent `snowboard/nieuw/?letters=5` in een kort ritje zonder vragen; `seconden`, `doel` = aantal V's). |
@@ -48,7 +52,7 @@ Optionele velden:
 - `bordjes: [{ tekst, punten: [[seconde, x, y], ...] }]`: naambordjes die in de film meebewegen (x en y van 0 tot 1).
 - `vandaag: "..."`: één zin over wat er op de open dag in dit lokaal te doen is. Staat er iets, dan komt er een kaartje "Vandaag hier" boven de uitleg. Leeg of weg: niets te zien.
 
-Een filmpje toevoegen bij een stop zonder film: zet `media/<id>.mp4` (staand, 480 x 854) en `media/<id>.jpg` neer en vul `clip` en `poster` in.
+Een filmpje toevoegen bij een stop zonder film: zet `media/<id>.mp4` (staand, 720 x 1280, ongeveer 1,5 tot 2 Mbit per seconde) en `media/<id>.jpg` neer en vul `clip` en `poster` in.
 
 - `ondertitels: [[seconde, tekst], ...]`: ondertitels bij een film met de stem van de docent.
 - `na: "s16"`: in de route komt deze stop na `s16`, ook al staat hij achteraan in de lijst. Zo blijven oude links met een nummer kloppen.

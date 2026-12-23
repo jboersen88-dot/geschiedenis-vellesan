@@ -1,3 +1,21 @@
+## 2026-12-23 · Missie Vellesan: wow-factor, en Poederrit heet nu Vellesan Freeride
+
+De docent: de basis is goed, maar het echte wow-gevoel en de verfijning missen nog, vooral in de spellen. Eerst is alles nagelopen, daarna gebouwd.
+
+- **De bel boven de school**: een film in 3D aan het begin (12 seconden: nacht, de dief pakt de bel, de school gaat open) en aan het eind (10 seconden: de bel komt terug, de zon gaat op). Met "Overslaan". Three.js uit `racer3d/motor.js`, dus geen nieuwe bibliotheek. De gevel is verzonnen, de vorm komt van de plattegrond.
+- **Bel luiden**: na de kluis tik je drie keer op de bel, of je schudt je telefoon.
+- **Pas bewaren**: de pas met de gepakte dader is een plaatje dat je kunt bewaren of delen. Alles blijft op het apparaat.
+- **Stempel** op het scherm na het scannen van een poster.
+- **Vijf spellen opnieuw**: Flits (ingang), Stuur ze goed (hal 2 en de talen), Raak het doel (wiskunde), Liftbaas (lift) en Vallende woorden (computerlokaal).
+- **Alle spellen**: hele scherm op een telefoon zonder scrollen, aftellen, reeksen die hoger klinken, punten, en je eigen record (nieuwe sleutel `vellesan-missie-records`). "Goed of fout?" is niet meer te winnen door zomaar te tikken.
+- **Fouten hersteld**: de zaak geeft nu precies 8 aanwijzingen (eerst 4 tot 7; nieuw kenmerk: grote oren). "Help mij" lost de zaak niet meer in één keer op. De radar sluit als je teruggaat. Bij "Ren naar je les" staat na 8 fouten niet meer dat je alles haalde. Bij de kluis worden goede cijfers groen, zo kom je er ook zonder alle cijfers.
+- **Filmpjes**: van samen 217 MB naar 78 MB (720 x 1280). De oude versies staan in de geschiedenis van de repo.
+- **Naam**: Poederrit heet overal voor leerlingen en docenten Vellesan Freeride. Adressen, voortgang, voortgangscodes (`PR-`) en de Worker `poederrit-klas` zijn hetzelfde gebleven.
+- **Keuzes**: bij de lift en de som zijn nieuwe opdrachtteksten geschreven. In Flits staat de goede foto in beeld en is de vraag "Wat zie je op de foto?".
+- **Getest** (Chromium): alle 30 spellen op 375 en 820 px zonder scrollen; begin, scan, dossier, kluis, bel en pas van begin tot eind; de films ook met "minder beweging" en zonder 3D.
+- **Niet getest**: een echte iPhone, iPad of Android. Schudden, geluid en snelheid van de 3D-films zijn dus niet op een echt toestel geprobeerd. De moeilijkheid is met een script geschat, niet met kinderen.
+- **Docent controleren**: speel de vijf nieuwe spellen. Zijn ze te makkelijk of te moeilijk?
+
 ## 2026-12-23 · Missie Vellesan: kleuren strak in de lokalen
 
 De docent: de kleuren van HV en mavo promotie moeten precies in de vakjes zitten, "MP" moet "MAVO" zijn, en dans en de sportklas horen ook op de kaart.
