@@ -1,3 +1,12 @@
+## 2026-12-24 · Missie Vellesan: geen dubbele vragen in Stuur ze goed
+
+De docent: in "Stuur ze goed" kwamen dezelfde vragen twee keer.
+
+- Ronde 2 heeft nu nieuwe kaarten. Hal 2: conciërge, bibliotheek, docentenkamer en aula. De talen: zinnetjes zoals "Hoe gaat het?" in vier talen, uit vijf rijtjes. Elke keer komen er twee andere rijtjes langs.
+- **Ronde 3 bij de talen** (idee van de docent): na elk goed antwoord wisselen de talen van plek.
+- De antwoorden bij hal 2 komen uit de teksten van de rondleiding zelf.
+- **Getest** (Chromium): beide spellen van begin tot eind op 375 en 820 px. **Niet getest**: een echte telefoon of iPad.
+
 ## 2026-12-23 · Missie Vellesan: wow-factor, en Poederrit heet nu Vellesan Freeride
 
 De docent: de basis is goed, maar het echte wow-gevoel en de verfijning missen nog, vooral in de spellen. Eerst is alles nagelopen, daarna gebouwd.

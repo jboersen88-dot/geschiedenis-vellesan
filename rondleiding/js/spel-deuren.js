@@ -149,27 +149,30 @@
 
   /* ================= Stuur ze goed =================
      Eén kaart komt naar voren. Veeg of sleep hem naar de goede deur, of tik op de deur.
-     Ronde 1: elke deur gaat één keer open. Ronde 2: de deuren wisselen van plek en het gaat sneller.
+     Ronde 1: elke deur gaat één keer open. Daarna nieuwe kaarten uit o.meer, en het gaat sneller.
+     Met o.wissel is er een ronde 3: dan wisselen de deuren na elk goed antwoord van plek.
      De kaart heeft gewicht: hij veert, kantelt mee met je vinger en deukt in als hij landt. */
   function vlag(lang) {                                       // "fr-FR" wordt de vlag van FR
     var m = /-([A-Za-z]{2})$/.exec(lang || ""); if (!m) return "";
     return m[1].toUpperCase().replace(/./g, function (c) { return String.fromCodePoint(0x1F1E6 + c.charCodeAt(0) - 65); });
   }
   Quest.game("koppel", { titel: "Stuur ze goed", icoon: "🚪", render: function (host, o, api) {
-    var el = api.el, L = o.links || [], Rt = o.rechts || [], N = Math.min(L.length, Rt.length), taal = !!o.spreek;
+    var el = api.el, L = o.links || [], Rt = o.rechts || [], N = Math.min(L.length, Rt.length), taal = !!o.spreek, talen = o.talen;
+    var sets = [{ links: L, rechts: Rt, talen: talen }].concat(api.shuffle(o.meer || []).slice(0, o.wissel ? 2 : 1));
     var weg = false, klok = [], raf = 0, reeks = api.reeks(), score = 0, fouten = 0;
     function later(f, ms) { var t = setTimeout(function () { if (!weg) f(); }, ms); klok.push(t); return t; }
-    /* de stapel: twee rondes met alle kaarten */
-    var stapel = api.shuffle(L.slice(0, N).map(function (x, i) { return i; })).map(function (i) { return { i: i, ronde: 1 }; })
-      .concat(api.shuffle(L.slice(0, N).map(function (x, i) { return i; })).map(function (i) { return { i: i, ronde: 2 }; }));
+    /* de stapel: per ronde vier nieuwe kaarten, zodat er nooit iets dubbel komt */
+    var stapel = [];
+    sets.forEach(function (x, k) { api.shuffle(L.slice(0, N).map(function (y, i) { return i; })).forEach(function (i) { stapel.push({ i: i, ronde: k + 1 }); }); });
+    function gat(k) { return k && k % N === 0 ? "gat " : ""; }
     var pos = 0, huidig = null, ronde = 1;
 
-    var pips = el("div", { class: "sz-pips", "aria-hidden": "true" }, stapel.map(function (s, k) { return el("i", { class: k === N ? "gat" : "" }); }));
+    var pips = el("div", { class: "sz-pips" + (stapel.length > 8 ? " veel" : ""), "aria-hidden": "true" }, stapel.map(function (s, k) { return el("i", { class: gat(k) }); }));
     var scoreB = el("b", { text: "0" }), rondeEl = el("span", { class: "sz-ronde", text: "Ronde 1" });
-    var msg = el("p", { class: "g-msg sz-msg", "aria-live": "polite", text: taal ? "Veeg het woord naar de goede taal. Tikken op de deur mag ook." : "Veeg de kaart naar de goede deur. Tikken op de deur mag ook." });
+    var msg = el("p", { class: "g-msg sz-msg", "aria-live": "polite", text: taal ? "Veeg het zinnetje naar de goede taal. Tikken op de deur mag ook." : "Veeg de kaart naar de goede deur. Tikken op de deur mag ook." });
     var boven = el("div", { class: "sz-rij" }), beneden = el("div", { class: "sz-rij" });
     var deuren = Rt.slice(0, N).map(function (naam, i) {
-      var bord = el("span", { class: "sz-bord" }, taal && o.talen && vlag(o.talen[i]) ? el("i", { class: "sz-vlag", "aria-hidden": "true", text: vlag(o.talen[i]) }) : null, el("span", { class: "sz-naam", text: naam }));
+      var bord = el("span", { class: "sz-bord" }, taal && talen && vlag(talen[i]) ? el("i", { class: "sz-vlag", "aria-hidden": "true", text: vlag(o.talen[i]) }) : null, el("span", { class: "sz-naam", text: naam }));
       var gat = el("span", { class: "sz-gat", "aria-hidden": "true" }, el("span", { class: "sz-blad l" }, el("i", { class: "sz-ruit" }), el("i", { class: "sz-klink" })), el("span", { class: "sz-blad r" }, el("i", { class: "sz-ruit" }), el("i", { class: "sz-klink" })));
       var d = el("button", { type: "button", class: "sz-deur k" + (i % 4), "aria-label": "Deur: " + naam, onclick: function () { if (magTik()) stuur(deur, 0, 0); } },
         gat, bord, el("i", { class: "sz-lamp", "aria-hidden": "true", text: "✓" }));
@@ -182,7 +185,7 @@
     }
     var plek = api.shuffle(deuren); zetNeer(plek);
     var tekst = el("span", { class: "sz-tekst" }), bonusB = el("b", { text: "+10" });
-    var hoor = taal ? el("button", { type: "button", class: "sz-hoor", "aria-label": "Hoor het woord", onclick: function () { zeg(); } }, el("span", { "aria-hidden": "true", text: "🔊" })) : null;
+    var hoor = taal ? el("button", { type: "button", class: "sz-hoor", "aria-label": "Hoor het zinnetje", onclick: function () { zeg(); } }, el("span", { "aria-hidden": "true", text: "🔊" })) : null;
     var kaartIn = el("div", { class: "sz-kaart-in" }, tekst, hoor, el("span", { class: "sz-bonus", "aria-hidden": "true" }, "snel ", bonusB));
     var kaart = el("div", { class: "sz-kaart" }, kaartIn);
     var melding = el("div", { class: "sz-melding", "aria-hidden": "true" });
@@ -199,7 +202,7 @@
 
     /* naam past niet op het bordje? Dan een maatje kleiner. */
     function pasNamen() { deuren.forEach(function (d) { var n = d.bord, f = parseFloat(getComputedStyle(n).fontSize) || 18; n.style.fontSize = ""; while (f > 13 && n.scrollWidth > n.clientWidth + 1) { f--; n.style.fontSize = f + "px"; } }); }
-    function zeg() { if (taal && huidig) api.speak(L[huidig.i], o.talen && o.talen[huidig.i]); }
+    function zeg() { if (taal && huidig) api.speak(L[huidig.i], talen && talen[huidig.i]); }
 
     /* ---- de kaart: een veer met gewicht ---- */
     var p = { x: 0, y: 0, vx: 0, vy: 0, r: 0, s: 1, q: 0, qv: 0, o: 1 }, doel = { x: 0, y: 0, s: 1, o: 1 };
@@ -212,7 +215,7 @@
     function midden(n) { var r = n.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; }
     function thuis() { var r = veld.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; }
     function naarDeur(d) { var a = midden(d.gat), h = thuis(); return [a[0] - h[0], a[1] - h[1]]; }
-    function bonus() { var duur = huidig && huidig.ronde === 2 ? 5 : 9; return klem(Math.ceil(10 * (1 - kloktijd / duur)), 0, 10); }
+    function bonus() { var duur = !huidig || huidig.ronde === 1 ? 9 : huidig.ronde === 2 ? 6 : 7; return klem(Math.ceil(10 * (1 - kloktijd / duur)), 0, 10); }
 
     function stap(ts) {
       raf = 0; if (weg) return;
@@ -328,32 +331,42 @@
       score += punten; scoreB.textContent = String(score);
       d.el.classList.remove("open"); d.el.classList.add("raak"); api.plof(d.el); api.burst(d.gat, 16); api.plus(d.el, "+" + punten);
       if (k.ronde === 1) { d.klaar = true; d.el.classList.add("klaar"); opSlot(d); } else later(function () { d.el.classList.remove("raak"); }, 700);
-      pips.children[pos].className = (pos === N ? "gat " : "") + (k.mis ? "half" : "af");
+      pips.children[pos].className = gat(pos) + (k.mis ? "half" : "af");
       msg.classList.remove("bad"); msg.textContent = n >= 3 ? "Goed! " + n + " op rij." : "Goed!";
       pos++;
       if (pos >= stapel.length) { later(function () { api.done(sterren(), { score: score }); }, api.reduced ? 500 : 900); return; }
-      if (stapel[pos].ronde !== ronde) later(wissel, 650); else later(volgende, 420);
+      if (stapel[pos].ronde !== ronde) later(wissel, 650);
+      else if (ronde === 3) later(function () { deuren.forEach(function (x) { x.el.classList.remove("raak"); }); draai(); later(volgende, api.reduced ? 300 : 640); }, 380);
+      else later(volgende, 420);
     }
     function sterren() {
       var t = stapel.length;
-      return fouten <= Math.max(1, Math.floor(t / 8)) ? 3 : fouten <= t / 2 ? 2 : 1;
+      return fouten <= Math.max(1, Math.floor(t / 6)) ? 3 : fouten <= t / 2 ? 2 : 1;
     }
 
-    /* ronde 2: de deuren wisselen van plek (FLIP: alleen transform) */
+    /* de deuren wisselen van plek (FLIP: alleen transform). In ronde 3 staat elke deur daarna ergens anders */
+    function draai() {
+      var oud = deuren.map(function (d) { return d.el.getBoundingClientRect(); }), nieuw = plek, pogingen = 0, vast = ronde === 3 ? 0 : 1;
+      do { nieuw = api.shuffle(plek); pogingen++; } while (pogingen < 40 && nieuw.filter(function (d, k) { return d === plek[k]; }).length > vast);
+      plek = nieuw; zetNeer(plek);
+      deuren.forEach(function (d, k) {
+        var r = d.el.getBoundingClientRect(), dx = oud[k].left - r.left, dy = oud[k].top - r.top;
+        if (!api.reduced && d.el.animate && (dx || dy)) d.el.animate([{ transform: "translate(" + dx + "px," + dy + "px)" }, { transform: "translate(" + dx * 0.5 + "px," + dy * 0.5 + "px) scale(.9)", offset: 0.5 }, { transform: "none" }], { duration: 620, easing: "cubic-bezier(.3,.9,.3,1)" });
+      });
+      api.sfx("whoosh");
+    }
+    /* nieuwe ronde: andere kaarten, soms ook andere namen op de deuren */
     function wissel() {
-      ronde = 2; rondeEl.textContent = "Ronde 2"; api.sfx("unlock");
-      melding.textContent = ""; melding.appendChild(el("strong", { text: "Ronde 2" })); melding.appendChild(el("span", { text: "De deuren wisselen. Nu sneller!" }));
-      melding.classList.add("aan"); msg.textContent = "Ronde 2. De deuren wisselen van plek. Nu sneller!";
-      var oud = deuren.map(function (d) { return d.el.getBoundingClientRect(); }), nieuw = plek, pogingen = 0;
-      do { nieuw = api.shuffle(plek); pogingen++; } while (pogingen < 12 && nieuw.filter(function (d, k) { return d === plek[k]; }).length > Math.max(0, N - 3));
+      ronde++; var S = sets[ronde - 1], zelfde = S.rechts.join() === Rt.join();
+      var kop = "Ronde " + ronde, zin = ronde === 3 ? "De deuren wisselen steeds!" : zelfde ? "Nieuwe zinnetjes. Nu sneller!" : "Nieuwe deuren. Nu sneller!";
+      rondeEl.textContent = kop; api.sfx("unlock");
+      melding.textContent = ""; melding.appendChild(el("strong", { text: kop })); melding.appendChild(el("span", { text: zin }));
+      melding.classList.add("aan"); msg.textContent = kop + ". " + zin;
       later(function () {
         deuren.forEach(function (d) { d.klaar = false; d.el.classList.remove("klaar", "raak", "nee"); d.el.disabled = false; });
-        plek = nieuw; zetNeer(plek);
-        deuren.forEach(function (d, k) {
-          var r = d.el.getBoundingClientRect(), dx = oud[k].left - r.left, dy = oud[k].top - r.top;
-          if (!api.reduced && d.el.animate && (dx || dy)) d.el.animate([{ transform: "translate(" + dx + "px," + dy + "px)" }, { transform: "translate(" + dx * 0.5 + "px," + dy * 0.5 + "px) scale(.9)", offset: 0.5 }, { transform: "none" }], { duration: 620, easing: "cubic-bezier(.3,.9,.3,1)" });
-        });
-        api.sfx("whoosh");
+        L = S.links; talen = S.talen || talen;
+        deuren.forEach(function (d) { var naam = S.rechts[d.i]; d.el.setAttribute("aria-label", "Deur: " + naam); d.bord.querySelector(".sz-naam").textContent = naam; });
+        draai(); pasNamen();
       }, api.reduced ? 0 : 500);
       later(function () { melding.classList.remove("aan"); volgende(); }, api.reduced ? 1400 : 1700);
     }
@@ -363,7 +376,7 @@
       deuren.forEach(function (d) { if (d.nee) { d.nee = false; d.el.classList.remove("nee"); if (!d.klaar) d.el.disabled = false; } });
       tekst.textContent = L[k.i]; kaartSr.textContent = "Nieuwe kaart: " + L[k.i]; bonusB.textContent = "+10"; kaartIn.classList.remove("op");
       kaartIn.style.setProperty("--kant", (pos % 2 ? 1.6 : -1.8) + "deg");
-      pips.children[pos].className = (pos === N ? "gat " : "") + "nu";
+      pips.children[pos].className = gat(pos) + "nu";
       p.x = 0; p.y = api.reduced ? 0 : -70; p.vx = (Math.random() - 0.5) * 240; p.vy = 0; p.r = api.reduced ? 0 : (pos % 2 ? 9 : -9); p.s = api.reduced ? 1 : 0.55; p.o = 0; p.q = 0; p.qv = 0;
       doel.x = 0; doel.y = 0; doel.s = 1; doel.o = 1; stand = "kom";
       if (api.reduced) { p.o = 1; geland = true; klokAan = true; stand = "thuis"; teken(); }

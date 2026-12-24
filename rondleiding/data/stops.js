@@ -147,7 +147,9 @@ window.RONDLEIDING = {
       opdrachten: [
         { type: "koppel", vraag: "Wie helpt je? Veeg elk kaartje naar de goede deur.",
           links: ["Je wilt hulp bij je huiswerk", "Je hebt ruzie in de klas", "Je mentor en jij komen er samen niet uit", "Wie is de baas van de school?"],
-          rechts: ["Huiswerkklas", "Mentor", "Leerjaarcoördinator", "Rector"] },
+          rechts: ["Huiswerkklas", "Mentor", "Leerjaarcoördinator", "Rector"],
+          meer: [{ links: ["Je bent je gymtas kwijt", "Je weet niet welk boek je wilt lezen", "Een docent wil even pauze", "Jij hebt pauze"],
+            rechts: ["Conciërge", "Bibliotheek", "Docentenkamer", "Aula"] }] },
         { type: "licht", titel: "De donkere docentenkamer", vraag: "De docentenkamer zit op slot en het licht is uit! Zoek met je zaklamp de code.", beeld: "img/quiz/docentenkamer.jpg",
           plekken: [[41, 40], [42, 68], [68, 39], [67, 70], [90, 38], [87, 73], [14, 66], [15, 20]], deur: { vlak: [49, 21.4, 79.4, 18.7, 75.4, 91.4, 48, 86.4], scharnier: 77 } }
       ]
@@ -217,10 +219,17 @@ window.RONDLEIDING = {
       uitleg: "Op de eerste etage krijg je talen, zoals Engels, Frans en Duits. Ook geschiedenis heeft hier lokalen. Je jas hangt aan de kapstok in de gang, niet in het lokaal.",
       loop: "Ga de trap op naar de eerste etage. Volg de gang met de oranje deuren.",
       opdrachten: [
-        { type: "koppel", spreek: true, vraag: "Zeg hallo in vier talen! Veeg elk woord naar de goede taal.",
+        { type: "koppel", spreek: true, vraag: "Ken jij vier talen? Veeg elk zinnetje naar de goede taal.",
           links: ["Hello", "Bonjour", "Guten Tag", "Hallo"],
           rechts: ["Engels", "Frans", "Duits", "Nederlands"],
-          talen: ["en-GB", "fr-FR", "de-DE", "nl-NL"] }
+          talen: ["en-GB", "fr-FR", "de-DE", "nl-NL"],
+          // elke keer twee andere rijtjes hieruit; "wissel" = ronde 3, waarin de talen na elk goed antwoord van plek wisselen
+          wissel: true, meer: [
+            { links: ["Thank you very much", "Merci beaucoup", "Vielen Dank", "Dank je wel"], rechts: ["Engels", "Frans", "Duits", "Nederlands"] },
+            { links: ["My name is Sam", "Je m'appelle Sam", "Ich heiße Sam", "Ik heet Sam"], rechts: ["Engels", "Frans", "Duits", "Nederlands"] },
+            { links: ["How are you?", "Comment ça va ?", "Wie geht es dir?", "Hoe gaat het?"], rechts: ["Engels", "Frans", "Duits", "Nederlands"] },
+            { links: ["See you tomorrow", "À demain", "Bis morgen", "Tot morgen"], rechts: ["Engels", "Frans", "Duits", "Nederlands"] },
+            { links: ["I am twelve years old", "J'ai douze ans", "Ich bin zwölf Jahre alt", "Ik ben twaalf jaar"], rechts: ["Engels", "Frans", "Duits", "Nederlands"] }] }
       ]
     },
     {

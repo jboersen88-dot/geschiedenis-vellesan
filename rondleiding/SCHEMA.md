@@ -8,10 +8,10 @@ Digitale rondleiding voor de open dag (groep 7 en 8). Gezinnen gebruiken vooral 
 |---|---|
 | `index.html` | Laadt alles. Standaard donker thema (`data-theme="dark"`). |
 | `data/stops.js` | Alle inhoud: stops, opdrachten, bonusfilmpjes, kluiscode. |
-| `js/quest.js` | Kern: router, opslag, intro, onderzoeker kiezen, 3D-kaart, stopscherm, kijk-rond, scanner, kluisje, finale, leerlingenpas, geluid en effecten. Ook de opdrachten `mc`, `zoek`, `tel`, `open`, `foto`, `koppel`, `kluis`, `beeldquiz` (vragen met foto's), `kluisjacht` (antwoorden hangen op de echte kluisjes). |
+| `js/quest.js` | Kern: router, opslag, intro, onderzoeker kiezen, 3D-kaart, stopscherm, kijk-rond, scanner, kluisje, finale, leerlingenpas, geluid en effecten. Ook de opdrachten `mc`, `zoek`, `tel`, `open`, `foto`, `kluis`, `kluisjacht` (antwoorden hangen op de echte kluisjes). |
 | `js/games-a.js` | Mini-games `piano`, `schuif`, `tegels`, `skelet`, `lab`, `teken`. |
 | `js/games-b.js` | Mini-games `scherm`, `automaat`, `vang`, `stroom`, `sorteer`, `woord`. |
-| `js/spel-deuren.js` | Mini-games `beeldquiz` (Flits) en `koppel` (Stuur ze goed). |
+| `js/spel-deuren.js` | Mini-games `beeldquiz` (Flits) en `koppel` (Stuur ze goed; `meer: [{ links, rechts, talen }]` zijn nieuwe kaarten voor de volgende rondes, `wissel: true` geeft een ronde 3 waarin de deuren steeds wisselen). |
 | `js/spel-raak.js` | Mini-games `getal` (Raak het doel), `lift` (Liftbaas) en `typen` (Vallende woorden). |
 | `js/gevoel.js` | Aftellen, reeksen, punten, schudden en het eigen record (eigen sleutel `vellesan-missie-records`). Zie GAMES.md. |
 | `js/school3d.js`, `js/school3d-scene.js` | De twee korte 3D-films: de bel verdwijnt (na het kiezen van een onderzoeker) en de bel is terug (na de kluis). Gebruikt `racer3d/motor.js`. Kan het apparaat het niet, dan gaat de app gewoon door. |

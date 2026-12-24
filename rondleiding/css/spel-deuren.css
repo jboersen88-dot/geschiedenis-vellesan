@@ -69,6 +69,8 @@
 .sz-pips{display:flex;gap:4px;align-items:center}
 .sz-pips i{width:10px;height:10px;border-radius:50%;border:2px solid var(--muted);opacity:.55;transition:transform .3s var(--ease),opacity .3s}
 .sz-pips i.gat{margin-left:7px}
+.sz-pips.veel i{width:8px;height:8px;border-width:1.5px}
+.sz-ronde,.sz-score{white-space:nowrap}
 .sz-pips i.nu{opacity:1;border-color:#ffe14f;background:#ffe14f;transform:scale(1.3)}
 .sz-pips i.af{opacity:1;border-color:var(--good);background:var(--good)}
 .sz-pips i.half{opacity:1;border-color:var(--accent2)}
