@@ -390,7 +390,7 @@
   } });
 
   /* ================= LO: de echte Vellesan Freeride (snowboard/nieuw), in een kort ritje zonder vragen ================= */
-  Quest.game("sneeuw", { titel: "Snowboarden", icoon: "🏂", render: function (host, o, api) {
+  Quest.game("sneeuw", { titel: "Vellesan Freeride", icoon: "🏂", render: function (host, o, api) {
     var el = api.el, SECS = o.seconden || 60, DOEL = o.doel || 5, laag = null, klok = 0, klaar = false;
     var msg = el("p", { class: "g-msg", "aria-live": "polite", text: "Rijd door de oranje V's. Pak er " + DOEL + " in " + SECS + " seconden!" });
     var start = el("button", { type: "button", class: "btn big glow", onclick: open }, "Naar de piste!");
