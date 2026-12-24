@@ -7,6 +7,15 @@ De docent: in "Stuur ze goed" kwamen dezelfde vragen twee keer.
 - De antwoorden bij hal 2 komen uit de teksten van de rondleiding zelf.
 - **Getest** (Chromium): beide spellen van begin tot eind op 375 en 820 px. **Niet getest**: een echte telefoon of iPad.
 
+## 2026-12-24 · Missie Vellesan: roosterwijziging duidelijk, computerwoorden
+
+Punten van de docent na het testen.
+
+- **Kom op tijd!**: bij een ander lokaal staat nu "Roosterwijziging: niet in B03, maar in B22", met het oude lokaal doorgestreept. Bij uitval staat "Les valt uit". De open deur valt niet meer over de tekst eronder en de deuren staan op een vloer.
+- **Vallende woorden**: woorden die bij de computer horen (muis, scherm, inloggen), en Magister en Teams.
+- **Getest** (Chromium): beide spellen op 375 en 820 px. **Niet getest**: een echte telefoon of iPad.
+- **Docent controleren**: welke programma's gebruiken jullie nog meer in het computerlokaal?
+
 ## 2026-12-23 · Missie Vellesan: wow-factor, en Poederrit heet nu Vellesan Freeride
 
 De docent: de basis is goed, maar het echte wow-gevoel en de verfijning missen nog, vooral in de spellen. Eerst is alles nagelopen, daarna gebouwd.

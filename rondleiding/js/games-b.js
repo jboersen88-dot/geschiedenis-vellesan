@@ -66,10 +66,13 @@
       function rijen(r) {
         list.textContent = "";
         r.forEach(function (x) {
-          list.appendChild(E("div", { class: "scherm-row", role: "row" },
+          /* "B03 → B22" is een roosterwijziging: dat staat er voluit bij, met het oude lokaal doorgestreept */
+          var van = x[3].split(" → "), nieuw = van.length > 1, uit = x[3] === "valt uit";
+          list.appendChild(E("div", { class: "scherm-row" + (nieuw || uit ? " anders" : ""), role: "row" },
             E("span", { class: "scherm-uur", role: "cell", text: x[0] }),
             E("span", { class: "scherm-les", role: "cell" }, E("b", { text: x[1] }), " " + x[2]),
-            E("span", { class: "scherm-st", role: "cell", text: x[3] })));
+            E("span", { class: "scherm-st", role: "cell" }, nieuw ? [E("s", { text: van[0], "aria-hidden": "true" }), " " + van[1]] : uit ? E("b", { class: "scherm-uitval", text: "Les valt uit" }) : x[3]),
+            nieuw ? E("span", { class: "scherm-nieuws", role: "cell" }, E("b", { text: "Roosterwijziging" }), " niet in " + van[0] + ", maar in " + van[1]) : null));
         });
       }
       function stop() { if (klok) { clearInterval(klok); klok = 0; } balk.classList.remove("is-krap"); }
@@ -90,7 +93,7 @@
         }, api.reduced ? 1000 : 100);
       }
       function ronde(focus) {
-        var r = rs[n]; bezig = true;
+        var r = rs[n]; bezig = true; host.classList.remove("is-klaar");
         stap.textContent = "Vraag " + (n + 1) + " van " + rs.length;
         screen.hidden = stand.hidden = balk.hidden = loper.hidden = !r.rijen;
         grid.className = r.rijen ? "scherm-gang" : "scherm-opts";
@@ -109,7 +112,7 @@
               strafpunten++; b.disabled = true; b.classList.add("is-wrong");
               R.fout(); shake(b, api, T); say(msg, r.fout || "Nee. Kijk nog eens goed.", "bad"); return;
             }
-            bezig = false; stop();
+            bezig = false; stop(); host.classList.add("is-klaar");
             var p = 50 + Math.round(over * 50); punten += p;
             var rk = R.goed(); b.classList.add("is-right"); api.plus(b, (rk >= 3 ? rk + " op rij! " : "") + "+" + p, rk >= 3 ? "reeks" : ""); api.burst(b); say(msg, r.uitleg, "good");
             if (r.rijen) { loper.classList.add("is-binnen"); T.timeout(function () { loper.hidden = true; }, api.reduced ? 0 : 420); }   // het dier loopt het lokaal in

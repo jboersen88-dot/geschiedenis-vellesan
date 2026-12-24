@@ -247,7 +247,7 @@ window.RONDLEIDING = {
       uitleg: "Hier staan rijen computers met blauwe schotten ertussen. Je gebruikt ze voor lessen en voor toetsen op de computer. Hier krijg je ook informatiekunde.",
       loop: "Blijf op de eerste etage en loop naar het computerlokaal.",
       opdrachten: [
-        { type: "typen", vraag: "De woorden vallen! Tik de letters in de goede volgorde.", woorden: ["school", "kluisje", "aula", "rooster", "pauze", "mentor", "lokaal", "huiswerk"] }
+        { type: "typen", vraag: "De woorden vallen! Tik de letters in de goede volgorde.", woorden: ["muis", "teams", "scherm", "laptop", "toetsen", "inloggen", "internet", "magister"] }
       ]
     },
     {
