@@ -3,7 +3,8 @@
   --gb-acc: var(--accent, #f39200); --gb-acc2: var(--accent2, #ffb347); --gb-good: var(--good, #3ecf8e); --gb-bad: var(--bad, #ff5d5d); --gb-r: var(--radius, 18px);
   color: var(--gb-ink); max-width: 640px; margin: 0 auto; box-sizing: border-box; overflow-x: hidden; font-size: 18px; }
 .gb *, .gb *::before, .gb *::after { box-sizing: border-box; }
-.gb button { font: inherit; color: inherit; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+.gb button { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+.gb button:not(.btn) { font: inherit; color: inherit; }
 .gb button:focus-visible, .gb input:focus-visible, .gb [tabindex]:focus-visible { outline: 3px solid var(--gb-acc2); outline-offset: 2px; }
 .gb .gb-msg { min-height: 1.6em; margin: 10px 0 0; text-align: center; font-weight: 600; }
 .gb .gb-msg.is-good { color: var(--gb-good); }
